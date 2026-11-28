@@ -12,6 +12,14 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Install Python for qualification
+        shell: bash
+        run: |
+          if ! command -v python3 >/dev/null; then
+            apt-get update
+            apt-get install -y python3
+          fi
+          python3 --version
       - name: Qualify
         shell: bash
         run: |
