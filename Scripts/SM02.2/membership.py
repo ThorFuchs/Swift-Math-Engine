@@ -3,10 +3,10 @@
 import collections, json, pathlib, re, sys
 out=pathlib.Path(sys.argv[1]); platform=sys.argv[2]
 discovery=(out/'discover.log').read_text(); log=(out/'test.log').read_text()
-listed=[x for x in discovery.splitlines() if re.fullmatch(r'\w+\.(?:\w+/test\w+|\w+\(\))',x)]
+listed=[x for x in discovery.splitlines() if re.fullmatch(r'\w+\.(?:\w+/(?:test\w+|\w+\(\))|\w+\(\))',x)]
 methods={}
 for full in listed:
- name=full.rsplit('/',1)[-1] if '/' in full else full.rsplit('.',1)[-1][:-2]
+ name=(full.rsplit('/',1)[-1] if '/' in full else full.rsplit('.',1)[-1]).removesuffix('()')
  assert name not in methods, ('ambiguous test method',name)
  methods[name]=full
 assert listed and len(listed)==len(set(listed))

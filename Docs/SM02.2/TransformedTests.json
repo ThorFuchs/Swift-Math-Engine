@@ -1,6 +1,6 @@
 {
   "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
-  "carrierSHA256": "845759e278e9873fe8e16da98472a1bffb8787e7bb9eb68fe76b21f015fbe999",
+  "carrierSHA256": "e7a9145d58a7cdefd2664a5c9f3f75be79f3674a2d2a8530fb65d8b4a05d002c",
   "files": [
     {
       "path": "Tests/RhoeMathMathMLTests/ClasslessMiddlePolicyTests.swift",
@@ -32,6 +32,21 @@
       "replacements": [
         {
           "kind": "test-attribute-reader",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/CoreTargetContractSupport.swift",
+      "donorBlob": "f9caa994246c65478e6542e5dd67d52c09990f7c",
+      "donorSHA256": "5022c28cce76e0f6c4fc3be416843555390e4f6c62b2ca0b3519a8995b447c22",
+      "donorMode": "100644",
+      "destinationBlob": "6b02537e53fe366d7946604425d150c6d53ec9c9",
+      "destinationSHA256": "7f8a3f98306ce8bab22a164e99c98cf2af25627c260bf3646190384c3f43cc65",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
           "count": 1
         }
       ]

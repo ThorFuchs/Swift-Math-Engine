@@ -7058,8 +7058,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/CompatibilityExpansionCoreTargetContractTests.swift",
       "donorSHA256": "a654fa6183f18ce985f063b54e038872f8c9257144e91ead035984667773972d",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -7221,8 +7221,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/CoreTargetContractSupport.swift",
       "donorSHA256": "5022c28cce76e0f6c4fc3be416843555390e4f6c62b2ca0b3519a8995b447c22",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -7388,8 +7388,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/FeatureCoreTargetContractTests.swift",
       "donorSHA256": "9ededdc98293cee60b534be60efebb499acddfb374865265468f9452e04bbd38",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -8115,8 +8115,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/TableAuthoringCoreTargetContractTests.swift",
       "donorSHA256": "bc8b4518593c670d90a190dca5583287a583687f2fa927abc9349a232320a7cb",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -8172,8 +8172,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/TableCoreTargetContractTests.swift",
       "donorSHA256": "ef6d0d3db038b9f56621e818836b14d992cacd46ba352cab5ae2248cbce34666",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",

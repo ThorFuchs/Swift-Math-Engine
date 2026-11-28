@@ -39,6 +39,16 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  ln -s "$root/Evidence" Evidence || status=1
  mkdir -p Research/MathML/M02/Evidence
  ln -s "$root/Research/MathML/M02/Evidence/E13-joined-primary-frameworks" Research/MathML/M02/Evidence/E13-joined-primary-frameworks || status=1
+ mkdir -p "$out/m02-output" "$out/m03-output" "$out/m05-output" "$out/m07-output"
+ for lane in M02 M03 M05 M07; do
+   mkdir -p "Research/MathML/$lane/Evidence"
+   lower=$(printf '%s' "$lane" | tr '[:upper:]' '[:lower:]')
+   ln -s "$out/$lower-output" "Research/MathML/$lane/Evidence/output" || status=1
+ done
+ export RHOE_M02_EVIDENCE_DIR="$PWD/Research/MathML/M02/Evidence/output"
+ export RHOE_M03_EVIDENCE_DIR="$PWD/Research/MathML/M03/Evidence/output"
+ export RHOE_M05_EVIDENCE_DIR="$PWD/Research/MathML/M05/Evidence/output"
+ export RHOE_M07_EVIDENCE_DIR="$PWD/Research/MathML/M07/Evidence/output"
  mkdir -p Research/MathML/M12/Evidence
  ln -s "$root/Research/MathML/M12/Evidence/Local" Research/MathML/M12/Evidence/Local || status=1
  export RHOE_M12_EVIDENCE_ROOT="$out/m12-output"
@@ -52,7 +62,8 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage membership python3 Scripts/SM02.2/membership.py "$out" "$platform"
  rm Evidence
  rm Research/MathML/M02/Evidence/E13-joined-primary-frameworks
- rmdir Research/MathML/M02/Evidence Research/MathML/M02
+ for lane in M02 M03 M05 M07; do rm "Research/MathML/$lane/Evidence/output"; rmdir "Research/MathML/$lane/Evidence"; done
+ rmdir Research/MathML/M03 Research/MathML/M05 Research/MathML/M07
  rm Research/MathML/M12/Evidence/Local
  rmdir Research/MathML/M12/Evidence
  if [ "$RUNNER_OS" = macOS ]; then

@@ -1,0 +1,318 @@
+{
+  "status": "independent expectations, not executed",
+  "contractRelease": "e1620714f73c8264246ecf920fc58b01a85e7b37",
+  "controls": [
+    {
+      "id": "T1-matrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-matrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "matrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-pmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-pmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "pmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-bmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-bmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "bmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-Bmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-Bmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "Bmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-vmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-vmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "vmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-Vmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-Vmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "Vmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-smallmatrix-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-smallmatrix-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "smallmatrix",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "center",
+        "center"
+      ],
+      "expectedStyle": "script"
+    },
+    {
+      "id": "T1-array-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-array-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "array",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "center"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-darray-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-darray-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "darray",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "center"
+      ],
+      "expectedStyle": "display"
+    },
+    {
+      "id": "T1-cases-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-cases-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "cases",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "left"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-dcases-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-dcases-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "dcases",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "left"
+      ],
+      "expectedStyle": "display"
+    },
+    {
+      "id": "T1-rcases-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-rcases-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "rcases",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "left"
+      ],
+      "expectedStyle": "text"
+    },
+    {
+      "id": "T1-drcases-square",
+      "sourceRef": "Launch/W13/common/TABLE_SEEDS.json#T1-drcases-square",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "environment": "drcases",
+      "expectedCells": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "expectedAlignments": [
+        "left",
+        "left"
+      ],
+      "expectedStyle": "display"
+    }
+  ]
+}
