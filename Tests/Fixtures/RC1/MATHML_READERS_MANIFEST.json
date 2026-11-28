@@ -1,0 +1,1231 @@
+{
+  "archive": "S0-MathML-Readers.tar.gz",
+  "archiveBytes": 477302,
+  "archiveSHA256": "dfe169bef562b613a5fb5f5baac950bc8d790cf71d364dc36354877d374476e2",
+  "authority": {
+    "a12Outcomes": "Docs/Reference/A12/BarAdjudication/raw-manifest.json",
+    "a18Controls": "Docs/Reference/A18/Reference/reference-results.json",
+    "original48IndexSHA256": "a50e3578802a400a5cc1289aa6d9f1ae5482069c38a6ab892039a9b5e29454f5",
+    "original48Membership": "240 exact reader files checked against the original INDEX.json; 3 other local auxiliary files intentionally omitted"
+  },
+  "kind": "RC1.S0.MathMLReaders.v1",
+  "members": [
+    {
+      "bytes": 15445,
+      "path": "Evidence/Local/W01/B/B18/KSource01/Inputs/A18_REFERENCE_CONTROLS_ORIGINAL.json",
+      "sha256": "5ce58414e808164cc3e2fa9397e90193a53ca968774917efed1a4ec9f5d059ba"
+    },
+    {
+      "bytes": 667480,
+      "path": "Research/MathML/M02/Evidence/E13-joined-primary-frameworks/tables-primary/outcomes.json",
+      "sha256": "2acd7a9655602a016ee753623b42945e6fea6bab29354b49d0466de41356982b"
+    },
+    {
+      "bytes": 4857,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignatstar-gap--1pt.display.json",
+      "sha256": "94bf63ac153b72c58cdac8029cb31ac82fa92dfcf28ad78c3204200a35336816"
+    },
+    {
+      "bytes": 4833,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignatstar-gap-0pt.display.json",
+      "sha256": "500e936ac5bacc01a043c054e775aa4ba2fd01d0a30fb24746ad706e29041f14"
+    },
+    {
+      "bytes": 4833,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignatstar-gap-1em.display.json",
+      "sha256": "f7f6f9ce6279792ab99bb7ad6e706485b529b9c54dfc8607a5e51d50532fa666"
+    },
+    {
+      "bytes": 4833,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignatstar-gap-1pt.display.json",
+      "sha256": "d5c6144d65420e32e077cb639d419ff24e13bf5b2b2795bc937cdd45f3b0a149"
+    },
+    {
+      "bytes": 4647,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignstar-gap--1pt.display.json",
+      "sha256": "f7203bff3646fa90698bd1f18f2e27e4d2606e73966254f6bbe81bea8beb86ef"
+    },
+    {
+      "bytes": 4624,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignstar-gap-0pt.display.json",
+      "sha256": "73aab4ba2aa55fb12e1c03b26dffd4360e12565a267615ef4e729abbf81634b3"
+    },
+    {
+      "bytes": 4624,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignstar-gap-1em.display.json",
+      "sha256": "51e8066cb38e714811689bf9580307b15c1baa43ac89310fa1061f2c7a3f43af"
+    },
+    {
+      "bytes": 4624,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-alignstar-gap-1pt.display.json",
+      "sha256": "4913b2e3af853a8b57c466c407512fb1cdea6386dade562fa9529d3b4f189b1e"
+    },
+    {
+      "bytes": 3474,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-gatherstar-gap--1pt.display.json",
+      "sha256": "9334fc4bf571fe735b758377fa5de399c37a4add3c6b04c5058c27491826a335"
+    },
+    {
+      "bytes": 3457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-gatherstar-gap-0pt.display.json",
+      "sha256": "ddb3b60946112ea310ccd6b79300f7e21f8661e37797fb63c2bdefc6596a47d3"
+    },
+    {
+      "bytes": 3457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-gatherstar-gap-1em.display.json",
+      "sha256": "07de3b5a0cb6066469784e49a69bd1fe2fc4b349add70e01d08d6fc2ec523226"
+    },
+    {
+      "bytes": 3457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-gatherstar-gap-1pt.display.json",
+      "sha256": "9afb40186ca72118b417fdb79eef652868b3f5e44332f4c72a069f33cca7a8a4"
+    },
+    {
+      "bytes": 66780,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-extreme.display.json",
+      "sha256": "ea596292d696a929e09ebc0aa3e1d72a69bf32d1eeb54d4a37be7cb08e123e62"
+    },
+    {
+      "bytes": 66779,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-extreme.inline.json",
+      "sha256": "14bd0e1d452cc05dc3ad7b60ae318533802dc66db1d556a11533556c1302f35a"
+    },
+    {
+      "bytes": 1910,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-nested.display.json",
+      "sha256": "e39dc868796fa04360c3418289b3c3d13032034d730298b0a0e2e47f641465ad"
+    },
+    {
+      "bytes": 1909,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-nested.inline.json",
+      "sha256": "dab81fa0d8f8986e4867cfd7ca583344bdec3ca8e12f69a943406a91730c96c1"
+    },
+    {
+      "bytes": 2515,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-script.display.json",
+      "sha256": "fdf2c1b2fdbf11b000b0d2ecbc1ef9814185dda9088670b277ed9674de00ae39"
+    },
+    {
+      "bytes": 2514,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-script.inline.json",
+      "sha256": "f661576a42f8c7cdf306c50242f0cbc2454ce4cc2d4e1f72b28a1b5e2eaa85d3"
+    },
+    {
+      "bytes": 26624,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-siblings.display.json",
+      "sha256": "1a4671442f08f56cb9dd7d17d9081b410e0e95670d78c3322ab0697dd9264785"
+    },
+    {
+      "bytes": 26623,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-overlinesegment-siblings.inline.json",
+      "sha256": "49d3a1af0dae6ed998e97584a9ac8d6ee812f4aeb60928faa114cb95797bcc73"
+    },
+    {
+      "bytes": 4559,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-split-gap--1pt.display.json",
+      "sha256": "ada8d411abda0d81d9c89f198855101eaa3d808f16f69381bde32d9f86654064"
+    },
+    {
+      "bytes": 4536,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-split-gap-0pt.display.json",
+      "sha256": "469071e905254ee17ca948614b070f6578f613edc562920e6c52c7de07f85301"
+    },
+    {
+      "bytes": 4536,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-split-gap-1em.display.json",
+      "sha256": "cb90927323bfb3ee158701ec39da6f005db76d1bd58eb61ac6163d4bab813ee4"
+    },
+    {
+      "bytes": 4536,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-split-gap-1pt.display.json",
+      "sha256": "25dfa042b7372317dd6eb061eb01574bfb5f1198a0cf1406a8cd4ab338e7faef"
+    },
+    {
+      "bytes": 67234,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-extreme.display.json",
+      "sha256": "d7a6755fec20e5cfe768cabec0943ed76cf00e98699f15feb665ffaa6f82f074"
+    },
+    {
+      "bytes": 67233,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-extreme.inline.json",
+      "sha256": "43141960904084354e47d9618ac2b3df16b1d15d125f7f471d06f79101476a98"
+    },
+    {
+      "bytes": 2292,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-nested.display.json",
+      "sha256": "44d39dbc2ddd677c117ae1ec777fe8ef6c593798e7523ca6d63c12a1119a8373"
+    },
+    {
+      "bytes": 2291,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-nested.inline.json",
+      "sha256": "c75cdd60cc0053878989a08984ec2e4824e5f96984d59f55906a1f284f3ec802"
+    },
+    {
+      "bytes": 2712,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-script.display.json",
+      "sha256": "21877e8050f21801266bbb92f0e4822d963b282e83938da5efda66a3e91e0b9f"
+    },
+    {
+      "bytes": 2711,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-script.inline.json",
+      "sha256": "f8dfbcb578163c7ada55f367e6440223e20782d0ec092fcdf730576e597f6c7d"
+    },
+    {
+      "bytes": 32981,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-siblings.display.json",
+      "sha256": "75857f25fef58f4f7a2f099e755230c5423e828775efb6b77e4a8a316bb59768"
+    },
+    {
+      "bytes": 32980,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/a17-underlinesegment-siblings.inline.json",
+      "sha256": "8263fb863b635744f0005afa9eda371e76f6aab56afd189d9ccdf199839c6c53"
+    },
+    {
+      "bytes": 1097,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-empty.display.json",
+      "sha256": "77c5521e7190569939951a9e6345747e61748be82c01d362aa8fa912708f4321"
+    },
+    {
+      "bytes": 1096,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-empty.inline.json",
+      "sha256": "2b140bc3c0b39766d4449a4130c26e2fb77a0962c34b13b90b1e5807103e2c9e"
+    },
+    {
+      "bytes": 3002,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-fraction.display.json",
+      "sha256": "2922b0409d3eae89174eb470f021e2e1d503955193d390906d321310c699690b"
+    },
+    {
+      "bytes": 3001,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-fraction.inline.json",
+      "sha256": "bc531efb9edfed36940ce278912f4ff84a2dad0f9cdbcc5a225871eafa9a8733"
+    },
+    {
+      "bytes": 3843,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-long.display.json",
+      "sha256": "5c68020314fa1445a054ad20753b9343d3d57f5ac4c4a52f157056ed878507ab"
+    },
+    {
+      "bytes": 3842,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-long.inline.json",
+      "sha256": "1da826b3e8fc498ef1fcf3a9b62c895cb7bbd4cab60b2b85a7d84d2d896e0df3"
+    },
+    {
+      "bytes": 1176,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-short.display.json",
+      "sha256": "19a2c1a7ba803b1f6f9b6379f6728f9dce6bff17a3df416b8af92e8b0fba3a43"
+    },
+    {
+      "bytes": 1175,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-overlinesegment-short.inline.json",
+      "sha256": "f47dc7fcfefa51a32d1612787c45e2d3fd786ede0867f8f5158e6ef8a084b494"
+    },
+    {
+      "bytes": 1286,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-empty.display.json",
+      "sha256": "2b6e2b04daba2ba006f6347a465a956d8a5f9dfdd1d9953509e67112f879abbd"
+    },
+    {
+      "bytes": 1285,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-empty.inline.json",
+      "sha256": "45722e7d6064cc684e64ed138aa742c9f5f5653a0ab5e03e00aae9f4679c05fe"
+    },
+    {
+      "bytes": 3204,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-fraction.display.json",
+      "sha256": "40bdb7fcd5f26097316a4efd9507430a73976b28dd30aa9b7438713bfe3ab342"
+    },
+    {
+      "bytes": 3203,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-fraction.inline.json",
+      "sha256": "d301ad48d09eb6e8d96e5df1953c80209a006c7730851d26d1f6113673ccad0e"
+    },
+    {
+      "bytes": 4044,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-long.display.json",
+      "sha256": "71a12b67cde5ff59f12f17d0664487764e36d81b8f17d44d093f12abc2ce36a1"
+    },
+    {
+      "bytes": 4043,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-long.inline.json",
+      "sha256": "0f60b643d0c2eacdb6be48efd9eb378363671643ee1e61c5abf0a52bc00d449a"
+    },
+    {
+      "bytes": 1365,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-short.display.json",
+      "sha256": "c4d9b131345a4da4c351b57d0de65619e6d661529022bc52d3627f5ec4b53ae4"
+    },
+    {
+      "bytes": 1364,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Compilation/k1-underlinesegment-short.inline.json",
+      "sha256": "5f48b89e56b62f9878b88ca3586fed44cb1a8252cc0a6fa7bc644a1bd6152f0a"
+    },
+    {
+      "bytes": 4836,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignatstar-gap--1pt.display.json",
+      "sha256": "9f1b16a4c72c3c84b7e976bf9c6e6e1b5609188a1e9d4e1a0e62ac86ad5c9e6c"
+    },
+    {
+      "bytes": 4812,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignatstar-gap-0pt.display.json",
+      "sha256": "ef84e257c97cb53ece9d7fd104c19298c2663ba014ca87cd625ba36779deb74b"
+    },
+    {
+      "bytes": 4812,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignatstar-gap-1em.display.json",
+      "sha256": "30bcb1bc530328e3c6be49b564b21f8054418197902196178e333a48746d5614"
+    },
+    {
+      "bytes": 4812,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignatstar-gap-1pt.display.json",
+      "sha256": "814dd99b31c01e3b5d6c94ceb21b923c3f912d671f8361e8ecc23ee8ff26a1a0"
+    },
+    {
+      "bytes": 4626,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignstar-gap--1pt.display.json",
+      "sha256": "d561e2e3feaa1e2825c15975aa8a9c1dd53d6a0cde37eb94044401425867ddd7"
+    },
+    {
+      "bytes": 4603,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignstar-gap-0pt.display.json",
+      "sha256": "42df90f00faaf46a94e4c3324623c92036a3bbc47ca36230b43206bea1eabea6"
+    },
+    {
+      "bytes": 4603,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignstar-gap-1em.display.json",
+      "sha256": "15dd566abbded1d8993d604c72cf3b177dab1d88295bcd8c3ff04463dc09064d"
+    },
+    {
+      "bytes": 4603,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-alignstar-gap-1pt.display.json",
+      "sha256": "f0dfe7858fad38118c3dee1fdcb6c32a7da4c44a44ee4317b226129557d4fc27"
+    },
+    {
+      "bytes": 3453,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-gatherstar-gap--1pt.display.json",
+      "sha256": "33a0109abe777e0e2e6151a64edad003566170c8d34f26aad31071cb9dd9b641"
+    },
+    {
+      "bytes": 3436,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-gatherstar-gap-0pt.display.json",
+      "sha256": "0d02f08a4980888e8d8932d82aa24b8712d8add8f51842ede184e48e58ec2f3b"
+    },
+    {
+      "bytes": 3436,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-gatherstar-gap-1em.display.json",
+      "sha256": "29633908f276baf3965001d0574bb9da759ca635c227e5025554665a1840dd83"
+    },
+    {
+      "bytes": 3436,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-gatherstar-gap-1pt.display.json",
+      "sha256": "d0d28143498b8e2f08f4d927c9e4a2661c3606cd8877407517a645fb7887a516"
+    },
+    {
+      "bytes": 66759,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-extreme.display.json",
+      "sha256": "5564e9921e15fe130c24138b44e15d012ca880a40254709eb4ff9b3e5292c10c"
+    },
+    {
+      "bytes": 66758,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-extreme.inline.json",
+      "sha256": "2fd7dd1502075cee78127c93e0d048ddd003582ff397c678322e8c7b6b8a6642"
+    },
+    {
+      "bytes": 1889,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-nested.display.json",
+      "sha256": "129afe7087ac4737f30910adf6ca8a356dfc24396e5a9425a1730ba26ff4c952"
+    },
+    {
+      "bytes": 1888,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-nested.inline.json",
+      "sha256": "ff1bc81d1509f894ff74ac77fa2972c31b436c7165a5b0858a55466878329eb9"
+    },
+    {
+      "bytes": 2494,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-script.display.json",
+      "sha256": "badab8e95744d9df4666c5dbefcc306c9e7a60c36cc03d25afc09339b0dc088b"
+    },
+    {
+      "bytes": 2493,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-script.inline.json",
+      "sha256": "9043b762db239d4de8af989e965ff60bc504b8e69340d96f9da6354f0abf5a16"
+    },
+    {
+      "bytes": 26603,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-siblings.display.json",
+      "sha256": "8a92d235ba82aea5906eeebf205353a05e902c1c2aebf5d20037e3da9b8dc347"
+    },
+    {
+      "bytes": 26602,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-overlinesegment-siblings.inline.json",
+      "sha256": "eff7fae1e2e65f4610b16d247d6f97b44e9c3750d3df8a838e36284fede5888a"
+    },
+    {
+      "bytes": 4538,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-split-gap--1pt.display.json",
+      "sha256": "8e1d7815ddf9fea4f5a9e667de8804b2b1293de4d6660201fe73158185bf03cb"
+    },
+    {
+      "bytes": 4515,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-split-gap-0pt.display.json",
+      "sha256": "6816a189d78101780fcc1f7c1f51718a35c5d2bbf9ccb3e0714c946b56ee0cde"
+    },
+    {
+      "bytes": 4515,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-split-gap-1em.display.json",
+      "sha256": "43192f12274162b7b281002ae16332c9823c5940affac2f9311046b18b2e7508"
+    },
+    {
+      "bytes": 4515,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-split-gap-1pt.display.json",
+      "sha256": "9227513dce16750af0cf595c3b18c452ae9508270a2ebdcff2c306517f1dee7c"
+    },
+    {
+      "bytes": 67213,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-extreme.display.json",
+      "sha256": "f4bd3156ecdc5a96e847d2cf4b5102b06db9f0d59e7efd0c1947d057568c1778"
+    },
+    {
+      "bytes": 67212,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-extreme.inline.json",
+      "sha256": "137d633e7e3aa9697a2f95ce2b9e3fdb64304b32a0bc3f8f2cd55669fd9065cd"
+    },
+    {
+      "bytes": 2271,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-nested.display.json",
+      "sha256": "831244b91582ba48f408f71356235188a0b0aacacf8d10f8507aa2e0825d86f7"
+    },
+    {
+      "bytes": 2270,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-nested.inline.json",
+      "sha256": "511a3f1045433d1cfed3b8284b095260f3ddabca3c7a615ca631d771a7881377"
+    },
+    {
+      "bytes": 2691,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-script.display.json",
+      "sha256": "d3454c49cc114ed050d409df5ca0adfc8236c94488946fa1f93dd564148d6b42"
+    },
+    {
+      "bytes": 2690,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-script.inline.json",
+      "sha256": "8631e0fd9468d716bcdf308753c6c0b6bcfde222bf119e88386b5a04f2e5e035"
+    },
+    {
+      "bytes": 32960,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-siblings.display.json",
+      "sha256": "38698a04f446674fbd864e2171cf70c9d028cb0279c0694610596c40cf07058a"
+    },
+    {
+      "bytes": 32959,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/a17-underlinesegment-siblings.inline.json",
+      "sha256": "10d15d5935d65ce44b3775ef5504f085d42f47efb4f6819d6688ee7bfb9e0677"
+    },
+    {
+      "bytes": 1076,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-empty.display.json",
+      "sha256": "f0a2d165e9113341d374a768d7a5043e2205110c1b891e40cddcb637e5ef05e6"
+    },
+    {
+      "bytes": 1075,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-empty.inline.json",
+      "sha256": "12359502b0cee63717a591593792b147965cfdb5992f903dcf1cffeaefb236a3"
+    },
+    {
+      "bytes": 2981,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-fraction.display.json",
+      "sha256": "0445d9a1c6f6e42a2a52305f000aa14512b905d22bd8a903f909c0ceb253b653"
+    },
+    {
+      "bytes": 2980,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-fraction.inline.json",
+      "sha256": "6007328fc583e7bc15774a56e5037938d47e8c955fb8428b699047c69136d07e"
+    },
+    {
+      "bytes": 3822,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-long.display.json",
+      "sha256": "9f9b054e7f9bba63af4218dce0b27706b820c94d05d7bc9f6f62f0d52078188a"
+    },
+    {
+      "bytes": 3821,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-long.inline.json",
+      "sha256": "0f3f6e7647b20bce95b9435a1bc60ba16e04dbdcfd6cbf4e5a289d88eb82f803"
+    },
+    {
+      "bytes": 1155,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-short.display.json",
+      "sha256": "e616faec4c22c3cd42bb9489f7d57b554de0c62537b2149c05ef1a79cec954e1"
+    },
+    {
+      "bytes": 1154,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-overlinesegment-short.inline.json",
+      "sha256": "86d0b136ab11818a502a4f88c389147252442acc6e55e1150ef157bea89b0b58"
+    },
+    {
+      "bytes": 1265,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-empty.display.json",
+      "sha256": "7260359fd66deb941765b2eedb6625e72309dc25f85df8cde42b3c1cf131ce9c"
+    },
+    {
+      "bytes": 1264,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-empty.inline.json",
+      "sha256": "3701cc0af9a5b03d62a7c9986fbb8aa39ccd63e0131b41c3cff7a9b661ebc944"
+    },
+    {
+      "bytes": 3183,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-fraction.display.json",
+      "sha256": "7dfd9c393882aad8ac8c7ac6d7722873e0cf9c88b00b51774724958cd5569885"
+    },
+    {
+      "bytes": 3182,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-fraction.inline.json",
+      "sha256": "d105ce0e1fcaceb9a0f0b15cd42078c68f44496f36ea60c75637b7260c88fa7c"
+    },
+    {
+      "bytes": 4023,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-long.display.json",
+      "sha256": "c8ab443ef0d3c2675b8e2ef43693bde1a8d7868f1fcbcd13c1d87a8bd17899d5"
+    },
+    {
+      "bytes": 4022,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-long.inline.json",
+      "sha256": "74b78f8122aa2a8b350055b3822920b7e8eec7f2cc60e38095c7459f7f4ab31a"
+    },
+    {
+      "bytes": 1344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-short.display.json",
+      "sha256": "a0d0e86eca6164c18f8056148e335a00f84f64f4146518a631b1347db0209717"
+    },
+    {
+      "bytes": 1343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/CompileOutcomes/k1-underlinesegment-short.inline.json",
+      "sha256": "bd41f70d62190cfa934eee6fc8010982f8bc2178065135e09cf4ebb881f77499"
+    },
+    {
+      "bytes": 137013,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/INDEX.json",
+      "sha256": "a50e3578802a400a5cc1289aa6d9f1ae5482069c38a6ab892039a9b5e29454f5"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignatstar-gap--1pt.display.json",
+      "sha256": "40f6fcce709ae5d544d5b2787ae00b77c7e9bd45d8a8a6104b0c593912c62a95"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignatstar-gap-0pt.display.json",
+      "sha256": "df9d64ec56bd02d643b5dcef87cc253d586f34aba640be5e25c469f885034d65"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignatstar-gap-1em.display.json",
+      "sha256": "b5b5762b6e31978185806b9eb55d1f361148f58c0aca1ca7e3631766f3a8a115"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignatstar-gap-1pt.display.json",
+      "sha256": "7b054db0e9deb34a0b0d6bed2812d2dc47fcd9718da91e1c5b611499ed356799"
+    },
+    {
+      "bytes": 338,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignstar-gap--1pt.display.json",
+      "sha256": "6e2ed913980d8702f6f31c14494a8ca74683d1655acbbf4a4ff6da87fa941a20"
+    },
+    {
+      "bytes": 337,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignstar-gap-0pt.display.json",
+      "sha256": "2cda45de5797b1582b3f2a2cf23c090f67192ee76f88ca556587839b6f5e5556"
+    },
+    {
+      "bytes": 337,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignstar-gap-1em.display.json",
+      "sha256": "393c9f7c288f635a17df9e92ad98292f0192e38d75952e79aabe4cbf21771247"
+    },
+    {
+      "bytes": 337,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-alignstar-gap-1pt.display.json",
+      "sha256": "8c53a808b2afe2e49e850afbc3649513e5055c0eee5551acdc76245833e60282"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-gatherstar-gap--1pt.display.json",
+      "sha256": "c8d8abddbd16766d3822bf23c474457d76438080eba3277b451f5e38517ce214"
+    },
+    {
+      "bytes": 338,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-gatherstar-gap-0pt.display.json",
+      "sha256": "edcac30877f9fbc0789a56131a7cc322ab7f5138e0ac1e5144025f4f761990e0"
+    },
+    {
+      "bytes": 338,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-gatherstar-gap-1em.display.json",
+      "sha256": "c051a1ea4a3d1386ef9148e7d745ec44e11fed84a7b950c2789920b718d0f123"
+    },
+    {
+      "bytes": 338,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-gatherstar-gap-1pt.display.json",
+      "sha256": "74ca7e04110a0c23714a6b3a2e57b88606db1871771011565de7c48f35a1a720"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-extreme.display.json",
+      "sha256": "e1491488f8e8731d62d04cd01ccdb5652b3c4c7efa253d0c1d6dea4e3818963e"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-extreme.inline.json",
+      "sha256": "e1491488f8e8731d62d04cd01ccdb5652b3c4c7efa253d0c1d6dea4e3818963e"
+    },
+    {
+      "bytes": 342,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-nested.display.json",
+      "sha256": "cda813f19b43b228245ee1e57c65e0acd9a84fd3c4de9418a6ed8b4e4448e773"
+    },
+    {
+      "bytes": 342,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-nested.inline.json",
+      "sha256": "cda813f19b43b228245ee1e57c65e0acd9a84fd3c4de9418a6ed8b4e4448e773"
+    },
+    {
+      "bytes": 342,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-script.display.json",
+      "sha256": "75282770be1bafbc2a7b659ae5f8f84bfea4376eb08ce7f0a0cc474f98054f31"
+    },
+    {
+      "bytes": 342,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-script.inline.json",
+      "sha256": "75282770be1bafbc2a7b659ae5f8f84bfea4376eb08ce7f0a0cc474f98054f31"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-siblings.display.json",
+      "sha256": "fbd384575f4052ba92ddb492ecf7b9c647e730fadad547af639890ee92ee4212"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-overlinesegment-siblings.inline.json",
+      "sha256": "fbd384575f4052ba92ddb492ecf7b9c647e730fadad547af639890ee92ee4212"
+    },
+    {
+      "bytes": 334,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-split-gap--1pt.display.json",
+      "sha256": "9efa9e13ca9609a3533acde3a4134898f4acd76dc44302205d74d9f6b2c44ac3"
+    },
+    {
+      "bytes": 333,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-split-gap-0pt.display.json",
+      "sha256": "09f7d3042d18415cee4c82bb989f40268bfaebd62a858f25dfeb9b315e035505"
+    },
+    {
+      "bytes": 333,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-split-gap-1em.display.json",
+      "sha256": "c758786689b1290214fd4e9938923e245d137d83c74f5b24c083b4d3a54651e1"
+    },
+    {
+      "bytes": 333,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-split-gap-1pt.display.json",
+      "sha256": "a2052973aade79f9f733db01cf5b75ca65a78c237fe6bc9c4e4ff4ba68a9257f"
+    },
+    {
+      "bytes": 345,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-extreme.display.json",
+      "sha256": "07855b985e7eac4768d09dbaedd801afbb518cf04282a06e86d1fab64b4d3b82"
+    },
+    {
+      "bytes": 345,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-extreme.inline.json",
+      "sha256": "07855b985e7eac4768d09dbaedd801afbb518cf04282a06e86d1fab64b4d3b82"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-nested.display.json",
+      "sha256": "77dad3aecd91e2e468e32af15e25e45739da3cc82ec30a12389f1e65e199be46"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-nested.inline.json",
+      "sha256": "77dad3aecd91e2e468e32af15e25e45739da3cc82ec30a12389f1e65e199be46"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-script.display.json",
+      "sha256": "88b1709b92695c28d6a7b708374183faeb7596856c0dca8e4d4c450f71a1e08b"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-script.inline.json",
+      "sha256": "88b1709b92695c28d6a7b708374183faeb7596856c0dca8e4d4c450f71a1e08b"
+    },
+    {
+      "bytes": 345,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-siblings.display.json",
+      "sha256": "ba9678bc8957a657e8a29d3bc73e668e0fe8171bdad446428d6275adaa5bf8ad"
+    },
+    {
+      "bytes": 345,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/a17-underlinesegment-siblings.inline.json",
+      "sha256": "ba9678bc8957a657e8a29d3bc73e668e0fe8171bdad446428d6275adaa5bf8ad"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-empty.display.json",
+      "sha256": "46d5ffefb78556a0548f8d31774e6d201901f79a4461f704c5c1ae2e1c822834"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-empty.inline.json",
+      "sha256": "46d5ffefb78556a0548f8d31774e6d201901f79a4461f704c5c1ae2e1c822834"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-fraction.display.json",
+      "sha256": "a6ad2ff27ac436d233870ff8159ac009b920522a05c1a3eccd7d4748d0062953"
+    },
+    {
+      "bytes": 343,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-fraction.inline.json",
+      "sha256": "a6ad2ff27ac436d233870ff8159ac009b920522a05c1a3eccd7d4748d0062953"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-long.display.json",
+      "sha256": "f12d7523388bc667f0f224d0de55b41cee531cfce4c7d942011c926fda40add5"
+    },
+    {
+      "bytes": 339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-long.inline.json",
+      "sha256": "f12d7523388bc667f0f224d0de55b41cee531cfce4c7d942011c926fda40add5"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-short.display.json",
+      "sha256": "04a37dbe50224afc0d59af921cc0ebcd8fdebe3c4a485d6868ff2f98adf026d8"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-overlinesegment-short.inline.json",
+      "sha256": "04a37dbe50224afc0d59af921cc0ebcd8fdebe3c4a485d6868ff2f98adf026d8"
+    },
+    {
+      "bytes": 341,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-empty.display.json",
+      "sha256": "88e95c01efaa67d1b3e64704c1b03d161bab865122287ae323dfcade8061151d"
+    },
+    {
+      "bytes": 341,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-empty.inline.json",
+      "sha256": "88e95c01efaa67d1b3e64704c1b03d161bab865122287ae323dfcade8061151d"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-fraction.display.json",
+      "sha256": "91f13f5f1317c0a0d7b90e61296eb981caf478b170463faa77a5ef2ec940c776"
+    },
+    {
+      "bytes": 344,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-fraction.inline.json",
+      "sha256": "91f13f5f1317c0a0d7b90e61296eb981caf478b170463faa77a5ef2ec940c776"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-long.display.json",
+      "sha256": "d0a9fcf757708db72c920ca06d2889c633ecf159c04a9aa85edf6385b291895e"
+    },
+    {
+      "bytes": 340,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-long.inline.json",
+      "sha256": "d0a9fcf757708db72c920ca06d2889c633ecf159c04a9aa85edf6385b291895e"
+    },
+    {
+      "bytes": 341,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-short.display.json",
+      "sha256": "3c5bcdb64639616e2ad446db9966fd0d131050621031b51e66e82e3598a807f6"
+    },
+    {
+      "bytes": 341,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/LegacyCore/k1-underlinesegment-short.inline.json",
+      "sha256": "3c5bcdb64639616e2ad446db9966fd0d131050621031b51e66e82e3598a807f6"
+    },
+    {
+      "bytes": 474,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignatstar-gap--1pt.display.json",
+      "sha256": "1e763b1630e43a82196fb3ab3ae7dac34f3899410fa4e751465b1b9fb1154fb9"
+    },
+    {
+      "bytes": 472,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignatstar-gap-0pt.display.json",
+      "sha256": "2a038057a758e189b79dfaea1f7e646a0a44e26595cb5790136a5134d0be13e1"
+    },
+    {
+      "bytes": 472,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignatstar-gap-1em.display.json",
+      "sha256": "e53d748d8e25e1cb160956c8ae7b29902f17e4d9d71430b3678ea11d31bfe650"
+    },
+    {
+      "bytes": 472,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignatstar-gap-1pt.display.json",
+      "sha256": "2bf096dacf9940f99cdbbae0427efd580a3651bfcf3a6c1955c07d71f122291d"
+    },
+    {
+      "bytes": 465,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignstar-gap--1pt.display.json",
+      "sha256": "87568eaf1cea7e7e2f5742b623cd179235c4dd49d9554b0815f3afe4bd0970db"
+    },
+    {
+      "bytes": 463,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignstar-gap-0pt.display.json",
+      "sha256": "279540d9afe4f9a0f8a2cae1936b02f49d70ed433c73a987fb69dfc26cedb1bd"
+    },
+    {
+      "bytes": 463,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignstar-gap-1em.display.json",
+      "sha256": "41d9bc56712d10d2553c93baaae5dd1e4a8f357ec966ef75a59998241878f56a"
+    },
+    {
+      "bytes": 463,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-alignstar-gap-1pt.display.json",
+      "sha256": "bafd9bd96df28e7ff6173975f232e0586d9ba21e364e4bc7d1f558a8fb06c337"
+    },
+    {
+      "bytes": 466,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-gatherstar-gap--1pt.display.json",
+      "sha256": "cdac7a815e4605d92049236caa7bbf0160868046951485cf99dc209ef9fe35d9"
+    },
+    {
+      "bytes": 464,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-gatherstar-gap-0pt.display.json",
+      "sha256": "f0e8321e18ffd421b7d3066c0bfb568ac868b75264eaa5411fe2a61f55ccae1d"
+    },
+    {
+      "bytes": 464,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-gatherstar-gap-1em.display.json",
+      "sha256": "b13af94d009f0e35d288de7044c1c1c432a1531c4ac2ea7c32a3deadf9ebd0fa"
+    },
+    {
+      "bytes": 464,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-gatherstar-gap-1pt.display.json",
+      "sha256": "323553887f9bbd49c93d0b292fe4ccc395f662c43e7a8dcf419b5128f7743657"
+    },
+    {
+      "bytes": 698,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-extreme.display.json",
+      "sha256": "9b4ebe40972ce4e1a633a04bd9e000b55c3109b902bdc16293bc5898895d527f"
+    },
+    {
+      "bytes": 697,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-extreme.inline.json",
+      "sha256": "4d02897928ce635bb7aba1f89f870743c56c420fa9c895a2e4fd2be1b30610fe"
+    },
+    {
+      "bytes": 463,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-nested.display.json",
+      "sha256": "7492b54bff4e8cd26e9c1f5bbd116b39ac8ad457e3ea8f0eeeba1e7537ebf6fc"
+    },
+    {
+      "bytes": 462,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-nested.inline.json",
+      "sha256": "31282dc01b1861cea0257ba28b27cdeb363f64885831b648fde7a1b12c88b07f"
+    },
+    {
+      "bytes": 449,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-script.display.json",
+      "sha256": "422df8937a55feabb773b4929dd44485365a7374480e7c2c65fb7a73945d9331"
+    },
+    {
+      "bytes": 448,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-script.inline.json",
+      "sha256": "168fba5f0decf23fba6c87b184a421157ac8b54584e528ae34e5a89a6126cf6a"
+    },
+    {
+      "bytes": 1096,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-siblings.display.json",
+      "sha256": "020d0d5ce176dd8efc60a083534c2550501c4dc5b8e72a7c12660c9c4dfb024e"
+    },
+    {
+      "bytes": 1095,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-overlinesegment-siblings.inline.json",
+      "sha256": "6311a4fbf40961db9a57c10553895486b70fdd7b4d4dfb0c031ec7e09270e7a9"
+    },
+    {
+      "bytes": 459,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-split-gap--1pt.display.json",
+      "sha256": "404e0ad54652de0abddd5b0156fb179f57e2288f926cf3d080341749703c1c86"
+    },
+    {
+      "bytes": 457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-split-gap-0pt.display.json",
+      "sha256": "a9a8fc3ccc8e9fbe32aa8e0f4849698d2f853941598d2b7212afa2859530f566"
+    },
+    {
+      "bytes": 457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-split-gap-1em.display.json",
+      "sha256": "98a94c1e63f72144e6d2d10e4a53e57502c8fbc187e9fa299a7baa7e9fbfe2f0"
+    },
+    {
+      "bytes": 457,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-split-gap-1pt.display.json",
+      "sha256": "eb6bb234a82f6db30a935b107f6597ec557d6b51106a85e0ae916244d44b44f4"
+    },
+    {
+      "bytes": 700,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-extreme.display.json",
+      "sha256": "0e3025ec7631e43c16a1799211ad0f5ee53a16761e8a9808c7879505198dd043"
+    },
+    {
+      "bytes": 699,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-extreme.inline.json",
+      "sha256": "1bcc3b2d0576e48c6c387d0cacd4d7f9284e0eaf071a6d6c227c727baa503304"
+    },
+    {
+      "bytes": 466,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-nested.display.json",
+      "sha256": "c24bca32db830ad1d926bcd7efe1ed5e638862ddf1fcf79a658ab71ddfa8c9ae"
+    },
+    {
+      "bytes": 465,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-nested.inline.json",
+      "sha256": "0849dd2535e1daeb89f042431308777e1cb9eed43051bf8bfb62171ec79cf9bb"
+    },
+    {
+      "bytes": 451,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-script.display.json",
+      "sha256": "1956daeb5f7ac9adbe4d30252c080587678ce54ca9bd4c86a75e58adb92ffb98"
+    },
+    {
+      "bytes": 450,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-script.inline.json",
+      "sha256": "698c9c164dfd1f85d3560f14cbbf25a92eaa02fb359898a383b246fde2a9b18a"
+    },
+    {
+      "bytes": 1129,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-siblings.display.json",
+      "sha256": "22f256d79896037c15b6ee6c44aea308d3a9fd2e335dd2bbcfdcb3a0c0630449"
+    },
+    {
+      "bytes": 1128,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/a17-underlinesegment-siblings.inline.json",
+      "sha256": "be2a8b981d4efdf5f3a451503d96ff39649ea380a2c62c24daa3f38ea8a93899"
+    },
+    {
+      "bytes": 440,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-empty.display.json",
+      "sha256": "6792573105b24c1749a18e6d5925fa0d8c5340baccc6f9e039db4706c65ba7e6"
+    },
+    {
+      "bytes": 439,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-empty.inline.json",
+      "sha256": "9e16330fa50d56e24ec251d626b53248007bdd7b906ddb32ff15379bdb735c6b"
+    },
+    {
+      "bytes": 459,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-fraction.display.json",
+      "sha256": "6cc25e34cb8f690228ba3dafdc255d6f87660738f523d7065bd034c556620ff1"
+    },
+    {
+      "bytes": 458,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-fraction.inline.json",
+      "sha256": "049bd1ed1d353afdcfc3d1168c7e827bf5a07b8e222ff5155d064a61c126eacc"
+    },
+    {
+      "bytes": 450,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-long.display.json",
+      "sha256": "f58a7a439d7274e73f5c583399ed9be34f4156e8009422d65ffc71510ef33a25"
+    },
+    {
+      "bytes": 449,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-long.inline.json",
+      "sha256": "b4d4acd04362afa5b981edec7148c709b9a486560fd2847d248038edddd98fb1"
+    },
+    {
+      "bytes": 441,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-short.display.json",
+      "sha256": "e7c0c499a6a523d79e11482db51e7ea88623545c6de3df722819ac903f13f8cf"
+    },
+    {
+      "bytes": 440,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-overlinesegment-short.inline.json",
+      "sha256": "7c6e63b58a8aaf461373667fefb70b6a956b27b971339b536bba8cdda1f71c2d"
+    },
+    {
+      "bytes": 442,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-empty.display.json",
+      "sha256": "3f02e126bffc76c9f8793fd0512e751e06a1c736d90a5a32b1149516a5d937b3"
+    },
+    {
+      "bytes": 441,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-empty.inline.json",
+      "sha256": "ab8935b7ecf7763229afdf49c25507ca3426257e1c350148f8992af44aba00c4"
+    },
+    {
+      "bytes": 461,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-fraction.display.json",
+      "sha256": "d18770362e1ac0f32e3f3c9a5d40a02e92757868d23e4e2b62bad344062c4bc2"
+    },
+    {
+      "bytes": 460,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-fraction.inline.json",
+      "sha256": "d41383306a2fa82a3e7c428696f0ec927b4c47677f69d06bdcae821ba08b2109"
+    },
+    {
+      "bytes": 452,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-long.display.json",
+      "sha256": "36efafd94fdef8a625d044b5b40ba364c75b9e45cf9b741697b74af5b9751f9c"
+    },
+    {
+      "bytes": 451,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-long.inline.json",
+      "sha256": "da63dd8a2c598004feaa55d1278932ba751493ea708d9b3c3c2ff22d90066fd2"
+    },
+    {
+      "bytes": 443,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-short.display.json",
+      "sha256": "d4a383480d9f6f920f8414a7c68c92e938ad68bd2f1c66c1295a5d8dd3bc05e2"
+    },
+    {
+      "bytes": 442,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Requests/k1-underlinesegment-short.inline.json",
+      "sha256": "2cb64ad25dc14d43971913543cc193b5db269d7d4bb4d2349c56a7d67d8629d0"
+    },
+    {
+      "bytes": 82213,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignatstar-gap--1pt.display.json",
+      "sha256": "e4644af7e835512a019fd041c610e7c8fd9f83fbda23f44d7459d2dc68f17664"
+    },
+    {
+      "bytes": 82034,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignatstar-gap-0pt.display.json",
+      "sha256": "7a0dfad4175f4cb225ed5626e90c54ebb289c06c870d483563544957620caf20"
+    },
+    {
+      "bytes": 82034,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignatstar-gap-1em.display.json",
+      "sha256": "b2b359c55dbc62d7a634d275be1e05d152bf09193c26367ed069ecd389890174"
+    },
+    {
+      "bytes": 82060,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignatstar-gap-1pt.display.json",
+      "sha256": "51b7ae0cd650359dcf7b27fe9b59352238d056dbfcd75165465b292da66dd7a9"
+    },
+    {
+      "bytes": 80706,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignstar-gap--1pt.display.json",
+      "sha256": "f19c61a4256b242f761e0d3cbc1d711d821c45474083fe505fd99ef91bc6b7e8"
+    },
+    {
+      "bytes": 80534,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignstar-gap-0pt.display.json",
+      "sha256": "f4ed0c6dcc10121acc908a93de96f72bc7941cb0c977e8f16c7df7b07b197a94"
+    },
+    {
+      "bytes": 80534,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignstar-gap-1em.display.json",
+      "sha256": "187ed61c98ad6bbb493597c0c813dd5d6a6ae230d7072fc5161f17312c44c16d"
+    },
+    {
+      "bytes": 80560,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-alignstar-gap-1pt.display.json",
+      "sha256": "5a5a1c791b1c6639e905d179e4648c98ebf746136eeb5e1f88440c305fdd25ec"
+    },
+    {
+      "bytes": 72469,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-gatherstar-gap--1pt.display.json",
+      "sha256": "314f554ea02b7dda9065ea89958dfaf5471413fc75b29a1ba57a368f7696a497"
+    },
+    {
+      "bytes": 72339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-gatherstar-gap-0pt.display.json",
+      "sha256": "f6ae043104ade23cf1d7a847dfd6a784fc1af9201456480147b801c1f3ed87b5"
+    },
+    {
+      "bytes": 72339,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-gatherstar-gap-1em.display.json",
+      "sha256": "fb4145af4df11d45e90f4f0cec999cf4bb23c651f91a5b57ec013dd3b33e4586"
+    },
+    {
+      "bytes": 72365,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-gatherstar-gap-1pt.display.json",
+      "sha256": "119fdb00912a47330bf2a43880199bf8019f76e6deed54c68ebdffe3ec7dd881"
+    },
+    {
+      "bytes": 758992,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-extreme.display.json",
+      "sha256": "fa1f0e56c2943fc811f1f55e6410b4f8f3d912d0d8c41966c93dea96381a5c91"
+    },
+    {
+      "bytes": 758980,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-extreme.inline.json",
+      "sha256": "ed719df14920f1c7ec227a558e9c6368d95d905018f66b561baa19defbf1e80e"
+    },
+    {
+      "bytes": 65781,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-nested.display.json",
+      "sha256": "fd7f43db7a2388a92856396a1117c4cb04105b26b8a7a49dce5060e37b094695"
+    },
+    {
+      "bytes": 65769,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-nested.inline.json",
+      "sha256": "5536856611d3414f3ce46d373f852e2c672d640a207aab0289b401afe7b9c008"
+    },
+    {
+      "bytes": 67455,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-script.display.json",
+      "sha256": "31f060f8d72489193121145a26d4ddbb017e9143b8a94c1047fce66458d868e0"
+    },
+    {
+      "bytes": 67443,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-script.inline.json",
+      "sha256": "938aae4e85784a0d45368e70c57ebde6bcad84f8a357d7082dfb9423719dd945"
+    },
+    {
+      "bytes": 440892,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-siblings.display.json",
+      "sha256": "5cdd048b51e4de81db5cab806309bddcf34ef5e10414f5344355a05df3a03e97"
+    },
+    {
+      "bytes": 440880,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-overlinesegment-siblings.inline.json",
+      "sha256": "ade93406b34665c693284c4a898f758f7add2b2b009d94386ab6c18a2235dcdd"
+    },
+    {
+      "bytes": 80052,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-split-gap--1pt.display.json",
+      "sha256": "ff634c1da9b61d91070007b66ee9b4d64c9395c223b059f44e01dec1980a5b92"
+    },
+    {
+      "bytes": 79880,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-split-gap-0pt.display.json",
+      "sha256": "6eb418552285409a28fa737a9910eebd675606d1f563a3e43e12536ea1de7e68"
+    },
+    {
+      "bytes": 79880,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-split-gap-1em.display.json",
+      "sha256": "7805b75384cb456f62657f631db008045cb7ae1cf18b629bd9400c9f1f4236ae"
+    },
+    {
+      "bytes": 79906,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-split-gap-1pt.display.json",
+      "sha256": "e918c73ae5f24522c3561dd58cfd1d2ff5e9f93ca3e93becbf42e6270a33942a"
+    },
+    {
+      "bytes": 762403,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-extreme.display.json",
+      "sha256": "ff84090eba72b27583cc9d11da4ed9e52598599953931acbaa26d5aca1971110"
+    },
+    {
+      "bytes": 762391,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-extreme.inline.json",
+      "sha256": "2c0f3c0f9819d7b9afa4ddbb34babf7703da96039b51f4cb9b89610e20066820"
+    },
+    {
+      "bytes": 68013,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-nested.display.json",
+      "sha256": "063b3ce5f0971401e53f22ed65dcd9b60357aceefe3b33a004c8d7760c12d769"
+    },
+    {
+      "bytes": 68001,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-nested.inline.json",
+      "sha256": "2aa5f15be4c7883875cbcbd5792697e6655d87b12d799c1075a196c500a80781"
+    },
+    {
+      "bytes": 69528,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-script.display.json",
+      "sha256": "dd2bca0297c44c18b65297ef93b5a6cc4651e28ad8d2eec57420f6b48f41a4a2"
+    },
+    {
+      "bytes": 69516,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-script.inline.json",
+      "sha256": "39b625b179c6df6f4e2e8e4e139b29778344a4e03c99ace9b7edce56174ddd97"
+    },
+    {
+      "bytes": 474090,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-siblings.display.json",
+      "sha256": "5ce3339b1838d0f81abec954416df0589d44a2e53de8d61d09f4053f3428ff75"
+    },
+    {
+      "bytes": 474078,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/a17-underlinesegment-siblings.inline.json",
+      "sha256": "6a9eb008efc9435e1bb0362bd31ab5a5fc19b5f47e4c734854cd9d1bcb5abd84"
+    },
+    {
+      "bytes": 28100,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-empty.display.json",
+      "sha256": "c60efbb90871a9036ebc43a248eabe6fa609996533a7828258911865887e1e8e"
+    },
+    {
+      "bytes": 28093,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-empty.inline.json",
+      "sha256": "60a1de2a9746c2c5d63c4e5ae409fca923f36db80c8ea971ec448959b0336e6a"
+    },
+    {
+      "bytes": 37612,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-fraction.display.json",
+      "sha256": "94f217fe42658cf22210d9ba034440fae91cadc4e07879b3e2045e4e7b01ab86"
+    },
+    {
+      "bytes": 37601,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-fraction.inline.json",
+      "sha256": "28fbfcdf342ddcecadc82c7ef41e1a22139091a43776936401f68f77c9cd85d1"
+    },
+    {
+      "bytes": 44291,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-long.display.json",
+      "sha256": "1095897529d533d010b8ac9501b524f97870daed4ee02d0782024fa7f9e0ef16"
+    },
+    {
+      "bytes": 44284,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-long.inline.json",
+      "sha256": "a53b9eb806753730a8a8e2b6a7b7037abab9046f5fd334e6f722088ca12e76c5"
+    },
+    {
+      "bytes": 55438,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-short.display.json",
+      "sha256": "4b863d7d33e673f997d73587530032ea2d17ea704cfbe05430207e94b202b61a"
+    },
+    {
+      "bytes": 55426,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-overlinesegment-short.inline.json",
+      "sha256": "0cb5947584a280211dc3159fe45f159a3258ee69d92333fe318becc3c8b900e6"
+    },
+    {
+      "bytes": 28727,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-empty.display.json",
+      "sha256": "e28e26f539c53bb9dfb9c28a827ba77ab95e1f928f0547c41e7dd91757269e84"
+    },
+    {
+      "bytes": 28720,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-empty.inline.json",
+      "sha256": "56005c9a34efa726ef878e123b08ed2711e9da8a3ba1d333a72bb324a3df9731"
+    },
+    {
+      "bytes": 38788,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-fraction.display.json",
+      "sha256": "df62286abbe4cb00529002df9a619ceba0b3f7a4e98463652fada724f965e696"
+    },
+    {
+      "bytes": 38516,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-fraction.inline.json",
+      "sha256": "e7b99ec50a587309600d83e3390bd7b470255fd32d4a60bf3340e5d887ed1f1b"
+    },
+    {
+      "bytes": 45067,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-long.display.json",
+      "sha256": "5ffdf8337cada5fcd7d0cff1e66ba15af9008e7a13e2da774c7a9541d36b6e6d"
+    },
+    {
+      "bytes": 45060,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-long.inline.json",
+      "sha256": "75935732084f65581f437462083a44b222af9d75b39d6a410bc3d9e065a582a4"
+    },
+    {
+      "bytes": 56409,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-short.display.json",
+      "sha256": "a122ae3f0a5d0c903c843b0d0b276947eaf0457be9494aebbffb5230d831c6fc"
+    },
+    {
+      "bytes": 56397,
+      "path": "Research/MathML/M12/Evidence/Local/Original48-read02/Rows/k1-underlinesegment-short.inline.json",
+      "sha256": "df0a785a6faf8a80b8bd3f0fe4112ca7ba3e6beb07d413d63ebb4e7a43c5c66a"
+    }
+  ],
+  "scope": "Historical test inputs only; no new execution, browser result or admission.",
+  "uncompressedTarBytes": 9410560
+}

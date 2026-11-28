@@ -1,0 +1,4 @@
+Command: swift package --disable-sandbox describe
+Exit: 1
+error: Source files for target RhoeMathTeX should be located under Sources/RhoeMathTeX.
+The imported donor argument-boundary tests were staged before the production modules.

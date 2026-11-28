@@ -9,7 +9,12 @@ let package = Package(
         .library(name: "RhoeMathModel", targets: ["RhoeMathModel"]),
         .library(name: "RhoeMathNotation", targets: ["RhoeMathNotation"]),
         .library(name: "RhoeMathCatalog", targets: ["RhoeMathCatalog"]),
-        .library(name: "RhoeMath", targets: ["RhoeMath"])
+        .library(name: "RhoeMath", targets: ["RhoeMath"]),
+        .library(name: "RhoeMathTeX", targets: ["RhoeMathTeX"]),
+        .library(name: "RhoeMathMathML", targets: ["RhoeMathMathML"]),
+        .library(name: "SwiftMathTeX", targets: ["RhoeMathTeX"]),
+        .library(name: "SwiftMathMathML", targets: ["RhoeMathMathML"]),
+        .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git",
@@ -26,6 +31,11 @@ let package = Package(
         .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
         .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "RhoeMath", dependencies: ["RhoeMathModel"]),
+        .target(name: "RhoeMathTeX", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
+        .target(name: "RhoeMathMathML", dependencies: ["RhoeMathModel", "RhoeMathCatalog"]),
+        .target(name: "SwiftMathStructural", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
+        .testTarget(name: "RhoeMathMathMLTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
+        .testTarget(name: "RhoeMathTeXTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathNotationTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
         .testTarget(name: "RhoeMathFoundationContractTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathContractTests"),
         .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathOpenTypeSharedTests"),

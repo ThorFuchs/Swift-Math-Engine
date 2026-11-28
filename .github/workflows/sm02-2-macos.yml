@@ -1,0 +1,23 @@
+name: SM02.2 structural macOS
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Qualify
+        shell: bash
+        run: bash Scripts/SM02.2/qualify.sh
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm02-2-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm02-2-evidence
+          if-no-files-found: error
+          retention-days: 90

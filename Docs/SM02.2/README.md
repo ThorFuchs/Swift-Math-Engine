@@ -1,0 +1,9 @@
+# SM02.2 structural migration — qualification in progress
+
+This branch starts at SM02.1 merge `a0fc4882d5b866b83f9884cc4d637986a5a5fcec`. The 37 TeX and six MathML production files are copied from donor commit `591a1745c4243d28b460c33d2fa47d94f05fbd51`, tree `b3dfe605a0668d522fbda513040958b39028c9ce`, without source edits. `ImportedFiles.json` records Git modes, blobs, lengths and SHA-256 hashes for byte-identical imports, including original fixture inputs, scripts and imported tests. Run `python3 Scripts/SM02.2/verify_imports.py` from a clean checkout.
+
+The compressed fixture carrier is in `Tests/Fixtures/RC1`: 38 files, 8,236,050 bytes. It was acquired read-only through the authenticated GitHub user `ThorFuchs` from the sealed donor Git tree. These files are not package resources. `Scripts/SM02.2/restore.py` invokes the original restoration scripts in an owned root in the required order, checks all 281 original identities and the two-record index, repeats each restoration, and tests conflicting-byte refusal. Local restoration stopped at the original scripts' free-space floor. Hosted restoration is required before fixture-dependent tests are admitted.
+
+`TestFileDisposition.tsv` carries forward all SM02.1 source dispositions and identifies currently imported tests. It is not a hosted execution receipt. Unimported tests remain pending, including files requiring FixtureKit, physical layout or unresolved reader closure. W25's seed input is the exact tracked donor file; its original test is a record-only experiment, not an independent reference oracle. See `TRANSFORMATIONS.md` for the Linux test-only digest provider adaptation.
+
+Hosted qualification, final test membership and independent structural consumer evidence are incomplete. The draft is not an admission or a request to merge. SM03 remains the complete independent equivalence gate.
