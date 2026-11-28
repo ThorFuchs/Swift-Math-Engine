@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+workspace="${GITHUB_WORKSPACE:?}"
 out="${RUNNER_TEMP:?}/sm02-2-evidence"
 root="${RUNNER_TEMP:?}/sm02-2-input-root"
 mkdir -p "$out"
@@ -17,6 +18,7 @@ stage() {
  printf 'runner_os=%s\nimage_os=%s\nimage_version=%s\n' "${RUNNER_OS:-unknown}" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
  uname -a
  swift --version
+ python3 --version
  if command -v xcodebuild >/dev/null 2>&1; then xcodebuild -version; xcrun --show-sdk-version; fi
 } > "$out/environment.log" 2>&1
 cp Package.resolved "$out/Package.resolved.before"
@@ -31,6 +33,34 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  export RHOE_B25_SEEDS="$PWD/Launch/W25/proposals/STRUCTURAL_SEEDS.json"
  export RHOE_B25_EVIDENCE_ROOT="$out/w25-output"
  stage test swift test --jobs 2
+ client="${RUNNER_TEMP}/sm02-2-client"
+ clientbuild="${RUNNER_TEMP}/sm02-2-client-build"
+ mkdir -p "$client/Sources/StructuralConsumer"
+ cat > "$client/Package.swift" <<CLIENT
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "StructuralConsumer", platforms: [.macOS("27.0")], dependencies: [
+ .package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", revision: "${GITHUB_SHA}")
+], targets: [.executableTarget(name: "StructuralConsumer", dependencies: [
+ .product(name: "SwiftMathStructural", package: "Swift-Math-Engine"),
+ .product(name: "RhoeMathModel", package: "Swift-Math-Engine"),
+ .product(name: "RhoeMathCatalog", package: "Swift-Math-Engine"),
+ .product(name: "RhoeMathMathML", package: "Swift-Math-Engine")
+])])
+CLIENT
+ cp "$workspace/Scripts/SM02.2/StructuralClient/main.swift" "$client/Sources/StructuralConsumer/main.swift"
+ cp "$client/Package.swift" "$out/client-Package.swift"
+ cp "$client/Sources/StructuralConsumer/main.swift" "$out/client-main.swift"
+ cd "$client" || exit 1
+ stage client-build swift build --verbose --jobs 2 --scratch-path "$clientbuild"
+ if [ -f Package.resolved ]; then cp Package.resolved "$out/client-Package.resolved"; fi
+ stage client-graph swift package --scratch-path "$clientbuild" show-dependencies --format json
+ stage client-checkout git -C "$clientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
+ stage client-run swift run --jobs 2 --scratch-path "$clientbuild" --force-resolved-versions StructuralConsumer
+ binary="$clientbuild/$(swift build --scratch-path "$clientbuild" --show-bin-path | sed "s|^$clientbuild/||")/StructuralConsumer"
+ if [ "$RUNNER_OS" = macOS ]; then stage client-linkage otool -L "$binary"; else stage client-linkage ldd "$binary"; fi
+ cd "$workspace" || exit 1
+ stage client-verify python3 Scripts/SM02.2/verify_client.py "$out" "$GITHUB_SHA"
 fi
 cp Package.resolved "$out/Package.resolved.after"
 stage source-after git status --porcelain --untracked-files=all
