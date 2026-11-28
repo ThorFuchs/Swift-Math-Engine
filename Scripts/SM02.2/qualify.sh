@@ -29,6 +29,8 @@ stage xml-diagnostic swift Scripts/SM02.2/xml-diagnostic.swift
 stage restore python3 Scripts/SM02.2/restore.py --root "$root" --evidence "$out/restore-details"
 if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage graph swift package show-dependencies --format json
+ stage dump swift package dump-package
+ stage target-closure python3 Scripts/SM02.2/validate_graph.py "$out/dump.log"
  stage build swift build --jobs 2
  stage discover swift test --jobs 2 list
  mkdir -p "$out/w25-output" "$out/m12-output" "$out/m13-output" "$out/m25-output" "$out/m26-output" "$out/lexer-audit" "$out/macro-audit" "$out/macro-public" "$out/macro-presentation"

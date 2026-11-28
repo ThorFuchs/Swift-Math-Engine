@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Independently reconcile exact-revision Linux and macOS structural receipts."""
-import hashlib,json,pathlib,re,sys
+import hashlib,json,pathlib,re,subprocess,sys
 if len(sys.argv)!=5: raise SystemExit('usage: join.py LINUX_DIR MACOS_DIR COMMIT TREE')
 linux,mac,commit,tree=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),sys.argv[3],sys.argv[4]
 assert linux.resolve()!=mac.resolve() and re.fullmatch('[0-9a-f]{40}',commit) and re.fullmatch('[0-9a-f]{40}',tree)
 repo=pathlib.Path(__file__).resolve().parents[2]
 worker='RhoeMathTeXTests.MacroPilotWorkerTests/testCrashIsolatedMacroPilotWorker'
-required={'source-before','imports','transformations','xml-diagnostic','restore','graph','build','discover','test','membership','client-build','client-graph','client-checkout','client-run','client-linkage','client-verify','source-after'}
+required={'source-before','imports','transformations','xml-diagnostic','restore','graph','dump','target-closure','build','discover','test','membership','client-build','client-graph','client-checkout','client-run','client-linkage','client-verify','source-after'}
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def verify(root,platform):
  index=root/'SHA256SUMS'; hashes={}
@@ -27,7 +27,9 @@ def verify(root,platform):
  for group in ('admission','additional','mathml','k201','o301'):
   for stage in ('first','repeat'):assert (root/'restore-details'/f'{group}-{stage}.exit').read_text().strip()=='0'
   assert (root/'restore-details'/f'{group}-conflict.exit').read_text().strip()!='0'
+ subprocess.run([sys.executable,str(repo/'Scripts/SM02.2/validate_graph.py'),str(root/'dump.log')],check=True,stdout=subprocess.DEVNULL)
  membership=json.loads((root/'membership.json').read_text()); assert membership['platform']==platform and not membership['failed']
+ plan=json.loads((repo/'Docs/SM02.2/TestPlan.json').read_text());assert membership['discovered']==plan[platform]
  assert membership['skipped']==([worker] if platform=='macos' else [])
  assert len(membership['discovered'])==len(membership['executed'])==len(set(membership['discovered'])) and membership['discovered']==membership['executed']
  assert sorted(membership['passed']+membership['skipped'])==membership['discovered']

@@ -10,6 +10,8 @@ for full in listed:
  assert name not in methods, ('ambiguous test method',name)
  methods[name]=full
 assert listed and len(listed)==len(set(listed))
+plan=json.loads(pathlib.Path('Docs/SM02.2/TestPlan.json').read_text())
+assert sorted(listed)==plan[platform], ('discovered membership differs from frozen plan', sorted(set(listed)-set(plan[platform])), sorted(set(plan[platform])-set(listed)))
 def find(word):
  return re.findall(r'Test Case [^\n]*?(test[A-Za-z0-9_]+)[^\n]* '+word,log)+re.findall(r'Test ([A-Za-z0-9_]+)\(\) '+word,log)
 raw={k:find(k) for k in ('started','passed','failed','skipped')}

@@ -500,7 +500,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/AdmittedNativeExecutionTests.swift",
       "donorSHA256": "7020cb1d0c4511a49c6acd27ba5df603c057aefd16f7955ea56040b8164b065c",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -517,7 +517,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/E18ProfileLibraryTests.swift",
       "donorSHA256": "b3e9d01f0fe578a83bdebe94843bc37148d287e1c20ca12bd195a5f3b973e509",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathFixtureKit",
@@ -548,7 +548,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/E21FractionAdmissionTests.swift",
       "donorSHA256": "5dd89f0a16c34805ff38e758841750af21fa406f301b3b846e0ba88f31b56ac5",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -572,7 +572,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/E25CurrentNativeBindingTests.swift",
       "donorSHA256": "7298c047cc332549a4632c9cdae56d205f1da136707b140bf03d144a0afcadbe",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -587,7 +587,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/FeatureConsumerCardTests.swift",
       "donorSHA256": "a3dbab41eab5f1c6780bce7fe7e1ae4dedb1800af61c0252beab7788657cc2be",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathFixtureKit",
@@ -610,7 +610,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/FixtureCatalogTests.swift",
       "donorSHA256": "2a57390a675ae32de628868db8756fb58498d042c52d99b9b0fda5e9da3b6ed5",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathFixtureKit",
@@ -623,7 +623,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/FixtureLibraryTests.swift",
       "donorSHA256": "3a92b0460760aaa4a6ca0f78ec77931ae096001cce2261478195b8c66dbc7253",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathFixtureKit",
@@ -637,7 +637,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/OpenTypeEmptyPaintEligibilityTests.swift",
       "donorSHA256": "f63dde88d40dfa1af7ad07f22c83434eab620e8ee9be772a1421bff4c1e1bcc7",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "RhoeMathCatalog",
         "RhoeMathFixtureKit",
@@ -653,7 +653,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/RC1StructuralBindingTests.swift",
       "donorSHA256": "4e35a19939d473a1b033774f9c69644a15348d042e21f8cbb30b3993a574aa4b",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -668,7 +668,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/W23PresentationPublicationTests.swift",
       "donorSHA256": "8af5146dcaa9f4db4ab72659a58429d2d268b7144e523b7d88b07bc7f8c3c88d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -698,7 +698,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
       "donorSHA256": "821089e0b4f540dca6b7aca76057d02cdc520b6f2e6e12510f6a57d4c6217db3",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathFixtureKit",
@@ -798,7 +798,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/W24CurrentContractTests.swift",
       "donorSHA256": "f01f0b7ad0f77c733420ebec10b00c9601f218a9062de58807467a62fa22d284",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -815,7 +815,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/W25PresentationPolicyTests.swift",
       "donorSHA256": "a0bd193042e3f4b1b5876c0e9491ddcb474d66584f3a194abe2157d2adcd5d64",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -832,7 +832,7 @@
       "path": "Tests/RhoeMathFixtureKitTests/W26PresentationPolicyTests.swift",
       "donorSHA256": "b11ffbb586dc3b325f8358c43d1ef7e0c6a1764ec53dee69ffac7d68ee74a0e6",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathMathML,RhoeMathLabResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathLabResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -2111,7 +2111,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E05SelectionTests.swift",
       "donorSHA256": "b028effb4baefc4fcd04f4ead0db188bf6cb7a5017c96d7f46c947c61b3a5e21",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2132,7 +2132,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E06ASCIIMetricTests.swift",
       "donorSHA256": "06740f941a13cbc0eb9e69e23cfb51811ab23aae462004135588a7f4127eeac7",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -2159,7 +2159,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E06ASCIISelectionTests.swift",
       "donorSHA256": "1aa5bb797110f2146ab8d3401bf0b6f1e0336f71632162e01f4b40997dc628d0",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2180,7 +2180,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E07GreekContextTests.swift",
       "donorSHA256": "01eb1ae66fd1a9eb0f83f5fd25ea6af9cf3d448ea69bd445a705ec44be788b27",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -2195,7 +2195,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E08SymbolContextTests.swift",
       "donorSHA256": "c4253773523866066b03e455d7b4790227ce0ec6bb8da120e0eeb7ff31b0e345",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -2210,7 +2210,7 @@
       "path": "Tests/RhoeMathIntegrationTests/E20EmptyFractionAuthenticationTests.swift",
       "donorSHA256": "7fd05f2a896c07a1b8b860f9883b4556a766a7a0c51b55d41e4f8c0bfd09aaeb",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2231,7 +2231,7 @@
       "path": "Tests/RhoeMathIntegrationTests/MacroDefinitionsCorpusTests.swift",
       "donorSHA256": "8a68e16c6ae983beca14800d10806d65c75bff115c88414bb46eb7be1e1f669f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2275,7 +2275,7 @@
       "path": "Tests/RhoeMathIntegrationTests/MacroDefinitionsV2CorpusTests.swift",
       "donorSHA256": "49c4144aaa8eb3ad38a496bf6cef6cce069f9ca975f8881103c562de6586f26c",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2319,7 +2319,7 @@
       "path": "Tests/RhoeMathIntegrationTests/MacroKaTeXNativeTests.swift",
       "donorSHA256": "b929c40ca74a29c5555a1c978ecd8ec1ba02525849fd0904a97110bc70d1e1be",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2499,7 +2499,7 @@
       "path": "Tests/RhoeMathIntegrationTests/NativeAdmissionTests.swift",
       "donorSHA256": "c2474f0baceb665f927f5f91f367fb64b056ead9535f8212ba0999d6fd722db6",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2520,7 +2520,7 @@
       "path": "Tests/RhoeMathIntegrationTests/OpenTypeStyledNativeTests.swift",
       "donorSHA256": "c22080ccc617d6e5c3deb51230bb2a45b9bb1bf7c4326437c7d10f0af612397a",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2628,7 +2628,7 @@
       "path": "Tests/RhoeMathIntegrationTests/RingCedillaResourceTests.swift",
       "donorSHA256": "0e51159efbfc501545090778bcd292fca99ac03260d52961d516d4fdd0a6b055",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -2645,7 +2645,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextAccentNativeTests.swift",
       "donorSHA256": "09985881d65064a54d44d33ed9261b96bb5ead5852ee9fc4d367b4467ae96499",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2674,7 +2674,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextAccentSourceTests.swift",
       "donorSHA256": "b91749cd9f755021be5620c65174f47a5606169a7b60d703553f9941fc366f84",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMath",
         "RhoeMathCatalog",
@@ -2690,7 +2690,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextCompilationFacadeTests.swift",
       "donorSHA256": "2d44f5599fab37fbcc9cc5aaf805a01383688eb0280aba2cc3fd25ef4828880e",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -2707,7 +2707,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextKaTeXNativeTests.swift",
       "donorSHA256": "ffa595d329c8f70e3832d925891ab472f9e925c372717c9412b7e6c07dfcef26",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2753,7 +2753,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextOpenTypeNativeTests.swift",
       "donorSHA256": "4f357bd6d26fd0fa6d07a635ff1b35a4fb31392b9e88e9b5789bfed924bc0519",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -2789,7 +2789,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextOpenTypeProjectionTests.swift",
       "donorSHA256": "8411f5b8d4024dbf3c1d756fcb256b82750c92fc6da99aace6a2d9a003e97c35",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathCatalog",
         "RhoeMathModel",
@@ -2804,7 +2804,7 @@
       "path": "Tests/RhoeMathIntegrationTests/TextUnicodeNativeTests.swift",
       "donorSHA256": "3b1ac510932fcd79f7b6f2292a4d7d764612c7b5c2caff54825530e9d192b97a",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathTeX,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathMathML,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -5150,7 +5150,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringDistanceUnderflowRegressionTests.swift",
       "donorSHA256": "8b16db79a45faad784c7eeb1d20e3c9fbf7a3de82b57668c67b7391eda24293d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5172,7 +5172,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringGeometryTests.swift",
       "donorSHA256": "802e3a2abf23d5bdcdd75f14199d3291aa3a145fe6af238cbcdb18a89d8d7829",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -5186,7 +5186,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringSourceLayoutTests.swift",
       "donorSHA256": "93e75ff2b454b2a4e70916b099905c28258ac5b466ded5fe733dbbecb43be791",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5203,7 +5203,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringStretchGeometryTests.swift",
       "donorSHA256": "0b7871e0a3697957eefbb6b460ecdffef7538c056dc2c5e48a1bcf0474195059",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -5216,7 +5216,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringStretchLayoutTests.swift",
       "donorSHA256": "bf92d35874f866ceba94e9dda7de32064bee371438771457373d98ed54bdb77d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -5234,7 +5234,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringTestSupport.swift",
       "donorSHA256": "01529cf09911fc70012bcd94829b0d1094c416211317243b4617dd5067bab1ec",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5272,7 +5272,7 @@
       "path": "Tests/RhoeMathLayoutTests/AuthoringTypedLayoutTests.swift",
       "donorSHA256": "6385ffcd9b7bc84fab740f8e459cb6e23a826bb20ec2edc5d90d34f6d2867b96",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -5289,7 +5289,7 @@
       "path": "Tests/RhoeMathLayoutTests/C04Support.swift",
       "donorSHA256": "f3a024202d0a8fc94f5633bf7a3cf86b4255021aa1880572ddda196261962606",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -5338,7 +5338,7 @@
       "path": "Tests/RhoeMathLayoutTests/C05Support.swift",
       "donorSHA256": "7beef75395a4eb683afc93bd1a5a35ace2110e0103aef0083d62b729a4023cf9",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -5378,7 +5378,7 @@
       "path": "Tests/RhoeMathLayoutTests/C06ManualCompositions.swift",
       "donorSHA256": "06dc6f08c51c90bcfddeafe15edaed452ac91d19a9f40cc578a832e538a2bb59",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathModel"
       ],
@@ -5389,7 +5389,7 @@
       "path": "Tests/RhoeMathLayoutTests/C06Support.swift",
       "donorSHA256": "d064a2a3db7b139bf132b8cfa7a57d49e4774ba49d0f14b836d187101223afd0",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5424,7 +5424,7 @@
       "path": "Tests/RhoeMathLayoutTests/ClasslessMiddlePolicyTests.swift",
       "donorSHA256": "7a08ac952ca88e127f73d0305cf65cfffa8b1ebc321dbf26e840dd2d6e8e6082",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5459,7 +5459,7 @@
       "path": "Tests/RhoeMathLayoutTests/CompatibilityDisplayEnvironmentTests.swift",
       "donorSHA256": "12e7d89de0c416376c482b7646d19389cdb12283d158e16e7303c73457788d28",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5476,7 +5476,7 @@
       "path": "Tests/RhoeMathLayoutTests/CompatibilityStretchSourceLayoutTests.swift",
       "donorSHA256": "5394a651b9ade2871fec54848ec661d92d27fff22b413db079dcacaadbe47d8f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5493,7 +5493,7 @@
       "path": "Tests/RhoeMathLayoutTests/DelimiterFenceRebuildTests.swift",
       "donorSHA256": "7c33cc68f762c0c137e3e98cdab8fd8c65aebc9905c35ce8381290ac7808bfa8",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -5511,7 +5511,7 @@
       "path": "Tests/RhoeMathLayoutTests/EmptyFractionInkBoundsTests.swift",
       "donorSHA256": "437487b323308468221b6220102a40239b10b5144756f776a755df064abc7094",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -5527,7 +5527,7 @@
       "path": "Tests/RhoeMathLayoutTests/EmptyFractionSourceTests.swift",
       "donorSHA256": "b3987043bf6fee264c8a08d4503b513613ef1895b61607fe399f5eb95965fddc",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -5545,7 +5545,7 @@
       "path": "Tests/RhoeMathLayoutTests/EndpointDashGeometryTests.swift",
       "donorSHA256": "9a3ef2c6c390aadec40b006944ad7847cbae08ec07035284308145165f24dbf7",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -5558,7 +5558,7 @@
       "path": "Tests/RhoeMathLayoutTests/FeatureDotlessTypedLayoutTests.swift",
       "donorSHA256": "a444d3859f8c2f374dd51726f911256e0ac20d6d4956813ddc2d4516cbb29767",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5574,7 +5574,7 @@
       "path": "Tests/RhoeMathLayoutTests/FeatureGeometryTests.swift",
       "donorSHA256": "98b236f5c73541d72a6b706bea1e4ac2adb6cf2109e0535fb4cf60c7ef619287",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -5587,7 +5587,7 @@
       "path": "Tests/RhoeMathLayoutTests/FeatureSelectionTests.swift",
       "donorSHA256": "58d726a25bac5786e9dbdc1e24671ea723f708e9343b490dfd14c6fde44901f3",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathCatalog",
         "RhoeMathFontData",
@@ -5601,7 +5601,7 @@
       "path": "Tests/RhoeMathLayoutTests/FeatureTypedLayoutTests.swift",
       "donorSHA256": "1fd92dc24928c0e52c8babecbf07e465288d39879a340d01671260ea19643682",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5617,7 +5617,7 @@
       "path": "Tests/RhoeMathLayoutTests/FontStyleFixedNotationTests.swift",
       "donorSHA256": "81255bd89fe5b8d978ca207d61dfa496f6be815cebbde6b70bafe9ba681a65e6",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5633,7 +5633,7 @@
       "path": "Tests/RhoeMathLayoutTests/FontStyleLayoutTests.swift",
       "donorSHA256": "2e5e063837c21ec9ecd3d61d7f29a927cc02c2c26cf5c882c7a3cfde9cede290",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -5685,7 +5685,7 @@
       "path": "Tests/RhoeMathLayoutTests/GreekLayoutTests.swift",
       "donorSHA256": "60259fb55c56d512fa39f00fd5aff7d8029fa12140dbb2e593199ee3f7146872",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -5706,7 +5706,7 @@
       "path": "Tests/RhoeMathLayoutTests/IndexedRootTests.swift",
       "donorSHA256": "63bed6350825e4ba20d9f90ae17d7d0af3be2873288605c860f753fa54ffbd8f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5724,7 +5724,7 @@
       "path": "Tests/RhoeMathLayoutTests/KaTeXLayoutTests.swift",
       "donorSHA256": "23ef32023d4d3106c4f59f4629ea201282dbfadd465549cf4b2ef33b1dc04594",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5741,7 +5741,7 @@
       "path": "Tests/RhoeMathLayoutTests/LiveSourceLayoutTests.swift",
       "donorSHA256": "5297e72499a55846027dc61d2e0bad73f1ce488b9dac95f61a1189efddb2c15f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -5796,7 +5796,7 @@
       "path": "Tests/RhoeMathLayoutTests/NegatedRelationGeometryTests.swift",
       "donorSHA256": "85c4eb5a322782c734e2855f8d2895dfd224e5600aebdd2780b0aba4679ba662",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "Testing"
@@ -5808,7 +5808,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeBraceLabelGeometryTests.swift",
       "donorSHA256": "31dbddbba55c228c0b6a5142c8427bad70e06559a5ec251d1dad1c7ab1248018",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -5821,7 +5821,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeCommonSpacingTests.swift",
       "donorSHA256": "97abf63c8937f68a20a35205114bd5e8d97df8e6891938e099df39f3cc2648c1",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -5835,7 +5835,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeDelimiterSourceTests.swift",
       "donorSHA256": "1959b84b2d32742fcd3e42fe117b57596487a8abdd266babdaf002e62d341475",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -5876,7 +5876,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeExplicitSpacingTests.swift",
       "donorSHA256": "a7899e6dd90b1b014a64d37c58f04b47fa52cf59582e0f3520268d6d906913de",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -5889,7 +5889,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeFractionGeometryTests.swift",
       "donorSHA256": "740e3d6f7a305a0d791f69eeecb7f82b5110ba749cf9f1cfc0981d880bce75aa",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -5904,7 +5904,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeLiveLayoutTests.swift",
       "donorSHA256": "c015e0c7f4ed1af0cbfbf93fd065ae74768fb4c16dc2959af3194615ee85cb10",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -5923,7 +5923,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeRadicalScaleRegressionTests.swift",
       "donorSHA256": "77ae980c3d256acc9580ca44f8ef0e2929547cf5604b75aeba5b27133f8025f4",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -5937,7 +5937,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeScriptGeometryTests.swift",
       "donorSHA256": "a5b64708b78e2b200c13df8e33c7795b0bf58bfa2532dcdc901b9490e03866c8",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "XCTest"
@@ -5949,7 +5949,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeStructuralGeometryTests.swift",
       "donorSHA256": "df5e4dcae0af916c7c30575f88c01b8fb0cac7b7aaabab6f515c1ad91d7be331",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -5963,7 +5963,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeTraversalSourceTests.swift",
       "donorSHA256": "b465d3aca442f2fd99b4c9759fb0d4b50b145b5f726af9cb754b4f95761bf364",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -5983,7 +5983,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW18LiveTests.swift",
       "donorSHA256": "a64c8b1f4f6553c4a9fcc16e4f41b477a47061dc2730c7b72c1d8762327da47a",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6024,7 +6024,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW23LiveTests.swift",
       "donorSHA256": "43a4cd60e1a10292919a581ddedd6fb4a77c73c5a8b9929fee20beb9a0d53e6c",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6066,7 +6066,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW24InventoryTests.swift",
       "donorSHA256": "320cc086174c118699c6a2a5d76815b4e1c72a4e473d3fb619240cef19d4f33f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathFontData",
@@ -6081,7 +6081,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25AccentPolicyTests.swift",
       "donorSHA256": "ff0ab38d4da0eceff1aaf6a5b98544bed0ab6653248186179573f71c02603dc5",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6095,7 +6095,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25BarlessFractionGeometryTests.swift",
       "donorSHA256": "41eff660a03be8136845c471717897a8d00e050f67a4da76e4e6a26f435a2f00",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6110,7 +6110,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlacementTests.swift",
       "donorSHA256": "bac84e094773ba99b5fe2ad678c5d8fc006b93363389f20f4c48057052ec8f61",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6125,7 +6125,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlannerTests.swift",
       "donorSHA256": "07a014b6eca9a2496939c60e71aaa35de092cf123312a2ef240888946bf35688",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6140,7 +6140,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25InspectionWireTests.swift",
       "donorSHA256": "9c8cd17de7189558370d375886cbe026c2f0dc4570ee8f8f06a589e1dec1745a",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathLayout",
@@ -6154,7 +6154,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25LineDecorationGeometryTests.swift",
       "donorSHA256": "dc25093bf3e56d7a3c737e29547ee0751e323d5b6e41f44e124937ec968716f3",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6169,7 +6169,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25LineSegmentGeometryTests.swift",
       "donorSHA256": "df84c1a07e2f1795e7af2403cdadb243e73f612657abee973b5f938075760961",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6182,7 +6182,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25SourceLengthTests.swift",
       "donorSHA256": "7756d57ed2adbc6b048d1967b963cdf3a62097bfd7a849aeb17d4d9f1a5cede2",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6197,7 +6197,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW25TableGeometryTests.swift",
       "donorSHA256": "fa308d1c542746d99bea455c1e57a5e0c074157629935756848de4fc25e94f58",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6210,7 +6210,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW26AccentPhysicalPolicyTests.swift",
       "donorSHA256": "6aa8e7d781dfebf4605be3b52d7d51d14786b258992b097f923b3e2cf4f68338",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6223,7 +6223,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW26HorizontalDecorationGeometryTests.swift",
       "donorSHA256": "43c870e31c8f795bc413cc53e05ed236a7556eaccea940549e8c3dabd7912d23",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6236,7 +6236,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW26TableFrameTests.swift",
       "donorSHA256": "de5524402fc0a2a2533b3b87e84132de8c2525e7434b5f355c913041cde777a6",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6249,7 +6249,7 @@
       "path": "Tests/RhoeMathLayoutTests/OpenTypeW26TableRuleGeometryTests.swift",
       "donorSHA256": "626ec39fc46a8a4e85a242e67cb9c1edcf29275cae80697148baff79f4c02f04",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "RhoeMathModel",
@@ -6262,7 +6262,7 @@
       "path": "Tests/RhoeMathLayoutTests/OperatorDelimiterLayoutTests.swift",
       "donorSHA256": "ae44b6e4bcd4c16387b009c6ce0a80e332854502ed8e7dbee3bd91808a6ca0a3",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "CryptoKit",
@@ -6287,7 +6287,7 @@
       "path": "Tests/RhoeMathLayoutTests/OrdinaryASCIITests.swift",
       "donorSHA256": "a34f051c5b82704ad0d93be49c01676bd75b104af6a61a8a725bb769835d978e",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -6307,7 +6307,7 @@
       "path": "Tests/RhoeMathLayoutTests/PreparedTransactionTests.swift",
       "donorSHA256": "604f625bfe1517be04d761c797436452e18408ecd675bb0e6e47646a127c7643",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -6325,7 +6325,7 @@
       "path": "Tests/RhoeMathLayoutTests/RefinedDotlessConvergenceTests.swift",
       "donorSHA256": "e1896b27135b8c6a7341a3e9fc8f5cad0438baa53dba7a18dcc7ec53da7ec972",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -6369,7 +6369,7 @@
       "path": "Tests/RhoeMathLayoutTests/RingCedillaGeometryTests.swift",
       "donorSHA256": "409ba0929cb0fe63832169df86f3c4ad9395be69582deb86ef76f488b5c9d7ff",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathLayout",
         "XCTest"
@@ -6381,7 +6381,7 @@
       "path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameConvergenceTests.swift",
       "donorSHA256": "e02cecebda5c2c7f4dedced0baff99ad0c786fc1642718ef97f178b0c95e4a62",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6408,7 +6408,7 @@
       "path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameCorrectionTests.swift",
       "donorSHA256": "556993c2083751a08c77c5c52dd61a6044a4f257c9e2902fbfbe5b69a2f9dda2",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6451,7 +6451,7 @@
       "path": "Tests/RhoeMathLayoutTests/SymbolGeometryTests.swift",
       "donorSHA256": "3e93d61279f270c8440d8d341927531c8b1bb6ec965087c08aa4b8ad3a1ba84b",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -6469,7 +6469,7 @@
       "path": "Tests/RhoeMathLayoutTests/SymbolLayoutTests.swift",
       "donorSHA256": "6e2e2457f969cc2de29ca429ccafcaa5572721ec3313a89e7e1152ab718acf9d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "CoreText",
         "Foundation",
@@ -6506,7 +6506,7 @@
       "path": "Tests/RhoeMathLayoutTests/SymbolLiveSourceTests.swift",
       "donorSHA256": "da96de901eed3ef10bf5ddb3cfadf404d7f096f3b627ab8312670b5a315105a2",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -6530,7 +6530,7 @@
       "path": "Tests/RhoeMathLayoutTests/TableGeometryTests.swift",
       "donorSHA256": "4631be8043b7727d1da47156e618efcf5bb8bb6e38c1886be4d0d6f16bb34d33",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathFontData",
@@ -6554,7 +6554,7 @@
       "path": "Tests/RhoeMathLayoutTests/TableRuleExtentRegressionTests.swift",
       "donorSHA256": "a4ffbb57cd02e717d87bf676a2e0dd45383420cd98a66584f497363e8bfa5c58",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "RhoeMathFontData",
         "RhoeMathLayout",
@@ -6573,7 +6573,7 @@
       "path": "Tests/RhoeMathLayoutTests/TableSourceLayoutTests.swift",
       "donorSHA256": "17519dc3bfd1a3f9d5e479467872a5ef2938c8815de2990e0f9cf00c6bc52c8f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6608,7 +6608,7 @@
       "path": "Tests/RhoeMathLayoutTests/TableStretchLayoutTests.swift",
       "donorSHA256": "0df66550711b64203180bdfb2da42b8e5b7371c0db5d6938939d39da66749016",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6643,7 +6643,7 @@
       "path": "Tests/RhoeMathLayoutTests/W23CommonEmptyFractionValidationTests.swift",
       "donorSHA256": "d9b6a1c5867789f863ac522e901b1c51ff589b0cb83940a0f38d55c596083a88",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Foundation",
         "RhoeMathAppleFonts",
@@ -6661,7 +6661,7 @@
       "path": "Tests/RhoeMathLayoutTests/W23CompatibilityContextTests.swift",
       "donorSHA256": "3cff72e3af77acbcfe8b045e4427f7d9700a5d5f4342c49c39b8f178ad2b31f2",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -6679,7 +6679,7 @@
       "path": "Tests/RhoeMathLayoutTests/W23RawDataLiteralContextTests.swift",
       "donorSHA256": "c8516e73877a8e1ce39e7f994646ca4cd5824b3e41da42eb08ce8a3311d165fe",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6719,7 +6719,7 @@
       "path": "Tests/RhoeMathLayoutTests/W24SourceNativeLayoutTests.swift",
       "donorSHA256": "d747a00d4fc406dd15d04df171ba67390a83ea272273ac6a5223ca3d13cb5b01",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6769,7 +6769,7 @@
       "path": "Tests/RhoeMathLayoutTests/W25SourceDelimiterLayoutTests.swift",
       "donorSHA256": "eae17613c08d4f626f1e1ac021f769fe5680b166257ac1ee8556b50c42c45bc6",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6811,7 +6811,7 @@
       "path": "Tests/RhoeMathLayoutTests/W26SourceDecorationLayoutTests.swift",
       "donorSHA256": "f9f8d48100fe25a8c53719ba58f8d42d7e9a4e3ca6ec0698f4b366f7d51afedc",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6849,7 +6849,7 @@
       "path": "Tests/RhoeMathLayoutTests/W26SourcePhysicalAccentTests.swift",
       "donorSHA256": "73f0645657e227f170bdd64b685e02dadf8afcd5f930514d9a943dcd6378ac26",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6887,7 +6887,7 @@
       "path": "Tests/RhoeMathLayoutTests/W26SourceResourceAccountingTests.swift",
       "donorSHA256": "a3f11de403456c192be382c3cc4dbd11172bbfa9f74994f144a14212d16c583a",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "Foundation",
@@ -6907,7 +6907,7 @@
       "path": "Tests/RhoeMathLayoutTests/W26SourceTableLayoutTests.swift",
       "donorSHA256": "0020f9d1f7593fac292555acff418cf067b010f2f08400b43b90b9076c23a999",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathTeX,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "declaredBlocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
       "imports": [
         "Darwin",
         "RhoeMathAppleFonts",
@@ -6926,7 +6926,7 @@
       "path": "Tests/RhoeMathMathMLTests/ASCIICoverageSupport.swift",
       "donorSHA256": "a71151d65c21164b2d29ec6394fb9a5840f89935423b91fc0cbbbe061fff1308",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -6947,7 +6947,7 @@
       "path": "Tests/RhoeMathMathMLTests/ASCIICoverageTests.swift",
       "donorSHA256": "e688e85e407049d0430468e79f753fa12143449b6c2096ab2c302ac6d1b746e0",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "RhoeMathCatalog",
         "RhoeMathMathML",
@@ -7144,7 +7144,7 @@
       "path": "Tests/RhoeMathMathMLTests/ConvergenceCoreTests.swift",
       "donorSHA256": "728187841af16dfc9b999a62e4a0984313c686dc1d0f44da5ed741bf70962876",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -7204,7 +7204,7 @@
       "path": "Tests/RhoeMathMathMLTests/CoreExporterTests.swift",
       "donorSHA256": "3646c4b91f18a3521df7be0fe64b2cb6ee12f72a05598bdd0596453c8f683ffe",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -7284,7 +7284,7 @@
       "path": "Tests/RhoeMathMathMLTests/CoreTargetContractTests.swift",
       "donorSHA256": "cda7475c8eddd50e007f6d320f847cd2a1862d68f36249b2b2d22d95495ae48d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -7329,7 +7329,7 @@
       "path": "Tests/RhoeMathMathMLTests/E18PublicProfileSourceTests.swift",
       "donorSHA256": "dcd9450a22fdddc3a4c2e8e9bafb5227db386f62b42d026a7c74dc5a2a38a34d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -7442,7 +7442,7 @@
       "path": "Tests/RhoeMathMathMLTests/FontStyleCoverageTests.swift",
       "donorSHA256": "8b02a32b08b1d42d50408200b52913e6da75753905124f7bacd09d16d195dc92",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -7997,7 +7997,7 @@
       "path": "Tests/RhoeMathMathMLTests/RegistryCoverageSupport.swift",
       "donorSHA256": "cace04add2abd09116051e6e17d6f29c392c53f08bb07ba9041b828f9f57b6f1",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -8025,7 +8025,7 @@
       "path": "Tests/RhoeMathMathMLTests/RegistryCoverageTests.swift",
       "donorSHA256": "7c45c4c1c9e38973abd6f0ad06801722647aa4fd8c883806996a717c147d37eb",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -8094,7 +8094,7 @@
       "path": "Tests/RhoeMathMathMLTests/SymbolCoverageTests.swift",
       "donorSHA256": "0971416ee90c63bc1e1e8f0dd1d24c02be1d9652c54357cdbbc97f5a74f42e75",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -8328,7 +8328,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/CompatibilityRegistrationTests.swift",
       "donorSHA256": "df53fdef2886c199f9d46827a1c09ccbbbd500ccaaf85a873ea734ddfe044d45",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "RhoeMathCatalog",
         "RhoeMathFontData",
@@ -8342,7 +8342,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift",
       "donorSHA256": "f91fed1c38362ee77ee173749e6d503d52a02c9638c764f3334401fe1eb05eae",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "RhoeMathAppleFonts",
         "RhoeMathCatalog",
@@ -8371,7 +8371,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/O3SemanticContractTests.swift",
       "donorSHA256": "7cdeb10ebe0a3867154024c75b5a005170a51e5c5aeaaa2aaf6ba93202616d6c",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -8388,7 +8388,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeSharedTests.swift",
       "donorSHA256": "73caf2b37cef97714bbb64b753e8be644d163f428e7618572c1fe366fb4931a2",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -8406,7 +8406,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeW18SelectionTests.swift",
       "donorSHA256": "18b1c1467f7a7fef32a5c0d907262d1e775aaf347ab72dde114dbce0afecdea8",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -8422,7 +8422,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/W23LogicalMapTests.swift",
       "donorSHA256": "dd44b1a94e3c7a297b2cc24c71729aa5fa0bc926fdac83a4c53c666d2fcaf7fb",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMathModel",
@@ -8436,7 +8436,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/W25StructuralResourceTests.swift",
       "donorSHA256": "b270a2c1955903d76b202e3a0305d137cbe8406ebdc9a972631d5c501429c8ea",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMathModel",
@@ -8450,7 +8450,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/W26AccentContextTests.swift",
       "donorSHA256": "edf64d46be65bd4c9b2d563afd8b88e94c375e4ca3d246212540b4a0ce510ed8",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMathModel",
@@ -8464,7 +8464,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/W26DecorationContextTests.swift",
       "donorSHA256": "085799b4a0c26da548f0116cd5ec1ace2ba45f8cc50f5efab5cb41923faa5e4f",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "Foundation",
         "RhoeMathModel",
@@ -8478,7 +8478,7 @@
       "path": "Tests/RhoeMathOpenTypeSharedTests/W26DotlessContextTests.swift",
       "donorSHA256": "f49e723eeb8f47d3531991e4863831c61a9058fb96ec9da702a7efa32c327e54",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathTeX,RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "declaredBlocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -8952,7 +8952,7 @@
       "path": "Tests/RhoeMathTeXTests/ParserWorkerStackTests.swift",
       "donorSHA256": "811c15be9d105f81cfc5a420f2134c949b4ea165a72cc4122c9cd3bb6c54fb1d",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "CryptoKit",
         "Darwin",
@@ -9002,7 +9002,7 @@
       "path": "Tests/RhoeMathTeXTests/TeXCompilerTests.swift",
       "donorSHA256": "2d303c29888dbb8d984582a7a5a26510af6c140b7f9f2b5453dfc3e9acc9f7c7",
       "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX",
+      "declaredBlocker": "RhoeMathContractFixtures",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
