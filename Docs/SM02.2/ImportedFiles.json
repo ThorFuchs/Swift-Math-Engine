@@ -332,11 +332,32 @@
       "sha256": "f06df887f217ab1bbdb250ced5462320eb2728cb2e58aa6283f6ea4e1a933e8b"
     },
     {
+      "path": "Specs/RC1/S2/DOTS_REFERENCE.json",
+      "mode": "100644",
+      "gitBlob": "3389bb0f584a05a57ea34ae8b1fd3253af19fbaa",
+      "bytes": 4213,
+      "sha256": "01fa8497bcac41dd381129827aa1029d1e083db62806144724aafd0147d146b2"
+    },
+    {
+      "path": "Specs/RC1/S2/MACRO_AUDIT_CASES.json",
+      "mode": "100644",
+      "gitBlob": "da901eb4c50fab6dafe5945af7d3be00106e8498",
+      "bytes": 11493,
+      "sha256": "6e91a925c7467f256e78c141ae03484b54bf5dca7e50959675d3df89dca52d3f"
+    },
+    {
       "path": "Specs/RC1/S2/MACRO_CASES.json",
       "mode": "100644",
       "gitBlob": "4a7c4e1a217f22f72dd8e386d4c7e58b8a3fba52",
       "bytes": 2421,
       "sha256": "0f9af2f3fa6d54fee731b6033e90e378fb6608df462ee1f835f97fa5348ba12a"
+    },
+    {
+      "path": "Specs/RC1/ZeroAudit/LEXER_CASES.json",
+      "mode": "100644",
+      "gitBlob": "09bcdc52f96909beced04163b25140f27554ebec",
+      "bytes": 1129,
+      "sha256": "19f1000e9c0f4bdb33d466d3e8ee4a016ed3b502b70fdec113fcfc7c46c78fef"
     },
     {
       "path": "Tests/Fixtures/RC1/ADDITIONAL_MANIFEST.json",
@@ -759,6 +780,13 @@
       "sha256": "2327b4eba93504affbe3dca19866f1e82edba0e37a75192df328f43f2f69ad08"
     },
     {
+      "path": "Tests/RhoeMathTeXTests/KaTeX0191DotsTests.swift",
+      "mode": "100644",
+      "gitBlob": "702f2499947235e2f04545a331a23d3d6877af13",
+      "bytes": 2190,
+      "sha256": "9c86fd454fc749a27c8b2e26d74b796eb232fdbbb14c68a8a5703d4df25fa31b"
+    },
+    {
       "path": "Tests/RhoeMathTeXTests/MacroBuiltinExpansionTests.swift",
       "mode": "100644",
       "gitBlob": "3a4c462bda0be5129208ea718d67f4383b69300c",
@@ -771,6 +799,13 @@
       "gitBlob": "07392ae0c3136f8f84cac83bcea64eaff89a7d0f",
       "bytes": 4077,
       "sha256": "4a20400b3ca94889e297a19ac73d29ff117a603a594c3c7de9e77ed1bb26c4da"
+    },
+    {
+      "path": "Tests/RhoeMathTeXTests/MacroDifferentialAuditTests.swift",
+      "mode": "100644",
+      "gitBlob": "a358e034f2faa4197d1fbc019ec2fe50fa11ec6f",
+      "bytes": 3497,
+      "sha256": "3480701c64f55161590a3eb026d63ec92eb7d6321d04b99730f5a15369307c3c"
     },
     {
       "path": "Tests/RhoeMathTeXTests/MacroExpansionV2Tests.swift",
@@ -974,6 +1009,13 @@
       "gitBlob": "34ac323b288db38e35d8f1b8ed9b1cb898b52830",
       "bytes": 8158,
       "sha256": "9d14b006fbe7b7c00dd5f2c4af3dc639f2f27aa99d1133e9aee243db439add68"
+    },
+    {
+      "path": "Tests/RhoeMathTeXTests/ZeroAuditLexerTests.swift",
+      "mode": "100644",
+      "gitBlob": "8df150155a3aab29555fe5dfa4e4d296b5dfa54c",
+      "bytes": 1951,
+      "sha256": "1f63fce8b501ee755a8d4a915d48c05ba8b2f2a156dc32a76e8e94a28ca57539"
     },
     {
       "path": "Tools/RC1/restore_additional_fixtures.py",

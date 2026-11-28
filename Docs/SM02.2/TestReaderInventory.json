@@ -8727,8 +8727,8 @@
     {
       "path": "Tests/RhoeMathTeXTests/KaTeX0191DotsTests.swift",
       "donorSHA256": "9c86fd454fc749a27c8b2e26d74b796eb232fdbbb14c68a8a5703d4df25fa31b",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathTeX",
@@ -8779,8 +8779,8 @@
     {
       "path": "Tests/RhoeMathTeXTests/MacroDifferentialAuditTests.swift",
       "donorSHA256": "3480701c64f55161590a3eb026d63ec92eb7d6321d04b99730f5a15369307c3c",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -9381,8 +9381,8 @@
     {
       "path": "Tests/RhoeMathTeXTests/ZeroAuditLexerTests.swift",
       "donorSHA256": "1f63fce8b501ee755a8d4a915d48c05ba8b2f2a156dc32a76e8e94a28ca57539",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathTeX",

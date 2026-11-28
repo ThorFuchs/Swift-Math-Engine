@@ -31,7 +31,11 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage graph swift package show-dependencies --format json
  stage build swift build --jobs 2
  stage discover swift test --jobs 2 list
- mkdir -p "$out/w25-output" "$out/m12-output" "$out/m13-output" "$out/m25-output" "$out/m26-output"
+ mkdir -p "$out/w25-output" "$out/m12-output" "$out/m13-output" "$out/m25-output" "$out/m26-output" "$out/lexer-audit" "$out/macro-audit" "$out/macro-public" "$out/macro-presentation"
+ export RHOE_ZERO_LEXER_DIR="$out/lexer-audit"
+ export RHOE_S2_MACRO_AUDIT_DIR="$out/macro-audit"
+ export RHOE_S2_MACRO_PUBLIC_MATRIX_DIR="$out/macro-public"
+ export RHOE_S2_MACRO_ARTIFACT_DIR="$out/macro-presentation"
  mkdir -p Research/MathML/M12/Evidence
  ln -s "$root/Research/MathML/M12/Evidence/Local" Research/MathML/M12/Evidence/Local || status=1
  export RHOE_M12_EVIDENCE_ROOT="$out/m12-output"
