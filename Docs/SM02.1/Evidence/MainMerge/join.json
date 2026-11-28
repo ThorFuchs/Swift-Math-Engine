@@ -1,0 +1,25 @@
+{
+  "bootstrapVectors": 7,
+  "commit": "a0fc4882d5b866b83f9884cc4d637986a5a5fcec",
+  "donorRegistryCases": 24,
+  "linux": {
+    "clientLogSHA256": "5a837f88880bc73bda57c8fa56cad55d5bb2cefed7042991c072aa7889e61211",
+    "environmentSHA256": "df6064ab0e8c07e2476024a007488cb383c85ddba0e954394147396ac15c410a",
+    "indexSHA256": "7e9449be10f21bf5346bd3316d58b9527b71f9653c4656c84d2f1a0ec1760aed",
+    "members": 56,
+    "platform": "linux",
+    "testLogSHA256": "e43d9c876d89b99669c3ca1f696445ab26f9a4e4e98a615687f7267ac17a3954"
+  },
+  "macos": {
+    "clientLogSHA256": "e58a5155dfd2e37f0bff9c6e965eada6feffb07efac87f7715f5a9ea1b1fb772",
+    "environmentSHA256": "4c6ce72b66e5cf23ca2c0f1d508e562b416ff8730e89d44013ed14db4b4de427",
+    "indexSHA256": "65b7025cccf3036edb1576efb7fd4e989612751697df4339fd158221a4bcbe17",
+    "members": 56,
+    "platform": "macos",
+    "testLogSHA256": "13f6945e467034eb6d1c9dfcad5c4f305d501bccbea1b67be17fe7522c66d9f1"
+  },
+  "result": "matched",
+  "schema": "SM02.1.join.v1",
+  "testCount": 78,
+  "tree": "5ef34add999c9cd075fb760e40eb0fc279d86099"
+}

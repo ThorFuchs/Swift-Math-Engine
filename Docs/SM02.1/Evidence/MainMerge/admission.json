@@ -1,0 +1,26 @@
+{
+  "approvedHead": "c94b989442271b70a3b70e5b1dc475611cc73ee5",
+  "approvedTree": "5ef34add999c9cd075fb760e40eb0fc279d86099",
+  "files": {
+    "join.json": "505bd2c14132e1ebf62b1e36af2b31ff9b3fd403d42b201d9148bd2be57e1503",
+    "linux.zip": "42fc8bc8948ad42945353d3f62ed492c5327adf3fa59dbd22a0ef1330ffbf805",
+    "macos.zip": "7be9e14a6e4111150dd5cfe2c630c73528e44089124896bf958dad02a67064c0"
+  },
+  "mainMerge": "a0fc4882d5b866b83f9884cc4d637986a5a5fcec",
+  "mainWorkflowRuns": {
+    "linux": 46164530836,
+    "macos": 46164532914
+  },
+  "parents": [
+    "2cde9d29255ffc127249f83231e90aab1f4ad19a",
+    "c94b989442271b70a3b70e5b1dc475611cc73ee5"
+  ],
+  "pullRequest": 3,
+  "reconciliation": "112 indexed members, 78 tests and 24 registry observations per host, seven bootstrap vectors and independent clients matched.",
+  "recoveryBranch": "evidence/sm02.1-c94b989",
+  "repository": "ThorFuchs/Swift-Math-Engine",
+  "reviewReceiptSHA256": "e03ce9051bc718d1e2d2aa4fa4bf256522cc79e428121b34fe0e07aea0fddcef",
+  "schema": "SM02.1.admission.v1",
+  "status": "SM02_1_SEALED",
+  "tree": "5ef34add999c9cd075fb760e40eb0fc279d86099"
+}
