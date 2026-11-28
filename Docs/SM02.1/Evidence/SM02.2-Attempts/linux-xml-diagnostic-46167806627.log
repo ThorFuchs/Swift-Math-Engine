@@ -1,0 +1,192 @@
+﻿2026-11-28T16:56:35.1774564Z Current runner version: '2.338.2'
+2026-11-28T16:56:35.1800692Z ##[group]Runner Image Provisioner
+2026-11-28T16:56:35.1801494Z Hosted Compute Agent
+2026-11-28T16:56:35.1802002Z Version: 20261111.635
+2026-11-28T16:56:35.1802590Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T16:56:35.1803212Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T16:56:35.1803831Z Worker ID: {e58c98e8-39a5-4aa9-8c0a-f8a2205d9098}
+2026-11-28T16:56:35.1804495Z Region: westus3
+2026-11-28T16:56:35.1804916Z Cloud: Azure
+2026-11-28T16:56:35.1805388Z ##[endgroup]
+2026-11-28T16:56:35.1806690Z ##[group]Operating System
+2026-11-28T16:56:35.1807246Z Ubuntu
+2026-11-28T16:56:35.1808016Z 24.04.5
+2026-11-28T16:56:35.1808450Z LTS
+2026-11-28T16:56:35.1808936Z ##[endgroup]
+2026-11-28T16:56:35.1809423Z ##[group]Runner Image
+2026-11-28T16:56:35.1809971Z Image: ubuntu-24.04
+2026-11-28T16:56:35.1810501Z Version: 20261122.23.1
+2026-11-28T16:56:35.1811585Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-28T16:56:35.1812977Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-28T16:56:35.1813836Z ##[endgroup]
+2026-11-28T16:56:35.1814925Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T16:56:35.1816676Z Contents: read
+2026-11-28T16:56:35.1817284Z Metadata: read
+2026-11-28T16:56:35.1818202Z ##[endgroup]
+2026-11-28T16:56:35.1820289Z Secret source: Actions
+2026-11-28T16:56:35.1821223Z Cache mode: write
+2026-11-28T16:56:35.1821821Z Prepare workflow directory
+2026-11-28T16:56:35.2327309Z Prepare all required actions
+2026-11-28T16:56:35.2372631Z Getting action download info
+2026-11-28T16:56:35.5349925Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-28T16:56:35.7063134Z Complete job name: xml-diagnostic
+2026-11-28T16:56:35.7492574Z ##[group]Checking docker version
+2026-11-28T16:56:35.7500549Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-28T16:56:35.8320036Z '1.48'
+2026-11-28T16:56:35.8329268Z Docker daemon API version: '1.48'
+2026-11-28T16:56:35.8329703Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-28T16:56:35.8479657Z '1.48'
+2026-11-28T16:56:35.8491273Z Docker client API version: '1.48'
+2026-11-28T16:56:35.8495247Z ##[endgroup]
+2026-11-28T16:56:35.8496494Z ##[group]Clean up resources from previous jobs
+2026-11-28T16:56:35.8500742Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=99580d"
+2026-11-28T16:56:35.8624408Z ##[command]/usr/bin/docker network prune --force --filter "label=99580d"
+2026-11-28T16:56:35.8736419Z ##[endgroup]
+2026-11-28T16:56:35.8736694Z ##[group]Create local container network
+2026-11-28T16:56:35.8743090Z ##[command]/usr/bin/docker network create --label 99580d github_network_c1c83771a2d240df851d1955c94bfba5
+2026-11-28T16:56:35.9325675Z ae0f498dced002401eed9cafeceb5bc851346b5afa87f98767cf68b386fe3bd5
+2026-11-28T16:56:35.9351665Z ##[endgroup]
+2026-11-28T16:56:35.9367910Z ##[group]Starting job container
+2026-11-28T16:56:35.9381335Z ##[command]/usr/bin/docker pull swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+2026-11-28T16:56:36.5358485Z docker.io/library/swift@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376: Pulling from library/swift
+2026-11-28T16:56:36.5521380Z 69245854ad58: Pulling fs layer
+2026-11-28T16:56:36.5521946Z be875f929979: Pulling fs layer
+2026-11-28T16:56:36.5522495Z 7b2d449d2cec: Pulling fs layer
+2026-11-28T16:56:36.5522905Z 05478567f5b6: Pulling fs layer
+2026-11-28T16:56:36.5523344Z 05478567f5b6: Waiting
+2026-11-28T16:56:36.9596792Z 69245854ad58: Verifying Checksum
+2026-11-28T16:56:36.9597621Z 69245854ad58: Download complete
+2026-11-28T16:56:37.2519111Z 05478567f5b6: Verifying Checksum
+2026-11-28T16:56:37.2526364Z 05478567f5b6: Download complete
+2026-11-28T16:56:37.7229677Z be875f929979: Verifying Checksum
+2026-11-28T16:56:37.7231859Z be875f929979: Download complete
+2026-11-28T16:56:39.7331551Z 69245854ad58: Pull complete
+2026-11-28T16:56:40.1451846Z 7b2d449d2cec: Verifying Checksum
+2026-11-28T16:56:40.1463086Z 7b2d449d2cec: Download complete
+2026-11-28T16:56:47.8465610Z be875f929979: Pull complete
+2026-11-28T16:57:24.8779298Z 7b2d449d2cec: Pull complete
+2026-11-28T16:57:26.5891256Z 05478567f5b6: Pull complete
+2026-11-28T16:57:27.6621598Z Digest: sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+2026-11-28T16:57:27.9062360Z Status: Downloaded newer image for swift@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+2026-11-28T16:57:28.0751473Z docker.io/library/swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+2026-11-28T16:57:28.0823232Z ##[command]/usr/bin/docker create --name 887541a6cf6c4b928d333093fcf9d0e0_swift642bookwormsha25614cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376_55f851 --label 99580d --workdir /__w/Swift-Math-Engine/Swift-Math-Engine --network github_network_c1c83771a2d240df851d1955c94bfba5  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376 "-f" "/dev/null"
+2026-11-28T16:57:33.3369520Z 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:33.3393968Z ##[command]/usr/bin/docker start 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:33.5009537Z 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:33.5028988Z ##[command]/usr/bin/docker ps --all --filter id=1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-28T16:57:33.5131722Z 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759 Up Less than a second
+2026-11-28T16:57:33.5151365Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:33.5252423Z HOME=/github/home
+2026-11-28T16:57:33.5252924Z GITHUB_ACTIONS=true
+2026-11-28T16:57:33.5264875Z CI=true
+2026-11-28T16:57:33.5265421Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-11-28T16:57:33.5265878Z SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
+2026-11-28T16:57:33.5266173Z SWIFT_PLATFORM=debian12
+2026-11-28T16:57:33.5266381Z SWIFT_BRANCH=swift-6.4.2-release
+2026-11-28T16:57:33.5266609Z SWIFT_VERSION=swift-6.4.2-RELEASE
+2026-11-28T16:57:33.5266976Z SWIFT_WEBROOT=https://download.swift.org
+2026-11-28T16:57:33.5272768Z ##[endgroup]
+2026-11-28T16:57:33.5278970Z ##[group]Waiting for all services to be ready
+2026-11-28T16:57:33.5280453Z ##[endgroup]
+2026-11-28T16:57:33.5453506Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-28T16:57:33.5453813Z with:
+2026-11-28T16:57:33.5453933Z   persist-credentials: false
+2026-11-28T16:57:33.5454082Z   repository: ThorFuchs/Swift-Math-Engine
+2026-11-28T16:57:33.5455821Z   token: ***
+2026-11-28T16:57:33.5455933Z   ssh-strict: true
+2026-11-28T16:57:33.5456044Z   ssh-user: git
+2026-11-28T16:57:33.5456151Z   clean: true
+2026-11-28T16:57:33.5456274Z   sparse-checkout-cone-mode: true
+2026-11-28T16:57:33.5456416Z   fetch-depth: 1
+2026-11-28T16:57:33.5456526Z   fetch-tags: false
+2026-11-28T16:57:33.5456642Z   show-progress: true
+2026-11-28T16:57:33.5456756Z   lfs: false
+2026-11-28T16:57:33.5456859Z   submodules: false
+2026-11-28T16:57:33.5456978Z   set-safe-directory: true
+2026-11-28T16:57:33.5457172Z ##[endgroup]
+2026-11-28T16:57:33.5494676Z ##[command]/usr/bin/docker exec  1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759 sh -c "cat /etc/*release | grep ^ID"
+2026-11-28T16:57:33.8459869Z Syncing repository: ThorFuchs/Swift-Math-Engine
+2026-11-28T16:57:33.8460765Z ##[group]Getting Git version info
+2026-11-28T16:57:33.8460978Z Working directory is '/__w/Swift-Math-Engine/Swift-Math-Engine'
+2026-11-28T16:57:33.8461270Z [command]/usr/bin/git version
+2026-11-28T16:57:33.8508878Z git version 2.39.5
+2026-11-28T16:57:33.8537972Z ##[endgroup]
+2026-11-28T16:57:33.8563116Z Temporarily overriding HOME='/__w/_temp/92cca982-27d1-477b-9a41-cad74c5753fd' before making global git config changes
+2026-11-28T16:57:33.8565762Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T16:57:33.8573684Z [command]/usr/bin/git config --global --add safe.directory /__w/Swift-Math-Engine/Swift-Math-Engine
+2026-11-28T16:57:33.8635487Z Deleting the contents of '/__w/Swift-Math-Engine/Swift-Math-Engine'
+2026-11-28T16:57:33.8636149Z ##[group]Initializing the repository
+2026-11-28T16:57:33.8638241Z [command]/usr/bin/git init /__w/Swift-Math-Engine/Swift-Math-Engine
+2026-11-28T16:57:33.8674655Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T16:57:33.8678333Z hint: is subject to change. To configure the initial branch name to use in all
+2026-11-28T16:57:33.8681695Z hint: of your new repositories, which will suppress this warning, call:
+2026-11-28T16:57:33.8688193Z hint: 
+2026-11-28T16:57:33.8688836Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T16:57:33.8689355Z hint: 
+2026-11-28T16:57:33.8689705Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T16:57:33.8690219Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T16:57:33.8690639Z hint: 
+2026-11-28T16:57:33.8690893Z hint: 	git branch -m <name>
+2026-11-28T16:57:33.8702430Z Initialized empty Git repository in /__w/Swift-Math-Engine/Swift-Math-Engine/.git/
+2026-11-28T16:57:33.8721764Z [command]/usr/bin/git remote add origin https://github.com/ThorFuchs/Swift-Math-Engine
+2026-11-28T16:57:33.8762592Z ##[endgroup]
+2026-11-28T16:57:33.8764647Z ##[group]Disabling automatic garbage collection
+2026-11-28T16:57:33.8772672Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T16:57:33.8811792Z ##[endgroup]
+2026-11-28T16:57:33.8813829Z ##[group]Setting up auth
+2026-11-28T16:57:33.8822793Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T16:57:33.8871239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T16:57:33.9156982Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T16:57:33.9201891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T16:57:33.9473578Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T16:57:33.9505463Z ##[endgroup]
+2026-11-28T16:57:33.9506072Z ##[group]Fetching the repository
+2026-11-28T16:57:33.9517390Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6e2f7506da8300c844c8a4ffd4ec70a88f6b4227:refs/remotes/origin/feature/sm02.2-structural
+2026-11-28T16:57:35.2938764Z From https://github.com/ThorFuchs/Swift-Math-Engine
+2026-11-28T16:57:35.2939962Z  * [new ref]         6e2f7506da8300c844c8a4ffd4ec70a88f6b4227 -> origin/feature/sm02.2-structural
+2026-11-28T16:57:35.2959693Z ##[endgroup]
+2026-11-28T16:57:35.2960242Z ##[group]Determining the checkout info
+2026-11-28T16:57:35.2961845Z ##[endgroup]
+2026-11-28T16:57:35.2966166Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T16:57:35.3015627Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T16:57:35.3049177Z ##[group]Checking out the ref
+2026-11-28T16:57:35.3068603Z [command]/usr/bin/git checkout --progress --force -B feature/sm02.2-structural refs/remotes/origin/feature/sm02.2-structural
+2026-11-28T16:57:35.3926260Z Switched to a new branch 'feature/sm02.2-structural'
+2026-11-28T16:57:35.3928207Z branch 'feature/sm02.2-structural' set up to track 'origin/feature/sm02.2-structural'.
+2026-11-28T16:57:35.3946806Z ##[endgroup]
+2026-11-28T16:57:35.4008182Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T16:57:35.4032790Z 6e2f7506da8300c844c8a4ffd4ec70a88f6b4227
+2026-11-28T16:57:35.4047996Z ##[group]Removing auth
+2026-11-28T16:57:35.4052339Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T16:57:35.4094100Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T16:57:35.4339157Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T16:57:35.4384964Z http.https://github.com/.extraheader
+2026-11-28T16:57:35.4402308Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T16:57:35.4450857Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T16:57:35.4664849Z ##[endgroup]
+2026-11-28T16:57:35.4938602Z ##[group]Run swift Scripts/SM02.2/xml-diagnostic.swift
+2026-11-28T16:57:35.4938875Z [36;1mswift Scripts/SM02.2/xml-diagnostic.swift[0m
+2026-11-28T16:57:35.4941088Z shell: sh -e {0}
+2026-11-28T16:57:35.4941207Z ##[endgroup]
+2026-11-28T16:57:36.2627620Z SM02_XML name=mathvariant attribute=<nil> list=normal xpath=normal
+2026-11-28T16:57:36.2628507Z SM02_XML name=data-origin attribute=<nil> list=alpha xpath=alpha
+2026-11-28T16:57:36.2629005Z SM02_XML name=absent attribute=<nil> list=<nil> xpath=<nil>
+2026-11-28T16:57:36.2802092Z Post job cleanup.
+2026-11-28T16:57:36.2806690Z ##[command]/usr/bin/docker exec  1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759 sh -c "cat /etc/*release | grep ^ID"
+2026-11-28T16:57:36.4116936Z [command]/usr/bin/git version
+2026-11-28T16:57:36.4148754Z git version 2.39.5
+2026-11-28T16:57:36.4253977Z Temporarily overriding HOME='/__w/_temp/696941dd-be06-4e74-8eb7-97c025d05257' before making global git config changes
+2026-11-28T16:57:36.4273877Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T16:57:36.4300277Z [command]/usr/bin/git config --global --add safe.directory /__w/Swift-Math-Engine/Swift-Math-Engine
+2026-11-28T16:57:36.4335600Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T16:57:36.4356155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T16:57:36.4602419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T16:57:36.4640853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T16:57:36.5175699Z Stop and remove container: 887541a6cf6c4b928d333093fcf9d0e0_swift642bookwormsha25614cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376_55f851
+2026-11-28T16:57:36.5179903Z ##[command]/usr/bin/docker rm --force 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:37.2319944Z 1c8c0531f7b3887de303e6de4f3118b99639def90f74ce8e078d41a182339759
+2026-11-28T16:57:37.2350756Z Remove container network: github_network_c1c83771a2d240df851d1955c94bfba5
+2026-11-28T16:57:37.2353305Z ##[command]/usr/bin/docker network rm github_network_c1c83771a2d240df851d1955c94bfba5
+2026-11-28T16:57:37.2904304Z github_network_c1c83771a2d240df851d1955c94bfba5
+2026-11-28T16:57:37.2959207Z Cleaning up orphan processes
+2026-11-28T16:57:37.3199277Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
