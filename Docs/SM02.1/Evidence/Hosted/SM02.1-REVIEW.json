@@ -1,0 +1,56 @@
+{
+  "acquisitionReceiptSHA256": "05acf46d57cc9ed9a7e6025285607c15ed5561b67c57980d86e8f54d80a881af",
+  "archives": [
+    {
+      "bytes": 29440,
+      "path": "Docs/SM02.1/Evidence/Hosted/linux-46162977584.zip",
+      "sha256": "77b5b54b984d6d46a6d357c8e78395df77421a8ec8ed5d2c2ff8a3f170b976af"
+    },
+    {
+      "bytes": 28335,
+      "path": "Docs/SM02.1/Evidence/Hosted/macos-46162977624.zip",
+      "sha256": "ac942866010609fd6f68796ef7108fa76f45545055736b36477ea6aa900306ad"
+    }
+  ],
+  "base": "2cde9d29255ffc127249f83231e90aab1f4ad19a",
+  "candidate": "c94b989442271b70a3b70e5b1dc475611cc73ee5",
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "donorRegistryOracleSHA256": "e2f26043b31e344d730c373888b2d608007bde9b2075ee09120d6075e45d76f2",
+  "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "importLedgerSHA256": "4cee4a39b7ac6f6ad879a7f9306181fcc09fe0c4d2086a7220fb6350a917c1a7",
+  "joinSHA256": "3b83adb394ba7328bbec1323514ddd927e21b135f83d9c8c99658e245da852ac",
+  "joined": {
+    "bootstrapVectors": 7,
+    "commit": "c94b989442271b70a3b70e5b1dc475611cc73ee5",
+    "donorRegistryCases": 24,
+    "linux": {
+      "clientLogSHA256": "7bd5c6b9a117689b6e006cb888b441e45bd64b006cfa55f9647e023da4f24779",
+      "environmentSHA256": "cde678fb10bd08339b8713569db25c3301e408d863d6fedb2a219dae376da78d",
+      "indexSHA256": "c4997d520d24308f08ce75866805b6f3e621176f244ea0ffa5096877309f2b88",
+      "members": 56,
+      "platform": "linux",
+      "testLogSHA256": "2c30a0a1b5f21e24e866ffb3482e8523ebb45c85226066bd5af35a62e84dd50e"
+    },
+    "macos": {
+      "clientLogSHA256": "74dcd50a0587b04fbbae17ce90f164bedbf49376507a9fcfcc223746aed96e48",
+      "environmentSHA256": "62ca2910b8c0b2a8d3433de5a064e2b6462211d0661a27f22959b2a6611403da",
+      "indexSHA256": "612c808e7201561cef7472ce514e14b6086394b78e0503acff0605adaed0be43",
+      "members": 56,
+      "platform": "macos",
+      "testLogSHA256": "0d6f66fdbe49e4eeab8611374cfebed45cb0c07213959e611e83d35e90525538"
+    },
+    "result": "matched",
+    "schema": "SM02.1.join.v1",
+    "testCount": 78,
+    "tree": "5ef34add999c9cd075fb760e40eb0fc279d86099"
+  },
+  "noticeLedgerSHA256": "ba541f8246e0bff2dc3b115994b777ab099738d33cd5da775b329bb1f3c63671",
+  "posture": "All five SM00 historical fixture restoration groups remain pending for their dependent tests; this increment does not claim SM03 equivalence.",
+  "repository": "ThorFuchs/Swift-Math-Engine",
+  "schema": "SM02.1.review.v1",
+  "sm01AdmissionSHA256": "b90426d4fbd1db2cda483b1f46d4db7924fce43648c3dc61aa32ddd526a28492",
+  "status": "SM02_1_READY_FOR_REVIEW",
+  "testFileDispositionSHA256": "a7abd478b3cf282fbc23e160190f8416784c30e17e241ee1240a373a47c56289",
+  "testPlanSHA256": "1222504baef823fa652edf62000dcfcd9f0f53d8e21e337f7ad88f6365818274",
+  "tree": "5ef34add999c9cd075fb760e40eb0fc279d86099"
+}
