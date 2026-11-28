@@ -60,11 +60,11 @@ private enum PrimaryTables {
             let cells = try xml.nodes(forXPath: "//*[local-name()='mtd']").map { $0 as! XMLElement }
             #expect(cells.count == 4)
             for (index, cell) in cells.enumerated() {
-                #expect(cell.attribute(forName: "style")?.stringValue == "text-align:" + align[index % 2].rawValue)
+                #expect(cell.sm02Attribute(forName: "style")?.stringValue == "text-align:" + align[index % 2].rawValue)
                 let wrapper = try #require(cell.children?.first as? XMLElement)
                 #expect(wrapper.name == "mstyle")
-                #expect(wrapper.attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
-                #expect(wrapper.attribute(forName: "scriptlevel")?.stringValue == (intent.cellStyle == .script ? "1" : "0"))
+                #expect(wrapper.sm02Attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
+                #expect(wrapper.sm02Attribute(forName: "scriptlevel")?.stringValue == (intent.cellStyle == .script ? "1" : "0"))
             }
             for attr in ["columnalign", "rowspacing", "columnspacing", "rowlines", "columnlines"] {
                 #expect(try xml.nodes(forXPath: "//*[@" + attr + "]").isEmpty)

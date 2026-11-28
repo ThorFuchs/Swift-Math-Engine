@@ -89,15 +89,15 @@ private enum PrimaryAuthoring {
                 let element: XMLElement
                 if tight && intent.unit == .em {
                     #expect(owner.name == "mstyle" && owner.childCount == 1)
-                    #expect(owner.attribute(forName: "scriptlevel")?.stringValue == "0" && owner.attribute(forName: "displaystyle")?.stringValue == "false")
+                    #expect(owner.sm02Attribute(forName: "scriptlevel")?.stringValue == "0" && owner.sm02Attribute(forName: "displaystyle")?.stringValue == "false")
                     element = try #require(owner.children?.first as? XMLElement)
                     #expect(element.name == "mspace" && element.attributes?.count == 1)
-                    #expect(element.attribute(forName: "data-node") == nil && element.attribute(forName: "data-origin") == nil)
+                    #expect(element.sm02Attribute(forName: "data-node") == nil && element.sm02Attribute(forName: "data-origin") == nil)
                 } else { element = owner; #expect(element.name == "mspace") }
-                if intent.unit == .em { #expect(element.attribute(forName: "data-tex-mu") == nil) }
-                let encodedOrigin = try #require(owner.attribute(forName: "data-origin")?.stringValue)
+                if intent.unit == .em { #expect(element.sm02Attribute(forName: "data-tex-mu") == nil) }
+                let encodedOrigin = try #require(owner.sm02Attribute(forName: "data-origin")?.stringValue)
                 #expect(try JSONDecoder().decode(NotationOrigin.self, from: Data(encodedOrigin.utf8)) == space.origin)
-                let width = try #require(element.attribute(forName: "width")?.stringValue)
+                let width = try #require(element.sm02Attribute(forName: "width")?.stringValue)
                 let value = try #require(Double(width.replacingOccurrences(of: "em", with: "")))
                 #expect(abs(value - (intent.unit == .mu ? amount / 18 * q : amount)) < 1e-11)
             }
@@ -111,7 +111,7 @@ private enum PrimaryAuthoring {
                                (#"+\,b"#, "ordinary"), (#"a+\,"#, "ordinary")] {
         let doc = try PrimaryAuthoring.compile(source, registry), (_, xml) = try PrimaryAuthoring.export(doc, registry)
         let plus = try #require(try xml.nodes(forXPath: "//*[local-name()='mo'][text()='+']").first as? XMLElement)
-        #expect(plus.attribute(forName: "data-effective-atom-class")?.stringValue == expected)
+        #expect(plus.sm02Attribute(forName: "data-effective-atom-class")?.stringValue == expected)
         #expect(doc.draft.nodes.filter { $0.spaceIntent != nil }.allSatisfy { $0.kind == .row([]) && $0.atomClassOverride == nil })
     }
 }
@@ -133,8 +133,8 @@ private enum PrimaryAuthoring {
             #expect(try xml.nodes(forXPath: "//*[local-name()='mtr']").count == count)
             for cell in try xml.nodes(forXPath: "//*[local-name()='mtd']") {
                 let wrapper = try #require(cell.children?.first as? XMLElement)
-                #expect(wrapper.attribute(forName: "scriptlevel")?.stringValue == "1")
-                #expect(wrapper.attribute(forName: "displaystyle")?.stringValue == "false")
+                #expect(wrapper.sm02Attribute(forName: "scriptlevel")?.stringValue == "1")
+                #expect(wrapper.sm02Attribute(forName: "displaystyle")?.stringValue == "false")
             }
         }
     }
@@ -291,7 +291,7 @@ private enum PrimaryAuthoring {
     let wrapper = try #require(try xml.nodes(forXPath: "//*[@data-node='\(space.id.rawValue)']").first as? XMLElement)
     #expect(wrapper.name == "mstyle" && wrapper.children?.count == 1)
     let activeScope = try #require(try wrapper.nodes(forXPath: "ancestor::*[@scriptlevel][1]").first as? XMLElement)
-    #expect(activeScope.attribute(forName: "scriptlevel")?.stringValue == "1")
+    #expect(activeScope.sm02Attribute(forName: "scriptlevel")?.stringValue == "1")
     #expect(wrapper.previousSibling?.stringValue == "a" && wrapper.nextSibling?.stringValue == "b")
     #expect(try xml.nodes(forXPath: "//*[local-name()='mspace']").count == 1)
     let count = try xml.nodes(forXPath: "//*").count

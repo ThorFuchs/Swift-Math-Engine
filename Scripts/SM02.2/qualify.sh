@@ -24,6 +24,7 @@ stage() {
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all
 stage imports python3 Scripts/SM02.2/verify_imports.py
+stage transformations python3 Scripts/SM02.2/verify_transformations.py
 stage xml-diagnostic swift Scripts/SM02.2/xml-diagnostic.swift
 stage restore python3 Scripts/SM02.2/restore.py --root "$root" --evidence "$out/restore-details"
 if [ "$(cat "$out/restore.exit")" = 0 ]; then
@@ -47,7 +48,7 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  if [ "$RUNNER_OS" = macOS ]; then
    stage donor-comparison bash Scripts/SM02.2/run_oracle.sh "$out"
    stage worker-debug python3 Scripts/SM02.2/worker_matrix.py --configuration debug --output "$out/workers/debug"
-   stage worker-release-build swift build --configuration release --build-tests --jobs 2
+   stage worker-release-build swift build --configuration release --build-tests --jobs 2 -Xswiftc -enable-testing
    if [ "$(cat "$out/worker-release-build.exit")" = 0 ]; then
      stage worker-release python3 Scripts/SM02.2/worker_matrix.py --configuration release --output "$out/workers/release"
      stage worker-compare python3 Scripts/SM02.2/compare_workers.py "$out/workers"

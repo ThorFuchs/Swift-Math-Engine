@@ -122,8 +122,8 @@ private enum M13Contract {
             #expect(try xml.nodes(forXPath: "/*/@data-rhoe-presentation").first?.stringValue == CoreExporter.presentationW24Revision)
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(relation.id.rawValue)']").first as? XMLElement)
             #expect(token.name == "mo" && token.stringValue == definition.logicalText)
-            #expect(token.attribute(forName: "data-rhoe-relation-kind")?.stringValue == definition.kind.rawValue)
-            #expect(token.attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(relation.origin), as: UTF8.self))
+            #expect(token.sm02Attribute(forName: "data-rhoe-relation-kind")?.stringValue == definition.kind.rawValue)
+            #expect(token.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(relation.origin), as: UTF8.self))
             #expect(!bundle.markup.contains("&#x338;"))
             for target in [CoreTarget.candidate2025, .convergenceW19] {
                 guard case .unsupported = try run.export(document, target: target, stem: stem + "-" + target.classification.rawValue + "-" + (target == .candidate2025 ? "candidate" : "convergence")) else {
@@ -163,7 +163,7 @@ private enum M13Contract {
         for node in operators {
             let label = try #require(xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']/*[local-name()='mi']").first as? XMLElement)
             labels.append(label.stringValue ?? "<missing>")
-            #expect(label.attribute(forName: "mathvariant")?.stringValue == "normal")
+            #expect(label.sm02Attribute(forName: "mathvariant")?.stringValue == "normal")
             #expect(try xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']/*[local-name()='mo']").first?.stringValue == "\u{2061}")
             #expect(try xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']/@data-origin").first?.stringValue == String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self))
         }
@@ -188,7 +188,7 @@ private enum M13Contract {
             #expect(try document.draft.sources.primary.slice(span).utf8.elementsEqual("𝛼".utf8))
             #expect(span.end - span.start == 4)
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(atom.id.rawValue)']").first as? XMLElement)
-            #expect(token.stringValue == "𝛼" && token.attribute(forName: "mathvariant")?.stringValue == "normal")
+            #expect(token.stringValue == "𝛼" && token.sm02Attribute(forName: "mathvariant")?.stringValue == "normal")
         } else if index == 2 {
             // The released authoring dispatcher consumes \, as thinMu before
             // generic operator glue. Assert that exact public source owner.
@@ -205,9 +205,9 @@ private enum M13Contract {
             let span = try #require(spacing.origin.spans.first)
             #expect(try document.draft.sources.primary.slice(span).utf8.elementsEqual(#"\,"#.utf8))
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(spacing.id.rawValue)']").first as? XMLElement)
-            #expect(token.name == "mspace" && token.attribute(forName: "data-tex-mu")?.stringValue == "3")
-            #expect(token.attribute(forName: "width")?.stringValue == "0.166666666667em")
-            #expect(token.attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(spacing.origin), as: UTF8.self))
+            #expect(token.name == "mspace" && token.sm02Attribute(forName: "data-tex-mu")?.stringValue == "3")
+            #expect(token.sm02Attribute(forName: "width")?.stringValue == "0.166666666667em")
+            #expect(token.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(spacing.origin), as: UTF8.self))
         } else {
             let leaves = try M12Contract.notationPreorder(document).filter { $0.operatorNameAtom != nil }
             #expect(leaves.compactMap(\.operatorNameAtom?.normalizedText).joined() == "a-b*")
@@ -271,15 +271,15 @@ private enum M25Contract {
         #expect(try xml.nodes(forXPath: "//*[local-name()='svg' or local-name()='img' or local-name()='script' or local-name()='iframe']").isEmpty)
         let publicNodes = try M12Contract.notationPreorder(document)
         let emitted = try xml.nodes(forXPath: "//*[@data-node]").compactMap { $0 as? XMLElement }
-        #expect(emitted.compactMap { $0.attribute(forName: "data-node")?.stringValue } == publicNodes.map { String($0.id.rawValue) })
+        #expect(emitted.compactMap { $0.sm02Attribute(forName: "data-node")?.stringValue } == publicNodes.map { String($0.id.rawValue) })
         var parents: [NodeID: NodeID] = [:]
         for node in publicNodes { for child in node.kind.children { parents[child] = node.id } }
         for node in publicNodes {
             let owner = try element(node.id, in: xml)
-            #expect(owner.attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self))
+            #expect(owner.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self))
             var ancestor = owner.parent as? XMLElement, actualParent: String?
             while let next = ancestor {
-                if let id = next.attribute(forName: "data-node")?.stringValue { actualParent = id; break }
+                if let id = next.sm02Attribute(forName: "data-node")?.stringValue { actualParent = id; break }
                 ancestor = next.parent as? XMLElement
             }
             #expect(actualParent == parents[node.id].map { String($0.rawValue) })
@@ -309,30 +309,30 @@ private enum M25Contract {
             for node in delimiters {
                 let intent = try #require(node.delimiterIntent), definition = try #require(intent.definition)
                 let token = try M25Contract.element(node.id, in: xml)
-                #expect(token.attribute(forName: "data-delimiter-id")?.stringValue == definition.id)
-                #expect(token.attribute(forName: "data-delimiter-side")?.stringValue == intent.side.rawValue)
+                #expect(token.sm02Attribute(forName: "data-delimiter-id")?.stringValue == definition.id)
+                #expect(token.sm02Attribute(forName: "data-delimiter-side")?.stringValue == intent.side.rawValue)
                 if definition.logicalText.isEmpty {
-                    #expect(token.name == "mspace" && token.attribute(forName: "width")?.stringValue == (intent.nullPolicy == .zero ? "0em" : "0.12em"))
-                    #expect(token.attribute(forName: "data-null-policy")?.stringValue == intent.nullPolicy.rawValue)
+                    #expect(token.name == "mspace" && token.sm02Attribute(forName: "width")?.stringValue == (intent.nullPolicy == .zero ? "0em" : "0.12em"))
+                    #expect(token.sm02Attribute(forName: "data-null-policy")?.stringValue == intent.nullPolicy.rawValue)
                 } else {
                     #expect(token.name == "mo" && token.stringValue == definition.logicalText)
-                    #expect(token.attribute(forName: "lspace")?.stringValue == "0em" && token.attribute(forName: "rspace")?.stringValue == "0em")
+                    #expect(token.sm02Attribute(forName: "lspace")?.stringValue == "0em" && token.sm02Attribute(forName: "rspace")?.stringValue == "0em")
                     switch intent.size {
                     case .fixed(let command, let size):
                         // Pinned delimsizing.ts uses delimiter.ts's four sizes.
                         let recipe = try #require(run.registry.fixedDelimiterCommand(for: command))
                         #expect(recipe.size == size && recipe.atomClass == intent.atomClass)
                         let sizeText = try #require([1: "1.2em", 2: "1.8em", 3: "2.4em", 4: "3em"][size])
-                        #expect(token.attribute(forName: "minsize")?.stringValue == sizeText)
-                        #expect(token.attribute(forName: "maxsize")?.stringValue == sizeText)
-                        #expect(token.attribute(forName: "fence")?.stringValue == ([AtomClass.open, .close].contains(intent.atomClass) ? "true" : "false"))
+                        #expect(token.sm02Attribute(forName: "minsize")?.stringValue == sizeText)
+                        #expect(token.sm02Attribute(forName: "maxsize")?.stringValue == sizeText)
+                        #expect(token.sm02Attribute(forName: "fence")?.stringValue == ([AtomClass.open, .close].contains(intent.atomClass) ? "true" : "false"))
                     case .automatic(let fence, let participates):
                         #expect(document.draft.nodes.first { $0.id == fence }?.fenceIntent != nil)
                         #expect(!(try token.nodes(forXPath: "ancestor::*[@data-node='\(fence.rawValue)']")).isEmpty)
                         if intent.side == .middle && !participates {
-                            #expect(token.attribute(forName: "minsize")?.stringValue == "1.2em")
+                            #expect(token.sm02Attribute(forName: "minsize")?.stringValue == "1.2em")
                         } else {
-                            #expect(token.attribute(forName: "minsize") == nil && token.attribute(forName: "maxsize") == nil)
+                            #expect(token.sm02Attribute(forName: "minsize") == nil && token.sm02Attribute(forName: "maxsize") == nil)
                         }
                     }
                 }
@@ -362,13 +362,13 @@ private enum M25Contract {
                 else { fraction = try #require(owner.nodes(forXPath: "./*[local-name()='mfrac'] | ./*[local-name()='mstyle']/*[local-name()='mfrac']").first as? XMLElement) }
                 let parts = M25Contract.children(fraction)
                 #expect(parts.count == 2)
-                #expect(parts.first?.attribute(forName: "data-node")?.stringValue == String(numerator.rawValue))
-                #expect(parts.last?.attribute(forName: "data-node")?.stringValue == String(denominator.rawValue))
-                if !bar { #expect(fraction.attribute(forName: "linethickness")?.stringValue == "0") }
+                #expect(parts.first?.sm02Attribute(forName: "data-node")?.stringValue == String(numerator.rawValue))
+                #expect(parts.last?.sm02Attribute(forName: "data-node")?.stringValue == String(denominator.rawValue))
+                if !bar { #expect(fraction.sm02Attribute(forName: "linethickness")?.stringValue == "0") }
                 if let intent = node.generalizedFractionIntent {
                     #expect(intent.thickness.hasBar == bar)
-                    #expect(owner.attribute(forName: "data-fraction-command")?.stringValue == intent.command.command)
-                    #expect(owner.attribute(forName: "data-fraction-style")?.stringValue == intent.style.rawValue)
+                    #expect(owner.sm02Attribute(forName: "data-fraction-command")?.stringValue == intent.command.command)
+                    #expect(owner.sm02Attribute(forName: "data-fraction-style")?.stringValue == intent.style.rawValue)
                     let expected = [intent.leftDelimiterID, intent.rightDelimiterID].compactMap { $0 }.compactMap {
                         OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText
                     }
@@ -376,8 +376,8 @@ private enum M25Contract {
                     #expect(fences.compactMap(\.stringValue) == expected)
                     if intent.style != .inherited {
                         let level = intent.style == .script ? "1" : intent.style == .scriptScript ? "2" : "0"
-                        #expect(fraction.attribute(forName: "scriptlevel")?.stringValue == level)
-                        #expect(fraction.attribute(forName: "displaystyle")?.stringValue == (intent.style == .display ? "true" : "false"))
+                        #expect(fraction.sm02Attribute(forName: "scriptlevel")?.stringValue == level)
+                        #expect(fraction.sm02Attribute(forName: "displaystyle")?.stringValue == (intent.style == .display ? "true" : "false"))
                     }
                 }
             }
@@ -405,27 +405,27 @@ private enum M25Contract {
                 guard case .group(let body) = node.kind else { throw ContractError.invalid("Decoration lost its logical nucleus owner") }
                 let owner = try M25Contract.element(node.id, in: xml)
                 if [.overlinesegment, .underlinesegment].contains(intent.kind) {
-                    #expect(owner.name == "mrow" && owner.attribute(forName: "data-decoration-kind")?.stringValue == intent.kind.rawValue)
+                    #expect(owner.name == "mrow" && owner.sm02Attribute(forName: "data-decoration-kind")?.stringValue == intent.kind.rawValue)
                     let wrappers = M25Contract.children(owner)
-                    #expect(wrappers.compactMap { $0.attribute(forName: "class")?.stringValue } == ["rhoe-w23-segment-nucleus", "rhoe-w23-segment-caps", "rhoe-w23-segment-shaft"])
+                    #expect(wrappers.compactMap { $0.sm02Attribute(forName: "class")?.stringValue } == ["rhoe-w23-segment-nucleus", "rhoe-w23-segment-caps", "rhoe-w23-segment-shaft"])
                     let nucleus = try #require(wrappers.first)
-                    #expect(M25Contract.children(nucleus).first?.attribute(forName: "data-node")?.stringValue == String(body.rawValue))
-                    #expect(wrappers.dropFirst().allSatisfy { $0.attribute(forName: "data-node") == nil && $0.attribute(forName: "data-rhoe-authored-style") == nil })
+                    #expect(M25Contract.children(nucleus).first?.sm02Attribute(forName: "data-node")?.stringValue == String(body.rawValue))
+                    #expect(wrappers.dropFirst().allSatisfy { $0.sm02Attribute(forName: "data-node") == nil && $0.sm02Attribute(forName: "data-rhoe-authored-style") == nil })
                 } else {
                     let above = intent.kind.placement == .above
                     #expect(owner.name == (above ? "mover" : "munder"))
-                    #expect(owner.attribute(forName: above ? "accent" : "accentunder")?.stringValue == "true")
+                    #expect(owner.sm02Attribute(forName: above ? "accent" : "accentunder")?.stringValue == "true")
                     let parts = M25Contract.children(owner)
-                    #expect(parts.count == 2 && parts.first?.attribute(forName: "data-node")?.stringValue == String(body.rawValue))
+                    #expect(parts.count == 2 && parts.first?.sm02Attribute(forName: "data-node")?.stringValue == String(body.rawValue))
                     let carrier = try #require(parts.last)
                     let expected = intent.kind == .hat || intent.kind == .widehat ? "^" : "\u{203e}"
                     #expect(carrier.name == "mo" && carrier.stringValue == expected)
-                    #expect(carrier.attribute(forName: "stretchy")?.stringValue == (intent.kind == .hat ? "false" : "true"))
+                    #expect(carrier.sm02Attribute(forName: "stretchy")?.stringValue == (intent.kind == .hat ? "false" : "true"))
                 }
             }
             for node in document.draft.nodes where node.mathStyle != nil {
                 let owner = try M25Contract.element(node.id, in: xml)
-                #expect(owner.attribute(forName: "data-rhoe-authored-style")?.stringValue == node.mathStyle?.rawValue)
+                #expect(owner.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == node.mathStyle?.rawValue)
             }
         }
     }
@@ -457,20 +457,20 @@ private enum M25Contract {
                 let cells = M25Contract.children(emittedRows[rowIndex])
                 #expect(cells.count == row.count)
                 for (column, cell) in row.enumerated() {
-                    #expect(cells[column].attribute(forName: "style")?.stringValue == "text-align:" + intent.columnAlignments[column].rawValue)
+                    #expect(cells[column].sm02Attribute(forName: "style")?.stringValue == "text-align:" + intent.columnAlignments[column].rawValue)
                     #expect(!(try cells[column].nodes(forXPath: ".//*[@data-node='\(cell.rawValue)']")).isEmpty)
                     let style = try #require(cells[column].nodes(forXPath: ".//*[local-name()='mstyle']").first as? XMLElement)
                     let level = intent.cellStyle == .script ? "1" : intent.cellStyle == .scriptScript ? "2" : "0"
-                    #expect(style.attribute(forName: "scriptlevel")?.stringValue == level)
-                    #expect(style.attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
+                    #expect(style.sm02Attribute(forName: "scriptlevel")?.stringValue == level)
+                    #expect(style.sm02Attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
                 }
             }
             if intent.environment.isDisplayEnvironment {
                 #expect(intent.displayProvenance != nil && intent.ignoredDisplayBreaks.isEmpty)
-                #expect(owner.attribute(forName: "data-display-environment")?.stringValue == intent.environment.rawValue)
+                #expect(owner.sm02Attribute(forName: "data-display-environment")?.stringValue == intent.environment.rawValue)
                 let distance = try #require(intent.authoring?.rowDistances.first)
                 #expect(distance.length.value == 1 && distance.length.unit == .pt)
-                #expect(emittedRows[distance.row].attribute(forName: "data-row-distance-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self))
+                #expect(emittedRows[distance.row].sm02Attribute(forName: "data-row-distance-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self))
                 #expect(!(try owner.nodes(forXPath: ".//*[local-name()='mpadded']")).isEmpty)
             }
         }
@@ -507,8 +507,8 @@ private enum M25Contract {
         .replacingOccurrences(of: " fence=\"false\"", with: " fence=\"true\"") == old.markup)
     let oldXML = try XMLDocument(xmlString: old.markup), newXML = try XMLDocument(xmlString: current.markup)
     for node in document.draft.nodes where node.delimiterIntent != nil {
-        #expect(try M25Contract.element(node.id, in: oldXML).attribute(forName: "fence")?.stringValue == "true")
-        #expect(try M25Contract.element(node.id, in: newXML).attribute(forName: "fence")?.stringValue == "false")
+        #expect(try M25Contract.element(node.id, in: oldXML).sm02Attribute(forName: "fence")?.stringValue == "true")
+        #expect(try M25Contract.element(node.id, in: newXML).sm02Attribute(forName: "fence")?.stringValue == "false")
     }
     for (index, target) in [CoreTarget.candidate2025, .convergenceW19].enumerated() {
         #expect(run.exporter.producerRevision(for: target) == nil)
@@ -543,20 +543,20 @@ private enum M26Contract {
         #expect(try xml.nodes(forXPath: "//*[local-name()='svg' or local-name()='img' or local-name()='script' or local-name()='iframe' or local-name()='menclose']").isEmpty)
         let nodes = try M12Contract.notationPreorder(document)
         let emitted = try xml.nodes(forXPath: "//*[@data-node]").compactMap { $0 as? XMLElement }
-        #expect(emitted.compactMap { $0.attribute(forName: "data-node")?.stringValue } == nodes.map { String($0.id.rawValue) })
+        #expect(emitted.compactMap { $0.sm02Attribute(forName: "data-node")?.stringValue } == nodes.map { String($0.id.rawValue) })
         var parents: [NodeID: NodeID] = [:]
         for node in nodes { for child in node.kind.children { parents[child] = node.id } }
         for node in nodes {
             let owner = try M25Contract.element(node.id, in: xml)
-            #expect(owner.attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self))
+            #expect(owner.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self))
             var ancestor = owner.parent as? XMLElement, actualParent: String?
             while let next = ancestor {
-                if let id = next.attribute(forName: "data-node")?.stringValue { actualParent = id; break }
+                if let id = next.sm02Attribute(forName: "data-node")?.stringValue { actualParent = id; break }
                 ancestor = next.parent as? XMLElement
             }
             #expect(actualParent == parents[node.id].map { String($0.rawValue) })
             if let style = node.mathStyle {
-                #expect(owner.attribute(forName: "data-rhoe-authored-style")?.stringValue == style.rawValue)
+                #expect(owner.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == style.rawValue)
             }
         }
         for token in try xml.nodes(forXPath: "//*[local-name()='mi' or local-name()='mo' or local-name()='mtext']") {
@@ -575,7 +575,7 @@ private enum M26Contract {
             let owner = try M25Contract.element(node.id, in: xml)
             #expect(owner.name == "mtable")
             if let authoring = intent.authoring, !authoring.isEmpty {
-                let payload = try #require(owner.attribute(forName: "data-rhoe-table-authoring")?.stringValue)
+                let payload = try #require(owner.sm02Attribute(forName: "data-rhoe-table-authoring")?.stringValue)
                 #expect(try JSONDecoder().decode(TableAuthoringIntent.self, from: Data(payload.utf8)) == authoring)
                 #expect(payload == String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self))
             }
@@ -585,11 +585,11 @@ private enum M26Contract {
                 let cells = M25Contract.children(emittedRows[r])
                 #expect(cells.count == row.count)
                 for (c, cell) in row.enumerated() {
-                    #expect(cells[c].attribute(forName: "style")?.stringValue == "text-align:" + intent.columnAlignments[c].rawValue)
+                    #expect(cells[c].sm02Attribute(forName: "style")?.stringValue == "text-align:" + intent.columnAlignments[c].rawValue)
                     #expect(try cells[c].nodes(forXPath: ".//*[@data-node='\(cell.rawValue)']").count == 1)
                     let style = try #require(cells[c].nodes(forXPath: ".//*[local-name()='mstyle']").first as? XMLElement)
-                    #expect(style.attribute(forName: "scriptlevel")?.stringValue == (intent.cellStyle == .script ? "1" : "0"))
-                    #expect(style.attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
+                    #expect(style.sm02Attribute(forName: "scriptlevel")?.stringValue == (intent.cellStyle == .script ? "1" : "0"))
+                    #expect(style.sm02Attribute(forName: "displaystyle")?.stringValue == (intent.cellStyle == .display ? "true" : "false"))
                 }
             }
         }
@@ -610,7 +610,7 @@ private enum M26Contract {
             try M26Contract.checkTables(xml, document: document)
             let cells = try xml.nodes(forXPath: "//*[local-name()='mtable'][@data-node]/*[local-name()='mtr']/*[local-name()='mtd']").compactMap { $0 as? XMLElement }
             #expect(cells.count == 4)
-            func side(_ index: Int, _ side: String) -> String? { cells[index].attribute(forName: "data-rhoe-rule-" + side)?.stringValue }
+            func side(_ index: Int, _ side: String) -> String? { cells[index].sm02Attribute(forName: "data-rhoe-rule-" + side)?.stringValue }
             if index == 0 {
                 #expect(side(0, "top") == "solid" && side(1, "top") == "solid")
                 #expect(side(2, "top") == "dashed" && side(3, "top") == "dashed")
@@ -625,7 +625,7 @@ private enum M26Contract {
                 #expect(side(2, "bottom") == "solid")
             } else {
                 #expect(side(0, "top") == nil && side(2, "top") == "solid")
-                #expect(cells.allSatisfy { $0.attribute(forName: "data-rhoe-rule-left") == nil && $0.attribute(forName: "data-rhoe-rule-right") == nil })
+                #expect(cells.allSatisfy { $0.sm02Attribute(forName: "data-rhoe-rule-left") == nil && $0.sm02Attribute(forName: "data-rhoe-rule-right") == nil })
             }
             for node in document.draft.nodes {
                 guard case .table(_, let intent) = node.kind, let a = intent.authoring else { continue }
@@ -654,7 +654,7 @@ private enum M26Contract {
         try M26Contract.checkTables(xml, document: document)
         let table = try #require(document.draft.nodes.first { if case .table = $0.kind { return true }; return false })
         let owner = try M25Contract.element(table.id, in: xml)
-        #expect(owner.attribute(forName: "class")?.stringValue == "rhoe-w23-gap-table rhoe-w26-rule-table")
+        #expect(owner.sm02Attribute(forName: "class")?.stringValue == "rhoe-w23-gap-table rhoe-w26-rule-table")
         let rows = M25Contract.children(owner)
         #expect(rows.count == 2)
         let firstCell = try #require(M25Contract.children(rows[0]).first)
@@ -662,12 +662,12 @@ private enum M26Contract {
         #expect(padding.name == "mpadded")
         let strut = try #require(padding.nodes(forXPath: ".//*[local-name()='mspace'][@height='0.84em']").first as? XMLElement)
         let expectedDepths = ["0.46em", "0.36em", "0.56em", "0.4031em"]
-        #expect(strut.attribute(forName: "depth")?.stringValue == expectedDepths[index])
-        #expect(padding.attribute(forName: "depth")?.stringValue == (index == 1 ? "+0.2em" : "+0.3em"))
+        #expect(strut.sm02Attribute(forName: "depth")?.stringValue == expectedDepths[index])
+        #expect(padding.sm02Attribute(forName: "depth")?.stringValue == (index == 1 ? "+0.2em" : "+0.3em"))
         guard case .table(_, let intent) = table.kind else { throw ContractError.invalid("Missing actual table") }
         let distance = try #require(intent.authoring?.rowDistances.first)
         #expect(distance.row == 0)
-        #expect(rows[0].attribute(forName: "data-row-distance-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self))
+        #expect(rows[0].sm02Attribute(forName: "data-row-distance-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self))
     }
     try run.finish()
 }
@@ -721,17 +721,17 @@ private enum M26Contract {
                 guard case .group(let body) = node.kind else { throw ContractError.invalid("Decoration lost its nucleus owner") }
                 let owner = try M25Contract.element(node.id, in: xml)
                 if intent.kind == .underlinesegment {
-                    #expect(owner.name == "mrow" && owner.attribute(forName: "data-placement")?.stringValue == "below")
+                    #expect(owner.name == "mrow" && owner.sm02Attribute(forName: "data-placement")?.stringValue == "below")
                     #expect(try owner.nodes(forXPath: "./*[contains(@class,'segment-nucleus')]/*[@data-node='\(body.rawValue)']").count == 1)
                 } else {
                     let above = intent.kind.placement == .above
                     #expect(owner.name == (above ? "mover" : "munder"))
-                    #expect(owner.attribute(forName: above ? "accent" : "accentunder")?.stringValue == "true")
+                    #expect(owner.sm02Attribute(forName: above ? "accent" : "accentunder")?.stringValue == "true")
                     let parts = M25Contract.children(owner)
-                    #expect(parts.count == 2 && parts.first?.attribute(forName: "data-node")?.stringValue == String(body.rawValue))
+                    #expect(parts.count == 2 && parts.first?.sm02Attribute(forName: "data-node")?.stringValue == String(body.rawValue))
                     let carrier = try #require(parts.last)
                     #expect(carrier.name == "mo" && carrier.stringValue == golden[intent.kind])
-                    #expect(carrier.attribute(forName: "stretchy")?.stringValue == ([DecorationKind.vec, .dot, .ddot].contains(intent.kind) ? "false" : "true"))
+                    #expect(carrier.sm02Attribute(forName: "stretchy")?.stringValue == ([DecorationKind.vec, .dot, .ddot].contains(intent.kind) ? "false" : "true"))
                 }
             }
         }
@@ -1027,14 +1027,14 @@ enum M12Contract {
             // An XPath attribute node-set is not our document-order traversal.
             // Keep the intended sequence, and prove it against both real trees.
             let segments = M12Contract.xmlElementsPreorder(xml).filter {
-                $0.attribute(forName: "class")?.stringValue == "rhoe-w23-segment"
+                $0.sm02Attribute(forName: "class")?.stringValue == "rhoe-w23-segment"
             }
             let originalSegments = try M12Contract.notationPreorder(document).filter {
                 $0.decorationIntent.map { [.overlinesegment, .underlinesegment].contains($0.kind) } ?? false
             }
-            let xmlPlacements = segments.map { $0.attribute(forName: "data-placement")?.stringValue ?? "<missing>" }
+            let xmlPlacements = segments.map { $0.sm02Attribute(forName: "data-placement")?.stringValue ?? "<missing>" }
             let originalPlacements = originalSegments.map { $0.decorationIntent?.kind.placement == .above ? "above" : "below" }
-            let xmlOwners = segments.map { $0.attribute(forName: "data-node")?.stringValue ?? "<missing>" }
+            let xmlOwners = segments.map { $0.sm02Attribute(forName: "data-node")?.stringValue ?? "<missing>" }
             let originalOwners = originalSegments.map { String($0.id.rawValue) }
             let segmentOwnerIDs = Set(originalSegments.map(\.id))
             #expect(originalPlacements == placements && xmlPlacements == placements)
@@ -1043,28 +1043,28 @@ enum M12Contract {
             for node in document.draft.nodes { for child in node.kind.children { parentByID[child] = node.id } }
             for (element, original) in zip(segments, originalSegments) {
                 let expectedOrigin = String(decoding: try InspectionEncoding.encode(original.origin), as: UTF8.self)
-                #expect(element.attribute(forName: "data-origin")?.stringValue == expectedOrigin)
-                #expect(element.attribute(forName: "data-decoration-kind")?.stringValue == original.decorationIntent?.kind.rawValue)
+                #expect(element.sm02Attribute(forName: "data-origin")?.stringValue == expectedOrigin)
+                #expect(element.sm02Attribute(forName: "data-decoration-kind")?.stringValue == original.decorationIntent?.kind.rawValue)
                 let nuclei = (element.children ?? []).filter {
-                    ($0 as? XMLElement)?.attribute(forName: "class")?.stringValue == "rhoe-w23-segment-nucleus"
+                    ($0 as? XMLElement)?.sm02Attribute(forName: "class")?.stringValue == "rhoe-w23-segment-nucleus"
                 }
                 #expect(nuclei.count == 1)
                 let nucleus = try #require(nuclei.first as? XMLElement)
                 guard case .group(let bodyID) = original.kind else { throw ContractError.invalid("Original segment lost its typed body") }
                 let nucleusBodyOwners = (nucleus.children ?? []).map {
-                    ($0 as? XMLElement)?.attribute(forName: "data-node")?.stringValue ?? "<non-element-or-missing>"
+                    ($0 as? XMLElement)?.sm02Attribute(forName: "data-node")?.stringValue ?? "<non-element-or-missing>"
                 }
                 #expect(nucleusBodyOwners == [String(bodyID.rawValue)])
                 var xmlParent = element.parent
                 while let parent = xmlParent,
-                      (parent as? XMLElement)?.attribute(forName: "class")?.stringValue != "rhoe-w23-segment" {
+                      (parent as? XMLElement)?.sm02Attribute(forName: "class")?.stringValue != "rhoe-w23-segment" {
                     xmlParent = parent.parent
                 }
                 var originalParent = parentByID[original.id]
                 while let parent = originalParent, !segmentOwnerIDs.contains(parent) {
                     originalParent = parentByID[parent]
                 }
-                let xmlParentOwner = (xmlParent as? XMLElement)?.attribute(forName: "data-node")?.stringValue
+                let xmlParentOwner = (xmlParent as? XMLElement)?.sm02Attribute(forName: "data-node")?.stringValue
                 #expect(xmlParentOwner == originalParent.map { String($0.rawValue) })
             }
             #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == text)
@@ -1315,31 +1315,31 @@ enum M12Contract {
             #expect(bundle.notation == document && bundle.css == exactCSS)
             #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision && bundle.resourceDependencies.isEmpty)
             let elements = M12Contract.xmlElementsPreorder(try XMLDocument(xmlString: bundle.markup))
-            let markers = elements.filter { $0.attribute(forName: "data-rhoe-authored-style") != nil }
-            let actualOwners = markers.map { $0.attribute(forName: "data-node")?.stringValue ?? "<missing>" }
+            let markers = elements.filter { $0.sm02Attribute(forName: "data-rhoe-authored-style") != nil }
+            let actualOwners = markers.map { $0.sm02Attribute(forName: "data-node")?.stringValue ?? "<missing>" }
             let expectedOwners = authored.map { String($0.id.rawValue) }
             #expect(markers.count == authored.count && actualOwners == expectedOwners)
             for (element, node) in zip(markers, authored) {
                 let style = try #require(node.mathStyle)
                 let expectedOrigin = String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self)
                 #expect(element.localName == "mstyle")
-                #expect(element.attribute(forName: "data-rhoe-authored-style")?.stringValue == style.rawValue)
-                #expect(element.attribute(forName: "data-origin")?.stringValue == expectedOrigin)
-                #expect(element.attribute(forName: "displaystyle")?.stringValue == (style == .display ? "true" : "false"))
-                #expect(element.attribute(forName: "scriptlevel")?.stringValue == (style == .script ? "1" : style == .scriptScript ? "2" : "0"))
+                #expect(element.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == style.rawValue)
+                #expect(element.sm02Attribute(forName: "data-origin")?.stringValue == expectedOrigin)
+                #expect(element.sm02Attribute(forName: "displaystyle")?.stringValue == (style == .display ? "true" : "false"))
+                #expect(element.sm02Attribute(forName: "scriptlevel")?.stringValue == (style == .script ? "1" : style == .scriptScript ? "2" : "0"))
             }
             for node in original {
-                let owned = elements.filter { $0.attribute(forName: "data-node")?.stringValue == String(node.id.rawValue) }
+                let owned = elements.filter { $0.sm02Attribute(forName: "data-node")?.stringValue == String(node.id.rawValue) }
                 #expect(owned.count == 1)
-                #expect(owned.first?.attribute(forName: "data-rhoe-authored-style")?.stringValue == node.mathStyle?.rawValue)
+                #expect(owned.first?.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == node.mathStyle?.rawValue)
             }
-            for element in elements where element.localName == "mstyle" && element.attribute(forName: "data-node") == nil {
-                #expect(element.attribute(forName: "data-rhoe-authored-style") == nil)
+            for element in elements where element.localName == "mstyle" && element.sm02Attribute(forName: "data-node") == nil {
+                #expect(element.sm02Attribute(forName: "data-rhoe-authored-style") == nil)
                 if control.style == nil { unmarkedGeneratedStyles += 1 }
             }
-            let nuclei = elements.filter { $0.attribute(forName: "class")?.stringValue == "rhoe-w23-segment-nucleus" }
-            #expect(nuclei.allSatisfy { $0.attribute(forName: "data-rhoe-authored-style") == nil })
-            let tex = elements.filter { $0.localName == "annotation" && $0.attribute(forName: "encoding")?.stringValue == "application/x-tex" }
+            let nuclei = elements.filter { $0.sm02Attribute(forName: "class")?.stringValue == "rhoe-w23-segment-nucleus" }
+            #expect(nuclei.allSatisfy { $0.sm02Attribute(forName: "data-rhoe-authored-style") == nil })
+            let tex = elements.filter { $0.localName == "annotation" && $0.sm02Attribute(forName: "encoding")?.stringValue == "application/x-tex" }
             #expect(tex.count == 1 && tex.first?.stringValue?.utf8.elementsEqual(control.text.utf8) == true)
             let terminal: [String: Any] = ["id": control.id, "mode": mode.rawValue,
                 "sourceOutcomeSHA256": M12Contract.sha(sourceData), "presentationSHA256": outcomeSHA,
@@ -1452,7 +1452,7 @@ private enum M12RawStructural {
     let text = try #require(records.first?.stringValue), owner = try #require(records.first as? XMLElement)
     let actual = try JSONDecoder().decode(RawDataAnnotation.self, from: Data(text.utf8))
     let expected = try #require(document.draft.nodes.first(where: { $0.rawDataAnnotation != nil })?.rawDataAnnotation)
-    #expect(records.count == 1 && owner.attribute(forName: "data-owner-node")?.stringValue == "2")
+    #expect(records.count == 1 && owner.sm02Attribute(forName: "data-owner-node")?.stringValue == "2")
     #expect(actual == expected && actual.attributes == attrs && actual.attributes[0] != actual.attributes[1])
     for name in attrs.map(\.name) { #expect(try xml.nodes(forXPath: "//*[@*[name()='" + name + "']]").isEmpty) }
     #expect(try xml.nodes(forXPath: "//*[local-name()='script' or local-name()='img' or local-name()='svg']").isEmpty)
@@ -1464,7 +1464,7 @@ private enum M12RawStructural {
     let nested = try M12RawStructural.nested(), bundle = try M12Contract.exported(M12RawStructural.export(nested))
     let xml = try XMLDocument(xmlString: bundle.markup), raw = try xml.nodes(forXPath: M12RawStructural.xpath)
     #expect(raw.count == 2)
-    #expect(raw.compactMap { ($0 as? XMLElement)?.attribute(forName: "data-owner-node")?.stringValue } == ["2", "3"])
+    #expect(raw.compactMap { ($0 as? XMLElement)?.sm02Attribute(forName: "data-owner-node")?.stringValue } == ["2", "3"])
     for (node, output) in zip(nested.draft.nodes.filter({ $0.rawDataAnnotation != nil }), raw) {
         let text = try #require(output.stringValue)
         #expect(try JSONDecoder().decode(RawDataAnnotation.self, from: Data(text.utf8)) == node.rawDataAnnotation)
@@ -1542,21 +1542,21 @@ private enum M12RawStructural {
     var ledger: [[String: Any]] = []
     func mathTokens(_ elements: [XMLElement]) -> [[String]] {
         elements.filter { ["mi", "mn", "mo"].contains($0.localName ?? "") }.map {
-            [$0.localName ?? "", $0.stringValue ?? "", $0.attribute(forName: "data-atom-class")?.stringValue ?? "",
-             $0.attribute(forName: "data-effective-atom-class")?.stringValue ?? "",
-             $0.attribute(forName: "mathvariant")?.stringValue ?? ""]
+            [$0.localName ?? "", $0.stringValue ?? "", $0.sm02Attribute(forName: "data-atom-class")?.stringValue ?? "",
+             $0.sm02Attribute(forName: "data-effective-atom-class")?.stringValue ?? "",
+             $0.sm02Attribute(forName: "mathvariant")?.stringValue ?? ""]
         }
     }
     func spaces(_ elements: [XMLElement]) -> [String] {
-        elements.filter { $0.localName == "mspace" && $0.attribute(forName: "data-tex-mu") != nil }.map {
-            $0.attribute(forName: "data-tex-mu")?.stringValue ?? "<missing>"
+        elements.filter { $0.localName == "mspace" && $0.sm02Attribute(forName: "data-tex-mu") != nil }.map {
+            $0.sm02Attribute(forName: "data-tex-mu")?.stringValue ?? "<missing>"
         }
     }
     func mathScopes(_ elements: [XMLElement]) -> [[String]] {
         let names = ["mstyle", "msup", "msub", "msubsup", "munder", "mover", "munderover", "mfrac", "msqrt", "mroot"]
         return elements.filter { names.contains($0.localName ?? "") }.map {
-            [$0.localName ?? "", $0.attribute(forName: "displaystyle")?.stringValue ?? "",
-             $0.attribute(forName: "scriptlevel")?.stringValue ?? ""]
+            [$0.localName ?? "", $0.sm02Attribute(forName: "displaystyle")?.stringValue ?? "",
+             $0.sm02Attribute(forName: "scriptlevel")?.stringValue ?? ""]
         }
     }
     for control in controls {
@@ -1606,24 +1606,24 @@ private enum M12RawStructural {
             #expect(bundle.resourceDependencies.isEmpty)
             let xml = try XMLDocument(xmlString: bundle.markup), elements = M12Contract.xmlElementsPreorder(xml)
             let annotations = elements.filter {
-                $0.localName == "annotation" && $0.attribute(forName: "encoding")?.stringValue == RawDataContract.annotationEncoding
+                $0.localName == "annotation" && $0.sm02Attribute(forName: "encoding")?.stringValue == RawDataContract.annotationEncoding
             }
             #expect(annotations.count == owners.count)
-            #expect(annotations.map { $0.attribute(forName: "data-owner-node")?.stringValue ?? "<missing>" } == owners.map { String($0.id.rawValue) })
+            #expect(annotations.map { $0.sm02Attribute(forName: "data-owner-node")?.stringValue ?? "<missing>" } == owners.map { String($0.id.rawValue) })
             for (annotation, owner) in zip(annotations, owners) {
                 let payload = try #require(annotation.stringValue)
                 let record = try JSONDecoder().decode(RawDataAnnotation.self, from: Data(payload.utf8))
                 #expect(record == owner.rawDataAnnotation)
                 for attribute in record.attributes {
-                    #expect(elements.allSatisfy { $0.attribute(forName: attribute.name) == nil })
+                    #expect(elements.allSatisfy { $0.sm02Attribute(forName: attribute.name) == nil })
                 }
             }
             for node in document.draft.nodes {
-                #expect(elements.filter { $0.attribute(forName: "data-node")?.stringValue == String(node.id.rawValue) }.count == 1)
+                #expect(elements.filter { $0.sm02Attribute(forName: "data-node")?.stringValue == String(node.id.rawValue) }.count == 1)
             }
             #expect(elements.allSatisfy { !["script", "style", "img", "image", "svg", "iframe", "object"].contains($0.localName ?? "") })
             #expect(!bundle.css.contains("javascript:inert") && !bundle.css.contains("evil()"))
-            let tex = elements.filter { $0.localName == "annotation" && $0.attribute(forName: "encoding")?.stringValue == "application/x-tex" }
+            let tex = elements.filter { $0.localName == "annotation" && $0.sm02Attribute(forName: "encoding")?.stringValue == "application/x-tex" }
             #expect(tex.count == 1 && tex.first?.stringValue?.utf8.elementsEqual(control.text.utf8) == true)
             let firstRecord = try #require(owners.first?.rawDataAnnotation)
             var oldHashes: [String: String] = [:]

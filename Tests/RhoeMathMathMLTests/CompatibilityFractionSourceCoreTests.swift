@@ -75,7 +75,7 @@ private enum KFraction {
         }
         let bundle = try KFraction.core(doc, registry), xml = try XMLDocument(xmlString: bundle.markup)
         let marker = try #require(xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']").first as? XMLElement)
-        #expect(marker.attribute(forName: "data-fraction-command")?.stringValue == command.command)
+        #expect(marker.sm02Attribute(forName: "data-fraction-command")?.stringValue == command.command)
         if command == .cfrac { #expect(bundle.diagnostics.contains { $0.featureID == "core-continued-fraction-strut" && $0.code == .fidelityLoss }) }
     }
     for old in [try RegistrySnapshot.featuresPrimary(), try .featuresPrimaryDotless(), try .featuresStretch()] {

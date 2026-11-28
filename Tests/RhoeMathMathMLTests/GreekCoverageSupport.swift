@@ -127,10 +127,10 @@ enum GreekCoverage {
         try require(mi.count == 1, "one Core identifier")
         guard let element = mi.first as? XMLElement else { throw ContractError.invalid("Missing Core mi") }
         try require(element.stringValue?.utf8.elementsEqual(entry.text.utf8) == true
-            && element.attribute(forName: "mathvariant")?.stringValue == (entry.variant == .normal ? "normal" : nil)
-            && element.attribute(forName: "data-compatibility-face")?.stringValue == entry.face.rawValue, "Core scalar/variant")
+            && element.sm02Attribute(forName: "mathvariant")?.stringValue == (entry.variant == .normal ? "normal" : nil)
+            && element.sm02Attribute(forName: "data-compatibility-face")?.stringValue == entry.face.rawValue, "Core scalar/variant")
         let origin = try JSONDecoder().decode(NotationOrigin.self,
-            from: Data((element.attribute(forName: "data-origin")?.stringValue ?? "").utf8))
+            from: Data((element.sm02Attribute(forName: "data-origin")?.stringValue ?? "").utf8))
         try require(origin == atom.origin, "serialized actual provenance")
         let annotation = try xml.nodes(forXPath: "//*[local-name()='annotation']").first
         try require(annotation?.stringValue?.utf8.elementsEqual(entry.input.utf8) == true, "inert exact source annotation")

@@ -58,7 +58,7 @@ private enum FeatureSourceControl {
             let owners = try xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']")
             #expect(owners.count == 1)
             let owner = try #require(owners.first as? XMLElement)
-            let origin = try #require(owner.attribute(forName: "data-origin")?.stringValue)
+            let origin = try #require(owner.sm02Attribute(forName: "data-origin")?.stringValue)
             #expect(try JSONDecoder().decode(NotationOrigin.self, from: Data(origin.utf8)) == node.origin)
         }
         return bundle

@@ -36,12 +36,12 @@ import RhoeMathMathML
                 for node in document.draft.nodes { try request.sources.validate(node.origin) }
                 let xml = try XMLDocument(xmlString: core.markup)
                 let label = try #require(try xml.nodes(forXPath: "//*[local-name()='mi'][text()='" + name + "']").first as? XMLElement)
-                #expect(label.attribute(forName: "mathvariant")?.stringValue == "normal")
+                #expect(label.sm02Attribute(forName: "mathvariant")?.stringValue == "normal")
                 // Reviewed A08 mathit{x} meaning is U+1D465 with effective normal
                 // mathvariant; only the function label ignores the outer font.
                 let variableText = wrapped ? "\u{1D465}" : "x"
                 let variable = try #require(try xml.nodes(forXPath: "//*[local-name()='mi'][text()='" + variableText + "']").first as? XMLElement)
-                #expect(variable.attribute(forName: "mathvariant")?.stringValue == (wrapped ? "normal" : nil))
+                #expect(variable.sm02Attribute(forName: "mathvariant")?.stringValue == (wrapped ? "normal" : nil))
                 let attachment = name == "inf" && mode == .display ? "munderover" : "msubsup"
                 #expect(try xml.nodes(forXPath: "//*[local-name()='" + attachment + "']").count == 1)
                 #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == source)
