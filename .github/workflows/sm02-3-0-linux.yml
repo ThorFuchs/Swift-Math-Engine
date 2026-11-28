@@ -1,0 +1,46 @@
+name: SM02.3.0 streaming digest Linux
+on:
+  push:
+    branches: [feature/sm02.3.0-streaming-digest]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Python for qualification
+        shell: bash
+        run: |
+          if ! command -v python3 >/dev/null; then
+            apt-get update
+            apt-get install -y python3
+          fi
+          python3 --version
+      - name: Qualify
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash Scripts/SM02.3.0/qualify.sh
+      - name: Package evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/sm02-3-0-upload"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/sm02-3-0-upload/evidence.tar.gz" sm02-3-0-evidence
+          cd "$RUNNER_TEMP/sm02-3-0-upload"
+          if command -v sha256sum >/dev/null; then sha256sum evidence.tar.gz > SHA256SUMS; else shasum -a 256 evidence.tar.gz > SHA256SUMS; fi
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm02-3-0-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm02-3-0-upload
+          if-no-files-found: error
+          retention-days: 90

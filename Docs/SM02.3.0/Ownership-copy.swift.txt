@@ -1,0 +1,6 @@
+import SwiftMathDigest
+func probe() {
+    let state = Digest.Accumulator()
+    let other = copy state
+    _ = other.finalize()
+}

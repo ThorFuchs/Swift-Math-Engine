@@ -1,0 +1,7 @@
+import Foundation
+import SwiftMathDigest
+func probe() {
+    var state = Digest.Accumulator()
+    _ = state.finalize()
+    state.update(Data())
+}

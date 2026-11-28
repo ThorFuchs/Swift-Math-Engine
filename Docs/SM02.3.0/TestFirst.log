@@ -1,0 +1,50 @@
+Test-first typecheck against sealed Digest.swift, Apple Swift 6.4.2
+Test source SHA-256: f05efc8c7caa18abc753662d8d60b90f20ffcf45558117f56328f779619f189a
+Exit: 1 (expected: accumulator unavailable)
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:24:36: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 22 |             XCTAssertEqual(Digest.hex(Digest.sha256(bytes)), expected, id)
+ 23 |             for size in [1, 55, 56, 63, 64, 65, 4096, 65536] {
+ 24 |                 var state = Digest.Accumulator()
+    |                                    `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 25 |                 state.update(Data())
+ 26 |                 var offset = 0
+
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:37:36: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 35 |                 XCTAssertEqual(Digest.hex(result), expected, "\(id), chunk \(size)")
+ 36 |             }
+ 37 |             var irregular = Digest.Accumulator()
+    |                                    `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 38 |             var offset = 0
+ 39 |             var seed: UInt64 = 0x1234_5678
+
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:56:28: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 54 |
+ 55 |     func testIndependentInterleavedAccumulators() {
+ 56 |         var first = Digest.Accumulator()
+    |                            `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 57 |         var second = Digest.Accumulator()
+ 58 |         first.update(Data([0x61]))
+
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:57:29: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 55 |     func testIndependentInterleavedAccumulators() {
+ 56 |         var first = Digest.Accumulator()
+ 57 |         var second = Digest.Accumulator()
+    |                             `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 58 |         first.update(Data([0x61]))
+ 59 |         second.update(Data([0x32, 0x38]))
+
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:68:32: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 66 |     func testChunkOrderAndContentAreSignificant() {
+ 67 |         func hash(_ chunks: [Data]) -> [UInt8] {
+ 68 |             var state = Digest.Accumulator()
+    |                                `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 69 |             for chunk in chunks { state.update(chunk) }
+ 70 |             return state.finalize()
+
+Tests/SwiftMathDigestTests/IncrementalDigestTests.swift:88:28: error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 86 |         let handle = try FileHandle(forReadingFrom: url)
+ 87 |         defer { try? handle.close() }
+ 88 |         var state = Digest.Accumulator()
+    |                            `- error: reference to member 'Accumulator' cannot be resolved without a contextual type
+ 89 |         var count = 0
+ 90 |         var maxChunk = 0

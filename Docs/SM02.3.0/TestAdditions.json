@@ -1,0 +1,7 @@
+[
+  "SwiftMathDigestTests.IncrementalDigestTests/testAlteredTruncatedAndOversizedStreamsNeverPublish",
+  "SwiftMathDigestTests.IncrementalDigestTests/testChunkOrderAndContentAreSignificant",
+  "SwiftMathDigestTests.IncrementalDigestTests/testIndependentInterleavedAccumulators",
+  "SwiftMathDigestTests.IncrementalDigestTests/testKnownAnswersAcrossIncrementalBoundaries",
+  "SwiftMathDigestTests.IncrementalDigestTests/testOriginalCorporaStreamInBoundedChunks"
+]

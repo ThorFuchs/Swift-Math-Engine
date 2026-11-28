@@ -10,6 +10,22 @@ import CryptoKit
 
 /// Package-only SHA-256 boundary. No provider-specific values cross this boundary.
 package enum Digest {
+    /// A uniquely owned incremental hash. `finalize` consumes the state, so it
+    /// cannot be copied, updated, or finalized again after completion.
+    package struct Accumulator: ~Copyable {
+        private var hasher = SHA256()
+
+        package init() {}
+
+        package mutating func update(_ data: Data) {
+            hasher.update(data: data)
+        }
+
+        package consuming func finalize() -> [UInt8] {
+            Array(hasher.finalize())
+        }
+    }
+
     #if os(Linux)
     package static let provider = "Swift Crypto"
     #else
