@@ -1,0 +1,393 @@
+{
+  "edges": "target -> direct dependencies",
+  "phase": "Inactive SM01 bootstrap and SM02 mathematical product sketches. SM02 qualification retains SM01 bootstrap and expands donor tests.",
+  "manifestTargets": {
+    "RhoeMathModel": [],
+    "RhoeMathCatalog": [
+      "RhoeMathModel",
+      "SwiftMathDigest"
+    ],
+    "RhoeMathNotation": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathTeX": [
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathNotation"
+    ],
+    "RhoeMathMathML": [
+      "RhoeMathModel",
+      "RhoeMathCatalog"
+    ],
+    "RhoeMath": [
+      "RhoeMathModel"
+    ],
+    "SwiftMathStructural": [
+      "RhoeMath",
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathTeX",
+      "RhoeMathMathML"
+    ],
+    "RhoeMathFontData": [
+      "RhoeMathModel",
+      "SwiftMathDigest"
+    ],
+    "RhoeMathLayout": [
+      "RhoeMathModel",
+      "RhoeMathFontData",
+      "RhoeMathNotation"
+    ],
+    "RhoeMathKaTeXResources": [],
+    "RhoeMathOpenTypeResources": [
+      "RhoeMathModel",
+      "SwiftMathDigest"
+    ],
+    "RhoeMathNativeContracts": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathAppleFonts": [
+      "RhoeMathModel",
+      "RhoeMathFontData",
+      "RhoeMathNativeContracts",
+      "RhoeMathKaTeXResources",
+      "SwiftMathDigest"
+    ],
+    "RhoeMathQuartz": [
+      "RhoeMathModel",
+      "RhoeMathNativeContracts"
+    ],
+    "RhoeMathHeadless": [
+      "RhoeMath",
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathTeX",
+      "RhoeMathNotation",
+      "RhoeMathMathML",
+      "RhoeMathAppleFonts",
+      "RhoeMathLayout",
+      "RhoeMathQuartz",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathNativeContracts"
+    ],
+    "RhoeMathSwiftUI": [
+      "RhoeMathModel",
+      "RhoeMathQuartz"
+    ],
+    "SwiftMathDigest": []
+  },
+  "products": [
+    {
+      "product": "SwiftMathNotation",
+      "targets": [
+        "RhoeMathModel"
+      ],
+      "closure": [
+        "RhoeMathModel"
+      ],
+      "host": "portable candidate pending external-client qualification"
+    },
+    {
+      "product": "SwiftMathTeX",
+      "targets": [
+        "RhoeMathTeX"
+      ],
+      "closure": [
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "SwiftMathDigest"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathMathML",
+      "targets": [
+        "RhoeMathMathML"
+      ],
+      "closure": [
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathStructural",
+      "targets": [
+        "SwiftMathStructural"
+      ],
+      "closure": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "SwiftMathDigest",
+        "SwiftMathStructural"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathDisplayList",
+      "targets": [
+        "RhoeMathModel"
+      ],
+      "closure": [
+        "RhoeMathModel"
+      ],
+      "host": "portable candidate pending external-client qualification"
+    },
+    {
+      "product": "SwiftMathFontData",
+      "targets": [
+        "RhoeMathFontData"
+      ],
+      "closure": [
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathLayout",
+      "targets": [
+        "RhoeMathLayout"
+      ],
+      "closure": [
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "SwiftMathDigest"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathNative",
+      "targets": [
+        "RhoeMathHeadless"
+      ],
+      "closure": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathHeadless",
+        "RhoeMathKaTeXResources",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX",
+        "SwiftMathDigest"
+      ],
+      "host": "macOS",
+      "api": "Migration alias for RhoeMathHeadless and HeadlessEngine; shared-Compilation native facade is future work."
+    },
+    {
+      "product": "SwiftMathQuartz",
+      "targets": [
+        "RhoeMathQuartz"
+      ],
+      "closure": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz"
+      ],
+      "host": "macOS"
+    },
+    {
+      "product": "SwiftMathSwiftUI",
+      "targets": [
+        "RhoeMathSwiftUI"
+      ],
+      "closure": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI"
+      ],
+      "host": "macOS"
+    }
+  ],
+  "structuralPortabilitySeam": {
+    "actualImport": "The sealed donor catalog imports CryptoKit directly.",
+    "next": "SM01 qualifies the internal digest using CryptoKit and Linux Crypto. SM02 integrates the catalog edge and qualifies a real external structural client in SM03.",
+    "macOSNativeTargets": [
+      "RhoeMathAppleFonts",
+      "RhoeMathHeadless",
+      "RhoeMathKaTeXResources",
+      "RhoeMathNativeContracts",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathQuartz",
+      "RhoeMathSwiftUI"
+    ]
+  },
+  "postEquivalenceIntent": {
+    "targets": {
+      "RhoeMathModel": [],
+      "RhoeMathCatalog": [
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathNotation": [
+        "RhoeMathModel"
+      ],
+      "RhoeMathTeX": [
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathNotation"
+      ],
+      "RhoeMathMathML": [
+        "RhoeMathModel",
+        "RhoeMathCatalog"
+      ],
+      "RhoeMath": [
+        "RhoeMathModel"
+      ],
+      "SwiftMathStructural": [
+        "RhoeMath",
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathTeX",
+        "RhoeMathMathML"
+      ],
+      "RhoeMathFontData": [
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathLayout": [
+        "MathKaTeXLayout",
+        "MathOpenTypeLayout"
+      ],
+      "RhoeMathKaTeXResources": [],
+      "RhoeMathOpenTypeResources": [
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathNativeContracts": [
+        "RhoeMathModel"
+      ],
+      "RhoeMathAppleFonts": [
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNativeContracts",
+        "RhoeMathKaTeXResources",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathQuartz": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "RhoeMathHeadless": [
+        "RhoeMath",
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathTeX",
+        "RhoeMathNotation",
+        "RhoeMathMathML",
+        "RhoeMathAppleFonts",
+        "RhoeMathLayout",
+        "RhoeMathQuartz",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathNativeContracts"
+      ],
+      "RhoeMathSwiftUI": [
+        "RhoeMathModel",
+        "RhoeMathQuartz"
+      ],
+      "MathLayoutCommon": [
+        "RhoeMathModel",
+        "RhoeMathFontData"
+      ],
+      "MathKaTeXLayout": [
+        "MathLayoutCommon",
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNotation"
+      ],
+      "MathOpenTypeLayout": [
+        "MathLayoutCommon",
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNotation"
+      ],
+      "MathXML": [
+        "RhoeMathModel"
+      ],
+      "MathTypst": [
+        "RhoeMathModel"
+      ],
+      "MathSVG": [
+        "RhoeMathModel"
+      ],
+      "SwiftMathDigest": []
+    },
+    "note": "After SM03, model or physical extraction requires separate review. RhoeMathLayout becomes a compatibility composition only after independent extraction equivalence. The final SVG glyph-outline provider and shared-Compilation native facade have separate acceptance.",
+    "products": {
+      "SwiftMathKaTeXLayout": "MathKaTeXLayout",
+      "SwiftMathOpenTypeLayout": "MathOpenTypeLayout",
+      "SwiftMathXML": "MathXML",
+      "SwiftMathTypst": "MathTypst",
+      "SwiftMathSVG": "MathSVG"
+    }
+  },
+  "sm01": {
+    "manifest": "Package.SM01.proposed.swift.txt",
+    "targets": {
+      "SwiftMathDigest": [],
+      "SwiftMathBootstrap": [
+        "SwiftMathDigest"
+      ],
+      "SwiftMathDigestTests": [
+        "SwiftMathDigest"
+      ],
+      "SwiftMathBootstrapTests": [
+        "SwiftMathBootstrap"
+      ]
+    },
+    "products": [
+      {
+        "product": "SwiftMathBootstrap",
+        "targets": [
+          "SwiftMathBootstrap"
+        ],
+        "closure": [
+          "SwiftMathBootstrap",
+          "SwiftMathDigest"
+        ]
+      }
+    ]
+  },
+  "digest": {
+    "target": "SwiftMathDigest",
+    "access": "package internal, no public product",
+    "apple": {
+      "module": "CryptoKit",
+      "linkage": "platform framework"
+    },
+    "linux": {
+      "package": "swift-crypto",
+      "url": "https://github.com/apple/swift-crypto.git",
+      "product": "Crypto",
+      "condition": "linux",
+      "version": null,
+      "pinRequiredAt": "SM01"
+    },
+    "sm02ConsumerTargets": [
+      "RhoeMathCatalog",
+      "RhoeMathFontData",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathAppleFonts"
+    ],
+    "qualificationNote": "Review donor harness hash calls by purpose. Keep independent oracles independent; avoid mass adaptation of historical tools."
+  }
+}

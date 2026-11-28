@@ -1,0 +1,133 @@
+import collections as co, hashlib, json, pathlib as pl, re, subprocess as sp
+import argparse
+
+parser = argparse.ArgumentParser(description="Regenerate the SM00 sealed donor inventories.")
+parser.add_argument("donor_git_dir", type=pl.Path)
+parser.add_argument("manifest_dump", type=pl.Path)
+parser.add_argument("docs_directory", type=pl.Path)
+args = parser.parse_args()
+out = args.docs_directory
+git = ["git", "--git-dir=" + str(args.donor_git_dir)]
+def call(*options):
+    return sp.check_output([*git, *options])
+def put(name, obj):
+    (out/name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+seal = "591a1745c4243d28b460c33d2fa47d94f05fbd51"
+tree = "b3dfe605a0668d522fbda513040958b39028c9ce"
+assert call("rev-parse", seal + "^{tree}").decode().strip() == tree
+meta = json.loads(args.manifest_dump.read_text())
+decl={t['name']:t for t in meta['targets']}
+paths={}
+for raw in call('ls-tree','-rlz',seal).split(b'\0'):
+ if raw:
+  hdr,path=raw.decode().split('\t',1); mode,kind,blob,size=hdr.split()
+  paths[path]=(mode,kind,blob,int(size) if size!='-' else None)
+assert len(paths)==14466
+qualification = json.loads((out/'QualificationInputs.json').read_text())
+closure = qualification['dependencyClosure']
+test_inputs = {row['path'] for row in closure['trackedLiteralTestResources']}
+w01 = {row['path'] for row in qualification['w01ByteContract']['requiredPayloads']}
+for row in qualification['skipLedger']['rows']:
+    for item in row['exactInputAndHistoricalIndexes']:
+        if item['path'] in paths:
+            test_inputs.add(item['path'])
+assert test_inputs <= paths.keys() and w01 <= paths.keys()
+
+dev={'RhoeMathContractFixtures','RhoeMathNativeContractFixtures','RhoeMathFixtureKit','RhoeMathFixtureTool','RhoeMathLab','RhoeMathLabResources'}
+keptqual={'RhoeMathNativeCheck','RhoeMathParserProbe','RhoeMathOperationCheck'}
+roots={}
+for n,t in decl.items():
+ root=t.get('path') or ('Tests/' if t['type']=='test' else 'Sources/')+n
+ roots[n]=root
+def belong(p):
+ for name,root in roots.items():
+  if p.startswith(root+'/'):
+   t=decl[name];rel=p[len(root)+1:]
+   if any(rel==e or rel.startswith(e+'/') for e in t['exclude']):continue
+   if t.get('sources') and not any(rel==e or rel.startswith(e+'/') for e in t['sources']):continue
+   return name
+ if p.startswith('Tests/RhoeMathLabTests/'):return 'LabStandalone'
+ return ''
+def desc(p,n):
+ t=decl.get(n,{})
+ if p.startswith('Evidence/'):raise RuntimeError(p)
+ if n=='LabStandalone' or t.get('type')=='test':return ('mechanical','test','SM02',p,'TEST')
+ if n in dev:return ('development','consumer or test support','SM02',p,'DEV')
+ if n in keptqual:return ('replacement','qualification executable','SM01–SM03',p,'QUAL')
+ if t.get('type')=='executable':return ('development','historical executable','retained donor', '', 'PROBE')
+ if n and p.startswith('Sources/'):
+  cat='resource' if '/Resources/' in p else 'implementation'
+  if cat=='resource':return ('direct',cat,'SM02',p,'RESOURCE')
+  return ('direct',cat,'SM02',p,'SOURCE')
+ if p in test_inputs or p in w01:return ('direct','guarded qualification input','SM01–SM03',p,'GUARDED_INPUT')
+ if p.startswith('Tests/Fixtures/'):return ('direct','qualification input','SM02',p,'FIXTURE')
+ if p.startswith(('Catalog/','ThirdParty/')):return ('development','reference or catalogue input','SM01–SM03',p,'REFERENCE')
+ if p.startswith(('.github/','script/','Tools/Admission/','Tools/RC1/','Tools/Catalog/','Tools/Reference/','Tools/Integration/')):return ('replacement','qualification infrastructure','SM01–SM03',p,'QUAL')
+ if p.startswith('Examples/'):return ('mechanical','external consumer example','SM02',p,'EXAMPLE')
+ if p=='Package.swift':return ('replacement','manifest','SM01–SM02',p,'PACKAGE')
+ if p in ('PACKAGE-MANIFEST.json','Launch/W01/PACKAGE_MANIFEST.json','Launch/W25/proposals/STRUCTURAL_SEEDS.json'):
+  return ('direct','historical qualification authority','SM01–SM03',p,'AUTHORITY')
+ if p.startswith(('Specs/RC1/S0/','Specs/RC1/S1/','Specs/RC1/S2/','Specs/RC1/ZeroAudit/','Specs/RC1/RM01_1/')):
+  return ('development','historical test and evidence authority','SM02–SM03','','INDEX')
+ return ('deferred','historical context or research','retained donor','','ARCHIVE')
+scan_pat=re.compile(r'^\s*(?:(?:(?:@[\w.]+(?:\([^)]*\))?|public|internal|package|private|fileprivate)\s+)+)?import\s+(?:(?:struct|class|enum|protocol|let|var|func|typealias)\s+)?([A-Za-z_][\w]*)')
+api_pat=re.compile(r'^\s*(?:@[\w.]+\s+)*(?:open|public)(?:\s|$)')
+pending=[]
+for p in paths:
+ n=belong(p); lane=desc(p,n)
+ if (lane[0] != 'deferred' and (lane[4]!='INDEX' or p.endswith(('.json','.jsonl','.gz','.log')))) or (p.startswith('Tests/') or p.endswith(('LICENSE','NOTICE','OFL.txt'))):
+  if paths[p][1]=='blob':pending.append(p)
+facts={}; refs=[]; targets={n:dict(swiftFiles=0,imports={},publicDeclarationLines=0,files=0,bytes=0) for n in [*decl,'LabStandalone']}
+hashes={}
+expected_w01 = {row['path']: row for row in qualification['w01ByteContract']['requiredPayloads']}
+proc=sp.Popen([*git,'cat-file','--batch'],stdin=sp.PIPE,stdout=sp.PIPE)
+for p in pending:
+ mode,kind,blob,size=paths[p]
+ proc.stdin.write((blob+'\n').encode());proc.stdin.flush()
+ head=proc.stdout.readline().decode().split();assert head==[blob,'blob',str(size)]
+ data=proc.stdout.read(size);assert len(data)==size and proc.stdout.read(1)==b'\n'
+ hashes[p]=hashlib.sha256(data).hexdigest()
+ if p in expected_w01:
+  assert hashes[p] == expected_w01[p]['sha256'] and size == expected_w01[p]['bytes'],p
+ n=belong(p)
+ if not p.endswith('.swift') or not n:continue
+ t=targets[n];t['swiftFiles']+=1
+ cond=[]; f={'path':p,'target':n,'imports':[],'publicDeclarations':[]}
+ for i,line in enumerate(data.decode('utf-8').splitlines(),1):
+  s=line.strip()
+  if s.startswith('#if '):cond.append(s[4:])
+  elif s.startswith('#elseif ') and cond:cond[-1]=s[8:]+' (elseif)'
+  elif s=='#else' and cond:cond[-1]='else of '+cond[-1]
+  elif s=='#endif' and cond:cond.pop()
+  m=scan_pat.match(line)
+  if m:
+   module=m[1]; f['imports'].append([i,module,list(cond)])
+   t['imports'].setdefault(module,[]).append([p,i,list(cond)])
+  if api_pat.match(line):f['publicDeclarations'].append([i,s]); t['publicDeclarationLines']+=1
+  if (decl.get(n,{}).get('type')=='test' or n=='LabStandalone' or n in keptqual) and re.search(r'#filePath|appendingPathComponent|(?:Data|String)\(contentsOf:|ProcessInfo.processInfo.environment|Bundle\.module|\bgit\s+show',s):
+   refs.append([p,i,s])
+ facts[p]=f
+proc.stdin.close();assert proc.wait()==0
+for p in paths:
+ n=belong(p)
+ if n:targets[n]['files']+=1;targets[n]['bytes']+=paths[p][-1] or 0
+table=['path\tmode\tgit_object\tbytes\tsha256_where_hashed\tdonor_target\tdisposition\tphase\tproposed_path\tpolicy\n'];count=co.Counter()
+for p,(mode,kind,blob,size) in paths.items():
+ n=belong(p); disposition,category,phase,destination,rule=desc(p,n);count[disposition]+=1
+ assert '\t' not in p and '\n' not in p
+ table.append('\t'.join([p,mode,blob,str(size or 0),hashes.get(p,''),n,disposition,phase,destination,rule])+'\n')
+(out/'MigrationFiles.tsv').write_text(''.join(table))
+with (out/'SwiftSourceInventory.jsonl').open('w') as f:
+ for key in sorted(facts):f.write(json.dumps(facts[key],ensure_ascii=False,separators=(',',':'))+'\n')
+with (out/'ReaderCandidates.jsonl').open('w') as f:
+ for row in refs:f.write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
+report=[]
+for n,t in targets.items():
+ d=decl.get(n,{}); imports=t.pop('imports'); actual=set(imports)&decl.keys()
+ ds={next(iter(k.values()))[0] for k in d.get('dependencies',[])}
+ report.append({'name':n,'root':roots.get(n,'Tests/RhoeMathLabTests'),'type':d.get('type','standalone'),'manifestDependencies':d.get('dependencies',[]),'resourceRules':d.get('resources',[]),'products':[x['name'] for x in meta['products'] if n in x['targets']],**t,'observedImports':sorted(imports),'observedModuleImports':sorted(actual),'declaredOnly':sorted(ds-actual),'sourceOnlyEdges':sorted(actual-ds),'disposition':desc(roots.get(n,'Tests/RhoeMathLabTests')+'/sample.swift',n)[0]})
+put('DonorTargets.json',{'commit':seal,'tree':tree,'manifestSHA256':hashes['Package.swift'],'manifestDump':{'swift':'Apple Swift 6.4.2','sdk':'macOS 27.2','host':'macOS','tools':meta['toolsVersion'],'languages':meta['swiftLanguageVersions'],'platforms':meta['platforms'],'externalPackages':meta['dependencies'],'products':meta['products']},'scope':'All Swift imports in declared paths, including inactive conditional source branches. Directory membership is Git-tree plus manifest filters, not a successful platform build. Source-only edges are declared-dependency audit candidates. Standalone Lab sources are not a SwiftPM framework suite. Public declarations are a lexical index, not an ABI description.','counts':{'trackedPaths':len(paths),'contentSHA256s':len(hashes),'swiftFiles':len(facts),'readerCandidateLines':len(refs),'dispositions':dict(count)},'targets':report})
+print(len(paths),len(hashes),len(facts),len(refs),dict(count))
+for x in report:
+ if x['type']=='regular' or x['name'] in ['RhoeMathLab','LabStandalone']:print(x['name'],x['swiftFiles'],','.join(x['observedImports']),x['sourceOnlyEdges'])
