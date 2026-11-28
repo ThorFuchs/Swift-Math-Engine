@@ -7022,8 +7022,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/ClasslessMiddlePolicyTests.swift",
       "donorSHA256": "0803913314ad9c8a13eace34039be5c4f0f41cb667d0622ce889df95d6844528",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "CryptoKit",
         "Foundation",
