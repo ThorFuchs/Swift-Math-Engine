@@ -304,8 +304,8 @@
     {
       "path": "Tests/RhoeMathContractTests/GreekAtomContractTests.swift",
       "donorSHA256": "dc6f46d73019cc01bb4fefe971500a290e061820c2df462f99636492047473c0",
-      "status": "deferred",
-      "declaredBlocker": "ThirdParty/KaTeX source input and authorized restoration",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -7357,8 +7357,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/EmptyFractionSourceConservationTests.swift",
       "donorSHA256": "9ef96e69ebbb7b52ccce04d6b1af343fa65122e10c10c1ea6633d8bfadd52078",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "FoundationXML",
