@@ -1,0 +1,42 @@
+{
+  "candidate": "c6765632f3decef58eb46d3feb26c06e0c5ddc3f",
+  "comparison": {
+    "bootstrapVectorsMatched": 7,
+    "macosDonorSemanticBytesMatched": 14,
+    "macosIsolatedWorkers": 32,
+    "registryObservationsMatched": 24,
+    "restoredInputsMatched": 281,
+    "w25RowsMatched": 78,
+    "w25Scope": "record-only; zero reference assertions"
+  },
+  "platforms": {
+    "linux": {
+      "archive": "linux-46169691283.zip",
+      "archiveSHA256": "82d410a13a997ca3bf4a125766db6783482987b97bfce8592f8ca32f9db17b33",
+      "client": "verified exact revision, three pins and four outcomes",
+      "discovered": 422,
+      "indexSHA256": "e1251a664cd67b4a5af83dff5fb374a8527d6da47b28d8d56fc18ac011c80159",
+      "indexedMembers": 2164,
+      "passed": 422,
+      "run": 46169691283,
+      "skipped": []
+    },
+    "macos": {
+      "archive": "macos-46169693828.zip",
+      "archiveSHA256": "a8a89b62e41a7f2a76f258c5f4f10de3a1dd99d02700b35bc9ae8b81cf2ae24a",
+      "client": "verified exact revision, three pins and four outcomes",
+      "discovered": 423,
+      "indexSHA256": "a5061983d544573eef70da9927ca7ba893e0a664036a1ea60519294ecef06e69",
+      "indexedMembers": 2378,
+      "passed": 422,
+      "run": 46169693828,
+      "skipped": [
+        "RhoeMathTeXTests.MacroPilotWorkerTests/testCrashIsolatedMacroPilotWorker"
+      ]
+    }
+  },
+  "result": "matched",
+  "schema": "SM02.2.intermediate-reconciliation.v1",
+  "scope": "Intermediate candidate only; not evidence for later commits.",
+  "tree": "86f272ea3636470e9fea2e527c2de10477925b1c"
+}
