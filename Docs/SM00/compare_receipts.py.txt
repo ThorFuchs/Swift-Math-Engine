@@ -1,0 +1,133 @@
+"""Passive SM03 receipt example. Invoke with python3, plan and two run receipts."""
+import copy
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+OUTCOMES = {"returned", "rejected", "unsupported", "failed"}
+ID_FIELDS = {"moduleName", "compilerProducer", "layoutProducer", "rendererProducer", "structuralProducer"}
+SHA256 = re.compile("[a-f0-9]{64}")
+GIT = re.compile("[a-f0-9]{40}")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON key {key}")
+        result[key] = value
+    return result
+
+
+def read(path):
+    def reject_constant(value):
+        raise ValueError(f"Non-finite value {value}")
+
+    return json.loads(
+        path.read_text(), object_pairs_hook=unique, parse_constant=reject_constant
+    )
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def by_id(rows):
+    indexed = {}
+    for row in rows:
+        case = row["id"]
+        require(isinstance(case, str) and case and case not in indexed, "Invalid or duplicate case ID")
+        indexed[case] = row
+    require(indexed, "Case membership is empty")
+    return indexed
+
+
+def inspect_run(path, identity, planned):
+    run = read(path)
+    require(run["schema"] == "SM03.run.v1", f"Invalid receipt schema at {path}")
+    for key in ("commit", "tree"):
+        require(GIT.fullmatch(identity[key]) and run[key] == identity[key], f"{path}: mismatched {key}")
+    require(run["host"] and SHA256.fullmatch(run["binarySHA256"]), f"{path}: missing binary or host identity")
+    rows = by_id(run["cases"])
+    require(rows.keys() == planned.keys(), f"{path}: case membership mismatch")
+    root = path.resolve().parent
+    for case, row in rows.items():
+        expected = planned[case]
+        require(row["outcome"] in OUTCOMES, f"{case}: missing execution")
+        require(SHA256.fullmatch(expected["inputSHA256"]) and row["inputSHA256"] == expected["inputSHA256"], f"{case}: different input")
+        require(expected["route"] and canonical(row["route"]) == canonical(expected["route"]), f"{case}: different route")
+        observations = row["observations"]
+        fields = expected["requiredObservations"]
+        require(isinstance(fields, list) and fields and all(isinstance(f, str) for f in fields), f"{case}: no planned observations")
+        require(isinstance(observations, dict) and set(fields) <= observations.keys(), f"{case}: missing observations")
+        roles = set()
+        for item in row["artifacts"]:
+            file = root / item["path"]
+            require(file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root), f"{case}: invalid artifact path")
+            require(item["role"] not in roles, f"{case}: duplicate artifact role")
+            require(SHA256.fullmatch(item["sha256"]) and hashlib.sha256(file.read_bytes()).hexdigest() == item["sha256"], f"{case}: artifact hash mismatch")
+            roles.add(item["role"])
+        require(roles == set(expected.get("artifactRoles", [])), f"{case}: artifact membership mismatch")
+    return rows
+
+
+def parent_at(node, field):
+    for part in field[:-1]:
+        node = node[part]
+        require(isinstance(node, dict), "Identifier path must traverse objects")
+    return node
+
+
+def compare(plan_path, donor_path, candidate_path):
+    plan = read(plan_path)
+    require(plan["schema"] == "SM03.plan.v1", "Invalid plan schema")
+    require(donor_path.resolve().parent != candidate_path.resolve().parent, "Use independent run roots")
+    planned = by_id(plan["cases"])
+    donor = inspect_run(donor_path, plan["donor"], planned)
+    candidate = inspect_run(candidate_path, plan["candidate"], planned)
+    right = copy.deepcopy(candidate)
+    rewrites = []
+    seen = set()
+    for entry in plan.get("identityRewrites", []):
+        case, field = entry["case"], entry["field"]
+        require(isinstance(field, list) and field and field[-1] in ID_FIELDS, "Unapproved identifier field")
+        require(all(isinstance(x, str) for x in field), "Invalid identifier path")
+        key = case, tuple(field)
+        require(key not in seen and entry["reason"], "Duplicate or unexplained identifier rewrite")
+        seen.add(key)
+        old = parent_at(donor[case]["observations"], field)
+        new = parent_at(right[case]["observations"], field)
+        leaf = field[-1]
+        require(isinstance(entry["donor"], str) and isinstance(entry["candidate"], str), "Identifier values must be strings")
+        require(old[leaf] == entry["donor"] and new[leaf] == entry["candidate"], "Identifier rewrite values differ")
+        new[leaf] = old[leaf]
+        rewrites.append(entry)
+
+    mismatches = []
+    for case, expected in planned.items():
+        require(expected["expectedOutcome"] in OUTCOMES, f"{case}: invalid planned outcome")
+        if not donor[case]["outcome"] == right[case]["outcome"] == expected["expectedOutcome"]:
+            mismatches.append({"case": case, "layer": "outcome", "expected": expected["expectedOutcome"], "donor": donor[case]["outcome"], "candidate": right[case]["outcome"]})
+        before = donor[case]["observations"]
+        after = right[case]["observations"]
+        for key in sorted(before.keys() | after.keys()):
+            if key not in before or key not in after or canonical(before[key]) != canonical(after[key]):
+                mismatches.append({"case": case, "layer": key})
+    return {"cases": len(planned), "identityRewritesApplied": rewrites, "mismatches": mismatches}
+
+
+if __name__ == "__main__":
+    try:
+        require(len(sys.argv) == 4, "Supply plan.json, donor receipt.json and candidate receipt.json")
+        result = compare(*map(Path, sys.argv[1:]))
+        print(json.dumps(result, indent=2))
+        sys.exit(1 if result["mismatches"] else 0)
+    except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
+        print(json.dumps({"invalidEvidence": str(exc)}))
+        sys.exit(2)

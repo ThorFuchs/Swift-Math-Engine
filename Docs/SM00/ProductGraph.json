@@ -1,0 +1,329 @@
+{
+  "edges": "target -> direct dependencies",
+  "phase": "SM02 proposed product graph, not the expanded qualification package",
+  "manifestTargets": {
+    "RhoeMathModel": [],
+    "RhoeMathCatalog": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathNotation": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathTeX": [
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathNotation"
+    ],
+    "RhoeMathMathML": [
+      "RhoeMathModel",
+      "RhoeMathCatalog"
+    ],
+    "RhoeMath": [
+      "RhoeMathModel"
+    ],
+    "SwiftMathStructural": [
+      "RhoeMath",
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathTeX",
+      "RhoeMathMathML"
+    ],
+    "RhoeMathFontData": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathLayout": [
+      "RhoeMathModel",
+      "RhoeMathFontData",
+      "RhoeMathNotation"
+    ],
+    "RhoeMathKaTeXResources": [],
+    "RhoeMathOpenTypeResources": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathNativeContracts": [
+      "RhoeMathModel"
+    ],
+    "RhoeMathAppleFonts": [
+      "RhoeMathModel",
+      "RhoeMathFontData",
+      "RhoeMathNativeContracts",
+      "RhoeMathKaTeXResources"
+    ],
+    "RhoeMathQuartz": [
+      "RhoeMathModel",
+      "RhoeMathNativeContracts"
+    ],
+    "RhoeMathHeadless": [
+      "RhoeMath",
+      "RhoeMathModel",
+      "RhoeMathCatalog",
+      "RhoeMathTeX",
+      "RhoeMathNotation",
+      "RhoeMathMathML",
+      "RhoeMathAppleFonts",
+      "RhoeMathLayout",
+      "RhoeMathQuartz",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathNativeContracts"
+    ],
+    "RhoeMathSwiftUI": [
+      "RhoeMathModel",
+      "RhoeMathQuartz"
+    ]
+  },
+  "products": [
+    {
+      "product": "SwiftMathNotation",
+      "targets": [
+        "RhoeMathModel"
+      ],
+      "closure": [
+        "RhoeMathModel"
+      ],
+      "host": "portable candidate pending external-client qualification"
+    },
+    {
+      "product": "SwiftMathTeX",
+      "targets": [
+        "RhoeMathTeX"
+      ],
+      "closure": [
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathMathML",
+      "targets": [
+        "RhoeMathMathML"
+      ],
+      "closure": [
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathStructural",
+      "targets": [
+        "SwiftMathStructural"
+      ],
+      "closure": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "SwiftMathStructural"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathDisplayList",
+      "targets": [
+        "RhoeMathModel"
+      ],
+      "closure": [
+        "RhoeMathModel"
+      ],
+      "host": "portable candidate pending external-client qualification"
+    },
+    {
+      "product": "SwiftMathFontData",
+      "targets": [
+        "RhoeMathFontData"
+      ],
+      "closure": [
+        "RhoeMathFontData",
+        "RhoeMathModel"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathLayout",
+      "targets": [
+        "RhoeMathLayout"
+      ],
+      "closure": [
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "host": "macOS; Linux candidate pending"
+    },
+    {
+      "product": "SwiftMathNative",
+      "targets": [
+        "RhoeMathHeadless"
+      ],
+      "closure": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathHeadless",
+        "RhoeMathKaTeXResources",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "host": "macOS"
+    },
+    {
+      "product": "SwiftMathQuartz",
+      "targets": [
+        "RhoeMathQuartz"
+      ],
+      "closure": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz"
+      ],
+      "host": "macOS"
+    },
+    {
+      "product": "SwiftMathSwiftUI",
+      "targets": [
+        "RhoeMathSwiftUI"
+      ],
+      "closure": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI"
+      ],
+      "host": "macOS"
+    }
+  ],
+  "structuralPortabilitySeam": {
+    "actualImport": "CryptoKit in RhoeMathCatalog",
+    "next": "Review portable SHA-256 strategy. Introduce it before Linux product qualification. Candidate SwiftMathDigest in later graph denotes boundary only.",
+    "macOSNativeProducts": [
+      "RhoeMathAppleFonts",
+      "RhoeMathHeadless",
+      "RhoeMathKaTeXResources",
+      "RhoeMathNativeContracts",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathQuartz",
+      "RhoeMathSwiftUI"
+    ]
+  },
+  "postEquivalenceIntent": {
+    "targets": {
+      "RhoeMathModel": [],
+      "RhoeMathCatalog": [
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathNotation": [
+        "RhoeMathModel"
+      ],
+      "RhoeMathTeX": [
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathNotation"
+      ],
+      "RhoeMathMathML": [
+        "RhoeMathModel",
+        "RhoeMathCatalog"
+      ],
+      "RhoeMath": [
+        "RhoeMathModel"
+      ],
+      "SwiftMathStructural": [
+        "RhoeMath",
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathTeX",
+        "RhoeMathMathML"
+      ],
+      "RhoeMathFontData": [
+        "RhoeMathModel",
+        "SwiftMathDigest"
+      ],
+      "RhoeMathLayout": [
+        "MathKaTeXLayout",
+        "MathOpenTypeLayout"
+      ],
+      "RhoeMathKaTeXResources": [],
+      "RhoeMathOpenTypeResources": [
+        "RhoeMathModel"
+      ],
+      "RhoeMathNativeContracts": [
+        "RhoeMathModel"
+      ],
+      "RhoeMathAppleFonts": [
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNativeContracts",
+        "RhoeMathKaTeXResources"
+      ],
+      "RhoeMathQuartz": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "RhoeMathHeadless": [
+        "RhoeMath",
+        "RhoeMathModel",
+        "RhoeMathCatalog",
+        "RhoeMathTeX",
+        "RhoeMathNotation",
+        "RhoeMathMathML",
+        "RhoeMathAppleFonts",
+        "RhoeMathLayout",
+        "RhoeMathQuartz",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathNativeContracts"
+      ],
+      "RhoeMathSwiftUI": [
+        "RhoeMathModel",
+        "RhoeMathQuartz"
+      ],
+      "MathLayoutCommon": [
+        "RhoeMathModel",
+        "RhoeMathFontData"
+      ],
+      "MathKaTeXLayout": [
+        "MathLayoutCommon",
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNotation"
+      ],
+      "MathOpenTypeLayout": [
+        "MathLayoutCommon",
+        "RhoeMathModel",
+        "RhoeMathFontData",
+        "RhoeMathNotation"
+      ],
+      "MathXML": [
+        "RhoeMathModel"
+      ],
+      "MathTypst": [
+        "RhoeMathModel"
+      ],
+      "MathSVG": [
+        "RhoeMathModel"
+      ],
+      "SwiftMathDigest": []
+    },
+    "note": "Graph design only. RhoeMathLayout becomes a compatibility composition after independent extraction equivalence. Final SVG glyph-outline provider and concrete hash implementation require separate admission.",
+    "products": {
+      "SwiftMathKaTeXLayout": "MathKaTeXLayout",
+      "SwiftMathOpenTypeLayout": "MathOpenTypeLayout",
+      "SwiftMathXML": "MathXML",
+      "SwiftMathTypst": "MathTypst",
+      "SwiftMathSVG": "MathSVG"
+    }
+  }
+}

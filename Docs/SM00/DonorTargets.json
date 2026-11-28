@@ -1,0 +1,4403 @@
+{
+  "commit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "tree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "manifestSHA256": "23868e9b9ee630268b43bb43f439e421449600c748f2e535222d722583ee4ea5",
+  "manifestDump": {
+    "swift": "Apple Swift 6.4.2",
+    "sdk": "macOS 27.2",
+    "host": "macOS",
+    "tools": {
+      "_version": "6.4.0"
+    },
+    "languages": [
+      "6"
+    ],
+    "platforms": [
+      {
+        "options": [],
+        "platformName": "macos",
+        "version": "27.0"
+      }
+    ],
+    "externalPackages": [],
+    "products": [
+      {
+        "name": "RhoeMath",
+        "settings": [],
+        "targets": [
+          "RhoeMath"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathKaTeXResources",
+        "settings": [],
+        "targets": [
+          "RhoeMathKaTeXResources"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathFontData",
+        "settings": [],
+        "targets": [
+          "RhoeMathFontData"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathLayout",
+        "settings": [],
+        "targets": [
+          "RhoeMathLayout"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathNotation",
+        "settings": [],
+        "targets": [
+          "RhoeMathNotation"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathTeX",
+        "settings": [],
+        "targets": [
+          "RhoeMathTeX"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathMathML",
+        "settings": [],
+        "targets": [
+          "RhoeMathMathML"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathCompilationAdapter",
+        "settings": [],
+        "targets": [
+          "RhoeMathCompilationAdapter"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathOperationCheck",
+        "settings": [],
+        "targets": [
+          "RhoeMathOperationCheck"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathFeatureContractCheck",
+        "settings": [],
+        "targets": [
+          "RhoeMathFeatureContractCheck"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE18ProjectionCheck",
+        "settings": [],
+        "targets": [
+          "RhoeMathE18ProjectionCheck"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathParserProbe",
+        "settings": [],
+        "targets": [
+          "RhoeMathParserProbe"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathModel",
+        "settings": [],
+        "targets": [
+          "RhoeMathModel"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathOpenTypeResources",
+        "settings": [],
+        "targets": [
+          "RhoeMathOpenTypeResources"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathCatalog",
+        "settings": [],
+        "targets": [
+          "RhoeMathCatalog"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathFixtureKit",
+        "settings": [],
+        "targets": [
+          "RhoeMathFixtureKit"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathFixtureTool",
+        "settings": [],
+        "targets": [
+          "RhoeMathFixtureTool"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathAppleFonts",
+        "settings": [],
+        "targets": [
+          "RhoeMathAppleFonts"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathQuartz",
+        "settings": [],
+        "targets": [
+          "RhoeMathQuartz"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathSwiftUI",
+        "settings": [],
+        "targets": [
+          "RhoeMathSwiftUI"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathNativeCheck",
+        "settings": [],
+        "targets": [
+          "RhoeMathNativeCheck"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathFeatureNativeCheck",
+        "settings": [],
+        "targets": [
+          "RhoeMathFeatureNativeCheck"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathFeatureQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathFeatureQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathOpenTypeQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathOpenTypeQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE18OpenTypeQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathE18OpenTypeQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE19OpenTypeQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathE19OpenTypeQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathW23OpenTypeProbe",
+        "settings": [],
+        "targets": [
+          "RhoeMathW23OpenTypeProbe"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathW24JoinedProbe",
+        "settings": [],
+        "targets": [
+          "RhoeMathW24JoinedProbe"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathW25JoinedProbe",
+        "settings": [],
+        "targets": [
+          "RhoeMathW25JoinedProbe"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathW26JoinedProbe",
+        "settings": [],
+        "targets": [
+          "RhoeMathW26JoinedProbe"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathD24QuartzRepro",
+        "settings": [],
+        "targets": [
+          "RhoeMathD24QuartzRepro"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE19ConvergenceQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathE19ConvergenceQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE20FractionQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathE20FractionQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathE18CompatibilityQualification",
+        "settings": [],
+        "targets": [
+          "RhoeMathE18CompatibilityQualification"
+        ],
+        "type": {
+          "executable": null
+        }
+      },
+      {
+        "name": "RhoeMathHeadless",
+        "settings": [],
+        "targets": [
+          "RhoeMathHeadless"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathNativeContracts",
+        "settings": [],
+        "targets": [
+          "RhoeMathNativeContracts"
+        ],
+        "type": {
+          "library": [
+            "automatic"
+          ]
+        }
+      },
+      {
+        "name": "RhoeMathLab",
+        "settings": [],
+        "targets": [
+          "RhoeMathLab"
+        ],
+        "type": {
+          "executable": null
+        }
+      }
+    ]
+  },
+  "scope": "All Swift imports in declared paths, including inactive conditional source branches. Directory membership is Git-tree plus manifest filters, not a successful platform build. Source-only edges are declared-dependency audit candidates. Standalone Lab sources are not a SwiftPM framework suite. Public declarations are a lexical index, not an ABI description.",
+  "counts": {
+    "trackedPaths": 14466,
+    "contentSHA256s": 2605,
+    "swiftFiles": 653,
+    "readerCandidateLines": 791,
+    "dispositions": {
+      "deferred": 11812,
+      "replacement": 448,
+      "development": 1428,
+      "mechanical": 343,
+      "direct": 435
+    }
+  },
+  "targets": [
+    {
+      "name": "RhoeMath",
+      "root": "Sources/RhoeMath",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMath"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 14,
+      "files": 1,
+      "bytes": 8924,
+      "observedImports": [
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathKaTeXResources",
+      "root": "Sources/RhoeMathKaTeXResources",
+      "type": "regular",
+      "manifestDependencies": [],
+      "resourceRules": [
+        {
+          "path": "Resources",
+          "rule": {
+            "copy": {}
+          }
+        }
+      ],
+      "products": [
+        "RhoeMathKaTeXResources"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 6,
+      "files": 25,
+      "bytes": 541557,
+      "observedImports": [
+        "Foundation"
+      ],
+      "observedModuleImports": [],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathModel",
+      "root": "Sources/RhoeMathModel",
+      "type": "regular",
+      "manifestDependencies": [],
+      "resourceRules": [
+        {
+          "path": "Resources",
+          "rule": {
+            "process": {}
+          }
+        }
+      ],
+      "products": [
+        "RhoeMathModel"
+      ],
+      "swiftFiles": 53,
+      "publicDeclarationLines": 1309,
+      "files": 56,
+      "bytes": 4560411,
+      "observedImports": [
+        "Foundation"
+      ],
+      "observedModuleImports": [],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathOpenTypeResources",
+      "root": "Sources/RhoeMathOpenTypeResources",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [
+        {
+          "path": "Resources",
+          "rule": {
+            "process": {}
+          }
+        }
+      ],
+      "products": [
+        "RhoeMathOpenTypeResources"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 25,
+      "files": 25,
+      "bytes": 2272675,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathOpenTypeSharedTests",
+      "root": "Tests/RhoeMathOpenTypeSharedTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "target": [
+            "RhoeMathAppleFonts",
+            {
+              "platformNames": [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 12,
+      "publicDeclarationLines": 0,
+      "files": 12,
+      "bytes": 39353,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathTeX",
+        "Testing"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathFontData",
+      "root": "Sources/RhoeMathFontData",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathFontData"
+      ],
+      "swiftFiles": 28,
+      "publicDeclarationLines": 435,
+      "files": 28,
+      "bytes": 362936,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathLayout",
+      "root": "Sources/RhoeMathLayout",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathLayout"
+      ],
+      "swiftFiles": 44,
+      "publicDeclarationLines": 155,
+      "files": 44,
+      "bytes": 488048,
+      "observedImports": [
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "observedModuleImports": [
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathFontDataTests",
+      "root": "Tests/RhoeMathFontDataTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 20,
+      "publicDeclarationLines": 0,
+      "files": 20,
+      "bytes": 77401,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathNotation",
+      "root": "Sources/RhoeMathNotation",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathNotation"
+      ],
+      "swiftFiles": 9,
+      "publicDeclarationLines": 36,
+      "files": 9,
+      "bytes": 81046,
+      "observedImports": [
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathTeX",
+      "root": "Sources/RhoeMathTeX",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathTeX"
+      ],
+      "swiftFiles": 37,
+      "publicDeclarationLines": 24,
+      "files": 37,
+      "bytes": 442916,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathMathML",
+      "root": "Sources/RhoeMathMathML",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathMathML"
+      ],
+      "swiftFiles": 6,
+      "publicDeclarationLines": 39,
+      "files": 6,
+      "bytes": 131112,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathNotationTests",
+      "root": "Tests/RhoeMathNotationTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 5,
+      "publicDeclarationLines": 0,
+      "files": 5,
+      "bytes": 21029,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "Testing"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathNotation"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathTeXTests",
+      "root": "Tests/RhoeMathTeXTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 40,
+      "publicDeclarationLines": 0,
+      "files": 40,
+      "bytes": 312587,
+      "observedImports": [
+        "CryptoKit",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "Synchronization",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathMathMLTests",
+      "root": "Tests/RhoeMathMathMLTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 41,
+      "publicDeclarationLines": 0,
+      "files": 41,
+      "bytes": 741119,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "FoundationXML",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [
+        "RhoeMathFixtureKit"
+      ],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathCompilationAdapter",
+      "root": "Tools/Performance/P02/Adapter",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathCompilationAdapter"
+      ],
+      "swiftFiles": 3,
+      "publicDeclarationLines": 0,
+      "files": 3,
+      "bytes": 26506,
+      "observedImports": [
+        "CryptoKit",
+        "Dispatch",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathOperationCheck",
+      "root": "Tools/Integration/E03Operations",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathOperationCheck"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 18089,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "replacement"
+    },
+    {
+      "name": "RhoeMathFeatureContractCheck",
+      "root": "Tools/Integration/E16Features",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathFeatureContractCheck"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 8350,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE18ProjectionCheck",
+      "root": "Tools/Integration/E18Projection",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE18ProjectionCheck"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 6180,
+      "observedImports": [
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathParserProbe",
+      "root": "Tools/Integration/E22ParserProbe",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathParserProbe"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 9138,
+      "observedImports": [
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathModel",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "replacement"
+    },
+    {
+      "name": "RhoeMathCatalog",
+      "root": "Sources/RhoeMathCatalog",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [
+        {
+          "path": "Resources",
+          "rule": {
+            "process": {}
+          }
+        }
+      ],
+      "products": [
+        "RhoeMathCatalog"
+      ],
+      "swiftFiles": 16,
+      "publicDeclarationLines": 214,
+      "files": 54,
+      "bytes": 20068182,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathContractFixtures",
+      "root": "Sources/RhoeMathContractFixtures",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 17,
+      "files": 2,
+      "bytes": 16874,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathContractTests",
+      "root": "Tests/RhoeMathContractTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 18,
+      "publicDeclarationLines": 0,
+      "files": 18,
+      "bytes": 88146,
+      "observedImports": [
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathFixtureKit",
+      "root": "Sources/RhoeMathFixtureKit",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [
+        {
+          "path": "Resources",
+          "rule": {
+            "process": {}
+          }
+        }
+      ],
+      "products": [
+        "RhoeMathFixtureKit"
+      ],
+      "swiftFiles": 14,
+      "publicDeclarationLines": 340,
+      "files": 36,
+      "bytes": 645108,
+      "observedImports": [
+        "CryptoKit",
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathFixtureTool",
+      "root": "Sources/RhoeMathFixtureTool",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathFixtureTool"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 843,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathFixtureKit"
+      ],
+      "observedModuleImports": [
+        "RhoeMathFixtureKit"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathFixtureKitTests",
+      "root": "Tests/RhoeMathFixtureKitTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "target": [
+            "RhoeMathLabResources",
+            {
+              "platformNames": [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 14,
+      "publicDeclarationLines": 0,
+      "files": 14,
+      "bytes": 71619,
+      "observedImports": [
+        "Foundation",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathLabResources",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathLabResources",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathAppleFonts",
+      "root": "Sources/RhoeMathAppleFonts",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathAppleFonts"
+      ],
+      "swiftFiles": 6,
+      "publicDeclarationLines": 112,
+      "files": 6,
+      "bytes": 105526,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "observedModuleImports": [
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathQuartz",
+      "root": "Sources/RhoeMathQuartz",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathQuartz"
+      ],
+      "swiftFiles": 4,
+      "publicDeclarationLines": 30,
+      "files": 4,
+      "bytes": 11536,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "Foundation",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathSwiftUI",
+      "root": "Sources/RhoeMathSwiftUI",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathSwiftUI"
+      ],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 14,
+      "files": 2,
+      "bytes": 4646,
+      "observedImports": [
+        "CoreGraphics",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "SwiftUI"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel",
+        "RhoeMathQuartz"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathAppleFontsTests",
+      "root": "Tests/RhoeMathAppleFontsTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 10,
+      "publicDeclarationLines": 0,
+      "files": 10,
+      "bytes": 32740,
+      "observedImports": [
+        "CoreText",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathFontData",
+        "RhoeMathModel",
+        "RhoeMathOpenTypeResources"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathLayoutTests",
+      "root": "Tests/RhoeMathLayoutTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 78,
+      "publicDeclarationLines": 0,
+      "files": 78,
+      "bytes": 697036,
+      "observedImports": [
+        "CoreText",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathTeX",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathContractFixtures",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathQuartzTests",
+      "root": "Tests/RhoeMathQuartzTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContractFixtures",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 0,
+      "files": 2,
+      "bytes": 18243,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "ImageIO",
+        "PDFKit",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz",
+        "UniformTypeIdentifiers",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathSwiftUITests",
+      "root": "Tests/RhoeMathSwiftUITests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathSwiftUI",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContractFixtures",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 3,
+      "publicDeclarationLines": 0,
+      "files": 3,
+      "bytes": 13952,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "ImageIO",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI",
+        "SwiftUI",
+        "UniformTypeIdentifiers",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathIntegrationTests",
+      "root": "Tests/RhoeMathIntegrationTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 19,
+      "publicDeclarationLines": 0,
+      "files": 19,
+      "bytes": 148566,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathFeatureNativeCheck",
+      "root": "Tools/Integration/E16Native",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathFeatureNativeCheck"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 16025,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [
+        "RhoeMathKaTeXResources"
+      ],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathOpenTypeQualification",
+      "root": "Tools/Integration/E17OpenType",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathOpenTypeQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 13581,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE18OpenTypeQualification",
+      "root": "Tools/Integration/E18OpenType",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE18OpenTypeQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 16423,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE19OpenTypeQualification",
+      "root": "Tools/Integration/E19OpenType",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE19OpenTypeQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 25441,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathD24QuartzRepro",
+      "root": "Coordination/W01/Outbox/D/W24/QuartzRepro",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathD24QuartzRepro"
+      ],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 0,
+      "files": 2,
+      "bytes": 14856,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathQuartz"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathW24JoinedProbe",
+      "root": "Research/Performance/P23/JoinedProbe",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathW24JoinedProbe"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 58715,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathW25JoinedProbe",
+      "root": "Research/Performance/P25/JoinedProbe",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathW25JoinedProbe"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 63233,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathW26JoinedProbe",
+      "root": "Research/Performance/P26/JoinedProbe",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathW26JoinedProbe"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 89919,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathW23OpenTypeProbe",
+      "root": "Research/Performance/P22/OpenTypeProbe",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathW23OpenTypeProbe"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 36056,
+      "observedImports": [
+        "CoreGraphics",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE18CompatibilityQualification",
+      "root": "Tools/Integration/E18Compatibility",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE18CompatibilityQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 16680,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [
+        "RhoeMathKaTeXResources"
+      ],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE19ConvergenceQualification",
+      "root": "Tools/Integration/E19Convergence",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE19ConvergenceQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 18590,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [
+        "RhoeMathKaTeXResources"
+      ],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathE20FractionQualification",
+      "root": "Tools/Integration/E20Fractions",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathE20FractionQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 19247,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [
+        "RhoeMathKaTeXResources"
+      ],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathFeatureQualification",
+      "root": "Tools/Integration/E17Consumer",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathFeatureQualification"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 3,
+      "bytes": 26940,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [
+        "RhoeMathKaTeXResources"
+      ],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathNativeCheck",
+      "root": "Tools/Integration/E03Native",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathFontData",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathNativeCheck"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 0,
+      "files": 1,
+      "bytes": 21212,
+      "observedImports": [
+        "CoreGraphics",
+        "Darwin",
+        "Foundation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathFontData",
+        "RhoeMathKaTeXResources",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "replacement"
+    },
+    {
+      "name": "RhoeMathHeadless",
+      "root": "Sources/RhoeMathHeadless",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathHeadless"
+      ],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 69,
+      "files": 2,
+      "bytes": 47122,
+      "observedImports": [
+        "CoreGraphics",
+        "Foundation",
+        "ImageIO",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX",
+        "UniformTypeIdentifiers"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathHeadlessTests",
+      "root": "Tests/RhoeMathHeadlessTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathHeadless",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 19,
+      "publicDeclarationLines": 0,
+      "files": 19,
+      "bytes": 191928,
+      "observedImports": [
+        "CoreGraphics",
+        "CoreText",
+        "CryptoKit",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "ImageIO",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathHeadless",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX",
+        "Synchronization",
+        "Testing",
+        "XCTest"
+      ],
+      "observedModuleImports": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathHeadless",
+        "RhoeMathLayout",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathLayout",
+        "RhoeMathNotation",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathNativeContracts",
+      "root": "Sources/RhoeMathNativeContracts",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathNativeContracts"
+      ],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 6,
+      "files": 1,
+      "bytes": 1522,
+      "observedImports": [
+        "CoreText",
+        "RhoeMathModel"
+      ],
+      "observedModuleImports": [
+        "RhoeMathModel"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "direct"
+    },
+    {
+      "name": "RhoeMathNativeContractFixtures",
+      "root": "Sources/RhoeMathNativeContractFixtures",
+      "type": "regular",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathKaTeXResources",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 5,
+      "files": 1,
+      "bytes": 3335,
+      "observedImports": [
+        "CoreText",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "RhoeMathContractFixtures",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "observedModuleImports": [
+        "RhoeMathContractFixtures",
+        "RhoeMathKaTeXResources",
+        "RhoeMathModel",
+        "RhoeMathNativeContracts"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathNativeContractTests",
+      "root": "Tests/RhoeMathNativeContractTests",
+      "type": "test",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContracts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathContractFixtures",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNativeContractFixtures",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 2,
+      "publicDeclarationLines": 0,
+      "files": 2,
+      "bytes": 2460,
+      "observedImports": [
+        "CoreText",
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathNativeContracts",
+        "Testing"
+      ],
+      "observedModuleImports": [
+        "RhoeMathContractFixtures",
+        "RhoeMathModel",
+        "RhoeMathNativeContractFixtures",
+        "RhoeMathNativeContracts"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "mechanical"
+    },
+    {
+      "name": "RhoeMathLabResources",
+      "root": "Sources/RhoeMathLabResources",
+      "type": "regular",
+      "manifestDependencies": [],
+      "resourceRules": [
+        {
+          "path": "Resources/Reference",
+          "rule": {
+            "copy": {}
+          }
+        },
+        {
+          "path": "Resources/ReferenceW23",
+          "rule": {
+            "copy": {}
+          }
+        }
+      ],
+      "products": [],
+      "swiftFiles": 1,
+      "publicDeclarationLines": 5,
+      "files": 137,
+      "bytes": 3421049,
+      "observedImports": [
+        "Foundation"
+      ],
+      "observedModuleImports": [],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "RhoeMathLab",
+      "root": "Sources/RhoeMathLab",
+      "type": "executable",
+      "manifestDependencies": [
+        {
+          "byName": [
+            "RhoeMathFixtureKit",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLabResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMath",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathModel",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathCatalog",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathTeX",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathMathML",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathAppleFonts",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathLayout",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathQuartz",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathSwiftUI",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathNotation",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathOpenTypeResources",
+            null
+          ]
+        },
+        {
+          "byName": [
+            "RhoeMathHeadless",
+            null
+          ]
+        }
+      ],
+      "resourceRules": [],
+      "products": [
+        "RhoeMathLab"
+      ],
+      "swiftFiles": 62,
+      "publicDeclarationLines": 0,
+      "files": 62,
+      "bytes": 513267,
+      "observedImports": [
+        "AppKit",
+        "CoreFoundation",
+        "CoreGraphics",
+        "CryptoKit",
+        "Darwin",
+        "Foundation",
+        "ImageIO",
+        "OSLog",
+        "Observation",
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathHeadless",
+        "RhoeMathLabResources",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI",
+        "RhoeMathTeX",
+        "SwiftUI",
+        "Synchronization",
+        "UniformTypeIdentifiers",
+        "WebKit",
+        "_WebKit_SwiftUI"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathAppleFonts",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathHeadless",
+        "RhoeMathLabResources",
+        "RhoeMathLayout",
+        "RhoeMathMathML",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathSwiftUI",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [],
+      "disposition": "development"
+    },
+    {
+      "name": "LabStandalone",
+      "root": "Tests/RhoeMathLabTests",
+      "type": "standalone",
+      "manifestDependencies": [],
+      "resourceRules": [],
+      "products": [],
+      "swiftFiles": 56,
+      "publicDeclarationLines": 0,
+      "files": 57,
+      "bytes": 679135,
+      "observedImports": [
+        "AppKit",
+        "ApplicationServices",
+        "CoreGraphics",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "ImageIO",
+        "Observation",
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathLabResources",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX",
+        "SwiftUI",
+        "Synchronization",
+        "UniformTypeIdentifiers",
+        "WebKit",
+        "_WebKit_SwiftUI"
+      ],
+      "observedModuleImports": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathLabResources",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "declaredOnly": [],
+      "sourceOnlyEdges": [
+        "RhoeMath",
+        "RhoeMathCatalog",
+        "RhoeMathFixtureKit",
+        "RhoeMathLabResources",
+        "RhoeMathModel",
+        "RhoeMathNotation",
+        "RhoeMathOpenTypeResources",
+        "RhoeMathQuartz",
+        "RhoeMathTeX"
+      ],
+      "disposition": "mechanical"
+    }
+  ]
+}

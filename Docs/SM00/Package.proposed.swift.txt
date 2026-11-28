@@ -1,0 +1,62 @@
+// swift-tools-version: 6.4
+// SM02 review snapshot. Paths are proposed for the integration checkout.
+import PackageDescription
+
+var products: [Product] = [
+    .library(name: "SwiftMathNotation", targets: ["RhoeMathModel"]),
+    .library(name: "SwiftMathTeX", targets: ["RhoeMathTeX"]),
+    .library(name: "SwiftMathMathML", targets: ["RhoeMathMathML"]),
+    .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"]),
+    .library(name: "SwiftMathDisplayList", targets: ["RhoeMathModel"]),
+    .library(name: "SwiftMathFontData", targets: ["RhoeMathFontData"]),
+    .library(name: "SwiftMathLayout", targets: ["RhoeMathLayout"])
+]
+
+var targets: [Target] = [
+    .target(name: "RhoeMathModel", resources: [.process("Resources")]),
+    .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel"],
+            resources: [.process("Resources")]),
+    .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathTeX",
+            dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
+    .target(name: "RhoeMathMathML", dependencies: ["RhoeMathModel", "RhoeMathCatalog"]),
+    .target(name: "RhoeMath", dependencies: ["RhoeMathModel"]),
+    .target(name: "SwiftMathStructural",
+            dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
+    .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathLayout", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNotation"])
+]
+
+#if os(macOS)
+products += [
+    .library(name: "SwiftMathNative", targets: ["RhoeMathHeadless"]),
+    .library(name: "SwiftMathQuartz", targets: ["RhoeMathQuartz"]),
+    .library(name: "SwiftMathSwiftUI", targets: ["RhoeMathSwiftUI"])
+]
+targets += [
+    .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
+    .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel"],
+            resources: [.process("Resources")]),
+    .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathAppleFonts",
+            dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources"]),
+    .target(name: "RhoeMathQuartz", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts"]),
+    .target(name: "RhoeMathHeadless",
+            dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation",
+                           "RhoeMathMathML", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathQuartz",
+                           "RhoeMathOpenTypeResources", "RhoeMathNativeContracts"]),
+    .target(name: "RhoeMathSwiftUI", dependencies: ["RhoeMathModel", "RhoeMathQuartz"])
+]
+#endif
+
+// SM02 retains the donor test graph as a separate qualification expansion of
+// this product graph. Its exact suite dependencies are in DonorTargets.json.
+// Conditional Apple targets reflect intended host boundaries. Linux structural
+// acceptance requires the catalog's portable digest implementation and CI.
+let package = Package(
+    name: "SwiftMathEngine",
+    platforms: [.macOS("27.0")],
+    products: products,
+    targets: targets,
+    swiftLanguageModes: [.v6]
+)
