@@ -1,0 +1,72 @@
+{
+  "compilerProducer": "W24.B.TeX.everyday.v1",
+  "implementationSource": "33f819fa8c0bceaa77d1d2172b6dbc28e3d691f5",
+  "journalSHA256": "8fbb567b6e37fe774c8c966e852c2e3da91d88e5d3bacdedfad50feff5bbd050",
+  "kind": "RC1.StructuralOpenTypeFiniteCard.v1",
+  "layoutProfile": "OpenTypeMath.W25.v5",
+  "limitations": [
+    "14 of 96 prior W24 failures remain unsupported",
+    "Visual/optical and browser quality not admitted",
+    "Lab UI and report integration not yet tested under this card",
+    "No default switch or full KaTeX coverage claim"
+  ],
+  "observations": {
+    "cases": 96,
+    "layoutFailure": 13,
+    "pdfReturned": 82,
+    "projectionFailure": 1
+  },
+  "operationSHA": "1cc05933c087ad8ff7e35fc9fae8bfd9abcc635f",
+  "registry": {
+    "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+    "revision": "E24.everyday-source.v1"
+  },
+  "resourceRoles": {
+    "accentSHA256": "a314b051ae9811c69d32cef87af132a57f1ff36e8ffcd281f8df9d0aaf0f0a28",
+    "decorationSHA256": "dca1ab5bff0fbc407926540107d37e7d18761e4957c2530e0cd4117c86150a10"
+  },
+  "resources": {
+    "fonts": [
+      {
+        "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 6760,
+        "id": "stix-two-math/2.13b171/regular",
+        "postScriptName": "STIXTwoMath-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      }
+    ],
+    "resolution": {
+      "openTypeMath": {
+        "_0": {
+          "decoderRevision": "W17.C.opentype-decoder.v1",
+          "devicePolicy": "W17.design-units-no-device.v1",
+          "font": {
+            "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+            "faceIndex": 0,
+            "features": [],
+            "glyphCount": 6760,
+            "id": "stix-two-math/2.13b171/regular",
+            "postScriptName": "STIXTwoMath-Regular",
+            "unitsPerEm": 1000,
+            "variations": []
+          },
+          "manifestSHA256": "561172ccdac2fbe79fab5dcb5341e8b2096397b042990827f6228eb422ccc463",
+          "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+          "revision": "E26.STIXTwoMath.dotless.v1",
+          "semanticMap": {
+            "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+            "revision": "W26.E.logical-dotless-envelope.v1"
+          }
+        }
+      }
+    },
+    "stage": "observed"
+  },
+  "scope": "Finite explicit structural OpenType attempt using W24 source and W25V5 layout; no implied row success, Lab qualification, visual parity, production default, or RC1 admission.",
+  "selection": "rc1-opentype-structural-v1",
+  "selfReviewed": true,
+  "testedSource": "8a9a012304bbd4c6b44f7407cc1aba1d5ddce9d0"
+}

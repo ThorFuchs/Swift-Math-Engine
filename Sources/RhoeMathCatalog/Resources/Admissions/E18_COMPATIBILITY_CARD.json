@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "kind": "E18.CompatibilityBoundedAdmission.v1",
+  "status": "admittedExplicitOptInWithRecordedResiduals",
+  "at": "2026-10-26T01:39:01.068442+00:00",
+  "implementation": "812d53d8e1f5b161ebe2ca82d9ed37286893b14d",
+  "nativeSourceAndOperation": "e618033b7bb4278ee78ba0bcff5a56f0683bbfc2",
+  "originalOperationRelease": "bcda9302702f770339bfbd8fa20752b0f9fe439d",
+  "operationCardSHA256": "6e4b6933ba2e3913d655b22316619330a96e85c45fe1d0066a95be33bb74e46f",
+  "packageTestedSource": "57da2ba61be055d94c2c2e795adc56f2be70f8b4",
+  "packageCounts": {
+    "XCTest": 219,
+    "SwiftTesting": 296,
+    "total": 515
+  },
+  "registry": {
+    "revision": "E18.features-display-dotless.v2",
+    "digest": "e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a"
+  },
+  "profile": "RhoeTeXFeatures.v5",
+  "preparationContext": "W18.C.features-display-dotless.v2",
+  "producers": {
+    "source": "W18.B.TeX.features-display.v2",
+    "Core": "W18.B.Core.features-display.v2",
+    "provider": "W18.C.katex-provider.features-display-dotless.v2",
+    "metrics": "W18.C.katex-metrics.features-display-dotless.v2",
+    "layout": "W18.C.katex-layout.features-display-dotless.v2",
+    "renderer": "W01.D.quartz.v1"
+  },
+  "resources": {
+    "fonts": [
+      {
+        "binarySHA256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 260,
+        "id": "katex-0.19.0/AMS-Regular",
+        "postScriptName": "KaTeX_AMS-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 31,
+        "id": "katex-0.19.0/Caligraphic-Regular",
+        "postScriptName": "KaTeX_Caligraphic-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 95,
+        "id": "katex-0.19.0/Fraktur-Bold",
+        "postScriptName": "KaTeX_Fraktur-Bold",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 96,
+        "id": "katex-0.19.0/Fraktur-Regular",
+        "postScriptName": "KaTeX_Fraktur-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 280,
+        "id": "katex-0.19.0/Main-Bold",
+        "postScriptName": "KaTeX_Main-Bold",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 130,
+        "id": "katex-0.19.0/Main-BoldItalic",
+        "postScriptName": "KaTeX_Main-BoldItalic",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 131,
+        "id": "katex-0.19.0/Main-Italic",
+        "postScriptName": "KaTeX_Main-Italic",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 286,
+        "id": "katex-0.19.0/Main-Regular",
+        "postScriptName": "KaTeX_Main-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 110,
+        "id": "katex-0.19.0/Math-BoldItalic",
+        "postScriptName": "KaTeX_Math-BoldItalic",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 110,
+        "id": "katex-0.19.0/Math-Italic",
+        "postScriptName": "KaTeX_Math-Italic",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 123,
+        "id": "katex-0.19.0/SansSerif-Bold",
+        "postScriptName": "KaTeX_SansSerif-Bold",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 124,
+        "id": "katex-0.19.0/SansSerif-Italic",
+        "postScriptName": "KaTeX_SansSerif-Italic",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 124,
+        "id": "katex-0.19.0/SansSerif-Regular",
+        "postScriptName": "KaTeX_SansSerif-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 31,
+        "id": "katex-0.19.0/Script-Regular",
+        "postScriptName": "KaTeX_Script-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 48,
+        "id": "katex-0.19.0/Size1-Regular",
+        "postScriptName": "KaTeX_Size1-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 40,
+        "id": "katex-0.19.0/Size2-Regular",
+        "postScriptName": "KaTeX_Size2-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 24,
+        "id": "katex-0.19.0/Size3-Regular",
+        "postScriptName": "KaTeX_Size3-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 51,
+        "id": "katex-0.19.0/Size4-Regular",
+        "postScriptName": "KaTeX_Size4-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      {
+        "binarySHA256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 130,
+        "id": "katex-0.19.0/Typewriter-Regular",
+        "postScriptName": "KaTeX_Typewriter-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      }
+    ],
+    "resolution": {
+      "katexCompatibility": {
+        "commit": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+        "inventorySHA256": "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc"
+      }
+    },
+    "stage": "observed"
+  },
+  "preparedFonts": 19,
+  "paintedFaces": [
+    "Math-Italic",
+    "Main-Regular",
+    "Size1-Regular",
+    "Size3-Regular",
+    "Size4-Regular"
+  ],
+  "closedOwnerBatches": 21,
+  "sourcePin": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+  "actualStages": {
+    "sourceCalls": 1221,
+    "source_compiled": 1101,
+    "core_exported": 967,
+    "trueCoreSecondCalls": 1101,
+    "plannedSizeRequests": 2234,
+    "layout_laidOut": 2019,
+    "drawing_drawn": 2019,
+    "core_unsupported": 134,
+    "source_rejected": 120,
+    "core_notRun": 120,
+    "layout_notRun": 215,
+    "drawing_notRun": 215
+  },
+  "actualCoreCalls": 2202,
+  "sourceDefinitions": 647,
+  "plannedSizeRequests": 2234,
+  "selectedConstructs": {
+    "commands": 24,
+    "displayEnvironments": 5
+  },
+  "independent": {
+    "A": "8b238b50c9878d34c339a25bb80b3711bc789bf3",
+    "M": "540d35f6b6bd3a8406b14f7a7ee13d0ef37ac8fa",
+    "D": "43cd70b1adedd92e985253b9b72c0042b9ff3316",
+    "DPrecisionProof": "f0c9093e141dcb164e514b22f86d2d48ecef88ac"
+  },
+  "strictViewport": {
+    "originalTolerancePoints": 5e-05,
+    "failedCriterionPages": 136,
+    "sourceIDs": 36,
+    "worstAbsoluteDifferencePoints": 0.0004,
+    "observedCause": "All flagged dimensions>=1000pt; savedMediaBox matches requestedunion roundednearest0.001pt. Actualsamples only, not universalguarantee.",
+    "findingsRetained": true,
+    "toleranceChanged": false,
+    "geometryOrQuartzChanged": false,
+    "paddingPoints": 2
+  },
+  "optical": {
+    "actuallyRasteredAndViewed": 32,
+    "unviewed": 1987,
+    "noConcreteRendererDefectObserved": true,
+    "pixelOrUniversalQualityPass": false
+  },
+  "residuals": {
+    "sourceRejected": {
+      "predeclaredNumericLimitCalls": 64,
+      "syntaxNegativeCalls": 48,
+      "referencePositiveFinitePolicyGaps": 8,
+      "details": "Four numbered forms,CD,manualtag,twoequationbreak cases unadmitted; no syntax relabel."
+    },
+    "CoreUnsupportedCalls": {
+      "lineSegments": 32,
+      "positiveUnreviewedFractionUnits": 86,
+      "authoredRowDistancesOrRules": 16
+    },
+    "CoreUnreviewedPositiveUnits": [
+      "bp",
+      "dd",
+      "cc",
+      "nd",
+      "nc",
+      "sp",
+      "mu"
+    ],
+    "nativeNotRunSizeRequests": 215
+  },
+  "scope": "Case-qualified native/source admission for24commands+5displayforms. Source/native/Core/artifact/optical outcomes distinct. No blanketKaTeX completeness/equivalence. Profile4haspackage-nativecontrols; standalonecardqualifiesexplicitProfile5/e727only.",
+  "conservation": "Original913d/f838,defaults/136/168/218/pins/rootmain/oldcards unchanged; originalK101 parenthesis source defect retained, not relabelled.",
+  "comparison": "notRun",
+  "GUI": "notRun byW18; priorLconsumer separatelypreserved",
+  "controlledTiming": "notRun;P0079zero"
+}

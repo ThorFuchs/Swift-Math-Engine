@@ -1,0 +1,65 @@
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetched https://github.com/apple/swift-crypto.git from cache (0.65s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.2.0 (1.23s)
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-asn1.git from cache (0.45s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.5 (0.93s)
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.5
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.2.0
+Building for debugging...
+[Pre-planning 1 / 213]
+[Planning deferred tasks]
+[44 / 145] SwiftMathEngine_RhoeMathCatalog
+[78 / 145] SwiftMathEngine_RhoeMathCatalog
+[99 / 145]
+[106 / 145]
+[108 / 147] SwiftMathDigest
+[113 / 197]
+[117 / 197]
+[120 / 197]
+[125 / 197]
+[127 / 197]
+[128 / 197]
+[131 / 197]
+[133 / 197]
+[135 / 197]
+[138 / 197]
+[141 / 197]
+[142 / 197]
+[143 / 197]
+[144 / 197]
+[148 / 197] SwiftMathDigest
+[151 / 197] RhoeMathModel
+[165 / 197] RhoeMathModel
+[166 / 197] RhoeMathModel
+[167 / 197] RhoeMathModel
+[168 / 197] RhoeMathNotation
+[169 / 197] RhoeMathModel
+[170 / 197] RhoeMathModel-product
+[171 / 197] RhoeMathCatalog
+[173 / 198]
+[175 / 208] RhoeMathNotation
+[175 / 208] RhoeMathModel
+[182 / 208] RhoeMathNotation
+[184 / 208] RhoeMathNotation
+[186 / 208] RhoeMathNotation-product
+[189 / 208] RhoeMathNotation
+[192 / 209]
+[194 / 209] RhoeMathCatalog
+[197 / 220] RhoeMathCatalog
+[198 / 220] RhoeMathCatalog
+[206 / 220] RhoeMathCatalog
+[208 / 220] RhoeMathCatalog-product
+[209 / 220] RhoeMathCatalog-product
+[211 / 220] RhoeMathCatalog
+[211 / 220] FoundationConsumer-product
+[216 / 221] RhoeMathCatalog
+[216 / 221] FoundationConsumer-product
+[218 / 223] FoundationConsumer-product
+[221 / 223] FoundationConsumer-product
+Build complete! (15,64 sec)
+SM02_CLIENT bundle=verified notation=validated source=verified altered=rejected

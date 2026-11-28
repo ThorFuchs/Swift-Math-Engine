@@ -1,0 +1,77 @@
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-crypto.git from cache (0.02s)
+Fetched https://github.com/apple/swift-asn1.git from cache (0.02s)
+Creating working copy for https://github.com/apple/swift-asn1.git
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.5
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.2.0
+Building for debugging...
+[Pre-planning 1 / 153]
+[Planning deferred tasks]
+[43 / 90]
+[44 / 91] SwiftMathDigest
+[54 / 130]
+[56 / 130]
+[62 / 130]
+[64 / 130]
+[68 / 130]
+[70 / 130]
+[73 / 130]
+[77 / 130]
+[79 / 130]
+[80 / 130]
+[83 / 130] SwiftMathDigest
+[92 / 131] SwiftMathBootstrap
+[102 / 133] SwiftMathBootstrapTests-product
+[103 / 133] SwiftMathDigest
+[113 / 135] SwiftMathDigestTests-product
+[124 / 172]
+[129 / 172]
+[132 / 172]
+[133 / 172]
+[135 / 172]
+[137 / 172]
+[139 / 172]
+[140 / 172]
+[141 / 172]
+[143 / 172]
+[144 / 172]
+[150 / 172] SwiftMathBootstrapTests-product
+error: SwiftCompile normal arm64 /Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift failed with a nonzero exit code. Command line:     cd /Users/thorfuchs/Projects
+    builtin-SwiftPerFileCompile SwiftMathDigestTests.swift
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift:37:38: error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+35 |     func testFoundationDataPreservesExactBytes() {
+36 |         let input = Data([0x00, 0xc3, 0xa9, 0xff])
+37 |         XCTAssertEqual(Digest.sha256(input), Digest.sha256([0x00, 0xc3, 0xa9, 0xff]))
+   |                                      `- error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+38 |         XCTAssertEqual(Digest.sha256(Data()), Digest.sha256([]))
+39 |         XCTAssertNotEqual(Digest.sha256(input), Digest.sha256(Data([0x00, 0x65, 0xcc, 0x81, 0xff])))
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift:38:38: error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+36 |         let input = Data([0x00, 0xc3, 0xa9, 0xff])
+37 |         XCTAssertEqual(Digest.sha256(input), Digest.sha256([0x00, 0xc3, 0xa9, 0xff]))
+38 |         XCTAssertEqual(Digest.sha256(Data()), Digest.sha256([]))
+   |                                      `- error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+39 |         XCTAssertNotEqual(Digest.sha256(input), Digest.sha256(Data([0x00, 0x65, 0xcc, 0x81, 0xff])))
+40 |     }
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift:39:41: error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+37 |         XCTAssertEqual(Digest.sha256(input), Digest.sha256([0x00, 0xc3, 0xa9, 0xff]))
+38 |         XCTAssertEqual(Digest.sha256(Data()), Digest.sha256([]))
+39 |         XCTAssertNotEqual(Digest.sha256(input), Digest.sha256(Data([0x00, 0x65, 0xcc, 0x81, 0xff])))
+   |                                         `- error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+40 |     }
+41 | 
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift:39:63: error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+37 |         XCTAssertEqual(Digest.sha256(input), Digest.sha256([0x00, 0xc3, 0xa9, 0xff]))
+38 |         XCTAssertEqual(Digest.sha256(Data()), Digest.sha256([]))
+39 |         XCTAssertNotEqual(Digest.sha256(input), Digest.sha256(Data([0x00, 0x65, 0xcc, 0x81, 0xff])))
+   |                                                               `- error: cannot convert value of type 'Data' to expected argument type '[UInt8]'
+40 |     }
+41 | 
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/DerivedSources/test_entry_point.swift -primary-file /Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathDigestTests/SwiftMathDigestTests.swift -emit-dependencies-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.d -emit-const-values-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.swiftconstvalues -emit-reference-dependencies-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.swiftdeps -serialize-diagnostics-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.dia -target arm64-apple-macos27.0 -module-can-import-version CryptoKit 383.40.14 0 -module-can-import-version Testing 2403 0 -module-can-import-version XCTest 25435 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /private/tmp/sm02-1-testfirst-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /private/tmp/sm02-1-testfirst-build/out/Products/Debug/PackageFrameworks -F /private/tmp/sm02-1-testfirst-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /private/tmp/sm02-1-testfirst-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/thorfuchs/Projects -enable-anonymous-context-mangled-names -file-compilation-dir /Users/thorfuchs/Projects -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /private/tmp/sm02-1-testfirst-build/out/SDKStatCaches.noindex/macosx27.2-26B116-a0facfad118c1a7a18f0aad9463f6549a7ff82d74745d5ef33555b35c4238456.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/private/tmp/sm02-1-testfirst-build/out/Products/Debug/include -Xcc -I/private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/DerivedSources-normal/arm64 -Xcc -I/private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/DerivedSources/arm64 -Xcc -I/private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SwiftMathDigestTests -package-name swift_math_engine -const-gather-protocols-file /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.2 -target-sdk-version 27.2 -target-sdk-name macosx27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.o -debug-module-path /private/tmp/sm02-1-testfirst-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.swiftmodule -index-unit-output-path /SwiftMathEngine.build/Debug/SwiftMathDigestTests-p.build/Objects-normal/arm64/SwiftMathDigestTests.o -index-store-path /private/tmp/sm02-1-testfirst-build/out -index-system-modules
+error: Build failed
+error: fatalError
