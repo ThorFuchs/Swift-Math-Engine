@@ -39,7 +39,7 @@ git diff --exit-code > "$out/tracked-diff.log" 2>&1 || failed=1
 cat > "$client/Package.swift" <<CLIENT
 // swift-tools-version: 6.4
 import PackageDescription
-let package = Package(name: "IndependentConsumer", dependencies: [
+let package = Package(name: "IndependentConsumer", platforms: [.macOS("27.0")], dependencies: [
     .package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", revision: "${GITHUB_SHA}")
 ], targets: [.executableTarget(name: "IndependentConsumer", dependencies: [
     .product(name: "SwiftMathBootstrap", package: "Swift-Math-Engine")

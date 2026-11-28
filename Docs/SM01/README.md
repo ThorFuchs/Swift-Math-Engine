@@ -22,3 +22,13 @@ The frozen seven vector IDs and expected values are in `SM01_ACCEPTANCE.md` and 
 ## Hosted gates
 
 The Linux workflow is an attempt using the official Swift 6.4.2 Bookworm amd64 image pinned by manifest digest; it preserves command, stage, raw test, client, graph and environment files as a private Actions artifact even on failure. A successful job requires separate reconciliation of its actual receipt and source identity; the workflow alone does not confer acceptance. Hosted macOS requires independently granted runner access and an actual supported SDK/toolchain. No macOS runner authorization or receipt has been established here. The joined digest comparison cannot run until both qualifying receipts exist. No local result substitutes for either gate.
+
+A separate local client resolved the published initial candidate `7d38e5d30fd99d636cdaf4a494c57183251bc1ca` from GitHub. Its first attempt failed because the client omitted the required macOS 27 platform; adding that platform produced a successful match, changed-byte mismatch and typed malformed rejection. The client manifest, source, resolved pins and both logs are retained below. This is a local check of the initial candidate, not a hosted receipt for a later revision.
+
+| Client evidence | SHA-256 |
+|---|---|
+| `client-first-attempt.log` | `bc7d9dacbabf4a0b7b639b8cbf1422710c38d763bdac102d923055626d4e7` |
+| `client-corrected.log` | `21ab34e25b99ab79bddf9a8376f5a8f368cdf2d35079781ac73b87f9374e0c7a` |
+| `client-Package.swift.txt` | `dc57e951318a441433e22cdd54fd309821742b1b75bfb944c48039d86e58403d` |
+| `client-main.swift.txt` | `9fac63d498b4b6faeb30bbe7b2de95e2fd27187575d2654565d31060fceb6001` |
+| `client-Package.resolved.json` | `d3ea14f6fd09b0066a26f03316371e664c2f40caf995e79575467bf2e83d4cc1` |

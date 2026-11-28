@@ -1,0 +1,6 @@
+import SwiftMathBootstrap
+let expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+guard try FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x63], expectedSHA256Hex: expected) else { fatalError("match") }
+guard try !FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x64], expectedSHA256Hex: expected) else { fatalError("changed") }
+do { _ = try FixtureIntegrity.matches(bytes: [], expectedSHA256Hex: "bad"); fatalError("malformed accepted") }
+catch FixtureIntegrity.Error.malformedExpectedSHA256Hex { print("SM01_CLIENT match=true changed=false malformed=typed-rejection") }
