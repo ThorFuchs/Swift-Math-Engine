@@ -1,0 +1,36 @@
+name: SM01-Q hosted macOS
+on:
+  push:
+    branches: [feature/sm01-bootstrap]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Qualify exact checkout
+        shell: bash
+        env:
+          CLIENT_TOKEN: ${{ github.token }}
+        run: |
+          export GIT_TERMINAL_PROMPT=0
+          export GIT_CONFIG_COUNT=2
+          export GIT_CONFIG_KEY_0=http.https://github.com/ThorFuchs/Swift-Math-Engine.git.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CLIENT_TOKEN" | base64 | tr -d '\n')"
+          export GIT_CONFIG_KEY_1=safe.directory
+          export GIT_CONFIG_VALUE_1="$GITHUB_WORKSPACE"
+          unset CLIENT_TOKEN
+          bash Scripts/SM01/qualify.sh
+      - name: Preserve raw evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm01-q-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm01-q-evidence
+          if-no-files-found: error
+          retention-days: 90

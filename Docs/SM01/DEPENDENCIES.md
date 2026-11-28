@@ -26,3 +26,18 @@ The `Notices` directory retains the exact upstream license, NOTICE and contribut
 | XKCP-brg_endian.h | `3f819e75718565e36fbb1f6ed31e800b4bd274c81adc81f6da2a5bf51c29cf66` |
 
 Apache-2.0 and the identified permissive notices appear compatible with private use under their terms; binary redistribution requires retaining applicable notices, including Gladman's conditions. This preliminary inventory does not assert a complete file-level license review of the vendored BoringSSL/XKCP closure, nor grant public-distribution approval. Finish that review and tie required notices to actual built artifacts before dependency admission.
+
+## SM01-Q file-level inventory
+
+`VENDORED_FILES.tsv` inventories all 661 tracked files in the pinned Swift Crypto `Sources/CCryptoBoringSSL`, `Sources/CXKCP`, `Sources/CXKCPShims` and `Sources/CryptoBoringWrapper` trees, with each Git blob, size, SHA-256 and observed attribution basis. It is reproducible with `Scripts/SM01/inventory-vendored.py` against a clean exact-revision checkout. Its SHA-256 is `57caf617668b72eeead5057e0a26bc501f67c2b371700a41bbca2058bb4421d0`. The inventory is a source superset, not a claim that every file compiles or links on a particular architecture. Actual compile commands, object listings and client link/symbol output are collected per hosted run.
+
+The file scan identifies 507 files with Apache headers, 13 with XKCP CC0 waiver headers, one Gladman notice, 18 unheadered Fiat files associated with the upstream Fiat license and authors, 114 other BoringSSL files without a recognized header (including 107 generated assembly files), and eight other configuration or metadata files without a recognized header. Absence of a file header is recorded as such rather than treated as an independent license grant. The BoringSSL tree license at its pinned revision covers the BoringSSL distribution; Fiat's own exact upstream license and AUTHORS have been separately retained. Swift Crypto's vendoring removes these Fiat files from the checkout's notice root. The exact upstream `third_party/fiat/METADATA` contains a stale statement calling the license MIT, while its adjacent `LICENSE` and `README.chromium` specify Apache-2.0; this discrepancy is retained for reviewer examination rather than silently normalized.
+
+| Additional upstream file at BoringSSL `0226f30467f540a3f62ef48d453f93927da199b6` | SHA-256 |
+|---|---|
+| `third_party/fiat/LICENSE` | `9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f` |
+| `third_party/fiat/AUTHORS` | `ad74c036a6afaedc418fed65f171c877c2f74a4c70938a03930aa11c98a20508` |
+| `third_party/fiat/METADATA` | `d563e3931e00982741d6bf065385bca046ce5959b2f6a9f98cfd9896f9e9cde2` |
+| `third_party/fiat/README.chromium` | `d3d3c831f7db617448fdc141ec854bad560afae8be778bec048c353b5cd7e447` |
+
+The source resolution includes SwiftASN1 for Swift Crypto's package metadata; the Crypto product's declared Linux target closure does not include CryptoExtras or SwiftASN1. Crypto, BoringSSL, the wrapper and XKCP are expected to compile on Linux; their actual build and executable link membership must be read from the per-run verbose build, objects and symbols rather than inferred from the graph. On macOS the engine's conditional dependency omits those targets and uses the system CryptoKit framework. The package distributes its own sources and retained notice files in this private repository; no release binary or public distribution has been produced. Any later binary or source distributor must carry applicable license and notice text, including the Gladman binary redistribution terms and the Fiat attribution, for the components it distributes. Private custody and public visibility remain separate decisions.

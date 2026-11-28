@@ -23,7 +23,9 @@ final class SwiftMathDigestTests: XCTestCase {
             XCTAssertEqual(Digest.hex(bytes), expected, id)
             XCTAssertEqual(Digest.sha256(input), bytes, "repeat: \(id)")
             #if canImport(CryptoKit)
-            XCTAssertEqual(bytes, Array(SHA256.hash(data: input)), "CryptoKit: \(id)")
+            let direct = Array(SHA256.hash(data: input))
+            XCTAssertEqual(bytes, direct, "CryptoKit: \(id)")
+            print("SM01_DIRECT id=\(id) provider=CryptoKit bytes=\(direct.map { String(format: "%02x", $0) }.joined(separator: ":")) hex=\(Digest.hex(direct))")
             #endif
             print("SM01_VECTOR id=\(id) provider=\(Digest.provider) bytes=\(bytes.map { String(format: "%02x", $0) }.joined(separator: ":")) hex=\(Digest.hex(bytes))")
         }
