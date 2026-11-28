@@ -25,8 +25,12 @@ for entry in raw.split(b'\0'):
         basis = 'Gladman-notice-in-file'
     elif 'creativecommons.org/publicdomain/zero' in header:
         basis = 'XKCP-CC0-in-file'
+    elif 'apache license' in header and 'public domain' in header and 'bernstein' in header:
+        basis = 'Apache-2.0-and-public-domain-attribution-in-file'
     elif 'apache license' in header:
         basis = 'Apache-2.0-in-file'
+    elif 'public domain' in header and 'bernstein' in header:
+        basis = 'SUPERCOP-public-domain-attribution-in-file'
     elif path.startswith('Sources/CCryptoBoringSSL/third_party/fiat/'):
         basis = 'Fiat-upstream-LICENSE-and-AUTHORS-no-header'
     elif path.startswith('Sources/CCryptoBoringSSL/'):
