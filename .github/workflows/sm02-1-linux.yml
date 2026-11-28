@@ -49,3 +49,15 @@ jobs:
           path: ${{ runner.temp }}/sm02-2-evidence
           if-no-files-found: error
           retention-days: 90
+  xml-diagnostic:
+    if: github.ref_name == 'feature/sm02.2-structural'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare XML attribute readers
+        run: swift Scripts/SM02.2/xml-diagnostic.swift

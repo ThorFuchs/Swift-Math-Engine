@@ -24,6 +24,7 @@ stage() {
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all
 stage imports python3 Scripts/SM02.2/verify_imports.py
+stage xml-diagnostic swift Scripts/SM02.2/xml-diagnostic.swift
 stage restore python3 Scripts/SM02.2/restore.py --root "$root" --evidence "$out/restore-details"
 if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage graph swift package show-dependencies --format json
