@@ -1,0 +1,5035 @@
+{
+  "schemaVersion": 1,
+  "wave": "W14",
+  "purpose": "Proposed source vectors, independent expectation review required; not app catalogue or native evidence",
+  "referenceVersion": "0.19.0",
+  "referenceCommit": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+  "environmentNames": [
+    "matrix",
+    "pmatrix",
+    "bmatrix",
+    "Bmatrix",
+    "vmatrix",
+    "Vmatrix",
+    "smallmatrix",
+    "array",
+    "darray",
+    "cases",
+    "dcases",
+    "rcases",
+    "drcases",
+    "matrix*",
+    "pmatrix*",
+    "bmatrix*",
+    "Bmatrix*",
+    "vmatrix*",
+    "Vmatrix*",
+    "subarray",
+    "aligned",
+    "gathered",
+    "alignedat"
+  ],
+  "counts": {
+    "primary": 224,
+    "stretch": 65,
+    "composedPrimary": 12,
+    "diagnostic": 32
+  },
+  "cases": [
+    {
+      "id": "w14-001",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, plain",
+      "source": "a\\, b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-002",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, binary",
+      "source": "a+\\, b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-003",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, script",
+      "source": "x^{a\\, b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-004",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, font",
+      "source": "\\mathbf{a\\, b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-005",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, table-cell",
+      "source": "\\begin{matrix}a\\, b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-006",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\, repeated",
+      "source": "a\\, \\, b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-007",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace plain",
+      "source": "a\\thinspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-008",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace binary",
+      "source": "a+\\thinspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-009",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace script",
+      "source": "x^{a\\thinspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-010",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace font",
+      "source": "\\mathbf{a\\thinspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-011",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace table-cell",
+      "source": "\\begin{matrix}a\\thinspace b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-012",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thinspace repeated",
+      "source": "a\\thinspace \\thinspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-013",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: plain",
+      "source": "a\\: b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-014",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: binary",
+      "source": "a+\\: b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-015",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: script",
+      "source": "x^{a\\: b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-016",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: font",
+      "source": "\\mathbf{a\\: b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-017",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: table-cell",
+      "source": "\\begin{matrix}a\\: b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-018",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\: repeated",
+      "source": "a\\: \\: b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-019",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> plain",
+      "source": "a\\> b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-020",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> binary",
+      "source": "a+\\> b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-021",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> script",
+      "source": "x^{a\\> b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-022",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> font",
+      "source": "\\mathbf{a\\> b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-023",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> table-cell",
+      "source": "\\begin{matrix}a\\> b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-024",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\> repeated",
+      "source": "a\\> \\> b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-025",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace plain",
+      "source": "a\\medspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-026",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace binary",
+      "source": "a+\\medspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-027",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace script",
+      "source": "x^{a\\medspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-028",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace font",
+      "source": "\\mathbf{a\\medspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-029",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace table-cell",
+      "source": "\\begin{matrix}a\\medspace b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-030",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\medspace repeated",
+      "source": "a\\medspace \\medspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-031",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; plain",
+      "source": "a\\; b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-032",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; binary",
+      "source": "a+\\; b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-033",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; script",
+      "source": "x^{a\\; b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-034",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; font",
+      "source": "\\mathbf{a\\; b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-035",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; table-cell",
+      "source": "\\begin{matrix}a\\; b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-036",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\; repeated",
+      "source": "a\\; \\; b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-037",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace plain",
+      "source": "a\\thickspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-038",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace binary",
+      "source": "a+\\thickspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-039",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace script",
+      "source": "x^{a\\thickspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-040",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace font",
+      "source": "\\mathbf{a\\thickspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-041",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace table-cell",
+      "source": "\\begin{matrix}a\\thickspace b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-042",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\thickspace repeated",
+      "source": "a\\thickspace \\thickspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-043",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace plain",
+      "source": "a\\enspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-044",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace binary",
+      "source": "a+\\enspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-045",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace script",
+      "source": "x^{a\\enspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-046",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace font",
+      "source": "\\mathbf{a\\enspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-047",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace table-cell",
+      "source": "\\begin{matrix}a\\enspace b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-048",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enspace repeated",
+      "source": "a\\enspace \\enspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-049",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip plain",
+      "source": "a\\enskip b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-050",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip binary",
+      "source": "a+\\enskip b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-051",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip script",
+      "source": "x^{a\\enskip b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-052",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip font",
+      "source": "\\mathbf{a\\enskip b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-053",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip table-cell",
+      "source": "\\begin{matrix}a\\enskip b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-054",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\enskip repeated",
+      "source": "a\\enskip \\enskip b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-055",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad plain",
+      "source": "a\\quad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-056",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad binary",
+      "source": "a+\\quad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-057",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad script",
+      "source": "x^{a\\quad b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-058",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad font",
+      "source": "\\mathbf{a\\quad b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-059",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad table-cell",
+      "source": "\\begin{matrix}a\\quad b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-060",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\quad repeated",
+      "source": "a\\quad \\quad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-061",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad plain",
+      "source": "a\\qquad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-062",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad binary",
+      "source": "a+\\qquad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-063",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad script",
+      "source": "x^{a\\qquad b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-064",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad font",
+      "source": "\\mathbf{a\\qquad b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-065",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad table-cell",
+      "source": "\\begin{matrix}a\\qquad b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-066",
+      "tier": "primary",
+      "family": "positive-spacing",
+      "label": "\\qquad repeated",
+      "source": "a\\qquad \\qquad b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Explicit fixed space; independently check alias/unit/style scaling; no binary reclassification artifact."
+    },
+    {
+      "id": "w14-067",
+      "tier": "primary",
+      "family": "substack",
+      "label": "one",
+      "source": "\\substack{a}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-068",
+      "tier": "primary",
+      "family": "substack",
+      "label": "two",
+      "source": "\\substack{a\\\\b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-069",
+      "tier": "primary",
+      "family": "substack",
+      "label": "three",
+      "source": "\\substack{a\\\\b\\\\c}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-070",
+      "tier": "primary",
+      "family": "substack",
+      "label": "empty",
+      "source": "\\substack{}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-071",
+      "tier": "primary",
+      "family": "substack",
+      "label": "explicit-empty",
+      "source": "\\substack{{}\\\\a}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-072",
+      "tier": "primary",
+      "family": "substack",
+      "label": "trailing-break",
+      "source": "\\substack{a\\\\}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-073",
+      "tier": "primary",
+      "family": "substack",
+      "label": "empty-interior",
+      "source": "\\substack{a\\\\\\\\b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-074",
+      "tier": "primary",
+      "family": "substack",
+      "label": "nested",
+      "source": "\\substack{\\substack{a\\\\b}\\\\c}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-075",
+      "tier": "primary",
+      "family": "substack",
+      "label": "sum-limit",
+      "source": "\\sum_{\\substack{i=1\\\\j=1}}a_{ij}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-076",
+      "tier": "primary",
+      "family": "substack",
+      "label": "limit",
+      "source": "\\lim_{\\substack{x=1\\\\y=2}}x+y",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-077",
+      "tier": "primary",
+      "family": "substack",
+      "label": "superscript",
+      "source": "x^{\\substack{a\\\\b}}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-078",
+      "tier": "primary",
+      "family": "substack",
+      "label": "matrix-cell",
+      "source": "\\begin{matrix}\\substack{a\\\\b}&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite subarray{c} expansion; centered script cells, source origins and exact empty/trailing behavior."
+    },
+    {
+      "id": "w14-079",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix 2pt",
+      "source": "\\begin{matrix}a&b\\\\[2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-080",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix .25em",
+      "source": "\\begin{matrix}a&b\\\\[.25em]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-081",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix .5ex",
+      "source": "\\begin{matrix}a&b\\\\[.5ex]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-082",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix 2pt",
+      "source": "\\begin{pmatrix}a&b\\\\[2pt]c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-083",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix .25em",
+      "source": "\\begin{pmatrix}a&b\\\\[.25em]c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-084",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix .5ex",
+      "source": "\\begin{pmatrix}a&b\\\\[.5ex]c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-085",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix 2pt",
+      "source": "\\begin{bmatrix}a&b\\\\[2pt]c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-086",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix .25em",
+      "source": "\\begin{bmatrix}a&b\\\\[.25em]c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-087",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix .5ex",
+      "source": "\\begin{bmatrix}a&b\\\\[.5ex]c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-088",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix 2pt",
+      "source": "\\begin{Bmatrix}a&b\\\\[2pt]c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-089",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix .25em",
+      "source": "\\begin{Bmatrix}a&b\\\\[.25em]c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-090",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix .5ex",
+      "source": "\\begin{Bmatrix}a&b\\\\[.5ex]c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-091",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix 2pt",
+      "source": "\\begin{vmatrix}a&b\\\\[2pt]c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-092",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix .25em",
+      "source": "\\begin{vmatrix}a&b\\\\[.25em]c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-093",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix .5ex",
+      "source": "\\begin{vmatrix}a&b\\\\[.5ex]c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-094",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix 2pt",
+      "source": "\\begin{Vmatrix}a&b\\\\[2pt]c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-095",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix .25em",
+      "source": "\\begin{Vmatrix}a&b\\\\[.25em]c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-096",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix .5ex",
+      "source": "\\begin{Vmatrix}a&b\\\\[.5ex]c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-097",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "smallmatrix 2pt",
+      "source": "\\begin{smallmatrix}a&b\\\\[2pt]c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-098",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "smallmatrix .25em",
+      "source": "\\begin{smallmatrix}a&b\\\\[.25em]c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-099",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "smallmatrix .5ex",
+      "source": "\\begin{smallmatrix}a&b\\\\[.5ex]c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-100",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "array 2pt",
+      "source": "\\begin{array}{lc}a&b\\\\[2pt]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-101",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "array .25em",
+      "source": "\\begin{array}{lc}a&b\\\\[.25em]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-102",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "array .5ex",
+      "source": "\\begin{array}{lc}a&b\\\\[.5ex]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-103",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "darray 2pt",
+      "source": "\\begin{darray}{lc}a&b\\\\[2pt]c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-104",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "darray .25em",
+      "source": "\\begin{darray}{lc}a&b\\\\[.25em]c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-105",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "darray .5ex",
+      "source": "\\begin{darray}{lc}a&b\\\\[.5ex]c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-106",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "cases 2pt",
+      "source": "\\begin{cases}a&b\\\\[2pt]c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-107",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "cases .25em",
+      "source": "\\begin{cases}a&b\\\\[.25em]c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-108",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "cases .5ex",
+      "source": "\\begin{cases}a&b\\\\[.5ex]c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-109",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "dcases 2pt",
+      "source": "\\begin{dcases}a&b\\\\[2pt]c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-110",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "dcases .25em",
+      "source": "\\begin{dcases}a&b\\\\[.25em]c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-111",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "dcases .5ex",
+      "source": "\\begin{dcases}a&b\\\\[.5ex]c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-112",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "rcases 2pt",
+      "source": "\\begin{rcases}a&b\\\\[2pt]c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-113",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "rcases .25em",
+      "source": "\\begin{rcases}a&b\\\\[.25em]c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-114",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "rcases .5ex",
+      "source": "\\begin{rcases}a&b\\\\[.5ex]c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-115",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "drcases 2pt",
+      "source": "\\begin{drcases}a&b\\\\[2pt]c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-116",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "drcases .25em",
+      "source": "\\begin{drcases}a&b\\\\[.25em]c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-117",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "drcases .5ex",
+      "source": "\\begin{drcases}a&b\\\\[.5ex]c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-118",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix* 2pt",
+      "source": "\\begin{matrix*}[r]a&b\\\\[2pt]c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-119",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix* .25em",
+      "source": "\\begin{matrix*}[r]a&b\\\\[.25em]c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-120",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "matrix* .5ex",
+      "source": "\\begin{matrix*}[r]a&b\\\\[.5ex]c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-121",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix* 2pt",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\[2pt]c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-122",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix* .25em",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\[.25em]c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-123",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "pmatrix* .5ex",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\[.5ex]c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-124",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix* 2pt",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\[2pt]c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-125",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix* .25em",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\[.25em]c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-126",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "bmatrix* .5ex",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\[.5ex]c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-127",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix* 2pt",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\[2pt]c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-128",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix* .25em",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\[.25em]c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-129",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Bmatrix* .5ex",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\[.5ex]c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-130",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix* 2pt",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\[2pt]c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-131",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix* .25em",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\[.25em]c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-132",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "vmatrix* .5ex",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\[.5ex]c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-133",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix* 2pt",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\[2pt]c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-134",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix* .25em",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\[.25em]c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-135",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "Vmatrix* .5ex",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\[.5ex]c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-136",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "subarray 2pt",
+      "source": "\\begin{subarray}{c}a+b\\\\[2pt]c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-137",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "subarray .25em",
+      "source": "\\begin{subarray}{c}a+b\\\\[.25em]c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-138",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "subarray .5ex",
+      "source": "\\begin{subarray}{c}a+b\\\\[.5ex]c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-139",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "aligned 2pt",
+      "source": "\\begin{aligned}a&=b\\\\[2pt]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-140",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "aligned .25em",
+      "source": "\\begin{aligned}a&=b\\\\[.25em]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-141",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "aligned .5ex",
+      "source": "\\begin{aligned}a&=b\\\\[.5ex]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-142",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "gathered 2pt",
+      "source": "\\begin{gathered}a+b\\\\[2pt]c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-143",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "gathered .25em",
+      "source": "\\begin{gathered}a+b\\\\[.25em]c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-144",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "gathered .5ex",
+      "source": "\\begin{gathered}a+b\\\\[.5ex]c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-145",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "alignedat 2pt",
+      "source": "\\begin{alignedat}{1}a&=b\\\\[2pt]c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-146",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "alignedat .25em",
+      "source": "\\begin{alignedat}{1}a&=b\\\\[.25em]c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-147",
+      "tier": "primary",
+      "family": "row-distance",
+      "label": "alignedat .5ex",
+      "source": "\\begin{alignedat}{1}a&=b\\\\[.5ex]c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Positive distance raises minimum row depth; does not unconditionally add a gap; exact authored adjacency."
+    },
+    {
+      "id": "w14-148",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix top",
+      "source": "\\begin{matrix}\\hline a&b\\\\c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-149",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix middle",
+      "source": "\\begin{matrix}a&b\\\\\\hline c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-150",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix bottom",
+      "source": "\\begin{matrix}a&b\\\\c&d\\\\\\hline \\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-151",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix top",
+      "source": "\\begin{pmatrix}\\hline a&b\\\\c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-152",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix middle",
+      "source": "\\begin{pmatrix}a&b\\\\\\hline c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-153",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix bottom",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\\\\\hline \\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-154",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix top",
+      "source": "\\begin{bmatrix}\\hline a&b\\\\c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-155",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix middle",
+      "source": "\\begin{bmatrix}a&b\\\\\\hline c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-156",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix bottom",
+      "source": "\\begin{bmatrix}a&b\\\\c&d\\\\\\hline \\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-157",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix top",
+      "source": "\\begin{Bmatrix}\\hline a&b\\\\c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-158",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix middle",
+      "source": "\\begin{Bmatrix}a&b\\\\\\hline c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-159",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix bottom",
+      "source": "\\begin{Bmatrix}a&b\\\\c&d\\\\\\hline \\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-160",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix top",
+      "source": "\\begin{vmatrix}\\hline a&b\\\\c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-161",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix middle",
+      "source": "\\begin{vmatrix}a&b\\\\\\hline c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-162",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix bottom",
+      "source": "\\begin{vmatrix}a&b\\\\c&d\\\\\\hline \\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-163",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix top",
+      "source": "\\begin{Vmatrix}\\hline a&b\\\\c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-164",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix middle",
+      "source": "\\begin{Vmatrix}a&b\\\\\\hline c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-165",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix bottom",
+      "source": "\\begin{Vmatrix}a&b\\\\c&d\\\\\\hline \\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-166",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "smallmatrix top",
+      "source": "\\begin{smallmatrix}\\hline a&b\\\\c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-167",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "smallmatrix middle",
+      "source": "\\begin{smallmatrix}a&b\\\\\\hline c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-168",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "smallmatrix bottom",
+      "source": "\\begin{smallmatrix}a&b\\\\c&d\\\\\\hline \\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-169",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "array top",
+      "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-170",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "array middle",
+      "source": "\\begin{array}{lc}a&b\\\\\\hline c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-171",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "array bottom",
+      "source": "\\begin{array}{lc}a&b\\\\c&d\\\\\\hline \\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-172",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "darray top",
+      "source": "\\begin{darray}{lc}\\hline a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-173",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "darray middle",
+      "source": "\\begin{darray}{lc}a&b\\\\\\hline c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-174",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "darray bottom",
+      "source": "\\begin{darray}{lc}a&b\\\\c&d\\\\\\hline \\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-175",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "cases top",
+      "source": "\\begin{cases}\\hline a&b\\\\c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-176",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "cases middle",
+      "source": "\\begin{cases}a&b\\\\\\hline c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-177",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "cases bottom",
+      "source": "\\begin{cases}a&b\\\\c&d\\\\\\hline \\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-178",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "dcases top",
+      "source": "\\begin{dcases}\\hline a&b\\\\c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-179",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "dcases middle",
+      "source": "\\begin{dcases}a&b\\\\\\hline c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-180",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "dcases bottom",
+      "source": "\\begin{dcases}a&b\\\\c&d\\\\\\hline \\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-181",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "rcases top",
+      "source": "\\begin{rcases}\\hline a&b\\\\c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-182",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "rcases middle",
+      "source": "\\begin{rcases}a&b\\\\\\hline c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-183",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "rcases bottom",
+      "source": "\\begin{rcases}a&b\\\\c&d\\\\\\hline \\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-184",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "drcases top",
+      "source": "\\begin{drcases}\\hline a&b\\\\c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-185",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "drcases middle",
+      "source": "\\begin{drcases}a&b\\\\\\hline c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-186",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "drcases bottom",
+      "source": "\\begin{drcases}a&b\\\\c&d\\\\\\hline \\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-187",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix* top",
+      "source": "\\begin{matrix*}[r]\\hline a&b\\\\c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-188",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix* middle",
+      "source": "\\begin{matrix*}[r]a&b\\\\\\hline c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-189",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "matrix* bottom",
+      "source": "\\begin{matrix*}[r]a&b\\\\c&d\\\\\\hline \\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-190",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix* top",
+      "source": "\\begin{pmatrix*}[r]\\hline a&b\\\\c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-191",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix* middle",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\\\hline c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-192",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "pmatrix* bottom",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\c&d\\\\\\hline \\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-193",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix* top",
+      "source": "\\begin{bmatrix*}[r]\\hline a&b\\\\c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-194",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix* middle",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\\\hline c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-195",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "bmatrix* bottom",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\c&d\\\\\\hline \\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-196",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix* top",
+      "source": "\\begin{Bmatrix*}[r]\\hline a&b\\\\c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-197",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix* middle",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\\\hline c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-198",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Bmatrix* bottom",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\c&d\\\\\\hline \\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-199",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix* top",
+      "source": "\\begin{vmatrix*}[r]\\hline a&b\\\\c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-200",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix* middle",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\\\hline c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-201",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "vmatrix* bottom",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\c&d\\\\\\hline \\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-202",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix* top",
+      "source": "\\begin{Vmatrix*}[r]\\hline a&b\\\\c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-203",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix* middle",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\\\hline c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-204",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "Vmatrix* bottom",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\c&d\\\\\\hline \\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-205",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "subarray top",
+      "source": "\\begin{subarray}{c}\\hline a+b\\\\c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-206",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "subarray middle",
+      "source": "\\begin{subarray}{c}a+b\\\\\\hline c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-207",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "subarray bottom",
+      "source": "\\begin{subarray}{c}a+b\\\\c+d\\\\\\hline \\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-208",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "aligned top",
+      "source": "\\begin{aligned}\\hline a&=b\\\\c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-209",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "aligned middle",
+      "source": "\\begin{aligned}a&=b\\\\\\hline c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-210",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "aligned bottom",
+      "source": "\\begin{aligned}a&=b\\\\c&=d\\\\\\hline \\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-211",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "gathered top",
+      "source": "\\begin{gathered}\\hline a+b\\\\c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-212",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "gathered middle",
+      "source": "\\begin{gathered}a+b\\\\\\hline c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-213",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "gathered bottom",
+      "source": "\\begin{gathered}a+b\\\\c+d\\\\\\hline \\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-214",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "alignedat top",
+      "source": "\\begin{alignedat}{1}\\hline a&=b\\\\c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-215",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "alignedat middle",
+      "source": "\\begin{alignedat}{1}a&=b\\\\\\hline c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-216",
+      "tier": "primary",
+      "family": "solid-horizontal-rule",
+      "label": "alignedat bottom",
+      "source": "\\begin{alignedat}{1}a&=b\\\\c&=d\\\\\\hline \\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "One ordered boundary rule with correct thickness/extents, row/axis bounds and unchanged cell count."
+    },
+    {
+      "id": "w14-217",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "array |lc",
+      "source": "\\begin{array}{|lc}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-218",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "array l|c",
+      "source": "\\begin{array}{l|c}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-219",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "array lc|",
+      "source": "\\begin{array}{lc|}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-220",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "array |l|c|",
+      "source": "\\begin{array}{|l|c|}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-221",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "darray |lc",
+      "source": "\\begin{darray}{|lc}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-222",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "darray l|c",
+      "source": "\\begin{darray}{l|c}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-223",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "darray lc|",
+      "source": "\\begin{darray}{lc|}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-224",
+      "tier": "primary",
+      "family": "solid-vertical-rule",
+      "label": "darray |l|c|",
+      "source": "\\begin{darray}{|l|c|}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rules at authored grid boundaries, not glyphs; preserve alignment arity and fence/ink bounds."
+    },
+    {
+      "id": "w14-225",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\! between",
+      "source": "a\\! b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-226",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\! script",
+      "source": "x^{a\\! b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-227",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\! isolated",
+      "source": "\\!",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-228",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\! net-negative",
+      "source": "\\! \\!",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-229",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthinspace between",
+      "source": "a\\negthinspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-230",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthinspace script",
+      "source": "x^{a\\negthinspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-231",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthinspace isolated",
+      "source": "\\negthinspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-232",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthinspace net-negative",
+      "source": "\\negthinspace \\negthinspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-233",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negmedspace between",
+      "source": "a\\negmedspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-234",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negmedspace script",
+      "source": "x^{a\\negmedspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-235",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negmedspace isolated",
+      "source": "\\negmedspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-236",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negmedspace net-negative",
+      "source": "\\negmedspace \\negmedspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-237",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthickspace between",
+      "source": "a\\negthickspace b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-238",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthickspace script",
+      "source": "x^{a\\negthickspace b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-239",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthickspace isolated",
+      "source": "\\negthickspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-240",
+      "tier": "stretch",
+      "family": "negative-spacing",
+      "label": "\\negthickspace net-negative",
+      "source": "\\negthickspace \\negthickspace",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective stretch; signed/public-metrics and Core policy gates apply",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed advance versus public metrics/ink; exact policy required, no abs/clamp/drop."
+    },
+    {
+      "id": "w14-241",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "matrix -2pt",
+      "source": "\\begin{matrix}a&b\\\\[-2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-242",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "matrix -.25em",
+      "source": "\\begin{matrix}a&b\\\\[-.25em]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-243",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "matrix -.5ex",
+      "source": "\\begin{matrix}a&b\\\\[-.5ex]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-244",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "array -2pt",
+      "source": "\\begin{array}{lc}a&b\\\\[-2pt]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-245",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "array -.25em",
+      "source": "\\begin{array}{lc}a&b\\\\[-.25em]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-246",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "array -.5ex",
+      "source": "\\begin{array}{lc}a&b\\\\[-.5ex]c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-247",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "aligned -2pt",
+      "source": "\\begin{aligned}a&=b\\\\[-2pt]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-248",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "aligned -.25em",
+      "source": "\\begin{aligned}a&=b\\\\[-.25em]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-249",
+      "tier": "stretch",
+      "family": "negative-row-distance",
+      "label": "aligned -.5ex",
+      "source": "\\begin{aligned}a&=b\\\\[-.5ex]c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Signed residual after depth, checked finite conversion; no zero clamp."
+    },
+    {
+      "id": "w14-250",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "matrix",
+      "source": "\\begin{matrix}a&b\\\\\\hdashline c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-251",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "pmatrix",
+      "source": "\\begin{pmatrix}a&b\\\\\\hdashline c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-252",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "bmatrix",
+      "source": "\\begin{bmatrix}a&b\\\\\\hdashline c&d\\end{bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-253",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "Bmatrix",
+      "source": "\\begin{Bmatrix}a&b\\\\\\hdashline c&d\\end{Bmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-254",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "vmatrix",
+      "source": "\\begin{vmatrix}a&b\\\\\\hdashline c&d\\end{vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-255",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "Vmatrix",
+      "source": "\\begin{Vmatrix}a&b\\\\\\hdashline c&d\\end{Vmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-256",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "smallmatrix",
+      "source": "\\begin{smallmatrix}a&b\\\\\\hdashline c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-257",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "array",
+      "source": "\\begin{array}{lc}a&b\\\\\\hdashline c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-258",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "darray",
+      "source": "\\begin{darray}{lc}a&b\\\\\\hdashline c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-259",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "cases",
+      "source": "\\begin{cases}a&b\\\\\\hdashline c&d\\end{cases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-260",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "dcases",
+      "source": "\\begin{dcases}a&b\\\\\\hdashline c&d\\end{dcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-261",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "rcases",
+      "source": "\\begin{rcases}a&b\\\\\\hdashline c&d\\end{rcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-262",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "drcases",
+      "source": "\\begin{drcases}a&b\\\\\\hdashline c&d\\end{drcases}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-263",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "matrix*",
+      "source": "\\begin{matrix*}[r]a&b\\\\\\hdashline c&d\\end{matrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-264",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "pmatrix*",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\\\hdashline c&d\\end{pmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-265",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "bmatrix*",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\\\hdashline c&d\\end{bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-266",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "Bmatrix*",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\\\hdashline c&d\\end{Bmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-267",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "vmatrix*",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\\\hdashline c&d\\end{vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-268",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "Vmatrix*",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\\\hdashline c&d\\end{Vmatrix*}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-269",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "subarray",
+      "source": "\\begin{subarray}{c}a+b\\\\\\hdashline c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-270",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "aligned",
+      "source": "\\begin{aligned}a&=b\\\\\\hdashline c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-271",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "gathered",
+      "source": "\\begin{gathered}a+b\\\\\\hdashline c+d\\end{gathered}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-272",
+      "tier": "stretch",
+      "family": "dashed-horizontal-rule",
+      "label": "alignedat",
+      "source": "\\begin{alignedat}{1}a&=b\\\\\\hdashline c&=d\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dash geometry/phase/extents and operation counts bounded; logical rule retained."
+    },
+    {
+      "id": "w14-273",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "array :lc",
+      "source": "\\begin{array}{:lc}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-274",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "array l:c",
+      "source": "\\begin{array}{l:c}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-275",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "array |l:c|",
+      "source": "\\begin{array}{|l:c|}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-276",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "darray :lc",
+      "source": "\\begin{darray}{:lc}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-277",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "darray l:c",
+      "source": "\\begin{darray}{l:c}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-278",
+      "tier": "stretch",
+      "family": "dashed-vertical-rule",
+      "label": "darray |l:c|",
+      "source": "\\begin{darray}{|l:c|}a&b\\\\c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Finite typed dashed/solid boundaries; no glyph replacement; bounded segments."
+    },
+    {
+      "id": "w14-279",
+      "tier": "stretch",
+      "family": "repeated-rules",
+      "label": "top-double",
+      "source": "\\begin{array}{lc}\\hline\\hline a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Ordered multiplicity preserved with source-derived separation and finite operation budget."
+    },
+    {
+      "id": "w14-280",
+      "tier": "stretch",
+      "family": "repeated-rules",
+      "label": "mid-double",
+      "source": "\\begin{matrix}a&b\\\\\\hline\\hline c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Ordered multiplicity preserved with source-derived separation and finite operation budget."
+    },
+    {
+      "id": "w14-281",
+      "tier": "stretch",
+      "family": "repeated-rules",
+      "label": "mid-mixed",
+      "source": "\\begin{array}{lc}a&b\\\\\\hline\\hdashline c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Ordered multiplicity preserved with source-derived separation and finite operation budget."
+    },
+    {
+      "id": "w14-282",
+      "tier": "stretch",
+      "family": "repeated-rules",
+      "label": "bottom-double",
+      "source": "\\begin{array}{lc}a&b\\\\c&d\\\\\\hline\\hline \\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Ordered multiplicity preserved with source-derived separation and finite operation budget."
+    },
+    {
+      "id": "w14-283",
+      "tier": "stretch",
+      "family": "repeated-rules",
+      "label": "vertical-double",
+      "source": "\\begin{array}{l||c}a&b\\\\c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Ordered multiplicity preserved with source-derived separation and finite operation budget."
+    },
+    {
+      "id": "w14-284",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "matrix",
+      "source": "\\begin{matrix}a&b\\cr c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-285",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "array",
+      "source": "\\begin{array}{lc}a&b\\cr c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-286",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "darray",
+      "source": "\\begin{darray}{lc}a&b\\cr c&d\\end{darray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-287",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "smallmatrix",
+      "source": "\\begin{smallmatrix}a&b\\cr c&d\\end{smallmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-288",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "aligned",
+      "source": "\\begin{aligned}a&=b\\cr c&=d\\end{aligned}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-289",
+      "tier": "stretch",
+      "family": "bare-cr",
+      "label": "subarray",
+      "source": "\\begin{subarray}{c}a+b\\cr c+d\\end{subarray}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Bare cr row break; does not acquire optional bracket distance grammar."
+    },
+    {
+      "id": "w14-290",
+      "tier": "composedPrimary",
+      "family": "canonical-target",
+      "label": "g09-f08",
+      "source": "\\begin{array}{c|c}a&b\\\\[4pt]\\hline c&d\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Exact unchanged canonical source; intended new-selection delta, preserve old outcomes."
+    },
+    {
+      "id": "w14-291",
+      "tier": "composedPrimary",
+      "family": "canonical-target",
+      "label": "g10-f06",
+      "source": "\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\x&=y&z&=w\\end{alignedat}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Exact unchanged canonical source; intended new-selection delta, preserve old outcomes."
+    },
+    {
+      "id": "w14-292",
+      "tier": "composedPrimary",
+      "family": "canonical-target",
+      "label": "g10-f07",
+      "source": "\\sum_{\\substack{i\\in I\\\\j\\in J}}a_{ij}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Exact unchanged canonical source; intended new-selection delta, preserve old outcomes."
+    },
+    {
+      "id": "w14-293",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "all-solid",
+      "source": "\\begin{array}{|l|c|}\\hline a\\quad b&c\\\\[4pt]\\hline d&e\\\\\\hline\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-294",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "fraction-depth",
+      "source": "\\begin{array}{lc}\\frac{a}{b}&c\\\\[2pt]d&e\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-295",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "large-depth",
+      "source": "\\begin{array}{lc}\\frac{\\frac{a}{b}}{\\frac{c}{d}}&e\\\\[2pt]f&g\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-296",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "zero-distance",
+      "source": "\\begin{matrix}a&b\\\\[0pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-297",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "plus-distance",
+      "source": "\\begin{matrix}a&b\\\\[+2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-298",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "script-array",
+      "source": "x^{\\begin{array}{c|c}a&b\\\\[.25em]\\hline c&d\\end{array}}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-299",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "nested-solid",
+      "source": "\\begin{pmatrix}\\begin{array}{l|c}a&b\\\\\\hline c&d\\end{array}&e\\\\f&g\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-300",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "substack-spacing",
+      "source": "\\sum_{\\substack{a\\quad b\\\\c\\,d}}x",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-301",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "label": "terminal-distance",
+      "source": "\\begin{array}{lc}a&b\\\\[2pt]c&d\\\\[4pt]\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "prospective positive under new explicit selection",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Combination uses reviewed per-feature semantics; independently verify bounds/rows/source provenance."
+    },
+    {
+      "id": "w14-302",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "distance-whitespace",
+      "source": "\\begin{matrix}a&b\\\\ [2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Must not consume as row distance; remainder follows finite cell grammar, not guessed gap."
+    },
+    {
+      "id": "w14-303",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "cr-bracket",
+      "source": "\\begin{matrix}a&b\\cr[2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Must not consume as optional cr distance; exact finite cell disposition reviewed."
+    },
+    {
+      "id": "w14-304",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "bad-unit",
+      "source": "\\begin{matrix}a&b\\\\[2zz]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Invalid dimension unit."
+    },
+    {
+      "id": "w14-305",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "outside-unit",
+      "source": "\\begin{matrix}a&b\\\\[2cm]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Valid upstream unit intentionally outside finite pt/em/ex subset."
+    },
+    {
+      "id": "w14-306",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "percent",
+      "source": "\\begin{matrix}a&b\\\\[2%]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Percent/comment is not a finite distance."
+    },
+    {
+      "id": "w14-307",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "exponent",
+      "source": "\\begin{matrix}a&b\\\\[1e2pt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Pinned reference accepts exponent; it remains intentionally forbidden by the proposed finite Rhoe decimal grammar."
+    },
+    {
+      "id": "w14-308",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "nan",
+      "source": "\\begin{matrix}a&b\\\\[NaNpt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Nonfinite distance rejected before geometry."
+    },
+    {
+      "id": "w14-309",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "infinity",
+      "source": "\\begin{matrix}a&b\\\\[Infinitypt]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Nonfinite distance rejected."
+    },
+    {
+      "id": "w14-310",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "empty-gap",
+      "source": "\\begin{matrix}a&b\\\\[]c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "No implicit arbitrary missing dimension."
+    },
+    {
+      "id": "w14-311",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "missing-gap-close",
+      "source": "\\begin{matrix}a&b\\\\[2pt c&d\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Unclosed bracket distance."
+    },
+    {
+      "id": "w14-312",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "substack-missing",
+      "source": "\\substack",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Missing required body."
+    },
+    {
+      "id": "w14-313",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "substack-unclosed",
+      "source": "\\substack{a\\\\b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Unclosed body."
+    },
+    {
+      "id": "w14-314",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "substack-two-columns",
+      "source": "\\substack{a&b}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Single-column subarray constraint, no silent second-column drop."
+    },
+    {
+      "id": "w14-315",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "hline-cell",
+      "source": "\\begin{matrix}a\\hline b&c\\\\d&e\\end{matrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Rule inside a cell is not a row boundary."
+    },
+    {
+      "id": "w14-316",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "hdashline-cell",
+      "source": "\\begin{array}{cc}a\\hdashline b&c\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Dashed rule inside a cell is not a boundary."
+    },
+    {
+      "id": "w14-317",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "outside-hline",
+      "source": "\\hline a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "No table boundary outside a table."
+    },
+    {
+      "id": "w14-318",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "cline",
+      "source": "\\begin{array}{cc}\\cline{1-2}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Out-of-scope partial-line command."
+    },
+    {
+      "id": "w14-319",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "multicolumn",
+      "source": "\\begin{array}{cc}\\multicolumn{2}{c}{a}\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Out-of-scope spans."
+    },
+    {
+      "id": "w14-320",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "at-preamble",
+      "source": "\\begin{array}{c@{}c}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Pinned runtime rejects @ preamble; arbitrary preamble material also remains outside Rhoe scope."
+    },
+    {
+      "id": "w14-321",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "repeat-preamble",
+      "source": "\\begin{array}{*{2}{c}}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Out-of-scope preamble repetition."
+    },
+    {
+      "id": "w14-322",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "width-preamble",
+      "source": "\\begin{array}{p{2em}c}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Out-of-scope width columns."
+    },
+    {
+      "id": "w14-323",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "insufficient-preamble",
+      "source": "\\begin{array}{c|}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Retain declared alignment arity; no phantom column."
+    },
+    {
+      "id": "w14-324",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "unused-boundary",
+      "source": "\\begin{array}{c|c|c}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "G2 freezes unused boundary normalization/rejection, no invented third column."
+    },
+    {
+      "id": "w14-325",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "only-boundaries",
+      "source": "\\begin{array}{|}a\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "observe",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Nonempty l/c/r declared alignment required."
+    },
+    {
+      "id": "w14-326",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "general-kern",
+      "source": "a\\kern2pt b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Fixed aliases do not activate general kern source."
+    },
+    {
+      "id": "w14-327",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "general-hskip",
+      "source": "a\\hskip2pt b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "General hskip authoring outside scope."
+    },
+    {
+      "id": "w14-328",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "general-mskip",
+      "source": "a\\mskip2mu b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "General mskip authoring outside scope."
+    },
+    {
+      "id": "w14-329",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "user-macro",
+      "source": "\\def\\foo{a}\\foo",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "General macro definitions remain unsupported."
+    },
+    {
+      "id": "w14-330",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "arraystretch",
+      "source": "\\def\\arraystretch{2}\\begin{array}{cc}a&b\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Variable arraystretch remains unsupported."
+    },
+    {
+      "id": "w14-331",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "tag",
+      "source": "a^2+b^2=c^2\\tag{P}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "displayOnly",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Canonical-style tag remains outside W14 even if upstream display accepts."
+    },
+    {
+      "id": "w14-332",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "unknown-env",
+      "source": "\\begin{unknownWFourteen}a\\end{unknownWFourteen}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Unknown environment remains negative."
+    },
+    {
+      "id": "w14-333",
+      "tier": "diagnostic",
+      "family": "finite-grammar-control",
+      "label": "mismatched-env",
+      "source": "\\begin{matrix}a\\end{array}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectationProposal": "Diagnostic/control proposal; freeze exact source/unsupported/fidelity result with A/E; no inferred resource-exhaustion claim.",
+      "independentReviewRequired": true,
+      "invariantToFreeze": "Mismatched environment delimiters."
+    }
+  ]
+}

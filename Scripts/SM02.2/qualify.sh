@@ -36,6 +36,9 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  export RHOE_S2_MACRO_AUDIT_DIR="$out/macro-audit"
  export RHOE_S2_MACRO_PUBLIC_MATRIX_DIR="$out/macro-public"
  export RHOE_S2_MACRO_ARTIFACT_DIR="$out/macro-presentation"
+ ln -s "$root/Evidence" Evidence || status=1
+ mkdir -p Research/MathML/M02/Evidence
+ ln -s "$root/Research/MathML/M02/Evidence/E13-joined-primary-frameworks" Research/MathML/M02/Evidence/E13-joined-primary-frameworks || status=1
  mkdir -p Research/MathML/M12/Evidence
  ln -s "$root/Research/MathML/M12/Evidence/Local" Research/MathML/M12/Evidence/Local || status=1
  export RHOE_M12_EVIDENCE_ROOT="$out/m12-output"
@@ -47,6 +50,9 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage test swift test --jobs 2
  if [ "$RUNNER_OS" = macOS ]; then platform=macos; else platform=linux; fi
  stage membership python3 Scripts/SM02.2/membership.py "$out" "$platform"
+ rm Evidence
+ rm Research/MathML/M02/Evidence/E13-joined-primary-frameworks
+ rmdir Research/MathML/M02/Evidence Research/MathML/M02
  rm Research/MathML/M12/Evidence/Local
  rmdir Research/MathML/M12/Evidence
  if [ "$RUNNER_OS" = macOS ]; then

@@ -3,6 +3,27 @@
   "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
   "files": [
     {
+      "path": "Launch/W14/common/AUTHORING_SEEDS.json",
+      "mode": "100644",
+      "gitBlob": "09247b79c8a620b513a96ee2e0005962db8ee304",
+      "bytes": 183755,
+      "sha256": "463c3564127dd93d3ea2701ca0b881ccff49764d40d2e75c9035464aa73a0227"
+    },
+    {
+      "path": "Launch/W19/common/CORE_AND_WARNING_CONTROLS.json",
+      "mode": "100644",
+      "gitBlob": "11d0663d27f5ef8ebcbe08aed153f416244c0cf6",
+      "bytes": 21015,
+      "sha256": "e5301a68771cc1077691bfe6150e8876e8dc6cc22bbb16a2136de44a79e3e52b"
+    },
+    {
+      "path": "Launch/W19/common/OPENTYPE_DELIMITER_CORPUS_PROPOSAL.json",
+      "mode": "100644",
+      "gitBlob": "24be439cf2b788dbdefc7597053ae2e3bf47e1ac",
+      "bytes": 30148,
+      "sha256": "d7731e502391585c81f721abf47ac08654b51c5c5098602da71e4723a4de03d9"
+    },
+    {
       "path": "Launch/W25/proposals/STRUCTURAL_SEEDS.json",
       "mode": "100644",
       "gitBlob": "14cf030956033686d9a57db22272ea2c0e0c4955",
@@ -330,6 +351,13 @@
       "gitBlob": "ac16aad6b7f45282df06a17c4d500879b273373e",
       "bytes": 2648,
       "sha256": "f06df887f217ab1bbdb250ced5462320eb2728cb2e58aa6283f6ea4e1a933e8b"
+    },
+    {
+      "path": "Specs/A12/diagnostics.expected.json",
+      "mode": "100644",
+      "gitBlob": "fbafafac9af5402c87379c0bc6e0866317909393",
+      "bytes": 9641,
+      "sha256": "857d480cd692dc60a048304eeba3ac6490a078b399ecf196fb744b8ac0980717"
     },
     {
       "path": "Specs/RC1/S2/DOTS_REFERENCE.json",
@@ -682,6 +710,20 @@
       "sha256": "dfe169bef562b613a5fb5f5baac950bc8d790cf71d364dc36354877d374476e2"
     },
     {
+      "path": "Tests/RhoeMathMathMLTests/ActivatedAuthoringStretchTests.swift",
+      "mode": "100644",
+      "gitBlob": "df7431736739819af3123ae99412a664da12326d",
+      "bytes": 21877,
+      "sha256": "21f49d275145a6f7d6ebf73c427e7b0de390ea299bd73822a3f1c407b9a8aa7d"
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/AuthoringStretchPreparationTests.swift",
+      "mode": "100644",
+      "gitBlob": "159c2f1a2a1c6c7a531e3b17886c6136c421d6e2",
+      "bytes": 8634,
+      "sha256": "4d0320606dbcabfd250ee6481163e706d62924bcfd126994871808c7a9ea76f1"
+    },
+    {
       "path": "Tests/RhoeMathMathMLTests/CompatibilityDisplaySourceCoreTests.swift",
       "mode": "100644",
       "gitBlob": "2d3eb82526358073ab364db767ae3def9a32de99",
@@ -694,6 +736,13 @@
       "gitBlob": "46a0f0726c1a87a223b786d7ceb63853cc6dd90f",
       "bytes": 7459,
       "sha256": "6875325221d20a1de5bee62302101220d2d783362ca56ed443bf4634ff5a4fb1"
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/ConvergenceDisplaySourceTests.swift",
+      "mode": "100644",
+      "gitBlob": "83c596f73fad462e0c7ceedea31e96d7cf1b0368",
+      "bytes": 13937,
+      "sha256": "3477dad9bec5806411be231f3ced60f0e71a046536321e5fca46d8d0c3b79693"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/DelimiterCoverageTests.swift",
@@ -722,6 +771,13 @@
       "gitBlob": "0a7d0d3cb9cf77c06a607f509a0bd5e7cfcaf300",
       "bytes": 3549,
       "sha256": "cf0caee003eade183996fb0bbafec046bba9392c4d76dee21d3cce096fcb806b"
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/OpenTypeDelimiterProjectionTests.swift",
+      "mode": "100644",
+      "gitBlob": "4b37018c69d1e7fcb4b05cd0240ccb571f5b8ba2",
+      "bytes": 13869,
+      "sha256": "8273ef46f142e6a1332202f1a6dc2de7155fbd18560417fdef8b16c256d4358f"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/OpenTypeFractionProjectionTests.swift",

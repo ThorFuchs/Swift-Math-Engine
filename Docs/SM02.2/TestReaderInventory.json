@@ -6961,8 +6961,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/ActivatedAuthoringStretchTests.swift",
       "donorSHA256": "21f49d275145a6f7d6ebf73c427e7b0de390ea299bd73822a3f1c407b9a8aa7d",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "FoundationXML",
@@ -6996,8 +6996,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/AuthoringStretchPreparationTests.swift",
       "donorSHA256": "4d0320606dbcabfd250ee6481163e706d62924bcfd126994871808c7a9ea76f1",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMath",
@@ -7170,8 +7170,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/ConvergenceDisplaySourceTests.swift",
       "donorSHA256": "3477dad9bec5806411be231f3ced60f0e71a046536321e5fca46d8d0c3b79693",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -7541,8 +7541,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/OpenTypeDelimiterProjectionTests.swift",
       "donorSHA256": "8273ef46f142e6a1332202f1a6dc2de7155fbd18560417fdef8b16c256d4358f",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "RhoeMathCatalog",
@@ -8058,8 +8058,8 @@
     {
       "path": "Tests/RhoeMathMathMLTests/StretchEnvironmentParserCoreTests.swift",
       "donorSHA256": "0f517c077c6a4bbed4533798fc978e68c13f4b4687bd10d516eacea7e9107274",
-      "status": "deferred",
-      "declaredBlocker": "RhoeMathContractFixtures,RhoeMathTeX,RhoeMathMathML",
+      "status": "imported; qualification pending",
+      "declaredBlocker": "hosted execution and complete membership reconciliation pending",
       "imports": [
         "Foundation",
         "FoundationXML",
