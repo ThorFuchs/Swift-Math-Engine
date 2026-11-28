@@ -75,13 +75,16 @@ try require(!declarations.contains("CryptoKit") && !declarations.contains("Crypt
 let objects = try read(out + "/client-objects.list")
 let linked = try read(out + "/client-linked.log")
 let linkedSymbols = try read(out + "/client-symbols.log")
+func hasTarget(_ name: String) -> Bool {
+    objects.contains("/" + name + ".build/") || objects.contains("/" + name + "-t.build/")
+}
 let dependencyTargets = ["CCryptoBoringSSL", "CryptoBoringWrapper", "CXKCP", "CXKCPShims", "Crypto"]
 if platform == "linux" {
-    for target in dependencyTargets { try require(objects.contains("/" + target + ".build/"), "missing compiled target: " + target) }
+    for target in dependencyTargets { try require(hasTarget(target), "missing compiled target: " + target) }
     try require(linkedSymbols.contains("CCryptoBoringSSL_") && linkedSymbols.contains("$s6Crypto"), "Linux linked provider symbols")
 } else {
     try require(linked.contains("/System/Library/Frameworks/CryptoKit.framework/"), "CryptoKit framework linkage")
-    for target in dependencyTargets { try require(!objects.contains("/" + target + ".build/"), "unexpected compiled target: " + target) }
+    for target in dependencyTargets { try require(!hasTarget(target), "unexpected compiled target: " + target) }
     try require(!linkedSymbols.contains("CCryptoBoringSSL_"), "unexpected BoringSSL linkage")
 }
 let receipt: [String: Any] = ["schema":"SM01-Q.observations.v1", "platform":platform, "revision":revision, "discovered":listed.sorted(), "executed":starts.sorted(), "passed":passes.sorted(), "skipped":[], "provider":platform == "linux" ? "Swift Crypto" : "CryptoKit", "directCryptoKit":platform == "macos", "vectors":actual, "client":"match=true changed=false malformed=typed-rejection", "clientPinOrigins":"matched", "publicSignature":"Swift types; no CryptoKit or Crypto", "clientClosure":platform == "linux" ? "Swift Crypto targets and BoringSSL symbols present" : "CryptoKit framework; no Swift Crypto target objects or BoringSSL symbols"]

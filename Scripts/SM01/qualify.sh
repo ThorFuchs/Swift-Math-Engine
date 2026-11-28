@@ -87,7 +87,7 @@ stage client-resolve swift package --scratch-path "$clientbuild" --force-resolve
 cmp -s Package.resolved "$out/client-Package.resolved" || failed=1
 stage client-run swift run --scratch-path "$clientbuild" --force-resolved-versions IndependentConsumer
 stage client-graph swift package --scratch-path "$clientbuild" show-dependencies --format json
-stage client-checkout git -C "$clientbuild/checkouts/swift-math-engine" rev-parse HEAD
+stage client-checkout git -C "$clientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
 [ "$(cat "$out/client-checkout.log")" = "$GITHUB_SHA" ] || failed=1
 stage client-binpath swift build --scratch-path "$clientbuild" --show-bin-path
 clientbin=$(tail -n 1 "$out/client-binpath.log")/IndependentConsumer

@@ -55,11 +55,11 @@ def verify(path, platform, provider):
     symbol_log = (path/'client-symbols.log').read_text()
     targets = ('CCryptoBoringSSL','CryptoBoringWrapper','CXKCP','CXKCPShims','Crypto')
     if platform == 'linux':
-        assert all('/'+name+'.build/' in objects for name in targets)
+        assert all('/'+name+'.build/' in objects or '/'+name+'-t.build/' in objects for name in targets)
         assert 'CCryptoBoringSSL_' in symbol_log and '$s6Crypto' in symbol_log
     else:
         assert '/System/Library/Frameworks/CryptoKit.framework/' in linked
-        assert not any('/'+name+'.build/' in objects for name in targets) and 'CCryptoBoringSSL_' not in symbol_log
+        assert not any('/'+name+'.build/' in objects or '/'+name+'-t.build/' in objects for name in targets) and 'CCryptoBoringSSL_' not in symbol_log
     pins = json.loads((path/'client-Package.resolved').read_text())['pins']
     byid = {p['identity']: p for p in pins}
     assert len(byid) == len(pins) == 3
