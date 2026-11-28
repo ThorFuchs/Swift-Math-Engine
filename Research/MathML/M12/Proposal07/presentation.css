@@ -1,0 +1,44 @@
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment {
+  display: inline-block;
+  position: relative;
+  box-sizing: content-box;
+  min-width: 0.888em;
+  text-align: center;
+  vertical-align: baseline;
+}
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] { padding-top: 0.522em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] { padding-bottom: 0.522em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-nucleus { display: math; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-nucleus { math-shift: compact; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] [data-rhoe-authored-style] { math-shift: normal; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-caps,
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-shaft {
+  display: block;
+  position: absolute;
+  box-sizing: border-box;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-caps {
+  height: 0.334em;
+  border-left: 0.04em solid currentColor;
+  border-right: 0.04em solid currentColor;
+}
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-shaft {
+  height: 0;
+  border-top: 0.04em solid currentColor;
+}
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-caps { top: 0.094em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-shaft { top: 0.241em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] > .rhoe-w23-segment-caps { bottom: 0.094em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] > .rhoe-w23-segment-shaft { bottom: 0.241em; }
+math[data-rhoe-presentation="W23.M12.presentation.v3"] mtable.rhoe-w23-gap-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+math[data-rhoe-presentation="W23.M12.presentation.v3"] mtable.rhoe-w23-gap-table > mtr > mtd {
+  padding: 0;
+  vertical-align: baseline;
+}

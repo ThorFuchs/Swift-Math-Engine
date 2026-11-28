@@ -10,6 +10,27 @@
       "sha256": "be5d4292302fdbf255ddbc7501d56eb1bb641ed14482f15fe088df4da674a32c"
     },
     {
+      "path": "Research/MathML/M12/Proposal07/presentation.css",
+      "mode": "100644",
+      "gitBlob": "536a2ba2f3298b12a005f81c5098da4765d5719f",
+      "bytes": 2374,
+      "sha256": "46f8991fea2db1b74fc9491d483f6943b3f5bf8999b13f645afc7cc329e3b20b"
+    },
+    {
+      "path": "Research/MathML/M12/W24/Policy03/presentation.css",
+      "mode": "100644",
+      "gitBlob": "0747c2e1f2843baa51eb9d1751c287c6ddae7754",
+      "bytes": 2374,
+      "sha256": "f2a89053b5e44837dae244f2c66257be95fc89f9e63cd7bd0120758ce07340c6"
+    },
+    {
+      "path": "Research/MathML/M12/W26/Structural01/presentation.css",
+      "mode": "100644",
+      "gitBlob": "7310e95c2da58f153ef17416344ea478ffcecbc3",
+      "bytes": 3764,
+      "sha256": "20109080e2ff3684eae37ffde93567dc0d0210e40673ace84b75ec70751d2ca3"
+    },
+    {
       "path": "Sources/RhoeMathMathML/CoreAuthoringSpace.swift",
       "mode": "100644",
       "gitBlob": "282dd787d1d863e966b074496afe1af02453c928",
@@ -738,6 +759,13 @@
       "sha256": "4deef7a52100b8ebb151572ff4934a356b4bf96774e74d77339d395653292aed"
     },
     {
+      "path": "Tests/RhoeMathMathMLTests/RC1MathMLGapTests.swift",
+      "mode": "100644",
+      "gitBlob": "1939a2ef5e12ed3de5365cde66f098e60278caa9",
+      "bytes": 3903,
+      "sha256": "0b96ceaef0abcad7f2f1e0f0805f6857a94551b919d78956bc81e2bba84ee5ec"
+    },
+    {
       "path": "Tests/RhoeMathMathMLTests/SelectedSealParityTests.swift",
       "mode": "100644",
       "gitBlob": "5fb2c71b94c874a689633207f5d78d1ff295c5e6",
@@ -799,6 +827,13 @@
       "gitBlob": "201c579d3ac3d1517dc09d51a482040371969f28",
       "bytes": 25409,
       "sha256": "d4cff449833c31ab2969ab9a503854b7e119cea1dded2fee352306aa34b90ddc"
+    },
+    {
+      "path": "Tests/RhoeMathTeXTests/MacroPilotWorkerTests.swift",
+      "mode": "100644",
+      "gitBlob": "48642fe1bc20a26032327d2c63782d661cf89bba",
+      "bytes": 9468,
+      "sha256": "b9c52dbcd567206b8c88e256f75ce283d83afd4d94e5928af76720126ae2ce16"
     },
     {
       "path": "Tests/RhoeMathTeXTests/MacroPublicCompilationTests.swift",

@@ -29,10 +29,26 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  stage graph swift package show-dependencies --format json
  stage build swift build --jobs 2
  stage discover swift test --jobs 2 list
- mkdir -p "$out/w25-output"
+ mkdir -p "$out/w25-output" "$out/m12-output" "$out/m13-output" "$out/m25-output" "$out/m26-output"
+ mkdir -p Research/MathML/M12/Evidence
+ ln -s "$root/Research/MathML/M12/Evidence/Local" Research/MathML/M12/Evidence/Local || status=1
+ export RHOE_M12_EVIDENCE_ROOT="$out/m12-output"
+ export RHOE_M13_EVIDENCE_ROOT="$out/m13-output"
+ export RHOE_M25_EVIDENCE_ROOT="$out/m25-output"
+ export RHOE_M26_EVIDENCE_ROOT="$out/m26-output"
  export RHOE_B25_SEEDS="$PWD/Launch/W25/proposals/STRUCTURAL_SEEDS.json"
  export RHOE_B25_EVIDENCE_ROOT="$out/w25-output"
  stage test swift test --jobs 2
+ rm Research/MathML/M12/Evidence/Local
+ rmdir Research/MathML/M12/Evidence
+ if [ "$RUNNER_OS" = macOS ]; then
+   stage worker-debug python3 Scripts/SM02.2/worker_matrix.py --configuration debug --output "$out/workers/debug"
+   stage worker-release-build swift build --configuration release --build-tests --jobs 2
+   if [ "$(cat "$out/worker-release-build.exit")" = 0 ]; then
+     stage worker-release python3 Scripts/SM02.2/worker_matrix.py --configuration release --output "$out/workers/release"
+     stage worker-compare python3 Scripts/SM02.2/compare_workers.py "$out/workers"
+   fi
+ fi
  client="${RUNNER_TEMP}/sm02-2-client"
  clientbuild="${RUNNER_TEMP}/sm02-2-client-build"
  mkdir -p "$client/Sources/StructuralConsumer"
