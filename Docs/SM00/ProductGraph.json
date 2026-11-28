@@ -1,10 +1,11 @@
 {
   "edges": "target -> direct dependencies",
-  "phase": "SM02 proposed product graph, not the expanded qualification package",
+  "phase": "Inactive SM01 bootstrap and SM02 mathematical product sketches. SM02 qualification retains SM01 bootstrap and expands donor tests.",
   "manifestTargets": {
     "RhoeMathModel": [],
     "RhoeMathCatalog": [
-      "RhoeMathModel"
+      "RhoeMathModel",
+      "SwiftMathDigest"
     ],
     "RhoeMathNotation": [
       "RhoeMathModel"
@@ -29,7 +30,8 @@
       "RhoeMathMathML"
     ],
     "RhoeMathFontData": [
-      "RhoeMathModel"
+      "RhoeMathModel",
+      "SwiftMathDigest"
     ],
     "RhoeMathLayout": [
       "RhoeMathModel",
@@ -38,7 +40,8 @@
     ],
     "RhoeMathKaTeXResources": [],
     "RhoeMathOpenTypeResources": [
-      "RhoeMathModel"
+      "RhoeMathModel",
+      "SwiftMathDigest"
     ],
     "RhoeMathNativeContracts": [
       "RhoeMathModel"
@@ -47,7 +50,8 @@
       "RhoeMathModel",
       "RhoeMathFontData",
       "RhoeMathNativeContracts",
-      "RhoeMathKaTeXResources"
+      "RhoeMathKaTeXResources",
+      "SwiftMathDigest"
     ],
     "RhoeMathQuartz": [
       "RhoeMathModel",
@@ -69,7 +73,8 @@
     "RhoeMathSwiftUI": [
       "RhoeMathModel",
       "RhoeMathQuartz"
-    ]
+    ],
+    "SwiftMathDigest": []
   },
   "products": [
     {
@@ -91,7 +96,8 @@
         "RhoeMathCatalog",
         "RhoeMathModel",
         "RhoeMathNotation",
-        "RhoeMathTeX"
+        "RhoeMathTeX",
+        "SwiftMathDigest"
       ],
       "host": "macOS; Linux candidate pending"
     },
@@ -103,7 +109,8 @@
       "closure": [
         "RhoeMathCatalog",
         "RhoeMathMathML",
-        "RhoeMathModel"
+        "RhoeMathModel",
+        "SwiftMathDigest"
       ],
       "host": "macOS; Linux candidate pending"
     },
@@ -119,6 +126,7 @@
         "RhoeMathModel",
         "RhoeMathNotation",
         "RhoeMathTeX",
+        "SwiftMathDigest",
         "SwiftMathStructural"
       ],
       "host": "macOS; Linux candidate pending"
@@ -140,7 +148,8 @@
       ],
       "closure": [
         "RhoeMathFontData",
-        "RhoeMathModel"
+        "RhoeMathModel",
+        "SwiftMathDigest"
       ],
       "host": "macOS; Linux candidate pending"
     },
@@ -153,7 +162,8 @@
         "RhoeMathFontData",
         "RhoeMathLayout",
         "RhoeMathModel",
-        "RhoeMathNotation"
+        "RhoeMathNotation",
+        "SwiftMathDigest"
       ],
       "host": "macOS; Linux candidate pending"
     },
@@ -176,9 +186,11 @@
         "RhoeMathNotation",
         "RhoeMathOpenTypeResources",
         "RhoeMathQuartz",
-        "RhoeMathTeX"
+        "RhoeMathTeX",
+        "SwiftMathDigest"
       ],
-      "host": "macOS"
+      "host": "macOS",
+      "api": "Migration alias for RhoeMathHeadless and HeadlessEngine; shared-Compilation native facade is future work."
     },
     {
       "product": "SwiftMathQuartz",
@@ -207,9 +219,9 @@
     }
   ],
   "structuralPortabilitySeam": {
-    "actualImport": "CryptoKit in RhoeMathCatalog",
-    "next": "Review portable SHA-256 strategy. Introduce it before Linux product qualification. Candidate SwiftMathDigest in later graph denotes boundary only.",
-    "macOSNativeProducts": [
+    "actualImport": "The sealed donor catalog imports CryptoKit directly.",
+    "next": "SM01 qualifies the internal digest using CryptoKit and Linux Crypto. SM02 integrates the catalog edge and qualifies a real external structural client in SM03.",
+    "macOSNativeTargets": [
       "RhoeMathAppleFonts",
       "RhoeMathHeadless",
       "RhoeMathKaTeXResources",
@@ -258,7 +270,8 @@
       ],
       "RhoeMathKaTeXResources": [],
       "RhoeMathOpenTypeResources": [
-        "RhoeMathModel"
+        "RhoeMathModel",
+        "SwiftMathDigest"
       ],
       "RhoeMathNativeContracts": [
         "RhoeMathModel"
@@ -267,7 +280,8 @@
         "RhoeMathModel",
         "RhoeMathFontData",
         "RhoeMathNativeContracts",
-        "RhoeMathKaTeXResources"
+        "RhoeMathKaTeXResources",
+        "SwiftMathDigest"
       ],
       "RhoeMathQuartz": [
         "RhoeMathModel",
@@ -317,7 +331,7 @@
       ],
       "SwiftMathDigest": []
     },
-    "note": "Graph design only. RhoeMathLayout becomes a compatibility composition after independent extraction equivalence. Final SVG glyph-outline provider and concrete hash implementation require separate admission.",
+    "note": "After SM03, model or physical extraction requires separate review. RhoeMathLayout becomes a compatibility composition only after independent extraction equivalence. The final SVG glyph-outline provider and shared-Compilation native facade have separate acceptance.",
     "products": {
       "SwiftMathKaTeXLayout": "MathKaTeXLayout",
       "SwiftMathOpenTypeLayout": "MathOpenTypeLayout",
@@ -325,5 +339,55 @@
       "SwiftMathTypst": "MathTypst",
       "SwiftMathSVG": "MathSVG"
     }
+  },
+  "sm01": {
+    "manifest": "Package.SM01.proposed.swift.txt",
+    "targets": {
+      "SwiftMathDigest": [],
+      "SwiftMathBootstrap": [
+        "SwiftMathDigest"
+      ],
+      "SwiftMathDigestTests": [
+        "SwiftMathDigest"
+      ],
+      "SwiftMathBootstrapTests": [
+        "SwiftMathBootstrap"
+      ]
+    },
+    "products": [
+      {
+        "product": "SwiftMathBootstrap",
+        "targets": [
+          "SwiftMathBootstrap"
+        ],
+        "closure": [
+          "SwiftMathBootstrap",
+          "SwiftMathDigest"
+        ]
+      }
+    ]
+  },
+  "digest": {
+    "target": "SwiftMathDigest",
+    "access": "package internal, no public product",
+    "apple": {
+      "module": "CryptoKit",
+      "linkage": "platform framework"
+    },
+    "linux": {
+      "package": "swift-crypto",
+      "url": "https://github.com/apple/swift-crypto.git",
+      "product": "Crypto",
+      "condition": "linux",
+      "version": null,
+      "pinRequiredAt": "SM01"
+    },
+    "sm02ConsumerTargets": [
+      "RhoeMathCatalog",
+      "RhoeMathFontData",
+      "RhoeMathOpenTypeResources",
+      "RhoeMathAppleFonts"
+    ],
+    "qualificationNote": "Review donor harness hash calls by purpose. Keep independent oracles independent; avoid mass adaptation of historical tools."
   }
 }

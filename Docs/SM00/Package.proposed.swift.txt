@@ -1,5 +1,5 @@
 // swift-tools-version: 6.4
-// SM02 review snapshot. Paths are proposed for the integration checkout.
+// Inactive SM02 product sketch. Use the exact dependency reviewed and pinned in SM01.
 import PackageDescription
 
 var products: [Product] = [
@@ -13,8 +13,11 @@ var products: [Product] = [
 ]
 
 var targets: [Target] = [
+    .target(name: "SwiftMathDigest", dependencies: [
+        .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))
+    ]),
     .target(name: "RhoeMathModel", resources: [.process("Resources")]),
-    .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel"],
+    .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel", "SwiftMathDigest"],
             resources: [.process("Resources")]),
     .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
     .target(name: "RhoeMathTeX",
@@ -23,23 +26,24 @@ var targets: [Target] = [
     .target(name: "RhoeMath", dependencies: ["RhoeMathModel"]),
     .target(name: "SwiftMathStructural",
             dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
-    .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel", "SwiftMathDigest"]),
     .target(name: "RhoeMathLayout", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNotation"])
 ]
 
 #if os(macOS)
 products += [
+    // Migration alias for HeadlessEngine. The shared-Compilation facade is separate.
     .library(name: "SwiftMathNative", targets: ["RhoeMathHeadless"]),
     .library(name: "SwiftMathQuartz", targets: ["RhoeMathQuartz"]),
     .library(name: "SwiftMathSwiftUI", targets: ["RhoeMathSwiftUI"])
 ]
 targets += [
     .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
-    .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel"],
+    .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel", "SwiftMathDigest"],
             resources: [.process("Resources")]),
     .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
     .target(name: "RhoeMathAppleFonts",
-            dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources"]),
+            dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources", "SwiftMathDigest"]),
     .target(name: "RhoeMathQuartz", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts"]),
     .target(name: "RhoeMathHeadless",
             dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation",
@@ -51,12 +55,18 @@ targets += [
 
 // SM02 retains the donor test graph as a separate qualification expansion of
 // this product graph. Its exact suite dependencies are in DonorTargets.json.
-// Conditional Apple targets reflect intended host boundaries. Linux structural
-// acceptance requires the catalog's portable digest implementation and CI.
+// Conditional Apple targets reflect intended host boundaries. Reuse the
+// SM01 digest adapter. Retain the bootstrap product and tests in the actual
+// migration manifest pending disposition. This sketch lists the mathematical
+// product surface.
 let package = Package(
     name: "SwiftMathEngine",
     platforms: [.macOS("27.0")],
     products: products,
+    dependencies: [
+        .package(url: "https://github.com/apple/swift-crypto.git",
+                 exact: "<SM01_SWIFT_CRYPTO_EXACT_VERSION>")
+    ],
     targets: targets,
     swiftLanguageModes: [.v6]
 )

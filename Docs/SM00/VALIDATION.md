@@ -13,3 +13,9 @@ python3 inventory_donor.py.txt /path/to/donor.git /path/to/package.json /path/to
 ```
 
 Use the same manifest host/platform and compare DonorTargets.json, MigrationFiles.tsv, SwiftSourceInventory.jsonl and ReaderCandidates.jsonl. The replay needs access to the sealed tree and its selected blobs. The published inventories contain identity and lexical information under private review.
+
+## SM00-R closeout checks
+
+- Evaluated the two revised inactive SwiftPM sketches using Apple Swift 6.4.2 and macOS SDK 27.2. For this manifest-only check, substituted a syntactically valid dummy version in temporary copies. The tracked sketches retain the SM01 decision marker. Dependency resolution, compilation and runtime execution belong to SM01.
+- Matched the evaluated manifests to the graph. The SM01 sketch has four targets including two test targets and one product. The SM02 mathematical sketch has 17 targets and 10 products. Checked all transitive product closures, both acyclic graphs, the four production digest edges, the Linux-only Crypto product edge and the eight-target structural closure. The SwiftMathNative alias still resolves to RhoeMathHeadless.
+- Recomputed all seven documented known-answer hashes outside the future Swift adapter and validated repository-local document links. Verified the reviewed path inventory, Swift import inventory, fixture records and passive comparator are byte-identical to the reviewed architecture head.
