@@ -1,0 +1,23 @@
+name: SM01 macOS runner access probe
+on:
+  push:
+    branches: [feature/sm01-bootstrap]
+    paths: [.github/workflows/sm01-macos-probe.yml]
+permissions: {}
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    steps:
+      - name: Record assigned runner and toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          printf 'runner_os=%s runner_arch=%s image_os=%s image_version=%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-}" "${ImageVersion:-}"
+          uname -a
+          sw_vers
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          xcrun --sdk macosx --show-sdk-build-version
+          swift --version
