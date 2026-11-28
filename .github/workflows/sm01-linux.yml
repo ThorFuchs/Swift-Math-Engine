@@ -1,0 +1,33 @@
+name: SM01 Linux qualification attempt
+on:
+  push:
+    branches: [feature/sm01-bootstrap]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    container:
+      image: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run isolated qualification attempt
+        shell: bash
+        env:
+          CLIENT_TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CLIENT_TOKEN" | base64 -w 0)"
+          bash Scripts/SM01/hosted-linux.sh
+      - name: Preserve raw evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm01-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm01-evidence
+          if-no-files-found: error
+          retention-days: 90
