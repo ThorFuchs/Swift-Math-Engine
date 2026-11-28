@@ -1,0 +1,22 @@
+Building for debugging...
+[Planning deferred tasks]
+[29 / 52]
+[30 / 53] SwiftMathDigest
+[40 / 92]
+[45 / 92]
+[49 / 92]
+[50 / 92]
+[54 / 92]
+[56 / 92]
+[59 / 92]
+[63 / 92]
+[65 / 92]
+[66 / 92]
+[69 / 92] SwiftMathDigest
+[76 / 93] SwiftMathBootstrap
+[86 / 95] IndependentConsumer-product
+[88 / 96] IndependentConsumer-product
+[92 / 98] SwiftMathDigest
+[96 / 98] IndependentConsumer-product
+Build complete! (6,28 sec)
+SM01_CLIENT match=true changed=false malformed=typed-rejection

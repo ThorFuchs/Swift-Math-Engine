@@ -1,0 +1,12 @@
+{
+  "tests": ["testDeterministicChunkBoundaries", "testKnownAnswersAndProvider", "testFixtureMatchAndChangedByte", "testMalformedDigestsAreRejected"],
+  "vectors": {
+    "empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "unicode-composed": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+    "unicode-decomposed": "bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6",
+    "binary-0-255": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "leading-zero": "00328ce57bbc14b33bd6695bc8eb32cdf2fb5f3a7d89ec14a42825e15d39df60",
+    "million-a": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+  }
+}

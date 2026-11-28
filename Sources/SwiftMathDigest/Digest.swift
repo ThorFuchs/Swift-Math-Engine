@@ -1,0 +1,37 @@
+#if os(Linux)
+import Crypto
+#elseif canImport(CryptoKit)
+import CryptoKit
+#else
+#error("SwiftMathDigest requires CryptoKit or the admitted Linux Crypto provider")
+#endif
+
+/// Package-only SHA-256 boundary. No provider-specific values cross this boundary.
+package enum Digest {
+    #if os(Linux)
+    package static let provider = "Swift Crypto"
+    #else
+    package static let provider = "CryptoKit"
+    #endif
+
+    package static func sha256(_ bytes: [UInt8]) -> [UInt8] {
+        Array(SHA256.hash(data: bytes))
+    }
+
+    package static func sha256(chunks: [[UInt8]]) -> [UInt8] {
+        var hasher = SHA256()
+        for chunk in chunks { hasher.update(data: chunk) }
+        return Array(hasher.finalize())
+    }
+
+    package static func hex(_ bytes: [UInt8]) -> String {
+        let digits = Array("0123456789abcdef".utf8)
+        var result: [UInt8] = []
+        result.reserveCapacity(bytes.count * 2)
+        for byte in bytes {
+            result.append(digits[Int(byte >> 4)])
+            result.append(digits[Int(byte & 0x0f)])
+        }
+        return String(decoding: result, as: UTF8.self)
+    }
+}

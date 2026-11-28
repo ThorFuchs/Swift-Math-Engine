@@ -1,0 +1,7 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "IndependentConsumer", platforms: [.macOS("27.0")], dependencies: [
+    .package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", revision: "7d38e5d30fd99d636cdaf4a494c57183251bc1ca")
+], targets: [.executableTarget(name: "IndependentConsumer", dependencies: [
+    .product(name: "SwiftMathBootstrap", package: "Swift-Math-Engine")
+])])

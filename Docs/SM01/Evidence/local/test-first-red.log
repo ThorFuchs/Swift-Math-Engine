@@ -1,0 +1,88 @@
+Fetching https://github.com/apple/swift-crypto.git
+[1/19023] Fetching swift-crypto
+Fetched https://github.com/apple/swift-crypto.git (7.74s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.2.0 (8.61s)
+Fetching https://github.com/apple/swift-asn1.git
+[1/2088] Fetching swift-asn1
+Fetched https://github.com/apple/swift-asn1.git (0.87s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.5 (1.40s)
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.2.0
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.5
+Building for debugging...
+[Pre-planning 1 / 153]
+[Planning deferred tasks]
+[43 / 90]
+[44 / 91] SwiftMathDigest
+[48 / 95] SwiftMathDigest
+[67 / 98] SwiftMathBootstrapTests-product
+[67 / 98] SwiftMathDigest
+[78 / 100] SwiftMathBootstrapTests-product
+[87 / 172]
+[93 / 172]
+[98 / 172]
+[100 / 172]
+[106 / 172]
+[109 / 172]
+[112 / 172]
+[117 / 172]
+[120 / 172]
+[122 / 172]
+[123 / 172]
+[133 / 172]
+[135 / 172]
+[136 / 172]
+[139 / 172]
+[140 / 172]
+[143 / 172]
+[144 / 172]
+[150 / 172] SwiftMathBootstrapTests-product
+[160 / 172] SwiftMathDigestTests-product
+error: SwiftCompile normal arm64 /Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift failed with a nonzero exit code. Command line:     cd /Users/thorfuchs/Projects
+    builtin-SwiftPerFileCompile SwiftMathBootstrapTests.swift
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift:7:27: error: cannot find 'FixtureIntegrity' in scope
+ 5 |     func testFixtureMatchAndChangedByte() throws {
+ 6 |         let expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+ 7 |         XCTAssertTrue(try FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x63], expectedSHA256Hex: expected))
+   |                           `- error: cannot find 'FixtureIntegrity' in scope
+ 8 |         XCTAssertFalse(try FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x64], expectedSHA256Hex: expected))
+ 9 |     }
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift:8:28: error: cannot find 'FixtureIntegrity' in scope
+ 6 |         let expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+ 7 |         XCTAssertTrue(try FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x63], expectedSHA256Hex: expected))
+ 8 |         XCTAssertFalse(try FixtureIntegrity.matches(bytes: [0x61, 0x62, 0x64], expectedSHA256Hex: expected))
+   |                            `- error: cannot find 'FixtureIntegrity' in scope
+ 9 |     }
+10 | 
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift:13:38: error: cannot find 'FixtureIntegrity' in scope
+11 |     func testMalformedDigestsAreRejected() throws {
+12 |         for value in ["", String(repeating: "0", count: 63), String(repeating: "0", count: 65), String(repeating: "g", count: 64), String(repeating: "A", count: 64), String(repeating: "é", count: 64), String(repeating: "0", count: 63) + "\n"] {
+13 |             XCTAssertThrowsError(try FixtureIntegrity.matches(bytes: [], expectedSHA256Hex: value)) { error in
+   |                                      `- error: cannot find 'FixtureIntegrity' in scope
+14 |                 XCTAssertEqual(error as? FixtureIntegrity.Error, .malformedExpectedSHA256Hex)
+15 |             }
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift:14:42: error: cannot find type 'FixtureIntegrity' in scope
+12 |         for value in ["", String(repeating: "0", count: 63), String(repeating: "0", count: 65), String(repeating: "g", count: 64), String(repeating: "A", count: 64), String(repeating: "é", count: 64), String(repeating: "0", count: 63) + "\n"] {
+13 |             XCTAssertThrowsError(try FixtureIntegrity.matches(bytes: [], expectedSHA256Hex: value)) { error in
+14 |                 XCTAssertEqual(error as? FixtureIntegrity.Error, .malformedExpectedSHA256Hex)
+   |                                          `- error: cannot find type 'FixtureIntegrity' in scope
+15 |             }
+16 |         }
+
+/Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift:17:27: error: cannot find 'FixtureIntegrity' in scope
+15 |             }
+16 |         }
+17 |         XCTAssertTrue(try FixtureIntegrity.matches(bytes: [], expectedSHA256Hex: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"))
+   |                           `- error: cannot find 'FixtureIntegrity' in scope
+18 |     }
+19 | }
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/DerivedSources/test_entry_point.swift -primary-file /Users/thorfuchs/Projects/Swift-Math-Engine/Tests/SwiftMathBootstrapTests/SwiftMathBootstrapTests.swift -emit-dependencies-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.d -emit-const-values-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.swiftconstvalues -emit-reference-dependencies-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.swiftdeps -serialize-diagnostics-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.dia -target arm64-apple-macos27.0 -module-can-import-version Testing 2403 0 -module-can-import-version XCTest 25435 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /private/tmp/sm01-red-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /private/tmp/sm01-red-build/out/Products/Debug/PackageFrameworks -F /private/tmp/sm01-red-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /private/tmp/sm01-red-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/thorfuchs/Projects -enable-anonymous-context-mangled-names -file-compilation-dir /Users/thorfuchs/Projects -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /private/tmp/sm01-red-build/out/SDKStatCaches.noindex/macosx27.2-26B116-a0facfad118c1a7a18f0aad9463f6549a7ff82d74745d5ef33555b35c4238456.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/private/tmp/sm01-red-build/out/Products/Debug/include -Xcc -I/private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/DerivedSources-normal/arm64 -Xcc -I/private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/DerivedSources/arm64 -Xcc -I/private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name SwiftMathBootstrapTests -package-name swift_math_engine -const-gather-protocols-file /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.2 -target-sdk-version 27.2 -target-sdk-name macosx27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.o -debug-module-path /private/tmp/sm01-red-build/out/Intermediates.noindex/SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.swiftmodule -index-unit-output-path /SwiftMathEngine.build/Debug/SwiftMathBootstrapTests-p.build/Objects-normal/arm64/SwiftMathBootstrapTests.o -index-store-path /private/tmp/sm01-red-build/out -index-system-modules
+error: Build failed
+error: fatalError

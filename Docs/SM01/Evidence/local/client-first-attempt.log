@@ -1,0 +1,23 @@
+Fetching https://github.com/ThorFuchs/Swift-Math-Engine.git
+[1/80] Fetching swift-math-engine
+Fetched https://github.com/ThorFuchs/Swift-Math-Engine.git (1.31s)
+Fetching https://github.com/apple/swift-crypto.git
+[1/19023] Fetching swift-crypto
+Fetched https://github.com/apple/swift-crypto.git (7.85s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.2.0 (8.46s)
+Fetching https://github.com/apple/swift-asn1.git
+[1/2088] Fetching swift-asn1
+Fetched https://github.com/apple/swift-asn1.git (0.88s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.7.5 (1.36s)
+Creating working copy for https://github.com/ThorFuchs/Swift-Math-Engine.git
+Working copy of https://github.com/ThorFuchs/Swift-Math-Engine.git resolved at 7d38e5d30fd99d636cdaf4a494c57183251bc1ca
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.5
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.2.0
+Building for debugging...
+[Planning deferred tasks]
+error: The package product 'SwiftMathBootstrap-product' requires minimum platform version 27.0 for the macOS platform, but this target supports 12.0
+error: Build failed
