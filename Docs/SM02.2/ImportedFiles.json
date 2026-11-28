@@ -1018,6 +1018,55 @@
       "sha256": "1f63fce8b501ee755a8d4a915d48c05ba8b2f2a156dc32a76e8e94a28ca57539"
     },
     {
+      "path": "ThirdParty/KaTeX-0.19.1/Distribution/katex.js",
+      "mode": "100644",
+      "gitBlob": "be69a3d0dfcfe9404351811215378109a0e0d6fa",
+      "bytes": 621475,
+      "sha256": "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/PIN.json",
+      "mode": "100644",
+      "gitBlob": "e27b312265ea23295236d92c46847bedc516b49d",
+      "bytes": 1814,
+      "sha256": "96df9d3dcb65af7c34d1fc36e47c5db5e1297277cbbddf14e48d0d4681d8f38f"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/Source/LICENSE",
+      "mode": "100644",
+      "gitBlob": "37c6433e3bedca7a97e08fe35d98582a5f7bac0c",
+      "bytes": 1107,
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/Source/src/Parser.ts",
+      "mode": "100644",
+      "gitBlob": "13cf8a92e15b8a9a862bbcff6a29b6e8ff123c9b",
+      "bytes": 39825,
+      "sha256": "800a057a89dfc4825c55aad4d45d8003e6060a5fe86aff4f3f22688053b6eeb9"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/Source/src/Settings.ts",
+      "mode": "100644",
+      "gitBlob": "799d5e421056d06365a61f2c3c049029a1b5c383",
+      "bytes": 13234,
+      "sha256": "a3b04291805997c2a7f0c7600f78034b4ea79783ce2f238e5ca81ef52265acb1"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/Source/test/katex-spec.ts",
+      "mode": "100644",
+      "gitBlob": "e127cbe9016e02d4f874c24e6b103109461bf061",
+      "bytes": 190176,
+      "sha256": "e5888c523a88ff0ede04cc1c0a9292ab9621a228ebba853d45eb44f38b2b3b7b"
+    },
+    {
+      "path": "ThirdParty/KaTeX-0.19.1/source-resource-manifest.json",
+      "mode": "100644",
+      "gitBlob": "96ac0ace9574d0fa6ed726c87d9da08f0f36d603",
+      "bytes": 256437,
+      "sha256": "7ca9db99ea42b41336f9673105696afdb17934bf73fe0e117f9f1e4ad031caad"
+    },
+    {
       "path": "Tools/RC1/restore_additional_fixtures.py",
       "mode": "100644",
       "gitBlob": "da969c43749ba141604e5bbca6833d6202d47b3a",

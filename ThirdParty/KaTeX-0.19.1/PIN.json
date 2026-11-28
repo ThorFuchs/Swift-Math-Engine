@@ -1,0 +1,48 @@
+{
+  "version": "0.19.1",
+  "tag": "v0.19.1",
+  "commit": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
+  "sourceArchive": {
+    "path": "source.tar.gz",
+    "bytes": 15581333,
+    "sha256": "ce1f12db7e012926ae6e0e1d6356277cb5d80139d94d32862a3b3fd3df2acfc8"
+  },
+  "distributionArchive": {
+    "path": "distribution.tar.gz",
+    "bytes": 1314797,
+    "sha256": "751e29ffb0c5bc184f08692a0aa905ff86a59ced07f635a27e72a7b7bc53036c"
+  },
+  "selectedSourceManifestSHA256": "7ca9db99ea42b41336f9673105696afdb17934bf73fe0e117f9f1e4ad031caad",
+  "pinnedDocsInventorySHA256": "a06d5761955eb2b8530973c8364b2402837a5ba8b19c23fef8d3f4c44fd6f8b8",
+  "pinnedDocsFiles": 14,
+  "settings": {
+    "path": "ThirdParty/KaTeX-0.19.1/Source/src/Settings.ts",
+    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Settings.ts",
+    "bytes": 13234,
+    "sha256": "a3b04291805997c2a7f0c7600f78034b4ea79783ce2f238e5ca81ef52265acb1",
+    "mode": "0o664"
+  },
+  "rawParser": {
+    "path": "ThirdParty/KaTeX-0.19.1/Source/src/Parser.ts",
+    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Parser.ts",
+    "bytes": 39825,
+    "sha256": "800a057a89dfc4825c55aad4d45d8003e6060a5fe86aff4f3f22688053b6eeb9",
+    "mode": "0o664"
+  },
+  "upstreamChangeTests": {
+    "path": "ThirdParty/KaTeX-0.19.1/Source/test/katex-spec.ts",
+    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/test/katex-spec.ts",
+    "bytes": 190176,
+    "sha256": "e5888c523a88ff0ede04cc1c0a9292ab9621a228ebba853d45eb44f38b2b3b7b",
+    "mode": "0o664"
+  },
+  "fontComparisons": {
+    "count": 60,
+    "allByteEqualToFrozen0190": true,
+    "actualManifest": "source-resource-manifest.json"
+  },
+  "sourceAssetsAcquired": true,
+  "nativeOrReferenceRuntimeExecuted": false,
+  "old0190Modified": false,
+  "RC1Admitted": false
+}
