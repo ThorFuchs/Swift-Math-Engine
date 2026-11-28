@@ -11,6 +11,7 @@ stage() {
   "$@" > "$out/$name.log" 2>&1
   local result=$?
   printf '%s\n' "$result" > "$out/$name.exit"
+  printf 'SM02_STAGE %s exit=%s\n' "$name" "$result"
   if [ "$result" -ne 0 ]; then status=1; fi
 }
 {
