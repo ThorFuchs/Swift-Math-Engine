@@ -1,0 +1,4 @@
+donor_path	mode	donor_blob	bytes	sha256	destination
+ThirdParty/README.md	100644	4f1f8ad608ccceb66fa0a2539cd4be4e6b250ca3	903	0e5b9ff7ed43dabcedee74df00b71ca5f0f89c6fc8fbe7541b5493b9473f03cd	Docs/SM02.1/DonorNotices/ThirdParty/README.md
+ThirdParty/KaTeX/LICENSE	100644	37c6433e3bedca7a97e08fe35d98582a5f7bac0c	1107	766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3	Docs/SM02.1/DonorNotices/ThirdParty/KaTeX/LICENSE
+ThirdParty/KaTeX-0.19.1/Source/LICENSE	100644	37c6433e3bedca7a97e08fe35d98582a5f7bac0c	1107	766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3	Docs/SM02.1/DonorNotices/ThirdParty/KaTeX-0.19.1/Source/LICENSE

@@ -1,0 +1,22 @@
+{
+  "donor": {
+    "commit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+    "method": "fresh isolated bare fetch by exact commit and immutable Git blobs",
+    "principal": "ThorFuchs authenticated GitHub read",
+    "repository": "https://github.com/ThorFuchs/RhoeMath.git",
+    "tree": "b3dfe605a0668d522fbda513040958b39028c9ce"
+  },
+  "importLedgerSHA256": "4cee4a39b7ac6f6ad879a7f9306181fcc09fe0c4d2086a7220fb6350a917c1a7",
+  "noticeFiles": 3,
+  "noticeLedgerSHA256": "ba541f8246e0bff2dc3b115994b777ab099738d33cd5da775b329bb1f3c63671",
+  "productionFiles": 120,
+  "provenance": "No original donor worktree, hidden Git objects or workstation archive used.",
+  "restoration": {
+    "carrier": "private ThorFuchs/Swift-Math-Engine Git repository, exact candidate revision",
+    "historicalGroups": "none of the 281 separately restored SM00 group paths is read or restored in this increment; five-group carrier and restoration remain pending before dependent tests",
+    "method": "fresh checkout; verify every destination blob, mode, length and SHA-256 against the pinned ledger; SwiftPM processes bundle resources from that checkout",
+    "principal": "destination repository Actions GITHUB_TOKEN with contents:read"
+  },
+  "schema": "SM02.1.acquisition.v1",
+  "testFiles": 21
+}

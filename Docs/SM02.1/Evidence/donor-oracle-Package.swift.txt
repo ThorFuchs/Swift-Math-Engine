@@ -1,0 +1,8 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "DonorOracle", platforms: [.macOS("27.0")], targets: [
+    .target(name: "RhoeMathModel", resources: [.process("Resources")]),
+    .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel"], resources: [.process("Resources")]),
+    .testTarget(name: "DonorOracleTests", dependencies: ["RhoeMathCatalog"])
+], swiftLanguageModes: [.v6])

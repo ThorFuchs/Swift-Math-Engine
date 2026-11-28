@@ -1,0 +1,71 @@
+{
+  "compilerProducer": "W24.B.TeX.everyday.v1",
+  "implementationSource": "b9130384ff50ef2f55313d58c9e256b25811826d",
+  "journalSHA256": "7e16d5bb8d75be4b16f9081e581d0ef5c242c8807e8af2170f5fd9605630d77f",
+  "kind": "RC1.BraceLabelOpenTypeFiniteCard.v1",
+  "layoutProfile": "OpenTypeMath.RC1.brace-labels.v1",
+  "limitations": [
+    "Six exact correctly sided labels only; unsupported attachments remain held",
+    "Visual/optical and browser quality not admitted",
+    "Lab UI and report integration not yet tested under this card",
+    "No default switch or full KaTeX coverage claim"
+  ],
+  "observations": {
+    "cases": 6,
+    "historicalProfileRefusals": 6,
+    "pdfReturned": 6
+  },
+  "operationSHA": "1db2eda6aeeecec4604c2a99367e942b7ab88cda",
+  "registry": {
+    "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+    "revision": "E24.everyday-source.v1"
+  },
+  "resourceRoles": {
+    "accentSHA256": "a314b051ae9811c69d32cef87af132a57f1ff36e8ffcd281f8df9d0aaf0f0a28",
+    "decorationSHA256": "dca1ab5bff0fbc407926540107d37e7d18761e4957c2530e0cd4117c86150a10"
+  },
+  "resources": {
+    "fonts": [
+      {
+        "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 6760,
+        "id": "stix-two-math/2.13b171/regular",
+        "postScriptName": "STIXTwoMath-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      }
+    ],
+    "resolution": {
+      "openTypeMath": {
+        "_0": {
+          "decoderRevision": "W17.C.opentype-decoder.v1",
+          "devicePolicy": "W17.design-units-no-device.v1",
+          "font": {
+            "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+            "faceIndex": 0,
+            "features": [],
+            "glyphCount": 6760,
+            "id": "stix-two-math/2.13b171/regular",
+            "postScriptName": "STIXTwoMath-Regular",
+            "unitsPerEm": 1000,
+            "variations": []
+          },
+          "manifestSHA256": "561172ccdac2fbe79fab5dcb5341e8b2096397b042990827f6228eb422ccc463",
+          "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+          "revision": "E26.STIXTwoMath.dotless.v1",
+          "semanticMap": {
+            "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+            "revision": "W26.E.logical-dotless-envelope.v1"
+          }
+        }
+      }
+    },
+    "stage": "observed"
+  },
+  "scope": "Finite explicit OpenType brace-label candidate using W24 source and the preserved STIX dotless resources; no inferred visual parity, full catalogue success, production default, or RC1 admission.",
+  "selection": "rc1-opentype-brace-labels-v1",
+  "selfReviewed": true,
+  "testedSource": "b9130384ff50ef2f55313d58c9e256b25811826d"
+}

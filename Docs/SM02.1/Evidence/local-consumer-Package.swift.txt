@@ -1,0 +1,9 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "FoundationConsumer", platforms: [.macOS("27.0")], dependencies: [
+ .package(path: "/Users/thorfuchs/Projects/Swift-Math-Engine")
+], targets: [.executableTarget(name: "FoundationConsumer", dependencies: [
+ .product(name: "RhoeMathModel", package: "Swift-Math-Engine"),
+ .product(name: "RhoeMathCatalog", package: "Swift-Math-Engine"),
+ .product(name: "RhoeMathNotation", package: "Swift-Math-Engine")
+])])

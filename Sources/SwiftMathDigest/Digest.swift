@@ -1,3 +1,5 @@
+import Foundation
+
 #if os(Linux)
 import Crypto
 #elseif canImport(CryptoKit)
@@ -15,6 +17,11 @@ package enum Digest {
     #endif
 
     package static func sha256(_ bytes: [UInt8]) -> [UInt8] {
+        Array(SHA256.hash(data: bytes))
+    }
+
+    /// Hash Foundation data directly, without materializing a second full byte array.
+    package static func sha256(_ bytes: Data) -> [UInt8] {
         Array(SHA256.hash(data: bytes))
     }
 

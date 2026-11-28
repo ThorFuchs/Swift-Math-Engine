@@ -1,4 +1,5 @@
 import XCTest
+import Foundation
 @testable import SwiftMathDigest
 #if canImport(CryptoKit)
 import CryptoKit
@@ -29,6 +30,13 @@ final class SwiftMathDigestTests: XCTestCase {
             #endif
             print("SM01_VECTOR id=\(id) provider=\(Digest.provider) bytes=\(bytes.map { String(format: "%02x", $0) }.joined(separator: ":")) hex=\(Digest.hex(bytes))")
         }
+    }
+
+    func testFoundationDataPreservesExactBytes() {
+        let input = Data([0x00, 0xc3, 0xa9, 0xff])
+        XCTAssertEqual(Digest.sha256(input), Digest.sha256([0x00, 0xc3, 0xa9, 0xff]))
+        XCTAssertEqual(Digest.sha256(Data()), Digest.sha256([]))
+        XCTAssertNotEqual(Digest.sha256(input), Digest.sha256(Data([0x00, 0x65, 0xcc, 0x81, 0xff])))
     }
 
     func testDeterministicChunkBoundaries() {
