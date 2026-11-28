@@ -1,0 +1,1147 @@
+{
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "files": [
+    {
+      "path": "Sources/RhoeMath/MathEngine.swift",
+      "mode": "100644",
+      "gitBlob": "cde01683167a96cb3e422623eb2d2e80467055d3",
+      "bytes": 8924,
+      "sha256": "f44daed59f4f38f7d9a2da758f5040af3dfc4d4d1f6042f5f9febb7aafc8ffa1"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/AdmittedNativeBinding.swift",
+      "mode": "100644",
+      "gitBlob": "cf9a914d365897587e271c5c88dded4c7b799451",
+      "bytes": 2575,
+      "sha256": "baa844b3c52be1bccfee9c68ee6fc1807ddc324333f25795859c1fafabe3897e"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/AuthoringRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "a7e7da213696ddf3179d24defad72810b3d020e8",
+      "bytes": 1516,
+      "sha256": "fbd78dee3832417a85d4472a851da9d7b47caf8eba8f98b7fdf21c2ada13e088"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/AuthoringReleases.swift",
+      "mode": "100644",
+      "gitBlob": "465fe0e64eb10df6efce5b06f2b6d2f67f447396",
+      "bytes": 2394,
+      "sha256": "c539a3d9e26ee55f249749d04691b24c4c94e2023ab3baf8c10d2c60a918296a"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/ConvergenceRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "8ad97f2ab28f9b8b8bc7769dcb0369e250c4e98e",
+      "bytes": 1158,
+      "sha256": "05ff935b06698e01a0343d94cb933fd0de6c1de287b40433257bbfc327d7cbca"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/FeatureRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "a678ff920628af7bd7ecab2e85b075cce534bc55",
+      "bytes": 10163,
+      "sha256": "2796ba688b9278f474db59c42b0b29bb16cd5e8114e4410e26c7ec862ab67006"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/FontStyleDotlessReleases.swift",
+      "mode": "100644",
+      "gitBlob": "a3def7a147bd29ce4d6d9ede443828b77c9fd875",
+      "bytes": 2192,
+      "sha256": "57008d6bf80c41fe6b838d78ca22aeed4ac8833b635278298cf683950f246e74"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/FontStyleRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "e089f0e64d61246ffabd63d8ce065662141811a1",
+      "bytes": 4891,
+      "sha256": "e7e11e9e9092ca3d574e40ea653551ceaf519e95bb6b8e28e1df64c2dd39c6dc"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/FontStyleReleases.swift",
+      "mode": "100644",
+      "gitBlob": "2d1dbb0d151f27b59bbe0d86c5b9f6e56bbecc97",
+      "bytes": 2140,
+      "sha256": "5cf6227d9953073a664f2566e98a8e32a87ad936357c155acbb8d999489e1031"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Generated/W01ARegistrySeed.swift",
+      "mode": "100644",
+      "gitBlob": "246cc916f56ed395ef7434c7fdb21510eaa03ec0",
+      "bytes": 7413,
+      "sha256": "b6d879cd2a55b6e3ad80bb2f1f5c178370e66671b1657123ba045b3da364c4e5"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/OperatorDelimiterRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "6ada76f941020b0e4fc34cef9d4ee58b6d1b09b3",
+      "bytes": 3013,
+      "sha256": "eab735706a64040a84fa479c181c221b9b04dbf5902d797afcb3c3d9a1c340ff"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/OperatorDelimiterReleases.swift",
+      "mode": "100644",
+      "gitBlob": "bda01db5ac789079d8931bbe2cd4a0920beae951",
+      "bytes": 2365,
+      "sha256": "c863da445e354b079c9270dcfbdf92441d460b6cfc4c7cc19f6d5be058687124"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Registry.swift",
+      "mode": "100644",
+      "gitBlob": "3b7e60a2b61ba8d39b7d0a8f8a9cf9a637a0e834",
+      "bytes": 23416,
+      "sha256": "f7484067174a51420fe30253e6345b00eba63920396d16078cc376ff0cfd5214"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/Admissions/E18_COMPATIBILITY_CARD.json",
+      "mode": "100644",
+      "gitBlob": "e787ce44602006e51e528c1c98f38b56617ee73b",
+      "bytes": 10577,
+      "sha256": "bd68bb6c1c1abe90eb1f233a507bbe548c09ec17997585cc904c8e6166c67b52"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/Admissions/E18_OPENTYPE_CARD.json",
+      "mode": "100644",
+      "gitBlob": "f8cc2c6a3d4ca44635a7ff4ba060a08eec998a30",
+      "bytes": 4766,
+      "sha256": "64ef38e2171f5c9ec5264aee879ccce66e94df72e0a7e025df2b468f54526dba"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/Admissions/E19_OPENTYPE_O3_CONSUMER_CARD.json",
+      "mode": "100644",
+      "gitBlob": "207e00f579e2f75b58d74cb855dddcde1887292d",
+      "bytes": 5691,
+      "sha256": "4258364ef8db7fc3911c6479d6a74e62b8703e83f1c47416a57075d22f8c5743"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/Admissions/E21_COMPATIBILITY_FRACTIONS_CARD.json",
+      "mode": "100644",
+      "gitBlob": "655b97b66553790b0431c668a81f9de9defdd8c0",
+      "bytes": 10711,
+      "sha256": "9755adafc4465a6a3666b483342479146d93a916131cdbcd059cc6fa24015821"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/E25_W24_COMPATIBILITY_CARD.json",
+      "mode": "100644",
+      "gitBlob": "ec90c6c1534be12522aa3c51eb59b5ff0c36cf25",
+      "bytes": 8428,
+      "sha256": "bfc309e28108e11903cd8853d42ba5dba5ca33b8e3cac744fdd088547e251185"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/E25_W24_OPENTYPE_CARD.json",
+      "mode": "100644",
+      "gitBlob": "b29bd6133e36f50f54b3138cc422eca1688938a3",
+      "bytes": 3268,
+      "sha256": "44d342e559f82de9aa340ff4097981b66ba208259631a9e311310b1d6fbe9d5c"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/RC1_OPENTYPE_BRACE_LABEL_CARD.json",
+      "mode": "100644",
+      "gitBlob": "6b84d3ddfa786c0f4fd3de58fa1188ded77bce69",
+      "bytes": 2860,
+      "sha256": "78fb9497f118b17aafcb0c3c68f45725223f35825b14eedd96782fbd400bd185"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/RC1_OPENTYPE_STRUCTURAL_CARD.json",
+      "mode": "100644",
+      "gitBlob": "9da70b305b980b83495f0c32c8920de9ecd281a6",
+      "bytes": 2816,
+      "sha256": "110cf20214f2538f4cf560fbb4a0af2d6df7c3efc5f3f0e40f5f3985339e3341"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e05-symbols.json",
+      "mode": "100644",
+      "gitBlob": "f66fb15909d783321e1780f5c619daae25fa469a",
+      "bytes": 8879,
+      "sha256": "b08902320b93f1f4376ba7c0406fcb785e3aad116bef8a586e45ca796122c298"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e06-ascii.json",
+      "mode": "100644",
+      "gitBlob": "228af721b606faf7315941604bc511707c1c329c",
+      "bytes": 27019,
+      "sha256": "153637c3d02575521cf851fdb55ae62f48bca8975f825cc0908dbb52d26de0a3"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e07-greek123.json",
+      "mode": "100644",
+      "gitBlob": "76d777fcc4e4622b943b12cdfea7d9ab7fb7ceab",
+      "bytes": 93818,
+      "sha256": "090903e77fa50344565d84debc1a91ac0b2b0614b7ae9fd6f32ac668048926a3"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e07-greek95.json",
+      "mode": "100644",
+      "gitBlob": "381f014b1e860c1f7b0754da9ffe49197adaa2e5",
+      "bytes": 66531,
+      "sha256": "e1461b8aa91f2803585643fa53acd20aec2a291796efe7975409b18b89e37808"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e07-greek98.json",
+      "mode": "100644",
+      "gitBlob": "f88df104ef3c02cec095778d7bd102bd5aaee030",
+      "bytes": 67797,
+      "sha256": "5d6992e6a890a88910c15d6bac49d88d210cfc6c2b0c1ac024ab22b8e9749580"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e08-symbols-all.json",
+      "mode": "100644",
+      "gitBlob": "f4eba6cfaccb6bae2c77f434418519153c15332e",
+      "bytes": 380683,
+      "sha256": "0d45a89201300f34fa38e6926c70ec55d0db9d128940908fcdefcc6f942c03a7"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e08-symbols-ams.json",
+      "mode": "100644",
+      "gitBlob": "b45478cd8c693f79eb294d40c8df6ab05eb94108",
+      "bytes": 323170,
+      "sha256": "ed98add1962633b690dbf040121b38bc7f46fe5014dfbd7288767f5913a0b83e"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e08-symbols-main.json",
+      "mode": "100644",
+      "gitBlob": "cd0bf92e5270f7fdf16d1cfd0ae26fac49d2c482",
+      "bytes": 179358,
+      "sha256": "851f03ad0fcf499c4bac4c1fb9ff405cbb027d5b3f46c9185829a0c06792db7f"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e09-fonts-f1-dotless.json",
+      "mode": "100644",
+      "gitBlob": "8b6cc2394130dbf5e65e17e66ad34f560e6201a4",
+      "bytes": 646513,
+      "sha256": "56e04a7c7540c7b8bd12a6f7560c1eb4ee0abe28a0f8e36ccd667c3a97d804d1"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e09-fonts-f1.json",
+      "mode": "100644",
+      "gitBlob": "c32b35d81b76ab625f5027b233ea5061fb9231df",
+      "bytes": 646505,
+      "sha256": "254fe72674f7008c06ac8e84a9b7c31f0824c97a7eb0a151552d5f15c90e35f7"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e09-fonts-f2-dotless.json",
+      "mode": "100644",
+      "gitBlob": "92d6e419adb108d1c63d138a2115426f7fe539ea",
+      "bytes": 880759,
+      "sha256": "5057d7da1e06523d6e88060c05a14efa2f68fecfa319e20c1af8de12d5dfcb6f"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e09-fonts-f2.json",
+      "mode": "100644",
+      "gitBlob": "0bd5bff0fd1bab3b3680f739aa706fc4cd76dc1d",
+      "bytes": 880751,
+      "sha256": "0af3cf8e10945f56fa296352d14403987b0cd5ad2833e653f74738f10ccb6c6a"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e10-operators-delimiters-v1.json",
+      "mode": "100644",
+      "gitBlob": "e3242dce34854928599ff04b8156d86ad0c10d6c",
+      "bytes": 899432,
+      "sha256": "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e10-operators-functions-v1.json",
+      "mode": "100644",
+      "gitBlob": "3121b8a19308aff8792672603a6a5ed05a3d04b5",
+      "bytes": 892902,
+      "sha256": "8c655283b67e9f8e1e52e939b0815f22e23cf5a6f8ac6cdc2ce098db6598fd59"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e13-tables-primary-v1.json",
+      "mode": "100644",
+      "gitBlob": "9042013698067868eba0153fb8cd09c06c9f1adf",
+      "bytes": 900319,
+      "sha256": "ca4eaeab075c62b1052d489846687b00875001950a54b4f6b81d5b4a7c6d6095"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e13-tables-stretch-v1.json",
+      "mode": "100644",
+      "gitBlob": "3d9bd156fef9ed32ccc71ef172fcd21762a131ef",
+      "bytes": 900842,
+      "sha256": "76e19710ba23b5d9679bc77415f4763b2cd603e1b2815376a5a58fd72ea2dbb4"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e14-authoring-primary-v1.json",
+      "mode": "100644",
+      "gitBlob": "4769791c0d1f39f1c7d7fb61ea6cc8413b72ec91",
+      "bytes": 901149,
+      "sha256": "4d2fc525df96125b79a0e26985c965deeea4cb79dee7aefa17e2137551eb7fcb"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e14-authoring-stretch-v1.json",
+      "mode": "100644",
+      "gitBlob": "b3291844cc92a5dcd79ff7d2e5b0af8611e6d5df",
+      "bytes": 901234,
+      "sha256": "327393461765387aba5b49499b5b38b8c6a6a3caf91cf2cf4a1953bbd2e39231"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e16-features-primary-dotless-v1.json",
+      "mode": "100644",
+      "gitBlob": "1639e45cad1c029faad33c2512a9a17b579943a7",
+      "bytes": 930270,
+      "sha256": "cebd4fe1d6a8631ac0daa31597683a6358f765cf4f0a4e0d98d24bb7ef0e19f2"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e16-features-primary-v1.json",
+      "mode": "100644",
+      "gitBlob": "4ac9f5de41d93ae1b3973cf4a0d94b1420dbeae9",
+      "bytes": 915280,
+      "sha256": "e80c9efe98db136298512a12597e6cb04a233af93817ddf8565750317a12b363"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e16-features-stretch-v1.json",
+      "mode": "100644",
+      "gitBlob": "8964204368e9324ddb2d1cd8f63eaecd04ee9ed1",
+      "bytes": 930302,
+      "sha256": "36b3a57e2f8cd4770533e283622bb718a88206dc486d586ffcbdbea07f1a8200"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e18-features-display-dotless-v1.json",
+      "mode": "100644",
+      "gitBlob": "c62e1c5e802b55ea319d42245adbfe0976a5e8b4",
+      "bytes": 932627,
+      "sha256": "f838c82d6e7e2e924f7c2999842649f0ff8e080ac16fc8cbcabcfc18e9a511b6"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e18-features-display-dotless-v2.json",
+      "mode": "100644",
+      "gitBlob": "9f70cdbdd6902338b10f40fc9183ed0ecd6c1f03",
+      "bytes": 949824,
+      "sha256": "e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e18-features-stretch-dotless-v1.json",
+      "mode": "100644",
+      "gitBlob": "f352d04110c5d7776614e38c366d6dae1bc349b8",
+      "bytes": 932542,
+      "sha256": "913ddb25ef9441ee2ff35d200cc9e38e186009f4b8a14ea81664d0c8da7d41cc"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e18-features-stretch-dotless-v2.json",
+      "mode": "100644",
+      "gitBlob": "d12eede31d54aaf4327c99f6137a3255ef8cafe4",
+      "bytes": 949739,
+      "sha256": "8db1330b7a9ac43646ee44815e1ea59df0a90c2fe65d3630ed01de55156e40cb"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e19-features-display-dotless-v1.json",
+      "mode": "100644",
+      "gitBlob": "35b8c044e6a1fc9cdfdab6cefe4dbbff82117616",
+      "bytes": 949824,
+      "sha256": "81b9f6400ac66e7426e870926dd20bc725e5bae6052f46687273115fee054972"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e23-common-source-v1.json",
+      "mode": "100644",
+      "gitBlob": "c03c9b9cb8bf5675ef183adc742ec3df7763ca42",
+      "bytes": 949813,
+      "sha256": "b5d5946c413a2c650b76164f6fb745adaca57b14cc6c7d662b46d3d7acae7624"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e23-html-data-literal-v1.json",
+      "mode": "100644",
+      "gitBlob": "e339ca17a2477d80ede5bc995d88d3223c035fed",
+      "bytes": 950343,
+      "sha256": "c414011405df2600368ca0757d1e9ba864dc85e0621405a5f3e19aa6fc8be229"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/e24-everyday-source-v1.json",
+      "mode": "100644",
+      "gitBlob": "30d9801772847e3388c6fd4cd22dddd2d52f3d8b",
+      "bytes": 950680,
+      "sha256": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/Resources/first-slice.json",
+      "mode": "100644",
+      "gitBlob": "0ec08c9380bd2e95749c198703af7dd2a2d4598c",
+      "bytes": 6704,
+      "sha256": "d65991d76f168c313a670f2437641e6a92e28249006a0ac6ee8b0377f9bbb4f7"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/TableRegistry.swift",
+      "mode": "100644",
+      "gitBlob": "8303315c0f056c37202c7d8ba00c7302087cf7dc",
+      "bytes": 1822,
+      "sha256": "9398ce2fa000ab243f566606fad57e1631827ae2b3cc90489e1b2e7caf92d54f"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/TableReleases.swift",
+      "mode": "100644",
+      "gitBlob": "7a26581a937d82d8f15879b3464c56e46d9d792a",
+      "bytes": 2291,
+      "sha256": "47d7c1265b64c5a6f988cd2594e56b2f465af47045e7eb4ab87148ea5ba03d3e"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/W23Registry.swift",
+      "mode": "100644",
+      "gitBlob": "a7e1b61f4c9dbdb5d24bd07fd8f893ff3faebbd8",
+      "bytes": 4198,
+      "sha256": "75eb9ed6aef058c3bbdfcf3b1510e8e6ee09dcaf87ccc36e7c004ff53154b5d9"
+    },
+    {
+      "path": "Sources/RhoeMathCatalog/W24Registry.swift",
+      "mode": "100644",
+      "gitBlob": "1dc678159cc264af2407979fa943b8f90bd4ae50",
+      "bytes": 1909,
+      "sha256": "ee5920bb3cdec70a1fd7349269ce4e94eae30d4b883aa4716316b30a08061002"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreAuthoringSpace.swift",
+      "mode": "100644",
+      "gitBlob": "282dd787d1d863e966b074496afe1af02453c928",
+      "bytes": 948,
+      "sha256": "5e785e0c6a9e6c06b098229efe99119b7cd0c7a717c5badea7e52748dc5b0fce"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreConvergenceLength.swift",
+      "mode": "100644",
+      "gitBlob": "20a6589d3ff2a64cd88a902a438b7f9bec9f8ba2",
+      "bytes": 4587,
+      "sha256": "5fe662116eb9fecf9fc513fb5b566b5637cfb11ec5748c3239067fb8354587bb"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreExporter.swift",
+      "mode": "100644",
+      "gitBlob": "a9e0b63bb267aac00996b203b1ef95b1ea9a20c9",
+      "bytes": 106716,
+      "sha256": "f073e812d9911c7b48f237bdd555e3a8633243499ce8a2dc6b5a8df2aedbf972"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreFeatureCarriers.swift",
+      "mode": "100644",
+      "gitBlob": "f5644cf7b12d9e2bbd930e6576eaf66c40605f97",
+      "bytes": 7077,
+      "sha256": "b43c359e5510097d55adf4c159c9c980d85e1692d6b9bd73b46ce836f8edfa58"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreMathList.swift",
+      "mode": "100644",
+      "gitBlob": "699c1a0a5b3db3428b925c01230da9404eacd554",
+      "bytes": 4379,
+      "sha256": "03318eb87f42b2ef9a0a91538359f45e27e5db458c0bbea3e92427bb9c79fe10"
+    },
+    {
+      "path": "Sources/RhoeMathMathML/CoreW23DisplayGaps.swift",
+      "mode": "100644",
+      "gitBlob": "5650ecbd75056df8c7b23110b89a084d8a5a82e2",
+      "bytes": 7405,
+      "sha256": "471dbc859736daa46c35b0cc10dc143bae4cb70ff5065c54d74d4347e7436418"
+    },
+    {
+      "path": "Sources/RhoeMathModel/AdmittedNativeBinding.swift",
+      "mode": "100644",
+      "gitBlob": "1f47eea21a126f55997044bb1acfd7c1cf80ffc2",
+      "bytes": 13072,
+      "sha256": "4fb9ea620da96164844368814b26660bfed13f7214a5b319b92811daf123dc4e"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Authoring.swift",
+      "mode": "100644",
+      "gitBlob": "978b1e7f59dc69629af0d73c8da1dea76986aa77",
+      "bytes": 9833,
+      "sha256": "8b17c231c6b89b58d00b7595ba9d1020f8583de6999915944b3815e319b6a5df"
+    },
+    {
+      "path": "Sources/RhoeMathModel/DisplayEnvironmentProvenance.swift",
+      "mode": "100644",
+      "gitBlob": "b2eaf0bb875f5cba45449dc79d82379ddd42a7c6",
+      "bytes": 4855,
+      "sha256": "cec8d206c3a766a67c7090f32ecf2cf2d13daff5d8513cbc8e70b4fe8a29a88a"
+    },
+    {
+      "path": "Sources/RhoeMathModel/DisplayList.swift",
+      "mode": "100644",
+      "gitBlob": "894eade9802c35361d9c5903cb542c729fc282d8",
+      "bytes": 7282,
+      "sha256": "6de8f624108e849cae2c78a1459f049b98ab20b01bf2e44fef6609763554bca9"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Features.swift",
+      "mode": "100644",
+      "gitBlob": "68f016ade37a7469e3fbf8de2bc20057a3266ee0",
+      "bytes": 14048,
+      "sha256": "c8b2a08be38d3eea2abbccc115201ead9f1e19400ab58870cc5c4f411c47aeac"
+    },
+    {
+      "path": "Sources/RhoeMathModel/FontBuiltins.swift",
+      "mode": "100644",
+      "gitBlob": "69e009cab3e7e3f394151438ee972caa08a51ea9",
+      "bytes": 2714,
+      "sha256": "6229fdb3300cfe04388baf014c4dd43541271cccf5e7b86a2c054e8261766152"
+    },
+    {
+      "path": "Sources/RhoeMathModel/FontStyles.swift",
+      "mode": "100644",
+      "gitBlob": "97b5dce01a18d144bbfdb6ce7ce8c2553580cfe8",
+      "bytes": 9096,
+      "sha256": "a614f7f3728fe3d7734b81667e5c032d629529c77c156e972847c0ff7dd725a7"
+    },
+    {
+      "path": "Sources/RhoeMathModel/FractionSourceProvenance.swift",
+      "mode": "100644",
+      "gitBlob": "eecbf0942ab4432bdbe75cf6a68376cbae48efeb",
+      "bytes": 5757,
+      "sha256": "d6bdea89ca08f493f0808f1d66d5f677aa7f1fa7a2ee5494d4564ba6eaa7e1bf"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Geometry.swift",
+      "mode": "100644",
+      "gitBlob": "75ac86c8f61c009a4e3b83d73db5ba5dd1e704dd",
+      "bytes": 4456,
+      "sha256": "4ec519163c366052d0fb2e8fa3a0186fca9858217b3920d352a85832256b471a"
+    },
+    {
+      "path": "Sources/RhoeMathModel/GreekAtoms.swift",
+      "mode": "100644",
+      "gitBlob": "45c9ed3d7895a9d7e46a428d581925b69431442e",
+      "bytes": 6816,
+      "sha256": "b8d90f38dc447a48c4a6c3c09d940fc8bc3abf90aa671abe6c8db2e1d7168c28"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Identity.swift",
+      "mode": "100644",
+      "gitBlob": "90278afd9aa4e6f66038a53c069f03eada92c459",
+      "bytes": 11055,
+      "sha256": "15f45f40ee222ce673124f2b609e284360847b8914ebda65ec70b6d21833b778"
+    },
+    {
+      "path": "Sources/RhoeMathModel/IgnoredDisplayBreak.swift",
+      "mode": "100644",
+      "gitBlob": "fd69d9272bd6b373ea8017fec1a661d19c91824b",
+      "bytes": 3916,
+      "sha256": "7effc8282902ad4e7780079fd23f1297af7ab1ecdabb06c670282909db92c3d3"
+    },
+    {
+      "path": "Sources/RhoeMathModel/MacroCompilation.swift",
+      "mode": "100644",
+      "gitBlob": "e88aa828e5af5a9f05432ba64a87951f0faab689",
+      "bytes": 19650,
+      "sha256": "cbdf5783708c9e865dd056c4fd005e1c9c25967a52f9c2f69714adc8f2af1a7e"
+    },
+    {
+      "path": "Sources/RhoeMathModel/MacroPilotContract.swift",
+      "mode": "100644",
+      "gitBlob": "46ccca26eb219789d9561df48179808a8346562f",
+      "bytes": 245,
+      "sha256": "5585d7ce43c0373febb0a78d9d8fe665659de5ffaed1fb4f4233e6ca9ccd8219"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Notation.swift",
+      "mode": "100644",
+      "gitBlob": "6a7b6bc10d83407d66204141856fc24e27160a98",
+      "bytes": 31269,
+      "sha256": "746e239422591c19299cff0424a8c075191e2ed441b2534f7edbca8468d59a3b"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeMath.swift",
+      "mode": "100644",
+      "gitBlob": "fed330c2e9ef490a039b83e1abb7ecb6d2f1bc9e",
+      "bytes": 41974,
+      "sha256": "86a323b0d5e53eff5835f7e34fc0833258a9a47b66df9060f2c456692528fb85"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeStyledTextPrepared.swift",
+      "mode": "100644",
+      "gitBlob": "a2cf915b4d8bf2fb9cfc5d9219fd5c775d35497b",
+      "bytes": 3751,
+      "sha256": "3405a591460ffc39b1a64566f29ec176c71fe16c8000fff48b91d2660baf10b6"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeTextClusterArchive.swift",
+      "mode": "100644",
+      "gitBlob": "326e01a93a70be4e383934b44edb4f59e411b4ad",
+      "bytes": 4831,
+      "sha256": "8f1343aa5e968dc2e8470b5010eb21b936987be2721ddbe3211a0215db179813"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeTextFaceContract.swift",
+      "mode": "100644",
+      "gitBlob": "ff209e667b51288b5f7f121ba31d95a2d369b8f5",
+      "bytes": 2282,
+      "sha256": "afc51d1ea46ad9868f42c82ff9038c5dc671b31932863828a78ff112e1013d52"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW23Contract.swift",
+      "mode": "100644",
+      "gitBlob": "349edf33921df87c90454c968261aba9519e1ed8",
+      "bytes": 12204,
+      "sha256": "1adcd20c47bc861ad2ab532e343d6e01b882714179a950fa6abeefc08887356c"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW24Contract.swift",
+      "mode": "100644",
+      "gitBlob": "20dfea82c49b1b03819ef7e0db8ede90c6d6e80f",
+      "bytes": 991,
+      "sha256": "8e665ea84e28e88478be869e7b8215d3d74fa75e21ddcb27811060da8c6b3f65"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW25Contract.swift",
+      "mode": "100644",
+      "gitBlob": "8b7c9d0ecef1f6ab84a048d70f8a469aaf040cf6",
+      "bytes": 1343,
+      "sha256": "3ffd98716258c649e6df47adb8fe90aef431aa8a1b3a0f4fcc848884b628d29c"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW26AccentContract.swift",
+      "mode": "100644",
+      "gitBlob": "c9532b052155b4d2c80a9ac2bb2991f8110d18f5",
+      "bytes": 2060,
+      "sha256": "4ecbb678fa2cacc4e9b80bfb47c331143e7d94f006b18dce15d3b0bf735009ac"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW26Contract.swift",
+      "mode": "100644",
+      "gitBlob": "a79f398bb2fff392cf2897eeb7f7eb50d607a01b",
+      "bytes": 1485,
+      "sha256": "c7e57781f6066776a8329ad007a915ef7c283ed08e1328e4cc4f02638a4457aa"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW26DecorationContract.swift",
+      "mode": "100644",
+      "gitBlob": "621d59ddab7fd5b00449f1b9ac92007283fea7c5",
+      "bytes": 2025,
+      "sha256": "8d9e67b21e8d6a7e959d7931f2f61286bb703155a30c1062fa78d6243b10a86b"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OpenTypeW26DotlessContract.swift",
+      "mode": "100644",
+      "gitBlob": "9934f9e9a2bf72a14b7fd4cecf853d937da7bf87",
+      "bytes": 1444,
+      "sha256": "2e7084ee8e8c198ba264d5563cdb1dbcababc1e4002da4c730d0dd2c6946cb7d"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OperatorBuiltins.swift",
+      "mode": "100644",
+      "gitBlob": "1422ffce9bafbe8d3d374fa899a6954a935c57dd",
+      "bytes": 3352,
+      "sha256": "5e3af10add9dc5b34c3e5f8b3af948e7e1fb6afa16dde673aa3c7c2931d6bdff"
+    },
+    {
+      "path": "Sources/RhoeMathModel/OperatorsAndDelimiters.swift",
+      "mode": "100644",
+      "gitBlob": "b36c6956fb1954dd7d6dc8dd6d2c6deb798de500",
+      "bytes": 18778,
+      "sha256": "5455dc8a11bceefba0da617492e0d3a43589de992a06d847912b306e5897b64d"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Output.swift",
+      "mode": "100644",
+      "gitBlob": "0a056a536333e187338a65094caa5bf93267115c",
+      "bytes": 5815,
+      "sha256": "9274a2a8ff1e7d3bec66c008ed55c4ac917ac07dccc7b51c3eec34ec14c5a036"
+    },
+    {
+      "path": "Sources/RhoeMathModel/RawData.swift",
+      "mode": "100644",
+      "gitBlob": "5efc140be52946054c74dfee3327d7da3ef95e5d",
+      "bytes": 9473,
+      "sha256": "e45bde17ef0761b9121bde55053389c984fbb325efe2c2f2f59fbb2c23350e7c"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Resources.swift",
+      "mode": "100644",
+      "gitBlob": "20e8ec929dadac1915da093b987b8fbbf9497099",
+      "bytes": 11454,
+      "sha256": "0b9e9de02c2cb6dab1fb8f839fe51d93f49152b8d2e7d91153b6d3c551fd5a65"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Resources/font-style-dotless-recipes.json",
+      "mode": "100644",
+      "gitBlob": "70cb909f446981b2b1d6b8bf22bc06161176a9ab",
+      "bytes": 14607,
+      "sha256": "edf9f8d9c8ce163345e2e3a2b1e771e2cfbc45f2b1dff74ddd9dfa70c4807dd3"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Resources/font-style-recipes.json",
+      "mode": "100644",
+      "gitBlob": "c8b9003e651faf173fecbdff3b3895bab809822a",
+      "bytes": 3960511,
+      "sha256": "c7a1287bae57be235d66ee21db35a78e21121428bf012633da8e32f504597111"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Resources/operator-delimiter-definitions.json",
+      "mode": "100644",
+      "gitBlob": "9073f5a720bbc15787016a58d9650b24c7530bd2",
+      "bytes": 186402,
+      "sha256": "5f365a4b274d1364663fa109bfc100fb40c9ada4cd4363549aa2f3cabcccc975"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV10.swift",
+      "mode": "100644",
+      "gitBlob": "080766582b3709c056aff464e6ab598cdde49533",
+      "bytes": 1978,
+      "sha256": "d505a8d83718faf7900a55df87624b9dc4d73c5c113007713b6a677cef3ab8ac"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV11.swift",
+      "mode": "100644",
+      "gitBlob": "7e2b27c8e85e71f5ee6f407fb1102aadf94fd818",
+      "bytes": 1118,
+      "sha256": "4f4024786960e9faff99e82cd4c74b463ee2b0a1898765d6dcaeb46869e3b054"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV12.swift",
+      "mode": "100644",
+      "gitBlob": "f124c29138080e7bc31a864cd076e0580b9c1b89",
+      "bytes": 2808,
+      "sha256": "9632bd00392d74f8266026aeeaca2885d6c8c9bda5bce53a6a5ef8f9df1d5a24"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV7.swift",
+      "mode": "100644",
+      "gitBlob": "201e1a48b8e4e3e1e504b1f456fc49ac5c74f294",
+      "bytes": 488,
+      "sha256": "1dafaaf4e289ae1bf00abd85111f65dcf1b23182dcb6d78bf285545a3e1a5c68"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV8.swift",
+      "mode": "100644",
+      "gitBlob": "e5594db9f257dc32ce8d857e70c0bafe09cf47e4",
+      "bytes": 1127,
+      "sha256": "ad369fde2cbfdedfd10ac8b00dfa12926eeac24af94c7fb73d3a1f255476bd66"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SharedTextUnicodeV9.swift",
+      "mode": "100644",
+      "gitBlob": "54a27ab1080131401c7ef3963a0b19e4ed1b3e3d",
+      "bytes": 992,
+      "sha256": "c66e619281a9ff292ded56f5ba108f77cfb3a274614130082c1daca39f5b7308"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Source.swift",
+      "mode": "100644",
+      "gitBlob": "2ca0012122bf3b741991817a0c865d07b3e55dc7",
+      "bytes": 11121,
+      "sha256": "39fee52b282a6459164d33dc3ad591114f84d5b1962df00cf65b1e41080469a7"
+    },
+    {
+      "path": "Sources/RhoeMathModel/StageContracts.swift",
+      "mode": "100644",
+      "gitBlob": "195c316b0457699ed4ca744a47d66d83d873a421",
+      "bytes": 2214,
+      "sha256": "9c643a58a45826001eb145903213fb58d4d442f4643b4cd4bf62502b3f5e8d80"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SymbolAtomTuples.swift",
+      "mode": "100644",
+      "gitBlob": "f4f1fd0d944688d13f34c09cc3fff062f8a4f394",
+      "bytes": 44606,
+      "sha256": "e3cba6f81027ea00f8605663706ff7c16688682823350c533fa34c05759b9cd6"
+    },
+    {
+      "path": "Sources/RhoeMathModel/SymbolAtoms.swift",
+      "mode": "100644",
+      "gitBlob": "89bf1f8bc0ef4249157571ec3c3e2237c2e3b4ed",
+      "bytes": 1745,
+      "sha256": "cb1bed74397eaf3d9a2ae29d110a250fb6bd291ac208df253738b6959dec7273"
+    },
+    {
+      "path": "Sources/RhoeMathModel/Tables.swift",
+      "mode": "100644",
+      "gitBlob": "b8ae5449d94d9002f972f7740553908b146725aa",
+      "bytes": 10904,
+      "sha256": "a96f1c289289030d9e35c890b29a8adb2de72601bdf572a38c3c43a122f58854"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextAccentCommand.swift",
+      "mode": "100644",
+      "gitBlob": "e9c6788b3aad6c94b7ca16e3728a113333e8572f",
+      "bytes": 1787,
+      "sha256": "9850b39a68cf73296a88b01295acfd7b7488a9ca1f4fec12900771b7d0109bd3"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextCompilation.swift",
+      "mode": "100644",
+      "gitBlob": "f31c29efe3578dfd3de983e2208cb83d6549da45",
+      "bytes": 16220,
+      "sha256": "2a87f0e4aabc7e66b661ff84842228ff923792071409c68b5872dc96544e3762"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextMacroWorkBudget.swift",
+      "mode": "100644",
+      "gitBlob": "0e99050f84925919bc4f02962a8f0bb2cac2c462",
+      "bytes": 3241,
+      "sha256": "10602ec6dc82e61c42503ee95d5230ab9caf5816056b4c4f90af9056cbddb708"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextNative.swift",
+      "mode": "100644",
+      "gitBlob": "b697144e35c3ad5df672e8e44d357eaa2b8050f9",
+      "bytes": 7215,
+      "sha256": "c660d29be83b4d09687d087604d7ac50f4adcd1ee7b48b0d4ba39c652176a7f1"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextNodeIntent.swift",
+      "mode": "100644",
+      "gitBlob": "52f0cdab3e8e4fdff25205fac1f4e2f1b7deb0fb",
+      "bytes": 2395,
+      "sha256": "137dc526aa81f85745b09d3acef6916109932e089a4c4ee51c7cc04cf0eb68c2"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextOpenType.swift",
+      "mode": "100644",
+      "gitBlob": "ce73dc49be1a168c9f7d7a5f29799b8d948e9c3b",
+      "bytes": 4428,
+      "sha256": "16e2bb276d6b2b2ce3a1ed330b8f4c77c81bf7c357fba5e23133d4c240b13f66"
+    },
+    {
+      "path": "Sources/RhoeMathModel/TextStyleIntent.swift",
+      "mode": "100644",
+      "gitBlob": "7096cc28f1a862630c8e30e273d25d858d4061fd",
+      "bytes": 2521,
+      "sha256": "af497001a55810ad8bffc106b0b2169187f6e5b157ac9ea5fa68bb6214c7a2d0"
+    },
+    {
+      "path": "Sources/RhoeMathModel/W23Contract.swift",
+      "mode": "100644",
+      "gitBlob": "0e107ac039ef13931bc7ea8147e820ba193c79a0",
+      "bytes": 1159,
+      "sha256": "e882c1e004f43ad31664d60fcea0ddfeda3eebb3cfb8a03a524c3e77f596b25d"
+    },
+    {
+      "path": "Sources/RhoeMathModel/W23SelectedFontRecipes.swift",
+      "mode": "100644",
+      "gitBlob": "10b294fe0c03a6acb86190c150bd85ac8aa85da8",
+      "bytes": 1926,
+      "sha256": "4c4248c9867c5549a5ed9e4b9add368d3790581121ce3ed405c645ba9862f930"
+    },
+    {
+      "path": "Sources/RhoeMathModel/W24Contract.swift",
+      "mode": "100644",
+      "gitBlob": "b67a32d7dd84780354f883cd0d7167e0b1ae5e3c",
+      "bytes": 2774,
+      "sha256": "3521587f70f27482ad24ded5e5df6a608991dbe5625d85754584eceb08ee506b"
+    },
+    {
+      "path": "Sources/RhoeMathModel/W24Relations.swift",
+      "mode": "100644",
+      "gitBlob": "ae234e856f4b7ec8bb01c8a7f5e88334ca877a30",
+      "bytes": 8798,
+      "sha256": "a2d6b3d9fbb3d91714251a2cef5a98318ecc3a4b5218b03908d634bbf7cf184c"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/NotationBuilder.swift",
+      "mode": "100644",
+      "gitBlob": "5d11dc33d272822dd714af29141a4c107774b917",
+      "bytes": 5783,
+      "sha256": "4501bd3617b2e47ab4b4a0e10338e7fa488ae6b94af5d8943666463132bd8e85"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/OpenTypeCommonProjector.swift",
+      "mode": "100644",
+      "gitBlob": "dae222b7bf1ea13eb5158efa192820f5eaab2748",
+      "bytes": 8546,
+      "sha256": "7180b97783052f003f72bd24284e2f02027c624f5370f2346d8b75c161e74ad1"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/OpenTypeEverydayProjector.swift",
+      "mode": "100644",
+      "gitBlob": "c0cfb7184a1cfe7c1b9bb3eabe816168112da2cd",
+      "bytes": 15683,
+      "sha256": "63dee8ab0af3f57f6ee15bab3f622bb417dc589cc5ef5f7db74c1a3a9524ab34"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/OpenTypeLogicalScalars.swift",
+      "mode": "100644",
+      "gitBlob": "67c6a694037c77ac5dfd8daafb634b2a74d85ca8",
+      "bytes": 8832,
+      "sha256": "fdec07469085d36d0de67f193e7f16067c794c4469ad98e5462cab74e0863bc9"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/OpenTypeOperatorScopes.swift",
+      "mode": "100644",
+      "gitBlob": "b4f10e6fd46f289f2fb5b3042fce52b80a971eff",
+      "bytes": 1878,
+      "sha256": "548533fdcd383ecf0f880f7078b2ef6fa28b01181c4f86011deba0eb0ac83694"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/OpenTypeSemanticProjector.swift",
+      "mode": "100644",
+      "gitBlob": "ad799e44d50fe508c799b2e4d756dcb2dd47b275",
+      "bytes": 22396,
+      "sha256": "90e2ae296b6423f52bd5f069b8f16acc9cd4e53ff438c9b9ca2e4d8a8b1082dd"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/SharedOpenTypeTextProjector.swift",
+      "mode": "100644",
+      "gitBlob": "7a006bbd1a74c4114a92e6cef65f7f24404fd06f",
+      "bytes": 7926,
+      "sha256": "bf3dc4d1a6cb4a88ad3374d151fa46cd973ddb5eaaae264d02c9ebfdd7617756"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/TextOpenTypeProjector.swift",
+      "mode": "100644",
+      "gitBlob": "bf54cd3b3f603b35deec84762491f143308d4e65",
+      "bytes": 3470,
+      "sha256": "a3b65ce23617f16fc6244bf1c51a9c3efcfd761a8184a363c7b548f6faf12eb2"
+    },
+    {
+      "path": "Sources/RhoeMathNotation/TextOpenTypeStyledProjector.swift",
+      "mode": "100644",
+      "gitBlob": "f9acdf1e35927363408dc4ef8bb4cf13ca7ab373",
+      "bytes": 6532,
+      "sha256": "ab59869f4a9ffd22678185a25b8ba491884f54048f9c84c44ac9400ee852ea55"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/AuthoringParser.swift",
+      "mode": "100644",
+      "gitBlob": "4d2f8f1402943894073e30441fd09ba52ec9a10b",
+      "bytes": 6225,
+      "sha256": "8c203ad4114b2b37676de17b542529bc2d938e207328d6b289596b3496298b40"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/DelimiterParser.swift",
+      "mode": "100644",
+      "gitBlob": "e97218e220c71c0b78263a1fec0dffd410ca75b6",
+      "bytes": 3222,
+      "sha256": "4a5de64bc7ec3f3cc35bbcc049265c185c6571b7409d3f04682e50845a5db09f"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/EnvironmentParser.swift",
+      "mode": "100644",
+      "gitBlob": "673e903ff948045d017b6cec9752002a4a0c462f",
+      "bytes": 27762,
+      "sha256": "b7e98077b430206b967e505fd1575ad4190dfb15516d5c9d22cf1beaba9088f3"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/FeatureFractionParser.swift",
+      "mode": "100644",
+      "gitBlob": "d20ef88310856bee80fb736b82597279002fdc7a",
+      "bytes": 9500,
+      "sha256": "036170d653645809c742b7eb3f4ecf111fd9f32cfd89c2160095f00535bc102b"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/FeatureParser.swift",
+      "mode": "100644",
+      "gitBlob": "0a4b0d6bfbc74829333495c889b55cba54feb374",
+      "bytes": 3012,
+      "sha256": "829153355a5001bc7b9c0f2f6408c85b0a1d4e163171045c7a24dc19a0c34c09"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/FeatureSizeSyntax.swift",
+      "mode": "100644",
+      "gitBlob": "6017c83a1dcac2898c48d7baf590926f66d86588",
+      "bytes": 6181,
+      "sha256": "8920415758ddaafcc54936dfbd86f7b6d80777fd6966e89d45e5853c86cb8c31"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/GroupAtoms.swift",
+      "mode": "100644",
+      "gitBlob": "e6c623df137759495b428ddb34a870966ed97760",
+      "bytes": 10524,
+      "sha256": "c631bed0ad0ab0776485839d77d010a1cfbd2553c705cd631c65931de89b25a9"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/IgnoredDisplayBreakParser.swift",
+      "mode": "100644",
+      "gitBlob": "a308f64b209918964703f51e12c7dd36bd09dc75",
+      "bytes": 3017,
+      "sha256": "039f8d2e35c6d1b55c7e9ee31ee84afe1168b7268097a8db1ee9e3c9fb6bdfdc"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/KaTeX0191BuiltinMacros.swift",
+      "mode": "100644",
+      "gitBlob": "61c889c573315dbf972320950acea6ee4845c294",
+      "bytes": 7021,
+      "sha256": "2372c41147a1071c43a8b24e3403faaf5f8faf3d93ad22b125fd21868d5c70d0"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/KaTeX0191DefinedControls.swift",
+      "mode": "100644",
+      "gitBlob": "7a5a593657afe4a9dc99eaa88f75b42561eb94f3",
+      "bytes": 23138,
+      "sha256": "eef72969764918dd4af930f417f25c6624609f8cb243a493284d74a247779c99"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/KaTeX0191Dots.swift",
+      "mode": "100644",
+      "gitBlob": "2f61f52846e2c5edec3deeb4349aae1249308614",
+      "bytes": 3121,
+      "sha256": "d91230fdda13d98dd1b5303cc95dac4d5eb61cac238e2a9f71b21bea6da81355"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/MacroCompilation.swift",
+      "mode": "100644",
+      "gitBlob": "8500d3beb28213866029556ba4e891287075ea2a",
+      "bytes": 11958,
+      "sha256": "58a44dc14c2cc1bd80350853ac88c5de60683d5793b64201b2e80b0dedc64791"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/OperatorParser.swift",
+      "mode": "100644",
+      "gitBlob": "7fec11614f544266c78933e3d4095090cba9e039",
+      "bytes": 9026,
+      "sha256": "08c61b9383a7e246a4768c4d0778aeaf50ee04072849a6453192ea38df17686d"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseFeatureFrames.swift",
+      "mode": "100644",
+      "gitBlob": "3940242f6d610ad9b009b1a0af7392d527b6b367",
+      "bytes": 11059,
+      "sha256": "8840a1505b86c1802ec988a6f4ad3e73e3f886af66474c9a300813aac169822e"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseGroupFrames.swift",
+      "mode": "100644",
+      "gitBlob": "2901f84cd0ba72704666d26f895b74090748d694",
+      "bytes": 27198,
+      "sha256": "2f26ed2c58013d28e7d1be261847235bb73f9bb00e465a853cb89bd8399d5f55"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseMachine.swift",
+      "mode": "100644",
+      "gitBlob": "cbbc14d0e5f823f7da5009be74e3f4d6ebb40074",
+      "bytes": 16899,
+      "sha256": "62c0771ba68adaf99a2ccb0f5ae3c3b39a18798f19ea833184cd591f95c42d83"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseMacroFenceFrame.swift",
+      "mode": "100644",
+      "gitBlob": "f4e96745f12d1bb1a2466b63b4f7891a0d73d98c",
+      "bytes": 10086,
+      "sha256": "58a7a21fb363c6e0e6d505017f3c182b019ffcc74aa705b9969838b203bf7b0b"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseMacroMatrixFrame.swift",
+      "mode": "100644",
+      "gitBlob": "7531893b353ef503025a5f4784bb00f41b1c79cc",
+      "bytes": 11581,
+      "sha256": "59e36363c3688af3bd9f7d9aac096bfa5499f356c7a1d0a651e70f8b956be7a2"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseOperatorFrames.swift",
+      "mode": "100644",
+      "gitBlob": "6211aa3d1508b8e38c44a38b3666121986b940f9",
+      "bytes": 8409,
+      "sha256": "eba7f7d538f892dcdc43c527ef2d2f2eceaa2f9902456bf7b4293ce8b07d2c5e"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseRawDataFrame.swift",
+      "mode": "100644",
+      "gitBlob": "21ccc1d1c6df43ce7cee1301d770450fe9a53651",
+      "bytes": 5087,
+      "sha256": "9a74143c355ea4b51f4a6a1aa0c7a7ce965200260207306c10530d1297f83c4d"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseTableFrames.swift",
+      "mode": "100644",
+      "gitBlob": "a8d65e466b925c1199293c5be541421c5ca05a08",
+      "bytes": 5197,
+      "sha256": "4c647c9665ca6db100fd655b03bb3838b4e6ee67510188d5f5985b79fe3bac26"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParseTextFrame.swift",
+      "mode": "100644",
+      "gitBlob": "0d07149a7f314eedd9b986694b42b54a96e493f0",
+      "bytes": 15857,
+      "sha256": "7a7fa68c5abd214ce6b7a8dbed528f7c7564bf1aafa7498d5894a0ca6fb82a7c"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/ParserConstruction.swift",
+      "mode": "100644",
+      "gitBlob": "e847ad9cdfcd4a302a1257e476dc4ea88335ace4",
+      "bytes": 2649,
+      "sha256": "c9aa1dcb45d6527e920ad2ac1aea306e29abd518e3fc494011a18eac34879518"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/RawArgumentSyntax.swift",
+      "mode": "100644",
+      "gitBlob": "1f18d36c9d8cf69b35b61b8e3a0f29bba3ee5dbe",
+      "bytes": 7376,
+      "sha256": "8459abdd2ecbb9ac48e1186153dde00f6d4ed5d186217782f0141ee5f702b389"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/RawDataLexer.swift",
+      "mode": "100644",
+      "gitBlob": "9181779ad27cd5f84e263d103cf2da80727c435f",
+      "bytes": 1866,
+      "sha256": "d557f8fce1dbcf76053a6d5567a4374a3b4df2a7e602c80a2412abdc94a2aece"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TeXCompiler.swift",
+      "mode": "100644",
+      "gitBlob": "1314d6e3f728775a079000dba1a5f58799f1d12d",
+      "bytes": 86539,
+      "sha256": "dec4b56c988036cb900f7f6a954879fb4a2b0e7b48216b0f3b5175587428cbb6"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TeXLexer.swift",
+      "mode": "100644",
+      "gitBlob": "f6ad0ba1334b7904dc9cfd3dd23517012fd22892",
+      "bytes": 11162,
+      "sha256": "14fe4e10d13b2406b6e801a3a2f84b3f983298bd54eded40851500822ea095d8"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TeXParserTokenTape.swift",
+      "mode": "100644",
+      "gitBlob": "9eabfd627ed7f2b84e3f858e25d2f93b339cba19",
+      "bytes": 1547,
+      "sha256": "d638b733616c2ac304b932e402e5c7fbf9047f763917f28133d468a3e7be5845"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroArgumentScanner.swift",
+      "mode": "100644",
+      "gitBlob": "a166473d24db4d56087c7addb7d111af9d404369",
+      "bytes": 6542,
+      "sha256": "1ddc3db644f0c45cd55fafad32812e60693e108923e90452a4b6928d81d343f2"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroCommandScanner.swift",
+      "mode": "100644",
+      "gitBlob": "a3417f784b3d4566bc530732f0b3e3f608428663",
+      "bytes": 4192,
+      "sha256": "4bf0c7f2d1889b0018401cd12c5031bfea907f733ffca4c481deca199fc508d8"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroDefinitionScanner.swift",
+      "mode": "100644",
+      "gitBlob": "51402b19b98b9ef8af5b778bf31820ae639f0351",
+      "bytes": 5151,
+      "sha256": "2037e4f83972a55b7492f6c6535eb735acaac60a06f7dc17477c5d198f90c6a8"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroExpansion.swift",
+      "mode": "100644",
+      "gitBlob": "29d1ab6744cd94ca80d867cec1d29ff47a178aee",
+      "bytes": 7214,
+      "sha256": "852aeed43aaa34bb6277f7123814aa76fc3e10512ea1838c937116c493c4e97c"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroFrontendState.swift",
+      "mode": "100644",
+      "gitBlob": "2e6201cc15f4d8bcd96ae28713ab022228184b8a",
+      "bytes": 44556,
+      "sha256": "1bb38ac59f152b3d5abc959163beeea0ac865db738298bc47505cf16776feeff"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroNamespace.swift",
+      "mode": "100644",
+      "gitBlob": "95812cafa927228ab7264438f0fff40692cbab99",
+      "bytes": 3101,
+      "sha256": "e4ecc50dafb3e6fb705089f0fdffaa892cc94387a770b65fd1bfc12c305716a0"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroParserCursor.swift",
+      "mode": "100644",
+      "gitBlob": "0945aa6a311ca6836f13a680d5bf1f76d6208b78",
+      "bytes": 21117,
+      "sha256": "ec72f0449f6836210bd0e1b0a67bd260dc1582ac2b14c53508f0aa4c2120cf16"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/TextMacroTokenStream.swift",
+      "mode": "100644",
+      "gitBlob": "a5a24082d423ad45be47ced9b03a7a729a56ab94",
+      "bytes": 2176,
+      "sha256": "daf2aaa0208ae4575c2d890141b6888db7a69892cd9cbc06d7166023185c6347"
+    },
+    {
+      "path": "Sources/RhoeMathTeX/W24RelationsParser.swift",
+      "mode": "100644",
+      "gitBlob": "ac16aad6b7f45282df06a17c4d500879b273373e",
+      "bytes": 2648,
+      "sha256": "f06df887f217ab1bbdb250ced5462320eb2728cb2e58aa6283f6ea4e1a933e8b"
+    }
+  ]
+}

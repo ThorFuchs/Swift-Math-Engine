@@ -39,9 +39,12 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  export RHOE_B25_SEEDS="$PWD/Launch/W25/proposals/STRUCTURAL_SEEDS.json"
  export RHOE_B25_EVIDENCE_ROOT="$out/w25-output"
  stage test swift test --jobs 2
+ if [ "$RUNNER_OS" = macOS ]; then platform=macos; else platform=linux; fi
+ stage membership python3 Scripts/SM02.2/membership.py "$out" "$platform"
  rm Research/MathML/M12/Evidence/Local
  rmdir Research/MathML/M12/Evidence
  if [ "$RUNNER_OS" = macOS ]; then
+   stage donor-comparison bash Scripts/SM02.2/run_oracle.sh "$out"
    stage worker-debug python3 Scripts/SM02.2/worker_matrix.py --configuration debug --output "$out/workers/debug"
    stage worker-release-build swift build --configuration release --build-tests --jobs 2
    if [ "$(cat "$out/worker-release-build.exit")" = 0 ]; then

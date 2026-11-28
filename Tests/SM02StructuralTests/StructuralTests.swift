@@ -36,6 +36,6 @@ final class StructuralTests: XCTestCase {
         guard case .exported(let presentation) = try macroEngine.exportMacro(macro) else { return XCTFail("presentation rejected") }
         XCTAssertTrue(presentation.markup.contains(">x</mi>"))
         guard case .unsupported = try macroEngine.exportMacro(macro, target: .candidate2025) else { return XCTFail("Core incorrectly accepted macro") }
-        guard case .unsupported = try macroEngine.export(macro.notation, target: .presentationW23) else { return XCTFail("unauthenticated route accepted macro") }
+        XCTAssertThrowsError(try ValidatedNotationDocument(macro.inspection.draft))
     }
 }

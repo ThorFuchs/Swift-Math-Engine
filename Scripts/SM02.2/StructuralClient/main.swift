@@ -37,7 +37,12 @@ guard case .compiled(let macro) = try macroEngine.compileMacro(macroRequest) els
 guard case .exported(let presentation) = try macroEngine.exportMacro(macro) else { fatalError("presentation rejected") }
 require(presentation.markup.contains(">x</mi>"), "presentation text missing")
 guard case .unsupported = try macroEngine.exportMacro(macro, target: .candidate2025) else { fatalError("macro Core accepted") }
-guard case .unsupported = try macroEngine.export(macro.notation, target: .presentationW23) else { fatalError("unqualified route accepted") }
+do {
+    _ = try ValidatedNotationDocument(macro.inspection.draft)
+    fatalError("decoded macro inspection gained authority")
+} catch {
+    // The public validator must not turn unauthenticated inspection into authority.
+}
 let scoped = try MacroCompileRequest(compile: request(#"\newcommand{\f}{x}{\renewcommand{\f}{y}\f}\f"#), selection: .definitionsV1)
 guard case .compiled(let scopedResult) = try macroEngine.compileMacro(scoped) else { fatalError("scoped macro rejected") }
 let atoms = scopedResult.inspection.draft.nodes.compactMap { node -> String? in if case .atom(let text, _, _, _) = node.kind { return text }; return nil }
