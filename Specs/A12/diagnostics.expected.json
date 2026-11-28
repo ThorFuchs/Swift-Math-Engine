@@ -1,0 +1,246 @@
+{
+  "kind": "Independent bounded source diagnostic proposals; E/B adjudicate exact API names",
+  "records": [
+    {
+      "id": "N-missing-end",
+      "source": "\\begin{matrix}a&b",
+      "sourceSHA256": "a38949ff5b794ffe55266c0ce8300a873a75db2a44990447ee64d69725c80cc4",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Unclosed environment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-mismatched-end",
+      "source": "\\begin{matrix}a&b\\end{pmatrix}",
+      "sourceSHA256": "544c176f80b48f2e948f20c1b90de5e88e2e5ded18b6f0d6370c61fd4d1774c1",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Exact stack name mismatch",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-orphan-end",
+      "source": "\\end{matrix}",
+      "sourceSHA256": "f74fbfab2644f947576d8e8448a36a4354ab2aba18629fab6afc0aedfb949aa6",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "No matching begin",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-missing-name",
+      "source": "\\begin{}a\\end{}",
+      "sourceSHA256": "a2f29a467f6db9118c169fdbc73701d20d0abed8e6d8bfd2d2b8299f3dec0912",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Empty environment name",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-missing-preamble",
+      "source": "\\begin{array}a&b\\end{array}",
+      "sourceSHA256": "127365014848ea5f3be40cffc7a32ee1d0aa920515eae5fa0b486a3d50d72a8f",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Missing required bounded preamble; next token a is not l/c/r",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-bad-preamble",
+      "source": "\\begin{array}{q}a\\end{array}",
+      "sourceSHA256": "881dffa1ec48a55d052e1442ec12e52513b3a4c63b4ed0b3eb3b21b2c3a6c3b7",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "q is not a valid finite alignment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-bad-star-align",
+      "source": "\\begin{matrix*}[q]a\\end{matrix*}",
+      "sourceSHA256": "c73594b809f9974a2090252fcb5492b8d072d476377725539a239773f14fc57a",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "q is not a valid finite star alignment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-unterminated-star-option",
+      "source": "\\begin{matrix*}[la\\end{matrix*}",
+      "sourceSHA256": "d87ed56a74f6a562db9dbda45fb8c67f501299f0a828b5cdc742e53f5d310fff",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Unclosed option",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-orphan-ampersand",
+      "source": "a&b",
+      "sourceSHA256": "4e012385d7caf8417f8a9dcba73af72dbd063e3ce7cd766811e06680118c8782",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Separator outside any environment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-subarray-too-many-columns",
+      "source": "\\begin{subarray}{cc}a&b\\end{subarray}",
+      "sourceSHA256": "4f004f0e452ffca9267e3f66da293c9e8a2cbd09e3e9a03108069df30837d879",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Subarray grammar takes exactly one l/c alignment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-subarray-bad-align",
+      "source": "\\begin{subarray}{r}a\\end{subarray}",
+      "sourceSHA256": "4c52a4c74c4eb0e779a2dfc48f398ae3ceb2c614e87ef3d5aa511b25c1552d4b",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "r is not valid subarray alignment",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-subarray-excess-cell",
+      "source": "\\begin{subarray}{c}a&b\\end{subarray}",
+      "sourceSHA256": "42896d9d7c4cb23e19bf9d422b0f97dfdb10369cb51371bba2996f8b166bfbec",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Single-column subarray has excess explicit cell",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-alignedat-bad-count",
+      "source": "\\begin{alignedat}{x}a&=b\\end{alignedat}",
+      "sourceSHA256": "2f46d3729974a7effe73fc8bae2e4e7f4a89fc962bc5ce7f7fa8d9f053eb4671",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Pair count must be positive decimal integer",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-alignedat-excess-pairs",
+      "source": "\\begin{alignedat}{1}a&=b&c&=d\\end{alignedat}",
+      "sourceSHA256": "4787be565cc5066d38c42ffce76dbe0b1e9f783daf799a258ea730a82aea3a9b",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Rows exceed explicit pair capacity",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-nested-mismatch",
+      "source": "\\begin{matrix}a&\\begin{pmatrix}b\\end{bmatrix}\\end{matrix}",
+      "sourceSHA256": "bfc1545be157b85de9c318a7a912fe6f588b7a79998d49a78919e36d0578d870",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Inner end mismatch retains inner span",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-unclosed-group",
+      "source": "\\begin{matrix}{a&b\\end{matrix}",
+      "sourceSHA256": "b5cb36279f4022b370383121a98d883e33220c10eb68ec08914f5ae5c0b81adc",
+      "proposedDiagnostic": "invalidSyntax",
+      "stage": "source",
+      "reason": "Unclosed authored group, not a row split",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-vertical-rule",
+      "source": "\\begin{array}{c|c}a&b\\end{array}",
+      "sourceSHA256": "fb4fd00ae59d9179efbc0c2dffa46699b360ce8415814f8eb9685735da3db0ba",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Valid pinned rule outside bounded preamble",
+      "packetUpstreamExpectation": "accept",
+      "native": "notRun"
+    },
+    {
+      "id": "N-dashed-rule",
+      "source": "\\begin{array}{c:c}a&b\\end{array}",
+      "sourceSHA256": "f4fd2c8ab1a051badbe1b6b61f0cdba78327627af0ec43de0b7c5b97f9b644f7",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Valid pinned rule outside bounded preamble",
+      "packetUpstreamExpectation": "accept",
+      "native": "notRun"
+    },
+    {
+      "id": "N-horizontal-rule",
+      "source": "\\begin{array}{cc}a&b\\\\\\hline c&d\\end{array}",
+      "sourceSHA256": "c32554e59d0b4dd3152a725a04502936ccd7f3e226f5e5764cdb659ff5f267e5",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Valid pinned rule excluded",
+      "packetUpstreamExpectation": "accept",
+      "native": "notRun"
+    },
+    {
+      "id": "N-row-distance",
+      "source": "\\begin{matrix}a&b\\\\[2pt]c&d\\end{matrix}",
+      "sourceSHA256": "481486fdd7db64098bc593c93c00728c2edb342b670016854939ffffd7fb72f9",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Valid pinned row distance excluded",
+      "packetUpstreamExpectation": "accept",
+      "native": "notRun"
+    },
+    {
+      "id": "N-multicolumn",
+      "source": "\\begin{array}{cc}\\multicolumn{2}{c}{a}\\end{array}",
+      "sourceSHA256": "ff920f387f85b92bc2a6838b5145cae062c22bbdfd48394158cf4308ffed7c7e",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Known broader LaTeX feature excluded; pinned engine rejects too",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-paragraph-column",
+      "source": "\\begin{array}{p{2em}}a\\end{array}",
+      "sourceSHA256": "3a313df6cd762f49b68f6d13ed7b5b8424b2b1c5f93ad547a43db58c4d5a5de2",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Known broader LaTeX modifier excluded; pinned engine rejects too",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-tabularx",
+      "source": "\\begin{tabularx}{2em}{cc}a&b\\end{tabularx}",
+      "sourceSHA256": "ea22b70e100671538a8c9e1df20459a4ca01be3c5b1b89f0e7072ce08a023924",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Unsupported environment, not table primary",
+      "packetUpstreamExpectation": "reject",
+      "native": "notRun"
+    },
+    {
+      "id": "N-tag",
+      "source": "\\begin{equation}a=b\\tag{1}\\end{equation}",
+      "sourceSHA256": "7f34f741fa84975993762dd96755296ad997b0cf2e16a9b32e5e458b7bb8a5d6",
+      "proposedDiagnostic": "unsupportedFeature",
+      "stage": "source",
+      "reason": "Top-level equation/numbering outside embedded table scope",
+      "packetUpstreamExpectation": "displayOnly",
+      "native": "notRun"
+    }
+  ],
+  "resourceControls": "None of these 24 finite diagnostic vectors is a resource-exhaustion claim. Dimension/overflow boundaries require E/P exact limits."
+}

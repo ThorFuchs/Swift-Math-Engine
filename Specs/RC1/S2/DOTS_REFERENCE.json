@@ -1,0 +1,210 @@
+{
+  "kind": "RC1.KaTeXDots.Reference.v1",
+  "distributionSHA256": "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545",
+  "version": "0.19.1",
+  "node": "v26.5.0",
+  "options": {
+    "displayMode": false,
+    "strict": "error",
+    "trust": false,
+    "maxExpand": 1000
+  },
+  "scope": "Pinned reference parse only; no Rhoe execution or visual result.",
+  "cases": [
+    {
+      "id": "cdots-end",
+      "source": "\\cdots",
+      "command": "\\cdots",
+      "expandedNext": null,
+      "family": null,
+      "future": null,
+      "pieces": [
+        "centered"
+      ]
+    },
+    {
+      "id": "cdots-comma",
+      "source": "\\cdots,",
+      "command": "\\cdots",
+      "expandedNext": ",",
+      "family": null,
+      "future": ",",
+      "pieces": [
+        "centered",
+        "thinSpace"
+      ]
+    },
+    {
+      "id": "cdots-close",
+      "source": "\\cdots]",
+      "command": "\\cdots",
+      "expandedNext": "]",
+      "family": null,
+      "future": "]",
+      "pieces": [
+        "centered",
+        "thinSpace"
+      ]
+    },
+    {
+      "id": "dots-plus",
+      "source": "\\dots+",
+      "command": "\\dots",
+      "expandedNext": "+",
+      "family": "binary",
+      "future": "+",
+      "pieces": [
+        "centered"
+      ]
+    },
+    {
+      "id": "dots-relation",
+      "source": "\\dots=",
+      "command": "\\dots",
+      "expandedNext": "=",
+      "family": "relation",
+      "future": "=",
+      "pieces": [
+        "centered"
+      ]
+    },
+    {
+      "id": "dots-comma",
+      "source": "\\dots,",
+      "command": "\\dots",
+      "expandedNext": ",",
+      "family": "other",
+      "future": ",",
+      "pieces": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "dots-end",
+      "source": "\\dots",
+      "command": "\\dots",
+      "expandedNext": null,
+      "family": null,
+      "future": null,
+      "pieces": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "dots-letter",
+      "source": "\\dots x",
+      "command": "\\dots",
+      "expandedNext": "x",
+      "family": "other",
+      "future": "x",
+      "pieces": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "dots-integral",
+      "source": "\\dots\\int",
+      "command": "\\dots",
+      "expandedNext": "\\int",
+      "family": "other",
+      "future": "\\int",
+      "pieces": [
+        "negativeThinSpace",
+        "centered"
+      ]
+    },
+    {
+      "id": "dots-sum",
+      "source": "\\dots\\sum",
+      "command": "\\dots",
+      "expandedNext": "\\sum",
+      "family": "other",
+      "future": "\\sum",
+      "pieces": [
+        "centered"
+      ]
+    },
+    {
+      "id": "dotsc-comma",
+      "source": "\\dotsc,",
+      "command": "\\dotsc",
+      "expandedNext": ",",
+      "family": "other",
+      "future": ",",
+      "pieces": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "dotsc-period",
+      "source": "\\dotsc.",
+      "command": "\\dotsc",
+      "expandedNext": ".",
+      "family": "other",
+      "future": ".",
+      "pieces": [
+        "baseline",
+        "thinSpace"
+      ]
+    },
+    {
+      "id": "dotso-close",
+      "source": "\\dotso]",
+      "command": "\\dotso",
+      "expandedNext": "]",
+      "family": "other",
+      "future": "]",
+      "pieces": [
+        "baseline",
+        "thinSpace"
+      ]
+    },
+    {
+      "id": "dotsi-letter",
+      "source": "\\dotsi x",
+      "command": "\\dotsi",
+      "expandedNext": "x",
+      "family": "other",
+      "future": "x",
+      "pieces": [
+        "negativeThinSpace",
+        "centered"
+      ]
+    },
+    {
+      "id": "dotsb-close",
+      "source": "\\dotsb]",
+      "command": "\\dotsb",
+      "expandedNext": "]",
+      "family": "other",
+      "future": "]",
+      "pieces": [
+        "centered",
+        "thinSpace"
+      ]
+    },
+    {
+      "id": "dotsm-letter",
+      "source": "\\dotsm x",
+      "command": "\\dotsm",
+      "expandedNext": "x",
+      "family": "other",
+      "future": "x",
+      "pieces": [
+        "centered"
+      ]
+    },
+    {
+      "id": "dotsx-letter",
+      "source": "\\dotsx x",
+      "command": "\\dotsx",
+      "expandedNext": "x",
+      "family": "other",
+      "future": "x",
+      "pieces": [
+        "baseline",
+        "thinSpace"
+      ]
+    }
+  ]
+}

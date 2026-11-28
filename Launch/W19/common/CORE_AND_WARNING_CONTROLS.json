@@ -1,0 +1,693 @@
+{
+  "kind": "Proposed new controls; native/Core dispositions require actual released policy",
+  "cases": [
+    {
+      "id": "w19-unit-bp-1",
+      "source": "\\genfrac{(}{)}{1bp}{}{a}{b}",
+      "sourceUTF8SHA256": "694b03ac1777e8440dbd30ea05c9e1a5c528569107c67ca0dab8689bedb8ae31",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-bp-0",
+      "source": "\\genfrac{(}{)}{0bp}{}{a}{b}",
+      "sourceUTF8SHA256": "03eb14be43b055f7387f817f66960df16a4cfe471571cf83cb010771ebf0d41d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-bp-neg1",
+      "source": "\\genfrac{(}{)}{-1bp}{}{a}{b}",
+      "sourceUTF8SHA256": "08d5f54b36acdb2bd270b365fcc5dc63a4c2668fd25d825060d6e9b134d5e909",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-bp-0p5",
+      "source": "\\genfrac{(}{)}{0.5bp}{}{a}{b}",
+      "sourceUTF8SHA256": "55b70b47a6c65d5b2cd597418830bc0273887f8af51c81056f19b960231045ad",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-dd-1",
+      "source": "\\genfrac{(}{)}{1dd}{}{a}{b}",
+      "sourceUTF8SHA256": "d1716708cdbe7a4f2c3f7eb8d96ea5f7d4ec9297d9ff1bfa4a9c379b866c2407",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-dd-0",
+      "source": "\\genfrac{(}{)}{0dd}{}{a}{b}",
+      "sourceUTF8SHA256": "36b7d4e03c0556eefaa89305db1eb079efd6a3e802af876b94c1730f507b1231",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-dd-neg1",
+      "source": "\\genfrac{(}{)}{-1dd}{}{a}{b}",
+      "sourceUTF8SHA256": "1546655b8fb8ab07c8bba4b3ea7380ecddf51c5933f061c5ec21b6756b427dca",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-dd-0p5",
+      "source": "\\genfrac{(}{)}{0.5dd}{}{a}{b}",
+      "sourceUTF8SHA256": "99975844df9d5f65d60d1b863339e290c16cbda8cb52909f6c79b4d51af960d9",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-cc-1",
+      "source": "\\genfrac{(}{)}{1cc}{}{a}{b}",
+      "sourceUTF8SHA256": "db4c6ae40320c32f10c183d967f899167c290ea6c94667d271febfe93940e11c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-cc-0",
+      "source": "\\genfrac{(}{)}{0cc}{}{a}{b}",
+      "sourceUTF8SHA256": "8b16af0ecfaa1925c9f252d63132c9d656ef3914b39b2d7fd8779d0f497b6911",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-cc-neg1",
+      "source": "\\genfrac{(}{)}{-1cc}{}{a}{b}",
+      "sourceUTF8SHA256": "e048164b6e309be02ab69207dd44ef264991111615cd81af8f8881ffc522aeb2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-cc-0p5",
+      "source": "\\genfrac{(}{)}{0.5cc}{}{a}{b}",
+      "sourceUTF8SHA256": "0211af3153241efe1f56ee5e41a4b7515dc21ab7cbe46892d226c02ff4fb1c44",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nd-1",
+      "source": "\\genfrac{(}{)}{1nd}{}{a}{b}",
+      "sourceUTF8SHA256": "0552e011cef3d2781621679cd9ca1da926613c368231be077a77c63ba30c3321",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nd-0",
+      "source": "\\genfrac{(}{)}{0nd}{}{a}{b}",
+      "sourceUTF8SHA256": "26e082c203668a1e2a66eb948374ddfa8809762a3a12606c897bd44625c965ac",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nd-neg1",
+      "source": "\\genfrac{(}{)}{-1nd}{}{a}{b}",
+      "sourceUTF8SHA256": "bc947bfea4d1e4eac4c0e586d8902890af846b3bbd8fad7be65cccf926f90bf3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nd-0p5",
+      "source": "\\genfrac{(}{)}{0.5nd}{}{a}{b}",
+      "sourceUTF8SHA256": "be51f80fd2192c988902221feb814d404920a0e28ca620bab733526546eae106",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nc-1",
+      "source": "\\genfrac{(}{)}{1nc}{}{a}{b}",
+      "sourceUTF8SHA256": "d7a9f4b47a22d8149866967f5d11d3132a1e5951871b3aff8bf3b7089a8fe2aa",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nc-0",
+      "source": "\\genfrac{(}{)}{0nc}{}{a}{b}",
+      "sourceUTF8SHA256": "61fa5a20baebb550fd82b915cd5c34b6e3b8dae9296994f3a569c0765f878caf",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nc-neg1",
+      "source": "\\genfrac{(}{)}{-1nc}{}{a}{b}",
+      "sourceUTF8SHA256": "515e978173afa3201d06dbfcee243592879bbfdec8a8507110ee6af6b256c649",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-nc-0p5",
+      "source": "\\genfrac{(}{)}{0.5nc}{}{a}{b}",
+      "sourceUTF8SHA256": "07f48e8ac940fe739ae7777056c2cd16f55b5f461ad51bfa68b608c6579c6646",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-sp-1",
+      "source": "\\genfrac{(}{)}{1sp}{}{a}{b}",
+      "sourceUTF8SHA256": "9af859bace92dccf591a7eb28638827d1d1bce69417985484f21137c2f060aec",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-sp-0",
+      "source": "\\genfrac{(}{)}{0sp}{}{a}{b}",
+      "sourceUTF8SHA256": "01efa6a4e5ce5332d4fe827a60a288f758a6597c83479a37019cd19245acb238",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-sp-neg1",
+      "source": "\\genfrac{(}{)}{-1sp}{}{a}{b}",
+      "sourceUTF8SHA256": "4e1bcd7fbadfbb4aa2f3d0a40d43599b3bd6aa26bb4104865412239d920ae2ae",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-sp-0p5",
+      "source": "\\genfrac{(}{)}{0.5sp}{}{a}{b}",
+      "sourceUTF8SHA256": "0efd787ed92f0b0bb95f80504edabdabc50181620c36456fe77cd0a187d84cd9",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-mu-1",
+      "source": "\\genfrac{(}{)}{1mu}{}{a}{b}",
+      "sourceUTF8SHA256": "42fa23b31559fe6e5df21eee07612ca4a943e751f89538c4dd5a61ab775f827d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-mu-0",
+      "source": "\\genfrac{(}{)}{0mu}{}{a}{b}",
+      "sourceUTF8SHA256": "80a76e40d4e5a27a5383b300f62fbb4c958d10dee651d9ad0f711fc17b1459e8",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-mu-neg1",
+      "source": "\\genfrac{(}{)}{-1mu}{}{a}{b}",
+      "sourceUTF8SHA256": "b7a5c518bebb4b8b3ba63f3ed8324c608937b4436ac22ac2649c5f7c81777186",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-unit-mu-0p5",
+      "source": "\\genfrac{(}{)}{0.5mu}{}{a}{b}",
+      "sourceUTF8SHA256": "349b4864dbc6d38dc536f7d8f73d8291256a61cff3018cd70d131cb2e1da0ce1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "UnitPolicyControl",
+      "nativePolicy": "Explicit E/B/M decision; no blanket zero or negative capability inferred"
+    },
+    {
+      "id": "w19-equation-leading",
+      "source": "\\begin{equation*}\\\\a\\end{equation*}",
+      "sourceUTF8SHA256": "98a54dfc5de3da2672d288de0914e8c270a9387bc68c4d1794d1ec7b9539032d",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-trailing",
+      "source": "\\begin{equation*}a\\\\\\end{equation*}",
+      "sourceUTF8SHA256": "cfa0617a5474c83e68403f7ee367c77131ce3ecca8dd19c3607b1677078e2fba",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-leading-size",
+      "source": "\\begin{equation*}\\\\[1em]a\\end{equation*}",
+      "sourceUTF8SHA256": "33f9df5a997e7431aa3a266907d19f63f765051814457be6426584a7b498972a",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-trailing-size",
+      "source": "\\begin{equation*}a\\\\[1em]\\end{equation*}",
+      "sourceUTF8SHA256": "5be944647f3ca16e3a384bb1fa5074b12dd00af9863d7b58b7351d1350bb8014",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-middle",
+      "source": "\\begin{equation*}a\\\\b\\end{equation*}",
+      "sourceUTF8SHA256": "0366297c5cf5a087364cf8b1d414326821a99e51e8c408ea3aa6b92ba0188add",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-leading-zero",
+      "source": "\\begin{equation*}\\\\[0pt]a\\end{equation*}",
+      "sourceUTF8SHA256": "872e28f900a06a43a3381fce5da3d9027e77d66dc324a17397c99db1e6b6e560",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-leading-negative",
+      "source": "\\begin{equation*}\\\\[-1pt]a\\end{equation*}",
+      "sourceUTF8SHA256": "6fa9d27ed89732c7603cc6f907528faf019e49a6edcff42ddb2812e443e43783",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-equation-scoped-style",
+      "source": "\\begin{equation*}\\scriptstyle a\\\\b\\end{equation*}",
+      "sourceUTF8SHA256": "d839deb0a71423254f3a084c189fe5e18e0b8927a39ece6d2c177b2f39fa8f0c",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "EquationIgnoredBreak",
+      "nativePolicy": "New explicit strict-error/ignored-break source policy; original bytes/optional size provenance retained"
+    },
+    {
+      "id": "w19-negative-bad-unit",
+      "source": "\\genfrac{(}{)}{1zz}{}{a}{b}",
+      "sourceUTF8SHA256": "07ad5a520c4d905c357ffd62fc017c22dac41577a162cc5175fe9c59172d9425",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "SyntaxNegative"
+    },
+    {
+      "id": "w19-negative-bad-size",
+      "source": "\\begin{equation*}a\\\\[zz]\\end{equation*}",
+      "sourceUTF8SHA256": "ea14fdec9f0010ee69d968cac3301772b5a336bcfab1136089406af0e2aed9e5",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "SyntaxNegative"
+    },
+    {
+      "id": "w19-negative-unclosed",
+      "source": "\\begin{equation*}a\\\\[1pt]",
+      "sourceUTF8SHA256": "f7291d69e03acea0372fbec98f81b9867c7cb2afa9fff5f2fe2700ae0167b679",
+      "modes": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "SyntaxNegative"
+    }
+  ]
+}

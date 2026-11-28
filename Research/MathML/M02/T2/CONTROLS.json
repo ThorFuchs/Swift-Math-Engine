@@ -1,0 +1,1761 @@
+{
+  "status": "independent expected rules frozen before any T2 output; A review requested",
+  "contractRelease": "e91555b3ee6f1d536b418af35b57db473fcdb151",
+  "seedDefinitions": 52,
+  "additionalProbeDefinitions": 20,
+  "plannedPositiveSourceModeCalls": 144,
+  "controls": [
+    {
+      "id": "T2-matrixstar-l-width",
+      "sourceRef": "T2-matrixstar-l-width",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-matrixstar-l-tall",
+      "sourceRef": "T2-matrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-matrixstar-c-width",
+      "sourceRef": "T2-matrixstar-c-width",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-matrixstar-c-tall",
+      "sourceRef": "T2-matrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-matrixstar-r-width",
+      "sourceRef": "T2-matrixstar-r-width",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-matrixstar-r-tall",
+      "sourceRef": "T2-matrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-l-width",
+      "sourceRef": "T2-pmatrixstar-l-width",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-l-tall",
+      "sourceRef": "T2-pmatrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-c-width",
+      "sourceRef": "T2-pmatrixstar-c-width",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-c-tall",
+      "sourceRef": "T2-pmatrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-r-width",
+      "sourceRef": "T2-pmatrixstar-r-width",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-pmatrixstar-r-tall",
+      "sourceRef": "T2-pmatrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-l-width",
+      "sourceRef": "T2-bmatrixstar-l-width",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-l-tall",
+      "sourceRef": "T2-bmatrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-c-width",
+      "sourceRef": "T2-bmatrixstar-c-width",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-c-tall",
+      "sourceRef": "T2-bmatrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-r-width",
+      "sourceRef": "T2-bmatrixstar-r-width",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-bmatrixstar-r-tall",
+      "sourceRef": "T2-bmatrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-l-width",
+      "sourceRef": "T2-Bmatrixstar-l-width",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-l-tall",
+      "sourceRef": "T2-Bmatrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-c-width",
+      "sourceRef": "T2-Bmatrixstar-c-width",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-c-tall",
+      "sourceRef": "T2-Bmatrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-r-width",
+      "sourceRef": "T2-Bmatrixstar-r-width",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Bmatrixstar-r-tall",
+      "sourceRef": "T2-Bmatrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-l-width",
+      "sourceRef": "T2-vmatrixstar-l-width",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-l-tall",
+      "sourceRef": "T2-vmatrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-c-width",
+      "sourceRef": "T2-vmatrixstar-c-width",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-c-tall",
+      "sourceRef": "T2-vmatrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-r-width",
+      "sourceRef": "T2-vmatrixstar-r-width",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-vmatrixstar-r-tall",
+      "sourceRef": "T2-vmatrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-l-width",
+      "sourceRef": "T2-Vmatrixstar-l-width",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-l-tall",
+      "sourceRef": "T2-Vmatrixstar-l-tall",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-c-width",
+      "sourceRef": "T2-Vmatrixstar-c-width",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-c-tall",
+      "sourceRef": "T2-Vmatrixstar-c-tall",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-r-width",
+      "sourceRef": "T2-Vmatrixstar-r-width",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b+c"
+            ],
+            [
+              "d",
+              "e"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-Vmatrixstar-r-tall",
+      "sourceRef": "T2-Vmatrixstar-r-tall",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "ab",
+              "x2"
+            ],
+            [
+              "y1",
+              "z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "right"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-subarray-l-short",
+      "sourceRef": "T2-subarray-l-short",
+      "tables": [
+        {
+          "environment": "subarray",
+          "cells": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "alignments": [
+            "left"
+          ],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-subarray-l-long",
+      "sourceRef": "T2-subarray-l-long",
+      "tables": [
+        {
+          "environment": "subarray",
+          "cells": [
+            [
+              "a+b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "alignments": [
+            "left"
+          ],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-subarray-c-short",
+      "sourceRef": "T2-subarray-c-short",
+      "tables": [
+        {
+          "environment": "subarray",
+          "cells": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-subarray-c-long",
+      "sourceRef": "T2-subarray-c-long",
+      "tables": [
+        {
+          "environment": "subarray",
+          "cells": [
+            [
+              "a+b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-aligned-01",
+      "sourceRef": "T2-aligned-01",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a",
+              "=b"
+            ],
+            [
+              "c",
+              "=d"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-aligned-02",
+      "sourceRef": "T2-aligned-02",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a+b",
+              "=c+d"
+            ],
+            [
+              "e",
+              "=f"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-aligned-03",
+      "sourceRef": "T2-aligned-03",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "ab",
+              "=x"
+            ],
+            [
+              "y",
+              "=z"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-aligned-04",
+      "sourceRef": "T2-aligned-04",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "",
+              "=a"
+            ],
+            [
+              "b",
+              "=c"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-gathered-01",
+      "sourceRef": "T2-gathered-01",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              "a=b"
+            ],
+            [
+              "c=d"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-gathered-02",
+      "sourceRef": "T2-gathered-02",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              "a+b=c+d"
+            ],
+            [
+              "e=f"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-gathered-03",
+      "sourceRef": "T2-gathered-03",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              "ab=x"
+            ],
+            [
+              "y=z"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-gathered-04",
+      "sourceRef": "T2-gathered-04",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              "x2+y1"
+            ],
+            [
+              "z"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "T2-alignedat-01",
+      "sourceRef": "T2-alignedat-01",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "a",
+              "=b",
+              "c",
+              "=d"
+            ],
+            [
+              "e",
+              "=f",
+              "x",
+              "=y"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "T2-alignedat-02",
+      "sourceRef": "T2-alignedat-02",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "a+b",
+              "=c",
+              "d+e",
+              "=f"
+            ],
+            [
+              "x",
+              "=y",
+              "z",
+              "=a"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "T2-alignedat-03",
+      "sourceRef": "T2-alignedat-03",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "ab",
+              "=c",
+              "d",
+              "=e"
+            ],
+            [
+              "x",
+              "=y",
+              "z",
+              "=a"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "T2-alignedat-04",
+      "sourceRef": "T2-alignedat-04",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "",
+              "=a",
+              "b",
+              "=c"
+            ],
+            [
+              "d",
+              "=e",
+              "f",
+              "=x"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-matrix*",
+      "source": "\\begin{matrix*}a&b\\\\c&d\\end{matrix*}",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-pmatrix*",
+      "source": "\\begin{pmatrix*}a&b\\\\c&d\\end{pmatrix*}",
+      "tables": [
+        {
+          "environment": "pmatrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-bmatrix*",
+      "source": "\\begin{bmatrix*}a&b\\\\c&d\\end{bmatrix*}",
+      "tables": [
+        {
+          "environment": "bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-Bmatrix*",
+      "source": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}",
+      "tables": [
+        {
+          "environment": "Bmatrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-vmatrix*",
+      "source": "\\begin{vmatrix*}a&b\\\\c&d\\end{vmatrix*}",
+      "tables": [
+        {
+          "environment": "vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-default-Vmatrix*",
+      "source": "\\begin{Vmatrix*}a&b\\\\c&d\\end{Vmatrix*}",
+      "tables": [
+        {
+          "environment": "Vmatrix*",
+          "cells": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "alignments": [
+            "center",
+            "center"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-empty-aligned",
+      "source": "\\begin{aligned}\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              ""
+            ]
+          ],
+          "alignments": [
+            "right"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-trailing-aligned",
+      "source": "\\begin{aligned}a&=b\\\\\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a",
+              "=b"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-empty-gathered",
+      "source": "\\begin{gathered}\\end{gathered}",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              ""
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-trailing-gathered",
+      "source": "\\begin{gathered}a=b\\\\\\end{gathered}",
+      "tables": [
+        {
+          "environment": "gathered",
+          "cells": [
+            [
+              "a=b"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-empty-alignedat",
+      "source": "\\begin{alignedat}{2}\\end{alignedat}",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              ""
+            ]
+          ],
+          "alignments": [
+            "right"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-trailing-alignedat",
+      "source": "\\begin{alignedat}{2}a&=b\\\\\\end{alignedat}",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "a",
+              "=b"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-empty-subarray",
+      "source": "\\begin{subarray}{c}\\end{subarray}",
+      "tables": [
+        {
+          "environment": "subarray",
+          "cells": [],
+          "alignments": [],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-empty-matrixstar",
+      "source": "\\begin{matrix*}\\end{matrix*}",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [],
+          "alignments": [],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-binary-aligned",
+      "source": "\\begin{aligned}a&+b\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a",
+              "+b"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ],
+      "prefixAnchors": [
+        17
+      ]
+    },
+    {
+      "id": "probe:t2-binary-alignedat",
+      "source": "\\begin{alignedat}{2}a&+b&c&+d\\end{alignedat}",
+      "tables": [
+        {
+          "environment": "alignedat",
+          "cells": [
+            [
+              "a",
+              "+b",
+              "c",
+              "+d"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left",
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": 2
+        }
+      ],
+      "prefixAnchors": [
+        22,
+        27
+      ]
+    },
+    {
+      "id": "probe:t2-ragged-aligned",
+      "source": "\\begin{aligned}a\\\\b&+c\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a",
+              ""
+            ],
+            [
+              "b",
+              "+c"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ],
+      "paddingCount": 1
+    },
+    {
+      "id": "probe:t2-nested",
+      "source": "\\begin{aligned}\\begin{subarray}{c}a\\\\b\\end{subarray}&=c\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "ab",
+              "=c"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        },
+        {
+          "environment": "subarray",
+          "cells": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "alignments": [
+            "center"
+          ],
+          "style": "script",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-font-reset",
+      "source": "\\mathbf{\\begin{matrix*}[l]a&\\mathbf{b}\\end{matrix*}z}",
+      "tables": [
+        {
+          "environment": "matrix*",
+          "cells": [
+            [
+              "a",
+              "\ud835\udc1b"
+            ]
+          ],
+          "alignments": [
+            "left",
+            "left"
+          ],
+          "style": "text",
+          "alignmentPairs": null
+        }
+      ]
+    },
+    {
+      "id": "probe:t2-cell-style",
+      "source": "\\begin{aligned}\\scriptstyle a&+b\\end{aligned}",
+      "tables": [
+        {
+          "environment": "aligned",
+          "cells": [
+            [
+              "a",
+              "+b"
+            ]
+          ],
+          "alignments": [
+            "right",
+            "left"
+          ],
+          "style": "display",
+          "alignmentPairs": null
+        }
+      ]
+    }
+  ]
+}

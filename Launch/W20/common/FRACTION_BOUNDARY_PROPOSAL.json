@@ -1,0 +1,1212 @@
+{
+  "kind": "W20 source proposals, not repaired output or admitted native policy",
+  "cases": [
+    {
+      "id": "w20-f-empty-displaystyle",
+      "source": "\\displaystyle \\frac{}{}",
+      "sourceUTF8SHA256": "a4a023c9e62b81622981220c6004bac617f213db928eaf7e530ed67deb0d289a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "Zero-content ordinary fraction; preserve compatibility logical extents, omit zero-area rule only.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-empty-textstyle",
+      "source": "\\textstyle \\frac{}{}",
+      "sourceUTF8SHA256": "028c73eab4403b25d24612b6a172f8374e109016d851e98fdf4ffa209069a5de",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "Zero-content ordinary fraction; preserve compatibility logical extents, omit zero-area rule only.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-empty-scriptstyle",
+      "source": "\\scriptstyle \\frac{}{}",
+      "sourceUTF8SHA256": "fc2d5f0e2e0ca59d5bb0f881bf7a4c9e77c8d65745dbcbf388d2bd9739306969",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "Zero-content ordinary fraction; preserve compatibility logical extents, omit zero-area rule only.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-empty-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{}{}",
+      "sourceUTF8SHA256": "7509d1ac650bc03c922dbece9fa40fcb5047bf0f7736d64bd597cc35a59ccc14",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "Zero-content ordinary fraction; preserve compatibility logical extents, omit zero-area rule only.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-numerator-empty-displaystyle",
+      "source": "\\displaystyle \\frac{}{a}",
+      "sourceUTF8SHA256": "676be583154cd7811d31d2c1ed92384fda17948446206247276d7eb4cda2c508",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from denominator requires a bar.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-numerator-empty-textstyle",
+      "source": "\\textstyle \\frac{}{a}",
+      "sourceUTF8SHA256": "a40b252b1164065bc1653fa95ecaa9e3f831603bd52ac409181003a86eba61ad",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from denominator requires a bar.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-numerator-empty-scriptstyle",
+      "source": "\\scriptstyle \\frac{}{a}",
+      "sourceUTF8SHA256": "10ca947b1071947670f66048ee002a71a1cbf830ae6e84c09c10e6802d80d913",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from denominator requires a bar.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-numerator-empty-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{}{a}",
+      "sourceUTF8SHA256": "10c2b68bdcdfed0e88463c51c55cbecc1dfe0e994c266f3156dc5af3f67a94a2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from denominator requires a bar.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-denominator-empty-displaystyle",
+      "source": "\\displaystyle \\frac{a}{}",
+      "sourceUTF8SHA256": "385a94e63ee123746d5136be1abd2a935c90e3a0ae1a1a16c773deffe7317c8b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from numerator requires a bar.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-denominator-empty-textstyle",
+      "source": "\\textstyle \\frac{a}{}",
+      "sourceUTF8SHA256": "ff5f82b009d20d84228461febaa7c4bd1de7bd962cb8e5c9665e3bfa8c132459",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from numerator requires a bar.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-denominator-empty-scriptstyle",
+      "source": "\\scriptstyle \\frac{a}{}",
+      "sourceUTF8SHA256": "826342203620911d87c91a3c596db5031ec6c7a0e95ee3835504644cb3eb8ba7",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from numerator requires a bar.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-denominator-empty-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{a}{}",
+      "sourceUTF8SHA256": "afca663c864250eedb443334c6e5187951c3d51f4bbb1a02f3395521d1e9ce18",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive width from numerator requires a bar.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-positive-displaystyle",
+      "source": "\\displaystyle \\frac{a}{b}",
+      "sourceUTF8SHA256": "26d23e38c650a7f173b32a671142e4dd37ac11ddb32d06bf5d6dc3990ad0884b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Existing ordinary positive control.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-positive-textstyle",
+      "source": "\\textstyle \\frac{a}{b}",
+      "sourceUTF8SHA256": "8827d30b040e64273effffe0626629c2902f9a4f725d6fbb2664205e93e10803",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Existing ordinary positive control.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-positive-scriptstyle",
+      "source": "\\scriptstyle \\frac{a}{b}",
+      "sourceUTF8SHA256": "f3c3a936d256c6098f14d69db5167f1b5e3fff20b8fb5c43d7ebb7ab75fa3a8c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Existing ordinary positive control.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-positive-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{a}{b}",
+      "sourceUTF8SHA256": "bb7604cf0f6bdc568ba5dfc4dc69023fb5a6dc7c9afd08e1ac42683b0489eeea",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Existing ordinary positive control.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-displaystyle",
+      "source": "\\displaystyle \\frac{\\frac{}{}}{\\frac{}{}}",
+      "sourceUTF8SHA256": "c906b258875fd0a24164ba7a018559f133b1d099e3c1fff0b3a04461161010cb",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "All actual content widths zero, nested logical heights preserved.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-nested-empty-textstyle",
+      "source": "\\textstyle \\frac{\\frac{}{}}{\\frac{}{}}",
+      "sourceUTF8SHA256": "114b74119a0bf78feb7d7a8fdc6135507d00c72831398583620e8acb6a2925b2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "All actual content widths zero, nested logical heights preserved.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-scriptstyle",
+      "source": "\\scriptstyle \\frac{\\frac{}{}}{\\frac{}{}}",
+      "sourceUTF8SHA256": "bc39323503e6d30ce2fc48e16ba7b42324d9db63411d749021ab3bd74be98b7c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "All actual content widths zero, nested logical heights preserved.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{\\frac{}{}}{\\frac{}{}}",
+      "sourceUTF8SHA256": "dfcea75dabdc6e7d537bdef7367306241a425f5f13829b91a3a3d2792df6905c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "genuineBlank",
+      "semanticRequirement": "All actual content widths zero, nested logical heights preserved.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-over-positive-displaystyle",
+      "source": "\\displaystyle \\frac{\\frac{}{}}{a}",
+      "sourceUTF8SHA256": "d1ce506879398fd703d30d1a68e4d5c8395fd7dbe1dbd1939429e34d1ad666f9",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-nested-empty-over-positive-textstyle",
+      "source": "\\textstyle \\frac{\\frac{}{}}{a}",
+      "sourceUTF8SHA256": "5f6a73552c3cfedc2f527019962e1dc806b1fe9da28488ff6ef2e69c59f84cbb",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-over-positive-scriptstyle",
+      "source": "\\scriptstyle \\frac{\\frac{}{}}{a}",
+      "sourceUTF8SHA256": "746bf1323b4fcaab55efe10dae9e6ab3e4015f5f4c6cd4eb0fbb15f694997353",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-nested-empty-over-positive-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{\\frac{}{}}{a}",
+      "sourceUTF8SHA256": "3990762d73c2116943e3fdde2e4596e3613df94da64fa3163002162cb374e8fc",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-positive-over-nested-empty-displaystyle",
+      "source": "\\displaystyle \\frac{a}{\\frac{}{}}",
+      "sourceUTF8SHA256": "94bf60c811cfef226c9f401cb7712c546dcca656b5cce3200fc2b654742c45ba",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-positive-over-nested-empty-textstyle",
+      "source": "\\textstyle \\frac{a}{\\frac{}{}}",
+      "sourceUTF8SHA256": "3ac2c0d5a3030bf10b3ef862b74938d53f120dc90e35769e65b5b1ad9a4ad086",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-positive-over-nested-empty-scriptstyle",
+      "source": "\\scriptstyle \\frac{a}{\\frac{}{}}",
+      "sourceUTF8SHA256": "50323741763dddfa6e14d104f841d169e9e80e3a87538d0ce9bd86c43745c144",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-positive-over-nested-empty-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{a}{\\frac{}{}}",
+      "sourceUTF8SHA256": "9f392cba576881fb52a2d50f7db3aa4416fc648294df9aa00b1c9284dcdc044f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Inner rule omitted; outer rule required.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-nested-positive-displaystyle",
+      "source": "\\displaystyle \\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+      "sourceUTF8SHA256": "c245b6c69989de4a93a2306c13d43c97ca1f156bafa781646b03520f4ee891c6",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive nested rules/positions conserved.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-nested-positive-textstyle",
+      "source": "\\textstyle \\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+      "sourceUTF8SHA256": "b90f70466eca6d5c2dd68b48446be4d70dea09ec6e1e0f24e3285ff452f1e2ce",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive nested rules/positions conserved.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-nested-positive-scriptstyle",
+      "source": "\\scriptstyle \\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+      "sourceUTF8SHA256": "4015818fa4f2262e4f2fba605b0fc7f348265dfc8ac76857b1e4d8321792fa07",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive nested rules/positions conserved.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-nested-positive-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+      "sourceUTF8SHA256": "7a3332739acce658994554e7e0538f3f34cf41caf969b5e23c4f6a47a0ab0600",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRule",
+      "semanticRequirement": "Positive nested rules/positions conserved.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-null-numerator-displaystyle",
+      "source": "\\displaystyle \\frac{\\left.\\right.}{}",
+      "sourceUTF8SHA256": "7a1871d2021a463b7050a0c1d170d9e412cacf4495ed545036257d01644882a5",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Null-fence child carries positive logical advance; no visible child glyph is not blank.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-null-numerator-textstyle",
+      "source": "\\textstyle \\frac{\\left.\\right.}{}",
+      "sourceUTF8SHA256": "46bc22a17ced35f04f35537adb640a7dbf9a2fc63d64c220824c269b7f22b7f9",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Null-fence child carries positive logical advance; no visible child glyph is not blank.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-null-numerator-scriptstyle",
+      "source": "\\scriptstyle \\frac{\\left.\\right.}{}",
+      "sourceUTF8SHA256": "a504a992243b0346f434046218d661384ec822016dd43e9ba17c997ad00eacd2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Null-fence child carries positive logical advance; no visible child glyph is not blank.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-null-numerator-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{\\left.\\right.}{}",
+      "sourceUTF8SHA256": "4b3494a93b5714f10d793569c38815b18eddadcf062d5dd3a32d6ce7a690a197",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Null-fence child carries positive logical advance; no visible child glyph is not blank.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-null-denominator-displaystyle",
+      "source": "\\displaystyle \\frac{}{\\left.\\right.}",
+      "sourceUTF8SHA256": "44e535df1e88052bd8a7b574d3735c752da9a646b5740e27dd6abc081cab024b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Positive denominator null-space advance requires bar.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-null-denominator-textstyle",
+      "source": "\\textstyle \\frac{}{\\left.\\right.}",
+      "sourceUTF8SHA256": "719c8a40e9e8ce06804d3e70f689cfd5fbfb31083c27db40f8e7062d672af043",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Positive denominator null-space advance requires bar.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-null-denominator-scriptstyle",
+      "source": "\\scriptstyle \\frac{}{\\left.\\right.}",
+      "sourceUTF8SHA256": "c4c04613dc40bcaa7e8b59a60868272db9c1f25c5c9338d24e4c459badab143e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Positive denominator null-space advance requires bar.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-null-denominator-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{}{\\left.\\right.}",
+      "sourceUTF8SHA256": "50f300b357ad7c7f519e4b265d2d4b664e69f85e23dc14f6c0432ae74b73c4ae",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Positive denominator null-space advance requires bar.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-null-both-displaystyle",
+      "source": "\\displaystyle \\frac{\\left.\\right.}{\\left.\\right.}",
+      "sourceUTF8SHA256": "9ef67327c8a1200a18f84d639c94e228da1002c154f63a7e10f4aa01868e15d1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Both child inks empty but width positive.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-null-both-textstyle",
+      "source": "\\textstyle \\frac{\\left.\\right.}{\\left.\\right.}",
+      "sourceUTF8SHA256": "066182e2c7475ffaa9b206daedd4fe1acb65e3ef6c9ce7e13beb6c757c377651",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Both child inks empty but width positive.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-null-both-scriptstyle",
+      "source": "\\scriptstyle \\frac{\\left.\\right.}{\\left.\\right.}",
+      "sourceUTF8SHA256": "ea0f34c54b5c9022a3fab31269a348d37feee8319585e28f7d33fcf29eba3556",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Both child inks empty but width positive.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-null-both-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\frac{\\left.\\right.}{\\left.\\right.}",
+      "sourceUTF8SHA256": "6e19d6d30af984362ad143990a19780da9ec2ec205100551b34410a4dedd61ab",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Both child inks empty but width positive.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-nested-null-counterexample-displaystyle",
+      "source": "\\displaystyle \\left.\\frac{\\left.\\right.}{}\\right.",
+      "sourceUTF8SHA256": "42cf93e2125e0399e8e06f3074ec6c78c4dd0e03890006aaaec39dbb91bfdf64",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Retained lost-rule counterexample; never authenticated as blank.",
+      "style": "displaystyle"
+    },
+    {
+      "id": "w20-f-nested-null-counterexample-textstyle",
+      "source": "\\textstyle \\left.\\frac{\\left.\\right.}{}\\right.",
+      "sourceUTF8SHA256": "88bac777a0b4e1106b95ba4b2c01af6c3899b2cb1f608a5847766e8a9c0d1d78",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Retained lost-rule counterexample; never authenticated as blank.",
+      "style": "textstyle"
+    },
+    {
+      "id": "w20-f-nested-null-counterexample-scriptstyle",
+      "source": "\\scriptstyle \\left.\\frac{\\left.\\right.}{}\\right.",
+      "sourceUTF8SHA256": "6d6fd1ea74783a8a3f4f5f0b7444e616785f4c7d6126f9e98ba991cb2fc55bc6",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Retained lost-rule counterexample; never authenticated as blank.",
+      "style": "scriptstyle"
+    },
+    {
+      "id": "w20-f-nested-null-counterexample-scriptscriptstyle",
+      "source": "\\scriptscriptstyle \\left.\\frac{\\left.\\right.}{}\\right.",
+      "sourceUTF8SHA256": "3c95b98cee0180683def6167816cedc90ff215bfa7262fc677d797eb6a5a9b98",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionBoundary",
+      "paintRequirement": "positiveRuleZeroChildInk",
+      "semanticRequirement": "Retained lost-rule counterexample; never authenticated as blank.",
+      "style": "scriptscriptstyle"
+    },
+    {
+      "id": "w20-f-canonical",
+      "source": "\\frac{}{}",
+      "sourceUTF8SHA256": "1543d8f9fd411efeb33235239201ccd9b17bb437324bcaae5ba90d262b7484b1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "genuineBlank",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-script-empty",
+      "source": "{\\frac{}{}}_i^A",
+      "sourceUTF8SHA256": "5c1af3ff625a79d2f3d46b5f0b0295efecc86b730ce0071601865e19c66b20ca",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "scriptPaint",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-script-positive",
+      "source": "{\\frac{a}{b}}_i^A",
+      "sourceUTF8SHA256": "85c655e3496a9cf9f5414b6590c5dedd0230849f8bb60292462f08846f2cd677",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "positiveRule",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-empty-in-script",
+      "source": "x^{\\frac{}{}}",
+      "sourceUTF8SHA256": "14a5804c3037cf91a1ac405cc389b4663fdd68d7e99d9f1cf8df66254700956c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "positiveBaseGlyphWithEmptyScript",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-empty-sibling-row",
+      "source": "\\frac{}{}+x",
+      "sourceUTF8SHA256": "1ce77187db146051ce3d366b67e998218182c5bf65570fdcd7037a66c0dd8896",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "positiveGlyph",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-positive-generalized-control",
+      "source": "\\genfrac{(}{)}{1pt}{}{a}{b}",
+      "sourceUTF8SHA256": "cc180781a249108abfb78d00fd20a01f639753c4c20d9f2e9c25186e2dd97d55",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "existingPolicy",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-intentional-no-rule-control",
+      "source": "\\genfrac{(}{)}{0pt}{}{a}{b}",
+      "sourceUTF8SHA256": "7e63960ccf2e303d6b760402cd7ab049a212dec19c39f7231139358d2ee87092",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "FractionStructuralControl",
+      "paintRequirement": "existingPolicy",
+      "scope": "Existing admitted source only; no new generalized/no-bar family activated."
+    },
+    {
+      "id": "w20-f-negative-missing-close",
+      "source": "\\frac{a}{b",
+      "sourceUTF8SHA256": "db2bc5635e8d3707a8dfae1421c98b8a830e72a4c1dff4d6501e909a0d6d3f72",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "MalformedSource",
+      "paintRequirement": "mustNotRender"
+    },
+    {
+      "id": "w20-f-negative-missing-input-close",
+      "source": "\\frac{a",
+      "sourceUTF8SHA256": "1fd2288658f616ec6b0c5b11333c67d17517a348625d95cf2e13d78669a13230",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "MalformedSource",
+      "paintRequirement": "mustNotRender"
+    },
+    {
+      "id": "w20-f-negative-unclosed-null",
+      "source": "\\left.",
+      "sourceUTF8SHA256": "e7034697b74fd7ca76e0a52e54b8889bc69c65b86c7bdea7ec41ad1f335a4db2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "candidateNativeSelection": null,
+      "actualW20Source": null,
+      "actualW20Native": null,
+      "family": "MalformedSource",
+      "paintRequirement": "mustNotRender"
+    }
+  ],
+  "newNativeExecuted": 0,
+  "warning": "Paint requirements are semantic/invariant acceptance goals. Numeric compatibility expectations must be independently frozen before candidate output review; O2 is not the oracle."
+}

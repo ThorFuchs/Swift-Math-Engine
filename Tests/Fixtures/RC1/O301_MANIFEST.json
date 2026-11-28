@@ -1,0 +1,22 @@
+{
+  "index": {
+    "bytes": 482,
+    "derivedFromOriginalSHA256": "1cc7d74d76cd802145c99c160e115e31fd62f2dc3478f9ccbb169f66f3982169",
+    "path": "O301_INDEX.json",
+    "restorePath": "Evidence/Archive/INDEX.json",
+    "scope": "one exact unchanged original record; not the complete original index",
+    "sha256": "140b864d7822afa0ecc4310fed6d90b56367a90e5837e3b919edaa22090dbaf2"
+  },
+  "kind": "RC1.S0.O301PortableOriginal.v1",
+  "payload": {
+    "compressedBytes": 315443,
+    "compressedSHA256": "d0687b4ed338bd82c7f45bbd0a0104125cfaef6e41115112fa9d80c49888c610",
+    "historicalGitBlob": "f3bac1b1760bd72aa62d8bce465f115ee3940cbc",
+    "historicalRef": "f4a5bf5e4c86c0874245310b29f3c0e3e3b8e7d0",
+    "path": "E19-O301.jsonl.gz",
+    "restorePath": "Evidence/Admission/E19/O301/sources.jsonl",
+    "uncompressedBytes": 7418322,
+    "uncompressedSHA256": "4136bd6d7cf5259cbf80e9c90c564e1313a8eb08e6c80fc57809fd3ae4c32b88"
+  },
+  "scope": "Exact historic E19 O301 regression corpus; index is a derived one-record fixture preserving the original record. All other historical inputs remain unavailable unless separately restored. No engine execution."
+}

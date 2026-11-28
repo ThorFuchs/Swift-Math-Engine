@@ -1,0 +1,1011 @@
+{
+  "kind": "Proposed original-source cases; reference success is not O3 source/projection/native admission",
+  "cases": [
+    {
+      "id": "w19-o3-paren-short",
+      "source": "\\left( x\\right)",
+      "sourceUTF8SHA256": "c094d84b44f6b7d4c198c1e3b5553e397d0fd81d03fb6e1ef92670f0f7df9013",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-paren",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-paren-fraction",
+      "source": "\\left( \\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "dfa4364195875f2921acbd229f63b45b485c14d6d877d99f527e79e55d7d11c8",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-paren",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-paren-tall",
+      "source": "\\left( \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right)",
+      "sourceUTF8SHA256": "2c3260a354120e35e9760f404f96415af9bb2d57fcbe43e1b285354d6681ecf0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-paren",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-paren-empty",
+      "source": "\\left( \\right)",
+      "sourceUTF8SHA256": "fe2781b43243a5cb956d1615f936c6f8b5228fc6772672e22bbab5ef9864334c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-paren",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-square-short",
+      "source": "\\left[ x\\right]",
+      "sourceUTF8SHA256": "005067b67ca07b5ea25622faa53142ff86f53e837a7a913419217c6356f20aa0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-square",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-square-fraction",
+      "source": "\\left[ \\frac{a}{b}\\right]",
+      "sourceUTF8SHA256": "0bb6a325d33258c2099863543185a53c101e0f9030c664a96a1c6742bdf6a558",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-square",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-square-tall",
+      "source": "\\left[ \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right]",
+      "sourceUTF8SHA256": "bf8146f228a50d7a582c1858e106ea94d1535efaad92758d272ab2cac0286e6c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-square",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-square-empty",
+      "source": "\\left[ \\right]",
+      "sourceUTF8SHA256": "2fa051985078a33cee87e56c60eb83ed8a565c9d2d554e8ebd14ccccf0f8f009",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-square",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-brace-short",
+      "source": "\\left\\{ x\\right\\}",
+      "sourceUTF8SHA256": "03d12f9978d89c6915c67d5e78be004cca9970f7b50ec2bb3590f1a8ddf05242",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-brace",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-brace-fraction",
+      "source": "\\left\\{ \\frac{a}{b}\\right\\}",
+      "sourceUTF8SHA256": "9c0639b80e4363e0f18cda8dbdfc94f470597ce384060bc363df1ec1166d10b4",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-brace",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-brace-tall",
+      "source": "\\left\\{ \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\}",
+      "sourceUTF8SHA256": "2578348ba3d9bb2c94e9af668e4503838c9e3ac62c5faeec28b8fe230729535d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-brace",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-brace-empty",
+      "source": "\\left\\{ \\right\\}",
+      "sourceUTF8SHA256": "47fbff68a44c5019d0d15d0a70240c7ee94af9e13dfa5abb12d50edd94233c65",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-brace",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-angle-short",
+      "source": "\\left\\langle x\\right\\rangle",
+      "sourceUTF8SHA256": "3d46bdf895cfdbf0d892a3d2116142351abff8f04701dda32ac26f72827bd097",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-angle",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-angle-fraction",
+      "source": "\\left\\langle \\frac{a}{b}\\right\\rangle",
+      "sourceUTF8SHA256": "ab0e20c73b33dd91b8bafc461756dffe181c99469fa6fe6889712f20dc66002d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-angle",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-angle-tall",
+      "source": "\\left\\langle \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\rangle",
+      "sourceUTF8SHA256": "b0c6ca3e8ff54e3bb838535406866cb7f503d7031e4383d16fdcd337f7a4a964",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-angle",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-angle-empty",
+      "source": "\\left\\langle \\right\\rangle",
+      "sourceUTF8SHA256": "56e428e47445c4b48fc6301c4c2937b4a950e3d82aadfc7b6e4fc68c436e7da7",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-angle",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-bar-short",
+      "source": "\\left| x\\right|",
+      "sourceUTF8SHA256": "203183970c75b0608abc889c4b8162c5c4ddd5065f8e801c7061d6b2fe960d4f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-bar",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-bar-fraction",
+      "source": "\\left| \\frac{a}{b}\\right|",
+      "sourceUTF8SHA256": "994bb83dee50a887defbd778d3180a1aaa85ff6100a1ecfd22eedbc1efa8acb1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-bar",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-bar-tall",
+      "source": "\\left| \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right|",
+      "sourceUTF8SHA256": "8812d04597c8dc7cc08868abec0d19c47a43a348a99a0fbbc40ad291238ebfd1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-bar",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-bar-empty",
+      "source": "\\left| \\right|",
+      "sourceUTF8SHA256": "f619b63171ba994007df36f203d89cb29b72d918ca4b13a46ba0959c681ff133",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-bar",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-norm-short",
+      "source": "\\left\\lVert x\\right\\rVert",
+      "sourceUTF8SHA256": "7ae3a27d7fc0a9406d1235d3d5481322f24138027bec29e7109631c5ea424f28",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-norm",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-norm-fraction",
+      "source": "\\left\\lVert \\frac{a}{b}\\right\\rVert",
+      "sourceUTF8SHA256": "d5cf87fb530737e55e5b11e4744a7dded0b75ffde01edcf67bacd0a9206ec0be",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-norm",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-norm-tall",
+      "source": "\\left\\lVert \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\rVert",
+      "sourceUTF8SHA256": "2c9c4be5187e6daca1b48eaa61d350ab3e58e094575f305cf5ed257369880f14",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-norm",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-norm-empty",
+      "source": "\\left\\lVert \\right\\rVert",
+      "sourceUTF8SHA256": "57e41794eb0a18afb70e9b78db16ec34baf1fd92e90291e48eb71389d167e21d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-norm",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-floor-short",
+      "source": "\\left\\lfloor x\\right\\rfloor",
+      "sourceUTF8SHA256": "05a4be05a4041b7a724ff5e6c1e07084be87c995dd94daa41b65eb8c071c84ec",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-floor",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-floor-fraction",
+      "source": "\\left\\lfloor \\frac{a}{b}\\right\\rfloor",
+      "sourceUTF8SHA256": "3fb3626bc584bddc995863359fe1063adea1e1ae1ed98eff7889abc9cc0f4d33",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-floor",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-floor-tall",
+      "source": "\\left\\lfloor \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\rfloor",
+      "sourceUTF8SHA256": "e634c54637c62a34d76ee8e5ac6d7aa64faacbe01aac4aaad43a75b67c220519",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-floor",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-floor-empty",
+      "source": "\\left\\lfloor \\right\\rfloor",
+      "sourceUTF8SHA256": "e78f00c64881e55ee7cca0e7644b3a0b772e515dddbf67e5f9d40c5de500cd41",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-floor",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-ceiling-short",
+      "source": "\\left\\lceil x\\right\\rceil",
+      "sourceUTF8SHA256": "3d79672a9679410354823879ae88cf260c37b3e9316b33b4517ae9f000fde7af",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-ceiling",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-ceiling-fraction",
+      "source": "\\left\\lceil \\frac{a}{b}\\right\\rceil",
+      "sourceUTF8SHA256": "1514af074e109f2179dd9c39a434e2d1dfa93f73cd5bd48ce58e8418ec6ca187",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-ceiling",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-ceiling-tall",
+      "source": "\\left\\lceil \\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\rceil",
+      "sourceUTF8SHA256": "8ded378b38af8c41ceea47dd2a94f444f9ff1809ed7c42c4e8449d25c4075466",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-ceiling",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-ceiling-empty",
+      "source": "\\left\\lceil \\right\\rceil",
+      "sourceUTF8SHA256": "a0fa38ff31ea4a820004ff798aa37e2999e0a703d0faeeec2e46ce61f324dcba",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-ceiling",
+      "requestedMilestone": "O3b",
+      "nativePolicy": "Tall angle/no-assembly behavior requires explicit insufficient-construction policy"
+    },
+    {
+      "id": "w19-o3-paren-displaystyle",
+      "source": "\\displaystyle\\left(\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "e82e79831bd63360cb7f38f11bea2e358f7e9bf6ab5ea0319ce496a01dcad922",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-paren-textstyle",
+      "source": "\\textstyle\\left(\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "9352c922d01581ff3dba9336e463cc8ebd90c4adec92fb5c70e19ff010d86719",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-paren-scriptstyle",
+      "source": "\\scriptstyle\\left(\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "12135026727be5baa8d01cdd862dfe8a095780aa0190f8dd09372c25308cc65c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-paren-scriptscriptstyle",
+      "source": "\\scriptscriptstyle\\left(\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "ac81d0a495911ddd29deaff8fa1cb5d28e1fc168a9b8113d2a486d02702f1981",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-brace-displaystyle",
+      "source": "\\displaystyle\\left\\{\\frac{a}{b}\\right\\}",
+      "sourceUTF8SHA256": "5d90dc5ad7853f1c3556121354b3f8c1f34bcc73cd23a55a7d821da2e3b1926c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-brace-textstyle",
+      "source": "\\textstyle\\left\\{\\frac{a}{b}\\right\\}",
+      "sourceUTF8SHA256": "12e6f5e01f16a3aa4babfaa62d5561919294f33410291a46697ef2b420b91802",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-brace-scriptstyle",
+      "source": "\\scriptstyle\\left\\{\\frac{a}{b}\\right\\}",
+      "sourceUTF8SHA256": "68fbab0b63f963a4d7025a9fa4ba6376e8298e80885e0992b9b04d860d946d57",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-brace-scriptscriptstyle",
+      "source": "\\scriptscriptstyle\\left\\{\\frac{a}{b}\\right\\}",
+      "sourceUTF8SHA256": "037ade186d5fc53312418ed1718e940cc973487f4ac91dbd3f9f0c465d75bd5f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-norm-displaystyle",
+      "source": "\\displaystyle\\left\\lVert\\frac{a}{b}\\right\\rVert",
+      "sourceUTF8SHA256": "14d2f0392f6e319c7aee50148c1275f464ee926539f9796a5fe4c5b099f768d5",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-norm-textstyle",
+      "source": "\\textstyle\\left\\lVert\\frac{a}{b}\\right\\rVert",
+      "sourceUTF8SHA256": "b6907244e96e7ccae070f5f72991026e4e21d7a3a3246dcdc23e6741c1e2c739",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-norm-scriptstyle",
+      "source": "\\scriptstyle\\left\\lVert\\frac{a}{b}\\right\\rVert",
+      "sourceUTF8SHA256": "48f94ad20bf9aa7f3ae3fd45467f950de05a32b1ea0088fe9196c692677451df",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-norm-scriptscriptstyle",
+      "source": "\\scriptscriptstyle\\left\\lVert\\frac{a}{b}\\right\\rVert",
+      "sourceUTF8SHA256": "9a60ad7524e609d7ebc706c5f5129a9443f3ac3532548dcea9c79f64d591c91e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-style",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-nested",
+      "source": "\\left(\\frac{a}{\\left[b+c\\right]}\\right)",
+      "sourceUTF8SHA256": "380b67876ce993f83cd885f26fcc3ff4dc6e055a426b2808fb2dde5e3e4657a0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-script-on-fence",
+      "source": "\\left(\\frac{a}{b}\\right)_i^A",
+      "sourceUTF8SHA256": "52578e21784b8db94a3726439aa2062ede0fc2b93e81697ba3b96ae5c885ae73",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-scripted-fence",
+      "source": "x^{\\left(\\frac{a}{b}\\right)}",
+      "sourceUTF8SHA256": "477dbebf4073b94010b67d9f67a0285d4b53b7c8ce3bf1fb875ad31500331c47",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-invisible-left",
+      "source": "\\left.\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "8648767f4ceb741aabb5cdaef3a067c9f573125713498f29954dca9e40181dea",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-invisible-right",
+      "source": "\\left(\\frac{a}{b}\\right.",
+      "sourceUTF8SHA256": "03115ce95375f92fa43cfcb99dccb3be988e26c0b13f1ff567c45c6aa477ce3f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-asymmetric",
+      "source": "\\left[\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "ab6def978ce43e0356f81f85afb5069f3150747599c8b3e77eb646a16c9ae617",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-root-restore",
+      "source": "{\\scriptstyle\\left(\\frac{a}{b}\\right)}+x",
+      "sourceUTF8SHA256": "8fb7e39adcf5b2530cf8bca73b239b3a0681986bdddde9f458cb68fb859e2779",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-tall-brace-middle",
+      "source": "\\left\\{\\dfrac{y}{\\dfrac{x}{\\dfrac{d}{\\dfrac{c}{\\dfrac{b}{\\dfrac{a}{x}}}}}}\\right\\}",
+      "sourceUTF8SHA256": "df496019beba2e042c176b63294b4b5a53e58ab5b44d1b58c1b7701bfa2e110c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "accept",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-structural",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-negative-unmatched",
+      "source": "\\left(x",
+      "sourceUTF8SHA256": "b8b7925b201c7f3dae8036db658a8953ca2bc083f8c030e22912d3ab0161da7e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-source-negative",
+      "requestedMilestone": "O3b"
+    },
+    {
+      "id": "w19-o3-negative-bad-right",
+      "source": "\\left(x\\right\\bogus",
+      "sourceUTF8SHA256": "48b75e89e7c37cc502cc0159307b95866f8b51dc898bbd0dc2fdfd6e0d5e294a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "sizes": [
+        20,
+        40
+      ],
+      "referenceExpected": "reject",
+      "futureNativeOutcome": null,
+      "futureCoreOutcome": null,
+      "family": "O3-source-negative",
+      "requestedMilestone": "O3b"
+    }
+  ],
+  "requiredActualAssembly": "At least one original public-source tall non-angle case must use multiple construction parts beyond the largest ready variant; verify from actual selection records. No such execution occurred during authoring.",
+  "radicalPilot": "Separate optional following milestone, not included in mandatory cases."
+}

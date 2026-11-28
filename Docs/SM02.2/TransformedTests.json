@@ -1,0 +1,194 @@
+{
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "carrierSHA256": "e7a9145d58a7cdefd2664a5c9f3f75be79f3674a2d2a8530fb65d8b4a05d002c",
+  "files": [
+    {
+      "path": "Tests/RhoeMathMathMLTests/ClasslessMiddlePolicyTests.swift",
+      "donorBlob": "57d63647f750e08655b14027255235b077088c39",
+      "donorSHA256": "0803913314ad9c8a13eace34039be5c4f0f41cb667d0622ce889df95d6844528",
+      "donorMode": "100644",
+      "destinationBlob": "3484e271fe7fc552066160b315e1b0d3654f8587",
+      "destinationSHA256": "e16b727519b2fe06757f53debd88842dbf5962add20bb70084909b10719bb404",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
+          "count": 1
+        },
+        {
+          "kind": "test-attribute-reader",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/CompatibilityFractionSourceCoreTests.swift",
+      "donorBlob": "6dac7aa2a1e446d6609ed198774e2b227fb4ce8e",
+      "donorSHA256": "e9e386eb2bce4238131c2fa9d28c8dbe4af519665f9b63d42b02781379b1c665",
+      "donorMode": "100644",
+      "destinationBlob": "7241d1ff42045cc7d9450ba1ab1eae813c6309c7",
+      "destinationSHA256": "7c1fc18bab12816c0af17753fa0ea439a9e55ff516dc65aed42795f7faa3dec3",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/CoreTargetContractSupport.swift",
+      "donorBlob": "f9caa994246c65478e6542e5dd67d52c09990f7c",
+      "donorSHA256": "5022c28cce76e0f6c4fc3be416843555390e4f6c62b2ca0b3519a8995b447c22",
+      "donorMode": "100644",
+      "destinationBlob": "6b02537e53fe366d7946604425d150c6d53ec9c9",
+      "destinationSHA256": "7f8a3f98306ce8bab22a164e99c98cf2af25627c260bf3646190384c3f43cc65",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/GreekCoverageSupport.swift",
+      "donorBlob": "158e2d8a1613908962ce25b9085f1807ca696047",
+      "donorSHA256": "8a70f4a842597590e9e862d030ae5430bbcce359169d143332f56b4234f89e13",
+      "donorMode": "100644",
+      "destinationBlob": "31684f181fc90fecc0f3e69990d19715003b53ef",
+      "destinationSHA256": "5fc2c1a24b48356df98c54070c4798699ef3a14cfde0b702d6c675f98db26982",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/OperatorCoverageTests.swift",
+      "donorBlob": "0291203a23dc4be1207de7ff60c1124bce6f40d9",
+      "donorSHA256": "01a7f1b91d030c0eaebd5375592f965e731bf0feaaf40824cabfd5d5b787d6aa",
+      "donorMode": "100644",
+      "destinationBlob": "6520071f75ff19b5324007437152bde2b15af70b",
+      "destinationSHA256": "1262958f6e3a50b8673b269b90869074e0a6857b0b9eeacd5365cfb6bbf03d35",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/PrimaryAuthoringParserCoreTests.swift",
+      "donorBlob": "5255b11b1c95aace7f7cdea5fa1516f40effd6a2",
+      "donorSHA256": "1127a3ddfa123fa502654ea1e2e35dcb68c55932e5541627799c3c1e826ff076",
+      "donorMode": "100644",
+      "destinationBlob": "56370d036a2f511bdd310927e6743b66575bf520",
+      "destinationSHA256": "569819ffdde65f7a2168572dd73a7baeaff8b3b9c867a2a9318a669eeee7a58e",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/PrimaryEnvironmentParserCoreTests.swift",
+      "donorBlob": "d454dc02b17b6aca2f46ebec437455e8ae1d4e05",
+      "donorSHA256": "b94c5a398cfd3cab7297648d515aa7129db99c9a22b49260eb778cf811b91545",
+      "donorMode": "100644",
+      "destinationBlob": "adf95a936089441ca0134e4eb6f41dd90e0b9e7e",
+      "destinationSHA256": "b53773b9fde4a680e57ff48e7509ad33123ef4794ecbca90902d886a6541752d",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/PrimaryFeatureSourceTests.swift",
+      "donorBlob": "77bf23b99d3ddc628df07af1bee905d31d780d58",
+      "donorSHA256": "4deef7a52100b8ebb151572ff4934a356b4bf96774e74d77339d395653292aed",
+      "donorMode": "100644",
+      "destinationBlob": "cbca7ef0c2f4439084af78bcfcee99ee3e9a3d2c",
+      "destinationSHA256": "ca37a0d62d48d497d7e7024ca62b221c6e678d00e71de45afb2e03701f0facb0",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/RC1MathMLContractTests.swift",
+      "donorBlob": "7bfffec057742174d14b12b80e74cf5eb5f3a6cd",
+      "donorSHA256": "326122110bde7a1ad5546cc34d2fcf90dcc02e4fc3cc04442acf021ffe894be2",
+      "donorMode": "100644",
+      "destinationBlob": "0799fb0187560b536a77a753f51a9db339f67952",
+      "destinationSHA256": "f5d3b6534ed0688d7b3b466092b4cda327bf7ccd26b29302a2d87420f7eb7865",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
+          "count": 1
+        },
+        {
+          "kind": "test-attribute-reader",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/SelectedSealParityTests.swift",
+      "donorBlob": "5fb2c71b94c874a689633207f5d78d1ff295c5e6",
+      "donorSHA256": "29812bfe7aa94be947b3a233381b94cb57750c33adc47b35083c6fc207810f02",
+      "donorMode": "100644",
+      "destinationBlob": "75a2d87bff0315d4c03b96199dedab6341cad284",
+      "destinationSHA256": "96a94b1809fc9c9afee02d9114a8eca38c6698f46929168f35d564e53661d7c3",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathMathMLTests/StretchEnvironmentParserCoreTests.swift",
+      "donorBlob": "c13dcebea1faab9688453b4f5644bd7992d19a34",
+      "donorSHA256": "0f517c077c6a4bbed4533798fc978e68c13f4b4687bd10d516eacea7e9107274",
+      "donorMode": "100644",
+      "destinationBlob": "c53704e8446218d445f058ad101c3fc5fd5f2d86",
+      "destinationSHA256": "a802afa93f926ed9d306381a1e2f72d4cf72f131dadb0ccccf4f6ef85cddc30a",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "test-attribute-reader",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "path": "Tests/RhoeMathTeXTests/W25StructuralSourceMatrixTests.swift",
+      "donorBlob": "d863575d189aae79b79fe494785709377593bca5",
+      "donorSHA256": "a61166bd52c9fb2b4676f2151cee78486d41241376360f43b5a6668fff427b95",
+      "donorMode": "100644",
+      "destinationBlob": "9ca2ccde7b8f5823eb2bd6077c95c7808207ff81",
+      "destinationSHA256": "06cbd38710498ffcf3bd074a3aec500d571073eb53debf30bcd73a5316cc33c0",
+      "destinationMode": "100644",
+      "replacements": [
+        {
+          "kind": "conditional-test-crypto-import",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
