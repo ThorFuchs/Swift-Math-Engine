@@ -27,12 +27,18 @@ jobs:
           export GIT_CONFIG_KEY_1=safe.directory
           export GIT_CONFIG_VALUE_1="$GITHUB_WORKSPACE"
           unset CLIENT_TOKEN
-          bash Scripts/SM02.1/qualify.sh
+          if [ "$GITHUB_REF_NAME" = "feature/sm02.2-structural" ]; then
+            bash Scripts/SM02.2/qualify.sh
+          else
+            bash Scripts/SM02.1/qualify.sh
+          fi
       - name: Preserve raw evidence even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sm02-1-linux-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/sm02-1-evidence
+          path: |
+            ${{ runner.temp }}/sm02-1-evidence
+            ${{ runner.temp }}/sm02-2-evidence
           if-no-files-found: error
           retention-days: 90
