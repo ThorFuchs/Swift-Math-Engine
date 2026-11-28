@@ -15,11 +15,11 @@ stage() {
 }
 {
  printf 'commit=%s\ntree=%s\ngithub_sha=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" "${GITHUB_SHA:-unknown}"
- printf 'runner_os=%s\nimage_os=%s\nimage_version=%s\n' "${RUNNER_OS:-unknown}" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
- uname -a
+ printf 'run_id=%s\nrun_attempt=%s\nrunner_os=%s\nrunner_arch=%s\nimage_os=%s\nimage_version=%s\n' "${GITHUB_RUN_ID:-unknown}" "${GITHUB_RUN_ATTEMPT:-unknown}" "${RUNNER_OS:-unknown}" "${RUNNER_ARCH:-unknown}" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+ uname -srm
  swift --version
  python3 --version
- if command -v xcodebuild >/dev/null 2>&1; then xcodebuild -version; xcrun --show-sdk-version; fi
+ if command -v xcodebuild >/dev/null 2>&1; then sw_vers; xcodebuild -version; xcrun --show-sdk-version; fi
 } > "$out/environment.log" 2>&1
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all

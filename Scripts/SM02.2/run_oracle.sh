@@ -33,9 +33,9 @@ CLIENT
 cp "$donor/Package.swift" "$out/donor-oracle-Package.swift"
 cp "$destination/Package.swift" "$out/destination-oracle-Package.swift"
 cp "$workspace/Scripts/SM02.2/SemanticProbe/main.swift" "$out/oracle-main.swift"
-(cd "$donor" && swift run --jobs 2 SemanticProbe) > "$out/donor-oracle.log" 2>&1
+(cd "$donor" && SM02_SEMANTIC_OUTPUT="$out/donor-serialized" swift run --jobs 2 SemanticProbe) > "$out/donor-oracle.log" 2>&1
 rc=$?; printf '%s\n' "$rc" > "$out/donor-oracle.exit"; [ "$rc" -eq 0 ] || exit "$rc"
-(cd "$destination" && swift run --jobs 2 SemanticProbe) > "$out/destination-oracle.log" 2>&1
+(cd "$destination" && SM02_SEMANTIC_OUTPUT="$out/destination-serialized" swift run --jobs 2 SemanticProbe) > "$out/destination-oracle.log" 2>&1
 rc=$?; printf '%s\n' "$rc" > "$out/destination-oracle.exit"; [ "$rc" -eq 0 ] || exit "$rc"
 cp "$destination/Package.resolved" "$out/destination-oracle-Package.resolved"
 python3 "$workspace/Scripts/SM02.2/compare_semantics.py" "$out"

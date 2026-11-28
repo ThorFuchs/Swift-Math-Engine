@@ -17,7 +17,9 @@
           "kind": "test-attribute-reader",
           "count": 7
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/CompatibilityFractionSourceCoreTests.swift",
@@ -30,7 +32,9 @@
           "kind": "test-attribute-reader",
           "count": 1
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/GreekCoverageSupport.swift",
@@ -43,7 +47,9 @@
           "kind": "test-attribute-reader",
           "count": 3
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/OperatorCoverageTests.swift",
@@ -56,7 +62,9 @@
           "kind": "conditional-test-crypto-import",
           "count": 1
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/PrimaryAuthoringParserCoreTests.swift",
@@ -69,7 +77,9 @@
           "kind": "test-attribute-reader",
           "count": 11
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/PrimaryEnvironmentParserCoreTests.swift",
@@ -82,7 +92,9 @@
           "kind": "test-attribute-reader",
           "count": 3
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/PrimaryFeatureSourceTests.swift",
@@ -95,7 +107,9 @@
           "kind": "test-attribute-reader",
           "count": 1
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/RC1MathMLContractTests.swift",
@@ -112,7 +126,9 @@
           "kind": "test-attribute-reader",
           "count": 100
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathMathMLTests/SelectedSealParityTests.swift",
@@ -125,7 +141,9 @@
           "kind": "test-attribute-reader",
           "count": 2
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     },
     {
       "path": "Tests/RhoeMathTeXTests/W25StructuralSourceMatrixTests.swift",
@@ -138,7 +156,9 @@
           "kind": "conditional-test-crypto-import",
           "count": 1
         }
-      ]
+      ],
+      "donorMode": "100644",
+      "destinationMode": "100644"
     }
   ]
 }

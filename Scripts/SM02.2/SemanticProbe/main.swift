@@ -8,6 +8,9 @@ import RhoeMathMathML
 func record<T: Encodable>(_ id: String, _ value: T) throws {
     let bytes = try InspectionEncoding.encode(value)
     let hash = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+    guard let root = ProcessInfo.processInfo.environment["SM02_SEMANTIC_OUTPUT"] else { fatalError("Missing owned semantic output root") }
+    try FileManager.default.createDirectory(at: URL(fileURLWithPath: root, isDirectory: true), withIntermediateDirectories: true)
+    try bytes.write(to: URL(fileURLWithPath: root, isDirectory: true).appendingPathComponent(id + ".json"), options: .withoutOverwriting)
     print("SM02_SEMANTIC id=\(id) bytes=\(bytes.count) sha256=\(hash)")
 }
 let first = try RegistrySnapshot.firstSlice()
