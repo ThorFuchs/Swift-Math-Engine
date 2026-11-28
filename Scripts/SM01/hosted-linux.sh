@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-root=$(git rev-parse --show-toplevel)
+root=${GITHUB_WORKSPACE:?}
 out="${RUNNER_TEMP:?}/sm01-evidence"
 scratch="${RUNNER_TEMP}/sm01-scratch"
 client="${RUNNER_TEMP}/sm01-client"
@@ -62,17 +62,22 @@ stage client-run swift run --scratch-path "${RUNNER_TEMP}/sm01-client-build" Ind
 stage client-graph swift package --scratch-path "${RUNNER_TEMP}/sm01-client-build" show-dependencies --format json
 [ -f Package.resolved ] && cp Package.resolved "$out/client-Package.resolved"
 cd "$root"
-python3 - "$out/Package.resolved.before" "$out/client-Package.resolved" "$GITHUB_SHA" > "$out/client-pins.log" 2>&1 <<'PYCODE'
-import json, sys
-base, client, revision = (json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), sys.argv[3])
-a = {p["identity"]: p["state"] for p in base["pins"]}
-b = {p["identity"]: p["state"] for p in client["pins"]}
-assert all(b.get(k) == v for k, v in a.items()), (a, b)
-assert b["swift-math-engine"]["revision"] == revision, b
+cat > "$out/check-client-pins.swift" <<'SWIFTCHECK'
+import Foundation
+func pins(_ path: String) throws -> [String: [String: String]] {
+    let json = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: path))) as! [String: Any]
+    let entries = json["pins"] as! [[String: Any]]
+    return Dictionary(uniqueKeysWithValues: entries.map { ($0["identity"] as! String, $0["state"] as! [String: String]) })
+}
+let base = try pins(CommandLine.arguments[1])
+let clientPins = try pins(CommandLine.arguments[2])
+for (identity, state) in base {
+    guard clientPins[identity] == state else { fatalError("dependency pin mismatch: \(identity)") }
+}
+guard clientPins["swift-math-engine"]?["revision"] == CommandLine.arguments[3] else { fatalError("candidate revision mismatch") }
 print("client revision and transitive pins match")
-PYCODE
-printf '%s\n' "$?" > "$out/client-pins.exit"
-[ "$(cat "$out/client-pins.exit")" = 0 ] || failed=1
+SWIFTCHECK
+stage client-pins swift "$out/check-client-pins.swift" "$out/Package.resolved.before" "$out/client-Package.resolved" "$GITHUB_SHA"
 if ! grep -q 'SM01_CLIENT match=true changed=false malformed=typed-rejection' "$out/client-run.log"; then failed=1; fi
 if [ "$(grep -c 'SM01_VECTOR id=' "$out/test.log")" -ne 7 ]; then failed=1; fi
 printf '%s\n' "$failed" > "$out/overall.exit"

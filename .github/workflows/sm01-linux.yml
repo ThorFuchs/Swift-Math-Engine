@@ -19,9 +19,11 @@ jobs:
         env:
           CLIENT_TOKEN: ${{ github.token }}
         run: |
-          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_COUNT=2
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CLIENT_TOKEN" | base64 -w 0)"
+          export GIT_CONFIG_KEY_1=safe.directory
+          export GIT_CONFIG_VALUE_1="$GITHUB_WORKSPACE"
           bash Scripts/SM01/hosted-linux.sh
       - name: Preserve raw evidence even on failure
         if: always()
