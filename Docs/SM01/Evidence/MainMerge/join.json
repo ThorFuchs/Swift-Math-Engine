@@ -1,0 +1,38 @@
+{
+  "commit": "2cde9d29255ffc127249f83231e90aab1f4ad19a",
+  "linux": {
+    "clientLogSHA256": "e05055d1d27b378e156ba198ca5fd1b94fe733a98c9f80e881e085f905c68e6c",
+    "environmentSHA256": "f49173a75534a2b76b47b80ed44ef39254e4ba48ba06ef91ac0b768a74436d8a",
+    "manifestSHA256": "aa217b5642fd05fc7556a0ce2987206fd79999fbb4f1c8ef83abb31a97ddfb02",
+    "members": 73,
+    "platform": "linux",
+    "testLogSHA256": "c1694dde34e5ca83a4359a428f80dcaa27ca088482cb03181ef61b84f977c3a5"
+  },
+  "macos": {
+    "clientLogSHA256": "0db44c8dacfb1bda7be72f073d450c8e52818a9e752abb938aa4f7289c13acdd",
+    "environmentSHA256": "829d7f2268cb6c304904eead3e691dc05d819e8ee3bb04589ad5b43f6b1815de",
+    "manifestSHA256": "3b80c90cdf825fa8f4cfe5b0d75fcea8244d4d7c32318509bab2314fbcc53d84",
+    "members": 73,
+    "platform": "macos",
+    "testLogSHA256": "ba93d58366e4831bd40bc831347d45616dcfc2d047e95b6a0bf88042e259f24a"
+  },
+  "planSHA256": "ad41df27b02d50053d815a3a64902ecda9c401968168fcfc6446153e3504dc23",
+  "result": "matched",
+  "schema": "SM01-Q.join.v1",
+  "tests": [
+    "testDeterministicChunkBoundaries",
+    "testFixtureMatchAndChangedByte",
+    "testKnownAnswersAndProvider",
+    "testMalformedDigestsAreRejected"
+  ],
+  "tree": "12f9dedc91ddd7597f0911d02716f54c567f887e",
+  "vectors": {
+    "abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "binary-0-255": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+    "empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leading-zero": "00328ce57bbc14b33bd6695bc8eb32cdf2fb5f3a7d89ec14a42825e15d39df60",
+    "million-a": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+    "unicode-composed": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+    "unicode-decomposed": "bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6"
+  }
+}

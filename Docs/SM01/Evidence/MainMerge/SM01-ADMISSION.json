@@ -1,0 +1,56 @@
+{
+  "approval": "Control Tower SM01_APPROVED, PR #2 approved for guarded normal merge",
+  "approvedHead": "17077f9a9468e6a77e2d1e5fe861224b49f133ed",
+  "approvedTree": "12f9dedc91ddd7597f0911d02716f54c567f887e",
+  "branchArchivesCommit": "4716037897c5832286c966553f53ad2dbd4d80fb",
+  "branchReconciliationSHA256": "a5246cd2cbfd3bcb5425117f17b7143473081e51958dc4f0051f469d5e075f02",
+  "disposition": "SM01_SEALED",
+  "mergeCommit": "2cde9d29255ffc127249f83231e90aab1f4ad19a",
+  "mergeParents": [
+    "a5b8cc859a6d14a41f702ad5ed3a71f3ac9062e3",
+    "17077f9a9468e6a77e2d1e5fe861224b49f133ed"
+  ],
+  "postMergeJoinSHA256": "2c08be888b40f9746b4028748da12404ab8827b073c8cdb76fe22d853f81f609",
+  "postMergeRuns": {
+    "linux": 46161308022,
+    "macos": 46161310738
+  },
+  "preservedFiles": [
+    {
+      "bytes": 1893,
+      "path": "Docs/SM01/Evidence/Archives/join.json",
+      "sha256": "cee8e484ef1ee4bddca32d425bc3989f19be4a03a7da65ad896b08511a3a7eaa"
+    },
+    {
+      "bytes": 155403,
+      "path": "Docs/SM01/Evidence/Archives/sm01-q-linux-46154828705-1.zip",
+      "sha256": "67d03a843684ca9cc0cb725eacbc07944fd3ae0b031d52b9c83b1d36045fdb9b"
+    },
+    {
+      "bytes": 33824,
+      "path": "Docs/SM01/Evidence/Archives/sm01-q-macos-46154828654-1.zip",
+      "sha256": "faf3024b7f94d8b8c0bf0fa0ccac7ff5b7df43c1751051bb94e6ff1e3d6231ac"
+    },
+    {
+      "bytes": 1893,
+      "path": "Docs/SM01/Evidence/MainMerge/join.json",
+      "sha256": "2c08be888b40f9746b4028748da12404ab8827b073c8cdb76fe22d853f81f609"
+    },
+    {
+      "bytes": 155001,
+      "path": "Docs/SM01/Evidence/MainMerge/linux-46161308022.zip",
+      "sha256": "078f368d18a76aa0c9cbe4550f578c27ac0f864dc54dfe9d97929116ccc0a679"
+    },
+    {
+      "bytes": 33829,
+      "path": "Docs/SM01/Evidence/MainMerge/macos-46161310738.zip",
+      "sha256": "9058958a08a62c706609d2b8341fd915efc392e4e992f6ef616f0261c4f0fe0d"
+    }
+  ],
+  "priorMain": "a5b8cc859a6d14a41f702ad5ed3a71f3ac9062e3",
+  "pullRequest": 2,
+  "recoveryBranch": "evidence/sm01-q-17077f9",
+  "repository": "ThorFuchs/Swift-Math-Engine",
+  "schema": "SM01.admission.v1",
+  "verification": "Remote branch archive copies were independently cloned and hashed; the branch and post-merge joins were reproduced from independently extracted original ZIP archives; main jobs were workflow_dispatch at merge commit and reported success."
+}
