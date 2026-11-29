@@ -64,7 +64,7 @@ function buildPDF(markdown) {
     y+=opts.after??8;
   }
   function heading(s){
-    let ls=wrap(s,CW,18,"F2"),h=ls.length*22+19;
+    let ls=wrap(s,CW-12,18,"F2"),h=ls.length*22+19;
     ensure(h+58);y+=6;rect(M,y+1,4,18,teal);
     ls.forEach(l=>{textAt(l,M+12,y+16,18,"F2",ink);y+=22;});
     y+=8;section=s;sectionPages.push({title:s,page:pages.length});
@@ -193,7 +193,7 @@ function buildPDF(markdown) {
         const row=input[i++].trim().slice(1,-1).split("|").map(v=>v.trim());if(!row.every(v=>/^:?-+:?$/.test(v)))rows.push(row);
       }table(rows);continue;
     }
-    if(l.startsWith("- ")){paragraph("• "+l.slice(2),{x:M+11,w:CW-11,after:4});i++;continue;}
+    if(l.startsWith("- ")){paragraph("- "+l.slice(2),{x:M+11,w:CW-11,after:4});i++;continue;}
     if(l.startsWith("**The central principle")){ensure(43);rect(M,y,CW,36,"#e4f3ef");const s=plain(l);wrap(s,CW-22,11,"F2").forEach((v,j)=>textAt(v,M+11,y+14+j*13,11,"F2",ink));y+=45;i++;continue;}
     let par=[l];i++;while(i<input.length&&input[i].trim()&&!/^(## |~~~|\||- )/.test(input[i].trim()))par.push(input[i++].trim());
     paragraph(par.join(" "));
