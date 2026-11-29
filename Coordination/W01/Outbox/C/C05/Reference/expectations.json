@@ -1,0 +1,765 @@
+{
+  "kind": "C05 pinned independent numeric expectations; neither C results nor native/visual conformance",
+  "sourcePin": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+  "sourceFilesVerified": 146,
+  "node": "v26.5.0",
+  "metricSource": {
+    "path": "ThirdParty/KaTeX/Source/src/fontMetricsData.js",
+    "sha256": "1e72fc6b451a565e60b1eb7e89f4738eb74f35edfcf3c9c273015700b42ae04d"
+  },
+  "registrationSource": {
+    "path": "ThirdParty/KaTeX/Source/src/symbols.ts",
+    "sha256": "88bf41a79569d9c860292049e897cbd12019dd43f7e3e0044e39ca5deb356b84"
+  },
+  "runtime": {
+    "path": "Sources/RhoeMathLabResources/Resources/Reference/katex/katex.js",
+    "sha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+    "version": "0.19.0"
+  },
+  "inventorySHA256": "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc",
+  "metricUnits": "TeX em; native ink/advance are separate measurements",
+  "tupleFields": [
+    "depth",
+    "height",
+    "italic",
+    "skew",
+    "advance"
+  ],
+  "ordinaryCount": 62,
+  "metrics": [
+    {
+      "input": "A",
+      "scalar": 65,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0,
+      "skew": 0.13889,
+      "advance": 0.75
+    },
+    {
+      "input": "B",
+      "scalar": 66,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.05017,
+      "skew": 0.08334,
+      "advance": 0.75851
+    },
+    {
+      "input": "C",
+      "scalar": 67,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.07153,
+      "skew": 0.08334,
+      "advance": 0.71472
+    },
+    {
+      "input": "D",
+      "scalar": 68,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.02778,
+      "skew": 0.05556,
+      "advance": 0.82792
+    },
+    {
+      "input": "E",
+      "scalar": 69,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.05764,
+      "skew": 0.08334,
+      "advance": 0.7382
+    },
+    {
+      "input": "F",
+      "scalar": 70,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.13889,
+      "skew": 0.08334,
+      "advance": 0.64306
+    },
+    {
+      "input": "G",
+      "scalar": 71,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0,
+      "skew": 0.08334,
+      "advance": 0.78625
+    },
+    {
+      "input": "H",
+      "scalar": 72,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.08125,
+      "skew": 0.05556,
+      "advance": 0.83125
+    },
+    {
+      "input": "I",
+      "scalar": 73,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.07847,
+      "skew": 0.11111,
+      "advance": 0.43958
+    },
+    {
+      "input": "J",
+      "scalar": 74,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.09618,
+      "skew": 0.16667,
+      "advance": 0.55451
+    },
+    {
+      "input": "K",
+      "scalar": 75,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.07153,
+      "skew": 0.05556,
+      "advance": 0.84931
+    },
+    {
+      "input": "L",
+      "scalar": 76,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0,
+      "skew": 0.02778,
+      "advance": 0.68056
+    },
+    {
+      "input": "M",
+      "scalar": 77,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.10903,
+      "skew": 0.08334,
+      "advance": 0.97014
+    },
+    {
+      "input": "N",
+      "scalar": 78,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.10903,
+      "skew": 0.08334,
+      "advance": 0.80347
+    },
+    {
+      "input": "O",
+      "scalar": 79,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.02778,
+      "skew": 0.08334,
+      "advance": 0.76278
+    },
+    {
+      "input": "P",
+      "scalar": 80,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.13889,
+      "skew": 0.08334,
+      "advance": 0.64201
+    },
+    {
+      "input": "Q",
+      "scalar": 81,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.68333,
+      "italic": 0,
+      "skew": 0.08334,
+      "advance": 0.79056
+    },
+    {
+      "input": "R",
+      "scalar": 82,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.00773,
+      "skew": 0.08334,
+      "advance": 0.75929
+    },
+    {
+      "input": "S",
+      "scalar": 83,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.05764,
+      "skew": 0.08334,
+      "advance": 0.6132
+    },
+    {
+      "input": "T",
+      "scalar": 84,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.13889,
+      "skew": 0.08334,
+      "advance": 0.58438
+    },
+    {
+      "input": "U",
+      "scalar": 85,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.10903,
+      "skew": 0.02778,
+      "advance": 0.68278
+    },
+    {
+      "input": "V",
+      "scalar": 86,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.22222,
+      "skew": 0,
+      "advance": 0.58333
+    },
+    {
+      "input": "W",
+      "scalar": 87,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.13889,
+      "skew": 0,
+      "advance": 0.94445
+    },
+    {
+      "input": "X",
+      "scalar": 88,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.07847,
+      "skew": 0.08334,
+      "advance": 0.82847
+    },
+    {
+      "input": "Y",
+      "scalar": 89,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.22222,
+      "skew": 0,
+      "advance": 0.58056
+    },
+    {
+      "input": "Z",
+      "scalar": 90,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.68333,
+      "italic": 0.07153,
+      "skew": 0.08334,
+      "advance": 0.68264
+    },
+    {
+      "input": "a",
+      "scalar": 97,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.52859
+    },
+    {
+      "input": "b",
+      "scalar": 98,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.69444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.42917
+    },
+    {
+      "input": "c",
+      "scalar": 99,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.05556,
+      "advance": 0.43276
+    },
+    {
+      "input": "d",
+      "scalar": 100,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.69444,
+      "italic": 0,
+      "skew": 0.16667,
+      "advance": 0.52049
+    },
+    {
+      "input": "e",
+      "scalar": 101,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.05556,
+      "advance": 0.46563
+    },
+    {
+      "input": "f",
+      "scalar": 102,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.69444,
+      "italic": 0.10764,
+      "skew": 0.16667,
+      "advance": 0.48959
+    },
+    {
+      "input": "g",
+      "scalar": 103,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.43056,
+      "italic": 0.03588,
+      "skew": 0.02778,
+      "advance": 0.47697
+    },
+    {
+      "input": "h",
+      "scalar": 104,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.69444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.57616
+    },
+    {
+      "input": "i",
+      "scalar": 105,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.65952,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.34451
+    },
+    {
+      "input": "j",
+      "scalar": 106,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.65952,
+      "italic": 0.05724,
+      "skew": 0,
+      "advance": 0.41181
+    },
+    {
+      "input": "k",
+      "scalar": 107,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.69444,
+      "italic": 0.03148,
+      "skew": 0,
+      "advance": 0.5206
+    },
+    {
+      "input": "l",
+      "scalar": 108,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.69444,
+      "italic": 0.01968,
+      "skew": 0.08334,
+      "advance": 0.29838
+    },
+    {
+      "input": "m",
+      "scalar": 109,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.87801
+    },
+    {
+      "input": "n",
+      "scalar": 110,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.60023
+    },
+    {
+      "input": "o",
+      "scalar": 111,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.05556,
+      "advance": 0.48472
+    },
+    {
+      "input": "p",
+      "scalar": 112,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.08334,
+      "advance": 0.50313
+    },
+    {
+      "input": "q",
+      "scalar": 113,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.43056,
+      "italic": 0.03588,
+      "skew": 0.08334,
+      "advance": 0.44641
+    },
+    {
+      "input": "r",
+      "scalar": 114,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0.02778,
+      "skew": 0.05556,
+      "advance": 0.45116
+    },
+    {
+      "input": "s",
+      "scalar": 115,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.05556,
+      "advance": 0.46875
+    },
+    {
+      "input": "t",
+      "scalar": 116,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.61508,
+      "italic": 0,
+      "skew": 0.08334,
+      "advance": 0.36111
+    },
+    {
+      "input": "u",
+      "scalar": 117,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.02778,
+      "advance": 0.57246
+    },
+    {
+      "input": "v",
+      "scalar": 118,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0.03588,
+      "skew": 0.02778,
+      "advance": 0.48472
+    },
+    {
+      "input": "w",
+      "scalar": 119,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0.02691,
+      "skew": 0.08334,
+      "advance": 0.71592
+    },
+    {
+      "input": "x",
+      "scalar": 120,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0,
+      "skew": 0.02778,
+      "advance": 0.57153
+    },
+    {
+      "input": "y",
+      "scalar": 121,
+      "face": "Math-Italic",
+      "depth": 0.19444,
+      "height": 0.43056,
+      "italic": 0.03588,
+      "skew": 0.05556,
+      "advance": 0.49028
+    },
+    {
+      "input": "z",
+      "scalar": 122,
+      "face": "Math-Italic",
+      "depth": 0,
+      "height": 0.43056,
+      "italic": 0.04398,
+      "skew": 0.05556,
+      "advance": 0.46505
+    },
+    {
+      "input": "0",
+      "scalar": 48,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "1",
+      "scalar": 49,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "2",
+      "scalar": 50,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "3",
+      "scalar": 51,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "4",
+      "scalar": 52,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "5",
+      "scalar": 53,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "6",
+      "scalar": 54,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "7",
+      "scalar": 55,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "8",
+      "scalar": 56,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    },
+    {
+      "input": "9",
+      "scalar": 57,
+      "face": "Main-Regular",
+      "depth": 0,
+      "height": 0.64444,
+      "italic": 0,
+      "skew": 0,
+      "advance": 0.5
+    }
+  ],
+  "focus": [
+    {
+      "id": "paired-corrections-display",
+      "source": "Q_2^3+f_2^3+g_2^3+p_2^3+q_2^3+B_2^3+F_2^3",
+      "displayMode": true,
+      "sourceSHA256": "f54d395a94e03b0ba4cf93518ada7d6b8779bfecb3a8484eb84db8f7c64ef2b2",
+      "heightEm": 0.8641079999999999,
+      "depthEm": 0.247,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "paired-corrections-inline",
+      "source": "Q_2^3+f_2^3+g_2^3+p_2^3+q_2^3+B_2^3+F_2^3",
+      "displayMode": false,
+      "sourceSHA256": "f54d395a94e03b0ba4cf93518ada7d6b8779bfecb3a8484eb84db8f7c64ef2b2",
+      "heightEm": 0.8141079999999999,
+      "depthEm": 0.24810799999999997,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "descender-pairs-display",
+      "source": "Q_f^2+f_Q^3+g_p^q+p_q^f+q_g^4",
+      "displayMode": true,
+      "sourceSHA256": "a1ce148d3b51e403890cb390129bd616d3c08fc2c6045121a59c24dc0bb724b4",
+      "heightEm": 0.8991079999999999,
+      "depthEm": 0.383108,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "descender-pairs-inline",
+      "source": "Q_f^2+f_Q^3+g_p^q+p_q^f+q_g^4",
+      "displayMode": false,
+      "sourceSHA256": "a1ce148d3b51e403890cb390129bd616d3c08fc2c6045121a59c24dc0bb724b4",
+      "heightEm": 0.8491079999999999,
+      "depthEm": 0.4192159999999999,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "uppercase-corrections-display",
+      "source": "B_K^R+F_Q^T+H_3^Y",
+      "displayMode": true,
+      "sourceSHA256": "059fb8500cb33232133813de578e51f6f24f4ecf240376e7bf1ef3ae3b1c5f51",
+      "heightEm": 0.891331,
+      "depthEm": 0.383108,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "uppercase-corrections-inline",
+      "source": "B_K^R+F_Q^T+H_3^Y",
+      "displayMode": false,
+      "sourceSHA256": "059fb8500cb33232133813de578e51f6f24f4ecf240376e7bf1ef3ae3b1c5f51",
+      "heightEm": 0.8413309999999999,
+      "depthEm": 0.411439,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "fraction-display",
+      "source": "\\frac{A+B}{p_q^4}",
+      "displayMode": true,
+      "sourceSHA256": "b3d5a192f33373d57e16b94627e8311d50a82849e10abb4f7aa1c546619a51a3",
+      "heightEm": 1.36033,
+      "depthEm": 1.069108,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "fraction-inline",
+      "source": "\\frac{A+B}{p_q^4}",
+      "displayMode": false,
+      "sourceSHA256": "b3d5a192f33373d57e16b94627e8311d50a82849e10abb4f7aa1c546619a51a3",
+      "heightEm": 0.872331,
+      "depthEm": 0.64242,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "indexed-root-display",
+      "source": "\\sqrt[4]{D+z^9}",
+      "displayMode": true,
+      "sourceSHA256": "d7270bde3f6996878b0b30ea814fc366f4c2b16d6e1a6498e6ab2553a61a8db3",
+      "heightEm": 1.0622639999999999,
+      "depthEm": 0.177736,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "indexed-root-inline",
+      "source": "\\sqrt[4]{D+z^9}",
+      "displayMode": false,
+      "sourceSHA256": "d7270bde3f6996878b0b30ea814fc366f4c2b16d6e1a6498e6ab2553a61a8db3",
+      "heightEm": 0.913389,
+      "depthEm": 0.12661100000000003,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "ordinary-row-display",
+      "source": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+      "displayMode": true,
+      "sourceSHA256": "db4bfcbd4da0cd85a60c3c37d3fbd8805c77f15fc6b1fdfe614ee0a7c8fdb4c0",
+      "heightEm": 0.69444,
+      "depthEm": 0.19444,
+      "input": "generated C05 source control, not canonical catalogue"
+    },
+    {
+      "id": "ordinary-row-inline",
+      "source": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+      "displayMode": false,
+      "sourceSHA256": "db4bfcbd4da0cd85a60c3c37d3fbd8805c77f15fc6b1fdfe614ee0a7c8fdb4c0",
+      "heightEm": 0.69444,
+      "depthEm": 0.19444,
+      "input": "generated C05 source control, not canonical catalogue"
+    }
+  ],
+  "referenceToleranceEm": 1e-10,
+  "nativeAdvanceToleranceEm": 0.0011,
+  "comparison": "notRun",
+  "native": "notRun"
+}

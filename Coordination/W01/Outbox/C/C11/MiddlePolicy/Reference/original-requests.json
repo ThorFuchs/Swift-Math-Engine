@@ -1,0 +1,106 @@
+[
+  {
+    "budgets": {
+      "depth": 128,
+      "drawOperations": 65536,
+      "expansionSteps": 1000,
+      "nodes": 16384,
+      "sourceBytes": 65536,
+      "tokens": 16384
+    },
+    "mode": "inline",
+    "registry": {
+      "digest": "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f",
+      "revision": "E10.operators-delimiters.v1"
+    },
+    "sources": {
+      "definitions": [],
+      "primary": {
+        "key": {
+          "documentID": "D09.Combined.985d6fdf96e211910591a7ffdda159bd769d56bab75a3fc5e5689b68c68fde31.inline",
+          "revision": 1
+        },
+        "profile": "KaTeXCompatibility.v0_19_0",
+        "text": "\\displaystyle \\left(a\\middle|b\\middle\\Vert c\\right]"
+      }
+    }
+  },
+  {
+    "budgets": {
+      "depth": 128,
+      "drawOperations": 65536,
+      "expansionSteps": 1000,
+      "nodes": 16384,
+      "sourceBytes": 65536,
+      "tokens": 16384
+    },
+    "mode": "display",
+    "registry": {
+      "digest": "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f",
+      "revision": "E10.operators-delimiters.v1"
+    },
+    "sources": {
+      "definitions": [],
+      "primary": {
+        "key": {
+          "documentID": "D09.Combined.985d6fdf96e211910591a7ffdda159bd769d56bab75a3fc5e5689b68c68fde31.display",
+          "revision": 1
+        },
+        "profile": "KaTeXCompatibility.v0_19_0",
+        "text": "\\displaystyle \\left(a\\middle|b\\middle\\Vert c\\right]"
+      }
+    }
+  },
+  {
+    "budgets": {
+      "depth": 128,
+      "drawOperations": 65536,
+      "expansionSteps": 1000,
+      "nodes": 16384,
+      "sourceBytes": 65536,
+      "tokens": 16384
+    },
+    "mode": "inline",
+    "registry": {
+      "digest": "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f",
+      "revision": "E10.operators-delimiters.v1"
+    },
+    "sources": {
+      "definitions": [],
+      "primary": {
+        "key": {
+          "documentID": "D09.Combined.149f96254951da67402357d18a1fc72a524c4d49d45868bf3e64bbff95bc67b7.inline",
+          "revision": 1
+        },
+        "profile": "KaTeXCompatibility.v0_19_0",
+        "text": "\\textstyle \\left(a\\middle|b\\middle\\Vert c\\right]"
+      }
+    }
+  },
+  {
+    "budgets": {
+      "depth": 128,
+      "drawOperations": 65536,
+      "expansionSteps": 1000,
+      "nodes": 16384,
+      "sourceBytes": 65536,
+      "tokens": 16384
+    },
+    "mode": "display",
+    "registry": {
+      "digest": "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f",
+      "revision": "E10.operators-delimiters.v1"
+    },
+    "sources": {
+      "definitions": [],
+      "primary": {
+        "key": {
+          "documentID": "D09.Combined.149f96254951da67402357d18a1fc72a524c4d49d45868bf3e64bbff95bc67b7.display",
+          "revision": 1
+        },
+        "profile": "KaTeXCompatibility.v0_19_0",
+        "text": "\\textstyle \\left(a\\middle|b\\middle\\Vert c\\right]"
+      }
+    }
+  }
+]

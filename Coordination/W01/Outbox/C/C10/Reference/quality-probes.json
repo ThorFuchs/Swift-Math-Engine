@@ -1,0 +1,369 @@
+{
+  "status": "Authored finite inspection/measurement selection; no quality pass implied",
+  "caseCount": 24,
+  "sourceModeRequests": 48,
+  "sizeModeAttempts": 96,
+  "cases": [
+    {
+      "id": "w11q-3f4bbb764ef5e5f20261dec9ba88942af4e81885c9f95398cfe760ba1b50f09d",
+      "family": "forced-limits",
+      "source": "\\sum\\limits_{i=1}^{n}i",
+      "sourceUTF8SHA256": "3f4bbb764ef5e5f20261dec9ba88942af4e81885c9f95398cfe760ba1b50f09d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-a95bce1fe9e26e5df1fdaaa39e2baa81ef95e2312e78aff48af1a0e5c5a78e28",
+      "family": "side-limits",
+      "source": "\\sum\\nolimits_{i=1}^{n}i",
+      "sourceUTF8SHA256": "a95bce1fe9e26e5df1fdaaa39e2baa81ef95e2312e78aff48af1a0e5c5a78e28",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-3b1a342af41e78ea3cb2ae8ca860bfead69fbc2f6536baa8fdcf16ab458f2d0d",
+      "family": "starred-name",
+      "source": "\\operatorname*{rank}\\nolimits_{a}^{b}x",
+      "sourceUTF8SHA256": "3b1a342af41e78ea3cb2ae8ca860bfead69fbc2f6536baa8fdcf16ab458f2d0d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-8008a9bcb017831bb8dbc2a3a25984c31bc0b2f4ea07f9f407183fdcc5e3430f",
+      "family": "mathop-group",
+      "source": "\\mathop{{x}}_{a}^{b}y",
+      "sourceUTF8SHA256": "8008a9bcb017831bb8dbc2a3a25984c31bc0b2f4ea07f9f407183fdcc5e3430f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-8fdff274944bdf975d29c95687968ec0a7b3c9440eee1560b67a68495d90e1e8",
+      "family": "integral",
+      "source": "\\int_a^b f(x)\\,dx",
+      "sourceUTF8SHA256": "8fdff274944bdf975d29c95687968ec0a7b3c9440eee1560b67a68495d90e1e8",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-10f1ca117be77d98fc1c76ca03461e8a46cfc06d73750d53a9a63af573df1906",
+      "family": "contour",
+      "source": "\\oint_C f(z)\\,dz",
+      "sourceUTF8SHA256": "10f1ca117be77d98fc1c76ca03461e8a46cfc06d73750d53a9a63af573df1906",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-b77cb0f8248486138492161d35d81acab60c667ede8ca89602e6857fce3417a3",
+      "family": "double-contour",
+      "source": "\\oiint_D f(x,y)",
+      "sourceUTF8SHA256": "b77cb0f8248486138492161d35d81acab60c667ede8ca89602e6857fce3417a3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-e66bc9044477d695c5c6009f32fe48cb36cec4ab3a18ac69d98068446e5152f1",
+      "family": "triple-contour",
+      "source": "\\oiiint_D f(x,y,z)",
+      "sourceUTF8SHA256": "e66bc9044477d695c5c6009f32fe48cb36cec4ab3a18ac69d98068446e5152f1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-56d8736c3ab2ba9e0c26b09a699eec2a99e25af677805ba9d341d51a0a633242",
+      "family": "intop",
+      "source": "\\intop_0^1 x",
+      "sourceUTF8SHA256": "56d8736c3ab2ba9e0c26b09a699eec2a99e25af677805ba9d341d51a0a633242",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-1204ff21ed8f79be0756716c8a882b04ced9a704c257ea56c34d475424ba0095",
+      "family": "smallint",
+      "source": "\\smallint_0^1 x",
+      "sourceUTF8SHA256": "1204ff21ed8f79be0756716c8a882b04ced9a704c257ea56c34d475424ba0095",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-34c43968a72aa5ee52ba15461202a54c3ed350f2d365f8c7b9464aac55d7d237",
+      "family": "fixed",
+      "source": "\\Biggl(\\frac{a}{b}\\Biggr)",
+      "sourceUTF8SHA256": "34c43968a72aa5ee52ba15461202a54c3ed350f2d365f8c7b9464aac55d7d237",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-7d2ca29d93d8d2af3de9e9944e3716fb0c6d64588b4fae3f743635d7dc456208",
+      "family": "null-side",
+      "source": "\\left.\\frac{df}{dx}\\right|_{x=0}",
+      "sourceUTF8SHA256": "7d2ca29d93d8d2af3de9e9944e3716fb0c6d64588b4fae3f743635d7dc456208",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-15083e7f84e8cec58e6dbf3b20cbb6c6ef41525d8286909eaffb9cd9af29dfd2",
+      "family": "middle",
+      "source": "\\left\\{x\\middle|x>0\\right\\}",
+      "sourceUTF8SHA256": "15083e7f84e8cec58e6dbf3b20cbb6c6ef41525d8286909eaffb9cd9af29dfd2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-f132dedc1378145c040ea79831600c07d88d96de3b378f9ddbc4b95de2256084",
+      "family": "multiple-middle",
+      "source": "\\left(a\\middle|b\\middle\\|c\\right)",
+      "sourceUTF8SHA256": "f132dedc1378145c040ea79831600c07d88d96de3b378f9ddbc4b95de2256084",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-79b295b43cf430aa7512ac5ecbd7d33f224dc75eec051dbc96a2cefadc1341c3",
+      "family": "grouped-middle",
+      "source": "\\left(a{\\middle|}b\\right)",
+      "sourceUTF8SHA256": "79b295b43cf430aa7512ac5ecbd7d33f224dc75eec051dbc96a2cefadc1341c3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-80f2ccd73a8256867a91d72a017a03077ce25b2905e3d8ad9d43cce07c7fdad5",
+      "family": "nested",
+      "source": "\\left[\\left(\\frac{a}{b}\\right)\\right]",
+      "sourceUTF8SHA256": "80f2ccd73a8256867a91d72a017a03077ce25b2905e3d8ad9d43cce07c7fdad5",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-a92286c9408686e69c27a5b7dfbf09e79bd56227522c427366b3c1d53832d8e3",
+      "family": "mismatched",
+      "source": "\\left(a+b\\right]",
+      "sourceUTF8SHA256": "a92286c9408686e69c27a5b7dfbf09e79bd56227522c427366b3c1d53832d8e3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-eb67a89c7c8991bc54dbc97fa2f78f9b2346c0abb2060e67ee682d32a18c7bfa",
+      "family": "tall-paren",
+      "source": "\\left(\\frac{1}{\\frac{1}{\\frac{x}{y}}}\\right)",
+      "sourceUTF8SHA256": "eb67a89c7c8991bc54dbc97fa2f78f9b2346c0abb2060e67ee682d32a18c7bfa",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-18313dd8c9c8a464e30d1e4e30514230d2c967c491651e15ff9aef7ad158dbd0",
+      "family": "tall-brace",
+      "source": "\\left\\{\\frac{1}{\\frac{1}{\\frac{x}{y}}}\\right\\}",
+      "sourceUTF8SHA256": "18313dd8c9c8a464e30d1e4e30514230d2c967c491651e15ff9aef7ad158dbd0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-cc622444aa41456dbec0f8727ecb96a76732e68d5f68dcdbd5b3c647b19b2032",
+      "family": "tall-floor",
+      "source": "\\left\\lfloor\\frac{1}{\\frac{1}{\\frac{x}{y}}}\\right\\rfloor",
+      "sourceUTF8SHA256": "cc622444aa41456dbec0f8727ecb96a76732e68d5f68dcdbd5b3c647b19b2032",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-266148d788bdd618b655c1e051d4adfd885fd847176b42a48d0c279f643f6dde",
+      "family": "tall-ceiling",
+      "source": "\\left\\lceil\\frac{1}{\\frac{1}{\\frac{x}{y}}}\\right\\rceil",
+      "sourceUTF8SHA256": "266148d788bdd618b655c1e051d4adfd885fd847176b42a48d0c279f643f6dde",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-a2e7813793dd085ba40f5e772689d17c682f36efb2855cd2ec261b61086fd918",
+      "family": "tall-bar",
+      "source": "\\left\\lVert\\frac{1}{\\frac{1}{\\frac{x}{y}}}\\right\\rVert",
+      "sourceUTF8SHA256": "a2e7813793dd085ba40f5e772689d17c682f36efb2855cd2ec261b61086fd918",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-49180e0d7c7bb692b20f9081baf101d2b2f1478e112a56d8c2f0cc36c054441f",
+      "family": "script-fence",
+      "source": "{\\scriptstyle\\left(\\frac{x}{y}\\right)}",
+      "sourceUTF8SHA256": "49180e0d7c7bb692b20f9081baf101d2b2f1478e112a56d8c2f0cc36c054441f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    },
+    {
+      "id": "w11q-ac19fc2240d4607056084f2381801b30d94cd54fad9f7c81a515cce24aa8fcdb",
+      "family": "function",
+      "source": "\\sin^2 x+\\cos^2 x",
+      "sourceUTF8SHA256": "ac19fc2240d4607056084f2381801b30d94cd54fad9f7c81a515cce24aa8fcdb",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept"
+    }
+  ],
+  "note": "Retain actual assembly/overlay operation counts. These inputs do not prove a threshold transition; reuse measured D09 boundary pairs for threshold claims."
+}

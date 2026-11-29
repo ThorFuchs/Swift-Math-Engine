@@ -1,0 +1,735 @@
+{
+  "kind": "Exact E selected original56wrapper negative native controls; all remain source/Core eligible",
+  "selectionPath": "Evidence/Admission/E09/Selection/selection.json",
+  "selectionSHA256": "c5b1498085e06142e0957a60de1e11ecd409db8fd042455770a5a3884a9fc30b",
+  "rows": [
+    {
+      "id": "native-gap-0",
+      "source": "\\mathrm{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathrm",
+        "source": "\\mathrm{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-1",
+      "source": "\\mathit{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathit",
+        "source": "\\mathit{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-2",
+      "source": "\\mathbf{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathbf",
+        "source": "\\mathbf{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-3",
+      "source": "\\mathnormal{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathnormal",
+        "source": "\\mathnormal{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-4",
+      "source": "\\mathsfit{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathsfit",
+        "source": "\\mathsfit{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-5",
+      "source": "\\mathfrak{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathfrak",
+        "source": "\\mathfrak{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-6",
+      "source": "\\mathsf{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathsf",
+        "source": "\\mathsf{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-7",
+      "source": "\\mathtt{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\mathtt",
+        "source": "\\mathtt{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-8",
+      "source": "\\boldsymbol{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\boldsymbol",
+        "source": "\\boldsymbol{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-9",
+      "source": "\\bold{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\bold",
+        "source": "\\bold{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-10",
+      "source": "\\frak{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\frak",
+        "source": "\\frak{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-11",
+      "source": "\\bm{\\eth}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "\\eth",
+        "command": "\\bm",
+        "source": "\\bm{\\eth}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-12",
+      "source": "\\mathrm{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathrm",
+        "source": "\\mathrm{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-13",
+      "source": "\\mathit{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathit",
+        "source": "\\mathit{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-14",
+      "source": "\\mathbf{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathbf",
+        "source": "\\mathbf{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-15",
+      "source": "\\mathnormal{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathnormal",
+        "source": "\\mathnormal{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-16",
+      "source": "\\mathsfit{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathsfit",
+        "source": "\\mathsfit{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-17",
+      "source": "\\mathfrak{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathfrak",
+        "source": "\\mathfrak{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-18",
+      "source": "\\mathsf{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathsf",
+        "source": "\\mathsf{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-19",
+      "source": "\\mathtt{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\mathtt",
+        "source": "\\mathtt{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-20",
+      "source": "\\boldsymbol{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\boldsymbol",
+        "source": "\\boldsymbol{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-21",
+      "source": "\\bold{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\bold",
+        "source": "\\bold{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-22",
+      "source": "\\frak{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\frak",
+        "source": "\\frak{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-23",
+      "source": "\\bm{ð}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ð",
+        "command": "\\bm",
+        "source": "\\bm{ð}",
+        "reason": [
+          "Exact physical cmap or lookup metric missing"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-24",
+      "source": "\\mathrm{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathrm",
+        "source": "\\mathrm{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-25",
+      "source": "\\mathit{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathit",
+        "source": "\\mathit{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-26",
+      "source": "\\mathbf{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathbf",
+        "source": "\\mathbf{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-27",
+      "source": "\\mathnormal{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathnormal",
+        "source": "\\mathnormal{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-28",
+      "source": "\\mathsfit{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathsfit",
+        "source": "\\mathsfit{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-29",
+      "source": "\\mathbb{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathbb",
+        "source": "\\mathbb{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-30",
+      "source": "\\mathcal{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathcal",
+        "source": "\\mathcal{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-31",
+      "source": "\\mathfrak{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathfrak",
+        "source": "\\mathfrak{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-32",
+      "source": "\\mathscr{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathscr",
+        "source": "\\mathscr{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-33",
+      "source": "\\mathsf{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathsf",
+        "source": "\\mathsf{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-34",
+      "source": "\\mathtt{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\mathtt",
+        "source": "\\mathtt{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-35",
+      "source": "\\boldsymbol{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\boldsymbol",
+        "source": "\\boldsymbol{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-36",
+      "source": "\\Bbb{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\Bbb",
+        "source": "\\Bbb{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-37",
+      "source": "\\bold{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\bold",
+        "source": "\\bold{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-38",
+      "source": "\\frak{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\frak",
+        "source": "\\frak{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-39",
+      "source": "\\bm{ı}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ı",
+        "command": "\\bm",
+        "source": "\\bm{ı}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-40",
+      "source": "\\mathrm{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathrm",
+        "source": "\\mathrm{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-41",
+      "source": "\\mathit{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathit",
+        "source": "\\mathit{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-42",
+      "source": "\\mathbf{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathbf",
+        "source": "\\mathbf{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-43",
+      "source": "\\mathnormal{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathnormal",
+        "source": "\\mathnormal{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-44",
+      "source": "\\mathsfit{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathsfit",
+        "source": "\\mathsfit{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-45",
+      "source": "\\mathbb{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathbb",
+        "source": "\\mathbb{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-46",
+      "source": "\\mathcal{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathcal",
+        "source": "\\mathcal{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-47",
+      "source": "\\mathfrak{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathfrak",
+        "source": "\\mathfrak{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-48",
+      "source": "\\mathscr{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathscr",
+        "source": "\\mathscr{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-49",
+      "source": "\\mathsf{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathsf",
+        "source": "\\mathsf{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-50",
+      "source": "\\mathtt{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\mathtt",
+        "source": "\\mathtt{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-51",
+      "source": "\\boldsymbol{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\boldsymbol",
+        "source": "\\boldsymbol{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-52",
+      "source": "\\Bbb{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\Bbb",
+        "source": "\\Bbb{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-53",
+      "source": "\\bold{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\bold",
+        "source": "\\bold{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-54",
+      "source": "\\frak{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\frak",
+        "source": "\\frak{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    },
+    {
+      "id": "native-gap-55",
+      "source": "\\bm{ȷ}",
+      "kind": "E09-explicit-native-gap",
+      "original": {
+        "input": "ȷ",
+        "command": "\\bm",
+        "source": "\\bm{ȷ}",
+        "reason": [
+          "Pinned runtime uses latin_fallback/system-font behavior; no bundled native fallback authorized"
+        ]
+      }
+    }
+  ]
+}

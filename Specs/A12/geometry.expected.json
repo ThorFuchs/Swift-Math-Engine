@@ -1,0 +1,443 @@
+{
+  "kind": "Hand-derived geometry-unit vectors frozen before candidate outputs",
+  "axisHeight": 0.25,
+  "cells": "Already scaled width/height/depth em triples; synthetic facts, not native glyph measurements",
+  "toleranceEm": 1e-12,
+  "samples": [
+    {
+      "id": "row-column-maxima",
+      "env": "matrix",
+      "stretch": 1,
+      "align": [
+        "c",
+        "c"
+      ],
+      "gaps": [
+        1
+      ],
+      "outer": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            0.5,
+            0.7,
+            0.2
+          ],
+          [
+            1,
+            0.9,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.5,
+            0.4
+          ],
+          [
+            0.4,
+            0.6,
+            0.1
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.8,
+          1
+        ],
+        "rowHeights": [
+          0.9,
+          0.84
+        ],
+        "rowDepths": [
+          0.36,
+          0.4
+        ],
+        "totalHeight": 2.5,
+        "offset": 1.5,
+        "baselinesUp": [
+          0.6,
+          -0.6
+        ],
+        "width": 2.8,
+        "offsets": [
+          [
+            0.15,
+            0
+          ],
+          [
+            0,
+            0.3
+          ]
+        ],
+        "height": 1.5,
+        "depth": 1
+      }
+    },
+    {
+      "id": "array-lr-maxima",
+      "env": "array",
+      "stretch": 1,
+      "align": [
+        "l",
+        "r"
+      ],
+      "gaps": [
+        1
+      ],
+      "outer": [
+        0.5,
+        0.5
+      ],
+      "cells": [
+        [
+          [
+            0.5,
+            0.7,
+            0.2
+          ],
+          [
+            1,
+            0.9,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.5,
+            0.4
+          ],
+          [
+            0.4,
+            0.6,
+            0.1
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.8,
+          1
+        ],
+        "rowHeights": [
+          0.9,
+          0.84
+        ],
+        "rowDepths": [
+          0.36,
+          0.4
+        ],
+        "totalHeight": 2.5,
+        "offset": 1.5,
+        "baselinesUp": [
+          0.6,
+          -0.6
+        ],
+        "width": 3.8,
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.6
+          ]
+        ],
+        "height": 1.5,
+        "depth": 1
+      }
+    },
+    {
+      "id": "cases-gap",
+      "env": "cases",
+      "stretch": 1.2,
+      "align": [
+        "l",
+        "l"
+      ],
+      "gaps": [
+        1
+      ],
+      "outer": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            0.5,
+            0.7,
+            0.2
+          ],
+          [
+            1,
+            0.9,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.5,
+            0.4
+          ],
+          [
+            0.4,
+            0.6,
+            0.1
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.8,
+          1
+        ],
+        "rowHeights": [
+          1.008,
+          1.008
+        ],
+        "rowDepths": [
+          0.432,
+          0.432
+        ],
+        "totalHeight": 2.88,
+        "offset": 1.69,
+        "baselinesUp": [
+          0.682,
+          -0.758
+        ],
+        "width": 2.8,
+        "offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "height": 1.69,
+        "depth": 1.19
+      }
+    },
+    {
+      "id": "one-column-rcases-no-phantom-gap",
+      "env": "rcases",
+      "stretch": 1.2,
+      "align": [
+        "l"
+      ],
+      "gaps": [],
+      "outer": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            0.5,
+            0.7,
+            0.2
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.5,
+            0.4
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.8
+        ],
+        "rowHeights": [
+          1.008,
+          1.008
+        ],
+        "rowDepths": [
+          0.432,
+          0.432
+        ],
+        "totalHeight": 2.88,
+        "offset": 1.69,
+        "baselinesUp": [
+          0.682,
+          -0.758
+        ],
+        "width": 0.8,
+        "offsets": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "height": 1.69,
+        "depth": 1.19
+      }
+    },
+    {
+      "id": "smallmatrix-scaled-cell-facts",
+      "env": "smallmatrix",
+      "stretch": 0.5,
+      "align": [
+        "c",
+        "c"
+      ],
+      "gaps": [
+        0.38892
+      ],
+      "outer": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            0.35,
+            0.49,
+            0.14
+          ],
+          [
+            0.7,
+            0.63,
+            0.07
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.35,
+            0.28
+          ],
+          [
+            0.28,
+            0.42,
+            0.07
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.56,
+          0.7
+        ],
+        "rowHeights": [
+          0.63,
+          0.42
+        ],
+        "rowDepths": [
+          0.18,
+          0.28
+        ],
+        "totalHeight": 1.51,
+        "offset": 1.005,
+        "baselinesUp": [
+          0.375,
+          -0.225
+        ],
+        "width": 1.64892,
+        "offsets": [
+          [
+            0.105,
+            0
+          ],
+          [
+            0,
+            0.21
+          ]
+        ],
+        "height": 1.005,
+        "depth": 0.505
+      }
+    },
+    {
+      "id": "aligned-jot-only-between-rows",
+      "env": "aligned",
+      "stretch": 1,
+      "align": [
+        "r",
+        "l"
+      ],
+      "gaps": [
+        0
+      ],
+      "outer": [
+        0,
+        0
+      ],
+      "jot": 0.3,
+      "cells": [
+        [
+          [
+            0.5,
+            0.7,
+            0.2
+          ],
+          [
+            1,
+            0.9,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.5,
+            0.4
+          ],
+          [
+            0.4,
+            0.6,
+            0.1
+          ]
+        ]
+      ],
+      "expected": {
+        "columnWidths": [
+          0.8,
+          1
+        ],
+        "rowHeights": [
+          0.9,
+          0.84
+        ],
+        "rowDepths": [
+          0.66,
+          0.4
+        ],
+        "totalHeight": 2.8,
+        "offset": 1.65,
+        "baselinesUp": [
+          0.75,
+          -0.75
+        ],
+        "width": 1.8,
+        "offsets": [
+          [
+            0.3,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "height": 1.65,
+        "depth": 1.15
+      }
+    }
+  ]
+}
