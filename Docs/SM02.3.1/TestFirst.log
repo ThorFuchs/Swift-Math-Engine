@@ -1,0 +1,9 @@
+Sealed base: 5764f6477edd0d067e6d9d0f4540aa5d7753d59d
+Test source SHA-256: dd7c0727ada039525da8e1ffca6582bf94e030ab64a4d3ee90853ca01ecbaa24
+Apple Swift 6.4.2, Swift language mode 6, typecheck exit 1 as expected before importing the real target.
+Tests/RhoeMathFontDataTests/FontDataPreflightTests.swift:2:8: error: no such module 'RhoeMathFontData'
+1 | import XCTest
+2 | import RhoeMathFontData
+  |        `- error: no such module 'RhoeMathFontData'
+3 |
+4 | final class FontDataPreflightTests: XCTestCase {

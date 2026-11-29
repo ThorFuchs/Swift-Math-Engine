@@ -1,0 +1,23 @@
+{
+  "accentGlyphCount": 95,
+  "accentRolesSHA256": "a314b051ae9811c69d32cef87af132a57f1ff36e8ffcd281f8df9d0aaf0f0a28",
+  "assemblyParts": 3,
+  "changedFontRejected": true,
+  "changedRolesRejected": true,
+  "decorationConstructions": 15,
+  "decorationGlyphCount": 61,
+  "decorationRolesSHA256": "dca1ab5bff0fbc407926540107d37e7d18761e4957c2530e0cd4117c86150a10",
+  "gsubSHA256": "2692052a2b2dd66ef649980eb90ef500adca39d91eabdf7617d2f915a3dcd567",
+  "katexDigitAdvance": 0.5,
+  "katexDigitHeight": 0.64444,
+  "katexGlyphs": 286,
+  "katexSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+  "katexUnits": 1000,
+  "lastVariantAdvance": 3821,
+  "mathAdvance": 681,
+  "mathGlyph": 3300,
+  "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+  "parenthesisGlyph": 1064,
+  "stixSHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+  "variantCount": 13
+}

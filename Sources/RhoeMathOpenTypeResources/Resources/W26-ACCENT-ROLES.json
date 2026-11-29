@@ -1,0 +1,2538 @@
+{
+  "baseHeightPolicy": {
+    "comparison": "strictGreaterThan",
+    "controlFontDesignUnits": [
+      655,
+      656,
+      657
+    ],
+    "measurement": "Actual post-dtls nucleus ink top above baseline before accent placement, converted to that nucleus font design units; no logical height/advance/whole-accent or device pixel measurement",
+    "revision": "W26.E.post-dtls-ink-top.v1",
+    "thresholdFontDesignUnits": 656
+  },
+  "fontSHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+  "globalFontFeatures": [],
+  "mathDefault": {
+    "language": "default",
+    "requiredFeatureIndex": 65535,
+    "script": "math"
+  },
+  "metricsPolicy": "Use actual substitute advance, ink, italic correction, kern and attachment; absence stays absent; no inherited original metrics",
+  "nativeAdmission": false,
+  "physicalClosure": [
+    {
+      "CFFExpandedOutlineSHA256": "9a5ef3931b95fd5b37de62ffa61a42276b2817ba58488bcd1d6733f938662742",
+      "CFFOutlineBounds": [
+        32,
+        0,
+        257,
+        673
+      ],
+      "CFFOutlineOperations": 19,
+      "advance": 285,
+      "extendedShape": false,
+      "glyphID": 263,
+      "glyphName": "i",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 32,
+      "mathKern": {
+        "bottomRight": {
+          "deviceOffsets": [
+            0
+          ],
+          "heights": [],
+          "values": [
+            25
+          ]
+        }
+      },
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 145
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3ce7cf11ff4fdd9042eaf85371533abdb84d18ae4255e5e4af990cfddeea3108",
+      "CFFOutlineBounds": [
+        -95,
+        -235,
+        198,
+        673
+      ],
+      "CFFOutlineOperations": 19,
+      "advance": 263,
+      "extendedShape": false,
+      "glyphID": 265,
+      "glyphName": "j",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -95,
+      "mathKern": {
+        "bottomLeft": {
+          "deviceOffsets": [
+            0
+          ],
+          "heights": [],
+          "values": [
+            107
+          ]
+        }
+      },
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 140
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e1946097fbd931fa3c3828e83d88726eb3a35c287339ee9fbba7b3825a60911a",
+      "CFFOutlineBounds": [
+        32,
+        0,
+        257,
+        482
+      ],
+      "CFFOutlineOperations": 13,
+      "advance": 285,
+      "extendedShape": false,
+      "glyphID": 368,
+      "glyphName": "i.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 32,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3e1b91d2b25fa2464521f4f44bb5d9ee816929523d14330edbfe2cf8be172904",
+      "CFFOutlineBounds": [
+        -95,
+        -235,
+        183,
+        482
+      ],
+      "CFFOutlineOperations": 13,
+      "advance": 263,
+      "extendedShape": false,
+      "glyphID": 383,
+      "glyphName": "j.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -95,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 130
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5daf4cac6870d7afb34b02d0b06e3e0d4224936a6c26b35a58cebb05b7189cc1",
+      "CFFOutlineBounds": [
+        -338,
+        521,
+        -176,
+        674
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 728,
+      "glyphName": "uni0300",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -338,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "ab1e2cbb495e8827fba7074543660cfaaa0661d45fac86fbd0b4ad3890bcaf16",
+      "CFFOutlineBounds": [
+        -284,
+        521,
+        -121,
+        674
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 730,
+      "glyphName": "uni0301",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -284,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c46ca7b84b1e2cbe7aa9805d2ddc0a6742ebf6fecccb4c57c5054e0ee701ed25",
+      "CFFOutlineBounds": [
+        -371,
+        521,
+        -89,
+        674
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 732,
+      "glyphName": "uni0302",
+      "horizontal": {
+        "assembly": null,
+        "variants": [
+          {
+            "advance": 283,
+            "glyph": 732
+          },
+          {
+            "advance": 574,
+            "glyph": 1395
+          },
+          {
+            "advance": 1003,
+            "glyph": 1396
+          },
+          {
+            "advance": 1496,
+            "glyph": 1397
+          },
+          {
+            "advance": 1932,
+            "glyph": 1398
+          },
+          {
+            "advance": 2385,
+            "glyph": 1399
+          }
+        ]
+      },
+      "italicCorrection": null,
+      "leftSideBearing": -371,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "13d2fa341499ac89735745eef596f99cff0db0475e956564ebd5c204b5b26513",
+      "CFFOutlineBounds": [
+        -386,
+        533,
+        -65,
+        642
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 742,
+      "glyphName": "uni0303",
+      "horizontal": {
+        "assembly": null,
+        "variants": [
+          {
+            "advance": 322,
+            "glyph": 742
+          },
+          {
+            "advance": 574,
+            "glyph": 1405
+          },
+          {
+            "advance": 1003,
+            "glyph": 1406
+          },
+          {
+            "advance": 1496,
+            "glyph": 1407
+          },
+          {
+            "advance": 1932,
+            "glyph": 1408
+          },
+          {
+            "advance": 2385,
+            "glyph": 1409
+          }
+        ]
+      },
+      "italicCorrection": null,
+      "leftSideBearing": -386,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "cc6d1f3456c9643262eac3defb6c6f43e3e2e6c24d1df8b3e9cf82e22916c9e4",
+      "CFFOutlineBounds": [
+        -375,
+        555,
+        -85,
+        610
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 744,
+      "glyphName": "uni0304",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -375,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "4b001936ecbdc543166e9c091c766e19cb1dc488b6f3f7994da3df63b0322b99",
+      "CFFOutlineBounds": [
+        -377,
+        529,
+        -84,
+        683
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 748,
+      "glyphName": "uni0306",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -377,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "56e30edc16b0619046b19ba75bd69dabbd25bb24c5fb5e04ba6545107c01a6ec",
+      "CFFOutlineBounds": [
+        -287,
+        560,
+        -173,
+        673
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 758,
+      "glyphName": "uni0307",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -287,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3387a3aa9eaeb241eeca7cb39d80321314e36abebdfaae336da1c4622bd7531f",
+      "CFFOutlineBounds": [
+        -396,
+        560,
+        -64,
+        672
+      ],
+      "CFFOutlineOperations": 12,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 760,
+      "glyphName": "uni0308",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -396,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "ae2d8a4c753fb354fe7261c2927c11690cd06512bbb92b2b41d3e145c234d05f",
+      "CFFOutlineBounds": [
+        -333,
+        530,
+        -128,
+        729
+      ],
+      "CFFOutlineOperations": 12,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 764,
+      "glyphName": "uni030A",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -333,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -236
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c70de9510557ab80a4dc62f1ab3db4567a6ae8d69693131ea09c9707482c9ea0",
+      "CFFOutlineBounds": [
+        -371,
+        525,
+        -89,
+        678
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 768,
+      "glyphName": "uni030C",
+      "horizontal": {
+        "assembly": null,
+        "variants": [
+          {
+            "advance": 283,
+            "glyph": 768
+          },
+          {
+            "advance": 574,
+            "glyph": 1430
+          },
+          {
+            "advance": 1003,
+            "glyph": 1431
+          },
+          {
+            "advance": 1496,
+            "glyph": 1432
+          },
+          {
+            "advance": 1932,
+            "glyph": 1433
+          },
+          {
+            "advance": 2385,
+            "glyph": 1434
+          }
+        ]
+      },
+      "italicCorrection": null,
+      "leftSideBearing": -371,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "cb9a78a003ab76d0878e97ac774cba39439aeee69cb574f73380f7f5c4314c9a",
+      "CFFOutlineBounds": [
+        8,
+        0,
+        305,
+        683
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 285,
+      "extendedShape": false,
+      "glyphID": 1268,
+      "glyphName": "uni2148",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 35
+      },
+      "leftSideBearing": 8,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 250
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "da3e0cfdef5aac0c96f95e6d78e3b7d11339f08f023e20bd580878aec2937d23",
+      "CFFOutlineBounds": [
+        -155,
+        -222,
+        305,
+        683
+      ],
+      "CFFOutlineOperations": 26,
+      "advance": 284,
+      "extendedShape": false,
+      "glyphID": 1269,
+      "glyphName": "uni2149",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 35
+      },
+      "leftSideBearing": -155,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 250
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3d1940f7bb104feb71fe1cba860fec8ca6d8bdc3ab2993c9523aedded3314eef",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        573,
+        754
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 573,
+      "extendedShape": false,
+      "glyphID": 1395,
+      "glyphName": "circumflex.s1",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "16cad9fa861792fc1f89aa8a150a14518faccd29c306c8dcad970ce593785430",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1002,
+        754
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1002,
+      "extendedShape": false,
+      "glyphID": 1396,
+      "glyphName": "circumflex.s2",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "4729e9e4c21e00a131ebbfd85a942286486ef0b48490c37342522e379a60ef09",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1495,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1495,
+      "extendedShape": false,
+      "glyphID": 1397,
+      "glyphName": "circumflex.s3",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6d847fda5a44622136c815c3345f89db0385d7da8932de5175d3afc27c546c82",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1931,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1931,
+      "extendedShape": false,
+      "glyphID": 1398,
+      "glyphName": "circumflex.s4",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "41c6b6e8b1eba62f40e4506089f0033646ae486a3a3f16a4da9b506d1572ab2e",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        2384,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 2384,
+      "extendedShape": false,
+      "glyphID": 1399,
+      "glyphName": "circumflex.s5",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "8c86594d9b2b1ec6c6075b44d12bb933c93132549719036b36fef8a53bc5d0bf",
+      "CFFOutlineBounds": [
+        0,
+        591,
+        573,
+        711
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 573,
+      "extendedShape": false,
+      "glyphID": 1405,
+      "glyphName": "tilde.s1",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f798bca7f22184ae93715e25f434f7b71441594ef317327975c3b629b81d57bd",
+      "CFFOutlineBounds": [
+        0,
+        591,
+        1002,
+        747
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 1002,
+      "extendedShape": false,
+      "glyphID": 1406,
+      "glyphName": "tilde.s2",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "9807bf6439f3e11f91940704fdcd304ee8390eaf10d4d4d3dc7b57f9a8dee227",
+      "CFFOutlineBounds": [
+        0,
+        591,
+        1495,
+        761
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 1495,
+      "extendedShape": false,
+      "glyphID": 1407,
+      "glyphName": "tilde.s3",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "8a7353ab81d855e4092631cee369ef874ec77043452d40e92c6e25b2abc18cae",
+      "CFFOutlineBounds": [
+        0,
+        591,
+        1931,
+        758
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 1931,
+      "extendedShape": false,
+      "glyphID": 1408,
+      "glyphName": "tilde.s4",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "42620b0d8a23ee9a3571a09eb2909ba8508b0d4a9bf882b5b53e7c3d45f9a999",
+      "CFFOutlineBounds": [
+        0,
+        591,
+        2384,
+        757
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 2384,
+      "extendedShape": false,
+      "glyphID": 1409,
+      "glyphName": "tilde.s5",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "07a212c3bcab59453916e251b7db0b611709146585bac927508bf1d4d8b45750",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        573,
+        754
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 573,
+      "extendedShape": false,
+      "glyphID": 1430,
+      "glyphName": "caroncomb.s1",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "01f501b0b10a1f6c2e9a75e9fb26d92b25c75eefd745ddd0b4301cb18753ca9f",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1002,
+        754
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1002,
+      "extendedShape": false,
+      "glyphID": 1431,
+      "glyphName": "caroncomb.s2",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "8bf8d255119edd4f0046328ef4a9891ad230202f094880b7c455173c346af6c3",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1495,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1495,
+      "extendedShape": false,
+      "glyphID": 1432,
+      "glyphName": "caroncomb.s3",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "714bd2e4e7591bc3ef73bac43dfd4efa337f75a43fe7dd8c592990f411339615",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        1931,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 1931,
+      "extendedShape": false,
+      "glyphID": 1433,
+      "glyphName": "caroncomb.s4",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "69a84a2db52e1dfddf56a9a01e6fb82c6a93266c5525bf625d8a9a82202bdb97",
+      "CFFOutlineBounds": [
+        0,
+        536,
+        2384,
+        756
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 2384,
+      "extendedShape": false,
+      "glyphID": 1434,
+      "glyphName": "caroncomb.s5",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "mathKern": null,
+      "topAccentAttachment": null,
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "08a45adb60b4bea78a9fce623a6742103f5718f9e91ec83776f9a1acb58c141e",
+      "CFFOutlineBounds": [
+        17,
+        0,
+        314,
+        701
+      ],
+      "CFFOutlineOperations": 19,
+      "advance": 331,
+      "extendedShape": false,
+      "glyphID": 3280,
+      "glyphName": "u1D422",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 17,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 160
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "81ac854d12b9fb6c52c9566287a55a4730f637eab528fd972c23f39e343dc2b4",
+      "CFFOutlineBounds": [
+        17,
+        0,
+        314,
+        482
+      ],
+      "CFFOutlineOperations": 13,
+      "advance": 331,
+      "extendedShape": false,
+      "glyphID": 3281,
+      "glyphName": "u1D422.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 17,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 160
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6e179739f88de4581c3e7e24a0e37de715b262d5598aed5edda95d2536c8d7c2",
+      "CFFOutlineBounds": [
+        -112,
+        -235,
+        244,
+        701
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 284,
+      "extendedShape": false,
+      "glyphID": 3282,
+      "glyphName": "u1D423",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -112,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 150
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "be9398d1123135fb58e9e804a0cad0185b534c2e8db455c1a2ff35988195e184",
+      "CFFOutlineBounds": [
+        -112,
+        -235,
+        234,
+        482
+      ],
+      "CFFOutlineOperations": 14,
+      "advance": 284,
+      "extendedShape": false,
+      "glyphID": 3283,
+      "glyphName": "u1D423.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -112,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 150
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5f5c4581d2ed47a9225ff99ce4cdaafc15d0d7c4478dc4f26134228205fa665e",
+      "CFFOutlineBounds": [
+        52,
+        -9,
+        255,
+        665
+      ],
+      "CFFOutlineOperations": 22,
+      "advance": 274,
+      "extendedShape": false,
+      "glyphID": 3334,
+      "glyphName": "u1D456",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": 52,
+      "mathKern": {
+        "bottomLeft": {
+          "deviceOffsets": [
+            0
+          ],
+          "heights": [],
+          "values": [
+            12
+          ]
+        }
+      },
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 220
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "61120dd2ffa33dde4b3fb7920ca95892f266a3b1a33f6dcdf75a2009f1feb718",
+      "CFFOutlineBounds": [
+        52,
+        -9,
+        255,
+        476
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 274,
+      "extendedShape": false,
+      "glyphID": 3335,
+      "glyphName": "u1D456.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 52,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 180
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "9a3f5d03df1299bd597856882b4758af39546d4abbd896f3a1e2be93860f6982",
+      "CFFOutlineBounds": [
+        9,
+        -225,
+        400,
+        665
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 431,
+      "extendedShape": false,
+      "glyphID": 3336,
+      "glyphName": "u1D457",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": 9,
+      "mathKern": {
+        "bottomRight": {
+          "deviceOffsets": [
+            0,
+            0,
+            0
+          ],
+          "heights": [
+            293
+          ],
+          "values": [
+            -16,
+            48
+          ]
+        },
+        "topLeft": {
+          "deviceOffsets": [
+            0
+          ],
+          "heights": [],
+          "values": [
+            -143
+          ]
+        }
+      },
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 360
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c4c20b9a4fbaebf69767ca636698294ab4790ae373559923b6172f94409c83b3",
+      "CFFOutlineBounds": [
+        9,
+        -225,
+        374,
+        476
+      ],
+      "CFFOutlineOperations": 14,
+      "advance": 431,
+      "extendedShape": false,
+      "glyphID": 3337,
+      "glyphName": "u1D457.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 9,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 320
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e9d2eabf3fe3bbbbc8fded93a3b50ad90a11ea4c3e52db8a45e5360f5ce22b23",
+      "CFFOutlineBounds": [
+        52,
+        -12,
+        319,
+        698
+      ],
+      "CFFOutlineOperations": 22,
+      "advance": 350,
+      "extendedShape": false,
+      "glyphID": 3392,
+      "glyphName": "u1D48A",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": 52,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 260
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "89c6df73feb40d63bba0fa33f44d882eba569ab8eb9de4df4609d897493c57c6",
+      "CFFOutlineBounds": [
+        52,
+        -12,
+        319,
+        476
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 350,
+      "extendedShape": false,
+      "glyphID": 3393,
+      "glyphName": "u1D48A.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 52,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 210
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "409dac093dd2072d607c2eddc8d7ed9289c1ad55f24b36330d2458dc1e22881e",
+      "CFFOutlineBounds": [
+        15,
+        -230,
+        499,
+        698
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 500,
+      "extendedShape": false,
+      "glyphID": 3394,
+      "glyphName": "u1D48B",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 70
+      },
+      "leftSideBearing": 15,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 450
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "06fd4c44a94b6dd8eb6f71af5b5b627cf618612922a57e9b242c2c76d3c023de",
+      "CFFOutlineBounds": [
+        15,
+        -230,
+        476,
+        476
+      ],
+      "CFFOutlineOperations": 14,
+      "advance": 500,
+      "extendedShape": false,
+      "glyphID": 3395,
+      "glyphName": "u1D48B.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 15,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 400
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "a885e4e131c19b3e2689f4ecd7d8c740fc738050b236a73ac01b2eb009890333",
+      "CFFOutlineBounds": [
+        44,
+        -19,
+        330,
+        695
+      ],
+      "CFFOutlineOperations": 23,
+      "advance": 388,
+      "extendedShape": false,
+      "glyphID": 3538,
+      "glyphName": "u1D526",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 44,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 185
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3c47871b1ce9419297c9986d88d032b64421b5ad1fbf0b3fe2615879298fae43",
+      "CFFOutlineBounds": [
+        44,
+        -19,
+        330,
+        487
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 388,
+      "extendedShape": false,
+      "glyphID": 3539,
+      "glyphName": "u1D526.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 44,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 185
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5f9176f9aed96d24fb5a658330160ed35adf8e7a829d93956ce88cca0040905e",
+      "CFFOutlineBounds": [
+        44,
+        -214,
+        304,
+        695
+      ],
+      "CFFOutlineOperations": 25,
+      "advance": 334,
+      "extendedShape": false,
+      "glyphID": 3540,
+      "glyphName": "u1D527",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 44,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 200
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "079665d2028434e3025cccc112575510aa92454ece49ee2f8cfd9c7cc5ecee3e",
+      "CFFOutlineBounds": [
+        44,
+        -214,
+        304,
+        487
+      ],
+      "CFFOutlineOperations": 19,
+      "advance": 334,
+      "extendedShape": false,
+      "glyphID": 3541,
+      "glyphName": "u1D527.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 44,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 200
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "2da667c8cb2e8255dd527f7ebafef178be2b91e6bbacec45efee7fee94e6d80d",
+      "CFFOutlineBounds": [
+        34,
+        -25,
+        386,
+        718
+      ],
+      "CFFOutlineOperations": 24,
+      "advance": 435,
+      "extendedShape": false,
+      "glyphID": 3592,
+      "glyphName": "u1D58E",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 34,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 210
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5d67ba021de0819ca5463ed2c0712638c734cc1ee363c30da3cfcbd574a59010",
+      "CFFOutlineBounds": [
+        34,
+        -25,
+        386,
+        485
+      ],
+      "CFFOutlineOperations": 18,
+      "advance": 435,
+      "extendedShape": false,
+      "glyphID": 3593,
+      "glyphName": "u1D58E.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 34,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 210
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "2a5bcee1e5a38eb7ecb88c7485007b0c90c42837689816c718de8d57148c21ce",
+      "CFFOutlineBounds": [
+        39,
+        -219,
+        350,
+        718
+      ],
+      "CFFOutlineOperations": 25,
+      "advance": 404,
+      "extendedShape": false,
+      "glyphID": 3594,
+      "glyphName": "u1D58F",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 39,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d863388b61df5b006f86c8bf5bb25cbf2b8bb9fe721bb7d8105a652eedfaf380",
+      "CFFOutlineBounds": [
+        39,
+        -219,
+        350,
+        485
+      ],
+      "CFFOutlineOperations": 19,
+      "advance": 404,
+      "extendedShape": false,
+      "glyphID": 3595,
+      "glyphName": "u1D58F.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 39,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d85d3dbb992578ce0115aab2b551410968f4e78a15f4ab560d56364e75e2368a",
+      "CFFOutlineBounds": [
+        66,
+        0,
+        214,
+        688
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 280,
+      "extendedShape": false,
+      "glyphID": 3639,
+      "glyphName": "u1D55A",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 66,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 140
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "9196e0cc52aaef06ad7944f7b7181b812575009a2893925148c12c9a3123b59b",
+      "CFFOutlineBounds": [
+        66,
+        0,
+        214,
+        456
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 280,
+      "extendedShape": false,
+      "glyphID": 3640,
+      "glyphName": "u1D55A.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 66,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 140
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "57e4cd17f3a8844744f9de9df6cddc0839ac9ec80f754194a676ca6058b17748",
+      "CFFOutlineBounds": [
+        -56,
+        -222,
+        214,
+        688
+      ],
+      "CFFOutlineOperations": 24,
+      "advance": 280,
+      "extendedShape": false,
+      "glyphID": 3641,
+      "glyphName": "u1D55B",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -56,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 135
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "66a809a3149faf6b34e73d9bc240c0096331cc01700d26abbebfa95300e8b30b",
+      "CFFOutlineBounds": [
+        -56,
+        -222,
+        214,
+        456
+      ],
+      "CFFOutlineOperations": 14,
+      "advance": 280,
+      "extendedShape": false,
+      "glyphID": 3642,
+      "glyphName": "u1D55B.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -56,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 135
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "b11f227f9ca5018f02dba8fd5837ba8a5eb5519dbeb7240d2ae21f6084f31efb",
+      "CFFOutlineBounds": [
+        65,
+        0,
+        175,
+        675
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 239,
+      "extendedShape": false,
+      "glyphID": 3693,
+      "glyphName": "u1D5C2",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 130
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "dbe8fed646ad0a3800e80bfdb2d3971ed7d95029de66891eb36c21d7ad251344",
+      "CFFOutlineBounds": [
+        79,
+        0,
+        159,
+        474
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 239,
+      "extendedShape": false,
+      "glyphID": 3694,
+      "glyphName": "u1D5C2.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 79,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 120
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "db113cec9859b7192cff4be158f0f53829bb287049b06a5c3d5fd21ee2c33a06",
+      "CFFOutlineBounds": [
+        -38,
+        -229,
+        176,
+        675
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 239,
+      "extendedShape": false,
+      "glyphID": 3695,
+      "glyphName": "u1D5C3",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -38,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 130
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "33dd730bb1eed8b0298129424055e69045f753cca86a4fcff913d09b6590307d",
+      "CFFOutlineBounds": [
+        -38,
+        -229,
+        160,
+        474
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 239,
+      "extendedShape": false,
+      "glyphID": 3696,
+      "glyphName": "u1D5C3.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -38,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 120
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "300b6ba61f423688859f4c4dfb78ecbf4e05fba0e712da142fab09f0ad8d1799",
+      "CFFOutlineBounds": [
+        54,
+        0,
+        211,
+        701
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 264,
+      "extendedShape": false,
+      "glyphID": 3747,
+      "glyphName": "u1D5F6",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 54,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 140
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6fa4980f5a0a87e508bc81bf20b68e6f519a2bfae8c841c747642ee31c63b589",
+      "CFFOutlineBounds": [
+        65,
+        0,
+        199,
+        473
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 264,
+      "extendedShape": false,
+      "glyphID": 3748,
+      "glyphName": "u1D5F6.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 130
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "a0d20b4962dea5b728ef785f22665de716d50e3e153188e0bf999d4568eae5d2",
+      "CFFOutlineBounds": [
+        -48,
+        -229,
+        213,
+        687
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 265,
+      "extendedShape": false,
+      "glyphID": 3749,
+      "glyphName": "u1D5F7",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -48,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 140
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "4634d8ae79a36c31f07e4a5b74712475ff440d3e9e6c7996c7f4a3c76c4f9d64",
+      "CFFOutlineBounds": [
+        -48,
+        -229,
+        201,
+        473
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 265,
+      "extendedShape": false,
+      "glyphID": 3750,
+      "glyphName": "u1D5F7.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -48,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 130
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "66b49fa29a9dcca0969c2d1edd177bc5d204e09c229a85d0d5d0f9ef254f335a",
+      "CFFOutlineBounds": [
+        26,
+        0,
+        239,
+        673
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 229,
+      "extendedShape": false,
+      "glyphID": 3801,
+      "glyphName": "u1D62A",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 25
+      },
+      "leftSideBearing": 26,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 220
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "bd04f4458a84da43949d3634048cd7e733f252d2167e0c2eb9fb80514307bf99",
+      "CFFOutlineBounds": [
+        26,
+        0,
+        194,
+        474
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 229,
+      "extendedShape": false,
+      "glyphID": 3802,
+      "glyphName": "u1D62A.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 26,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 180
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "4c048b6119837e88654dbc8cdbcca74144876f7028aeb008082995b6d17791cb",
+      "CFFOutlineBounds": [
+        -7,
+        -229,
+        355,
+        673
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 350,
+      "extendedShape": false,
+      "glyphID": 3803,
+      "glyphName": "u1D62B",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 25
+      },
+      "leftSideBearing": -7,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 330
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "725b58f87c17e79ac87f112820abad995aacdb7e576ca98520e5b73236ab8167",
+      "CFFOutlineBounds": [
+        -7,
+        -229,
+        315,
+        474
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 350,
+      "extendedShape": false,
+      "glyphID": 3804,
+      "glyphName": "u1D62B.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -7,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 295
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "659d5138c85547b2244d0621c395cb2dec089b3a7f2d24c87d7c008c6e27de71",
+      "CFFOutlineBounds": [
+        12,
+        0,
+        273,
+        691
+      ],
+      "CFFOutlineOperations": 11,
+      "advance": 253,
+      "extendedShape": false,
+      "glyphID": 3855,
+      "glyphName": "u1D65E",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 45
+      },
+      "leftSideBearing": 12,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 225
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fed79f4b7a281326c0b29b79178401bf83f4df630583269210c11756ccf049ee",
+      "CFFOutlineBounds": [
+        12,
+        0,
+        232,
+        473
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 253,
+      "extendedShape": false,
+      "glyphID": 3856,
+      "glyphName": "u1D65E.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 12,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 185
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "cc16248f937cbe38a8533df465fa6dce7384fa7181bb8e3ba93472255b38ed4c",
+      "CFFOutlineBounds": [
+        -9,
+        -229,
+        402,
+        691
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 385,
+      "extendedShape": false,
+      "glyphID": 3857,
+      "glyphName": "u1D65F",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 45
+      },
+      "leftSideBearing": -9,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 360
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c3d062d5881b93fcd840b95f573dfe3133c7e10a6a65bd681be167547e870b01",
+      "CFFOutlineBounds": [
+        -9,
+        -229,
+        364,
+        473
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 385,
+      "extendedShape": false,
+      "glyphID": 3858,
+      "glyphName": "u1D65F.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -9,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 310
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "df485dcc4a00d97bd818e256e5efeb6c2257c6a04d59771009c6a4d0de4e02eb",
+      "CFFOutlineBounds": [
+        100,
+        0,
+        486,
+        677
+      ],
+      "CFFOutlineOperations": 29,
+      "advance": 540,
+      "extendedShape": false,
+      "glyphID": 3909,
+      "glyphName": "u1D692",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 100,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "350693f061d5b39408f4f945d4b29e218c2b33377d36e79b2a0878a9d9c98f88",
+      "CFFOutlineBounds": [
+        100,
+        0,
+        486,
+        456
+      ],
+      "CFFOutlineOperations": 23,
+      "advance": 540,
+      "extendedShape": false,
+      "glyphID": 3910,
+      "glyphName": "u1D692.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 100,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "48c0d7699b5df0d93909b42a7f9a3404c679538c85e86cb4d342693c85357b25",
+      "CFFOutlineBounds": [
+        46,
+        -226,
+        440,
+        677
+      ],
+      "CFFOutlineOperations": 24,
+      "advance": 540,
+      "extendedShape": false,
+      "glyphID": 3911,
+      "glyphName": "u1D693",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 46,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f28ab7832a5fbb1984d91b1bf92d792cc0dec448f83ab0d4936e7488be5c255f",
+      "CFFOutlineBounds": [
+        46,
+        -226,
+        420,
+        456
+      ],
+      "CFFOutlineOperations": 18,
+      "advance": 540,
+      "extendedShape": false,
+      "glyphID": 3912,
+      "glyphName": "u1D693.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 46,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fcb8601de859a9590846e24718b5ac95191207bb5d76f44eed3858250b5113b0",
+      "CFFOutlineBounds": [
+        -323,
+        521,
+        -118,
+        649
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4798,
+      "glyphName": "uni0300.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -323,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3886fdf357ceeb854fef29dd1f1e8de57d574c017513cf7a6a9069f38fa66d5b",
+      "CFFOutlineBounds": [
+        -343,
+        521,
+        -138,
+        649
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4799,
+      "glyphName": "uni0301.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -343,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fdb39901896cb29e460bf7f4e8dd6ca9b4fe8a80fcafff93c5c5d9d31d508ab8",
+      "CFFOutlineBounds": [
+        -377,
+        521,
+        -83,
+        659
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4800,
+      "glyphName": "uni0302.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -377,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "0764495584fd1cc0bd907d01b34e484dbee772b50677555093fcbeeb2a363dd9",
+      "CFFOutlineBounds": [
+        -377,
+        521,
+        -83,
+        659
+      ],
+      "CFFOutlineOperations": 8,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4801,
+      "glyphName": "uni030C.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -377,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5a3985c0fd7724329bc555f12a875e57439ce4a6abbd5b9cbdffa8152ed036ed",
+      "CFFOutlineBounds": [
+        -393,
+        535,
+        -67,
+        639
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4802,
+      "glyphName": "uni0303.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -393,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "aa08b568d4e4a575e87f54bf34ab57af65a57b2bf34c8c01293ebd68a01f10b6",
+      "CFFOutlineBounds": [
+        -399,
+        533,
+        -61,
+        640
+      ],
+      "CFFOutlineOperations": 12,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4803,
+      "glyphName": "uni0308.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -399,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f2449a7c748c3775a1ba77c11c1f5c78f843c959d1ccedf06dbf54cc4c236059",
+      "CFFOutlineBounds": [
+        -377,
+        549,
+        -83,
+        602
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4804,
+      "glyphName": "uni0304.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -377,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "34f96e1520a292204b211761464a80faa18cfe64f4deeaaa1595f8c0c5ffc1c5",
+      "CFFOutlineBounds": [
+        -378,
+        535,
+        -82,
+        688
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4805,
+      "glyphName": "uni0306.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -378,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "359eb152a91289de012ed144add3c1f60e9e4ac657590f712a8fb3257a924e45",
+      "CFFOutlineBounds": [
+        -333,
+        532,
+        -128,
+        722
+      ],
+      "CFFOutlineOperations": 12,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4811,
+      "glyphName": "uni030A.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -333,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "8619dabcbb31d3e6e81c313ca1014403a4dd54e6560718cc13d5f841fcdbe354",
+      "CFFOutlineBounds": [
+        -293,
+        548,
+        -167,
+        665
+      ],
+      "CFFOutlineOperations": 6,
+      "advance": 0,
+      "extendedShape": false,
+      "glyphID": 4812,
+      "glyphName": "uni0307.mathcap",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -293,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": -230
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "981f797e60aa6cb04dfb1aca6708f22dfdbc4afff0bfb9dbc85bf65aa9f04ba5",
+      "CFFOutlineBounds": [
+        8,
+        0,
+        260,
+        456
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 285,
+      "extendedShape": false,
+      "glyphID": 5254,
+      "glyphName": "uni2148.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 8,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 200
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6f82e66b41683277251523ec2aae4f96e88167184441b082cbc00dae4a23e4ad",
+      "CFFOutlineBounds": [
+        -155,
+        -222,
+        260,
+        456
+      ],
+      "CFFOutlineOperations": 16,
+      "advance": 284,
+      "extendedShape": false,
+      "glyphID": 5255,
+      "glyphName": "uni2149.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -155,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 200
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "178def685411a36dbe856617a2987f1eaede9dda4efc66c6caf286882f313d99",
+      "CFFOutlineBounds": [
+        15,
+        -11,
+        359,
+        682
+      ],
+      "CFFOutlineOperations": 24,
+      "advance": 379,
+      "extendedShape": false,
+      "glyphID": 6003,
+      "glyphName": "u1D4BE",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": 15,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 280
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "dbffe29ee5d49f482b80414d8c4c17633732d6da134f3e287b8c81ae8973c72b",
+      "CFFOutlineBounds": [
+        15,
+        -12,
+        359,
+        479
+      ],
+      "CFFOutlineOperations": 18,
+      "advance": 379,
+      "extendedShape": false,
+      "glyphID": 6004,
+      "glyphName": "u1D4BE.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 15,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 240
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "915d4b23be224ac3f6ab65a176bb4dab207989412f5ab115929afd774b344611",
+      "CFFOutlineBounds": [
+        -70,
+        -225,
+        374,
+        682
+      ],
+      "CFFOutlineOperations": 29,
+      "advance": 404,
+      "extendedShape": false,
+      "glyphID": 6005,
+      "glyphName": "u1D4BF",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": -70,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 320
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "0791e953c52644aaae78e168f2f3f57bfea773014d267b2bb2fd761248ef44cd",
+      "CFFOutlineBounds": [
+        -70,
+        -225,
+        374,
+        479
+      ],
+      "CFFOutlineOperations": 23,
+      "advance": 404,
+      "extendedShape": false,
+      "glyphID": 6006,
+      "glyphName": "u1D4BF.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -70,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "89c0f0ef9f0a77f712766eb4f1346aa672d3263cc76b6e29e0540be88ff7e544",
+      "CFFOutlineBounds": [
+        10,
+        -11,
+        416,
+        726
+      ],
+      "CFFOutlineOperations": 23,
+      "advance": 431,
+      "extendedShape": false,
+      "glyphID": 6057,
+      "glyphName": "u1D4F2",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": 10,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 310
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "14a16b80f85ad63a6c518783903884479e4a6dacee899fcb2ea1c6ce99244701",
+      "CFFOutlineBounds": [
+        10,
+        -11,
+        416,
+        481
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 431,
+      "extendedShape": false,
+      "glyphID": 6058,
+      "glyphName": "u1D4F2.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": 10,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 270
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5cabc0e75dac60a2df93cb6c95c6236468488f94328c5c02dbbe9587a0767aa5",
+      "CFFOutlineBounds": [
+        -75,
+        -225,
+        400,
+        726
+      ],
+      "CFFOutlineOperations": 29,
+      "advance": 425,
+      "extendedShape": false,
+      "glyphID": 6059,
+      "glyphName": "u1D4F3",
+      "horizontal": null,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 20
+      },
+      "leftSideBearing": -75,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 330
+      },
+      "vertical": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fc7d19eb4d532e4871191541a80d65118e8a47d7d425eb9ade8018a69f073000",
+      "CFFOutlineBounds": [
+        -75,
+        -225,
+        400,
+        481
+      ],
+      "CFFOutlineOperations": 23,
+      "advance": 425,
+      "extendedShape": false,
+      "glyphID": 6060,
+      "glyphName": "u1D4F3.dotless",
+      "horizontal": null,
+      "italicCorrection": null,
+      "leftSideBearing": -75,
+      "mathKern": null,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 280
+      },
+      "vertical": null
+    }
+  ],
+  "physicalClosureCount": 95,
+  "revision": "E26.STIXTwoMath.accent-roles.v1",
+  "roles": [
+    {
+      "eligibility": "Actual above-accent single-character nucleus already admitted by W25 logical/style mapping; pair membership alone conveys no source authority",
+      "featureIndex": 25,
+      "lookupIndex": 6,
+      "pairs": [
+        [
+          263,
+          368
+        ],
+        [
+          265,
+          383
+        ],
+        [
+          1268,
+          5254
+        ],
+        [
+          1269,
+          5255
+        ],
+        [
+          3280,
+          3281
+        ],
+        [
+          3282,
+          3283
+        ],
+        [
+          3334,
+          3335
+        ],
+        [
+          3336,
+          3337
+        ],
+        [
+          3392,
+          3393
+        ],
+        [
+          3394,
+          3395
+        ],
+        [
+          3538,
+          3539
+        ],
+        [
+          3540,
+          3541
+        ],
+        [
+          3592,
+          3593
+        ],
+        [
+          3594,
+          3595
+        ],
+        [
+          3639,
+          3640
+        ],
+        [
+          3641,
+          3642
+        ],
+        [
+          3693,
+          3694
+        ],
+        [
+          3695,
+          3696
+        ],
+        [
+          3747,
+          3748
+        ],
+        [
+          3749,
+          3750
+        ],
+        [
+          3801,
+          3802
+        ],
+        [
+          3803,
+          3804
+        ],
+        [
+          3855,
+          3856
+        ],
+        [
+          3857,
+          3858
+        ],
+        [
+          3909,
+          3910
+        ],
+        [
+          3911,
+          3912
+        ],
+        [
+          6003,
+          6004
+        ],
+        [
+          6005,
+          6006
+        ],
+        [
+          6057,
+          6058
+        ],
+        [
+          6059,
+          6060
+        ]
+      ],
+      "required": false,
+      "role": "aboveAccentDotlessBase",
+      "tag": "dtls"
+    },
+    {
+      "eligibility": "Above accents only; choose original authenticated horizontal MATH construction before substitution of a covered chosen glyph",
+      "featureIndex": 26,
+      "lookupIndex": 30,
+      "pairs": [
+        [
+          728,
+          4798
+        ],
+        [
+          730,
+          4799
+        ],
+        [
+          732,
+          4800
+        ],
+        [
+          742,
+          4802
+        ],
+        [
+          744,
+          4804
+        ],
+        [
+          748,
+          4805
+        ],
+        [
+          758,
+          4812
+        ],
+        [
+          760,
+          4803
+        ],
+        [
+          764,
+          4811
+        ],
+        [
+          768,
+          4801
+        ]
+      ],
+      "required": false,
+      "role": "flattenedAboveAccentChosenMark",
+      "tag": "flac"
+    }
+  ],
+  "sourceAudit": {
+    "containingRelease": "811588cf5cb056e9e8a53747fa2b813825bda40d",
+    "repositoryPath": "Coordination/W01/Outbox/C/W26/FeatureAudit/ACTUAL_RAW_FEATURE_CLOSURE_01.json",
+    "sha256": "20b036e8b79ed33bb4f608cb5d71a28e1e03c734971c05c8522b0fde26cffe5f",
+    "sourceHead": "a2d0eb45501beb08a8ca69288eb2125742274481"
+  },
+  "tableHashes": {
+    "CFF ": "6f1de29fd1b98bc62e3f76c724c503cb62fa9e2578f36a5cae130f65e88caedd",
+    "GSUB": "2692052a2b2dd66ef649980eb90ef500adca39d91eabdf7617d2f915a3dcd567",
+    "MATH": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+    "hmtx": "81f97260616384300bfcd66fd7a40488db8ec3f75a5f5594e4a354a5d7e4066d"
+  },
+  "uncoveredChosenGlyphPolicy": "Keep original chosen glyph and authenticated construction; no inferred large variant or extender substitution"
+}

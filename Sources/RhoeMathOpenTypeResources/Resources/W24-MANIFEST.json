@@ -1,0 +1,262 @@
+{
+  "RC1Admitted": false,
+  "compilerProducer": "W24.B.TeX.everyday.v1",
+  "constructionPolicy": {
+    "kind": "Request-bounded actual pinned MATH vertical constructions",
+    "logicalDelimiterIDs": [
+      "(",
+      "\\lparen",
+      ")",
+      "\\rparen",
+      "[",
+      "\\lbrack",
+      "]",
+      "\\rbrack",
+      "\\{",
+      "\\lbrace",
+      "\\}",
+      "\\rbrace",
+      "\\lfloor",
+      "\\rfloor",
+      "⌊",
+      "⌋",
+      "\\lceil",
+      "\\rceil",
+      "⌈",
+      "⌉",
+      "<",
+      ">",
+      "\\langle",
+      "⟨",
+      "\\rangle",
+      "⟩",
+      "\\lt",
+      "\\gt",
+      "\\lvert",
+      "\\rvert",
+      "\\lVert",
+      "\\rVert",
+      "\\lgroup",
+      "\\rgroup",
+      "⟮",
+      "⟯",
+      "\\lmoustache",
+      "\\rmoustache",
+      "⎰",
+      "⎱",
+      "/",
+      "\\backslash",
+      "|",
+      "\\vert",
+      "\\|",
+      "\\Vert",
+      "\\uparrow",
+      "\\Uparrow",
+      "\\downarrow",
+      "\\Downarrow",
+      "\\updownarrow",
+      "\\Updownarrow",
+      "."
+    ],
+    "missingSelectedGlyph": "Explicit request-level gap; no whole-registry eager-failure, fallback, or source-denominator reduction",
+    "namedOperatorPolicy": "Original typed operator/name tree, authenticated logical leaf text and original limits; no source text reparsing or physical KaTeX lowering",
+    "oldDelimiterConstructionAliases": [
+      {
+        "constructionScalar": 124,
+        "logicalScalar": 8739
+      },
+      {
+        "constructionScalar": 8214,
+        "logicalScalar": 8741
+      }
+    ],
+    "ordinaryDelimitersAreAtoms": true,
+    "physicalGlyphIDs": "Derived by C from the actual pinned font; no invented GIDs",
+    "radicalLogicalScalar": 8730,
+    "symbolicOperators": [
+      {
+        "id": "\\coprod",
+        "logicalText": "∐"
+      },
+      {
+        "id": "\\bigvee",
+        "logicalText": "⋁"
+      },
+      {
+        "id": "\\bigwedge",
+        "logicalText": "⋀"
+      },
+      {
+        "id": "\\biguplus",
+        "logicalText": "⨄"
+      },
+      {
+        "id": "\\bigcap",
+        "logicalText": "⋂"
+      },
+      {
+        "id": "\\bigcup",
+        "logicalText": "⋃"
+      },
+      {
+        "id": "\\intop",
+        "logicalText": "∫"
+      },
+      {
+        "id": "\\prod",
+        "logicalText": "∏"
+      },
+      {
+        "id": "\\sum",
+        "logicalText": "∑"
+      },
+      {
+        "id": "\\bigotimes",
+        "logicalText": "⨂"
+      },
+      {
+        "id": "\\bigoplus",
+        "logicalText": "⨁"
+      },
+      {
+        "id": "\\bigodot",
+        "logicalText": "⨀"
+      },
+      {
+        "id": "\\bigsqcup",
+        "logicalText": "⨆"
+      },
+      {
+        "id": "\\smallint",
+        "logicalText": "∫"
+      },
+      {
+        "id": "∏",
+        "logicalText": "∏"
+      },
+      {
+        "id": "∐",
+        "logicalText": "∐"
+      },
+      {
+        "id": "∑",
+        "logicalText": "∑"
+      },
+      {
+        "id": "⋀",
+        "logicalText": "⋀"
+      },
+      {
+        "id": "⋁",
+        "logicalText": "⋁"
+      },
+      {
+        "id": "⋂",
+        "logicalText": "⋂"
+      },
+      {
+        "id": "⋃",
+        "logicalText": "⋃"
+      },
+      {
+        "id": "⨀",
+        "logicalText": "⨀"
+      },
+      {
+        "id": "⨁",
+        "logicalText": "⨁"
+      },
+      {
+        "id": "⨂",
+        "logicalText": "⨂"
+      },
+      {
+        "id": "⨄",
+        "logicalText": "⨄"
+      },
+      {
+        "id": "⨆",
+        "logicalText": "⨆"
+      },
+      {
+        "id": "\\int",
+        "logicalText": "∫"
+      },
+      {
+        "id": "\\iint",
+        "logicalText": "∬"
+      },
+      {
+        "id": "\\iiint",
+        "logicalText": "∭"
+      },
+      {
+        "id": "\\oint",
+        "logicalText": "∮"
+      },
+      {
+        "id": "\\oiint",
+        "logicalText": "∯"
+      },
+      {
+        "id": "\\oiiint",
+        "logicalText": "∰"
+      },
+      {
+        "id": "∫",
+        "logicalText": "∫"
+      },
+      {
+        "id": "∬",
+        "logicalText": "∬"
+      },
+      {
+        "id": "∭",
+        "logicalText": "∭"
+      },
+      {
+        "id": "∮",
+        "logicalText": "∮"
+      },
+      {
+        "id": "∯",
+        "logicalText": "∯"
+      },
+      {
+        "id": "∰",
+        "logicalText": "∰"
+      }
+    ]
+  },
+  "decoderRevision": "W17.C.opentype-decoder.v1",
+  "devicePolicy": "W17.design-units-no-device.v1",
+  "font": {
+    "bytes": 838652,
+    "faceIndex": 0,
+    "features": [],
+    "glyphCount": 6760,
+    "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+    "path": "STIXTwoMath-Regular.otf",
+    "sha256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+    "unitsPerEm": 1000,
+    "variations": []
+  },
+  "layoutPolicy": "W24.C.opentype-everyday.v1",
+  "logicalMap": {
+    "digest": "dd620d6383a0111efad4cf848fdfb45dab8fd22249467fd3fac6860f9126a313",
+    "revision": "W24.E.logical-everyday-envelope.v2"
+  },
+  "metricsRevision": "W24.C.opentype-metrics.everyday.v1",
+  "nativeCard": null,
+  "operation": null,
+  "profile": "OpenTypeMath.W24.v1",
+  "projectionProducer": "W24.B.OpenType.everyday.v1",
+  "revision": "E24.STIXTwoMath.everyday.v2",
+  "sourceOnlyResourceContract": true,
+  "sourcePin": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
+  "sourceProfile": "KaTeXCompatibility.v0_19_1",
+  "sourceRegistry": {
+    "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+    "revision": "E24.everyday-source.v1"
+  }
+}

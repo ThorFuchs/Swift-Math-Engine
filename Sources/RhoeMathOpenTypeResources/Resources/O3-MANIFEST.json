@@ -1,0 +1,46 @@
+{
+  "revision": "E19.STIXTwoMath.delimiters.v1",
+  "fontSourceCommit": "744a22a4dd626cd14d75728aef34fc8ad7c85db0",
+  "release": "v2.13b171",
+  "AReviewRelease": "e7cee06bc",
+  "fontFaceIndex": 0,
+  "MATHSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+  "policy": "Unmodifiedoriginalfontandnotices;onefont,nofallback,nomodifiedfontdistribution",
+  "files": [
+    {
+      "path": "STIXTwoMath-Regular.otf",
+      "bytes": 838652,
+      "sha256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
+    },
+    {
+      "path": "STIX-OFL.txt",
+      "bytes": 4519,
+      "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a"
+    },
+    {
+      "path": "STIX-AUTHORS.txt",
+      "bytes": 647,
+      "sha256": "90b935aecac16c23d142cb96cbd06b4e9d505fffddb17ec9fe38c41c05608ad7"
+    },
+    {
+      "path": "STIX-TRADEMARKS.txt",
+      "bytes": 92,
+      "sha256": "ca9b6efa4ba532c4bbd16a012220c511df75cedaf4f2b28bfc270ba5b0dba0a4"
+    },
+    {
+      "path": "STIX-fonts-README.md",
+      "bytes": 871,
+      "sha256": "8007e5e907752ccc01d8215ab51e3b6f738a47179c77d30c3efb4a15943f9ae0"
+    },
+    {
+      "path": "O3-SEMANTIC-MAP.json",
+      "bytes": 2471,
+      "sha256": "a08193e55eb5b1f89477278f459b0374d5ab1825e9ef139c3135444aa399921a"
+    }
+  ],
+  "baseManifestSHA256": "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8",
+  "semanticMap": {
+    "revision": "W19.O3.semantic83.v1",
+    "digest": "a08193e55eb5b1f89477278f459b0374d5ab1825e9ef139c3135444aa399921a"
+  }
+}
