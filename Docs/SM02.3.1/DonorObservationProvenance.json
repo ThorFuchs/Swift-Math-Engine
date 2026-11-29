@@ -5,13 +5,15 @@
   "modelTree": "cdc8d8d86b13fe554d9d43f51139017aa2e4c119",
   "modelConservation": "56 original model file modes and Git blobs matched the sealed destination tree",
   "producerPath": "Tests/RhoeMathFontDataTests/FontConservationWitnessTests.swift",
-  "producerSHA256": "6db51f823e92becc0aa0a3ba3d8b380c2af33d8cda046e2142b4461a4338c2ff",
+  "producerSHA256": "4ac730d4a0d804270ebdba5562bae74be7c10e851bd70e0d0d784fa9c9fc2a45",
   "observationSHA256": "11e809e1d3f3eb2a6f2dd5ce3b1964daf541557fdd6031bbeda9db100e156905",
   "originalTwentyFileTestCount": 68,
   "originalTwentyFileTestLogSHA256": "bdbbcdf2ad73438bb063336b43a627e9e619a04a3fdd0535addc9ef3e8cb3994",
-  "witnessLogSHA256": "7ae1b969012136a8dc8d410e62aa614c332988e15e7ccb26da896b62ee25d599",
+  "witnessLogSHA256": "ef7a7eb896c34ac3277c3216a8440170a002b72659a177fcb57c3fd980ae3bf8",
   "toolchain": "Apple Swift 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), arm64-apple-macosx27.3.0",
   "fixtureBlob": "1d16f0bf548bd7a02050e31c58d565b9ce63d1dd",
   "fixtureSHA256": "75d5bceb320a3098ef67719e58ee9884ae958479877e476df777adb4103b4741",
-  "scope": "Private independently built original donor modules before digest adaptation; local macOS observation, not hosted qualification or complete SM03 equivalence."
+  "scope": "Private independently built original donor modules before digest adaptation; local macOS observation, not hosted qualification or complete SM03 equivalence.",
+  "previousWitnessLogSHA256": "7ae1b969012136a8dc8d410e62aa614c332988e15e7ccb26da896b62ee25d599",
+  "note": "Re-captured identical donor observation after adding Linux-only exact-source font input; macOS donor still uses the original bundle accessor."
 }

@@ -8,7 +8,18 @@ for row in ledger['files']:
  if row['disposition']=='unchanged': original=actual
  else:
   original=(root/'Docs/SM02.3.1/DonorTests'/(dest.name+'.txt')).read_bytes();s=original.decode()
-  if row['disposition']=='test-only provider import':
+  if row['disposition']=='Linux verified source input; macOS original bundle assertion':
+   old='        let url = try XCTUnwrap(KaTeXFontAssets.fontURL(fileName: "KaTeX_Main-Regular.ttf"))'
+   new='''        #if os(Linux)
+        // The donor bundle accessor is qualified on macOS. Linux exercises the
+        // same original, independently hash-verified font bytes from the checkout.
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let url = root.appendingPathComponent("Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf")
+        #else
+        let url = try XCTUnwrap(KaTeXFontAssets.fontURL(fileName: "KaTeX_Main-Regular.ttf"))
+        #endif'''
+   assert s.count(old)==1;s=s.replace(old,new)
+  elif row['disposition']=='test-only provider import':
    assert s.count('import CryptoKit')==1;s=s.replace('import CryptoKit','#if os(Linux)\nimport Crypto\n#else\nimport CryptoKit\n#endif')
   else:
    assert row['disposition']=='portable subset; native method deferred'
@@ -18,4 +29,4 @@ for row in ledger['files']:
  assert hashlib.sha256(original).hexdigest()==row['originalSHA256']
  assert hashlib.sha1(b'blob '+str(len(original)).encode()+b'\0'+original).hexdigest()==row['donorBlob']
 x=ledger['qualificationInput'];b=(root/x['path']).read_bytes();assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'] and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==x['blob']
-print('Verified 32 donor test identities, three reconstructible test adaptations and original font reference.')
+print('Verified 32 donor test identities, four reconstructible test adaptations and original font reference.')

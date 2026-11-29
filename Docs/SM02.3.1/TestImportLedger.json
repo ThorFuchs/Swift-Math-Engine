@@ -22,8 +22,8 @@
     },
     {
       "destinationPath": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
-      "destinationSHA256": "1cc8608cf51d4de424ac673f7a03df6d7cfd39daeccdc6a2e2bf90a36f71c3fd",
-      "disposition": "unchanged",
+      "destinationSHA256": "26a88b90fd42ec3ef22fd674acfc79d866f6bbb60707f0f29ab2a48858f5fede",
+      "disposition": "Linux verified source input; macOS original bundle assertion",
       "donorBlob": "0347becef819aefe588d934935c4fa430c751868",
       "donorPath": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
       "originalSHA256": "1cc8608cf51d4de424ac673f7a03df6d7cfd39daeccdc6a2e2bf90a36f71c3fd"

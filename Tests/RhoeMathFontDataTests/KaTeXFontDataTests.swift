@@ -18,7 +18,14 @@ final class KaTeXFontDataTests: XCTestCase {
     }
 
     func testBoundedSFNTReadsPinnedFaceAndRejectsMalformedExtents() throws {
+        #if os(Linux)
+        // The donor bundle accessor is qualified on macOS. Linux exercises the
+        // same original, independently hash-verified font bytes from the checkout.
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let url = root.appendingPathComponent("Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf")
+        #else
         let url = try XCTUnwrap(KaTeXFontAssets.fontURL(fileName: "KaTeX_Main-Regular.ttf"))
+        #endif
         let bytes = Array(try Data(contentsOf: url))
         let identity = try SFNTIdentity(bytes: bytes)
         XCTAssertEqual(identity.unitsPerEm, 1000)

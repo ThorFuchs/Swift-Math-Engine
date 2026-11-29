@@ -135,7 +135,9 @@ FONTCLIENT
  if [ -f Package.resolved ]; then cp Package.resolved "$out/font-client-Package.resolved"; fi
  stage font-client-graph swift package --scratch-path "$fontbuild" show-dependencies --format json
  stage font-client-checkout git -C "$fontbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
- stage font-client-run swift run --jobs 2 --scratch-path "$fontbuild" --force-resolved-versions FontConsumer
+ fontsource="$fontbuild/checkouts/Swift-Math-Engine/Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf"
+ stage font-client-source python3 "$workspace/Scripts/SM02.3.1/verify_katex_file.py" "$fontsource"
+ stage font-client-run env SM0231_KATEX_SOURCE="$fontsource" swift run --jobs 2 --scratch-path "$fontbuild" --force-resolved-versions FontConsumer
  fontbinary="$fontbuild/$(swift build --scratch-path "$fontbuild" --show-bin-path | sed "s|^$fontbuild/||")/FontConsumer"
  if [ "$RUNNER_OS" = macOS ]; then stage font-client-linkage otool -L "$fontbinary"; else stage font-client-linkage ldd "$fontbinary"; fi
  cd "$workspace" || exit 1

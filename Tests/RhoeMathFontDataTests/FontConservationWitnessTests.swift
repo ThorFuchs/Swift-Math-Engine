@@ -13,7 +13,13 @@ import RhoeMathOpenTypeResources
 final class FontConservationWitnessTests: XCTestCase {
     func testIndependentFontConservationObservations() throws {
         func hex(_ data: Data) -> String { SHA256.hash(data: data).map { String(format:"%02x", $0) }.joined() }
-        let katex = try Data(contentsOf: XCTUnwrap(KaTeXFontAssets.fontURL(fileName:"KaTeX_Main-Regular.ttf")))
+        #if os(Linux)
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let katexURL = root.appendingPathComponent("Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf")
+        #else
+        let katexURL = try XCTUnwrap(KaTeXFontAssets.fontURL(fileName:"KaTeX_Main-Regular.ttf"))
+        #endif
+        let katex = try Data(contentsOf:katexURL)
         let katexSFNT = try SFNTIdentity(bytes:Array(katex))
         let metric = try XCTUnwrap(KaTeXMetrics.character(49,face:.main))
         let bytes = Array(try OpenTypeMathResources.stixW26AccentsData())

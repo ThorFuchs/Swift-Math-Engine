@@ -6,7 +6,7 @@ linux,mac,commit,tree=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),sys.ar
 assert linux.resolve()!=mac.resolve() and re.fullmatch('[0-9a-f]{40}',commit) and re.fullmatch('[0-9a-f]{40}',tree)
 repo=pathlib.Path(__file__).resolve().parents[2]
 worker='RhoeMathTeXTests.MacroPilotWorkerTests/testCrashIsolatedMacroPilotWorker'
-required={'source-before','imports','transformations','xml-diagnostic','restore','graph','dump','target-closure','build','discover','test','membership','client-build','client-graph','client-checkout','client-run','client-linkage','client-verify','source-after','stream-controls','font-imports','font-tests','font-targets','font-observation','font-client-build','font-client-graph','font-client-checkout','font-client-run','font-client-linkage','font-client-verify'}
+required={'source-before','imports','transformations','xml-diagnostic','restore','graph','dump','target-closure','build','discover','test','membership','client-build','client-graph','client-checkout','client-run','client-linkage','client-verify','source-after','stream-controls','font-imports','font-tests','font-targets','font-observation','font-client-build','font-client-graph','font-client-checkout','font-client-source','font-client-run','font-client-linkage','font-client-verify'}
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def verify(root,platform):
  index=root/'SHA256SUMS'; hashes={}
