@@ -16,6 +16,13 @@
     "result": "failed: 11 original MathML tests used FoundationXML named lookup; diagnostic showed attribute enumeration and XPath retained expected names/values",
     "run": 46265309134
   },
+  "firstHostedMacOSAttempt": {
+    "archiveSHA256": "e0932692fb760600e735743f14bf42e60c7d26f1d6c2bd182f0144c6e738722c",
+    "commit": "18c9e764be25e258b1115c188cdf38208f45bf9f",
+    "privateBackupManifestSHA256": "7e039765b023dd2ddad2a1df3d7f5b9249a1b0b2ef1958f39c99968edc711a5c",
+    "result": "test command passed, but raw text omitted 40 individual Swift Testing completion records; membership stage failed rather than infer outcomes",
+    "run": 46265309133
+  },
   "localFullResult": "failed four prior M03 evidence-path guards because existing /private/tmp symlink resolves as /tmp; raw log preserved; no product code changed",
   "localGuardRechecks": {
     "failedDueToMacTemporaryPathAlias": [
@@ -48,6 +55,7 @@
     "original-reader-tests.log": "2b4e840ca2c47ea43316c9e9e5de7360f6d25509824dd6d3eda0bb2a3c283ba7",
     "reader-tests.log": "6476a85374ae48d4fa5c2129a66a5543356ea252f9d0dea742c9fd82f1a9977d",
     "test-first.log": "de60baa9b7f209386d184bf48ae1a2abaecdc1e9655d258d15b477a80dc48aad",
+    "w23-portable.log": "aeaa0b15e007f855a9776d9dcac7be0a52fa527643f082fb961e28ae47ecb9ef",
     "xml-adaptation-macos.log": "c033ff061b70d754fc5c5be9077e8c1304fa40cc798db19ec92c3ef172ba73f5"
   },
   "schema": "SM02.3.2.local-preflight.v1",

@@ -26,10 +26,14 @@ for row in tests:
             if adaptation=='conditional independent Crypto provider':
                 assert transformed.count(b'import CryptoKit\n')==1
                 transformed=transformed.replace(b'import CryptoKit\n',b'#if canImport(CryptoKit)\nimport CryptoKit\n#else\nimport Crypto\n#endif\n')
-            else:
-                assert adaptation=='Linux FoundationXML attribute enumeration'
+            elif adaptation=='Linux FoundationXML attribute enumeration':
                 assert transformed.count(b'.attribute(forName:')==row['xmlLookupCount']
                 transformed=transformed.replace(b'.attribute(forName:',b'.sm02Attribute(forName:')
+            else:
+                assert adaptation=='portable test slice; native Lab tests deferred'
+                start=transformed.index(b'private func referenceKey(')
+                end=transformed.index(b'#if os(macOS)\n@Test func w23StagedOriginalAssets',start)
+                transformed=b'import Foundation\nimport Testing\nimport RhoeMathModel\nimport RhoeMathFixtureKit\n\n'+transformed[start:end].rstrip(b'\n')+b'\n'
         assert transformed==data
     assert sha(original)==row['donorSHA256'] and blob(original)==row['donorBlob']
 inputs=json.loads((root/'Docs/SM02.3.2/InputNoticeLedger.json').read_text());assert len(inputs)==7

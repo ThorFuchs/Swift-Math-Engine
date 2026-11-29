@@ -117,6 +117,17 @@
     "mode": "100644"
   },
   {
+    "adaptations": [
+      "portable test slice; native Lab tests deferred"
+    ],
+    "destination": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
+    "destinationSHA256": "75a44dcde2fcd2465348432f371bd8c90edd49e20133562f2a553db179b31acc",
+    "donorBlob": "40f8d2da9dc0404cbbcfa22f4d7d5385a87cca28",
+    "donorPath": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
+    "donorSHA256": "821089e0b4f540dca6b7aca76057d02cdc520b6f2e6e12510f6a57d4c6217db3",
+    "mode": "100644"
+  },
+  {
     "adaptations": [],
     "destination": "Tests/RhoeMathFixtureKitTests/W24CurrentContractTests.swift",
     "destinationSHA256": "f01f0b7ad0f77c733420ebec10b00c9601f218a9062de58807467a62fa22d284",

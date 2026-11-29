@@ -15,13 +15,15 @@ original shared module. No native font provider or renderer is introduced.
 donor-referenced license paths. The admitted existing fonts, dependency pins,
 structural product closure, and Linux KaTeX bundle limitation remain unchanged.
 
-`TestImportCandidates.json` records 58 original test sources; the independent
-provider imports and the 23 XML lookups in three MathML test sources are reconstructed by
-`Scripts/SM02.3.2/verify_imports.py`. `TestDisposition.json` retains the full
+`TestImportCandidates.json` records 59 original test sources; the independent
+provider imports, 23 XML lookups in three MathML test sources, and one portable
+test slice are reconstructed by `Scripts/SM02.3.2/verify_imports.py`.
+`TestDisposition.json` retains the full
 339-source inventory and clearly marks new sources pending hosted qualification.
 Two portable-looking layout files still require original helpers that depend on
-the unadmitted Apple font provider; the original Lab-resource test also remains
-deferred. The mixed native font-provider test remains deferred. Historical test
+the unadmitted Apple font provider. The portable method of the mixed Lab test is
+retained; its three Lab-resource methods remain deferred. The mixed native
+font-provider test remains deferred. Historical test
 assertions were not removed to bypass those dependencies.
 
 The test-first reader controls exercise the actual migrated two-pass reader:

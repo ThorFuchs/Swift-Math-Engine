@@ -31,23 +31,48 @@ if [ "$platform" = macos ]; then
 else
  lib="$details/interposer.so"
  clang -shared -fPIC Scripts/SM02.3.2/mutate_between_passes.c -ldl -o "$lib" > "$details/interposer-build.log" 2>&1 || exit 1
- swiftbin="$(python3 -c 'import os,shutil; print(os.path.realpath(shutil.which("swift")))')"
 fi
-helper="$(dirname "$swiftbin")/../libexec/swift/pm/swiftpm-testing-helper"
 if [ "${4:-}" ]; then binpath="$(swift build --scratch-path "$4" --show-bin-path)"; else binpath="$(swift build --show-bin-path)"; fi
 if [ "$platform" = macos ]; then
+ helper="$(dirname "$swiftbin")/../libexec/swift/pm/swiftpm-testing-helper"
  binary="$binpath/RhoeMathMathMLTests.xctest/Contents/MacOS/RhoeMathMathMLTests"
+ test -f "$helper" && test -f "$binary" || { echo 'original Swift Testing helper or bundle unavailable'; exit 1; }
 else
- binary="$binpath/RhoeMathMathMLTests.xctest"
+ # Non-Darwin Swift Testing uses executable test products directly. Resolve
+ # the actual product containing the original K201 test, and retain inventory.
+ binary="$(python3 - "$binpath" "$details/binary-inventory.txt" <<'PY'
+import mmap,os,pathlib,sys
+root=pathlib.Path(sys.argv[1]);candidates=[]
+for p in root.rglob('*'):
+ if not p.is_file() or not os.access(p,os.X_OK) or not p.name.endswith('.xctest'):continue
+ with p.open('rb') as f:
+  if f.read(4)!=b'\x7fELF':continue
+  with mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as data:
+   if b'k19FullHistorical1221SourceAnd1101CoreReplayKeeps967BundlesAndEnumeratesNumericChanges' in data:candidates.append(p)
+pathlib.Path(sys.argv[2]).write_text(''.join(str(p.relative_to(root))+'\n' for p in sorted(candidates)))
+assert len(candidates)==1, candidates
+print(candidates[0])
+PY
+)" || exit 1
 fi
-test -f "$helper" && test -f "$binary" || { echo 'original Swift Testing helper or bundle unavailable'; exit 1; }
+python3 - "$binary" "$details/test-binary.sha256" <<'PY'
+import hashlib,pathlib,sys
+p=pathlib.Path(sys.argv[1]);h=hashlib.sha256()
+with p.open('rb') as f:
+ while b:=f.read(65536):h.update(b)
+pathlib.Path(sys.argv[2]).write_text(h.hexdigest()+'\n')
+PY
 export SM0232_MUTATION_TARGET="$target" SM0232_MUTATION_OFFSET=132095484 SM0232_MUTATION_MARKER="$details/marker"
 if [ "$platform" = macos ]; then
  export DYLD_INSERT_LIBRARIES="$lib" DYLD_FRAMEWORK_PATH="$frameworks" DYLD_LIBRARY_PATH="$libraries"
 else
  export LD_PRELOAD="$lib"
 fi
-"$helper" --test-bundle-path "$binary" --jobs 2 --filter k19FullHistorical1221 "$binary" --testing-library swift-testing > "$details/actual-caller.log" 2>&1
+if [ "$platform" = macos ]; then
+ "$helper" --test-bundle-path "$binary" --jobs 2 --filter k19FullHistorical1221 "$binary" --testing-library swift-testing > "$details/actual-caller.log" 2>&1
+else
+ "$binary" --jobs 2 --filter k19FullHistorical1221 --testing-library swift-testing > "$details/actual-caller.log" 2>&1
+fi
 result=$?
 unset DYLD_INSERT_LIBRARIES DYLD_FRAMEWORK_PATH DYLD_LIBRARY_PATH LD_PRELOAD
 printf '%s\n' "$result" > "$details/actual-caller.exit"

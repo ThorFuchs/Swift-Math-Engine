@@ -1,15 +1,18 @@
 {
   "counts": {
-    "deferred; native Lab resources": 1,
     "deferred; original native helper dependency": 2,
     "deferred; prior blocker retained": 157,
     "imported and hosted-qualified": 31,
     "imported; hosted qualification pending": 58,
+    "portable subset; native Lab methods deferred": 1,
     "portable subset; native method deferred": 1,
     "previously admitted and hosted-qualified": 89
   },
   "deferredMethods": [
-    "w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile: requires RhoeMathAppleFonts on macOS"
+    "w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile: requires RhoeMathAppleFonts on macOS",
+    "w23ReferenceAssetsRejectSymlinkManifestRootAncestorsAndFontDirectory",
+    "w23StagedOriginalAssetsVerifyAndChangedBytesAreRefused",
+    "w23ReferenceBootstrapAndPublicationRequireFreshCompleteCurrentKey"
   ],
   "files": [
     {
@@ -292,8 +295,9 @@
       "test_declarations": "w23PresentationPublicationBindsActualSourceOutputAndRefusesStaleOrAlteredSerialization"
     },
     {
-      "currentDisposition": "deferred; native Lab resources",
-      "declared_or_specific_blocker": "RhoeMathLabResources not admitted on macOS",
+      "currentDisposition": "portable subset; native Lab methods deferred",
+      "declared_or_specific_blocker": "Three original macOS methods require unadmitted RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
       "donor_path": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
       "status": "deferred",
       "test_declarations": "w23ReferenceAssetsRejectSymlinkManifestRootAncestorsAndFontDirectory,w23ReferenceContextRejectsMixedPinOptionsAndSourceWithoutChangingOldDefaults,w23StagedOriginalAssetsVerifyAndChangedBytesAreRefused,w23ReferenceBootstrapAndPublicationRequireFreshCompleteCurrentKey"
