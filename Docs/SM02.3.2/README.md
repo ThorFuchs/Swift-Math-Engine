@@ -16,7 +16,7 @@ donor-referenced license paths. The admitted existing fonts, dependency pins,
 structural product closure, and Linux KaTeX bundle limitation remain unchanged.
 
 `TestImportCandidates.json` records 58 original test sources; the independent
-provider import adaptation in three MathML tests is reconstructed by
+provider imports and the 23 XML lookups in three MathML test sources are reconstructed by
 `Scripts/SM02.3.2/verify_imports.py`. `TestDisposition.json` retains the full
 339-source inventory and clearly marks new sources pending hosted qualification.
 Two portable-looking layout files still require original helpers that depend on
@@ -29,10 +29,10 @@ the two original K201/O301 inputs and their frozen lengths and digests; changed,
 truncated, and oversized input; callback error propagation; and mutation during
 the second pass with a caller that publishes only after successful completion.
 The unchanged K201 historical replay and macOS O301 worker tests are retained.
-The K201 replay publishes its ledger after the actual reader returns. The
-mutation control uses a qualification caller; it does not claim a deterministic
-mutation exactly between the two passes or mutation injection into the original
-K201 caller. Those remain open qualification questions.
+The K201 replay publishes its ledger after the actual reader returns. A separate isolated process-interposition control mutates a disposable K201 copy
+immediately before the second open, runs the unchanged historical caller, and
+requires a hash refusal with no replay ledger publication. Local macOS preflight
+passed; both hosted executions remain required.
 
 `GeometryComparison.json` records ten unchanged fixed-geometry tests run on an
 independent donor source snapshot and on the destination. These are numerical

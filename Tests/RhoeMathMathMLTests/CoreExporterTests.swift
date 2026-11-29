@@ -42,9 +42,9 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
         let linked = try xml.nodes(forXPath: "//*[@data-node]")
         #expect(linked.count == fixed.draft.nodes.count)
         for case let element as XMLElement in linked {
-            let idText = try #require(element.attribute(forName: "data-node")?.stringValue)
+            let idText = try #require(element.sm02Attribute(forName: "data-node")?.stringValue)
             let id = try #require(UInt32(idText))
-            let originText = try #require(element.attribute(forName: "data-origin")?.stringValue)
+            let originText = try #require(element.sm02Attribute(forName: "data-origin")?.stringValue)
             let origin = try JSONDecoder().decode(NotationOrigin.self, from: Data(originText.utf8))
             #expect(origin == fixed.draft.nodes.first { $0.id.rawValue == id }?.origin)
         }
@@ -112,7 +112,7 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
     #expect(try xml.nodes(forXPath: "//*[local-name()='mtext']").first?.stringValue?.utf8.elementsEqual(payload.utf8) == true)
     #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue?.utf8.elementsEqual(source.text.utf8) == true)
     let textElement = try #require(xml.nodes(forXPath: "//*[local-name()='mtext']").first as? XMLElement)
-    let json = try #require(textElement.attribute(forName: "data-origin")?.stringValue)
+    let json = try #require(textElement.sm02Attribute(forName: "data-origin")?.stringValue)
     #expect(try JSONDecoder().decode(NotationOrigin.self, from: Data(json.utf8)).recipeID?.utf8.elementsEqual(payload.utf8) == true)
 }
 
@@ -146,9 +146,9 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
         nodes[0] = .init(id: old.id, kind: .fraction(numerator: n, denominator: d, style: style, bar: false), origin: old.origin)
         let xml = try XMLDocument(xmlString: bundle(changing(fixed, nodes: nodes)).markup)
         let element = try #require(xml.nodes(forXPath: "//*[local-name()='mfrac']").first as? XMLElement)
-        #expect(element.attribute(forName: "displaystyle")?.stringValue == value)
-        #expect(element.attribute(forName: "scriptlevel")?.stringValue == "0")
-        #expect(element.attribute(forName: "linethickness")?.stringValue == "0")
+        #expect(element.sm02Attribute(forName: "displaystyle")?.stringValue == value)
+        #expect(element.sm02Attribute(forName: "scriptlevel")?.stringValue == "0")
+        #expect(element.sm02Attribute(forName: "linethickness")?.stringValue == "0")
     }
 }
 
@@ -161,8 +161,8 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
         #expect(try count(expected, in: xml) == 1)
         if expected == "munder" || expected == "mover" {
             let element = try #require(xml.nodes(forXPath: "//*[local-name()='" + expected + "']").first as? XMLElement)
-            #expect(element.attribute(forName: expected == "munder" ? "accentunder" : "accent")?.stringValue == "false")
-            #expect(element.attribute(forName: expected == "munder" ? "accent" : "accentunder") == nil)
+            #expect(element.sm02Attribute(forName: expected == "munder" ? "accentunder" : "accent")?.stringValue == "false")
+            #expect(element.sm02Attribute(forName: expected == "munder" ? "accent" : "accentunder") == nil)
         }
         if expected == "mroot" {
             let element = try #require(xml.nodes(forXPath: "//*[local-name()='mroot']").first as? XMLElement)

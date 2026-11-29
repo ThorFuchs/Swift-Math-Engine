@@ -1,0 +1,57 @@
+{
+  "callerMutation": {
+    "callerExit": 1,
+    "case": "original K201 caller; original data modified before second open",
+    "changedSHA256": "46f5dac48611cd51c13183814f5c41571ee9483fff989437c7842de0a92cda7f",
+    "inputBytes": 132095485,
+    "marker": "changed-before-second-open",
+    "originalSHA256": "86a0753c9efc4dd328869fcdea63b61419760ed2c806ba7ac81eb147adbcc9f6",
+    "publishedReplayLedger": false,
+    "readerRefusal": "Evidence stream hash/length mismatch"
+  },
+  "firstHostedLinuxAttempt": {
+    "archiveSHA256": "4ad594a21da6eadb0910361901a2a689da66da0924ed3bb58c8c4c9efd11d7da",
+    "commit": "18c9e764be25e258b1115c188cdf38208f45bf9f",
+    "privateBackupManifestSHA256": "bec39d611421aecca6dea98608b43c5a417845bb0c625a7097d36f64a7911280",
+    "result": "failed: 11 original MathML tests used FoundationXML named lookup; diagnostic showed attribute enumeration and XPath retained expected names/values",
+    "run": 46265309134
+  },
+  "localFullResult": "failed four prior M03 evidence-path guards because existing /private/tmp symlink resolves as /tmp; raw log preserved; no product code changed",
+  "localGuardRechecks": {
+    "failedDueToMacTemporaryPathAlias": [
+      "authoringSelectionAndTargetStayClosed"
+    ],
+    "logs": {
+      "authoringPositiveSpacesFollowPinnedStyleUnits": "58c0e39b097c6c03bafb8c803ef0af0927af902ee831ba99118b304dc11d7cb8",
+      "authoringSelectionAndTargetStayClosed": "873f14a0ac7ba39a8df084784a410cd70f9db0345dcb590c064c7c63e20f8a33",
+      "authoringSubstackKeepsLogicalTreeAndRealOrigins": "ad2376fbdb86cc4ec238e7e5c5d9e528bbe64a27e28ba47038eda45f06a18706",
+      "authoringTableMetadataIsExplicitlyUnsupportedByCore": "09b9a4d38ee1b68a52fc7b6098e5bfd811a3612417697fdd999ee4e1ad552317"
+    },
+    "passed": [
+      "authoringPositiveSpacesFollowPinnedStyleUnits",
+      "authoringSubstackKeepsLogicalTreeAndRealOrigins",
+      "authoringTableMetadataIsExplicitlyUnsupportedByCore"
+    ]
+  },
+  "logs": {
+    "caller-stage.log": "119b8b7aaa1fc9fe5e5117be2e35f18431d34143da1c089700ab07bd8860b296",
+    "destination-layout-oracle.log": "0c0dfa8ec19fd1835521624466d5eb46c7b08f5e741be1a3686a49139519e4f8",
+    "discovery-first-failure.log": "304d4f22e092122ad23b8816b8a796129fc50c2e5018a4a30bb65268f068e837",
+    "discovery-v2.log": "bf47aa5e787ef594728444e8d706821f92f2f69e5a380738f71cc5d0f193bf89",
+    "discovery-v3.log": "17e0fbc90862c2ef8bc75e804715adf4ecd33739a697285916fe79d2bbfb5bfa",
+    "donor-layout-oracle.log": "131879222bdb9378935ef0be99121a7990df7b449b53502b3ef206f10f633be4",
+    "fixture-client-local.log": "faf6273ba0946cb0604b7652f182be218ff29332a4a5ba2e7772e764579d2001",
+    "k201-caller-mutation-v2.log": "2f21c301179c18c3759bc31a9647fdc9d6d0c6f2ba70061245c4d241040995b4",
+    "k201-replay.log": "6aa233a9fd2e405d73c1ae4b306c07ba62dde74dbf646f943791ae672b6a5360",
+    "local-full.log": "05334e7c875a8dd8f33036ae73e56580b3da40e824f180a210f94786031cf9e5",
+    "o301-worker.log": "8e7f8cd24d25676b0dcc4f17015a176cd28c224a6aff1651faba8480cdb4fcae",
+    "original-reader-tests.log": "2b4e840ca2c47ea43316c9e9e5de7360f6d25509824dd6d3eda0bb2a3c283ba7",
+    "reader-tests.log": "6476a85374ae48d4fa5c2129a66a5543356ea252f9d0dea742c9fd82f1a9977d",
+    "test-first.log": "de60baa9b7f209386d184bf48ae1a2abaecdc1e9655d258d15b477a80dc48aad",
+    "xml-adaptation-macos.log": "c033ff061b70d754fc5c5be9077e8c1304fa40cc798db19ec92c3ef172ba73f5"
+  },
+  "schema": "SM02.3.2.local-preflight.v1",
+  "scope": "local macOS preflight only; not a hosted qualification",
+  "testFirstResult": "failed before import because RhoeMathContractFixtures did not exist",
+  "testFirstSourceSHA256": "4690d44cfd76d7551409a99f7d1aac0dcb2dcab810e0329396c4b2fba46fed7b"
+}

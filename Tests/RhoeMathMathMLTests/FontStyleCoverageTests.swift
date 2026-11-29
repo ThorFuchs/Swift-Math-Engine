@@ -51,7 +51,7 @@ enum FontStyleCoverage {
     }
     static func values(_ xml: XMLDocument, _ xpath: String, attribute: String? = nil) throws -> [String] {
         try xml.nodes(forXPath: xpath).compactMap { node in
-            attribute.map { (node as? XMLElement)?.attribute(forName: $0)?.stringValue } ?? node.stringValue
+            attribute.map { (node as? XMLElement)?.sm02Attribute(forName: $0)?.stringValue } ?? node.stringValue
         }
     }
 }

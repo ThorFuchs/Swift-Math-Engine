@@ -41,12 +41,12 @@ import RhoeMathTeX
                 let xml = try XMLDocument(xmlString: output.markup)
                 let mo = try #require(xml.nodes(forXPath: "//*[local-name()='mo']").first as? XMLElement)
                 #expect(mo.stringValue?.utf8.elementsEqual(declaration.text.utf8) == true)
-                #expect(mo.attribute(forName: "data-atom-class")?.stringValue == declaration.atomClass.rawValue)
-                #expect(mo.attribute(forName: "lspace")?.stringValue == "0em")
-                #expect(mo.attribute(forName: "rspace")?.stringValue == "0em")
-                #expect(mo.attribute(forName: "stretchy")?.stringValue == "false")
-                #expect(mo.attribute(forName: "largeop")?.stringValue == "false")
-                #expect(mo.attribute(forName: "movablelimits")?.stringValue == "false")
+                #expect(mo.sm02Attribute(forName: "data-atom-class")?.stringValue == declaration.atomClass.rawValue)
+                #expect(mo.sm02Attribute(forName: "lspace")?.stringValue == "0em")
+                #expect(mo.sm02Attribute(forName: "rspace")?.stringValue == "0em")
+                #expect(mo.sm02Attribute(forName: "stretchy")?.stringValue == "false")
+                #expect(mo.sm02Attribute(forName: "largeop")?.stringValue == "false")
+                #expect(mo.sm02Attribute(forName: "movablelimits")?.stringValue == "false")
             }
             #expect(try JSONDecoder().decode(ValidatedNotationDocument.self,
                 from: InspectionEncoding.encode(actual)) == actual)
@@ -71,11 +71,11 @@ import RhoeMathTeX
         let document = try GreekCoverage.compile(GreekCoverage.request(source, registry: registry), registry: registry)
         let xml = try XMLDocument(xmlString: GreekCoverage.core(document, registry: registry).markup)
         let gaps = try xml.nodes(forXPath: "//*[local-name()='mspace']").compactMap {
-            ($0 as? XMLElement)?.attribute(forName: "data-tex-mu")?.stringValue.flatMap(Int.init)
+            ($0 as? XMLElement)?.sm02Attribute(forName: "data-tex-mu")?.stringValue.flatMap(Int.init)
         }
         #expect(gaps == spaces, "source: \(source)")
         let actualClasses = try xml.nodes(forXPath: "//*[local-name()='mo' and @data-effective-atom-class]").compactMap {
-            ($0 as? XMLElement)?.attribute(forName: "data-effective-atom-class")?.stringValue
+            ($0 as? XMLElement)?.sm02Attribute(forName: "data-effective-atom-class")?.stringValue
         }
         #expect(actualClasses == classes, "source: \(source)")
     }
@@ -119,7 +119,7 @@ import RhoeMathTeX
         let xml = try XMLDocument(xmlString: GreekCoverage.core(actual, registry: registry).markup)
         let mi = try #require(xml.nodes(forXPath: "//*[local-name()='mi']").first as? XMLElement)
         #expect(mi.stringValue?.utf8.elementsEqual(entry.text.utf8) == true)
-        #expect(mi.attribute(forName: "mathvariant")?.stringValue == (entry.variant == .normal ? "normal" : nil))
+        #expect(mi.sm02Attribute(forName: "mathvariant")?.stringValue == (entry.variant == .normal ? "normal" : nil))
     }
     let request = try GreekCoverage.request("x-y", registry: registry, budgets: .init(drawOperations: 8))
     let document = try GreekCoverage.compile(request, registry: registry)
@@ -172,13 +172,13 @@ import RhoeMathTeX
                     #expect(bundle.stylesheetRevision == CoreExporter.symbolsRevision && bundle.notation == doc)
                     #expect(bundle.css.isEmpty && bundle.resourceDependencies.isEmpty)
                     if token.localName == "mo" {
-                        #expect(token.attribute(forName: "lspace")?.stringValue == "0em")
-                        #expect(token.attribute(forName: "rspace")?.stringValue == "0em")
-                        #expect(token.attribute(forName: "stretchy")?.stringValue == "false")
-                        #expect(token.attribute(forName: "largeop")?.stringValue == "false")
+                        #expect(token.sm02Attribute(forName: "lspace")?.stringValue == "0em")
+                        #expect(token.sm02Attribute(forName: "rspace")?.stringValue == "0em")
+                        #expect(token.sm02Attribute(forName: "stretchy")?.stringValue == "false")
+                        #expect(token.sm02Attribute(forName: "largeop")?.stringValue == "false")
                     }
                     if token.localName == "mi" && independent.variant == .normal {
-                        #expect(token.attribute(forName: "mathvariant")?.stringValue == "normal")
+                        #expect(token.sm02Attribute(forName: "mathvariant")?.stringValue == "normal")
                     }
                 }
             }

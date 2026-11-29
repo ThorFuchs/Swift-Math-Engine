@@ -72,6 +72,19 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  if [ "$RUNNER_OS" = macOS ]; then platform=macos; else platform=linux; fi
  stage membership python3 Scripts/SM02.3.2/membership.py "$out" "$platform"
  stage reader-coverage python3 Scripts/SM02.3.2/verify_coverage.py "$out" "$platform"
+ mutation="${RUNNER_TEMP}/sm02-3-2-mutation-root"
+ if mkdir -p "$mutation/Evidence/Archive" "$mutation/Evidence/Admission/E18/K201" && \
+    cp "$root/Evidence/Archive/INDEX.json" "$mutation/Evidence/Archive/INDEX.json" && \
+    cp "$root/Evidence/Admission/E18/K201/sources.jsonl" "$mutation/Evidence/Admission/E18/K201/sources.jsonl" && \
+    rm Evidence && ln -s "$mutation/Evidence" Evidence; then
+   stage caller-mutation bash Scripts/SM02.3.2/run_caller_mutation.sh "$out" "$mutation" "$platform"
+   rm Evidence || status=1
+   ln -s "$root/Evidence" Evidence || status=1
+ else
+   status=1
+   stage caller-mutation false
+ fi
+ stage caller-source-after python3 Scripts/SM02.3.2/verify_pristine_k201.py "$root/Evidence/Admission/E18/K201/sources.jsonl"
  rm Evidence
  rm Research/MathML/M02/Evidence/E13-joined-primary-frameworks
  for lane in M02 M03 M05 M07; do rm "Research/MathML/$lane/Evidence/output"; rmdir "Research/MathML/$lane/Evidence"; done

@@ -18,11 +18,19 @@ subprocess.run(['python3',str(root/'Scripts/SM02.3.2-transform.py'),str(root)],c
 tests=json.loads((root/'Docs/SM02.3.2/TestImportCandidates.json').read_text());assert len(tests)==len({t['destination'] for t in tests})
 for row in tests:
     data=(root/row['destination']).read_bytes();assert row['mode']=='100644' and sha(data)==row['destinationSHA256']
-    if row['adaptation']=='none':original=data
+    if not row['adaptations']:original=data
     else:
-        assert row['adaptation']=='conditional independent Crypto provider'
         original=(root/'Docs/SM02.3.2/DonorTests'/(pathlib.Path(row['donorPath']).name+'.txt')).read_bytes()
-        assert original.replace(b'import CryptoKit\n',b'#if canImport(CryptoKit)\nimport CryptoKit\n#else\nimport Crypto\n#endif\n')==data
+        transformed=original
+        for adaptation in row['adaptations']:
+            if adaptation=='conditional independent Crypto provider':
+                assert transformed.count(b'import CryptoKit\n')==1
+                transformed=transformed.replace(b'import CryptoKit\n',b'#if canImport(CryptoKit)\nimport CryptoKit\n#else\nimport Crypto\n#endif\n')
+            else:
+                assert adaptation=='Linux FoundationXML attribute enumeration'
+                assert transformed.count(b'.attribute(forName:')==row['xmlLookupCount']
+                transformed=transformed.replace(b'.attribute(forName:',b'.sm02Attribute(forName:')
+        assert transformed==data
     assert sha(original)==row['donorSHA256'] and blob(original)==row['donorBlob']
 inputs=json.loads((root/'Docs/SM02.3.2/InputNoticeLedger.json').read_text());assert len(inputs)==7
 for row in inputs:

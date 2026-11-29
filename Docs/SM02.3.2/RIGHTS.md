@@ -23,6 +23,9 @@ the latter is already retained in the destination. The donor's
 identical to the retained `Sources/RhoeMathKaTeXResources/Resources/FONT-LICENSE.txt`.
 Preserve the original notice paths as well, because transferred source comments
 refer to them. Preserve all existing font files, license and naming obligations.
+The historical `Specs/A07/ledger.json` test input records facts derived from
+the pinned KaTeX source files; the same retained MIT notice applies to that
+input. Its original bytes and upstream source identities are retained.
 
 The MIT text requires retaining the copyright and permission notices in copies
 or substantial portions; see https://opensource.org/license/mit. The retained
