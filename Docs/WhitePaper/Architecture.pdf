@@ -1,0 +1,1207 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 15 /Kids [9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 54 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Swift Math Engine - Architecture White Paper) /Subject (Working draft 0.1 - 29 November 2026) /Creator (Markdown architecture paper renderer) >>
+endobj
+8 0 obj
+<< /Length 1879 >>
+stream
+0.09 0.48 0.44 rg 0 833 595 9 re f
+BT /F2 11 Tf 0.09 0.48 0.44 rg 1 0 0 1 47 757 Tm (ENGINE ARCHITECTURE) Tj ET
+BT /F2 47 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 691 Tm (Swift Math) Tj ET
+BT /F2 47 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 637 Tm (Engine) Tj ET
+0.78 0.82 0.85 RG 1 w [] 0 d 47 610 m 548 610 l S [] 0 d
+BT /F1 19 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 572 Tm (From KaTeX to a native mathematical) Tj ET
+BT /F1 19 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 546 Tm (publishing architecture) Tj ET
+BT /F2 10 Tf 0.09 0.48 0.44 rg 1 0 0 1 47 497 Tm (ARCHITECTURE WHITE PAPER) Tj ET
+BT /F1 12 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 475 Tm (Working draft 0.1  /  29 November 2026) Tj ET
+0.89 0.95 0.94 rg 47 380 501 54 re f
+BT /F2 10 Tf 0.09 0.48 0.44 rg 1 0 0 1 60 412 Tm (01) Tj ET
+BT /F2 13 Tf 0.09 0.17 0.26 rg 1 0 0 1 91 414 Tm (Compile) Tj ET
+BT /F1 10 Tf 0.32 0.4 0.47 rg 1 0 0 1 91 396 Tm (Validated notation and provenance) Tj ET
+0.91 0.94 0.98 rg 47 314 501 54 re f
+BT /F2 10 Tf 0.09 0.48 0.44 rg 1 0 0 1 60 346 Tm (02) Tj ET
+BT /F2 13 Tf 0.09 0.17 0.26 rg 1 0 0 1 91 348 Tm (Typeset) Tj ET
+BT /F1 10 Tf 0.32 0.4 0.47 rg 1 0 0 1 91 330 Tm (Independent typography and layout) Tj ET
+0.89 0.95 0.94 rg 47 248 501 54 re f
+BT /F2 10 Tf 0.09 0.48 0.44 rg 1 0 0 1 60 280 Tm (03) Tj ET
+BT /F2 13 Tf 0.09 0.17 0.26 rg 1 0 0 1 91 282 Tm (Export) Tj ET
+BT /F1 10 Tf 0.32 0.4 0.47 rg 1 0 0 1 91 264 Tm (Structural and geometric outputs) Tj ET
+BT /F2 11.5 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 204 Tm (Compile once. Lay out once per resolved profile. Export many.) Tj ET
+BT /F1 10.3 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 162.7 Tm (Design narrative, not a frozen specification or a compatibility certificate. The accepted SM00) Tj ET
+BT /F1 10.3 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 147.6 Tm (architecture record remains authoritative.) Tj ET
+BT /F1 10 Tf 0.09 0.48 0.44 rg 1 0 0 1 47 63 Tm (github.com/ThorFuchs/Swift-Math-Engine) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5729 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (Status: Design narrative, not a frozen specification, release announcement, or compatibility) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (certificate. The engine is under controlled migration from RhoeMath. This paper describes the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 728.2 Tm (intended architecture and distinguishes accepted design boundaries, existing package structure,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 713.1 Tm (and future work. The SM00 architecture record [1] and accepted conditions [2] take) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 698 Tm (precedence.) Tj ET
+0.09 0.48 0.44 rg 47 660.5 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 663.5 Tm (Abstract) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 638.9 Tm (Mathematical typesetting is both a language-processing and a typography problem. KaTeX) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 623.8 Tm (provides an exceptionally useful reference: a TeX-compatible frontend, a typed parse tree,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 608.7 Tm (mathematical spacing and font metrics, and independent HTML and MathML builders. Swift Math) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 593.6 Tm (Engine builds on that foundation while making notation, resource policy, geometric layout and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 578.5 Tm (output media independent concerns.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 555.4 Tm (The target is a native Swift engine that compiles selected mathematical source to validated) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 540.3 Tm (presentation notation, preserves source provenance, projects that notation into structural) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 525.2 Tm (formats, and supports independent KaTeX-compatible and OpenType MATH layout routes. Each) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 510.1 Tm (geometric route produces a portable display list with explicitly identified resources. Native) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 495 Tm (drawing adapters can reuse resolved layout without reinterpreting TeX. Structural clients need) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 479.9 Tm (neither physical fonts nor a native drawing stack.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 456.8 Tm (This design aims to support document readers, native editors, static-site publishing, accessible) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 441.7 Tm (mathematical markup and server-side structural processing. It is not a computer algebra system,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 426.6 Tm (a complete TeX distribution, or a claim of universal compatibility.) Tj ET
+0.89 0.95 0.94 rg 47 378.1 501 36 re f
+BT /F2 11 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 400.1 Tm (The central principle: compile once, lay out once per resolved profile, export many.) Tj ET
+0.09 0.48 0.44 rg 47 344.1 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 347.1 Tm (1. Design motivation and scope) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 322.5 Tm (The project began with a native implementation inspired by KaTeX. RhoeMath added increasingly) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 307.4 Tm (explicit mathematical contracts, source fidelity, font and resource policies, native geometry, and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 292.3 Tm (an evidence-oriented qualification environment. Swift Math Engine consolidates these capabilities) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 277.2 Tm (into a maintainable package architecture rather than replacing them through a clean-room) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 262.1 Tm (rewrite.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 239 Tm (Three goals drive the design:) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 215.9 Tm (? Preserve the observable behavior of the admitted donor and use a precisely pinned KaTeX) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 200.8 Tm (reference for supported TeX behavior.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 181.7 Tm (? Separate notation, structural export, layout and drawing so that consumers can depend on) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 166.6 Tm (only the capabilities they need.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 147.5 Tm (? Make compatibility, resource identity, error behavior and execution safety explicit,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 132.4 Tm (independently verifiable contracts.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 113.3 Tm (Non-goals are equally important. The engine does not evaluate expressions, infer mathematical) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 98.2 Tm (equivalence, provide arbitrary LaTeX document processing, or guarantee that different fonts) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 83.1 Tm (produce identical geometry. Browser rendering, physical rendering, semantic accessibility and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 68 Tm (source fidelity have different acceptance criteria. No unsupported route may be silently replaced) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (2 / 15) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 5944 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (by a different backend.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 735.3 Tm (The document uses inherited for a principle found in KaTeX, re-engineered for a substantially) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 720.2 Tm (different boundary or implementation, and extended for additional capability. These are) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 705.1 Tm (architectural categories, not claims of source-code ownership or percentage of reused code.) Tj ET
+0.09 0.48 0.44 rg 47 667.6 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 670.6 Tm (2. KaTeX: the reference architecture) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 646 Tm (KaTeX v0.19.1 is the pinned language reference; the project records upstream commit) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 630.9 Tm (8000fbd4e29cca2c0cb1e88b745af3ed2f436b66. Its actual frontend is not a simple sequence of) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 615.8 Tm (independent batch stages. The parser requests expanded tokens from the macro expander, which) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 600.7 Tm (in turn consumes tokens from the lexer. Math/text modes, grouping, namespace state, symbols,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 585.6 Tm (environments and command handlers participate in parsing.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 229.1 501 344 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 558.1 Tm (FIGURE 01) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 514.1 m 297.5 507.1 l 297.5 503.1 l 297.5 496.1 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 496.1 m 300 501.1 l 295 501.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 461.1 m 297.5 454.1 l 297.5 450.1 l 297.5 443.1 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 443.1 m 300 448.1 l 295 448.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 258.83 408.1 m 258.83 401.1 l 219.54 401.1 l 219.54 397.1 l 180.25 397.1 l 180.25 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 390.1 m 182.75 395.1 l 177.75 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 336.17 408.1 m 336.17 401.1 l 375.46 401.1 l 375.46 397.1 l 414.75 397.1 l 414.75 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 390.1 m 417.25 395.1 l 412.25 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 355.1 m 180.25 348.1 l 180.25 344.1 l 180.25 337.1 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 337.1 m 182.75 342.1 l 177.75 342.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 355.1 m 414.75 348.1 l 414.75 344.1 l 414.75 337.1 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 337.1 m 417.25 342.1 l 412.25 342.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 302.1 m 180.25 295.1 l 219.54 295.1 l 219.54 291.1 l 258.83 291.1 l 258.83 284.1 l S [] 0 d
+0.48 0.56 0.62 rg 258.83 284.1 m 261.33 289.1 l 256.33 289.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 302.1 m 414.75 295.1 l 375.46 295.1 l 375.46 291.1 l 336.17 291.1 l 336.17 284.1 l S [] 0 d
+0.48 0.56 0.62 rg 336.17 284.1 m 338.67 289.1 l 333.67 289.1 l h f
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 181.5 514.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 250.12 528.6 Tm (TeX source / settings) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 181.5 461.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 227.17 475.6 Tm (Parser + macro expander + lexer) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 181.5 408.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 245.39 422.6 Tm (Internal ParseNode tree) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 69.5 355.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 115.14 369.6 Tm (buildHTML: geometry and DOM) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 304 355.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 345.86 369.6 Tm (buildMathML: presentation tree) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 69.5 302.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 115.45 316.6 Tm (HTML / CSS / SVG fragments) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 304 302.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 396.88 316.6 Tm (MathML) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 181.5 249.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 270.59 263.6 Tm (Web delivery) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 213.3 Tm (Figure 1. KaTeX's shared parse tree and independent output builders. The frontend box denotes cooperating) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 201.3 Tm (components, not three isolated batch passes.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 177.5 Tm (KaTeX's function registration combines parser-facing command properties and a handler with) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 162.4 Tm (optional HTML and MathML builders. The builders are stored separately and are not used by the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 147.3 Tm (parser. This arrangement supports coherent command implementations while allowing both output) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 132.2 Tm (paths to consume the same parse-node structures. The HTML builder performs significant) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 117.1 Tm (mathematical geometry itself, including dimensions, spacing, delimiter construction and style) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 102 Tm (changes; the browser supplies the final DOM/CSS rendering. It would therefore be inaccurate to) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 86.9 Tm (describe KaTeX as merely passing raw math to a browser.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (3 / 15) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 8622 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (The MathML builder already demonstrates the value of a separate structural representation.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (Swift Math Engine generalizes that split: mathematical notation becomes a first-class) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 728.2 Tm (interchange and validation boundary, while native drawing is derived from a separately identified) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 713.1 Tm (geometric representation.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 690 Tm (Sources: upstream Parser.ts [3], parseTree.ts [4], defineFunction.ts [5], and buildTree.ts [6].) Tj ET
+0.09 0.48 0.44 rg 47 652.5 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 655.5 Tm (3. The Swift Math Engine target) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 630.9 Tm (The architecture has three reusable capabilities: compilation, layout and rendering. A structural) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 615.8 Tm (export branches directly from authorized notation; it need not request native layout. A physical) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 600.7 Tm (output branches through a selected typography and layout route. New source languages and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 585.6 Tm (additional adapters are deliberately sequenced after compatibility and equivalence work.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 229.1 501 344 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 558.1 Tm (FIGURE 02) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 514.1 m 180.25 507.1 l 238.88 507.1 l 238.88 503.1 l 297.5 503.1 l 297.5 496.1 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 496.1 m 300 501.1 l 295 501.1 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 414.75 514.1 m 414.75 507.1 l 428.68 507.1 l 428.68 450.1 l 273.61 450.1 l 273.61 443.1 l S [] 0 d
+0.48 0.56 0.62 rg 273.61 443.1 m 276.11 448.1 l 271.11 448.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 461.1 m 297.5 454.1 l 309.44 454.1 l 309.44 450.1 l 321.39 450.1 l 321.39 443.1 l S [] 0 d
+0.48 0.56 0.62 rg 321.39 443.1 m 323.89 448.1 l 318.89 448.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 254.5 408.1 m 254.5 401.1 l 188.06 401.1 l 188.06 397.1 l 121.63 397.1 l 121.63 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 121.63 390.1 m 124.13 395.1 l 119.13 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 283.17 408.1 m 283.17 401.1 l 261.02 401.1 l 261.02 397.1 l 238.88 397.1 l 238.88 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 238.88 390.1 m 241.38 395.1 l 236.38 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 311.83 408.1 m 311.83 401.1 l 325.29 401.1 l 325.29 397.1 l 338.75 397.1 l 338.75 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 338.75 390.1 m 341.25 395.1 l 336.25 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 340.5 408.1 m 340.5 401.1 l 398.25 401.1 l 398.25 397.1 l 456 397.1 l 456 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 456 390.1 m 458.5 395.1 l 453.5 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 141.17 408.1 m 141.17 401.1 l 257.33 401.1 l 257.33 397.1 l 373.5 397.1 l 373.5 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 373.5 390.1 m 376 395.1 l 371 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 453.83 408.1 m 453.83 401.1 l 472.29 401.1 l 472.29 397.1 l 490.75 397.1 l 490.75 390.1 l S [] 0 d
+0.48 0.56 0.62 rg 490.75 390.1 m 493.25 395.1 l 488.25 395.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 356.13 355.1 m 356.13 348.1 l 307.48 348.1 l 307.48 344.1 l 258.83 344.1 l 258.83 337.1 l S [] 0 d
+0.48 0.56 0.62 rg 258.83 337.1 m 261.33 342.1 l 256.33 342.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 473.38 355.1 m 473.38 348.1 l 404.77 348.1 l 404.77 344.1 l 336.17 344.1 l 336.17 337.1 l S [] 0 d
+0.48 0.56 0.62 rg 336.17 337.1 m 338.67 342.1 l 333.67 342.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 239.5 302.1 m 239.5 295.1 l 190.33 295.1 l 190.33 291.1 l 141.17 291.1 l 141.17 284.1 l S [] 0 d
+0.48 0.56 0.62 rg 141.17 284.1 m 143.67 289.1 l 138.67 289.1 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 302.1 m 297.5 295.1 l 297.5 291.1 l 297.5 284.1 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 284.1 m 300 289.1 l 295 289.1 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 355.5 302.1 m 355.5 295.1 l 404.67 295.1 l 404.67 291.1 l 453.83 291.1 l 453.83 284.1 l S [] 0 d
+0.48 0.56 0.62 rg 453.83 284.1 m 456.33 289.1 l 451.33 289.1 l h f
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 69.5 514.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 131.43 528.6 Tm (KaTeX-compatible TeX) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 514.1 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 359.45 528.6 Tm (Future notation frontend) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 461.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 232.52 475.6 Tm (Frontend and explicit registry) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 69.5 408.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 89.24 422.6 Tm (Pinned KaTeX resources) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 225.83 408.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 254.44 427.8 Tm (Validated notation +) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 273.2 417.4 Tm (provenance) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 408.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 405.59 422.6 Tm (Pinned STIX resources) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 355.1 104.25 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 85.63 374.8 Tm (MathML: explicit) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 109.56 364.4 Tm (policy) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 186.75 355.1 104.25 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 195.13 369.6 Tm (Future XML / Typst) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 304 355.1 104.25 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 313.24 374.8 Tm (KaTeX compatibility) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 342.81 364.4 Tm (layout) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 421.25 355.1 104.25 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 439.04 374.8 Tm (OpenType MATH) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 460.06 364.4 Tm (layout) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 181.5 302.1 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 254.53 316.6 Tm (Portable display list) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 249.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 98.46 263.6 Tm (Quartz / PDF / PNG) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 225.83 249.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 232.7 263.6 Tm (Optional SwiftUI presentation) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 249.1 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 410.36 263.6 Tm (Future SVG adapter) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 213.3 Tm (Figure 2. Target logical data flow. Gray: inherited principles; blue: re-engineered boundaries; teal: extended capabilities.) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 201.3 Tm (Dashed paths identify later additions, not available products. Solid paths describe the accepted architecture, not) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 189.3 Tm (necessarily a qualified destination implementation.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 165.5 Tm (The diagram separates logical flow from SwiftPM dependencies. A logical box can initially live) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 150.4 Tm (within an existing donor module. In particular, the canonical model and shared layout module remain) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 135.3 Tm (intact during migration and equivalence; splitting them prematurely would make behavioral) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 120.2 Tm (conservation harder to demonstrate.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 97.1 Tm (An application can compile notation once and independently attempt multiple structural) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 82 Tm (projections. It can then open a layout session for each required profile, reuse that session for) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 66.9 Tm (supported physical formats and raster densities, or retain an immutable display-list snapshot.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (4 / 15) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 6576 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (Reusing geometry across arbitrary fonts or layout sizes is not supported by this principle:) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (changing the physical profile requires a new layout.) Tj ET
+0.09 0.48 0.44 rg 47 705.8 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 708.8 Tm (4. Language and notation: source is not geometry) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 684.2 Tm (A TeX parser is responsible for syntax and expansion, not for choosing a final drawing technology.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 669.1 Tm (The project retains explicit source-profile and registry selections. Source identity, revision,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 654 Tm (exact UTF-8, spans, expansion sites and contributors remain meaningful even when different) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 638.9 Tm (source fragments lower into the same notation structure.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 335.4 501 291 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 611.4 Tm (FIGURE 03) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 567.4 m 297.5 560.4 l 278.17 560.4 l 278.17 556.4 l 258.83 556.4 l 258.83 549.4 l S [] 0 d
+0.48 0.56 0.62 rg 258.83 549.4 m 261.33 554.4 l 256.33 554.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 514.4 m 297.5 507.4 l 297.5 503.4 l 297.5 496.4 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 496.4 m 300 501.4 l 295 501.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 258.83 461.4 m 258.83 454.4 l 219.54 454.4 l 219.54 450.4 l 180.25 450.4 l 180.25 443.4 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 443.4 m 182.75 448.4 l 177.75 448.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 336.17 461.4 m 336.17 454.4 l 375.46 454.4 l 375.46 450.4 l 414.75 450.4 l 414.75 443.4 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 443.4 m 417.25 448.4 l 412.25 448.4 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 414.75 408.4 m 414.75 401.4 l 434.29 401.4 l 434.29 397.4 l 453.83 397.4 l 453.83 390.4 l S [] 0 d
+0.48 0.56 0.62 rg 453.83 390.4 m 456.33 395.4 l 451.33 395.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 453.83 390.4 m 453.83 397.4 l 538 397.4 l 538 507.4 l 336.17 507.4 l 336.17 514.4 l S [] 0 d
+0.48 0.56 0.62 rg 336.17 514.4 m 333.67 509.4 l 338.67 509.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 143.33 408.4 m 143.33 401.4 l 142.25 401.4 l 142.25 397.4 l 141.17 397.4 l 141.17 390.4 l S [] 0 d
+0.48 0.56 0.62 rg 141.17 390.4 m 143.67 395.4 l 138.67 395.4 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 217.17 408.4 m 217.17 401.4 l 257.33 401.4 l 257.33 397.4 l 297.5 397.4 l 297.5 390.4 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 390.4 m 300 395.4 l 295 395.4 l h f
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 567.4 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 247.01 581.9 Tm (Exact source and policy) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 514.4 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 252 528.9 Tm (Frontend / validation) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 181.5 461.4 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 238.55 475.9 Tm (Live authorized compilation) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 408.4 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 111.72 422.9 Tm (Canonical presentation notation) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 408.4 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 370.56 422.9 Tm (Decodable inspection) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 355.4 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 93.29 369.9 Tm (Structural projection) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 225.83 355.4 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 282.42 369.9 Tm (Layout) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 355.4 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 408.2 369.9 Tm (Recompile or validate) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 319.6 Tm (Figure 3. Authority and provenance. The inspection path is intentionally not a way to manufacture live compiler) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 307.6 Tm (authority.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 283.8 Tm (An ordinary validated document and live authenticated results for selected text or macro routes) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 268.7 Tm (are distinct kinds of authority. An opaque compilation is the proposed shared facade abstraction) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 253.6 Tm (over those results. A decoded inspection is useful for exchange, debugging and analysis; it cannot) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 238.5 Tm (simply assert that it was produced by the live compiler. A new compilation or separately reviewed) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 223.4 Tm (interchange validation is required.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 200.3 Tm (Consider the TeX input \\frac{a}{b}. The presentation notation describes a fraction, its) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 185.2 Tm (numerator and denominator, and the relevant style and provenance. The glyph chosen for a, the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 170.1 Tm (width of the rule, the numerator's baseline and its final pixel density do not belong in that) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 155 Tm (language-independent structure.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 131.9 Tm (A future native notation grammar or programmatic construction API may express that fraction) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 116.8 Tm (differently, while lowering to the same validated contract. That frontend is a future capability,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 101.7 Tm (not an implemented alternative language or a promise of a particular DSL syntax. The product) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 86.6 Tm (name SwiftMathNative has a different meaning in the migration plan: it is the proposed alias for) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 71.5 Tm (the donor's headless native rendering target.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (5 / 15) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 5958 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (The model represents mathematical presentation. For example, it can retain the structure of an) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (integral without determining its value; its source fidelity is not a claim that algebraically) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 728.2 Tm (equivalent expressions canonicalize to the same tree.) Tj ET
+0.09 0.48 0.44 rg 47 690.7 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 693.7 Tm (5. Typography and geometry: two explicit policies) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 669.1 Tm (KaTeX's mathematical spacing, styles, glyph metrics and construction algorithms are a valuable) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 654 Tm (compatibility reference. Native mathematical publishing also needs a font-oriented layout path) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 638.9 Tm (that can use OpenType MATH data. The project therefore retains two independently selected) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 623.8 Tm (algorithms with a shared physical output contract.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 373.3 501 238 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 596.3 Tm (FIGURE 04) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 258.83 552.3 m 258.83 545.3 l 297.5 545.3 l 297.5 488.3 l 143.33 488.3 l 143.33 481.3 l S [] 0 d
+0.48 0.56 0.62 rg 143.33 481.3 m 145.83 486.3 l 140.83 486.3 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 336.17 552.3 m 336.17 545.3 l 297.5 545.3 l 297.5 488.3 l 377.83 488.3 l 377.83 481.3 l S [] 0 d
+0.48 0.56 0.62 rg 377.83 481.3 m 380.33 486.3 l 375.33 486.3 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 499.3 m 180.25 492.3 l 198.71 492.3 l 198.71 488.3 l 217.17 488.3 l 217.17 481.3 l S [] 0 d
+0.48 0.56 0.62 rg 217.17 481.3 m 219.67 486.3 l 214.67 486.3 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 499.3 m 414.75 492.3 l 433.21 492.3 l 433.21 488.3 l 451.67 488.3 l 451.67 481.3 l S [] 0 d
+0.48 0.56 0.62 rg 451.67 481.3 m 454.17 486.3 l 449.17 486.3 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 446.3 m 180.25 439.3 l 219.54 439.3 l 219.54 435.3 l 258.83 435.3 l 258.83 428.3 l S [] 0 d
+0.48 0.56 0.62 rg 258.83 428.3 m 261.33 433.3 l 256.33 433.3 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 446.3 m 414.75 439.3 l 375.46 439.3 l 375.46 435.3 l 336.17 435.3 l 336.17 428.3 l S [] 0 d
+0.48 0.56 0.62 rg 336.17 428.3 m 338.67 433.3 l 333.67 433.3 l h f
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 181.5 552.3 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 258.17 566.8 Tm (Validated notation) Tj ET
+0.93 0.95 0.96 rg 0.39 0.45 0.55 RG 0.8 w 69.5 499.3 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 113.92 513.8 Tm (KaTeX metric and font closure) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 499.3 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 343.2 513.8 Tm (STIX MATH and text font closure) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 446.3 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 138.63 460.8 Tm (KaTeX layout policy) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 446.3 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 367.05 460.8 Tm (OpenType MATH policy) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 181.5 393.3 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 225.86 407.8 Tm (Display operations + resource IDs) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 357.5 Tm (Figure 4. Independent layout algorithms converge on a shared physical contract. They do not fall back into one another.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 333.7 Tm (The KaTeX route uses a pinned metric and resource policy and is evaluated against the applicable) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 318.6 Tm (reference geometry. The OpenType route uses a qualified font closure, with STIX as the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 303.5 Tm (reference family, and a separate policy for mathematical constants, variants, assemblies, italic) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 288.4 Tm (corrections and kerns where supported. Matching the other route's pixels is not its purpose.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 265.3 Tm (The two policies share concepts such as math styles, baseline alignment, advances, ink extents and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 250.2 Tm (rule placement. They do not necessarily share an implementation for each construction. The) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 235.1 Tm (existing shared layout target is conserved through equivalence before any proposed separation) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 220 Tm (into common geometry and separate backend targets.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 196.9 Tm (OpenType MATH is a major architectural capability, not a frozen default for all requests.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 181.8 Tm (Selection of a new default, expanded font coverage, and additional glyph/layout cases require) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 166.7 Tm (independent review. Unsupported cases and missing or incompatible resources must produce) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 151.6 Tm (explicit outcomes; silent substitution would destroy the meaning of a compatibility receipt.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 128.5 Tm (Reference: OpenType MATH table specification [7], STIX Fonts [8].) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (6 / 15) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 6082 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.09 0.48 0.44 rg 47 744 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 747 Tm (6. The portable display list and rendering boundary) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 722.4 Tm (A layout result describes physical operations: resolved positions and dimensions, drawing) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 707.3 Tm (primitives, glyph/face identity, node ownership, resource references and producer policy. This) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 692.2 Tm (representation isolates mathematical construction from the mechanism used to draw it.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 441.7 501 238 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 664.7 Tm (FIGURE 05) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 297.5 620.7 m 297.5 613.7 l 297.5 609.7 l 297.5 602.7 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 602.7 m 300 607.7 l 295 607.7 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 258.83 567.7 m 258.83 560.7 l 219.54 560.7 l 219.54 556.7 l 180.25 556.7 l 180.25 549.7 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 549.7 m 182.75 554.7 l 177.75 554.7 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 124.88 514.7 m 124.88 507.7 l 133.02 507.7 l 133.02 503.7 l 141.17 503.7 l 141.17 496.7 l S [] 0 d
+0.48 0.56 0.62 rg 141.17 496.7 m 143.67 501.7 l 138.67 501.7 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 514.7 m 180.25 507.7 l 238.88 507.7 l 238.88 503.7 l 297.5 503.7 l 297.5 496.7 l S [] 0 d
+0.48 0.56 0.62 rg 297.5 496.7 m 300 501.7 l 295 501.7 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 235.63 514.7 m 235.63 507.7 l 344.73 507.7 l 344.73 503.7 l 453.83 503.7 l 453.83 496.7 l S [] 0 d
+0.48 0.56 0.62 rg 453.83 496.7 m 456.33 501.7 l 451.33 501.7 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 336.17 567.7 m 336.17 560.7 l 375.46 560.7 l 375.46 556.7 l 414.75 556.7 l 414.75 549.7 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 549.7 m 417.25 554.7 l 412.25 554.7 l h f
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 620.7 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 230.18 635.2 Tm (Layout: boxes, baselines, glyphs) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 181.5 567.7 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 254.53 582.2 Tm (Portable display list) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 514.7 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 146.72 529.2 Tm (Quartz drawing) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 514.7 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 365.79 529.2 Tm (SVG + verified outlines) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 461.7 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 132.39 476.2 Tm (PDF) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 225.83 461.7 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 288.72 476.2 Tm (PNG) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 461.7 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 407.75 476.2 Tm (SwiftUI presentation) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 425.9 Tm (Figure 5. Drawing adapters consume already-resolved mathematical geometry. The SVG route remains planned.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 402.1 Tm (For a fraction, the layout policy has already chosen numerator and denominator positions, rule) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 387 Tm (thickness, gaps and overall dimensions. The renderer draws those operations. It does not need to) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 371.9 Tm (know how to parse a fraction or determine its math style. Conversely, the canonical notation does) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 356.8 Tm (not embed a native font handle or graphics context.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 333.7 Tm (Resource identity is not resource ownership. Physical handles stay inside the provider or) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 318.6 Tm (renderer, and a portable snapshot does not by itself confer permission to draw with a live native) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 303.5 Tm (resource. Any independently reauthenticated rendering from such a snapshot requires a reviewed) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 288.4 Tm (contract.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 265.3 Tm (The native PDF and PNG paths are initially Apple-platform capabilities. Their supported layout) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 250.2 Tm (profiles, clipping, padding, scale, foreground/background and pixel budgets are request-policy) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 235.1 Tm (concerns. Future SVG serialization needs an independently qualified outline provider and explicit) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 220 Tm (viewBox, clipping and color behavior. No claim is made that PDF, raster, SVG and browser) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 204.9 Tm (rendering must be byte-identical.) Tj ET
+0.09 0.48 0.44 rg 47 167.4 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 170.4 Tm (7. Structural publishing without a drawing stack) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 145.8 Tm (MathML is the immediate structural route. Its Core and broader Presentation targets have) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 130.7 Tm (distinct policies, capability gaps and producer identities. The structural facade must retain those) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 115.6 Tm (distinctions, including bounded unsupported outcomes. An unsupported export should not destroy) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 100.5 Tm (the authorized compilation for another target.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (7 / 15) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 5753 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.89 0.92 0.94 rg 47 730.2 501 38.8 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 757 Tm (Output family) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 171 757 Tm (Authoritative input) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 315 757 Tm (Layout) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 315 744.6 Tm (needed?) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 390 757 Tm (Target status) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 730.2 m 548 730.2 l S [] 0 d
+0.96 0.97 0.98 rg 47 691.4 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 718.2 Tm (MathML Core /) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 705.8 Tm (Presentation) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 718.2 Tm (Validated notation) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 718.2 Tm (No) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 718.2 Tm (Migrated structural surface;) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 705.8 Tm (qualification scoped by policy) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 691.4 m 548 691.4 l S [] 0 d
+1 1 1 rg 47 665 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 679.4 Tm (Notation XML) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 679.4 Tm (Validated notation) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 679.4 Tm (No) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 679.4 Tm (Planned versioned interchange) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 665 m 548 665 l S [] 0 d
+0.96 0.97 0.98 rg 47 638.6 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 653 Tm (Typst source) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 653 Tm (Validated notation) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 653 Tm (No) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 653 Tm (Planned subset translation) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 638.6 m 548 638.6 l S [] 0 d
+1 1 1 rg 47 587.4 501 51.2 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 626.6 Tm (PDF / PNG) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 626.6 Tm (Display list and native) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 614.2 Tm (session) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 626.6 Tm (Yes) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 626.6 Tm (Donor native route; destination) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 614.2 Tm (migration and equivalence) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 601.8 Tm (required) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 587.4 m 548 587.4 l S [] 0 d
+0.96 0.97 0.98 rg 47 561 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 575.4 Tm (SwiftUI) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 575.4 Tm (Native display-list drawing) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 575.4 Tm (Yes) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 575.4 Tm (Opt-in native consumer) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 561 m 548 561 l S [] 0 d
+1 1 1 rg 47 522.2 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 549 Tm (SVG) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 549 Tm (Display list and outline) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 171 536.6 Tm (provider) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 315 549 Tm (Yes) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 390 549 Tm (Planned adapter) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 522.2 m 548 522.2 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 498.6 Tm (XML needs a versioned interchange contract with node identity, scopes and provenance) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 483.5 Tm (references; decoding must not fabricate authenticated compiler results. Typst translation needs) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 468.4 Tm (target-specific escaping, supported-subset definitions and explicit loss or refusal. A Typst or) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 453.3 Tm (MathML host can perform its own layout, so structural fidelity and native visual fidelity are) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 438.2 Tm (different claims.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 415.1 Tm (A document reader could use MathML for browser presentation, native PDF or SwiftUI for a) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 400 Tm (geometric path, and eventually Typst for host-controlled pagination. A static-site system could) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 384.9 Tm (emit structural MathML without a native drawing dependency. These are use cases for the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 369.8 Tm (intended architecture, not current integration announcements.) Tj ET
+0.09 0.48 0.44 rg 47 332.3 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 335.3 Tm (8. Execution, safety and the native session) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 310.7 Tm (Native execution introduces thread, lifetime and resource-ownership constraints. The accepted) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 295.6 Tm (design uses a scoped synchronous layout session on its creating thread, with borrowing and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 280.5 Tm (nonescape restrictions where supported. Request-local macro, work and font state allow) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 265.4 Tm (independent calls without accidental cross-request contamination.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (8 / 15) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 6746 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 531 501 238 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 754 Tm (FIGURE 06) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 258.83 710 m 258.83 703 l 219.54 703 l 219.54 699 l 180.25 699 l 180.25 692 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 692 m 182.75 697 l 177.75 697 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 336.17 710 m 336.17 703 l 375.46 703 l 375.46 699 l 414.75 699 l 414.75 692 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 692 m 417.25 697 l 412.25 697 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 657 m 180.25 650 l 180.25 646 l 180.25 639 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 639 m 182.75 644 l 177.75 644 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 657 m 414.75 650 l 414.75 646 l 414.75 639 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 639 m 417.25 644 l 412.25 644 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 143.33 604 m 143.33 597 l 142.25 597 l 142.25 593 l 141.17 593 l 141.17 586 l S [] 0 d
+0.48 0.56 0.62 rg 141.17 586 m 143.67 591 l 138.67 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 377.83 604 m 377.83 597 l 415.83 597 l 415.83 593 l 453.83 593 l 453.83 586 l S [] 0 d
+0.48 0.56 0.62 rg 453.83 586 m 456.33 591 l 451.33 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 217.17 604 m 217.17 597 l 245.39 597 l 245.39 593 l 273.61 593 l 273.61 586 l S [] 0 d
+0.48 0.56 0.62 rg 273.61 586 m 276.11 591 l 271.11 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 451.67 604 m 451.67 597 l 386.53 597 l 386.53 593 l 321.39 593 l 321.39 586 l S [] 0 d
+0.48 0.56 0.62 rg 321.39 586 m 323.89 591 l 318.89 591 l h f
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 710 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 224.11 724.5 Tm (Immutable resources and registry) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 657 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 113.34 671.5 Tm (Request A: local state / budget) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 304 657 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 347.84 671.5 Tm (Request B: local state / budget) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 604 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 129.26 618.5 Tm (Scoped native session A) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 604 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 363.76 618.5 Tm (Scoped native session B) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 69.5 551 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 78.66 565.5 Tm (Immutable snapshots / bytes) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 225.83 551 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 251.33 565.5 Tm (Invalidate and release) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 551 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 391.33 565.5 Tm (Immutable snapshots / bytes) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 515.2 Tm (Figure 6. Request isolation and scoped resource ownership. No live native handle escapes its valid session.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 491.4 Tm (The proposed consumer contract separates a structural engine that compiles and exports from a) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 476.3 Tm (native engine that opens a layout session for an authorized compilation. The following is) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 461.2 Tm (conceptual pseudocode, not a shipped API:) Tj ET
+0.93 0.95 0.96 rg 0.78 0.82 0.85 RG 0.5 w 47 348.7 501 100 re B
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 435.7 Tm (let compilation = try structural.compile\(input\)) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 423.7 Tm (let mathML = try structural.export\(compilation, to: mathMLPolicy\)) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 411.7 Tm (let artifacts = try native.withLayout\(compilation, using: options\) { session in) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 399.7 Tm (let pdf = try session.render\(pdfRequest\)) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 387.7 Tm (let png = try session.render\(pngRequest\)) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 375.7 Tm (return \(pdf, png\)) Tj ET
+BT /F4 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 363.7 Tm (}) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 329.1 Tm (The session is valid only within its scope and on its owning thread. It checks active leases and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 314 Tm (resource ownership, invalidates on every exit, and releases native resources after success,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 298.9 Tm (errors and cancellation. Only immutable snapshots or artifact bytes may escape. A different) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 283.8 Tm (thread must acquire its own valid session rather than reusing the live handle.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 260.7 Tm (Resource safety is broader than session ownership: parser recursion, macro expansion, traversal,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 245.6 Tm (allocation and pixel budgets must be bounded as defined by the admitted route. Recovery is a) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 230.5 Tm (property to demonstrate, not assume. Negative-then-positive and cancellation-then-success) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 215.4 Tm (sequences on the same engine, wrong-thread and expired-lease attempts, and compiler-enforced) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 200.3 Tm (lifetime witnesses are essential acceptance controls. Process-isolated qualification witnesses) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 185.2 Tm (remain distinct from guarantees of process isolation in production.) Tj ET
+0.09 0.48 0.44 rg 47 147.7 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 150.7 Tm (9. Package architecture and platform strategy) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 126.1 Tm (The package graph expresses the most important dependency rule: portable notation and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 111 Tm (structural products do not import the Apple-native rendering closure. The accepted design keeps) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 95.9 Tm (the current donor module identities through migration, while later products and refactoring) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 80.8 Tm (require review.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (9 / 15) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 6969 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 478 501 291 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 754 Tm (FIGURE 07) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 710 m 180.25 703 l 180.25 699 l 180.25 692 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 692 m 182.75 697 l 177.75 697 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 657 m 180.25 650 l 180.25 646 l 180.25 639 l S [] 0 d
+0.48 0.56 0.62 rg 180.25 639 m 182.75 644 l 177.75 644 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 604 m 180.25 597 l 161.79 597 l 161.79 593 l 143.33 593 l 143.33 586 l S [] 0 d
+0.48 0.56 0.62 rg 143.33 586 m 145.83 591 l 140.83 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 710 m 414.75 703 l 414.75 699 l 414.75 692 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 692 m 417.25 697 l 412.25 697 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 657 m 414.75 650 l 414.75 646 l 414.75 639 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 639 m 417.25 644 l 412.25 644 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 359.38 604 m 359.38 597 l 288.27 597 l 288.27 593 l 217.17 593 l 217.17 586 l S [] 0 d
+0.48 0.56 0.62 rg 217.17 586 m 219.67 591 l 214.67 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 414.75 604 m 414.75 597 l 414.75 593 l 414.75 586 l S [] 0 d
+0.48 0.56 0.62 rg 414.75 586 m 417.25 591 l 412.25 591 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 180.25 551 m 180.25 544 l 219.54 544 l 219.54 540 l 258.83 540 l 258.83 533 l S [] 0 d
+0.48 0.56 0.62 rg 258.83 533 m 261.33 538 l 256.33 538 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 470.13 604 m 470.13 597 l 297.5 597 l 297.5 540 l 336.17 540 l 336.17 533 l S [] 0 d
+0.48 0.56 0.62 rg 336.17 533 m 338.67 538 l 333.67 538 l h f
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 710 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 134.57 724.5 Tm (Structural consumer) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 710 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 361.74 724.5 Tm (Native consumer: target) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 657 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 132.82 671.5 Tm (SwiftMathStructural) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 657 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 337.62 671.5 Tm (Headless / Quartz / Apple providers) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 604 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 106.41 618.5 Tm (RhoeMathTeX / RhoeMathMathML) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 604 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 352.88 618.5 Tm (RhoeMathLayout / FontData) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 551 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 101.64 565.5 Tm (RhoeMathModel / Notation / Catalog) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 304 551 221.5 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 363.13 565.5 Tm (Verified font resources) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 181.5 498 232 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 240.4 512.5 Tm (SwiftMathDigest: internal) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 462.2 Tm (Figure 7. Simplified dependency direction \(consumer to dependency\), not an exact SwiftPM target graph. The native) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 450.2 Tm (branch is the intended closure.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 426.4 Tm (The manifest inspected at baseline commit 63d72d270358534c6af69150c4f600c5670172d6) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 411.3 Tm (declares Swift tools 6.4, Swift language mode 6, macOS 27 and the pinned Swift Crypto 5.2.0) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 396.2 Tm (dependency. It already exposes the following building blocks:) Tj ET
+0.89 0.92 0.94 rg 47 357.3 501 26.4 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 371.7 Tm (Domain) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 193 371.7 Tm (Declared targets or products at the baseline) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 357.3 m 548 357.3 l S [] 0 d
+0.96 0.97 0.98 rg 47 318.5 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 345.3 Tm (Bootstrap / internal) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 332.9 Tm (integrity) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 345.3 Tm (SwiftMathBootstrap, SwiftMathDigest) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 318.5 m 548 318.5 l S [] 0 d
+1 1 1 rg 47 279.7 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 306.5 Tm (Foundation model and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 294.1 Tm (catalog) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 306.5 Tm (RhoeMathModel, RhoeMathNotation, RhoeMathCatalog, RhoeMath) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 279.7 m 548 279.7 l S [] 0 d
+0.96 0.97 0.98 rg 47 240.9 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 267.7 Tm (TeX and MathML) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 267.7 Tm (RhoeMathTeX, RhoeMathMathML; SwiftMathTeX and SwiftMathMathML) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 255.3 Tm (product aliases) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 240.9 m 548 240.9 l S [] 0 d
+1 1 1 rg 47 202.1 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 228.9 Tm (Portable structural) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 216.5 Tm (composition) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 228.9 Tm (SwiftMathStructural) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 202.1 m 548 202.1 l S [] 0 d
+0.96 0.97 0.98 rg 47 163.3 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 190.1 Tm (Layout and resources) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 190.1 Tm (RhoeMathLayout, RhoeMathFontData, RhoeMathKaTeXResources,) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 177.7 Tm (RhoeMathOpenTypeResources) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 163.3 m 548 163.3 l S [] 0 d
+1 1 1 rg 47 136.9 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 151.3 Tm (Qualification) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 151.3 Tm (RhoeMathFixtureKit, RhoeMathContractFixtures, dedicated test targets) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 136.9 m 548 136.9 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 113.3 Tm (The manifest is evidence of declared structure, not of complete behavior or platform availability.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 98.2 Tm (The proposed SwiftMathNative alias is not declared in this baseline manifest; preserving) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 83.1 Tm (HeadlessEngine and admitting a future shared-compilation native facade are distinct work.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (10 / 15) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 8538 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (SwiftMathDigest is an internal SHA-256 boundary: native CryptoKit on Apple platforms and the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (pinned Apple Swift Crypto product on Linux. Dependency-specific values must not leak into public) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 728.2 Tm (contracts. Logical JSON catalogs and physical font resources have separate closures. The) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 713.1 Tm (structural product targets qualified Linux and macOS consumption; native drawing is initially) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 698 Tm (macOS-specific. Portable geometry, other operating systems, iOS, and alternative resource or) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 682.9 Tm (drawing providers need their own admission. Lab remains a qualification consumer, not an owner) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 667.8 Tm (of engine semantics.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 644.7 Tm (See the platform matrix [9], product graph [10], and baseline manifest [11].) Tj ET
+0.09 0.48 0.44 rg 47 607.2 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 610.2 Tm (10. Comparison at a glance) Tj ET
+0.89 0.92 0.94 rg 47 569.8 501 26.4 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 584.2 Tm (Concern) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 158 584.2 Tm (KaTeX) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 295 584.2 Tm (Swift Math Engine target) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 471 584.2 Tm (Evolution) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 569.8 m 548 569.8 l S [] 0 d
+0.96 0.97 0.98 rg 47 531 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 557.8 Tm (Input) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 557.8 Tm (TeX-compatible source) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 557.8 Tm (Same reference; future independent) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 545.4 Tm (notation frontend) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 557.8 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 531 m 548 531 l S [] 0 d
+1 1 1 rg 47 492.2 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 519 Tm (Parsing) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 519 Tm (Lexer, expansion, parser,) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 506.6 Tm (functions) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 519 Tm (Native Swift, explicit selected) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 506.6 Tm (profiles and bounded state) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 519 Tm (Re-engineered) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 492.2 m 548 492.2 l S [] 0 d
+0.96 0.97 0.98 rg 47 453.4 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 480.2 Tm (Model) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 480.2 Tm (Internal parse nodes) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 480.2 Tm (Validated presentation notation and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 467.8 Tm (authority boundaries) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 480.2 Tm (Re-engineered) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 453.4 m 548 453.4 l S [] 0 d
+1 1 1 rg 47 414.6 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 441.4 Tm (Source fidelity) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 441.4 Tm (Source locations and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 429 Tm (source annotation) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 441.4 Tm (Identity, UTF-8 spans, expansion and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 429 Tm (contributors) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 441.4 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 414.6 m 548 414.6 l S [] 0 d
+0.96 0.97 0.98 rg 47 375.8 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 402.6 Tm (Typography) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 402.6 Tm (TeX style and KaTeX) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 390.2 Tm (metrics) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 402.6 Tm (Distinct compatibility and OpenType) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 390.2 Tm (MATH policies) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 402.6 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 375.8 m 548 375.8 l S [] 0 d
+1 1 1 rg 47 337 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 363.8 Tm (Layout) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 363.8 Tm (HTML-oriented geometry) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 363.8 Tm (Shared physical contract) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 351.4 Tm (independent of final medium) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 363.8 Tm (Re-engineered) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 337 m 548 337 l S [] 0 d
+0.96 0.97 0.98 rg 47 298.2 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 325 Tm (Structural export) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 325 Tm (Presentation MathML) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 325 Tm (Explicit MathML policies, future) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 312.6 Tm (XML and Typst) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 325 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 298.2 m 548 298.2 l S [] 0 d
+1 1 1 rg 47 259.4 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 286.2 Tm (Physical export) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 286.2 Tm (Web HTML/CSS/SVG) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 273.8 Tm (fragments) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 286.2 Tm (Native PDF/PNG, optional SwiftUI,) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 273.8 Tm (planned SVG) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 286.2 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 259.4 m 548 259.4 l S [] 0 d
+0.96 0.97 0.98 rg 47 220.6 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 247.4 Tm (Dependencies) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 247.4 Tm (JS web/Node ecosystem) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 247.4 Tm (Native Swift; separate) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 235 Tm (structural/native closures) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 247.4 Tm (Re-engineered) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 220.6 m 548 220.6 l S [] 0 d
+1 1 1 rg 47 181.8 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 208.6 Tm (Safety) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 208.6 Tm (Expansion limits and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 196.2 Tm (settings) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 208.6 Tm (Explicit work budgets, request and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 196.2 Tm (resource lifetime contracts) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 208.6 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 181.8 m 548 181.8 l S [] 0 d
+0.96 0.97 0.98 rg 47 143 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 169.8 Tm (Evidence) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 169.8 Tm (Upstream tests and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 158 157.4 Tm (reference behavior) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 169.8 Tm (Pinned upstream plus donor) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 295 157.4 Tm (comparison and scoped qualification) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 471 169.8 Tm (Extended) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 143 m 548 143 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 119.4 Tm (The comparison does not assert that KaTeX lacks abstraction, resource controls or tests. Its) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 104.3 Tm (architecture is exceptionally appropriate for its own delivery model. Swift Math Engine broadens) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 89.2 Tm (the set of independently usable capabilities and introduces contracts required by native execution) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 74.1 Tm (and multi-format publishing.) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (11 / 15) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 7033 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.09 0.48 0.44 rg 47 744 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 747 Tm (11. Qualification and migration) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 722.4 Tm (Architecture must be supported by evidence. The project uses a sealed donor and controlled) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 707.3 Tm (migration to avoid conflating new structure with demonstrated equivalence. Accepted SM00) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 692.2 Tm (conditions require exact resource, policy and producer identities, independent captures and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 677.1 Tm (narrow reviewed exceptions.) Tj ET
+0.98 0.99 0.99 rg 0.78 0.82 0.85 RG 0.6 w 47 532.6 501 132 re B
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 59 649.6 Tm (FIGURE 08) Tj ET
+0.48 0.56 0.62 RG 0.8 w [] 0 d 212.83 623.1 m 225.83 623.1 l S [] 0 d
+0.48 0.56 0.62 rg 225.83 623.1 m 220.83 625.6 l 220.83 620.6 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 369.17 623.1 m 382.17 623.1 l S [] 0 d
+0.48 0.56 0.62 rg 382.17 623.1 m 377.17 625.6 l 377.17 620.6 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 453.83 605.6 m 453.83 598.6 l 297.5 598.6 l 297.5 594.6 l 141.17 594.6 l 141.17 587.6 l S [] 0 d
+0.48 0.56 0.62 rg 141.17 587.6 m 143.67 592.6 l 138.67 592.6 l h f
+0.48 0.56 0.62 RG 0.8 w [] 0 d 212.83 570.1 m 225.83 570.1 l S [] 0 d
+0.48 0.56 0.62 rg 225.83 570.1 m 220.83 572.6 l 220.83 567.6 l h f
+0.48 0.56 0.62 RG 0.8 w [4 3] 0 d 369.17 570.1 m 382.17 570.1 l S [] 0 d
+0.48 0.56 0.62 rg 382.17 570.1 m 377.17 572.6 l 377.17 567.6 l h f
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 605.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 82.17 620.1 Tm (SM00: architecture review) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 225.83 605.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 260.55 620.1 Tm (SM01: bootstrap) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 382.17 605.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 405.86 620.1 Tm (SM02: conserve donor) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 69.5 552.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 88.43 567.1 Tm (SM03: prove equivalence) Tj ET
+0.91 0.94 0.98 rg 0.22 0.4 0.67 RG 0.8 w 225.83 552.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 241.07 567.1 Tm (SM04: authority transfer) Tj ET
+0.89 0.95 0.94 rg 0.09 0.48 0.44 RG 0.8 w 382.17 552.6 143.33 35 re B
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 400.15 572.3 Tm (RC1: separately qualified) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 433.22 561.9 Tm (expansion) Tj ET
+BT /F3 8.8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 516.8 Tm (Figure 8. Accepted migration sequence. This is a gate dependency diagram, not a completion report.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 493 Tm (SM01 establishes package and digest integrity. SM02 imports the donor in reviewable increments,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 477.9 Tm (preserving identities, fixtures and defaults. SM03 compares independent donor and destination) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 462.8 Tm (execution under matched, explicit policies. SM04 transfers development authority only after the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 447.7 Tm (required reviews. Compatibility coverage, visual comparisons, browser and GUI qualification,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 432.6 Tm (broader safety, OpenType default selection and new adapters remain separate release-candidate) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 417.5 Tm (work. This draft does not assign new official sprint identifiers.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 394.4 Tm (Equivalence requires more than a passing test count. The comparison contract binds exact case) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 379.3 Tm (membership, source/build identities, resource pins and observation schemas. It rejects missing or) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 364.2 Tm (duplicate cases, missing required observations, unexpected artifacts, stale receipts and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 349.1 Tm (overbroad aliases. Saved artifact bytes are checked against their manifests; representation-level) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 334 Tm (comparisons use identified independent readers. Expected failures, reviewed gaps and deferred) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 318.9 Tm (observations remain visible. A focused seam witness does not substitute for the complete gate.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 295.8 Tm (Release claims should be scoped separately to frontend behavior, structural export policy,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 280.7 Tm (geometry and font profile, physical format, platform and execution mode. A result may be) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 265.6 Tm (qualified for one route while another remains explicitly unsupported. The migration plan [12] and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 250.5 Tm (SM03 equivalence contract [13] define the authoritative admission process.) Tj ET
+0.09 0.48 0.44 rg 47 213 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 216 Tm (12. Architectural decisions and freeze criteria) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 191.4 Tm (These summaries map to the accepted SM00 architecture decisions, rather than introducing a) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 176.3 Tm (competing normative identifier series.) Tj ET
+0.89 0.92 0.94 rg 47 137.4 501 26.4 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 151.8 Tm (Decision) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 193 151.8 Tm (Architectural consequence) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 137.4 m 548 137.4 l S [] 0 d
+0.96 0.97 0.98 rg 47 98.6 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 125.4 Tm (AD-01: input and authority) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 125.4 Tm (Preserve selected source profiles, provenance and distinct) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 113 Tm (validation/inspection authority.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 98.6 m 548 98.6 l S [] 0 d
+1 1 1 rg 47 59.8 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 86.6 Tm (AD-02: IR and display lists) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 86.6 Tm (Keep physical resource handles out of portable values; postpone splitting until) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 74.2 Tm (equivalence.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 59.8 m 548 59.8 l S [] 0 d
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (12 / 15) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 30 0 R >>
+endobj
+32 0 obj
+<< /Length 6223 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+0.89 0.92 0.94 rg 47 742.6 501 26.4 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 757 Tm (Decision) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 193 757 Tm (Architectural consequence) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 742.6 m 548 742.6 l S [] 0 d
+0.96 0.97 0.98 rg 47 703.8 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 730.6 Tm (AD-03: structural products) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 730.6 Tm (Structural compilation/export does not require fonts, layout or native) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 718.2 Tm (drawing.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 703.8 m 548 703.8 l S [] 0 d
+1 1 1 rg 47 677.4 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 691.8 Tm (AD-04: backend policies) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 691.8 Tm (Independent KaTeX and OpenType routes; no silent cross-backend fallback.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 677.4 m 548 677.4 l S [] 0 d
+0.96 0.97 0.98 rg 47 638.6 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 665.4 Tm (AD-05: native and UI) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 665.4 Tm (Apple-specific native providers and opt-in SwiftUI remain separate from) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 653 Tm (portable consumers.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 638.6 m 548 638.6 l S [] 0 d
+1 1 1 rg 47 599.8 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 626.6 Tm (AD-06: adapter admission) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 626.6 Tm (MathML policies remain distinct; XML, Typst and SVG receive individual) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 614.2 Tm (contracts.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 599.8 m 548 599.8 l S [] 0 d
+0.96 0.97 0.98 rg 47 561 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 587.8 Tm (AD-07: defaults and) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 575.4 Tm (versions) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 193 587.8 Tm (Preserve admitted defaults and identities; separately review changes.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 561 m 548 561 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 537.4 Tm (R1-R7 in the accepted conditions additionally govern digest integrity, dependency graph) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 522.3 Tm (conservation, scoped native sessions, headless identity, execution hosts, redistribution and) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 507.2 Tm (hardened comparison.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 484.1 Tm (Before version 1.0 of this paper is frozen, the project should reconcile every figure with the) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 469 Tm (final architecture decision record and exact manifest, replace migration-status statements with) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 453.9 Tm (dated qualification references, publish the actual admitted API signatures and platform matrix,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 438.8 Tm (document intentionally unsupported features, verify license and attribution notices, and compile) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 423.7 Tm (the final Markdown/PDF from the same revision. Any change to the architecture must first be) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 408.6 Tm (reflected in the appropriate decision record, not silently introduced by the white paper.) Tj ET
+0.09 0.48 0.44 rg 47 371.1 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 374.1 Tm (13. Conclusion) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 349.5 Tm (Swift Math Engine preserves the mathematical typesetting heritage of KaTeX while making) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 334.4 Tm (native compilation, validated notation, typography, geometry and publishing independent) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 319.3 Tm (capabilities. RhoeMath provides the engineering heritage and the behavioral baseline; Swift Math) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 304.2 Tm (Engine provides a controlled path to a clearer, more reusable package architecture.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 281.1 Tm (The long-term value is not an ever-growing list of output formats. It is that every format,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 266 Tm (frontend and layout profile can be admitted against a specific contract without forcing unrelated) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 250.9 Tm (consumers to inherit its dependencies or semantics. This allows mathematical fidelity, native) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 235.8 Tm (execution safety, and portability to advance together.) Tj ET
+0.09 0.48 0.44 rg 47 198.3 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 201.3 Tm (References and document history) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 176.7 Tm (? Swift Math Engine: SM00 target architecture [1], accepted conditions [2], platforms [9],) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 161.6 Tm (migration [12], equivalence [13].) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 142.5 Tm (? Source baseline [14]; W23Contract: pinned upstream identity [15].) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 123.4 Tm (? KaTeX v0.19.1 source [16], upstream license [17]. KaTeX and its contributors are credited) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 108.3 Tm (for the original reference architecture; the diagrams in this paper are original explanatory) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 93.2 Tm (illustrations, not upstream figures.) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 74.1 Tm (? OpenType MATH specification [7], MathML Core [18], STIX Fonts [8].) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (13 / 15) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 6041 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 758.4 Tm (Redistribution note: This paper makes no new license grant for migrated code, fonts, or) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 743.3 Tm (qualification assets. The project redistribution review and applicable upstream notices govern) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 728.2 Tm (those materials.) Tj ET
+0.89 0.92 0.94 rg 47 689.3 501 26.4 re f
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 54 703.7 Tm (Version) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 112 703.7 Tm (Date) Tj ET
+BT /F2 9 Tf 0.09 0.17 0.26 rg 1 0 0 1 212 703.7 Tm (Scope) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 689.3 m 548 689.3 l S [] 0 d
+0.96 0.97 0.98 rg 47 650.5 501 38.8 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 677.3 Tm (0.1) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 112 677.3 Tm (2026-11-29) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 212 677.3 Tm (First public-facing working draft aligned to SM00; architecture not) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 212 664.9 Tm (frozen.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 650.5 m 548 650.5 l S [] 0 d
+1 1 1 rg 47 624.1 501 26.4 re f
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 54 638.5 Tm (1.0) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 112 638.5 Tm (Pending) Tj ET
+BT /F1 9.2 Tf 0.32 0.4 0.47 rg 1 0 0 1 212 638.5 Tm (Final architecture and qualification review; publication approval.) Tj ET
+0.78 0.82 0.85 RG 0.45 w [] 0 d 47 624.1 m 548 624.1 l S [] 0 d
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 600.5 Tm (The Markdown source is authoritative for this draft. The PDF is a reading edition generated from) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 585.4 Tm (it; diagrams are schematic rather than conformance evidence.) Tj ET
+0.09 0.48 0.44 rg 47 547.9 4 18 re f
+BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 550.9 Tm (Reference links) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 528.4 Tm ([1]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 516.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 504.4 Tm (/ARCHITECTURE.md) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 488.4 Tm ([2]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 476.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 464.4 Tm (/DECISIONS.md) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 448.4 Tm ([3] https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Parser.ts) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 432.4 Tm ([4] https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/parseTree.ts) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 416.4 Tm ([5] https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/defineFunction.ts) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 400.4 Tm ([6] https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/buildTree.ts) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 384.4 Tm ([7] https://learn.microsoft.com/en-us/typography/opentype/spec/math) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 368.4 Tm ([8] https://github.com/stipub/stixfonts) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 352.4 Tm ([9]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 340.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 328.4 Tm (/PLATFORMS.md) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 312.4 Tm ([10]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 300.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 288.4 Tm (/ProductGraph.json) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 272.4 Tm ([11]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 260.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Package.sw) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 248.4 Tm (ift) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 232.4 Tm ([12]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 220.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 208.4 Tm (/MIGRATION.md) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 192.4 Tm ([13]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 180.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 168.4 Tm (/EQUIVALENCE.md) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 152.4 Tm ([14] https://github.com/ThorFuchs/Swift-Math-Engine/tree/63d72d270358534c6af69150c4f600c5670172d6) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 136.4 Tm ([15]) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 124.4 Tm (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Sources/Rh) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 112.4 Tm (oeMathModel/W23Contract.swift) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 96.4 Tm ([16] https://github.com/KaTeX/KaTeX/tree/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66) Tj ET
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 80.4 Tm ([17] https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/LICENSE) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (14 / 15) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 34 0 R /Annots [36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R] >>
+endobj
+36 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 500.9 548 536.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/ARCHITECTURE.md) >> >>
+endobj
+37 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 460.9 548 496.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/DECISIONS.md) >> >>
+endobj
+38 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 444.9 548 456.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Parser.ts) >> >>
+endobj
+39 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 428.9 548 440.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/parseTree.ts) >> >>
+endobj
+40 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 412.9 548 424.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/defineFunction.ts) >> >>
+endobj
+41 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 396.9 548 408.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/buildTree.ts) >> >>
+endobj
+42 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 380.9 548 392.9] /Border [0 0 0] /A << /S /URI /URI (https://learn.microsoft.com/en-us/typography/opentype/spec/math) >> >>
+endobj
+43 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 364.9 548 376.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/stipub/stixfonts) >> >>
+endobj
+44 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 324.9 548 360.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/PLATFORMS.md) >> >>
+endobj
+45 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 284.9 548 320.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/ProductGraph.json) >> >>
+endobj
+46 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 244.9 548 280.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Package.swift) >> >>
+endobj
+47 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 204.9 548 240.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/MIGRATION.md) >> >>
+endobj
+48 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 164.9 548 200.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Docs/SM00/EQUIVALENCE.md) >> >>
+endobj
+49 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 148.9 548 160.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/tree/63d72d270358534c6af69150c4f600c5670172d6) >> >>
+endobj
+50 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 108.9 548 144.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/ThorFuchs/Swift-Math-Engine/blob/63d72d270358534c6af69150c4f600c5670172d6/Sources/RhoeMathModel/W23Contract.swift) >> >>
+endobj
+51 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 92.9 548 104.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/tree/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66) >> >>
+endobj
+52 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 76.9 548 88.9] /Border [0 0 0] /A << /S /URI /URI (https://github.com/KaTeX/KaTeX/blob/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/LICENSE) >> >>
+endobj
+53 0 obj
+<< /Length 568 >>
+stream
+0.09 0.48 0.44 rg 47 796 5 9 re f
+BT /F2 8.1 Tf 0.32 0.4 0.47 rg 1 0 0 1 59 797 Tm (SWIFT MATH ENGINE  /  ARCHITECTURE WHITE PAPER) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 501 797 Tm (DRAFT 0.1) Tj ET
+0.78 0.82 0.85 RG 0.7 w [] 0 d 47 787 m 548 787 l S [] 0 d
+BT /F1 8.5 Tf 0.22 0.4 0.67 rg 1 0 0 1 47 760.5 Tm ([18] https://www.w3.org/TR/mathml-core/) Tj ET
+0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
+BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
+BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (15 / 15) Tj ET
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 53 0 R /Annots [55 0 R] >>
+endobj
+55 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 757 548 769] /Border [0 0 0] /A << /S /URI /URI (https://www.w3.org/TR/mathml-core/) >> >>
+endobj
+xref
+0 56
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000214 00000 n 
+0000000311 00000 n 
+0000000413 00000 n 
+0000000518 00000 n 
+0000000613 00000 n 
+0000000784 00000 n 
+0000002714 00000 n 
+0000002870 00000 n 
+0000008651 00000 n 
+0000008809 00000 n 
+0000014805 00000 n 
+0000014963 00000 n 
+0000023637 00000 n 
+0000023795 00000 n 
+0000030423 00000 n 
+0000030581 00000 n 
+0000036591 00000 n 
+0000036749 00000 n 
+0000042883 00000 n 
+0000043041 00000 n 
+0000048846 00000 n 
+0000049004 00000 n 
+0000055802 00000 n 
+0000055960 00000 n 
+0000062981 00000 n 
+0000063139 00000 n 
+0000071729 00000 n 
+0000071887 00000 n 
+0000078972 00000 n 
+0000079130 00000 n 
+0000085405 00000 n 
+0000085563 00000 n 
+0000091656 00000 n 
+0000091943 00000 n 
+0000092179 00000 n 
+0000092412 00000 n 
+0000092620 00000 n 
+0000092831 00000 n 
+0000093047 00000 n 
+0000093258 00000 n 
+0000093439 00000 n 
+0000093592 00000 n 
+0000093825 00000 n 
+0000094063 00000 n 
+0000094287 00000 n 
+0000094520 00000 n 
+0000094755 00000 n 
+0000094965 00000 n 
+0000095215 00000 n 
+0000095408 00000 n 
+0000095608 00000 n 
+0000096227 00000 n 
+0000096402 00000 n 
+trailer
+<< /Size 56 /Root 1 0 R /Info 7 0 R >>
+startxref
+96550
+%%EOF
