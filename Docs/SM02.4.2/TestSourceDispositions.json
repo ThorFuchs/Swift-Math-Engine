@@ -1,0 +1,3015 @@
+{
+  "files": [
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/KaTeXFontProviderTests.swift",
+      "priorFinalDeclarations": {
+        "testCreatingThreadIsEnforcedWithoutSendableEscape": [
+          "macos"
+        ],
+        "testExactProductionClosureAndActualFontUse": [
+          "macos"
+        ],
+        "testLifecycleRejectsReentryUnknownFontAndUseAfterClose": [
+          "macos"
+        ],
+        "testPreparationLocksClosureAndProfile": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeBatchMeasurementTests.swift",
+      "priorFinalDeclarations": {
+        "testEmptyDuplicateOversizedAndClosedBatchesRefuseWithoutLeakingAFont": [
+          "macos"
+        ],
+        "testSelectedFiniteBatchConservesScalarMeasurementsOnTheSamePhysicalOwner": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeConstructionPreparationTests.swift",
+      "priorFinalDeclarations": {
+        "testO3PreparesExactByteDerivedPhysicalClosureOnSameCreatingThread": [
+          "macos"
+        ],
+        "testO3ResourceCannotCrossOldProfilesAndOldPreparationStaysSemantic69Only": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeNativeFaceTests.swift",
+      "priorFinalDeclarations": {
+        "testExactActualEnvelopeAndAdvanceThenRejectsAccessAfterClose": [
+          "macos"
+        ],
+        "testThrowingCallbackInvalidatesTheFaceAndNeverCallsItAgain": [
+          "macos"
+        ],
+        "testWrongPhysicalThreadIsRejectedBeforeNativeAccessWithoutSendableEscape": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeStyledTextShaperTests.swift",
+      "priorFinalDeclarations": {
+        "expandedSTIXAccentsUsePhysicalDotlessBases": [
+          "macos"
+        ],
+        "explicitSTIXStyledFacesShapeAndRejectChangedBytes": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeTextPreparationTests.swift",
+      "priorFinalDeclarations": {
+        "testPinnedTextPreparationMeasuresBlankAndRetainsOwner": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeW23PreparationTests.swift",
+      "priorFinalDeclarations": {
+        "testCommonOwnerPreparesOnlyTheExactFiniteByteDerivedClosure": [
+          "macos"
+        ],
+        "testCommonResourceCannotMasqueradeAsAHistoricalProfileOrConversely": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeW26AccentPreparationTests.swift",
+      "priorFinalDeclarations": {
+        "testRoleDataIsRequiredOnlyForExactV3AndNoOlderResourceCanBeMixed": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/OpenTypeW26DecorationPreparationTests.swift",
+      "priorFinalDeclarations": {
+        "testV4RequiresBothExactResourcesWithoutExpandingAtomAuthority": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathAppleFontsTests/STIXDirectSizeComparisonTests.swift",
+      "priorFinalDeclarations": {
+        "stixDirectSizeShapingComparisonRecordsActualObservations": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/AdmittedNativeBindingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/ContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/ConvergenceSelectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/FacadeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/FeatureDotlessContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/FontStyleContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/GreekAtomContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/OpenTypeTextFaceContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/OperatorDelimiterContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/PinnedEvidenceStoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/RawDataContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/SymbolAtomContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/TableContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/TextAccentCommandTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/TextMacroWorkBudgetTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/TextStyleIntentTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/W23RegistryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathContractTests/W24SharedContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/AdmittedNativeExecutionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/E18ProfileLibraryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/E21FractionAdmissionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/E25CurrentNativeBindingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/FeatureConsumerCardTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/FixtureCatalogTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/FixtureLibraryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/OpenTypeEmptyPaintEligibilityTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/RC1StructuralBindingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/W23PresentationPublicationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "portable subset; native Lab methods deferred",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/W24CurrentContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/W25PresentationPolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFixtureKitTests/W26PresentationPolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/FeatureMetricTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/FontStyleRawDataTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeCmapAndUnitsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeDecoderTransferTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeDisplayOperatorPlannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteAccentPolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteBoundaryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeProductionSnapshotTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeStretchPlannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeStructuralUnitsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW23InventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25FontInventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25HorizontalStretchTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25MathAccessTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26AccentRoleInventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DecorationRoleInventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DotlessFontInventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26GSUBAccentInventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26StretchAccountingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/HeadlessBraceLabelTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.HeadlessBraceLabelTests/testExplicitBraceLabelsKeepOldProfileFrozen",
+        "RhoeMathHeadlessTests.HeadlessBraceLabelTests/testSharedSourceAlsoProducesCompatibilityPDFAndMathML"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/HeadlessEngineTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.headlessAcceptsOnlyExactSuppliedMathFontAndRequiresTextFaces()",
+        "RhoeMathHeadlessTests.headlessBlankTextBehavesExplicitlyOnBothBackends()",
+        "RhoeMathHeadlessTests.headlessCancellationAfterWorkClosesAndDoesNotPublish()",
+        "RhoeMathHeadlessTests.headlessCancelledTaskStopsBeforeOpeningResources()",
+        "RhoeMathHeadlessTests.headlessConcurrentRequestsUseIndependentOwners()",
+        "RhoeMathHeadlessTests.headlessDrawBudgetPropagatesAndRecovers()",
+        "RhoeMathHeadlessTests.headlessExplicitMacroDefinitionsRenderBothBackendsAndMathML()",
+        "RhoeMathHeadlessTests.headlessExplicitMacroStructuresRenderBothBackendsAndMathML()",
+        "RhoeMathHeadlessTests.headlessExplicitUnicodeTextUsesV4OpenTypeAndMathML()",
+        "RhoeMathHeadlessTests.headlessFileWriteFailureIsOutputErrorAndRecovers()",
+        "RhoeMathHeadlessTests.headlessFractionProducesPDFPNGAndPresentationFromBothBackends()",
+        "RhoeMathHeadlessTests.headlessInlineDisplayAndRepeatedResults()",
+        "RhoeMathHeadlessTests.headlessMacroExpansionV2RendersBothBackendsAndMathML()",
+        "RhoeMathHeadlessTests.headlessMissingOrChangedSuppliedResourcesNeverFallBack()",
+        "RhoeMathHeadlessTests.headlessMixedFractionStyledAccentRendersInOneRequest()",
+        "RhoeMathHeadlessTests.headlessMixedStyledAccentUsesBothRealNativeBackendsAndMathML()",
+        "RhoeMathHeadlessTests.headlessPNGHonorsTransparentAndOpaqueBackgrounds()",
+        "RhoeMathHeadlessTests.headlessRealDrawingFailureClosesAndDoesNotPublish()",
+        "RhoeMathHeadlessTests.headlessRecordsExactMixedSliceEvidenceWhenRequested()",
+        "RhoeMathHeadlessTests.headlessRejectsInvalidRequestsAndPreservesDestinationOnFailure()",
+        "RhoeMathHeadlessTests.headlessReportsBlankAdvanceAndBoundedRasterFailures()",
+        "RhoeMathHeadlessTests.headlessResourceCleanupReportsBothFailuresAndClosesOnce()",
+        "RhoeMathHeadlessTests.headlessSelectedBuiltinsRenderBothBackendsAndMathML()",
+        "RhoeMathHeadlessTests.headlessUnicodeCompositionSelectsFractionsAndEmptyWithoutChangingV4Legacy()"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/HeadlessSharedSourceTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testRingCedillaInventoryRetainsPlacementAndFrozenPriorRecipes",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedExecutionRetainsActualCompilationAndPDFReceipt",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedExpressionsInInlineModeAndFailureRecovery",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedMathAndAuthoredTextDrawWithExplicitOpenTypeOwner",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedSourceDrawsKaTeXFontPDFForRealLabExpressions",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedSourceEmitsPresentationForRealLabExpressions",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV10AboveAccentTextAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV11DotlessTextAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV12RingCedillaAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV2GeneratedStructuralCommandsRetainProvenanceAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV2StructuralCasesDrawBothBackendsAndExportSameCompilation",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV3ExplicitOperatorControlsAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV3FixedDelimitersWideAccentsAndFlexibleMatrices",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV3MixedTextAndStructuralOutputsStayOnOneCompilation",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV4GroupedFixedDelimiterProvenanceAndOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV5GeneratedTextCarriesActualContributorsAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV6GeneratedTextCommandsStyledUnicodeAndProvenance",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV7PrecomposedTextAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV8StyledPrecomposedTextAcrossOutputs",
+        "RhoeMathHeadlessTests.HeadlessSharedSourceTests/testSharedV9TildeCircumflexTextAcrossOutputs"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.HeadlessStructuralCorpusTests/testPreviouslyBlockedCorpusViaPublicStructuralPath"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/HeadlessStructuralCorpusTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.HeadlessStructuralCorpusTests/testPreviouslyBlockedCorpusViaPublicStructuralPath"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/HeadlessStructuralMathTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.HeadlessStructuralMathTests/testExplicitStructuralMathUsesOnePublicRoute",
+        "RhoeMathHeadlessTests.HeadlessStructuralMathTests/testStructuralSelectionDoesNotSilentlyChangeOtherRoutesOrFallback"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/S2MacroGapTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.headlessS2MacroGapMatrixAndSameEngineRecovery()"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.SharedExecutionWorkerTests/testCrashIsolatedSharedExecution"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedExecutionWorkerTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedExecutionWorkerTests/testCrashIsolatedSharedExecution"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.SharedRouteReplayTests/testSharedV12ReplayBatch"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedRouteReplayTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedRouteReplayTests/testSharedV12ReplayBatch"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.SharedV13ReplayTests/testSharedV13ReplayBatch"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedV13ReplayTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedV13ReplayTests/testSharedV13ReplayBatch"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedV13SpacingTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testOperatorAndUnderbraceReplayedAcrossOutputs",
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testOrdinaryAngleDelimitersAcrossOutputs",
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testPositiveSpacingChangesBothNativeAdvancesAndRecovery",
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testPriorLabSpacingCasesInDisplayMode",
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testSpacingAcrossLiveSharedOutputsAndFrozenSelection",
+        "RhoeMathHeadlessTests.SharedV13SpacingTests/testV13PreservesPriorStyledUnicodeResource"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedV14RelationTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedV14RelationTests/testInheritedV13SpacingAndAngle",
+        "RhoeMathHeadlessTests.SharedV14RelationTests/testPinnedAuthoredRelationsAcrossBothNativeBackendsAndMathML",
+        "RhoeMathHeadlessTests.SharedV14RelationTests/testPinnedExpansionAndSourceBudgets",
+        "RhoeMathHeadlessTests.SharedV14RelationTests/testUserOverrideScopeAndUnsupportedGeneratedRelation"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedV15GeneratedRelationTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedV15GeneratedRelationTests/testGeneratedRelationsAcrossBothNativeBackendsAndMathML",
+        "RhoeMathHeadlessTests.SharedV15GeneratedRelationTests/testInheritedScopeBudgetsAndRecovery"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.SharedV4ReferenceCorpusTests/testCurrentSharedV4Corpus"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/SharedV4ReferenceCorpusTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.SharedV4ReferenceCorpusTests/testCurrentSharedV4Corpus"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditAlternateSelectionsTests/testOriginalFailuresAcrossExplicitSelections"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditAlternateSelectionsTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditAlternateSelectionsTests/testOriginalFailuresAcrossExplicitSelections"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditArtifactTests/testRetainSelectedActualOutputs"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditArtifactTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditArtifactTests/testRetainSelectedActualOutputs"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditExtraTests/testAuditLabInputs"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditExtraTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditExtraTests/testAuditLabInputs"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditLabTests/testAuditLabInputs"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditLabTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditLabTests/testAuditLabInputs"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditOpenTypeReconciliationTests/testW24FailuresAgainstV5"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditOpenTypeReconciliationTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditOpenTypeReconciliationTests/testW24FailuresAgainstV5"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "defaultSkipPlanned": [
+        "RhoeMathHeadlessTests.ZeroAuditOpenTypeResidualControlsTests/testResidualAndNeighbourControls"
+      ],
+      "donorPath": "Tests/RhoeMathHeadlessTests/ZeroAuditOpenTypeResidualControlsTests.swift",
+      "plannedMacOS": [
+        "RhoeMathHeadlessTests.ZeroAuditOpenTypeResidualControlsTests/testResidualAndNeighbourControls"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E05SelectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E06ASCIIMetricTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E06ASCIISelectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E07GreekContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E08SymbolContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/E20EmptyFractionAuthenticationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/MacroDefinitionsCorpusTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/MacroDefinitionsV2CorpusTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/MacroKaTeXNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/NativeAdmissionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/OpenTypeStyledNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/RingCedillaResourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextAccentNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextAccentSourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextCompilationFacadeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextKaTeXNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextOpenTypeNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextOpenTypeProjectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathIntegrationTests/TextUnicodeNativeTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/CombinedEditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/ComparisonCalibrationChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/EditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/FontStyleEditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/GroupIdentifierChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L10EditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L10TraceChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L11CalibrationChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L12CoreChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L12InspectionChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L12StageChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L12StretchChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L12TableChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L13AuthoringChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L13AutomationChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L14LibraryChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L14LibraryNativeChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L16FeatureEditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L18ProfileLibraryChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L18ProfileReportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L18ProfileSchedulerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L18ProfileSelectionChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L18SavedProfileReportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L19O3ConsumerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L20FractionConsumerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L20O3SavedProfileReportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21DeadlinePolicyChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21FractionSavedProfileReportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21RealNativeWorkerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21ReferenceBootstrapChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21ReferencePageRecoveryChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L21WorkerJournalChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L22MathMLExportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L22W23PresentationChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L22W23ReferenceSessionChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L24CurrentFixtureReportChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L24HistoricalPresentation48Checks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L24PresentationBrowserChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/L26CurrentReportWindowChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/LifecycleChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/NativeChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/NativeRefinementChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/PairedLatencyChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/PresentationChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/RC1BraceLabelConsumerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/RC1SharedConsumerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/RC1StructuralConsumerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/ReferenceChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/ReferenceGeometryChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/ReferenceVisibilityChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/S1ComparisonChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/S1EditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/SchedulerChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/SelectedGroupChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/StructuralCorpusChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLabTests/SymbolEditingChecks.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringDistanceUnderflowRegressionTests.swift",
+      "priorFinalDeclarations": {
+        "testExplicitZeroAndRepresentableUnitControlsRemainAvailable": [
+          "macos"
+        ],
+        "testRealBNegativeNonzeroDistanceThatRoundsToZeroFailsResourceExhausted": [
+          "macos"
+        ],
+        "testRealBPositiveNonzeroDistanceThatRoundsToZeroFailsResourceExhausted": [
+          "macos"
+        ],
+        "testTypedPtAndExUnderflowFailsOnlyInStretchPreservingPrimaryAssociation": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringSourceLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllElevenPositiveSpellingsInAllFourStylesBothModesAt20And40": [
+          "macos"
+        ],
+        "testDirectSubstackUsesActualScriptSubarrayTreeAndLimitPlacement": [
+          "macos"
+        ],
+        "testExplicitGlueKeepsAutomaticBinaryRelationAndLocalFontBehavior": [
+          "macos"
+        ],
+        "testHorizontalRulesAcrossAllTwentyThreeEnvironmentsAndFenceGrowth": [
+          "macos"
+        ],
+        "testOldTableAndNonTableControlsConserveGeometryAcrossExactSelections": [
+          "macos"
+        ],
+        "testPositiveDistanceUnitsTerminalRetentionAndDeepCellAbsorption": [
+          "macos"
+        ],
+        "testReservedAndMalformedSourceHasExplicitDiagnosticsWithoutLayoutSubstitution": [
+          "macos"
+        ],
+        "testSolidBoundaryRulesRetainOwnersAxisAndOverhangingInk": [
+          "macos"
+        ],
+        "testTopRuleKeepsRealSourceFenceAndCellGeometryWhileAddingOnlyInk": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringStretchGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringStretchLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllFourNegativeAliasesAcrossStylesModesAndSizesRetainSignedMovement": [
+          "macos"
+        ],
+        "testExactAuthorityProducersClosureAndOldPrimaryRemainDistinct": [
+          "macos"
+        ],
+        "testManualNegativeRootUnsupportedAndPositiveTypedTransactionUsesActualPhysicalOwner": [
+          "macos"
+        ],
+        "testManualSiblingTablesShareOneRequestDecorationAllowance": [
+          "macos"
+        ],
+        "testNegativeIntrinsicChildrenReportActualOriginsInAllFiveBindings": [
+          "macos"
+        ],
+        "testPrimaryPositiveControlsAndTwentyThreeTablesRemainPhysicalEquals": [
+          "macos"
+        ],
+        "testSignedRowDistancesDashMixedRepeatsAndBareCrUseRealBTree": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringTestSupport.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/AuthoringTypedLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllSixPositiveRecipesUseRealSharedSchemaAndPreparedMetricsAtEachStyle": [
+          "macos"
+        ],
+        "testAuthorityGuardsPrecedeLoadingAndResourcesConserveTheNineteenFaceClosure": [
+          "macos"
+        ],
+        "testPreparedTransactionUsesTheSameFullAuthoringIdentityAndRealRequestTokens": [
+          "macos"
+        ],
+        "testReservedTypedNegativeSpacesAndTableOptionsAreExplicitlyUnsupported": [
+          "macos"
+        ],
+        "testSharedStructuralValidationRejectsOffGridNonfiniteAndConflictingMetadata": [
+          "macos"
+        ],
+        "testZeroSpanRuleIsUnsupportedWhileRuleFreeEmptyTableRemainsValid": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/C04Support.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/C05Support.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/C06ManualCompositions.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/C06Support.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/ClasslessMiddlePolicyTests.swift",
+      "priorFinalDeclarations": {
+        "testAuthoredGroupsClassWrappersRealRelationsAndExplicitGlueRemainOwned": [
+          "macos"
+        ],
+        "testBinaryNeighborsRemainBinaryWithExactlyOne4MuEdgeAndNoScriptGlue": [
+          "macos"
+        ],
+        "testNestedInnerBoundaryUsesEApprovedZeroSourcePolicyWithIndependentOwners": [
+          "macos"
+        ],
+        "testOriginalEightPerEdgeCorrectionsPreserveGlyphsOriginsAndFrozenV2": [
+          "macos"
+        ],
+        "testUnadmittedMathrelAndThickSpaceSourcesStayExplicitUnsupportedWithoutNativeSubstitution": [
+          "macos"
+        ],
+        "testV3ClosureProfileIsolationAndAllScopedNameControlsInheritV2": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/CompatibilityDisplayEnvironmentTests.swift",
+      "priorFinalDeclarations": {
+        "testAlignmentPairGapsAndUnderfilledExplicitPairs": [
+          "macos"
+        ],
+        "testAllFiveDisplayFormsRetainExactAuthoredEnvironmentAndProvenance": [
+          "macos"
+        ],
+        "testEquationIgnoredNewlineRemainsExplicitlyUnsupported": [
+          "macos"
+        ],
+        "testGatherAllowsPinnedMultipleCenteredColumnsAndHasJot": [
+          "macos"
+        ],
+        "testInlineAndFrozenSourceContextsDoNotAdmitTheFiveNewEnvironments": [
+          "macos"
+        ],
+        "testNestedSplitAndCellStyleDoNotLeakIntoParentScope": [
+          "macos"
+        ],
+        "testSignedRowDistancesAndTrailingRowsKeepActualSourceShape": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/CompatibilityStretchSourceLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllEightFractionCommandsPreserveOriginalSemanticOwners": [
+          "macos"
+        ],
+        "testAllPinnedThicknessUnitsThroughRealGenfracSource": [
+          "macos"
+        ],
+        "testAllSixteenDecorationsThroughActualSourceAndExactOwner": [
+          "macos"
+        ],
+        "testFrozenLegacyPathsAndWholeRequestPartAndSegmentLimits": [
+          "macos"
+        ],
+        "testLowerAccentBodyUsesInheritedStyleAndOppositeLabelsKeepOneOwner": [
+          "macos"
+        ],
+        "testOldContextsStillRejectReservedSource": [
+          "macos"
+        ],
+        "testPinnedWindowsPreserveArrowheadsAndLowerPlacement": [
+          "macos"
+        ],
+        "testSourceSignedThicknessStylesAndLongBracketLabel": [
+          "macos"
+        ],
+        "testV2RegistrationIsExplicitAndOldV1SquareDelimiterGapRemains": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/DelimiterFenceRebuildTests.swift",
+      "priorFinalDeclarations": {
+        "testActualBDeepFractionFencesKeepOriginalOwnershipAndFiniteGeometry": [
+          "macos"
+        ],
+        "testFixedChangedOrderGroupBoundaryAndOpaqueFence": [
+          "macos"
+        ],
+        "testFixedLeftChildBoundaryErrorPrecedesMissingRightSibling": [
+          "macos"
+        ],
+        "testFixedUnchangedDepth128AndDepth129StateRefusal": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/EmptyFractionInkBoundsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/EmptyFractionSourceTests.swift",
+      "priorFinalDeclarations": {
+        "testActualCanonicalAndFirstLevelWrappersAllStylesModesSizesHaveAuthenticBlankGeometry": [
+          "macos"
+        ],
+        "testActualNestedEmptyChildrenKeepPaddingAndRequireOriginalOuterRule": [
+          "macos"
+        ],
+        "testActualNewFPublicInkContainsFinalOwnedRulesAcrossStylesModesAndSizes": [
+          "macos"
+        ],
+        "testActualOneEmptyPositiveAndScriptChildrenNeverAcquireBlankEligibility": [
+          "macos"
+        ],
+        "testActualThreeZeroInkNullSpaceControlsPaintPositiveBarsAndRejectDroppedCopies": [
+          "macos"
+        ],
+        "testBlankResultCopiesRejectProfileProducerMetricsResourcesAndZeroAreaInjection": [
+          "macos"
+        ],
+        "testHistoricalEmptyFailureStaysAndPositiveNewLaneGeometryConservesOldConvergence": [
+          "macos"
+        ],
+        "testSourceOwnedNewLaneGeometryGuardsClassifyInvalidAndUnrepresentableValues": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/EndpointDashGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FeatureDotlessTypedLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testExactPinnedDotlessBodiesUseExistingPhysicalGlyphsAndRejectTheOldRegistryOwner": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FeatureGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FeatureSelectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FeatureTypedLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllEighteenPrimaryDecorationsUseExactPreparedFontsOrFinitePaths": [
+          "macos"
+        ],
+        "testAllFivePrimaryFractionsRetainForcedStyleAndRealDelimiterGlyphs": [
+          "macos"
+        ],
+        "testAllWideVariantsUseSourceCardinalityAndDoNotLeakClipState": [
+          "macos"
+        ],
+        "testBraceLabelAndOppositeScriptPreserveEachActualChildExactlyOnce": [
+          "macos"
+        ],
+        "testCharacterAccentScriptsUseUndecoratedAttachmentRatherThanAccentHeight": [
+          "macos"
+        ],
+        "testEmptyWideAccentsKeepLogicalHeightWithoutInventingPaintOrAdvance": [
+          "macos"
+        ],
+        "testFeaturePathBudgetFailsClosedInsteadOfPublishingPartialList": [
+          "macos"
+        ],
+        "testWiderBraceLabelsExpandAdvanceWithoutStretchingTheOriginalThreePaths": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FontStyleFixedNotationTests.swift",
+      "priorFinalDeclarations": {
+        "testFixedNestedScriptStylesAndNewBoundedScriptRoot": [
+          "macos"
+        ],
+        "testFixedTypedStyleScopeRestoresAndTransparentRowsPreserveOuterSpacing": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/FontStyleLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAll601PlannedInputsInBothModesAnd20And40ThroughActualBAndC": [
+          "macos"
+        ],
+        "testCompleteFinitePhysicalRecipePlanesAndActualCmap": [
+          "macos"
+        ],
+        "testKnown56WrapperGapsAreScopedAndDoNotPoisonUsablePreparation": [
+          "macos"
+        ],
+        "testScopedStylesAndFontReplacementUseActualGlyphSizesAndRestore": [
+          "macos"
+        ],
+        "testSelectionRegistryAndFrozenProfilesCannotBeMixed": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/GreekLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testActualJoinedBGreekSourceThroughCLayoutPreservesAll123OriginsFacesAndIndependentGeometry": [
+          "macos"
+        ],
+        "testBulk95Then98And123AgainstIndependentPinnedMetricsCmapInkAndInlineDisplayExtents": [
+          "macos"
+        ],
+        "testExplicitContextsPreserveLegacyAndRejectUnavailableFacesResourcesAndImplicitGreek": [
+          "macos"
+        ],
+        "testFixedGreekScriptFractionRootDiagnosticsAgainstIndependentReferenceAndBudget": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/IndexedRootTests.swift",
+      "priorFinalDeclarations": {
+        "testAbsentPresentEmptyAndNonemptyDegreesHaveDistinctHorizontalGeometryInDisplayAndText": [
+          "macos"
+        ],
+        "testFractionScriptDegreesCrampedBodyAndEmptyRadicandAgainstIndependentReference": [
+          "macos"
+        ],
+        "testIndexedRootFollowsPermutedIDsAndScalesAdvanceInkAndPlacements": [
+          "macos"
+        ],
+        "testLiveSelectedCanonicalIndexedRootsPreserveActualDegreeNodesAndProvenance": [
+          "macos"
+        ],
+        "testUnsupportedScriptAndTallRootsAndExhaustedDrawBudgetRemainExplicit": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/KaTeXLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testDeterministicInspectionAndExactScalingPreserveInkAndAdvance": [
+          "macos"
+        ],
+        "testFractionRootAndCrampedScriptClearancesAgainstPinnedNumbers": [
+          "macos"
+        ],
+        "testGeometryFollowsRootReferencesWithPermutedIDsAndSourceIdentity": [
+          "macos"
+        ],
+        "testLargeRootUsesPinnedPathAndUnsupportedRequestsStayExplicit": [
+          "macos"
+        ],
+        "testPairedScriptClearanceFromExplicitManualNotation": [
+          "macos"
+        ],
+        "testSumLimitsSideSubscriptAndPinnedNumericExtents": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/LiveSourceLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testCanonicalLiveV2GeometryAndFullProvenanceAgainstSeparateFixedControls": [
+          "macos"
+        ],
+        "testEditedLiveSourceRecomputesGeometryAndPreservesRevisionBudgetAfterProfileRejection": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/NegatedRelationGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeBraceLabelGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeCommonSpacingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeDelimiterSourceTests.swift",
+      "priorFinalDeclarations": {
+        "testActualAngleBeyondLargestVariantIsSourceAttributedUnsupportedWithoutPartialList": [
+          "macos"
+        ],
+        "testActualFourteenLogicalEndpointsAcrossModesAndSizesKeepOriginalOwnership": [
+          "macos"
+        ],
+        "testActualFractionRuleAndDelimiterInstancesShareOneOutputBudget": [
+          "macos"
+        ],
+        "testActualNullOnlyFractionControlsCannotHideRequiredRuleFromNestedNullAdvance": [
+          "macos"
+        ],
+        "testActualStylesNestedEmptyScriptsAndNullSidesKeepLocalAxisAndPinnedNullSpace": [
+          "macos"
+        ],
+        "testActualTallSourceSelectsMultipartBeyondReadyVariantsAndBalancedBraceSlots": [
+          "macos"
+        ],
+        "testO3StillRequiresRealBRecomputingValidationAndExactProfileOwner": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeExplicitSpacingTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeFractionGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeLiveLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testActualPublicSourceFirstFourSlicesPreserveDocumentNodesAndSTIXSizes": [
+          "macos"
+        ],
+        "testCaughtNativeCallbackFailureStillInvalidatesTheWholeCurrentTransaction": [
+          "macos"
+        ],
+        "testCurrentRequestReentryStaleGenerationAndCloseGuardsUseActualBNotation": [
+          "macos"
+        ],
+        "testForgedSemanticScalarAndMixedOwnerSnapshotAreRejectedByRealBoundaries": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeRadicalScaleRegressionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeScriptGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeStructuralGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeTraversalSourceTests.swift",
+      "priorFinalDeclarations": {
+        "testActualDeepFractionsRetainRuleOwnershipAndGlyphBeforeRuleOrder": [
+          "macos"
+        ],
+        "testActualDeepGroupsPreserveExactSingleAtomGeometryAcrossOldProfiles": [
+          "macos"
+        ],
+        "testActualUpperBeforeLowerScriptsPreserveGlyphRuleAndSelectionOrder": [
+          "macos"
+        ],
+        "testActualUpperFailurePrecedesLowerAndPublishesNoPartialSelections": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW18LiveTests.swift",
+      "priorFinalDeclarations": {
+        "testActualAllRootStylesModesAndSizesKeepLegacyAxisAndCorrectNamedProfiles": [
+          "macos"
+        ],
+        "testActualO2NestedForcedEmptyAsymmetricAndScriptFractionsPreserveAllOwnership": [
+          "macos"
+        ],
+        "testActualRootGroupOverridesAndNestedScopeRestorationDoNotReadFirstGlyphSize": [
+          "macos"
+        ],
+        "testActualSourceMixedCompositeBaseScalarAProducesNonzeroPeerKern": [
+          "macos"
+        ],
+        "testForcedDisplayFractionBarAndExposedScriptRootAxisRemainSeparate": [
+          "macos"
+        ],
+        "testProfilesCannotCrossOwnerRequestOrProjectionAndOldO1StillRejectsFractions": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW23LiveTests.swift",
+      "priorFinalDeclarations": {
+        "testRealGreekVariantsClassesAlphabetsAndOrdinaryDelimiters": [
+          "macos"
+        ],
+        "testRealNominalScalingAndBoundedReuseRetainTheSamePhysicalOwner": [
+          "macos"
+        ],
+        "testRealOrdinaryIndexedNestedAndStyledRadicalsPreserveOriginalNodes": [
+          "macos"
+        ],
+        "testRealSymbolicOperatorsInlineDisplayLimitsSideScriptsAndMixedConstructions": [
+          "macos"
+        ],
+        "testRealTwentyFourNestedRadicalsKeepStrictExtentAcrossModes": [
+          "macos"
+        ],
+        "testUnselectedMathematicalGreekInputRemainsASourceGapBeforeNativePreparation": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW24InventoryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25AccentPolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25BarlessFractionGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlacementTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25InspectionWireTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25LineDecorationGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25LineSegmentGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25SourceLengthTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW25TableGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW26AccentPhysicalPolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW26HorizontalDecorationGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW26TableFrameTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OpenTypeW26TableRuleGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OperatorDelimiterLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAll38RealSymbolSpellingsAndOrderedLimitsThroughActualBAndC": [
+          "macos"
+        ],
+        "testAll40ClosedBuiltinNamesAndOnlyTypedBoldSymbolFaceException": [
+          "macos"
+        ],
+        "testAllAutomaticDelimiterFamiliesBeyondSize4WithGroupedAndLocalStyleMiddles": [
+          "macos"
+        ],
+        "testFixedNullAndTallDelimiterGeometryUsesExactNodesAndBoundedPaths": [
+          "macos"
+        ],
+        "testRealNamesCompoundsAndOwnedDelimiterTreesPreserveSourceIdentity": [
+          "macos"
+        ],
+        "testSelectedOperatorPlanesAndExactNativeCmap": [
+          "macos"
+        ],
+        "testSingleCharacterMathopAxisAndCorrectionFollowIndependentTeXAcrossGroups": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/OrdinaryASCIITests.swift",
+      "priorFinalDeclarations": {
+        "testASCIIContextDoesNotAdvanceHistoricalSelectionOrBypassSourceGuards": [
+          "macos"
+        ],
+        "testAll62PinnedMetricsAndActualNativeGlyphsAt20And40PointsUnderBothContexts": [
+          "macos"
+        ],
+        "testFocusedUppercaseDescenderScriptsAndScaleAgainstIndependentPinnedReference": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/PreparedTransactionTests.swift",
+      "priorFinalDeclarations": {
+        "testBoundedCountProfileMutationAndPhysicalThreadAreEnforced": [
+          "macos"
+        ],
+        "testFailureInvalidatesAndRejectsDuplicateAndAfterClose": [
+          "macos"
+        ],
+        "testFreshAndReusedGeometryAndExactRequestIdentity": [
+          "macos"
+        ],
+        "testSelectedTransactionRejectsForeignThreadPerformAndFontAccessBeforeCallback": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/RefinedDotlessConvergenceTests.swift",
+      "priorFinalDeclarations": {
+        "testExact24RecipeReplacementsAndPhysicalPreparationDelta": [
+          "macos"
+        ],
+        "testReal32DotlessAnd24EthSourcesKeepExactStagesAndOldControls": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/RingCedillaGeometryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameConvergenceTests.swift",
+      "priorFinalDeclarations": {
+        "testScriptAndFractionCorrectionPreservesActualNodeGlyphAndVerticalPlanes": [
+          "macos"
+        ],
+        "testUnaffectedPublicQualityListsRemainIdenticalAcrossExplicitProfiles": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameCorrectionTests.swift",
+      "priorFinalDeclarations": {
+        "testAdmittedV7ReproducesAllEightOriginalAListsExactly": [
+          "macos"
+        ],
+        "testCandidateAll40LabelsAndTypedScopeReplacementRestorationKeepPlainAndBoldPolicies": [
+          "macos"
+        ],
+        "testCandidateSuppressesExactlyMeasuredLogInfCorrectionWithoutChangingRawOrPhysicalPlanes": [
+          "macos"
+        ],
+        "testOptInV2CorrectsActualAOriginsAndRejectsAdmittedV1ProfileMixing": [
+          "macos"
+        ],
+        "testV2PublicLayoutHonorsNestedReplacementRestorationAndLeavesOtherMathitAtomsUnchanged": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/SymbolGeometryTests.swift",
+      "priorFinalDeclarations": {
+        "testCandidateAndSelectedLiveCatalogueRowsAndPairedDescenderScripts": [
+          "macos"
+        ],
+        "testSixSelectedSymbolsUseExactPreparedGlyphsAndIndependentPinnedMetrics": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/SymbolLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAll202MainSpellingsAgainstIndependentRawCmapNativeAdvanceAndHeaderBounds": [
+          "macos"
+        ],
+        "testBulk540AMSSpellingsAgainstIndependentGlyphAndMetricData": [
+          "macos"
+        ],
+        "testBulk675FullSpellingsPreservePhysicalAndLogicalTextFaceIntent": [
+          "macos"
+        ],
+        "testProfileSchemaStageAndHistoricalPreparationDoNotDrift": [
+          "macos"
+        ],
+        "testSpacingCancellationRelationsPunctuationOperatorsGroupingAndTightStyles": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/SymbolLiveSourceTests.swift",
+      "priorFinalDeclarations": {
+        "testAll202ActualBMainInputsInBothModesAt20And40ThroughRealC": [
+          "macos"
+        ],
+        "testAll675ActualBInputsRetain24LogicalPhysicalMappingsThroughRealC": [
+          "macos"
+        ],
+        "testIndependentTeXMathitRawVersusEffectiveAndExactGroupScriptRootBoundaries": [
+          "deferred: private input"
+        ]
+      },
+      "priorFinalDisposition": "hosted declarations qualified except owner-deferred private-input method",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/TableGeometryTests.swift",
+      "priorFinalDeclarations": {
+        "testCasesStrutsAndLiteralOneEmGapAreIndependentOfGlyphInk": [
+          "macos"
+        ],
+        "testDimensionOperationAndNonfiniteLimitsRejectBeforePublishingGeometry": [
+          "macos"
+        ],
+        "testEmptyAndRaggedGeometryKeepLogicalStrutsWithoutSyntheticDrawing": [
+          "macos"
+        ],
+        "testIndependentA12FrozenGeometryVectorsAt20And40DrawingPoints": [
+          "macos"
+        ],
+        "testJotAffectsOnlyNonfinalRowDepthAndNoCellGlue": [
+          "macos"
+        ],
+        "testLeftCenterRightOffsetsAndArrayExteriorInsetsAreSeparate": [
+          "macos"
+        ],
+        "testNestedBoxesAreAtomicAndScalingDoublesAllPlacementCoordinates": [
+          "macos"
+        ],
+        "testSmallMatrixUsesBothPinnedHalfGapsAndOneAbsoluteScriptScale": [
+          "macos"
+        ],
+        "testTallRowsColumnMaximaAndCommonBaselinesPreservePrimitiveOwners": [
+          "macos"
+        ],
+        "testZeroRuleBudgetKeepsOrdinaryTableGeometry": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/TableRuleExtentRegressionTests.swift",
+      "priorFinalDeclarations": {
+        "testBottomBoundaryPreservesLogicalExtentAndCarriesOriginalInk": [
+          "macos"
+        ],
+        "testCrossingBoundariesExpandInkWithoutChangingLogicalMetrics": [
+          "macos"
+        ],
+        "testInteriorBoundaryPreservesLogicalExtentAndBothCellBaselines": [
+          "macos"
+        ],
+        "testTopRulePreservesLogicalExtentCellPositionsAndFenceInputWhileExpandingInk": [
+          "macos"
+        ],
+        "testZeroSpanRemainsExplicitlyUnavailableAndEmptyControlHasNoRule": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/TableSourceLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAllThirteenPrimaryNamesUseRealSourceProviderAndLayoutInBothModesAt20And40": [
+          "macos"
+        ],
+        "testCellBoundariesKeepUnaryBinarySpacingLocal": [
+          "macos"
+        ],
+        "testCellFontResetAndAbsoluteStyleDoNotLeakToOtherCells": [
+          "macos"
+        ],
+        "testEmptyPaddingTrailingRowsAndUnusedPreamblePreserveActualCellOrigins": [
+          "macos"
+        ],
+        "testMatrixPositionsFollowIndependentMeasuredCellsAndPinnedStrutAxisEquations": [
+          "macos"
+        ],
+        "testPrimarySelectionRejectsOldContextsReservedStretchAndCrossCellMiddles": [
+          "macos"
+        ],
+        "testTableSelectionConservesInheritedV3NonTableGeometry": [
+          "macos"
+        ],
+        "testTallNestedTablesAndRealCellFencesKeepNearestOwnership": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/TableStretchLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAlignedOrdinaryPrefixesSupplyGlueAndOnlyAlignedHasInterpairQuad": [
+          "macos"
+        ],
+        "testAlignmentJotEmptyRowAndTrailingBreakPoliciesAreDistinctFromMatrices": [
+          "macos"
+        ],
+        "testAllTenActivatedNamesUseRealBAndNewCContextBothModesAt20And40": [
+          "macos"
+        ],
+        "testEveryPrimaryFamilyConservesGeometryAcrossTheDistinctNewSelection": [
+          "macos"
+        ],
+        "testEveryStarredLCROptionUsesActualColumnMaximaAndDefaultCenter": [
+          "macos"
+        ],
+        "testFinitePairCountsOddWidthsAndRejectedSourceRemainBounded": [
+          "macos"
+        ],
+        "testNestedAndLocalScopesKeepDisplayCellsAndDoNotLeakOuterFont": [
+          "macos"
+        ],
+        "testSubarrayUsesAbsoluteScriptCellsInLimitsAndBothAlignments": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W23CommonEmptyFractionValidationTests.swift",
+      "priorFinalDeclarations": {
+        "testActualCommonEligibilityMatchesFrozenF02GeometryAndKeepsEntriesSeparate": [
+          "macos"
+        ],
+        "testActualCommonPositiveWidthNullNestedAndScriptControlsCannotBeDroppedToEmpty": [
+          "macos"
+        ],
+        "testActualDeepCommonEmptyGroupsHaveFlatProofAndExactOriginalOwnership": [
+          "macos"
+        ],
+        "testCommonGuardRefusesChangedProducerMetricsAndUnobservedResourceAuthority": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W23CompatibilityContextTests.swift",
+      "priorFinalDeclarations": {
+        "testActualCommonBSourceConservesF02GeometryAndItsOwnOriginalDocuments": [
+          "macos"
+        ],
+        "testActualOldSourceCannotBeStampedAsTheCurrentLayoutAndKeepsDiagnosticSourceIdentity": [
+          "macos"
+        ],
+        "testCurrentAndFrozenOwnersKeepIdenticalPhysicalInventoryWithDistinctProducers": [
+          "macos"
+        ],
+        "testExplicitContextKeepsLegacyProfilesAndSelectsOnlyTheNewSourcePolicy": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W23RawDataLiteralContextTests.swift",
+      "priorFinalDeclarations": {
+        "testActualOneBodyRowsAreTransparentAcrossBinarySpacingAndStructuredBodies": [
+          "macos"
+        ],
+        "testActualRawAndCommonOwnersRetainExactPhysicalInventoryWithSeparateProducers": [
+          "macos"
+        ],
+        "testActualRawMetadataAndSourceCannotCrossCommonOrPilotContextGuards": [
+          "macos"
+        ],
+        "testSeparateLiteralContextKeepsPhysicalAndFrozenPolicies": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W24SourceNativeLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testEverydayBlankRefusesCorruptedMetricsAndUnobservedResourceAuthority": [
+          "macos"
+        ],
+        "testExplicitThinSpaceAddsSignedStyleScaledAdvanceWithoutChangingGlyphsOrNaturalSpacing": [
+          "macos"
+        ],
+        "testNamedLabelsRetainOriginalLimitPolicyAndNeverUseSymbolDisplayVariants": [
+          "macos"
+        ],
+        "testRealEverydayCompositionUsesOneOriginalBTreeForBothNativeProfiles": [
+          "macos"
+        ],
+        "testRealEverydayEmptyFractionsAcrossStylesAndDeepWrappersRemainSeparateFromMain9": [
+          "macos"
+        ],
+        "testRealPaintedNullScriptAndGlueCasesCannotBeReclassifiedAsBlank": [
+          "macos"
+        ],
+        "testUnsupportedFixedGeometryThenNormalScaledCallUsesSameCreatingOwner": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W25SourceDelimiterLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testActualAuthoredFractionUnitsAndContinuedStrutsKeepOriginalIntent": [
+          "macos"
+        ],
+        "testActualBinomialStylesAndEmptyFractionsKeepLogicalWidthAndRealOwners": [
+          "macos"
+        ],
+        "testActualFixedCommandsRetainOriginalIDsClassesOrdinalsAndStyles": [
+          "macos"
+        ],
+        "testActualFixedWideNestedAndScriptedAccentsKeepRealNativeGlyphOwners": [
+          "macos"
+        ],
+        "testActualMiddleOwnersNullsHiddenAndNestedFencesUseOriginalRecords": [
+          "macos"
+        ],
+        "testActualRulesRetainDecorationOwnerAndEmptyUnderlineLogicalExtent": [
+          "macos"
+        ],
+        "testActualTableCellsAndAuthoredGapPreserveDisplayProvenanceAndDepthMinimum": [
+          "macos"
+        ],
+        "testCharacterAccentScriptsKeepInnerBaseICAndMathKernWithoutCrossingOuterGroup": [
+          "macos"
+        ],
+        "testImplicitFractionBarsUseDirectLogicalConstructionInBothStyles": [
+          "macos"
+        ],
+        "testRealSourceSegmentsRemainEndCappedPathsAndKeepTheirActualOwners": [
+          "macos"
+        ],
+        "testTableCellStyleResetsKeepActualGlyphSizesInsideEnclosingScripts": [
+          "macos"
+        ],
+        "testTableImplicitSpacingUsesEnclosingStyleAndAuthoredDistancesKeepNominalUnits": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W26SourceDecorationLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testAll15ShortSourcesKeepOriginalOwnersAndActualPreparedHorizontalPlans": [
+          "macos"
+        ],
+        "testLabelsRefuseExplicitlyAndNewFamiliesDoNotAcquireDotlessEligibility": [
+          "macos"
+        ],
+        "testLargeOriginalsRetainGroupCeilingsBadJointsAndSameOwnerRecovery": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W26SourcePhysicalAccentTests.swift",
+      "priorFinalDeclarations": {
+        "testDotlessEligibilityIsLocalToActualCharacterOwnerAndRetainsStyledScripts": [
+          "macos"
+        ],
+        "testFlatteningPreservesOriginalWidthPlanAndLeavesLargeUncoveredVariantAndEmptyInkControl": [
+          "macos"
+        ],
+        "testFrozenV3StillRefusesDotlessMathScalarsAndRecoversWithOriginalControl": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W26SourceResourceAccountingTests.swift",
+      "priorFinalDeclarations": {
+        "testAccentControlsConserveWholeOutcomesAcrossModesStylesAndWrapping": [
+          "macos"
+        ],
+        "testAutomaticAttemptKeepsOriginalOwnersAndExactPhysicalConstruction": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathLayoutTests/W26SourceTableLayoutTests.swift",
+      "priorFinalDeclarations": {
+        "testNegativeFinalSourceDistanceTranslatesActualRowsInBothModesAndEnclosingStyles": [
+          "macos"
+        ],
+        "testSolidRuleOwnersAndRepeatedSeparatorWidthAreRealSourceWhileV1StillRefuses": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ASCIICoverageSupport.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ASCIICoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ActivatedAuthoringStretchTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/AuthoringStretchPreparationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ClasslessMiddlePolicyTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CompatibilityDisplaySourceCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CompatibilityExpansionCoreTargetContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CompatibilityFractionSourceCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CompatibilityStretchSourceCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ConvergenceCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/ConvergenceDisplaySourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CoreExporterTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CoreTargetContractSupport.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/CoreTargetContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/DelimiterCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/E18PublicProfileSourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/EmptyFractionSourceConservationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/FeatureCoreTargetContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/FontStyleCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/GreekAliasTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/GreekCoverageSupport.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/GreekCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/MacroPresentationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/OpenTypeDelimiterProjectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/OpenTypeFractionProjectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/OpenTypeSourceIndependenceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/OperatorCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/OperatorNameCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/PrimaryAuthoringParserCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/PrimaryEnvironmentParserCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/PrimaryFeatureSourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/RC1MathMLContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/RC1MathMLGapTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/RegistryCoverageSupport.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported support source; no test declarations",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/RegistryCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/SelectedSealParityTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/StretchEnvironmentParserCoreTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/SymbolCoverageTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/TableAuthoringCoreTargetContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/TableCoreTargetContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathMathMLTests/W23OpenTypeProjectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNativeContractTests/NativeFontFixtureTests.swift",
+      "priorFinalDeclarations": {
+        "exactPinnedFontLoadsWithoutRegistrationAndRejectsInvalidUse": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNativeContractTests/NativeReceiptTests.swift",
+      "priorFinalDeclarations": {
+        "nativeReceiptRejectsSubstitutionAndSizeChanges": [
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNotationTests/AuthoringBuilderTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNotationTests/NotationBuilderTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNotationTests/OpenTypeLogicalScalarsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNotationTests/OpenTypeNamedOperatorScalarsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathNotationTests/TransientArgumentBuilderTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilityRegistrationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift",
+      "priorFinalDeclarations": {
+        "w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile": [
+          "macos"
+        ],
+        "w18CompatibilityPreparationRequiresItsExactNewSelection": [
+          "linux",
+          "macos"
+        ]
+      },
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/DisplayEnvironmentContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/O3SemanticContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeSharedTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeW18SelectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W23LogicalMapTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W25StructuralResourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26AccentContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26DecorationContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26DotlessContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26StructuralContextTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "imported and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathQuartzTests/HostDrawingExamples.swift",
+      "plannedMacOS": [],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original support source imported; no test declaration"
+    },
+    {
+      "defaultSkipPlanned": [],
+      "donorPath": "Tests/RhoeMathQuartzTests/QuartzRendererTests.swift",
+      "plannedMacOS": [
+        "RhoeMathQuartzTests.QuartzRendererTests/testBadFontCallbacksAndReceiptsProduceSharedDiagnostics",
+        "RhoeMathQuartzTests.QuartzRendererTests/testCallerStateAndPathRestoredOnSuccessAndThrow",
+        "RhoeMathQuartzTests.QuartzRendererTests/testCoordinatesAndBackingScaleAgreeWithoutChangingGeometry",
+        "RhoeMathQuartzTests.QuartzRendererTests/testMismatchedClosureAndClosedProviderFailBeforePainting",
+        "RhoeMathQuartzTests.QuartzRendererTests/testPDFHasSameListPageBoundsAndExtractableFixtureDigits",
+        "RhoeMathQuartzTests.QuartzRendererTests/testReleasedFixturesDrawWithExactFontReceipts",
+        "RhoeMathQuartzTests.QuartzRendererTests/testRulesPathsTransformOrderAndClipInPixels",
+        "RhoeMathQuartzTests.QuartzRendererTests/testVectorPDFMatchesDirectRasterAndWritesOptInEvidence",
+        "RhoeMathQuartzTests.QuartzRendererTests/testViewportPreservesAdvanceOverhangAndBaseline"
+      ],
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "original source imported; hosted result pending"
+    },
+    {
+      "donorPath": "Tests/RhoeMathSwiftUITests/FixedInputHostExample.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathSwiftUITests/HostIntegrationExamples.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathSwiftUITests/SwiftUISurfaceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "deferred; prior blocker retained",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/ArgumentBoundaryTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/FeatureSizeSyntaxTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/GeneratedRelationProvenanceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/KaTeX0191DotsTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroBuiltinExpansionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroDefinitionPublicTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroDifferentialAuditTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroExpansionV2Tests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroPilotFrameTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroPilotWorkerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/MacroPublicCompilationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/ParseMachineTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/ParserWorkerStackTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/RawArgumentSyntaxTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/SymbolTokenTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TeXCompilerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "hosted test declarations qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextCompilationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextConstructionFrameTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroArgumentScannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroCommandScannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroDefinitionScannerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroExpansionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroFrontendStateTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroInputIntegrityTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroNamespaceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroParserCursorTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/TextMacroTokenStreamTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W23CommonSourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W23RawDataSourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W24EverydayProjectionTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W24EverydaySourceTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W24PracticalCandidateTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W25StructuralSourceContractTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W25StructuralSourceMatrixTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W26AccentSemanticConservationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W26DecorationSemanticConservationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W26DotlessSemanticConservationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W26FrozenDotlessProfileTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/W26StructuralConservationTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    },
+    {
+      "donorPath": "Tests/RhoeMathTeXTests/ZeroAuditLexerTests.swift",
+      "priorFinalDeclarations": {},
+      "priorFinalDisposition": "previously admitted and hosted-qualified",
+      "sm0242Disposition": "prior disposition retained pending full regression"
+    }
+  ],
+  "ownerPrivateInput": "one original layout test remains deferred; private bytes absent",
+  "priorDispositionSHA256": "60ab0da9f7169b8d10f6d4d01a5beb33379f43909d17f821bd3854700ba214b8",
+  "schema": "SM02.4.2.test-source-dispositions.v1",
+  "sealedBase": "d504f5b0f5f02ec53f2120165e989dfed37a47ca",
+  "status": "source plan; hosted results pending",
+  "supervisedExecutionsPlanned": [
+    "96-case original structural corpus",
+    "18-case original shared V4 corpus",
+    "24 isolated shared workers across Debug and Release"
+  ]
+}

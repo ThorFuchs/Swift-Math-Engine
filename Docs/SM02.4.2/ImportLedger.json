@@ -1,0 +1,62 @@
+[
+  {
+    "bytes": 40220,
+    "destinationBlob": "25f05e434a0d6b9653a9dad72329003ea081eeb2",
+    "destinationSHA256": "ca069a41fba770748c4b2a6b3dba36e8a8a9f6db7a5c98899350ab8b643702ac",
+    "donorBlob": "25f05e434a0d6b9653a9dad72329003ea081eeb2",
+    "mode": "100644",
+    "path": "Sources/RhoeMathHeadless/HeadlessEngine.swift",
+    "sha256": "ca069a41fba770748c4b2a6b3dba36e8a8a9f6db7a5c98899350ab8b643702ac",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 6902,
+    "destinationBlob": "5a0898bce48b6a136a8aaba25367c453bd9d3572",
+    "destinationSHA256": "5a3a0eef7f61002af5166aac4b85aabeb3fa7dd7b22b765818b7faf7cbb2bb04",
+    "donorBlob": "5a0898bce48b6a136a8aaba25367c453bd9d3572",
+    "mode": "100644",
+    "path": "Sources/RhoeMathHeadless/HeadlessRequest.swift",
+    "sha256": "5a3a0eef7f61002af5166aac4b85aabeb3fa7dd7b22b765818b7faf7cbb2bb04",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 2932,
+    "destinationBlob": "93c1c69b4dc0988cfbb3122719a3baa5594526bc",
+    "destinationSHA256": "95b9d1b3c5bb675403e58d44384d36d28b964c8e64d93fb8cd42bbb1ebce06c9",
+    "donorBlob": "93c1c69b4dc0988cfbb3122719a3baa5594526bc",
+    "mode": "100644",
+    "path": "Sources/RhoeMathQuartz/FormulaViewport.swift",
+    "sha256": "95b9d1b3c5bb675403e58d44384d36d28b964c8e64d93fb8cd42bbb1ebce06c9",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 569,
+    "destinationBlob": "d92cd3180ca09bc40379062bd2c22e2ec0c00a91",
+    "destinationSHA256": "f894a96f433600b806e6f93ef9b3837ae6a7b21e8182ce0253147ff2da6287fa",
+    "donorBlob": "d92cd3180ca09bc40379062bd2c22e2ec0c00a91",
+    "mode": "100644",
+    "path": "Sources/RhoeMathQuartz/QuartzDrawingError.swift",
+    "sha256": "f894a96f433600b806e6f93ef9b3837ae6a7b21e8182ce0253147ff2da6287fa",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 1756,
+    "destinationBlob": "2090dd971963b72c28c31846b24fefd861d1cc09",
+    "destinationSHA256": "f04e60ecb6d032d42cd5645180fe6d05666ca4a001e87ded7048cb0e380be7f8",
+    "donorBlob": "2090dd971963b72c28c31846b24fefd861d1cc09",
+    "mode": "100644",
+    "path": "Sources/RhoeMathQuartz/QuartzPDF.swift",
+    "sha256": "f04e60ecb6d032d42cd5645180fe6d05666ca4a001e87ded7048cb0e380be7f8",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 6279,
+    "destinationBlob": "b03410c1beeb75d53b0a2ebd2fb5175c4c246484",
+    "destinationSHA256": "8b30fa8323e8b26522010c232f241f3bbacee759c9d8a489ef1372f3db0788dc",
+    "donorBlob": "b03410c1beeb75d53b0a2ebd2fb5175c4c246484",
+    "mode": "100644",
+    "path": "Sources/RhoeMathQuartz/QuartzRenderer.swift",
+    "sha256": "8b30fa8323e8b26522010c232f241f3bbacee759c9d8a489ef1372f3db0788dc",
+    "transformation": "byte-identical"
+  }
+]

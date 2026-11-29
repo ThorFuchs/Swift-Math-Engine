@@ -1,0 +1,77 @@
+import Foundation
+import CryptoKit
+import CoreGraphics
+import RhoeMathHeadless
+import RhoeMathModel
+import RhoeMathQuartz
+import RhoeMathCatalog
+import RhoeMathAppleFonts
+import RhoeMathOpenTypeResources
+import RhoeMathNativeContracts
+
+struct Use: Encodable { let resource: FontResource; let pointSize: DrawingPoints; let providerRevision: String }
+struct View: Encodable { let width, height, baselineX, baselineY: Double; let pixelWidth, pixelHeight: Int? }
+struct CaseRecord: Encodable {
+ let id, source, format, backend: String
+ let byteCount: Int; let rawSHA256: String
+ let sourceDocument: SourceDocument; let registry: RegistryIdentity; let compilerProducer: String
+ let layoutProfile: String?; let rendererRevision: String?; let resources: [FontResource]
+ let viewport: View?; let layout: LayoutResult?; let drawOperationCount: Int?; let fontUses: [Use]
+ let replayByteCount: Int?; let replaySHA256: String?; let replayDrawOperationCount: Int?; let replayFontUses: [Use]
+}
+struct FailureRecord: Encodable { let id: String; let stage: String; let message: String; let diagnostics: [Diagnostic]; let recovered: Bool }
+func hex(_ data: Data) -> String { SHA256.hash(data:data).map { String(format:"%02x",$0) }.joined() }
+func uses(_ receipt: QuartzDrawReceipt?) -> [Use] { receipt?.fontUses.map { .init(resource:$0.resource,pointSize:$0.pointSize,providerRevision:$0.providerRevision) } ?? [] }
+func replay(_ result: HeadlessResult, backend: HeadlessBackend) throws -> QuartzPDFArtifact {
+ guard let layout=result.nativeLayout else { throw ContractError.invalid("Missing actual source-produced layout") }
+ if backend == .kaTeXFonts {
+  let registry=try RegistrySnapshot.w24EverydaySource()
+  let owner=try KaTeXFontProvider(context:.w24EverydaySource,operatorSelection:registry.operatorDelimiterSelection(),tableSelection:registry.tableSelection(),authoringSelection:registry.authoringSelection(),featureSelection:registry.featureSelection())
+  defer { try? owner.close() }
+  guard owner.closure==layout.displayList.resources, case .prepared = try owner.prepare(.init(profile:layout.request.profile,resources:owner.closure)) else { throw ContractError.invalid("Replay KaTeX closure not prepared") }
+  let value=try QuartzRenderer.pdf(layout.displayList,fonts:owner,padding:2,foreground:CGColor(srgbRed:0,green:0,blue:0,alpha:1));try owner.close();return value
+ }
+ let owner=try OpenTypeFontProvider(data:OpenTypeMathResources.stixW24Data(),identity:.stixW24(),profile:.openTypeW24,maximumRequests:1)
+ defer { try? owner.close() }
+ guard owner.closure==layout.displayList.resources else { throw ContractError.invalid("Replay OpenType closure mismatch") }
+ let value=try owner.perform(token:.init(id:"SM0242.replay",generation:1),request:layout.request) { current in
+  guard case .prepared = try current.prepare(.init(profile:layout.request.profile,resources:current.closure)) else { throw ContractError.invalid("Replay OpenType preparation failed") }
+  return try QuartzRenderer.pdf(layout.displayList,fonts:current,padding:2,foreground:CGColor(srgbRed:0,green:0,blue:0,alpha:1))
+ }
+ try owner.close();return value
+}
+let directory=URL(fileURLWithPath:CommandLine.arguments[1],isDirectory:true);try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+let engine=HeadlessEngine();let source=#"\frac{x}{y}"#
+var records:[CaseRecord]=[]
+for (name,backend) in [("katex",HeadlessBackend.kaTeXFonts),("opentype",.openType)] {
+ for (format,output) in [("pdf",HeadlessOutput.pdf(backend)),("png",.png(backend,pixelsPerPoint:2))] {
+  let request=HeadlessRequest(source:source,documentID:"SM0242.\(name).\(format)",revision:1,mode:.display,output:output)
+  let result=try engine.render(request);let filename="\(name).\(format)";try result.data.write(to:directory.appendingPathComponent(filename),options:.withoutOverwriting)
+  let second = format=="pdf" ? try replay(result,backend:backend) : nil
+  if let second { try second.data.write(to:directory.appendingPathComponent("\(name)-replay.pdf"),options:.withoutOverwriting) }
+  let v=result.viewport.map { View(width:$0.width,height:$0.height,baselineX:$0.baselineX,baselineY:$0.baselineY,pixelWidth:$0.pixelWidth,pixelHeight:$0.pixelHeight) }
+  records.append(.init(id:filename,source:source,format:format,backend:name,byteCount:result.data.count,rawSHA256:hex(result.data),sourceDocument:result.sourceDocument,registry:result.registry,compilerProducer:result.compilerProducer,layoutProfile:result.layoutProfile?.rawValue,rendererRevision:result.rendererRevision,resources:result.fontResources,viewport:v,layout:result.nativeLayout,drawOperationCount:result.nativePDF?.receipt.operationCount,fontUses:uses(result.nativePDF?.receipt),replayByteCount:second?.data.count,replaySHA256:second.map { hex($0.data) },replayDrawOperationCount:second?.receipt.operationCount,replayFontUses:uses(second?.receipt)))
+ }
+}
+var failures:[FailureRecord]=[]
+func check(_ id:String, request:HeadlessRequest, using target:HeadlessEngine, recovery:HeadlessRequest) throws -> FailureRecord {
+ do { _ = try target.render(request);throw ContractError.invalid("negative case unexpectedly succeeded: "+id) }
+ catch let e as HeadlessFailure {
+  let recovered = try !target.render(recovery).data.isEmpty
+  guard recovered else { throw ContractError.invalid("same-engine recovery returned empty bytes") }
+  return .init(id:id,stage:e.stage.rawValue,message:e.message,diagnostics:e.diagnostics,recovered:recovered)
+ }
+}
+for (name,backend) in [("katex",HeadlessBackend.kaTeXFonts),("opentype",.openType)] {
+ let recovery=HeadlessRequest(source:"x",documentID:"SM0242.\(name).recovery",revision:1,output:.pdf(backend))
+ failures.append(try check(name+"-malformed",request:.init(source:#"\frac{"#,output:.pdf(backend)),using:engine,recovery:recovery))
+ failures.append(try check(name+"-budget",request:.init(source:#"\frac{12}{3}"#,output:.pdf(backend),budgets:.init(drawOperations:1)),using:engine,recovery:recovery))
+}
+failures.append(try check("katex-unsupported",request:.init(source:#"\text{é}"#,input:.mixedTextUnicode,output:.pdf(.kaTeXFonts)),using:engine,recovery:.init(source:"x",output:.pdf(.kaTeXFonts))))
+failures.append(try check("opentype-unsupported",request:.init(source:#"\binom{n}{k}"#,mode:.display,output:.pdf(.openType)),using:engine,recovery:.init(source:"x",output:.pdf(.openType))))
+let invalid=HeadlessEngine(openTypeResources:.supplied(.init(math:Data([0]))))
+do { _ = try invalid.render(.init(source:"x",output:.pdf(.openType)));throw ContractError.invalid("altered resource unexpectedly accepted") }
+catch let e as HeadlessFailure { failures.append(.init(id:"opentype-invalid-resource",stage:e.stage.rawValue,message:e.message,diagnostics:e.diagnostics,recovered:try !invalid.render(.init(source:"x",output:.pdf(.kaTeXFonts))).data.isEmpty)) }
+struct Report: Encodable { let records:[CaseRecord];let failures:[FailureRecord] }
+let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys,.withoutEscapingSlashes];let report=try encoder.encode(Report(records:records,failures:failures));try report.write(to:directory.appendingPathComponent("report.json"),options:.withoutOverwriting)
+print("rendered",records.count,"actual artifacts;",failures.count,"negative controls")
