@@ -91,11 +91,11 @@ BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 292.3 Tm (an evidence-oriented quali
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 277.2 Tm (into a maintainable package architecture rather than replacing them through a clean-room) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 262.1 Tm (rewrite.) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 239 Tm (Three goals drive the design:) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 215.9 Tm (? Preserve the observable behavior of the admitted donor and use a precisely pinned KaTeX) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 215.9 Tm (- Preserve the observable behavior of the admitted donor and use a precisely pinned KaTeX) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 200.8 Tm (reference for supported TeX behavior.) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 181.7 Tm (? Separate notation, structural export, layout and drawing so that consumers can depend on) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 181.7 Tm (- Separate notation, structural export, layout and drawing so that consumers can depend on) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 166.6 Tm (only the capabilities they need.) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 147.5 Tm (? Make compatibility, resource identity, error behavior and execution safety explicit,) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 147.5 Tm (- Make compatibility, resource identity, error behavior and execution safety explicit,) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 132.4 Tm (independently verifiable contracts.) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 113.3 Tm (Non-goals are equally important. The engine does not evaluate expressions, infer mathematical) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 98.2 Tm (equivalence, provide arbitrary LaTeX document processing, or guarantee that different fonts) Tj ET
@@ -986,13 +986,13 @@ BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 250.9 Tm (consumers to inherit its d
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 47 235.8 Tm (execution safety, and portability to advance together.) Tj ET
 0.09 0.48 0.44 rg 47 198.3 4 18 re f
 BT /F2 18 Tf 0.09 0.17 0.26 rg 1 0 0 1 59 201.3 Tm (References and document history) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 176.7 Tm (? Swift Math Engine: SM00 target architecture [1], accepted conditions [2], platforms [9],) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 176.7 Tm (- Swift Math Engine: SM00 target architecture [1], accepted conditions [2], platforms [9],) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 161.6 Tm (migration [12], equivalence [13].) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 142.5 Tm (? Source baseline [14]; W23Contract: pinned upstream identity [15].) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 123.4 Tm (? KaTeX v0.19.1 source [16], upstream license [17]. KaTeX and its contributors are credited) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 142.5 Tm (- Source baseline [14]; W23Contract: pinned upstream identity [15].) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 123.4 Tm (- KaTeX v0.19.1 source [16], upstream license [17]. KaTeX and its contributors are credited) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 108.3 Tm (for the original reference architecture; the diagrams in this paper are original explanatory) Tj ET
 BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 93.2 Tm (illustrations, not upstream figures.) Tj ET
-BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 74.1 Tm (? OpenType MATH specification [7], MathML Core [18], STIX Fonts [8].) Tj ET
+BT /F1 10.6 Tf 0.09 0.17 0.26 rg 1 0 0 1 58 74.1 Tm (- OpenType MATH specification [7], MathML Core [18], STIX Fonts [8].) Tj ET
 0.78 0.82 0.85 RG 0.6 w 47 43 m 548 43 l S
 BT /F1 8 Tf 0.32 0.4 0.47 rg 1 0 0 1 47 29 Tm (Working draft 0.1 - architecture not frozen) Tj ET
 BT /F2 8 Tf 0.09 0.48 0.44 rg 1 0 0 1 508 29 Tm (13 / 15) Tj ET
