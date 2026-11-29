@@ -113,7 +113,7 @@ flowchart LR
 
 An ordinary validated document and live authenticated results for selected text or macro routes are distinct kinds of authority. An opaque compilation is the proposed shared facade abstraction over those results. A decoded inspection is useful for exchange, debugging and analysis; it cannot simply assert that it was produced by the live compiler. A new compilation or separately reviewed interchange validation is required.
 
-Consider the TeX input `\\frac{a}{b}`. The presentation notation describes a fraction, its numerator and denominator, and the relevant style and provenance. The glyph chosen for a, the width of the rule, the numerator's baseline and its final pixel density do not belong in that language-independent structure.
+Consider the TeX input `\frac{a}{b}`. The presentation notation describes a fraction, its numerator and denominator, and the relevant style and provenance. The glyph chosen for a, the width of the rule, the numerator's baseline and its final pixel density do not belong in that language-independent structure.
 
 A future native notation grammar or programmatic construction API may express that fraction differently, while lowering to the same validated contract. That frontend is a future capability, not an implemented alternative language or a promise of a particular DSL syntax. The product name SwiftMathNative has a different meaning in the migration plan: it is the proposed alias for the donor's headless native rendering target.
 
