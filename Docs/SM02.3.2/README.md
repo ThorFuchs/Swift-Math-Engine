@@ -42,10 +42,24 @@ executions remain required.
 
 `GeometryComparison.json` records ten unchanged fixed-geometry tests run on an
 independent donor source snapshot and on the destination. These are numerical
-kernel observations; they are not evidence of native preparation, rendering, or
-complete SM03 equivalence. The external fixture consumer validates the real
+kernel observations. `DisplayWitness.json` records four independently derived
+donor bytes and digests of saved K201 and O301 display lists, including their
+original operation counts and layout profiles; both hosted lanes capture and
+compare those exact serialized bytes through the migrated reader. These are historical records,
+not evidence of a new native preparation or rendering run or complete SM03
+equivalence. The external fixture consumer validates the real
 bundled admission and both layout revision identities; it does not fabricate an
 authenticated prepared font owner or claim physical rendering.
+
+The donor witness can be reproduced on macOS from a fresh private snapshot of the
+sealed donor: copy the original Model, Notation, Catalog, TeX, FontData, Layout,
+FixtureKit, ContractFixtures and OpenTypeResources targets into an isolated
+package, use `DonorWitness/Package.swift.txt` as its manifest and
+`DonorWitness/DisplayWitness.swift.txt` as `Tools/DisplayWitness/main.swift`,
+include the original `FeatureGeometryTests.swift` and
+`OpenTypeFractionGeometryTests.swift` in the indicated test target, then run
+`DisplayWitness` with the verified restoration root and an empty owned output
+directory. It does not require or modify the donor's original worktree.
 
 The dedicated hosted workflows carry forward the prior structural, digest,
 streaming, font, fixture-restoration, isolated-worker, donor comparison and

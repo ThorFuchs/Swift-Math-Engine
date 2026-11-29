@@ -217,7 +217,8 @@
     "SM0232Tests.EvidenceStreamConservationTests/testActualReaderRejectsChangedTruncatedAndOversizedBeforeCallbacks",
     "SM0232Tests.EvidenceStreamConservationTests/testActualReaderRejectsMutationDuringConsumptionBeforePublication",
     "SM0232Tests.EvidenceStreamConservationTests/testMissingLocalPinnedEvidenceRetainsLinuxRefusal",
-    "SM0232Tests.EvidenceStreamConservationTests/testOriginalK201AndO301ThroughActualBoundedReader"
+    "SM0232Tests.EvidenceStreamConservationTests/testOriginalK201AndO301ThroughActualBoundedReader",
+    "SM0232Tests.HistoricalDisplayWitnessTests/testOriginalSavedDisplayListsMatchIndependentDonorBytes"
   ],
   "macos": [
     "RhoeMathFixtureKitTests.E25CurrentNativeBindingTests/testCurrentBindingAndCardCannotBeRelabelledAsNewStructuralCapability",
@@ -440,6 +441,7 @@
     "SM0232Tests.EvidenceStreamConservationTests/testActualReaderPropagatesCallbackErrors",
     "SM0232Tests.EvidenceStreamConservationTests/testActualReaderRejectsChangedTruncatedAndOversizedBeforeCallbacks",
     "SM0232Tests.EvidenceStreamConservationTests/testActualReaderRejectsMutationDuringConsumptionBeforePublication",
-    "SM0232Tests.EvidenceStreamConservationTests/testOriginalK201AndO301ThroughActualBoundedReader"
+    "SM0232Tests.EvidenceStreamConservationTests/testOriginalK201AndO301ThroughActualBoundedReader",
+    "SM0232Tests.HistoricalDisplayWitnessTests/testOriginalSavedDisplayListsMatchIndependentDonorBytes"
   ]
 }

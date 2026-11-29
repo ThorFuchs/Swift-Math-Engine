@@ -1,0 +1,34 @@
+import Foundation
+import CryptoKit
+import RhoeMathModel
+import RhoeMathFixtureKit
+import RhoeMathContractFixtures
+let root=URL(fileURLWithPath:CommandLine.arguments[1],isDirectory:true)
+var captures: [(String, Data)] = []
+for (label,path) in [("K201","Evidence/Admission/E18/K201/sources.jsonl"),("O301","Evidence/Admission/E19/O301/sources.jsonl")] {
+ var first=Data(), complete=false
+ try PinnedEvidenceStore.forEachVerifiedChunk(path,root:root) { chunk in
+  if complete { return }
+  if let end=chunk.firstIndex(of:10) { first.append(chunk[..<end]);complete=true }
+  else { first.append(chunk); guard first.count <= 4*1024*1024 else { fatalError("first record exceeds witness bound") } }
+ }
+ precondition(complete)
+ let row=try JSONSerialization.jsonObject(with:first) as! [String:Any]
+ let id=row["id"] as! String
+ let executions=row["executions"] as! [[String:Any]]
+ for (ordinal,object) in executions.enumerated() {
+  let evidence=try JSONDecoder().decode(NativeExecutionEvidence.self,from:JSONSerialization.data(withJSONObject:object))
+  guard case .laidOut(let layout)=evidence.layout else { fatalError("expected saved layout") }
+  let list=layout.displayList, data=try InspectionEncoding.encode(list)
+  let direct=SHA256.hash(data:data).map{String(format:"%02x",$0)}.joined()
+  precondition(direct==NativeEvidenceDigest.bytes(data))
+  captures.append(("\(label)-\(ordinal).json", data))
+  print("SM0232_SAVED_DISPLAY corpus=\(label) id=\(id) execution=\(ordinal) profile=\(list.profile.rawValue) operations=\(list.operations.count) bytes=\(data.count) sha256=\(direct)")
+ }
+}
+
+if CommandLine.arguments.count > 2 {
+ let out=URL(fileURLWithPath:CommandLine.arguments[2],isDirectory:true)
+ try FileManager.default.createDirectory(at:out,withIntermediateDirectories:true)
+ for (name,data) in captures { try data.write(to:out.appendingPathComponent(name),options:.withoutOverwriting) }
+}

@@ -1,0 +1,15 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "DonorLayoutOracle", platforms: [.macOS("27.0")], targets: [
+ .target(name: "RhoeMathModel", resources: [.process("Resources")]),
+ .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
+ .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel"], resources: [.process("Resources")]),
+ .target(name: "RhoeMathTeX", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
+ .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel"]),
+ .target(name: "RhoeMathLayout", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNotation"]),
+ .target(name: "RhoeMathFixtureKit", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathLayout"], resources: [.process("Resources")]),
+ .target(name: "RhoeMathContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathFixtureKit"]),
+ .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel"], resources: [.process("Resources")]),
+ .executableTarget(name: "DisplayWitness", dependencies: ["RhoeMathModel", "RhoeMathFixtureKit", "RhoeMathContractFixtures"], path: "Tools/DisplayWitness"),
+ .testTarget(name: "RhoeMathLayoutTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathLayout", "RhoeMathOpenTypeResources"])
+], swiftLanguageModes: [.v6])

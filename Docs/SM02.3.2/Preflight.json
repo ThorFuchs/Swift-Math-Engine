@@ -44,6 +44,13 @@
     "result": "all 779 tests, structured membership and 1221-row source/mode reconciliation passed; binary inventory found the test module in a shared library and the separate runner but did not yet associate them",
     "run": 46269415278
   },
+  "fourthHostedMacOSAttempt": {
+    "archiveSHA256": "8c8b3f02021b154597d7589ea0e1a19183015aa10bdb5ec20439b297922146ca",
+    "commit": "d840b719b120386290d01b7c4d83434ed1ed0a27",
+    "privateBackupManifestSHA256": "2f76b7e09a33be2bab57cdd7cf5593490e3643a72351ee423a7a9ae81b7188ab",
+    "result": "complete qualification passed; 782 tests passed and the expected worker test skipped",
+    "run": 46269415251
+  },
   "intermediateHostedLinuxAttempt": {
     "archiveSHA256": "ba17cd48ec431174d50c3aee408b3f841606a230752f2c083f4b38b07202c066",
     "commit": "24283ed1cee5fb5c7b02fafda5d1ee304e9b3c50",
@@ -93,6 +100,12 @@
     "test-first.log": "de60baa9b7f209386d184bf48ae1a2abaecdc1e9655d258d15b477a80dc48aad",
     "w23-portable.log": "aeaa0b15e007f855a9776d9dcac7be0a52fa527643f082fb961e28ae47ecb9ef",
     "xml-adaptation-macos.log": "c033ff061b70d754fc5c5be9077e8c1304fa40cc798db19ec92c3ef172ba73f5"
+  },
+  "savedDisplayDonorWitness": {
+    "destinationLogSHA256": "5d4c1445184a10565dd272d17147cf9d65d9ee49c5b8ff560549142b91f4d744",
+    "donorLogSHA256": "c944b03f172c45356e591c773ea668f44b3a5b3eb04062019e60a8ab7ad4a544",
+    "privateBackupManifestSHA256": "8842fc0bd226bbdd69d9e2a2e9af697052a00f95fca4e9958263251ffef283c3",
+    "scope": "four saved display lists decoded and compared byte for byte; no new native rendering"
   },
   "schema": "SM02.3.2.local-preflight.v1",
   "scope": "local macOS preflight only; not a hosted qualification",

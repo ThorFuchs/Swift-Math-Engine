@@ -28,6 +28,7 @@ static int needs_mode(int flags) {
 }
 
 static int same_path(const char *a, const char *b) {
+    if (!a || !b) return 0;
     if (strcmp(a,b)==0) return 1;
     if (strncmp(a,"/private/",9)==0 && strcmp(a+8,b)==0) return 1;
     if (strncmp(b,"/private/",9)==0 && strcmp(a,b+8)==0) return 1;
