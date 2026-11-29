@@ -74,6 +74,22 @@ final class EvidenceStreamConservationTests: XCTestCase {
         }
     }
 
+    #if os(Linux)
+    func testMissingLocalPinnedEvidenceRetainsLinuxRefusal() throws {
+        try withRoot { root in
+            try FileManager.default.removeItem(at: root.appendingPathComponent("input"))
+            var calls = 0
+            XCTAssertThrowsError(try PinnedEvidenceStore.forEachVerifiedChunk(record(), root: root) { _ in calls += 1 }) {
+                XCTAssertTrue(String(describing: $0).contains("Retired evidence Git stream unqualified on this platform"))
+            }
+            XCTAssertEqual(calls, 0)
+            XCTAssertThrowsError(try PinnedEvidenceStore.read(record(), root: root)) {
+                XCTAssertTrue(String(describing: $0).contains("Retired evidence Git reader is not qualified on this platform"))
+            }
+        }
+    }
+    #endif
+
     func testOriginalK201AndO301ThroughActualBoundedReader() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         for (path, expectedCount, expectedSHA) in [

@@ -30,6 +30,8 @@ The test-first reader controls exercise the actual migrated two-pass reader:
 the two original K201/O301 inputs and their frozen lengths and digests; changed,
 truncated, and oversized input; callback error propagation; and mutation during
 the second pass with a caller that publishes only after successful completion.
+A Linux-only control also preserves the original missing-local Git fallback
+refusals; the original macOS Git fallback tests remain unchanged.
 The unchanged K201 historical replay and macOS O301 worker tests are retained.
 The K201 replay publishes its ledger after the actual reader returns. A separate isolated process-interposition control mutates a disposable K201 copy
 immediately before the second open, runs the unchanged historical caller, and

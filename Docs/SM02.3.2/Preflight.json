@@ -23,6 +23,20 @@
     "result": "test command passed, but raw text omitted 40 individual Swift Testing completion records; membership stage failed rather than infer outcomes",
     "run": 46265309133
   },
+  "intermediateHostedLinuxAttempt": {
+    "archiveSHA256": "ba17cd48ec431174d50c3aee408b3f841606a230752f2c083f4b38b07202c066",
+    "commit": "24283ed1cee5fb5c7b02fafda5d1ee304e9b3c50",
+    "privateBackupManifestSHA256": "9bbd044d2b9a3df3970b07c7b0a97a4c796ef87f4e66276aab4ea81437c54285",
+    "result": "all 777 tests passed; caller probe incorrectly required the macOS-only Swift Testing helper and ledger check incorrectly required globally unique IDs",
+    "run": 46266975886
+  },
+  "intermediateHostedMacOSAttempt": {
+    "archiveSHA256": "9c09933442a775d0ce990ebeadd368b801328ca345003ef1f1ce9a2acb880015",
+    "commit": "24283ed1cee5fb5c7b02fafda5d1ee304e9b3c50",
+    "privateBackupManifestSHA256": "3a53cafc7c63b3178037675edccc0439647d36044d1c80a4d7f13a31aeea3a1e",
+    "result": "781 tests passed, one expected skip; original K201 caller mutation correctly refused without publication; only the incorrect globally unique ledger-ID check failed",
+    "run": 46266975865
+  },
   "localFullResult": "failed four prior M03 evidence-path guards because existing /private/tmp symlink resolves as /tmp; raw log preserved; no product code changed",
   "localGuardRechecks": {
     "failedDueToMacTemporaryPathAlias": [
@@ -51,6 +65,7 @@
     "k201-caller-mutation-v2.log": "2f21c301179c18c3759bc31a9647fdc9d6d0c6f2ba70061245c4d241040995b4",
     "k201-replay.log": "6aa233a9fd2e405d73c1ae4b306c07ba62dde74dbf646f943791ae672b6a5360",
     "local-full.log": "05334e7c875a8dd8f33036ae73e56580b3da40e824f180a210f94786031cf9e5",
+    "membership-smoke.log": "2b4821ae87e729599b1ff66b8f7ddc7b6c141fde97abb1d3b1d9ba063da2d5c5",
     "o301-worker.log": "8e7f8cd24d25676b0dcc4f17015a176cd28c224a6aff1651faba8480cdb4fcae",
     "original-reader-tests.log": "2b4e840ca2c47ea43316c9e9e5de7360f6d25509824dd6d3eda0bb2a3c283ba7",
     "reader-tests.log": "6476a85374ae48d4fa5c2129a66a5543356ea252f9d0dea742c9fd82f1a9977d",
@@ -60,6 +75,25 @@
   },
   "schema": "SM02.3.2.local-preflight.v1",
   "scope": "local macOS preflight only; not a hosted qualification",
+  "structuredLocalSmoke": {
+    "discovered": 783,
+    "excludedForLocalPathAlias": 4,
+    "executed": 779,
+    "expectedSkip": 1,
+    "passed": 778,
+    "rawLogSHA256": "6121b299ead35826192dff8d53aeb26b7329664f285af13ab98d95c63c3dd969",
+    "scope": "preflight only; all four cases remain required on hosted hosts",
+    "structuredSHA256": "07ea45ccebf90fcd27ad07af5fb778c8472010a37cc3a545e7d35d77fd86e058"
+  },
   "testFirstResult": "failed before import because RhoeMathContractFixtures did not exist",
-  "testFirstSourceSHA256": "4690d44cfd76d7551409a99f7d1aac0dcb2dcab810e0329396c4b2fba46fed7b"
+  "testFirstScopeNote": "The four original controls were written before the reader target existed; a separate Linux-only historical missing-local refusal control was added subsequently.",
+  "testFirstSourceRevision": "18c9e764be25e258b1115c188cdf38208f45bf9f",
+  "testFirstSourceSHA256": "4690d44cfd76d7551409a99f7d1aac0dcb2dcab810e0329396c4b2fba46fed7b",
+  "thirdHostedLinuxAttempt": {
+    "archiveSHA256": "644e1c148214c9f39705a10589723a456489cd78020dc11dc3ec7f43cda21fb9",
+    "commit": "eac9cf24f821915785adf83c13b8520114185492",
+    "privateBackupManifestSHA256": "b96ca5bbc7e56a858518f8a8f4e5653a21e18e80beabbe4d824623b1dfa35efa",
+    "result": "all 778 tests and structured membership passed; caller binary inventory used mmap membership instead of substring search, and the known source/mode ledger-key check failed",
+    "run": 46268052036
+  }
 }

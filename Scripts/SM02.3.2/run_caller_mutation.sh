@@ -41,17 +41,33 @@ else
  # Non-Darwin Swift Testing uses executable test products directly. Resolve
  # the actual product containing the original K201 test, and retain inventory.
  binary="$(python3 - "$binpath" "$details/binary-inventory.txt" <<'PY'
-import mmap,os,pathlib,sys
-root=pathlib.Path(sys.argv[1]);candidates=[]
-for p in root.rglob('*'):
- if not p.is_file() or not os.access(p,os.X_OK) or not p.name.endswith('.xctest'):continue
+import hashlib,mmap,os,pathlib,sys
+roots={pathlib.Path(sys.argv[1]).resolve(),pathlib.Path('.build').resolve()};scanned=set();matches=[];inventory=[]
+for root in sorted(roots):
+ if not root.is_dir():continue
+ for p in root.rglob('*'):
+  if not p.is_file() or not os.access(p,os.X_OK):continue
+  if '.xctest' not in str(p) and 'RhoeMathMathMLTests' not in str(p):continue
+  display=str(p)
+  p=p.resolve()
+  if p in scanned:continue
+  scanned.add(p)
+  with p.open('rb') as f:
+   if f.read(4)!=b'\x7fELF':continue
+   with mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as data:
+    found=data.find(b'k19FullHistorical1221SourceAnd1101CoreReplayKeeps967BundlesAndEnumeratesNumericChanges')>=0
+   inventory.append((display,found))
+   if found and '.so' not in p.name:matches.append(p)
+pathlib.Path(sys.argv[2]).write_text(''.join(str(found)+' '+name+'\n' for name,found in sorted(inventory)))
+assert matches, 'no executable K201 test product; see binary inventory'
+by_hash={}
+for p in matches:
+ h=hashlib.sha256()
  with p.open('rb') as f:
-  if f.read(4)!=b'\x7fELF':continue
-  with mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as data:
-   if b'k19FullHistorical1221SourceAnd1101CoreReplayKeeps967BundlesAndEnumeratesNumericChanges' in data:candidates.append(p)
-pathlib.Path(sys.argv[2]).write_text(''.join(str(p.relative_to(root))+'\n' for p in sorted(candidates)))
-assert len(candidates)==1, candidates
-print(candidates[0])
+  while b:=f.read(65536):h.update(b)
+ by_hash.setdefault(h.hexdigest(),[]).append(p)
+assert len(by_hash)==1, 'multiple distinct K201 test products: '+str(matches)
+print(sorted(next(iter(by_hash.values())))[0])
 PY
 )" || exit 1
 fi
