@@ -1,0 +1,16 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "SM0241DonorOracle", platforms: [.macOS("27.0")], targets: [
+ .target(name:"RhoeMathModel",resources:[.process("Resources")]),
+ .target(name:"RhoeMath",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathNotation",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathCatalog",dependencies:["RhoeMathModel"],resources:[.process("Resources")]),
+ .target(name:"RhoeMathTeX",dependencies:["RhoeMathModel","RhoeMathCatalog","RhoeMathNotation"]),
+ .target(name:"RhoeMathFontData",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathKaTeXResources",resources:[.copy("Resources")]),
+ .target(name:"RhoeMathOpenTypeResources",dependencies:["RhoeMathModel"],resources:[.process("Resources")]),
+ .target(name:"RhoeMathNativeContracts",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathAppleFonts",dependencies:["RhoeMathModel","RhoeMathFontData","RhoeMathNativeContracts","RhoeMathKaTeXResources"]),
+ .target(name:"RhoeMathLayout",dependencies:["RhoeMathModel","RhoeMathFontData","RhoeMathNotation"]),
+ .executableTarget(name:"LiveWitness",dependencies:["RhoeMath","RhoeMathModel","RhoeMathCatalog","RhoeMathTeX","RhoeMathFontData","RhoeMathAppleFonts","RhoeMathOpenTypeResources","RhoeMathLayout","RhoeMathNativeContracts","RhoeMathNotation"])
+],swiftLanguageModes:[.v6])

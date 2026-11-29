@@ -1,0 +1,8 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: <HOME>/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: <HOME>/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+warning: <HOME>/Library/Caches/org.swift.swiftpm is not accessible or not writable, disabling user-level cache features.
+warning: 'sm0232-main': failed storing manifest for 'sm0232-main' in cache: attempt to write a readonly database
+warning: 'swift-crypto': failed storing manifest for 'swift-crypto' in cache: attempt to write a readonly database
+warning: 'swift-asn1': failed storing manifest for 'swift-asn1' in cache: attempt to write a readonly database
+error: 'sm0232-main': Source files for target RhoeMathNativeContracts should be located under 'Sources/RhoeMathNativeContracts', or a custom sources path can be set with the 'path' property in Package.swift

@@ -1,0 +1,621 @@
+{
+  "kind": "Exact A08 source projection selected by authenticated dotless supplement source tuples; no regenerated source or production catalogue",
+  "source": "Specs/A08/wrappers.json",
+  "sourceSHA256": "897c8da19ec51c0857625303f16c5b2839ca45b641e36b6778e975285e0af7fb",
+  "records": [
+    {
+      "id": "f1-caa47dd17943cf44ae9f",
+      "source": "\\mathrm{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        114,
+        109,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-2fcb9137a640a9dea2c8",
+      "source": "\\mathit{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        105,
+        116,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-12bf39d1cb7edee5085e",
+      "source": "\\mathbf{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        98,
+        102,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-e0e65c5efdfdbc987e13",
+      "source": "\\mathnormal{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        110,
+        111,
+        114,
+        109,
+        97,
+        108,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-d27a474733650e42a1e6",
+      "source": "\\mathsfit{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        102,
+        105,
+        116,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "SansSerif-Italic",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-d20d08f7857e4a32d1aa",
+      "source": "\\mathbb{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        98,
+        98,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-7944f08fb55f9b020ce9",
+      "source": "\\mathcal{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        99,
+        97,
+        108,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-7c2bcde88f5034d9db07",
+      "source": "\\mathfrak{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        102,
+        114,
+        97,
+        107,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-83da00a54edabd3fff65",
+      "source": "\\mathscr{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        99,
+        114,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-c18d7964f2725ec4e5f3",
+      "source": "\\mathsf{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        102,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "SansSerif-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-4691e3ae85706fb54d40",
+      "source": "\\mathtt{ı}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        116,
+        116,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Typewriter-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-1fde1e5e6a1f1625fb78",
+      "source": "\\boldsymbol{ı}",
+      "inputUTF8": [
+        92,
+        98,
+        111,
+        108,
+        100,
+        115,
+        121,
+        109,
+        98,
+        111,
+        108,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-aefc9cff61122edb9efc",
+      "source": "\\Bbb{ı}",
+      "inputUTF8": [
+        92,
+        66,
+        98,
+        98,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-922031c3bb37a19e887e",
+      "source": "\\bold{ı}",
+      "inputUTF8": [
+        92,
+        98,
+        111,
+        108,
+        100,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-ccbfd8c9574743ff3123",
+      "source": "\\frak{ı}",
+      "inputUTF8": [
+        92,
+        102,
+        114,
+        97,
+        107,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-b683b973e18b0a7a7726",
+      "source": "\\bm{ı}",
+      "inputUTF8": [
+        92,
+        98,
+        109,
+        123,
+        196,
+        177,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ı"
+    },
+    {
+      "id": "f1-8c009faee44d1a0792a4",
+      "source": "\\mathrm{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        114,
+        109,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-a9e208af91d53950f94e",
+      "source": "\\mathit{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        105,
+        116,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-954faf8bfc9601f8646f",
+      "source": "\\mathbf{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        98,
+        102,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-ef52e7cf84df26bf8c6b",
+      "source": "\\mathnormal{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        110,
+        111,
+        114,
+        109,
+        97,
+        108,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-dc429e696a3d9d5ec070",
+      "source": "\\mathsfit{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        102,
+        105,
+        116,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "SansSerif-Italic",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-279276665944ded03f3b",
+      "source": "\\mathbb{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        98,
+        98,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-beb695404c95ad0b7b1a",
+      "source": "\\mathcal{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        99,
+        97,
+        108,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-c68fd1b79740a5adfa81",
+      "source": "\\mathfrak{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        102,
+        114,
+        97,
+        107,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-1579b1fe0bb39e8f28ae",
+      "source": "\\mathscr{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        99,
+        114,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-52be985e71ea63dc1351",
+      "source": "\\mathsf{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        115,
+        102,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "SansSerif-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-f5595d675311b423a694",
+      "source": "\\mathtt{ȷ}",
+      "inputUTF8": [
+        92,
+        109,
+        97,
+        116,
+        104,
+        116,
+        116,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Typewriter-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-b09c4b6f1468a060950a",
+      "source": "\\boldsymbol{ȷ}",
+      "inputUTF8": [
+        92,
+        98,
+        111,
+        108,
+        100,
+        115,
+        121,
+        109,
+        98,
+        111,
+        108,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-568542d3e2408fdc7b9b",
+      "source": "\\Bbb{ȷ}",
+      "inputUTF8": [
+        92,
+        66,
+        98,
+        98,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-ff1b3593fdee048d1a47",
+      "source": "\\bold{ȷ}",
+      "inputUTF8": [
+        92,
+        98,
+        111,
+        108,
+        100,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-410cc12506bbb3e4369e",
+      "source": "\\frak{ȷ}",
+      "inputUTF8": [
+        92,
+        102,
+        114,
+        97,
+        107,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Regular",
+      "originalPhysicalScalar": "ȷ"
+    },
+    {
+      "id": "f1-8817f72c17b9eed8b84d",
+      "source": "\\bm{ȷ}",
+      "inputUTF8": [
+        92,
+        98,
+        109,
+        123,
+        200,
+        183,
+        125
+      ],
+      "originalPhysicalFace": "Main-Bold",
+      "originalPhysicalScalar": "ȷ"
+    }
+  ]
+}

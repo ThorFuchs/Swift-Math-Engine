@@ -1,0 +1,6892 @@
+{
+  "kind": "C06 independent pinned expectations; not native/card/comparison evidence",
+  "A05SourceSHA": "a7305a364a1bac86c856506f56ee5dbbe684e0f6",
+  "A05ProvenanceSHA256": "dc5b1c5f5500535bdcb49264ee3be79bef1c6d8bc87652a9dae6bb07e796e498",
+  "sourcePin": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+  "sourceFilesVerified": 146,
+  "fontInventorySHA256": "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc",
+  "fontTools": "4.60.2",
+  "runtimeSHA256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+  "records": [
+    {
+      "input": "\\digamma",
+      "text": "ϝ",
+      "scalar": 989,
+      "group": "G3",
+      "face": "AMS-Regular",
+      "variant": "normal",
+      "tuple": [
+        0.08167,
+        0.58167,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 40,
+      "glyphName": "uni03DD",
+      "fontSHA256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.057,
+        -0.082,
+        0.665,
+        0.687
+      ],
+      "outlineInkXYWHEm": [
+        0.057,
+        -0.082,
+        0.665,
+        0.687
+      ],
+      "sourceDefinition": {
+        "name": "\\digamma",
+        "replacement": "ϝ",
+        "fontFamily": "ams",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 301
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϝ",
+      "text": "ϝ",
+      "scalar": 989,
+      "group": "G3",
+      "face": "AMS-Regular",
+      "variant": "normal",
+      "tuple": [
+        0.08167,
+        0.58167,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 40,
+      "glyphName": "uni03DD",
+      "fontSHA256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.057,
+        -0.082,
+        0.665,
+        0.687
+      ],
+      "outlineInkXYWHEm": [
+        0.057,
+        -0.082,
+        0.665,
+        0.687
+      ],
+      "sourceDefinition": {
+        "name": "\\digamma",
+        "replacement": "ϝ",
+        "fontFamily": "ams",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 301
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varkappa",
+      "text": "ϰ",
+      "scalar": 1008,
+      "group": "G3",
+      "face": "AMS-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.43056,
+        0.04028,
+        0,
+        0.66667
+      ],
+      "glyph": 41,
+      "glyphName": "uni03F0",
+      "fontSHA256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "hmtxAdvanceEm": 0.667,
+      "fontHeaderBoundsXYWHEm": [
+        0.049,
+        -0.004,
+        0.675,
+        0.438
+      ],
+      "outlineInkXYWHEm": [
+        0.049,
+        -0.004,
+        0.675,
+        0.438
+      ],
+      "sourceDefinition": {
+        "name": "\\varkappa",
+        "replacement": "ϰ",
+        "fontFamily": "ams",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 302
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Gamma",
+      "text": "Γ",
+      "scalar": 915,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.625
+      ],
+      "glyph": 127,
+      "glyphName": "Gamma",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.625,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.557,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.557,
+        0.68
+      ],
+      "sourceDefinition": {
+        "name": "\\Gamma",
+        "replacement": "Γ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 466
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Γ",
+      "text": "Γ",
+      "scalar": 915,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.625
+      ],
+      "glyph": 127,
+      "glyphName": "Gamma",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.625,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.557,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.557,
+        0.68
+      ],
+      "sourceDefinition": {
+        "name": "\\Gamma",
+        "replacement": "Γ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 466
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Delta",
+      "text": "Δ",
+      "scalar": 916,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.83334
+      ],
+      "glyph": 128,
+      "glyphName": "uni0394",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.833,
+      "fontHeaderBoundsXYWHEm": [
+        0.046,
+        0.0,
+        0.74,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.046,
+        0.0,
+        0.74,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\Delta",
+        "replacement": "Δ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 467
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Δ",
+      "text": "Δ",
+      "scalar": 916,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.83334
+      ],
+      "glyph": 128,
+      "glyphName": "uni0394",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.833,
+      "fontHeaderBoundsXYWHEm": [
+        0.046,
+        0.0,
+        0.74,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.046,
+        0.0,
+        0.74,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\Delta",
+        "replacement": "Δ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 467
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Theta",
+      "text": "Θ",
+      "scalar": 920,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 129,
+      "glyphName": "Theta",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "sourceDefinition": {
+        "name": "\\Theta",
+        "replacement": "Θ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 468
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Θ",
+      "text": "Θ",
+      "scalar": 920,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 129,
+      "glyphName": "Theta",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "sourceDefinition": {
+        "name": "\\Theta",
+        "replacement": "Θ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 468
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Lambda",
+      "text": "Λ",
+      "scalar": 923,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.69445
+      ],
+      "glyph": 130,
+      "glyphName": "Lambda",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.694,
+      "fontHeaderBoundsXYWHEm": [
+        0.032,
+        0.0,
+        0.629,
+        0.717
+      ],
+      "outlineInkXYWHEm": [
+        0.032,
+        0.0,
+        0.629,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\Lambda",
+        "replacement": "Λ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 469
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Λ",
+      "text": "Λ",
+      "scalar": 923,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.69445
+      ],
+      "glyph": 130,
+      "glyphName": "Lambda",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.694,
+      "fontHeaderBoundsXYWHEm": [
+        0.032,
+        0.0,
+        0.629,
+        0.717
+      ],
+      "outlineInkXYWHEm": [
+        0.032,
+        0.0,
+        0.629,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\Lambda",
+        "replacement": "Λ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 469
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Xi",
+      "text": "Ξ",
+      "scalar": 926,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.66667
+      ],
+      "glyph": 131,
+      "glyphName": "Xi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.667,
+      "fontHeaderBoundsXYWHEm": [
+        0.042,
+        0.0,
+        0.582,
+        0.677
+      ],
+      "outlineInkXYWHEm": [
+        0.042,
+        0.0,
+        0.582,
+        0.677
+      ],
+      "sourceDefinition": {
+        "name": "\\Xi",
+        "replacement": "Ξ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 470
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ξ",
+      "text": "Ξ",
+      "scalar": 926,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.66667
+      ],
+      "glyph": 131,
+      "glyphName": "Xi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.667,
+      "fontHeaderBoundsXYWHEm": [
+        0.042,
+        0.0,
+        0.582,
+        0.677
+      ],
+      "outlineInkXYWHEm": [
+        0.042,
+        0.0,
+        0.582,
+        0.677
+      ],
+      "sourceDefinition": {
+        "name": "\\Xi",
+        "replacement": "Ξ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 470
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Pi",
+      "text": "Π",
+      "scalar": 928,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 132,
+      "glyphName": "Pi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.68
+      ],
+      "sourceDefinition": {
+        "name": "\\Pi",
+        "replacement": "Π",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 471
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Π",
+      "text": "Π",
+      "scalar": 928,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 132,
+      "glyphName": "Pi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.68
+      ],
+      "sourceDefinition": {
+        "name": "\\Pi",
+        "replacement": "Π",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 471
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Sigma",
+      "text": "Σ",
+      "scalar": 931,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 133,
+      "glyphName": "Sigma",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.054,
+        0.0,
+        0.612,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.611,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Sigma",
+        "replacement": "Σ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 472
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Σ",
+      "text": "Σ",
+      "scalar": 931,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 133,
+      "glyphName": "Sigma",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.054,
+        0.0,
+        0.612,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.611,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Sigma",
+        "replacement": "Σ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 472
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Upsilon",
+      "text": "Υ",
+      "scalar": 933,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 134,
+      "glyphName": "Upsilon",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.705
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.705
+      ],
+      "sourceDefinition": {
+        "name": "\\Upsilon",
+        "replacement": "Υ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 473
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Υ",
+      "text": "Υ",
+      "scalar": 933,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 134,
+      "glyphName": "Upsilon",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.705
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.705
+      ],
+      "sourceDefinition": {
+        "name": "\\Upsilon",
+        "replacement": "Υ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 473
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Phi",
+      "text": "Φ",
+      "scalar": 934,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 135,
+      "glyphName": "Phi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        0.0,
+        0.609,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        0.0,
+        0.609,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Phi",
+        "replacement": "Φ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 474
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Φ",
+      "text": "Φ",
+      "scalar": 934,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 135,
+      "glyphName": "Phi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        0.0,
+        0.609,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        0.0,
+        0.609,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Phi",
+        "replacement": "Φ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 474
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Psi",
+      "text": "Ψ",
+      "scalar": 936,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 136,
+      "glyphName": "Psi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Psi",
+        "replacement": "Ψ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 475
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ψ",
+      "text": "Ψ",
+      "scalar": 936,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 136,
+      "glyphName": "Psi",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.667,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "\\Psi",
+        "replacement": "Ψ",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 475
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\Omega",
+      "text": "Ω",
+      "scalar": 937,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 137,
+      "glyphName": "uni03A9",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.044,
+        0.0,
+        0.633,
+        0.704
+      ],
+      "outlineInkXYWHEm": [
+        0.044,
+        0.0,
+        0.633,
+        0.704
+      ],
+      "sourceDefinition": {
+        "name": "\\Omega",
+        "replacement": "Ω",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 476
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ω",
+      "text": "Ω",
+      "scalar": 937,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 137,
+      "glyphName": "uni03A9",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.044,
+        0.0,
+        0.633,
+        0.704
+      ],
+      "outlineInkXYWHEm": [
+        0.044,
+        0.0,
+        0.633,
+        0.704
+      ],
+      "sourceDefinition": {
+        "name": "\\Omega",
+        "replacement": "Ω",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 476
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Α",
+      "text": "A",
+      "scalar": 65,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 36,
+      "glyphName": "A",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.032,
+        0.0,
+        0.685,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.032,
+        0.0,
+        0.685,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "Α",
+        "replacement": "A",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 477
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Β",
+      "text": "B",
+      "scalar": 66,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.70834
+      ],
+      "glyph": 37,
+      "glyphName": "B",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.708,
+      "fontHeaderBoundsXYWHEm": [
+        0.028,
+        0.0,
+        0.623,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.028,
+        0.0,
+        0.623,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Β",
+        "replacement": "B",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 478
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ε",
+      "text": "E",
+      "scalar": 69,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.68056
+      ],
+      "glyph": 40,
+      "glyphName": "E",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.681,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.627,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.627,
+        0.68
+      ],
+      "sourceDefinition": {
+        "name": "Ε",
+        "replacement": "E",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 479
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ζ",
+      "text": "Z",
+      "scalar": 90,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.61111
+      ],
+      "glyph": 61,
+      "glyphName": "Z",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.611,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.505,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.505,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Ζ",
+        "replacement": "Z",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 480
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Η",
+      "text": "H",
+      "scalar": 72,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 43,
+      "glyphName": "H",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Η",
+        "replacement": "H",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 481
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ι",
+      "text": "I",
+      "scalar": 73,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.36111
+      ],
+      "glyph": 44,
+      "glyphName": "I",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.361,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        0.0,
+        0.318,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        0.0,
+        0.318,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Ι",
+        "replacement": "I",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 482
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Κ",
+      "text": "K",
+      "scalar": 75,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 46,
+      "glyphName": "K",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.711,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.711,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Κ",
+        "replacement": "K",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 483
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Μ",
+      "text": "M",
+      "scalar": 77,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.91667
+      ],
+      "glyph": 48,
+      "glyphName": "M",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.917,
+      "fontHeaderBoundsXYWHEm": [
+        0.029,
+        0.0,
+        0.858,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.029,
+        0.0,
+        0.858,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Μ",
+        "replacement": "M",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 484
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ν",
+      "text": "N",
+      "scalar": 78,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 49,
+      "glyphName": "N",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Ν",
+        "replacement": "N",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 485
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ο",
+      "text": "O",
+      "scalar": 79,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 50,
+      "glyphName": "O",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "sourceDefinition": {
+        "name": "Ο",
+        "replacement": "O",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 486
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Ρ",
+      "text": "P",
+      "scalar": 80,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.68056
+      ],
+      "glyph": 51,
+      "glyphName": "P",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.681,
+      "fontHeaderBoundsXYWHEm": [
+        0.027,
+        0.0,
+        0.597,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.027,
+        0.0,
+        0.597,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Ρ",
+        "replacement": "P",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 487
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Τ",
+      "text": "T",
+      "scalar": 84,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 55,
+      "glyphName": "T",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.036,
+        0.0,
+        0.649,
+        0.677
+      ],
+      "outlineInkXYWHEm": [
+        0.036,
+        0.0,
+        0.649,
+        0.677
+      ],
+      "sourceDefinition": {
+        "name": "Τ",
+        "replacement": "T",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 488
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "Χ",
+      "text": "X",
+      "scalar": 88,
+      "group": "G1",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 59,
+      "glyphName": "X",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        0.0,
+        0.703,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        0.0,
+        0.703,
+        0.683
+      ],
+      "sourceDefinition": {
+        "name": "Χ",
+        "replacement": "X",
+        "fontFamily": "main",
+        "group": "textord",
+        "acceptUnicodeChar": false,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 489
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\alpha",
+      "text": "α",
+      "scalar": 945,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.0037,
+        0.02778,
+        0.6397
+      ],
+      "glyph": 78,
+      "glyphName": "alpha",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.64,
+      "fontHeaderBoundsXYWHEm": [
+        0.034,
+        -0.011,
+        0.569,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.034,
+        -0.011,
+        0.569,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\alpha",
+        "replacement": "α",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 496
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "α",
+      "text": "α",
+      "scalar": 945,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.0037,
+        0.02778,
+        0.6397
+      ],
+      "glyph": 78,
+      "glyphName": "alpha",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.64,
+      "fontHeaderBoundsXYWHEm": [
+        0.034,
+        -0.011,
+        0.569,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.034,
+        -0.011,
+        0.569,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\alpha",
+        "replacement": "α",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 496
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\beta",
+      "text": "β",
+      "scalar": 946,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.05278,
+        0.08334,
+        0.56563
+      ],
+      "glyph": 79,
+      "glyphName": "beta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.566,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.194,
+        0.55,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.194,
+        0.55,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\beta",
+        "replacement": "β",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 497
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "β",
+      "text": "β",
+      "scalar": 946,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.05278,
+        0.08334,
+        0.56563
+      ],
+      "glyph": 79,
+      "glyphName": "beta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.566,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.194,
+        0.55,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.194,
+        0.55,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\beta",
+        "replacement": "β",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 497
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\gamma",
+      "text": "γ",
+      "scalar": 947,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0.05556,
+        0,
+        0.51773
+      ],
+      "glyph": 80,
+      "glyphName": "gamma",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.518,
+      "fontHeaderBoundsXYWHEm": [
+        0.011,
+        -0.216,
+        0.532,
+        0.657
+      ],
+      "outlineInkXYWHEm": [
+        0.011,
+        -0.216,
+        0.532,
+        0.657
+      ],
+      "sourceDefinition": {
+        "name": "\\gamma",
+        "replacement": "γ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 498
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "γ",
+      "text": "γ",
+      "scalar": 947,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0.05556,
+        0,
+        0.51773
+      ],
+      "glyph": 80,
+      "glyphName": "gamma",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.518,
+      "fontHeaderBoundsXYWHEm": [
+        0.011,
+        -0.216,
+        0.532,
+        0.657
+      ],
+      "outlineInkXYWHEm": [
+        0.011,
+        -0.216,
+        0.532,
+        0.657
+      ],
+      "sourceDefinition": {
+        "name": "\\gamma",
+        "replacement": "γ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 498
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\delta",
+      "text": "δ",
+      "scalar": 948,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0.03785,
+        0.05556,
+        0.44444
+      ],
+      "glyph": 81,
+      "glyphName": "delta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.444,
+      "fontHeaderBoundsXYWHEm": [
+        0.036,
+        -0.01,
+        0.415,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.036,
+        -0.01,
+        0.415,
+        0.727
+      ],
+      "sourceDefinition": {
+        "name": "\\delta",
+        "replacement": "δ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 499
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "δ",
+      "text": "δ",
+      "scalar": 948,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0.03785,
+        0.05556,
+        0.44444
+      ],
+      "glyph": 81,
+      "glyphName": "delta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.444,
+      "fontHeaderBoundsXYWHEm": [
+        0.036,
+        -0.01,
+        0.415,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.036,
+        -0.01,
+        0.415,
+        0.727
+      ],
+      "sourceDefinition": {
+        "name": "\\delta",
+        "replacement": "δ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 499
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\epsilon",
+      "text": "ϵ",
+      "scalar": 1013,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.4059
+      ],
+      "glyph": 107,
+      "glyphName": "uni03F5",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.406,
+      "fontHeaderBoundsXYWHEm": [
+        0.04,
+        -0.011,
+        0.342,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.04,
+        -0.011,
+        0.342,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\epsilon",
+        "replacement": "ϵ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 500
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϵ",
+      "text": "ϵ",
+      "scalar": 1013,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.4059
+      ],
+      "glyph": 107,
+      "glyphName": "uni03F5",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.406,
+      "fontHeaderBoundsXYWHEm": [
+        0.04,
+        -0.011,
+        0.342,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.04,
+        -0.011,
+        0.342,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\epsilon",
+        "replacement": "ϵ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 500
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\zeta",
+      "text": "ζ",
+      "scalar": 950,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.07378,
+        0.08334,
+        0.4375
+      ],
+      "glyph": 83,
+      "glyphName": "zeta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.438,
+      "fontHeaderBoundsXYWHEm": [
+        0.044,
+        -0.204,
+        0.427,
+        0.908
+      ],
+      "outlineInkXYWHEm": [
+        0.044,
+        -0.204,
+        0.427,
+        0.908
+      ],
+      "sourceDefinition": {
+        "name": "\\zeta",
+        "replacement": "ζ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 501
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ζ",
+      "text": "ζ",
+      "scalar": 950,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.07378,
+        0.08334,
+        0.4375
+      ],
+      "glyph": 83,
+      "glyphName": "zeta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.438,
+      "fontHeaderBoundsXYWHEm": [
+        0.044,
+        -0.204,
+        0.427,
+        0.908
+      ],
+      "outlineInkXYWHEm": [
+        0.044,
+        -0.204,
+        0.427,
+        0.908
+      ],
+      "sourceDefinition": {
+        "name": "\\zeta",
+        "replacement": "ζ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 501
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\eta",
+      "text": "η",
+      "scalar": 951,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0.03588,
+        0.05556,
+        0.49653
+      ],
+      "glyph": 84,
+      "glyphName": "eta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.497,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.216,
+        0.482,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.216,
+        0.482,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\eta",
+        "replacement": "η",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 502
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "η",
+      "text": "η",
+      "scalar": 951,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0.03588,
+        0.05556,
+        0.49653
+      ],
+      "glyph": 84,
+      "glyphName": "eta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.497,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.216,
+        0.482,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.216,
+        0.482,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\eta",
+        "replacement": "η",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 502
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\theta",
+      "text": "θ",
+      "scalar": 952,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0.02778,
+        0.08334,
+        0.46944
+      ],
+      "glyph": 85,
+      "glyphName": "theta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.469,
+      "fontHeaderBoundsXYWHEm": [
+        0.035,
+        -0.01,
+        0.427,
+        0.715
+      ],
+      "outlineInkXYWHEm": [
+        0.035,
+        -0.01,
+        0.427,
+        0.715
+      ],
+      "sourceDefinition": {
+        "name": "\\theta",
+        "replacement": "θ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 503
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "θ",
+      "text": "θ",
+      "scalar": 952,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0.02778,
+        0.08334,
+        0.46944
+      ],
+      "glyph": 85,
+      "glyphName": "theta",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.469,
+      "fontHeaderBoundsXYWHEm": [
+        0.035,
+        -0.01,
+        0.427,
+        0.715
+      ],
+      "outlineInkXYWHEm": [
+        0.035,
+        -0.01,
+        0.427,
+        0.715
+      ],
+      "sourceDefinition": {
+        "name": "\\theta",
+        "replacement": "θ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 503
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\iota",
+      "text": "ι",
+      "scalar": 953,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.35394
+      ],
+      "glyph": 86,
+      "glyphName": "iota",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.354,
+      "fontHeaderBoundsXYWHEm": [
+        0.048,
+        -0.01,
+        0.284,
+        0.452
+      ],
+      "outlineInkXYWHEm": [
+        0.048,
+        -0.01,
+        0.284,
+        0.452
+      ],
+      "sourceDefinition": {
+        "name": "\\iota",
+        "replacement": "ι",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 504
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ι",
+      "text": "ι",
+      "scalar": 953,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.35394
+      ],
+      "glyph": 86,
+      "glyphName": "iota",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.354,
+      "fontHeaderBoundsXYWHEm": [
+        0.048,
+        -0.01,
+        0.284,
+        0.452
+      ],
+      "outlineInkXYWHEm": [
+        0.048,
+        -0.01,
+        0.284,
+        0.452
+      ],
+      "sourceDefinition": {
+        "name": "\\iota",
+        "replacement": "ι",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 504
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\kappa",
+      "text": "κ",
+      "scalar": 954,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0,
+        0.57616
+      ],
+      "glyph": 87,
+      "glyphName": "kappa",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.576,
+      "fontHeaderBoundsXYWHEm": [
+        0.049,
+        -0.011,
+        0.505,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.049,
+        -0.011,
+        0.505,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\kappa",
+        "replacement": "κ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 505
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "κ",
+      "text": "κ",
+      "scalar": 954,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0,
+        0.57616
+      ],
+      "glyph": 87,
+      "glyphName": "kappa",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.576,
+      "fontHeaderBoundsXYWHEm": [
+        0.049,
+        -0.011,
+        0.505,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.049,
+        -0.011,
+        0.505,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\kappa",
+        "replacement": "κ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 505
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\lambda",
+      "text": "λ",
+      "scalar": 955,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0,
+        0,
+        0.58334
+      ],
+      "glyph": 88,
+      "glyphName": "lambda",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.583,
+      "fontHeaderBoundsXYWHEm": [
+        0.047,
+        -0.012,
+        0.513,
+        0.706
+      ],
+      "outlineInkXYWHEm": [
+        0.047,
+        -0.012,
+        0.5085555555555555,
+        0.706
+      ],
+      "sourceDefinition": {
+        "name": "\\lambda",
+        "replacement": "λ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 506
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "λ",
+      "text": "λ",
+      "scalar": 955,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0,
+        0,
+        0.58334
+      ],
+      "glyph": 88,
+      "glyphName": "lambda",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.583,
+      "fontHeaderBoundsXYWHEm": [
+        0.047,
+        -0.012,
+        0.513,
+        0.706
+      ],
+      "outlineInkXYWHEm": [
+        0.047,
+        -0.012,
+        0.5085555555555555,
+        0.706
+      ],
+      "sourceDefinition": {
+        "name": "\\lambda",
+        "replacement": "λ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 506
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\mu",
+      "text": "μ",
+      "scalar": 956,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.02778,
+        0.60255
+      ],
+      "glyph": 89,
+      "glyphName": "uni03BC",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.603,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.216,
+        0.557,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.216,
+        0.557,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\mu",
+        "replacement": "μ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 507
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "μ",
+      "text": "μ",
+      "scalar": 956,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.02778,
+        0.60255
+      ],
+      "glyph": 89,
+      "glyphName": "uni03BC",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.603,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.216,
+        0.557,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.216,
+        0.557,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\mu",
+        "replacement": "μ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 507
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\nu",
+      "text": "ν",
+      "scalar": 957,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.06366,
+        0.02778,
+        0.49398
+      ],
+      "glyph": 90,
+      "glyphName": "nu",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.494,
+      "fontHeaderBoundsXYWHEm": [
+        0.045,
+        -0.002,
+        0.485,
+        0.444
+      ],
+      "outlineInkXYWHEm": [
+        0.045,
+        -0.002,
+        0.485,
+        0.444
+      ],
+      "sourceDefinition": {
+        "name": "\\nu",
+        "replacement": "ν",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 508
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ν",
+      "text": "ν",
+      "scalar": 957,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.06366,
+        0.02778,
+        0.49398
+      ],
+      "glyph": 90,
+      "glyphName": "nu",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.494,
+      "fontHeaderBoundsXYWHEm": [
+        0.045,
+        -0.002,
+        0.485,
+        0.444
+      ],
+      "outlineInkXYWHEm": [
+        0.045,
+        -0.002,
+        0.485,
+        0.444
+      ],
+      "sourceDefinition": {
+        "name": "\\nu",
+        "replacement": "ν",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 508
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\xi",
+      "text": "ξ",
+      "scalar": 958,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.04601,
+        0.11111,
+        0.4375
+      ],
+      "glyph": 91,
+      "glyphName": "xi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.438,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.205,
+        0.422,
+        0.909
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.205,
+        0.422,
+        0.909
+      ],
+      "sourceDefinition": {
+        "name": "\\xi",
+        "replacement": "ξ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 509
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ξ",
+      "text": "ξ",
+      "scalar": 958,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.04601,
+        0.11111,
+        0.4375
+      ],
+      "glyph": 91,
+      "glyphName": "xi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.438,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.205,
+        0.422,
+        0.909
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.205,
+        0.422,
+        0.909
+      ],
+      "sourceDefinition": {
+        "name": "\\xi",
+        "replacement": "ξ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 509
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\omicron",
+      "text": "ο",
+      "scalar": 959,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.48472
+      ],
+      "glyph": 92,
+      "glyphName": "omicron",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.485,
+      "fontHeaderBoundsXYWHEm": [
+        0.034,
+        -0.011,
+        0.442,
+        0.452
+      ],
+      "outlineInkXYWHEm": [
+        0.034,
+        -0.011,
+        0.442,
+        0.452
+      ],
+      "sourceDefinition": {
+        "name": "\\omicron",
+        "replacement": "ο",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 510
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ο",
+      "text": "ο",
+      "scalar": 959,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.05556,
+        0.48472
+      ],
+      "glyph": 92,
+      "glyphName": "omicron",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.485,
+      "fontHeaderBoundsXYWHEm": [
+        0.034,
+        -0.011,
+        0.442,
+        0.452
+      ],
+      "outlineInkXYWHEm": [
+        0.034,
+        -0.011,
+        0.442,
+        0.452
+      ],
+      "sourceDefinition": {
+        "name": "\\omicron",
+        "replacement": "ο",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 510
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\pi",
+      "text": "π",
+      "scalar": 960,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.57003
+      ],
+      "glyph": 93,
+      "glyphName": "pi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.57,
+      "fontHeaderBoundsXYWHEm": [
+        0.018,
+        -0.011,
+        0.555,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.01891666666666667,
+        -0.011,
+        0.5540833333333334,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\pi",
+        "replacement": "π",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 511
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "π",
+      "text": "π",
+      "scalar": 960,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.57003
+      ],
+      "glyph": 93,
+      "glyphName": "pi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.57,
+      "fontHeaderBoundsXYWHEm": [
+        0.018,
+        -0.011,
+        0.555,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.01891666666666667,
+        -0.011,
+        0.5540833333333334,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\pi",
+        "replacement": "π",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 511
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\rho",
+      "text": "ρ",
+      "scalar": 961,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.51702
+      ],
+      "glyph": 94,
+      "glyphName": "rho",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.517,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.216,
+        0.487,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.216,
+        0.487,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\rho",
+        "replacement": "ρ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 512
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ρ",
+      "text": "ρ",
+      "scalar": 961,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.51702
+      ],
+      "glyph": 94,
+      "glyphName": "rho",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.517,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        -0.216,
+        0.487,
+        0.658
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        -0.216,
+        0.487,
+        0.658
+      ],
+      "sourceDefinition": {
+        "name": "\\rho",
+        "replacement": "ρ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 512
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\sigma",
+      "text": "σ",
+      "scalar": 963,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.57141
+      ],
+      "glyph": 96,
+      "glyphName": "sigma",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.571,
+      "fontHeaderBoundsXYWHEm": [
+        0.031,
+        -0.011,
+        0.541,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.031,
+        -0.011,
+        0.541,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\sigma",
+        "replacement": "σ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 513
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "σ",
+      "text": "σ",
+      "scalar": 963,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.57141
+      ],
+      "glyph": 96,
+      "glyphName": "sigma",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.571,
+      "fontHeaderBoundsXYWHEm": [
+        0.031,
+        -0.011,
+        0.541,
+        0.442
+      ],
+      "outlineInkXYWHEm": [
+        0.031,
+        -0.011,
+        0.541,
+        0.442
+      ],
+      "sourceDefinition": {
+        "name": "\\sigma",
+        "replacement": "σ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 513
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\tau",
+      "text": "τ",
+      "scalar": 964,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.1132,
+        0.02778,
+        0.43715
+      ],
+      "glyph": 97,
+      "glyphName": "tau",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.437,
+      "fontHeaderBoundsXYWHEm": [
+        0.016,
+        -0.013,
+        0.501,
+        0.444
+      ],
+      "outlineInkXYWHEm": [
+        0.017941176470588235,
+        -0.013,
+        0.4990588235294118,
+        0.444
+      ],
+      "sourceDefinition": {
+        "name": "\\tau",
+        "replacement": "τ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 514
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "τ",
+      "text": "τ",
+      "scalar": 964,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.1132,
+        0.02778,
+        0.43715
+      ],
+      "glyph": 97,
+      "glyphName": "tau",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.437,
+      "fontHeaderBoundsXYWHEm": [
+        0.016,
+        -0.013,
+        0.501,
+        0.444
+      ],
+      "outlineInkXYWHEm": [
+        0.017941176470588235,
+        -0.013,
+        0.4990588235294118,
+        0.444
+      ],
+      "sourceDefinition": {
+        "name": "\\tau",
+        "replacement": "τ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 514
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\upsilon",
+      "text": "υ",
+      "scalar": 965,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0.02778,
+        0.54028
+      ],
+      "glyph": 98,
+      "glyphName": "upsilon",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.54,
+      "fontHeaderBoundsXYWHEm": [
+        0.019,
+        -0.01,
+        0.504,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.022076923076923077,
+        -0.01,
+        0.5009230769230769,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\upsilon",
+        "replacement": "υ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 515
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "υ",
+      "text": "υ",
+      "scalar": 965,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0.02778,
+        0.54028
+      ],
+      "glyph": 98,
+      "glyphName": "upsilon",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.54,
+      "fontHeaderBoundsXYWHEm": [
+        0.019,
+        -0.01,
+        0.504,
+        0.453
+      ],
+      "outlineInkXYWHEm": [
+        0.022076923076923077,
+        -0.01,
+        0.5009230769230769,
+        0.453
+      ],
+      "sourceDefinition": {
+        "name": "\\upsilon",
+        "replacement": "υ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 515
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\phi",
+      "text": "ϕ",
+      "scalar": 981,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0,
+        0.08334,
+        0.59583
+      ],
+      "glyph": 104,
+      "glyphName": "phi1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.596,
+      "fontHeaderBoundsXYWHEm": [
+        0.043,
+        -0.205,
+        0.536,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.043,
+        -0.205,
+        0.536,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\phi",
+        "replacement": "ϕ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 516
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϕ",
+      "text": "ϕ",
+      "scalar": 981,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0,
+        0.08334,
+        0.59583
+      ],
+      "glyph": 104,
+      "glyphName": "phi1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.596,
+      "fontHeaderBoundsXYWHEm": [
+        0.043,
+        -0.205,
+        0.536,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.043,
+        -0.205,
+        0.536,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\phi",
+        "replacement": "ϕ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 516
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\chi",
+      "text": "χ",
+      "scalar": 967,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.05556,
+        0.62569
+      ],
+      "glyph": 100,
+      "glyphName": "chi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.626,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        -0.204,
+        0.575,
+        0.646
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        -0.204,
+        0.575,
+        0.646
+      ],
+      "sourceDefinition": {
+        "name": "\\chi",
+        "replacement": "χ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 517
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "χ",
+      "text": "χ",
+      "scalar": 967,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.05556,
+        0.62569
+      ],
+      "glyph": 100,
+      "glyphName": "chi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.626,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        -0.204,
+        0.575,
+        0.646
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        -0.204,
+        0.575,
+        0.646
+      ],
+      "sourceDefinition": {
+        "name": "\\chi",
+        "replacement": "χ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 517
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\psi",
+      "text": "ψ",
+      "scalar": 968,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.03588,
+        0.11111,
+        0.65139
+      ],
+      "glyph": 101,
+      "glyphName": "psi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.651,
+      "fontHeaderBoundsXYWHEm": [
+        0.019,
+        -0.205,
+        0.615,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.022076923076923077,
+        -0.205,
+        0.6119230769230769,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\psi",
+        "replacement": "ψ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 518
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ψ",
+      "text": "ψ",
+      "scalar": 968,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.69444,
+        0.03588,
+        0.11111,
+        0.65139
+      ],
+      "glyph": 101,
+      "glyphName": "psi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.651,
+      "fontHeaderBoundsXYWHEm": [
+        0.019,
+        -0.205,
+        0.615,
+        0.899
+      ],
+      "outlineInkXYWHEm": [
+        0.022076923076923077,
+        -0.205,
+        0.6119230769230769,
+        0.899
+      ],
+      "sourceDefinition": {
+        "name": "\\psi",
+        "replacement": "ψ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 518
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\omega",
+      "text": "ω",
+      "scalar": 969,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.62245
+      ],
+      "glyph": 102,
+      "glyphName": "omega",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.622,
+      "fontHeaderBoundsXYWHEm": [
+        0.015,
+        -0.011,
+        0.589,
+        0.454
+      ],
+      "outlineInkXYWHEm": [
+        0.015,
+        -0.011,
+        0.589,
+        0.454
+      ],
+      "sourceDefinition": {
+        "name": "\\omega",
+        "replacement": "ω",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 519
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ω",
+      "text": "ω",
+      "scalar": 969,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.03588,
+        0,
+        0.62245
+      ],
+      "glyph": 102,
+      "glyphName": "omega",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.622,
+      "fontHeaderBoundsXYWHEm": [
+        0.015,
+        -0.011,
+        0.589,
+        0.454
+      ],
+      "outlineInkXYWHEm": [
+        0.015,
+        -0.011,
+        0.589,
+        0.454
+      ],
+      "sourceDefinition": {
+        "name": "\\omega",
+        "replacement": "ω",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 519
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varepsilon",
+      "text": "ε",
+      "scalar": 949,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.08334,
+        0.46632
+      ],
+      "glyph": 82,
+      "glyphName": "epsilon",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.466,
+      "fontHeaderBoundsXYWHEm": [
+        0.027,
+        -0.022,
+        0.401,
+        0.474
+      ],
+      "outlineInkXYWHEm": [
+        0.027,
+        -0.022,
+        0.401,
+        0.474
+      ],
+      "sourceDefinition": {
+        "name": "\\varepsilon",
+        "replacement": "ε",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 520
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ε",
+      "text": "ε",
+      "scalar": 949,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0,
+        0.08334,
+        0.46632
+      ],
+      "glyph": 82,
+      "glyphName": "epsilon",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.466,
+      "fontHeaderBoundsXYWHEm": [
+        0.027,
+        -0.022,
+        0.401,
+        0.474
+      ],
+      "outlineInkXYWHEm": [
+        0.027,
+        -0.022,
+        0.401,
+        0.474
+      ],
+      "sourceDefinition": {
+        "name": "\\varepsilon",
+        "replacement": "ε",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 520
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\vartheta",
+      "text": "ϑ",
+      "scalar": 977,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0,
+        0.08334,
+        0.59144
+      ],
+      "glyph": 103,
+      "glyphName": "theta1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.591,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.011,
+        0.544,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.011,
+        0.542,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\vartheta",
+        "replacement": "ϑ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 521
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϑ",
+      "text": "ϑ",
+      "scalar": 977,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0,
+        0.08334,
+        0.59144
+      ],
+      "glyph": 103,
+      "glyphName": "theta1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.591,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.011,
+        0.544,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.011,
+        0.542,
+        0.716
+      ],
+      "sourceDefinition": {
+        "name": "\\vartheta",
+        "replacement": "ϑ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 521
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varpi",
+      "text": "ϖ",
+      "scalar": 982,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.02778,
+        0,
+        0.82813
+      ],
+      "glyph": 105,
+      "glyphName": "omega1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.828,
+      "fontHeaderBoundsXYWHEm": [
+        0.018,
+        -0.01,
+        0.805,
+        0.441
+      ],
+      "outlineInkXYWHEm": [
+        0.01891666666666667,
+        -0.01,
+        0.8040833333333334,
+        0.441
+      ],
+      "sourceDefinition": {
+        "name": "\\varpi",
+        "replacement": "ϖ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 522
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϖ",
+      "text": "ϖ",
+      "scalar": 982,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.43056,
+        0.02778,
+        0,
+        0.82813
+      ],
+      "glyph": 105,
+      "glyphName": "omega1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.828,
+      "fontHeaderBoundsXYWHEm": [
+        0.018,
+        -0.01,
+        0.805,
+        0.441
+      ],
+      "outlineInkXYWHEm": [
+        0.01891666666666667,
+        -0.01,
+        0.8040833333333334,
+        0.441
+      ],
+      "sourceDefinition": {
+        "name": "\\varpi",
+        "replacement": "ϖ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 522
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varrho",
+      "text": "ϱ",
+      "scalar": 1009,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.51702
+      ],
+      "glyph": 106,
+      "glyphName": "uni03F1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.517,
+      "fontHeaderBoundsXYWHEm": [
+        0.067,
+        -0.194,
+        0.443,
+        0.636
+      ],
+      "outlineInkXYWHEm": [
+        0.067,
+        -0.194,
+        0.443,
+        0.636
+      ],
+      "sourceDefinition": {
+        "name": "\\varrho",
+        "replacement": "ϱ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 523
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ϱ",
+      "text": "ϱ",
+      "scalar": 1009,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.51702
+      ],
+      "glyph": 106,
+      "glyphName": "uni03F1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.517,
+      "fontHeaderBoundsXYWHEm": [
+        0.067,
+        -0.194,
+        0.443,
+        0.636
+      ],
+      "outlineInkXYWHEm": [
+        0.067,
+        -0.194,
+        0.443,
+        0.636
+      ],
+      "sourceDefinition": {
+        "name": "\\varrho",
+        "replacement": "ϱ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 523
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varsigma",
+      "text": "ς",
+      "scalar": 962,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.09722,
+        0.43056,
+        0.07986,
+        0.08334,
+        0.36285
+      ],
+      "glyph": 95,
+      "glyphName": "sigma1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.363,
+      "fontHeaderBoundsXYWHEm": [
+        0.031,
+        -0.107,
+        0.374,
+        0.549
+      ],
+      "outlineInkXYWHEm": [
+        0.031,
+        -0.107,
+        0.374,
+        0.549
+      ],
+      "sourceDefinition": {
+        "name": "\\varsigma",
+        "replacement": "ς",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 524
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "ς",
+      "text": "ς",
+      "scalar": 962,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.09722,
+        0.43056,
+        0.07986,
+        0.08334,
+        0.36285
+      ],
+      "glyph": 95,
+      "glyphName": "sigma1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.363,
+      "fontHeaderBoundsXYWHEm": [
+        0.031,
+        -0.107,
+        0.374,
+        0.549
+      ],
+      "outlineInkXYWHEm": [
+        0.031,
+        -0.107,
+        0.374,
+        0.549
+      ],
+      "sourceDefinition": {
+        "name": "\\varsigma",
+        "replacement": "ς",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 524
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varphi",
+      "text": "φ",
+      "scalar": 966,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.65417
+      ],
+      "glyph": 99,
+      "glyphName": "phi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.654,
+      "fontHeaderBoundsXYWHEm": [
+        0.05,
+        -0.218,
+        0.568,
+        0.66
+      ],
+      "outlineInkXYWHEm": [
+        0.05,
+        -0.218,
+        0.568,
+        0.66
+      ],
+      "sourceDefinition": {
+        "name": "\\varphi",
+        "replacement": "φ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 525
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "φ",
+      "text": "φ",
+      "scalar": 966,
+      "group": "G2",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0.19444,
+        0.43056,
+        0,
+        0.08334,
+        0.65417
+      ],
+      "glyph": 99,
+      "glyphName": "phi",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.654,
+      "fontHeaderBoundsXYWHEm": [
+        0.05,
+        -0.218,
+        0.568,
+        0.66
+      ],
+      "outlineInkXYWHEm": [
+        0.05,
+        -0.218,
+        0.568,
+        0.66
+      ],
+      "sourceDefinition": {
+        "name": "\\varphi",
+        "replacement": "φ",
+        "fontFamily": "main",
+        "group": "mathord",
+        "acceptUnicodeChar": true,
+        "path": "src/symbols.ts",
+        "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+        "line": 525
+      },
+      "kind": "symbol-registration"
+    },
+    {
+      "input": "\\varGamma",
+      "text": "Γ",
+      "scalar": 915,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.13305,
+        0,
+        0.62722
+      ],
+      "glyph": 113,
+      "glyphName": "Gamma",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.627,
+      "fontHeaderBoundsXYWHEm": [
+        0.054,
+        0.0,
+        0.651,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.054,
+        0.0,
+        0.651,
+        0.68
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 357,
+        "replacement": "\\mathit{\\Gamma}",
+        "target": {
+          "name": "\\Gamma",
+          "replacement": "Γ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 466
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varDelta",
+      "text": "Δ",
+      "scalar": 916,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.81777
+      ],
+      "glyph": 114,
+      "glyphName": "uni0394",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.818,
+      "fontHeaderBoundsXYWHEm": [
+        0.069,
+        0.0,
+        0.681,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.0702,
+        0.0,
+        0.6798,
+        0.716
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 358,
+        "replacement": "\\mathit{\\Delta}",
+        "target": {
+          "name": "\\Delta",
+          "replacement": "Δ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 467
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varTheta",
+      "text": "Θ",
+      "scalar": 920,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.09403,
+        0,
+        0.76666
+      ],
+      "glyph": 115,
+      "glyphName": "Theta",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.767,
+      "fontHeaderBoundsXYWHEm": [
+        0.149,
+        -0.022,
+        0.639,
+        0.726
+      ],
+      "outlineInkXYWHEm": [
+        0.149,
+        -0.022,
+        0.639,
+        0.726
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 359,
+        "replacement": "\\mathit{\\Theta}",
+        "target": {
+          "name": "\\Theta",
+          "replacement": "Θ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 468
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varLambda",
+      "text": "Λ",
+      "scalar": 923,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.69222
+      ],
+      "glyph": 116,
+      "glyphName": "Lambda",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.692,
+      "fontHeaderBoundsXYWHEm": [
+        0.057,
+        0.0,
+        0.588,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.059222222222222225,
+        0.0,
+        0.5857777777777778,
+        0.716
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 360,
+        "replacement": "\\mathit{\\Lambda}",
+        "target": {
+          "name": "\\Lambda",
+          "replacement": "Λ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 469
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varXi",
+      "text": "Ξ",
+      "scalar": 926,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.15294,
+        0,
+        0.66444
+      ],
+      "glyph": 117,
+      "glyphName": "Xi",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.664,
+      "fontHeaderBoundsXYWHEm": [
+        0.074,
+        0.0,
+        0.68,
+        0.677
+      ],
+      "outlineInkXYWHEm": [
+        0.074,
+        0.0,
+        0.68,
+        0.677
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 361,
+        "replacement": "\\mathit{\\Xi}",
+        "target": {
+          "name": "\\Xi",
+          "replacement": "Ξ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 470
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varPi",
+      "text": "Π",
+      "scalar": 928,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.16389,
+        0,
+        0.74333
+      ],
+      "glyph": 118,
+      "glyphName": "Pi",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.743,
+      "fontHeaderBoundsXYWHEm": [
+        0.054,
+        0.0,
+        0.805,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.054,
+        0.0,
+        0.805,
+        0.68
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 362,
+        "replacement": "\\mathit{\\Pi}",
+        "target": {
+          "name": "\\Pi",
+          "replacement": "Π",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 471
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varSigma",
+      "text": "Σ",
+      "scalar": 931,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.12028,
+        0,
+        0.71555
+      ],
+      "glyph": 119,
+      "glyphName": "Sigma",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.716,
+      "fontHeaderBoundsXYWHEm": [
+        0.077,
+        0.0,
+        0.705,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.07985714285714286,
+        0.0,
+        0.7021428571428571,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 363,
+        "replacement": "\\mathit{\\Sigma}",
+        "target": {
+          "name": "\\Sigma",
+          "replacement": "Σ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 472
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varUpsilon",
+      "text": "Υ",
+      "scalar": 933,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.11111,
+        0,
+        0.76666
+      ],
+      "glyph": 120,
+      "glyphName": "Upsilon",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.767,
+      "fontHeaderBoundsXYWHEm": [
+        0.213,
+        0.0,
+        0.619,
+        0.705
+      ],
+      "outlineInkXYWHEm": [
+        0.21366666666666664,
+        0.0,
+        0.6183333333333334,
+        0.705
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 364,
+        "replacement": "\\mathit{\\Upsilon}",
+        "target": {
+          "name": "\\Upsilon",
+          "replacement": "Υ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 473
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varPhi",
+      "text": "Φ",
+      "scalar": 934,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.05986,
+        0,
+        0.71555
+      ],
+      "glyph": 121,
+      "glyphName": "Phi",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.716,
+      "fontHeaderBoundsXYWHEm": [
+        0.159,
+        0.0,
+        0.569,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.159,
+        0.0,
+        0.569,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 365,
+        "replacement": "\\mathit{\\Phi}",
+        "target": {
+          "name": "\\Phi",
+          "replacement": "Φ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 474
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varPsi",
+      "text": "Ψ",
+      "scalar": 936,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.11111,
+        0,
+        0.76666
+      ],
+      "glyph": 122,
+      "glyphName": "Psi",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.767,
+      "fontHeaderBoundsXYWHEm": [
+        0.204,
+        0.0,
+        0.62,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.2078095238095238,
+        0.0,
+        0.6150793650793651,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 366,
+        "replacement": "\\mathit{\\Psi}",
+        "target": {
+          "name": "\\Psi",
+          "replacement": "Ψ",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 475
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\varOmega",
+      "text": "Ω",
+      "scalar": 937,
+      "group": "G4",
+      "face": "Main-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.68333,
+        0.10257,
+        0,
+        0.71555
+      ],
+      "glyph": 123,
+      "glyphName": "uni03A9",
+      "fontSHA256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "hmtxAdvanceEm": 0.716,
+      "fontHeaderBoundsXYWHEm": [
+        0.1,
+        0.0,
+        0.659,
+        0.705
+      ],
+      "outlineInkXYWHEm": [
+        0.1,
+        0.0,
+        0.659,
+        0.705
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 367,
+        "replacement": "\\mathit{\\Omega}",
+        "target": {
+          "name": "\\Omega",
+          "replacement": "Ω",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 476
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Alpha",
+      "text": "A",
+      "scalar": 65,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 36,
+      "glyphName": "A",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.032,
+        0.0,
+        0.685,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.032,
+        0.0,
+        0.685,
+        0.716
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 856,
+        "replacement": "\\mathrm{A}",
+        "target": {
+          "name": "Α",
+          "replacement": "A",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 477
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Beta",
+      "text": "B",
+      "scalar": 66,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.70834
+      ],
+      "glyph": 37,
+      "glyphName": "B",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.708,
+      "fontHeaderBoundsXYWHEm": [
+        0.028,
+        0.0,
+        0.623,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.028,
+        0.0,
+        0.623,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 857,
+        "replacement": "\\mathrm{B}",
+        "target": {
+          "name": "Β",
+          "replacement": "B",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 478
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Chi",
+      "text": "X",
+      "scalar": 88,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 59,
+      "glyphName": "X",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.023,
+        0.0,
+        0.703,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.023,
+        0.0,
+        0.703,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 859,
+        "replacement": "\\mathrm{X}",
+        "target": {
+          "name": "Χ",
+          "replacement": "X",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 489
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Epsilon",
+      "text": "E",
+      "scalar": 69,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.68056
+      ],
+      "glyph": 40,
+      "glyphName": "E",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.681,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.627,
+        0.68
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.627,
+        0.68
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 866,
+        "replacement": "\\mathrm{E}",
+        "target": {
+          "name": "Ε",
+          "replacement": "E",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 479
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Eta",
+      "text": "H",
+      "scalar": 72,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 43,
+      "glyphName": "H",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 867,
+        "replacement": "\\mathrm{H}",
+        "target": {
+          "name": "Η",
+          "replacement": "H",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 481
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Iota",
+      "text": "I",
+      "scalar": 73,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.36111
+      ],
+      "glyph": 44,
+      "glyphName": "I",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.361,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        0.0,
+        0.318,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        0.0,
+        0.318,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 875,
+        "replacement": "\\mathrm{I}",
+        "target": {
+          "name": "Ι",
+          "replacement": "I",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 482
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Kappa",
+      "text": "K",
+      "scalar": 75,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 46,
+      "glyphName": "K",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.711,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.711,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 877,
+        "replacement": "\\mathrm{K}",
+        "target": {
+          "name": "Κ",
+          "replacement": "K",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 483
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Mu",
+      "text": "M",
+      "scalar": 77,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.91667
+      ],
+      "glyph": 48,
+      "glyphName": "M",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.917,
+      "fontHeaderBoundsXYWHEm": [
+        0.029,
+        0.0,
+        0.858,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.029,
+        0.0,
+        0.858,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 884,
+        "replacement": "\\mathrm{M}",
+        "target": {
+          "name": "Μ",
+          "replacement": "M",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 484
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Nu",
+      "text": "N",
+      "scalar": 78,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.75
+      ],
+      "glyph": 49,
+      "glyphName": "N",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.75,
+      "fontHeaderBoundsXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.025,
+        0.0,
+        0.699,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 886,
+        "replacement": "\\mathrm{N}",
+        "target": {
+          "name": "Ν",
+          "replacement": "N",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 485
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Omicron",
+      "text": "O",
+      "scalar": 79,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.77778
+      ],
+      "glyph": 50,
+      "glyphName": "O",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.778,
+      "fontHeaderBoundsXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "outlineInkXYWHEm": [
+        0.056,
+        -0.022,
+        0.666,
+        0.727
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 887,
+        "replacement": "\\mathrm{O}",
+        "target": {
+          "name": "Ο",
+          "replacement": "O",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 486
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Rho",
+      "text": "P",
+      "scalar": 80,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.68056
+      ],
+      "glyph": 51,
+      "glyphName": "P",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.681,
+      "fontHeaderBoundsXYWHEm": [
+        0.027,
+        0.0,
+        0.597,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.027,
+        0.0,
+        0.597,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 895,
+        "replacement": "\\mathrm{P}",
+        "target": {
+          "name": "Ρ",
+          "replacement": "P",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 487
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Tau",
+      "text": "T",
+      "scalar": 84,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.72222
+      ],
+      "glyph": 55,
+      "glyphName": "T",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.722,
+      "fontHeaderBoundsXYWHEm": [
+        0.036,
+        0.0,
+        0.649,
+        0.677
+      ],
+      "outlineInkXYWHEm": [
+        0.036,
+        0.0,
+        0.649,
+        0.677
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 902,
+        "replacement": "\\mathrm{T}",
+        "target": {
+          "name": "Τ",
+          "replacement": "T",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 488
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\Zeta",
+      "text": "Z",
+      "scalar": 90,
+      "group": "G5",
+      "face": "Main-Regular",
+      "variant": "normal",
+      "tuple": [
+        0,
+        0.68333,
+        0,
+        0,
+        0.61111
+      ],
+      "glyph": 61,
+      "glyphName": "Z",
+      "fontSHA256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "hmtxAdvanceEm": 0.611,
+      "fontHeaderBoundsXYWHEm": [
+        0.055,
+        0.0,
+        0.505,
+        0.683
+      ],
+      "outlineInkXYWHEm": [
+        0.055,
+        0.0,
+        0.505,
+        0.683
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 906,
+        "replacement": "\\mathrm{Z}",
+        "target": {
+          "name": "Ζ",
+          "replacement": "Z",
+          "fontFamily": "main",
+          "group": "textord",
+          "acceptUnicodeChar": false,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 480
+        }
+      },
+      "kind": "fixed-macro-alias"
+    },
+    {
+      "input": "\\thetasym",
+      "text": "ϑ",
+      "scalar": 977,
+      "group": "G6",
+      "face": "Math-Italic",
+      "variant": "italic",
+      "tuple": [
+        0,
+        0.69444,
+        0,
+        0.08334,
+        0.59144
+      ],
+      "glyph": 103,
+      "glyphName": "theta1",
+      "fontSHA256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "hmtxAdvanceEm": 0.591,
+      "fontHeaderBoundsXYWHEm": [
+        0.021,
+        -0.011,
+        0.544,
+        0.716
+      ],
+      "outlineInkXYWHEm": [
+        0.021,
+        -0.011,
+        0.542,
+        0.716
+      ],
+      "sourceDefinition": {
+        "path": "src/macros.ts",
+        "gitBlob": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f",
+        "line": 903,
+        "replacement": "\\vartheta",
+        "target": {
+          "name": "\\vartheta",
+          "replacement": "ϑ",
+          "fontFamily": "main",
+          "group": "mathord",
+          "acceptUnicodeChar": true,
+          "path": "src/symbols.ts",
+          "gitBlob": "d6a02c26778cbe9169fbe6bbf65af49dbf9a4add",
+          "line": 521
+        }
+      },
+      "kind": "fixed-macro-alias"
+    }
+  ],
+  "atomExtents": [
+    {
+      "input": "\\digamma",
+      "displayMode": true,
+      "heightEm": 0.58167,
+      "depthEm": 0.08167
+    },
+    {
+      "input": "\\digamma",
+      "displayMode": false,
+      "heightEm": 0.58167,
+      "depthEm": 0.08167
+    },
+    {
+      "input": "ϝ",
+      "displayMode": true,
+      "heightEm": 0.58167,
+      "depthEm": 0.08167
+    },
+    {
+      "input": "ϝ",
+      "displayMode": false,
+      "heightEm": 0.58167,
+      "depthEm": 0.08167
+    },
+    {
+      "input": "\\varkappa",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varkappa",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Gamma",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Gamma",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Γ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Γ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Delta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Delta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Δ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Δ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Theta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Theta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Θ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Θ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Lambda",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Lambda",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Λ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Λ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Xi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Xi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ξ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ξ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Pi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Pi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Π",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Π",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Sigma",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Sigma",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Σ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Σ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Upsilon",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Upsilon",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Υ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Υ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Phi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Phi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Φ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Φ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Psi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Psi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ψ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ψ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Omega",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Omega",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ω",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ω",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Α",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Α",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Β",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Β",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ε",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ε",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ζ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ζ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Η",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Η",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ι",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ι",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Κ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Κ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Μ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Μ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ν",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ν",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ο",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ο",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ρ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Ρ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Τ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Τ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Χ",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "Χ",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\alpha",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\alpha",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "α",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "α",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\beta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\beta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "β",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "β",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\gamma",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\gamma",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "γ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "γ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\delta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\delta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "δ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "δ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\epsilon",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\epsilon",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ϵ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ϵ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\zeta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\zeta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ζ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ζ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\eta",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\eta",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "η",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "η",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\theta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\theta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "θ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "θ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\iota",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\iota",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ι",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ι",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\kappa",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\kappa",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "κ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "κ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\lambda",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\lambda",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "λ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "λ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\mu",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\mu",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "μ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "μ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\nu",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\nu",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ν",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ν",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\xi",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\xi",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ξ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ξ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\omicron",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\omicron",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ο",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ο",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\pi",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\pi",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "π",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "π",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\rho",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\rho",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ρ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ρ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\sigma",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\sigma",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "σ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "σ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\tau",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\tau",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "τ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "τ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\upsilon",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\upsilon",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "υ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "υ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\phi",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\phi",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ϕ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ϕ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\chi",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\chi",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "χ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "χ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\psi",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\psi",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ψ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ψ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\omega",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\omega",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ω",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ω",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varepsilon",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varepsilon",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ε",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ε",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\vartheta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\vartheta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "ϑ",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "ϑ",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varpi",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varpi",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ϖ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "ϖ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varrho",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\varrho",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ϱ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "ϱ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\varsigma",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.09722
+    },
+    {
+      "input": "\\varsigma",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.09722
+    },
+    {
+      "input": "ς",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.09722
+    },
+    {
+      "input": "ς",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.09722
+    },
+    {
+      "input": "\\varphi",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\varphi",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "φ",
+      "displayMode": true,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "φ",
+      "displayMode": false,
+      "heightEm": 0.43056,
+      "depthEm": 0.19444
+    },
+    {
+      "input": "\\varGamma",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varGamma",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varDelta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varDelta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varTheta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varTheta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varLambda",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varLambda",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varXi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varXi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varSigma",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varSigma",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varUpsilon",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varUpsilon",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPhi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPhi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPsi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varPsi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varOmega",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\varOmega",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Alpha",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Alpha",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Beta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Beta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Chi",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Chi",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Epsilon",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Epsilon",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Eta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Eta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Iota",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Iota",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Kappa",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Kappa",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Mu",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Mu",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Nu",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Nu",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Omicron",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Omicron",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Rho",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Rho",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Tau",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Tau",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Zeta",
+      "displayMode": true,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\Zeta",
+      "displayMode": false,
+      "heightEm": 0.68333,
+      "depthEm": 0
+    },
+    {
+      "input": "\\thetasym",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    },
+    {
+      "input": "\\thetasym",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0
+    }
+  ],
+  "compositions": [
+    {
+      "id": "paired-primary",
+      "source": "\\Gamma_2^3+\\alpha_2^3+\\beta_2^3+\\varphi_2^3",
+      "displayMode": true,
+      "heightEm": 0.8641079999999999,
+      "depthEm": 0.247
+    },
+    {
+      "id": "paired-primary",
+      "source": "\\Gamma_2^3+\\alpha_2^3+\\beta_2^3+\\varphi_2^3",
+      "displayMode": false,
+      "heightEm": 0.8141079999999999,
+      "depthEm": 0.24810799999999997
+    },
+    {
+      "id": "paired-ams",
+      "source": "\\digamma_2^3+\\varkappa_2^3",
+      "displayMode": true,
+      "heightEm": 0.8641079999999999,
+      "depthEm": 0.247
+    },
+    {
+      "id": "paired-ams",
+      "source": "\\digamma_2^3+\\varkappa_2^3",
+      "displayMode": false,
+      "heightEm": 0.8141079999999999,
+      "depthEm": 0.24810799999999997
+    },
+    {
+      "id": "paired-main-italic",
+      "source": "\\varGamma_2^3+\\varOmega_2^3",
+      "displayMode": true,
+      "heightEm": 0.8641079999999999,
+      "depthEm": 0.247
+    },
+    {
+      "id": "paired-main-italic",
+      "source": "\\varGamma_2^3+\\varOmega_2^3",
+      "displayMode": false,
+      "heightEm": 0.8141079999999999,
+      "depthEm": 0.24810799999999997
+    },
+    {
+      "id": "fraction-all-faces",
+      "source": "\\frac{\\varGamma+\\digamma}{\\alpha+\\Gamma}",
+      "displayMode": true,
+      "heightEm": 1.36033,
+      "depthEm": 0.7693300000000001
+    },
+    {
+      "id": "fraction-all-faces",
+      "source": "\\frac{\\varGamma+\\digamma}{\\alpha+\\Gamma}",
+      "displayMode": false,
+      "heightEm": 0.872331,
+      "depthEm": 0.403331
+    },
+    {
+      "id": "root-primary",
+      "source": "\\sqrt[4]{\\alpha+\\Gamma}",
+      "displayMode": true,
+      "heightEm": 0.933875,
+      "depthEm": 0.10612500000000002
+    },
+    {
+      "id": "root-primary",
+      "source": "\\sqrt[4]{\\alpha+\\Gamma}",
+      "displayMode": false,
+      "heightEm": 0.885,
+      "depthEm": 0.15500000000000003
+    },
+    {
+      "id": "variants",
+      "source": "\\epsilon+\\varepsilon+\\phi+\\varphi+\\vartheta+\\theta",
+      "displayMode": true,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    },
+    {
+      "id": "variants",
+      "source": "\\epsilon+\\varepsilon+\\phi+\\varphi+\\vartheta+\\theta",
+      "displayMode": false,
+      "heightEm": 0.69444,
+      "depthEm": 0.19444
+    }
+  ]
+}

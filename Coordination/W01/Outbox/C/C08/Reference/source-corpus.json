@@ -1,0 +1,3142 @@
+{
+  "kind": "Exact W09 packet source scope plus bounded owned composites; no catalogue or dispatch implementation",
+  "packetSHA256": "6e9aa967b1c9cd714d5bb0aa38a2336254ef519aa0dea7bc4fa33e147e435885",
+  "preflightSHA256": "b95cf534db0af396175ea1da606ae977e1cff5c6eb976302694b5cbb164865b0",
+  "rows": [
+    {
+      "id": "U+1D400",
+      "source": "𝐀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D401",
+      "source": "𝐁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D402",
+      "source": "𝐂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D403",
+      "source": "𝐃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D404",
+      "source": "𝐄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D405",
+      "source": "𝐅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D406",
+      "source": "𝐆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D407",
+      "source": "𝐇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D408",
+      "source": "𝐈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D409",
+      "source": "𝐉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40A",
+      "source": "𝐊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40B",
+      "source": "𝐋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40C",
+      "source": "𝐌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40D",
+      "source": "𝐍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40E",
+      "source": "𝐎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D40F",
+      "source": "𝐏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D410",
+      "source": "𝐐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D411",
+      "source": "𝐑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D412",
+      "source": "𝐒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D413",
+      "source": "𝐓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D414",
+      "source": "𝐔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D415",
+      "source": "𝐕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D416",
+      "source": "𝐖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D417",
+      "source": "𝐗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D418",
+      "source": "𝐘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D419",
+      "source": "𝐙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41A",
+      "source": "𝐚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41B",
+      "source": "𝐛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41C",
+      "source": "𝐜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41D",
+      "source": "𝐝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41E",
+      "source": "𝐞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D41F",
+      "source": "𝐟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D420",
+      "source": "𝐠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D421",
+      "source": "𝐡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D422",
+      "source": "𝐢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D423",
+      "source": "𝐣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D424",
+      "source": "𝐤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D425",
+      "source": "𝐥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D426",
+      "source": "𝐦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D427",
+      "source": "𝐧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D428",
+      "source": "𝐨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D429",
+      "source": "𝐩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42A",
+      "source": "𝐪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42B",
+      "source": "𝐫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42C",
+      "source": "𝐬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42D",
+      "source": "𝐭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42E",
+      "source": "𝐮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D42F",
+      "source": "𝐯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D430",
+      "source": "𝐰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D431",
+      "source": "𝐱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D432",
+      "source": "𝐲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D433",
+      "source": "𝐳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D434",
+      "source": "𝐴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D435",
+      "source": "𝐵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D436",
+      "source": "𝐶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D437",
+      "source": "𝐷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D438",
+      "source": "𝐸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D439",
+      "source": "𝐹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43A",
+      "source": "𝐺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43B",
+      "source": "𝐻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43C",
+      "source": "𝐼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43D",
+      "source": "𝐽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43E",
+      "source": "𝐾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D43F",
+      "source": "𝐿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D440",
+      "source": "𝑀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D441",
+      "source": "𝑁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D442",
+      "source": "𝑂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D443",
+      "source": "𝑃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D444",
+      "source": "𝑄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D445",
+      "source": "𝑅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D446",
+      "source": "𝑆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D447",
+      "source": "𝑇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D448",
+      "source": "𝑈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D449",
+      "source": "𝑉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44A",
+      "source": "𝑊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44B",
+      "source": "𝑋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44C",
+      "source": "𝑌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44D",
+      "source": "𝑍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44E",
+      "source": "𝑎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D44F",
+      "source": "𝑏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D450",
+      "source": "𝑐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D451",
+      "source": "𝑑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D452",
+      "source": "𝑒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D453",
+      "source": "𝑓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D454",
+      "source": "𝑔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D455",
+      "source": "𝑕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D456",
+      "source": "𝑖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D457",
+      "source": "𝑗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D458",
+      "source": "𝑘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D459",
+      "source": "𝑙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45A",
+      "source": "𝑚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45B",
+      "source": "𝑛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45C",
+      "source": "𝑜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45D",
+      "source": "𝑝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45E",
+      "source": "𝑞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D45F",
+      "source": "𝑟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D460",
+      "source": "𝑠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D461",
+      "source": "𝑡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D462",
+      "source": "𝑢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D463",
+      "source": "𝑣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D464",
+      "source": "𝑤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D465",
+      "source": "𝑥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D466",
+      "source": "𝑦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D467",
+      "source": "𝑧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D468",
+      "source": "𝑨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D469",
+      "source": "𝑩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46A",
+      "source": "𝑪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46B",
+      "source": "𝑫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46C",
+      "source": "𝑬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46D",
+      "source": "𝑭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46E",
+      "source": "𝑮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D46F",
+      "source": "𝑯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D470",
+      "source": "𝑰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D471",
+      "source": "𝑱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D472",
+      "source": "𝑲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D473",
+      "source": "𝑳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D474",
+      "source": "𝑴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D475",
+      "source": "𝑵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D476",
+      "source": "𝑶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D477",
+      "source": "𝑷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D478",
+      "source": "𝑸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D479",
+      "source": "𝑹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47A",
+      "source": "𝑺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47B",
+      "source": "𝑻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47C",
+      "source": "𝑼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47D",
+      "source": "𝑽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47E",
+      "source": "𝑾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D47F",
+      "source": "𝑿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D480",
+      "source": "𝒀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D481",
+      "source": "𝒁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D482",
+      "source": "𝒂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D483",
+      "source": "𝒃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D484",
+      "source": "𝒄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D485",
+      "source": "𝒅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D486",
+      "source": "𝒆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D487",
+      "source": "𝒇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D488",
+      "source": "𝒈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D489",
+      "source": "𝒉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48A",
+      "source": "𝒊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48B",
+      "source": "𝒋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48C",
+      "source": "𝒌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48D",
+      "source": "𝒍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48E",
+      "source": "𝒎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D48F",
+      "source": "𝒏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D490",
+      "source": "𝒐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D491",
+      "source": "𝒑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D492",
+      "source": "𝒒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D493",
+      "source": "𝒓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D494",
+      "source": "𝒔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D495",
+      "source": "𝒕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D496",
+      "source": "𝒖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D497",
+      "source": "𝒗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D498",
+      "source": "𝒘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D499",
+      "source": "𝒙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49A",
+      "source": "𝒚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49B",
+      "source": "𝒛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49C",
+      "source": "𝒜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49D",
+      "source": "𝒝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49E",
+      "source": "𝒞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D49F",
+      "source": "𝒟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A0",
+      "source": "𝒠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A1",
+      "source": "𝒡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A2",
+      "source": "𝒢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A3",
+      "source": "𝒣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A4",
+      "source": "𝒤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A5",
+      "source": "𝒥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A6",
+      "source": "𝒦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A7",
+      "source": "𝒧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A8",
+      "source": "𝒨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4A9",
+      "source": "𝒩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AA",
+      "source": "𝒪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AB",
+      "source": "𝒫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AC",
+      "source": "𝒬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AD",
+      "source": "𝒭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AE",
+      "source": "𝒮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4AF",
+      "source": "𝒯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B0",
+      "source": "𝒰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B1",
+      "source": "𝒱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B2",
+      "source": "𝒲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B3",
+      "source": "𝒳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B4",
+      "source": "𝒴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D4B5",
+      "source": "𝒵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D504",
+      "source": "𝔄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D505",
+      "source": "𝔅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D506",
+      "source": "𝔆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D507",
+      "source": "𝔇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D508",
+      "source": "𝔈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D509",
+      "source": "𝔉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50A",
+      "source": "𝔊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50B",
+      "source": "𝔋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50C",
+      "source": "𝔌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50D",
+      "source": "𝔍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50E",
+      "source": "𝔎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D50F",
+      "source": "𝔏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D510",
+      "source": "𝔐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D511",
+      "source": "𝔑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D512",
+      "source": "𝔒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D513",
+      "source": "𝔓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D514",
+      "source": "𝔔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D515",
+      "source": "𝔕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D516",
+      "source": "𝔖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D517",
+      "source": "𝔗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D518",
+      "source": "𝔘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D519",
+      "source": "𝔙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51A",
+      "source": "𝔚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51B",
+      "source": "𝔛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51C",
+      "source": "𝔜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51D",
+      "source": "𝔝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51E",
+      "source": "𝔞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D51F",
+      "source": "𝔟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D520",
+      "source": "𝔠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D521",
+      "source": "𝔡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D522",
+      "source": "𝔢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D523",
+      "source": "𝔣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D524",
+      "source": "𝔤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D525",
+      "source": "𝔥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D526",
+      "source": "𝔦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D527",
+      "source": "𝔧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D528",
+      "source": "𝔨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D529",
+      "source": "𝔩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52A",
+      "source": "𝔪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52B",
+      "source": "𝔫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52C",
+      "source": "𝔬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52D",
+      "source": "𝔭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52E",
+      "source": "𝔮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D52F",
+      "source": "𝔯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D530",
+      "source": "𝔰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D531",
+      "source": "𝔱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D532",
+      "source": "𝔲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D533",
+      "source": "𝔳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D534",
+      "source": "𝔴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D535",
+      "source": "𝔵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D536",
+      "source": "𝔶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D537",
+      "source": "𝔷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D538",
+      "source": "𝔸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D539",
+      "source": "𝔹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53A",
+      "source": "𝔺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53B",
+      "source": "𝔻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53C",
+      "source": "𝔼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53D",
+      "source": "𝔽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53E",
+      "source": "𝔾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D53F",
+      "source": "𝔿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D540",
+      "source": "𝕀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D541",
+      "source": "𝕁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D542",
+      "source": "𝕂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D543",
+      "source": "𝕃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D544",
+      "source": "𝕄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D545",
+      "source": "𝕅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D546",
+      "source": "𝕆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D547",
+      "source": "𝕇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D548",
+      "source": "𝕈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D549",
+      "source": "𝕉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54A",
+      "source": "𝕊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54B",
+      "source": "𝕋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54C",
+      "source": "𝕌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54D",
+      "source": "𝕍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54E",
+      "source": "𝕎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D54F",
+      "source": "𝕏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D550",
+      "source": "𝕐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D551",
+      "source": "𝕑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D55C",
+      "source": "𝕜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D56C",
+      "source": "𝕬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D56D",
+      "source": "𝕭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D56E",
+      "source": "𝕮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D56F",
+      "source": "𝕯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D570",
+      "source": "𝕰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D571",
+      "source": "𝕱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D572",
+      "source": "𝕲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D573",
+      "source": "𝕳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D574",
+      "source": "𝕴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D575",
+      "source": "𝕵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D576",
+      "source": "𝕶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D577",
+      "source": "𝕷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D578",
+      "source": "𝕸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D579",
+      "source": "𝕹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57A",
+      "source": "𝕺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57B",
+      "source": "𝕻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57C",
+      "source": "𝕼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57D",
+      "source": "𝕽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57E",
+      "source": "𝕾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D57F",
+      "source": "𝕿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D580",
+      "source": "𝖀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D581",
+      "source": "𝖁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D582",
+      "source": "𝖂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D583",
+      "source": "𝖃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D584",
+      "source": "𝖄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D585",
+      "source": "𝖅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D586",
+      "source": "𝖆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D587",
+      "source": "𝖇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D588",
+      "source": "𝖈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D589",
+      "source": "𝖉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58A",
+      "source": "𝖊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58B",
+      "source": "𝖋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58C",
+      "source": "𝖌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58D",
+      "source": "𝖍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58E",
+      "source": "𝖎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D58F",
+      "source": "𝖏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D590",
+      "source": "𝖐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D591",
+      "source": "𝖑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D592",
+      "source": "𝖒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D593",
+      "source": "𝖓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D594",
+      "source": "𝖔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D595",
+      "source": "𝖕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D596",
+      "source": "𝖖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D597",
+      "source": "𝖗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D598",
+      "source": "𝖘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D599",
+      "source": "𝖙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59A",
+      "source": "𝖚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59B",
+      "source": "𝖛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59C",
+      "source": "𝖜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59D",
+      "source": "𝖝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59E",
+      "source": "𝖞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D59F",
+      "source": "𝖟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A0",
+      "source": "𝖠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A1",
+      "source": "𝖡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A2",
+      "source": "𝖢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A3",
+      "source": "𝖣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A4",
+      "source": "𝖤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A5",
+      "source": "𝖥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A6",
+      "source": "𝖦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A7",
+      "source": "𝖧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A8",
+      "source": "𝖨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5A9",
+      "source": "𝖩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AA",
+      "source": "𝖪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AB",
+      "source": "𝖫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AC",
+      "source": "𝖬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AD",
+      "source": "𝖭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AE",
+      "source": "𝖮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5AF",
+      "source": "𝖯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B0",
+      "source": "𝖰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B1",
+      "source": "𝖱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B2",
+      "source": "𝖲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B3",
+      "source": "𝖳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B4",
+      "source": "𝖴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B5",
+      "source": "𝖵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B6",
+      "source": "𝖶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B7",
+      "source": "𝖷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B8",
+      "source": "𝖸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5B9",
+      "source": "𝖹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BA",
+      "source": "𝖺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BB",
+      "source": "𝖻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BC",
+      "source": "𝖼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BD",
+      "source": "𝖽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BE",
+      "source": "𝖾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5BF",
+      "source": "𝖿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C0",
+      "source": "𝗀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C1",
+      "source": "𝗁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C2",
+      "source": "𝗂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C3",
+      "source": "𝗃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C4",
+      "source": "𝗄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C5",
+      "source": "𝗅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C6",
+      "source": "𝗆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C7",
+      "source": "𝗇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C8",
+      "source": "𝗈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5C9",
+      "source": "𝗉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CA",
+      "source": "𝗊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CB",
+      "source": "𝗋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CC",
+      "source": "𝗌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CD",
+      "source": "𝗍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CE",
+      "source": "𝗎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5CF",
+      "source": "𝗏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D0",
+      "source": "𝗐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D1",
+      "source": "𝗑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D2",
+      "source": "𝗒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D3",
+      "source": "𝗓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D4",
+      "source": "𝗔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D5",
+      "source": "𝗕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D6",
+      "source": "𝗖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D7",
+      "source": "𝗗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D8",
+      "source": "𝗘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5D9",
+      "source": "𝗙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DA",
+      "source": "𝗚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DB",
+      "source": "𝗛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DC",
+      "source": "𝗜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DD",
+      "source": "𝗝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DE",
+      "source": "𝗞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5DF",
+      "source": "𝗟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E0",
+      "source": "𝗠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E1",
+      "source": "𝗡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E2",
+      "source": "𝗢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E3",
+      "source": "𝗣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E4",
+      "source": "𝗤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E5",
+      "source": "𝗥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E6",
+      "source": "𝗦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E7",
+      "source": "𝗧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E8",
+      "source": "𝗨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5E9",
+      "source": "𝗩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5EA",
+      "source": "𝗪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5EB",
+      "source": "𝗫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5EC",
+      "source": "𝗬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5ED",
+      "source": "𝗭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5EE",
+      "source": "𝗮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5EF",
+      "source": "𝗯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F0",
+      "source": "𝗰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F1",
+      "source": "𝗱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F2",
+      "source": "𝗲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F3",
+      "source": "𝗳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F4",
+      "source": "𝗴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F5",
+      "source": "𝗵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F6",
+      "source": "𝗶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F7",
+      "source": "𝗷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F8",
+      "source": "𝗸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5F9",
+      "source": "𝗹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FA",
+      "source": "𝗺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FB",
+      "source": "𝗻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FC",
+      "source": "𝗼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FD",
+      "source": "𝗽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FE",
+      "source": "𝗾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D5FF",
+      "source": "𝗿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D600",
+      "source": "𝘀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D601",
+      "source": "𝘁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D602",
+      "source": "𝘂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D603",
+      "source": "𝘃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D604",
+      "source": "𝘄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D605",
+      "source": "𝘅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D606",
+      "source": "𝘆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D607",
+      "source": "𝘇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D608",
+      "source": "𝘈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D609",
+      "source": "𝘉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60A",
+      "source": "𝘊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60B",
+      "source": "𝘋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60C",
+      "source": "𝘌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60D",
+      "source": "𝘍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60E",
+      "source": "𝘎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D60F",
+      "source": "𝘏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D610",
+      "source": "𝘐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D611",
+      "source": "𝘑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D612",
+      "source": "𝘒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D613",
+      "source": "𝘓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D614",
+      "source": "𝘔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D615",
+      "source": "𝘕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D616",
+      "source": "𝘖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D617",
+      "source": "𝘗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D618",
+      "source": "𝘘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D619",
+      "source": "𝘙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61A",
+      "source": "𝘚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61B",
+      "source": "𝘛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61C",
+      "source": "𝘜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61D",
+      "source": "𝘝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61E",
+      "source": "𝘞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D61F",
+      "source": "𝘟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D620",
+      "source": "𝘠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D621",
+      "source": "𝘡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D622",
+      "source": "𝘢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D623",
+      "source": "𝘣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D624",
+      "source": "𝘤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D625",
+      "source": "𝘥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D626",
+      "source": "𝘦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D627",
+      "source": "𝘧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D628",
+      "source": "𝘨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D629",
+      "source": "𝘩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62A",
+      "source": "𝘪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62B",
+      "source": "𝘫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62C",
+      "source": "𝘬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62D",
+      "source": "𝘭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62E",
+      "source": "𝘮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D62F",
+      "source": "𝘯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D630",
+      "source": "𝘰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D631",
+      "source": "𝘱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D632",
+      "source": "𝘲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D633",
+      "source": "𝘳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D634",
+      "source": "𝘴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D635",
+      "source": "𝘵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D636",
+      "source": "𝘶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D637",
+      "source": "𝘷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D638",
+      "source": "𝘸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D639",
+      "source": "𝘹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D63A",
+      "source": "𝘺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D63B",
+      "source": "𝘻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D670",
+      "source": "𝙰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D671",
+      "source": "𝙱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D672",
+      "source": "𝙲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D673",
+      "source": "𝙳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D674",
+      "source": "𝙴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D675",
+      "source": "𝙵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D676",
+      "source": "𝙶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D677",
+      "source": "𝙷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D678",
+      "source": "𝙸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D679",
+      "source": "𝙹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67A",
+      "source": "𝙺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67B",
+      "source": "𝙻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67C",
+      "source": "𝙼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67D",
+      "source": "𝙽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67E",
+      "source": "𝙾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D67F",
+      "source": "𝙿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D680",
+      "source": "𝚀",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D681",
+      "source": "𝚁",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D682",
+      "source": "𝚂",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D683",
+      "source": "𝚃",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D684",
+      "source": "𝚄",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D685",
+      "source": "𝚅",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D686",
+      "source": "𝚆",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D687",
+      "source": "𝚇",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D688",
+      "source": "𝚈",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D689",
+      "source": "𝚉",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68A",
+      "source": "𝚊",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68B",
+      "source": "𝚋",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68C",
+      "source": "𝚌",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68D",
+      "source": "𝚍",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68E",
+      "source": "𝚎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D68F",
+      "source": "𝚏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D690",
+      "source": "𝚐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D691",
+      "source": "𝚑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D692",
+      "source": "𝚒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D693",
+      "source": "𝚓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D694",
+      "source": "𝚔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D695",
+      "source": "𝚕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D696",
+      "source": "𝚖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D697",
+      "source": "𝚗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D698",
+      "source": "𝚘",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D699",
+      "source": "𝚙",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69A",
+      "source": "𝚚",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69B",
+      "source": "𝚛",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69C",
+      "source": "𝚜",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69D",
+      "source": "𝚝",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69E",
+      "source": "𝚞",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D69F",
+      "source": "𝚟",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D6A0",
+      "source": "𝚠",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D6A1",
+      "source": "𝚡",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D6A2",
+      "source": "𝚢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D6A3",
+      "source": "𝚣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7CE",
+      "source": "𝟎",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7CF",
+      "source": "𝟏",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D0",
+      "source": "𝟐",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D1",
+      "source": "𝟑",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D2",
+      "source": "𝟒",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D3",
+      "source": "𝟓",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D4",
+      "source": "𝟔",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D5",
+      "source": "𝟕",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D6",
+      "source": "𝟖",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7D7",
+      "source": "𝟗",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E2",
+      "source": "𝟢",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E3",
+      "source": "𝟣",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E4",
+      "source": "𝟤",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E5",
+      "source": "𝟥",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E6",
+      "source": "𝟦",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E7",
+      "source": "𝟧",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E8",
+      "source": "𝟨",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7E9",
+      "source": "𝟩",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7EA",
+      "source": "𝟪",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7EB",
+      "source": "𝟫",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7EC",
+      "source": "𝟬",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7ED",
+      "source": "𝟭",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7EE",
+      "source": "𝟮",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7EF",
+      "source": "𝟯",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F0",
+      "source": "𝟰",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F1",
+      "source": "𝟱",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F2",
+      "source": "𝟲",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F3",
+      "source": "𝟳",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F4",
+      "source": "𝟴",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F5",
+      "source": "𝟵",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F6",
+      "source": "𝟶",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F7",
+      "source": "𝟷",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F8",
+      "source": "𝟸",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7F9",
+      "source": "𝟹",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FA",
+      "source": "𝟺",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FB",
+      "source": "𝟻",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FC",
+      "source": "𝟼",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FD",
+      "source": "𝟽",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FE",
+      "source": "𝟾",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "U+1D7FF",
+      "source": "𝟿",
+      "kind": "wide-ledger"
+    },
+    {
+      "id": "\\mathrm",
+      "source": "\\mathrm{ABCxyz012}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathit",
+      "source": "\\mathit{ABCxyz012\\Gamma\\alpha}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathbf",
+      "source": "\\mathbf{ABCxyz012\\alpha+\\times}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathnormal",
+      "source": "\\mathnormal{ABCxyz012\\alpha}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathsfit",
+      "source": "\\mathsfit{ABCxyz012}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathbb",
+      "source": "\\mathbb{RCNk}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathcal",
+      "source": "\\mathcal{FABC}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathfrak",
+      "source": "\\mathfrak{gABC}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathscr",
+      "source": "\\mathscr{FABC}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathsf",
+      "source": "\\mathsf{ABCxyz012}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\mathtt",
+      "source": "\\mathtt{ABCxyz012}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\boldsymbol",
+      "source": "\\boldsymbol{\\alpha+x+\\times}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\Bbb",
+      "source": "\\Bbb{R}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\bold",
+      "source": "\\bold{x}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\frak",
+      "source": "\\frak{g}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\bm",
+      "source": "\\bm{\\alpha+x}",
+      "kind": "font-command"
+    },
+    {
+      "id": "\\displaystyle",
+      "source": "{\\displaystyle\\frac{a}{b}}",
+      "kind": "style"
+    },
+    {
+      "id": "\\textstyle",
+      "source": "{\\textstyle\\frac{a}{b}}",
+      "kind": "style"
+    },
+    {
+      "id": "\\scriptstyle",
+      "source": "{\\scriptstyle\\frac{a}{b}}",
+      "kind": "style"
+    },
+    {
+      "id": "\\scriptscriptstyle",
+      "source": "{\\scriptscriptstyle\\frac{a}{b}}",
+      "kind": "style"
+    },
+    {
+      "id": "ℬ",
+      "source": "ℬ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℰ",
+      "source": "ℰ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℱ",
+      "source": "ℱ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℋ",
+      "source": "ℋ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℐ",
+      "source": "ℐ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℒ",
+      "source": "ℒ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℳ",
+      "source": "ℳ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℛ",
+      "source": "ℛ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℭ",
+      "source": "ℭ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℌ",
+      "source": "ℌ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "ℨ",
+      "source": "ℨ",
+      "kind": "BMP-companion"
+    },
+    {
+      "id": "Bbbk",
+      "source": "\\Bbbk",
+      "kind": "finite-companion"
+    },
+    {
+      "id": "g12-f01",
+      "source": "\\mathbb{R}+\\mathbb{C}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f02",
+      "source": "\\mathcal{F}(x)",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f03",
+      "source": "\\mathfrak{g}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f04",
+      "source": "\\mathsf{ABCxyz}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f05",
+      "source": "\\mathtt{ABC123}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f06",
+      "source": "\\boldsymbol{\\alpha+x}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f07",
+      "source": "\\mathit{abc}+\\mathrm{abc}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "g12-f08",
+      "source": "{\\displaystyle\\frac{a}{b}}+{\\scriptstyle\\frac{a}{b}}",
+      "kind": "canonical-font-group"
+    },
+    {
+      "id": "composite-nested-font",
+      "source": "\\mathbf{a\\mathit{b}c}+x",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-font-class-one",
+      "source": "a\\mathbf{+}b",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-font-class-many",
+      "source": "a\\mathbf{+b}c",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-font-restoration",
+      "source": "\\mathsf{A\\mathrm{B}C}+x",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-bold-operator",
+      "source": "\\boldsymbol{a+b}=c",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-style-reset",
+      "source": "{\\scriptstyle a+{\\displaystyle b}+c}+d",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-script-root",
+      "source": "{\\scriptstyle\\sqrt{x}}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-style-script",
+      "source": "x^{\\displaystyle a}+x^{\\scriptstyle b}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-style-fraction",
+      "source": "{\\scriptstyle\\frac{a}{b}}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-style-cramp",
+      "source": "\\sqrt{x^2}+x^2",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-sum-style",
+      "source": "{\\displaystyle\\sum_{i=1}^n x_i}+{\\textstyle\\sum_{i=1}^n x_i}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-isolated",
+      "source": "\\mathit{f}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-adjacent",
+      "source": "\\mathit{fA}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-two-scopes",
+      "source": "\\mathit{f}\\mathit{A}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-group",
+      "source": "\\mathit{f}{}\\mathit{A}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-script-left",
+      "source": "\\mathit{f}_x^y\\mathit{A}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-italic-lower-script-right",
+      "source": "\\mathit{f}\\mathit{A}_x^y",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree",
+      "source": "\\degree",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree-literal",
+      "source": "°",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree-composition",
+      "source": "30\\degree+x",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree-superscript",
+      "source": "x^{\\degree}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree-root-index",
+      "source": "\\sqrt[\\degree]{x}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-degree-font",
+      "source": "\\mathbf{\\degree}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-nested-wide",
+      "source": "\\mathsf{𝐀+𝔄}",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-wide-fraktur",
+      "source": "𝕬+𝖌",
+      "kind": "C08-owned-composite"
+    },
+    {
+      "id": "composite-wide-bolditalic",
+      "source": "𝑨+𝒈",
+      "kind": "C08-owned-composite"
+    }
+  ]
+}

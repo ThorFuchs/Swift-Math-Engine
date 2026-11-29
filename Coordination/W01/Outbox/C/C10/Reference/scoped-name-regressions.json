@@ -1,0 +1,1752 @@
+{
+  "revision": "W11.scoped-name-regressions.v1",
+  "status": "Authored regression inputs; no Swift/native results are implied",
+  "builtinNames": [
+    "\\arcsin",
+    "\\arccos",
+    "\\arctan",
+    "\\arctg",
+    "\\arcctg",
+    "\\arg",
+    "\\ch",
+    "\\cos",
+    "\\cosec",
+    "\\cosh",
+    "\\cot",
+    "\\cotg",
+    "\\coth",
+    "\\csc",
+    "\\ctg",
+    "\\cth",
+    "\\deg",
+    "\\dim",
+    "\\exp",
+    "\\hom",
+    "\\ker",
+    "\\lg",
+    "\\ln",
+    "\\log",
+    "\\sec",
+    "\\sin",
+    "\\sinh",
+    "\\sh",
+    "\\tan",
+    "\\tanh",
+    "\\tg",
+    "\\th",
+    "\\det",
+    "\\gcd",
+    "\\inf",
+    "\\lim",
+    "\\max",
+    "\\min",
+    "\\Pr",
+    "\\sup"
+  ],
+  "caseCount": 100,
+  "sourceModeRequests": 200,
+  "nativeSizeModeAttempts": 400,
+  "oracle": "A derives independent expectations from pinned makeSymbol/op.ts, raw metrics and typed nearest scopes. A v1 defect is not an expected v2 result.",
+  "cases": [
+    {
+      "id": "w11-7dca0456cde70159da6fb36304a7b40d003684b61c5cd52e44a78ef2b9cfae76",
+      "family": "builtin-plain",
+      "source": "\\arcsin x",
+      "sourceUTF8SHA256": "7dca0456cde70159da6fb36304a7b40d003684b61c5cd52e44a78ef2b9cfae76",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arcsin"
+    },
+    {
+      "id": "w11-0101c4ea4052a11f715f8a4aa753e25d76af9a2eabb2de6be58c245322e2ea79",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arcsin x}",
+      "sourceUTF8SHA256": "0101c4ea4052a11f715f8a4aa753e25d76af9a2eabb2de6be58c245322e2ea79",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arcsin"
+    },
+    {
+      "id": "w11-ec54003526ae4377cb70960c7648058de8dab3f65716a5df83b8e6fecad17d0d",
+      "family": "builtin-plain",
+      "source": "\\arccos x",
+      "sourceUTF8SHA256": "ec54003526ae4377cb70960c7648058de8dab3f65716a5df83b8e6fecad17d0d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arccos"
+    },
+    {
+      "id": "w11-b1ae89c9714f8d20d855469c8bc6e568de8f89ed5d320b345a7001abf5c0b3e4",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arccos x}",
+      "sourceUTF8SHA256": "b1ae89c9714f8d20d855469c8bc6e568de8f89ed5d320b345a7001abf5c0b3e4",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arccos"
+    },
+    {
+      "id": "w11-a7dfdbb1b1a86094eae8b164b281aee65027d84d1a492e40443d986e813a1aaf",
+      "family": "builtin-plain",
+      "source": "\\arctan x",
+      "sourceUTF8SHA256": "a7dfdbb1b1a86094eae8b164b281aee65027d84d1a492e40443d986e813a1aaf",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arctan"
+    },
+    {
+      "id": "w11-85b95f210fd18c8e73829667c49d2911efa2b50cc5dd40bf2a310061e33210b6",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arctan x}",
+      "sourceUTF8SHA256": "85b95f210fd18c8e73829667c49d2911efa2b50cc5dd40bf2a310061e33210b6",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arctan"
+    },
+    {
+      "id": "w11-1b87b47e081139369117e92dac8e90276b057ee0f4e5eb6c375254e633b392d2",
+      "family": "builtin-plain",
+      "source": "\\arctg x",
+      "sourceUTF8SHA256": "1b87b47e081139369117e92dac8e90276b057ee0f4e5eb6c375254e633b392d2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arctg"
+    },
+    {
+      "id": "w11-932a701d56831a866950ab86aceeb25d55c09d2d8aac65db1e582a37378e2cea",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arctg x}",
+      "sourceUTF8SHA256": "932a701d56831a866950ab86aceeb25d55c09d2d8aac65db1e582a37378e2cea",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arctg"
+    },
+    {
+      "id": "w11-1dc0c7c0d4aaed61ca5adff7fa066d62a5dc2fa6201a7eb8cc693e8eef3f331b",
+      "family": "builtin-plain",
+      "source": "\\arcctg x",
+      "sourceUTF8SHA256": "1dc0c7c0d4aaed61ca5adff7fa066d62a5dc2fa6201a7eb8cc693e8eef3f331b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arcctg"
+    },
+    {
+      "id": "w11-dc8aa8259d35b3da2ca2d5e61d2b2dbdc3e9c8fa4b6c8eaad440276bd3ed5260",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arcctg x}",
+      "sourceUTF8SHA256": "dc8aa8259d35b3da2ca2d5e61d2b2dbdc3e9c8fa4b6c8eaad440276bd3ed5260",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arcctg"
+    },
+    {
+      "id": "w11-e9dbb815715ccb2e0ca8a11fff157ff68e601fd195ffbf3db6ba54d3d9fd5263",
+      "family": "builtin-plain",
+      "source": "\\arg x",
+      "sourceUTF8SHA256": "e9dbb815715ccb2e0ca8a11fff157ff68e601fd195ffbf3db6ba54d3d9fd5263",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\arg"
+    },
+    {
+      "id": "w11-8bc6f73a1c86fea32ff370d768ce200fb472ea058c455536a8bc617e9ec524d7",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\arg x}",
+      "sourceUTF8SHA256": "8bc6f73a1c86fea32ff370d768ce200fb472ea058c455536a8bc617e9ec524d7",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\arg"
+    },
+    {
+      "id": "w11-31f0a19a3a4bec1c575949a0b9c4426eb57add383ddd35f33a1e6d3ae23cff68",
+      "family": "builtin-plain",
+      "source": "\\ch x",
+      "sourceUTF8SHA256": "31f0a19a3a4bec1c575949a0b9c4426eb57add383ddd35f33a1e6d3ae23cff68",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\ch"
+    },
+    {
+      "id": "w11-023594c23812122fad23217e6eea4e97a034e4189c90f0987eede4faccb08312",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\ch x}",
+      "sourceUTF8SHA256": "023594c23812122fad23217e6eea4e97a034e4189c90f0987eede4faccb08312",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\ch"
+    },
+    {
+      "id": "w11-2de57f2d67915c2c72995a21bc15a291cbee0da5390e1c00b85da722d0449e6d",
+      "family": "builtin-plain",
+      "source": "\\cos x",
+      "sourceUTF8SHA256": "2de57f2d67915c2c72995a21bc15a291cbee0da5390e1c00b85da722d0449e6d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cos"
+    },
+    {
+      "id": "w11-3cde63d652d3119796c9b9f8ad558795d4ce14d03520ea9e31948747ad9e0a2a",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cos x}",
+      "sourceUTF8SHA256": "3cde63d652d3119796c9b9f8ad558795d4ce14d03520ea9e31948747ad9e0a2a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cos"
+    },
+    {
+      "id": "w11-86b5d528e11118302f348473ad9b78a44d4c1d3846eb8b6c6ea458a813fd2a60",
+      "family": "builtin-plain",
+      "source": "\\cosec x",
+      "sourceUTF8SHA256": "86b5d528e11118302f348473ad9b78a44d4c1d3846eb8b6c6ea458a813fd2a60",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cosec"
+    },
+    {
+      "id": "w11-ba16522141d5951a7568df0534bff2502cbbfa0bbe7a2e530b642b2b75048491",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cosec x}",
+      "sourceUTF8SHA256": "ba16522141d5951a7568df0534bff2502cbbfa0bbe7a2e530b642b2b75048491",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cosec"
+    },
+    {
+      "id": "w11-ab34c533b6fe05f0903d04bbe4d41c34b844a799684050f0691fe8dcbfdb6902",
+      "family": "builtin-plain",
+      "source": "\\cosh x",
+      "sourceUTF8SHA256": "ab34c533b6fe05f0903d04bbe4d41c34b844a799684050f0691fe8dcbfdb6902",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cosh"
+    },
+    {
+      "id": "w11-f574864c161689dcf8b17c2df95125692b615fe52e09bfe416414f21cd419d1d",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cosh x}",
+      "sourceUTF8SHA256": "f574864c161689dcf8b17c2df95125692b615fe52e09bfe416414f21cd419d1d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cosh"
+    },
+    {
+      "id": "w11-ba62cb52315ab4a39f5cb0447430fffd8bcd0c978179db494c4441204dcd9177",
+      "family": "builtin-plain",
+      "source": "\\cot x",
+      "sourceUTF8SHA256": "ba62cb52315ab4a39f5cb0447430fffd8bcd0c978179db494c4441204dcd9177",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cot"
+    },
+    {
+      "id": "w11-b458a347b7e998a86405a388feb0ccc55f482efa5c863bc0196be544b727b7a3",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cot x}",
+      "sourceUTF8SHA256": "b458a347b7e998a86405a388feb0ccc55f482efa5c863bc0196be544b727b7a3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cot"
+    },
+    {
+      "id": "w11-9825cd13b9390fde19baa23db0d81f825aa9e90fd6d84ab4de84e65141f19632",
+      "family": "builtin-plain",
+      "source": "\\cotg x",
+      "sourceUTF8SHA256": "9825cd13b9390fde19baa23db0d81f825aa9e90fd6d84ab4de84e65141f19632",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cotg"
+    },
+    {
+      "id": "w11-6804c30b6aebb1c08d2369a48958dc58b0086bf938da437805f384a830b4a87e",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cotg x}",
+      "sourceUTF8SHA256": "6804c30b6aebb1c08d2369a48958dc58b0086bf938da437805f384a830b4a87e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cotg"
+    },
+    {
+      "id": "w11-b8a3b92b493789c2da96ab112c01a97c2bcab9c72069181b049b0af88e5c336c",
+      "family": "builtin-plain",
+      "source": "\\coth x",
+      "sourceUTF8SHA256": "b8a3b92b493789c2da96ab112c01a97c2bcab9c72069181b049b0af88e5c336c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\coth"
+    },
+    {
+      "id": "w11-4e8e3799c1bcb7a121f8288c8d0bf1b3d4b75942fb379f1863c78f2c4c613831",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\coth x}",
+      "sourceUTF8SHA256": "4e8e3799c1bcb7a121f8288c8d0bf1b3d4b75942fb379f1863c78f2c4c613831",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\coth"
+    },
+    {
+      "id": "w11-1201e610db21f33bcf1edbb4aa752752ae9aa3c622a160ae8a50c34e0571be9b",
+      "family": "builtin-plain",
+      "source": "\\csc x",
+      "sourceUTF8SHA256": "1201e610db21f33bcf1edbb4aa752752ae9aa3c622a160ae8a50c34e0571be9b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\csc"
+    },
+    {
+      "id": "w11-0dac0c15fad7af92d40ce31fe64a3d753443838c005d16aa992b06326e0fd745",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\csc x}",
+      "sourceUTF8SHA256": "0dac0c15fad7af92d40ce31fe64a3d753443838c005d16aa992b06326e0fd745",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\csc"
+    },
+    {
+      "id": "w11-aa34ad8d8732e114c613dffb737ba552717d95cdfe853fcb75c3723e7df71d84",
+      "family": "builtin-plain",
+      "source": "\\ctg x",
+      "sourceUTF8SHA256": "aa34ad8d8732e114c613dffb737ba552717d95cdfe853fcb75c3723e7df71d84",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\ctg"
+    },
+    {
+      "id": "w11-479ae2858e1b776386b573bacde7edbeac9df4202df34ec6723d96fcdbb0aa5b",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\ctg x}",
+      "sourceUTF8SHA256": "479ae2858e1b776386b573bacde7edbeac9df4202df34ec6723d96fcdbb0aa5b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\ctg"
+    },
+    {
+      "id": "w11-86c89900c4bdfa033d7391a709bd2d8c595552360e1e7de5555eb308f2e83989",
+      "family": "builtin-plain",
+      "source": "\\cth x",
+      "sourceUTF8SHA256": "86c89900c4bdfa033d7391a709bd2d8c595552360e1e7de5555eb308f2e83989",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\cth"
+    },
+    {
+      "id": "w11-661f1bc9dc643008776378edda345547b74517bb94c56f11093af7fc140b5e31",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\cth x}",
+      "sourceUTF8SHA256": "661f1bc9dc643008776378edda345547b74517bb94c56f11093af7fc140b5e31",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\cth"
+    },
+    {
+      "id": "w11-23ca1dd11f252e5fe0dd4106f01f5eb992a09beaf99ea57111d5b4054d55258a",
+      "family": "builtin-plain",
+      "source": "\\deg x",
+      "sourceUTF8SHA256": "23ca1dd11f252e5fe0dd4106f01f5eb992a09beaf99ea57111d5b4054d55258a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\deg"
+    },
+    {
+      "id": "w11-845fce21d6668c3d4365b4e9f1f0d364869db55d43cbf4d7567ca7a5a9f00447",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\deg x}",
+      "sourceUTF8SHA256": "845fce21d6668c3d4365b4e9f1f0d364869db55d43cbf4d7567ca7a5a9f00447",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\deg"
+    },
+    {
+      "id": "w11-0a46435f96c6365998ad70158a323900136498bf9f7fd3db86b5de3b4e951e7b",
+      "family": "builtin-plain",
+      "source": "\\dim x",
+      "sourceUTF8SHA256": "0a46435f96c6365998ad70158a323900136498bf9f7fd3db86b5de3b4e951e7b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\dim"
+    },
+    {
+      "id": "w11-0b0e515f3690efcda07879bbc2fa526be0d1a32c66ce4e7ed87971a18ace54e3",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\dim x}",
+      "sourceUTF8SHA256": "0b0e515f3690efcda07879bbc2fa526be0d1a32c66ce4e7ed87971a18ace54e3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\dim"
+    },
+    {
+      "id": "w11-127fa6b47b1ead2f233e232c3c59b027010413dfcb8b05c0150dfef4ec7ab646",
+      "family": "builtin-plain",
+      "source": "\\exp x",
+      "sourceUTF8SHA256": "127fa6b47b1ead2f233e232c3c59b027010413dfcb8b05c0150dfef4ec7ab646",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\exp"
+    },
+    {
+      "id": "w11-d36cbbcf75af730697aac49b5ea3af3656bef3163528dada61ee3da0b5e1a800",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\exp x}",
+      "sourceUTF8SHA256": "d36cbbcf75af730697aac49b5ea3af3656bef3163528dada61ee3da0b5e1a800",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\exp"
+    },
+    {
+      "id": "w11-d4dc7db3f4ba3c2d22b42794c487c2ec573c6590137f1fffba55d24cab1d5416",
+      "family": "builtin-plain",
+      "source": "\\hom x",
+      "sourceUTF8SHA256": "d4dc7db3f4ba3c2d22b42794c487c2ec573c6590137f1fffba55d24cab1d5416",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\hom"
+    },
+    {
+      "id": "w11-0d06b3a0eb2bd85776df4cb2d25bff473bfca3ee25999e5ab8df458311a46ed4",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\hom x}",
+      "sourceUTF8SHA256": "0d06b3a0eb2bd85776df4cb2d25bff473bfca3ee25999e5ab8df458311a46ed4",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\hom"
+    },
+    {
+      "id": "w11-eb8273ab470e426c82d2594b70eb820c839b909e30fb20163fb66067b2f35f95",
+      "family": "builtin-plain",
+      "source": "\\ker x",
+      "sourceUTF8SHA256": "eb8273ab470e426c82d2594b70eb820c839b909e30fb20163fb66067b2f35f95",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\ker"
+    },
+    {
+      "id": "w11-c2c2afa88cc97fcba92c1a46784cc8b63f24f1d5bc5ab8aeaf8e4ca51a7f273a",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\ker x}",
+      "sourceUTF8SHA256": "c2c2afa88cc97fcba92c1a46784cc8b63f24f1d5bc5ab8aeaf8e4ca51a7f273a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\ker"
+    },
+    {
+      "id": "w11-b787cbed60c960ddbc5357fcfb998224a4a287b116bdd1bcff5d232ac6576f53",
+      "family": "builtin-plain",
+      "source": "\\lg x",
+      "sourceUTF8SHA256": "b787cbed60c960ddbc5357fcfb998224a4a287b116bdd1bcff5d232ac6576f53",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\lg"
+    },
+    {
+      "id": "w11-7c34be5a7c64929df268d570de7324ca09548fcb290382caa6c0a881a6aad85a",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\lg x}",
+      "sourceUTF8SHA256": "7c34be5a7c64929df268d570de7324ca09548fcb290382caa6c0a881a6aad85a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\lg"
+    },
+    {
+      "id": "w11-07b71bff45915df8718f068283fb406d350e7fea1e738ad69b434799c86751b5",
+      "family": "builtin-plain",
+      "source": "\\ln x",
+      "sourceUTF8SHA256": "07b71bff45915df8718f068283fb406d350e7fea1e738ad69b434799c86751b5",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\ln"
+    },
+    {
+      "id": "w11-c95c0b2e4accc8f1be7827109877234406cb79286524c2841fc88502a2e64da6",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\ln x}",
+      "sourceUTF8SHA256": "c95c0b2e4accc8f1be7827109877234406cb79286524c2841fc88502a2e64da6",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\ln"
+    },
+    {
+      "id": "w11-7c40498660176de8356c84d88102c2b238697a6514403a8c256610a714482668",
+      "family": "builtin-plain",
+      "source": "\\log x",
+      "sourceUTF8SHA256": "7c40498660176de8356c84d88102c2b238697a6514403a8c256610a714482668",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-2aea9dce93496218006426ba2885667486ea5bb7bda9e60858a7a18095e0901a",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\log x}",
+      "sourceUTF8SHA256": "2aea9dce93496218006426ba2885667486ea5bb7bda9e60858a7a18095e0901a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-cbfbe462d73bde51c0b8bd71bb638183ff15385ce2be5ec4e959c67a42712478",
+      "family": "builtin-plain",
+      "source": "\\sec x",
+      "sourceUTF8SHA256": "cbfbe462d73bde51c0b8bd71bb638183ff15385ce2be5ec4e959c67a42712478",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\sec"
+    },
+    {
+      "id": "w11-8036c3f8633660f2ed651f33b35d320b06c6cde95f871e56d89896729b80f7a9",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\sec x}",
+      "sourceUTF8SHA256": "8036c3f8633660f2ed651f33b35d320b06c6cde95f871e56d89896729b80f7a9",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\sec"
+    },
+    {
+      "id": "w11-43ba31c48b5b696f716f908dc2f1983019dc16e815a3363948d6ac5b49e6621b",
+      "family": "builtin-plain",
+      "source": "\\sin x",
+      "sourceUTF8SHA256": "43ba31c48b5b696f716f908dc2f1983019dc16e815a3363948d6ac5b49e6621b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\sin"
+    },
+    {
+      "id": "w11-03167991bd1e544ead002a9a100dcd0a49a53b99d50e9d88fd30a09ff5a9ac24",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\sin x}",
+      "sourceUTF8SHA256": "03167991bd1e544ead002a9a100dcd0a49a53b99d50e9d88fd30a09ff5a9ac24",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\sin"
+    },
+    {
+      "id": "w11-c91d4b1541d641d170a675ff52eb67422c89efa0c42d408167dac2225bf8ea6a",
+      "family": "builtin-plain",
+      "source": "\\sinh x",
+      "sourceUTF8SHA256": "c91d4b1541d641d170a675ff52eb67422c89efa0c42d408167dac2225bf8ea6a",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\sinh"
+    },
+    {
+      "id": "w11-d37ac9364ddec943be8e17f6eaf6429821b3d32906d9a9e608ae059c0bdfe10c",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\sinh x}",
+      "sourceUTF8SHA256": "d37ac9364ddec943be8e17f6eaf6429821b3d32906d9a9e608ae059c0bdfe10c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\sinh"
+    },
+    {
+      "id": "w11-8f11f71c1ad3feef26524af50b79246191d53ec41d0d1198cb6637dd8fc19496",
+      "family": "builtin-plain",
+      "source": "\\sh x",
+      "sourceUTF8SHA256": "8f11f71c1ad3feef26524af50b79246191d53ec41d0d1198cb6637dd8fc19496",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\sh"
+    },
+    {
+      "id": "w11-a53ab813b92fd25b65e598596916c6062e7c68b2f479ab51b5089ee93a4dd1d7",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\sh x}",
+      "sourceUTF8SHA256": "a53ab813b92fd25b65e598596916c6062e7c68b2f479ab51b5089ee93a4dd1d7",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\sh"
+    },
+    {
+      "id": "w11-ff4eb42fc4d81ad82cb3f4f8b1debbdf3cb127c144c485e03934443669f09c00",
+      "family": "builtin-plain",
+      "source": "\\tan x",
+      "sourceUTF8SHA256": "ff4eb42fc4d81ad82cb3f4f8b1debbdf3cb127c144c485e03934443669f09c00",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\tan"
+    },
+    {
+      "id": "w11-374f72b1f5de1246f7c452802787fff19e5bb61b0dc5ed98d3da9777b4498ab6",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\tan x}",
+      "sourceUTF8SHA256": "374f72b1f5de1246f7c452802787fff19e5bb61b0dc5ed98d3da9777b4498ab6",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\tan"
+    },
+    {
+      "id": "w11-530a3611765766dd4410d90fe536575c1a0c24756418ff49005f57a4bc73e949",
+      "family": "builtin-plain",
+      "source": "\\tanh x",
+      "sourceUTF8SHA256": "530a3611765766dd4410d90fe536575c1a0c24756418ff49005f57a4bc73e949",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\tanh"
+    },
+    {
+      "id": "w11-1b7356eaff665fe3fc5b9f040f7de377ae823ba9d850fb89c2761436c57f2c96",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\tanh x}",
+      "sourceUTF8SHA256": "1b7356eaff665fe3fc5b9f040f7de377ae823ba9d850fb89c2761436c57f2c96",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\tanh"
+    },
+    {
+      "id": "w11-7372bccb661bb42c21381667495a037f5e497493623ed5a0e7da7426a5b12881",
+      "family": "builtin-plain",
+      "source": "\\tg x",
+      "sourceUTF8SHA256": "7372bccb661bb42c21381667495a037f5e497493623ed5a0e7da7426a5b12881",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\tg"
+    },
+    {
+      "id": "w11-71eca19401b43ec883c549d9a811ab78993db2d33710198e53d554bc726cdf6e",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\tg x}",
+      "sourceUTF8SHA256": "71eca19401b43ec883c549d9a811ab78993db2d33710198e53d554bc726cdf6e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\tg"
+    },
+    {
+      "id": "w11-45713fb1c2144eb16db47887bfb579427e65bcb36a6b06eb197fd3428a976d23",
+      "family": "builtin-plain",
+      "source": "\\th x",
+      "sourceUTF8SHA256": "45713fb1c2144eb16db47887bfb579427e65bcb36a6b06eb197fd3428a976d23",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\th"
+    },
+    {
+      "id": "w11-6174c0f5e19ce74399dd75d30813e49e89ff5856eb4472cea7dca9897d95d1ec",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\th x}",
+      "sourceUTF8SHA256": "6174c0f5e19ce74399dd75d30813e49e89ff5856eb4472cea7dca9897d95d1ec",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\th"
+    },
+    {
+      "id": "w11-aacd0fd2fe1a4b159308b002c5609a942bf2f81019d086ffea48f5bec35e339d",
+      "family": "builtin-plain",
+      "source": "\\det x",
+      "sourceUTF8SHA256": "aacd0fd2fe1a4b159308b002c5609a942bf2f81019d086ffea48f5bec35e339d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\det"
+    },
+    {
+      "id": "w11-ff7c9b69f21191abcbfdfec779c98653b9f69d4149b654a9e891dd8b502ed2f5",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\det x}",
+      "sourceUTF8SHA256": "ff7c9b69f21191abcbfdfec779c98653b9f69d4149b654a9e891dd8b502ed2f5",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\det"
+    },
+    {
+      "id": "w11-2f1d8ef0c9a5540f828a341690a5dc684d1d06546a648bb74369a437370615df",
+      "family": "builtin-plain",
+      "source": "\\gcd x",
+      "sourceUTF8SHA256": "2f1d8ef0c9a5540f828a341690a5dc684d1d06546a648bb74369a437370615df",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\gcd"
+    },
+    {
+      "id": "w11-e67349124b8220769542d802d242378a72dcb9e68c6816b217c63a3487fc2372",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\gcd x}",
+      "sourceUTF8SHA256": "e67349124b8220769542d802d242378a72dcb9e68c6816b217c63a3487fc2372",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\gcd"
+    },
+    {
+      "id": "w11-c1e53c799f9f3b392a976cec9e751ddc710a55d8bbbacfdc24c676285bf1c8d1",
+      "family": "builtin-plain",
+      "source": "\\inf x",
+      "sourceUTF8SHA256": "c1e53c799f9f3b392a976cec9e751ddc710a55d8bbbacfdc24c676285bf1c8d1",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-44665e604c6bc57f5e73b43532185eb14e6cb9ab07dc64a1a0f74f4e243a5f84",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\inf x}",
+      "sourceUTF8SHA256": "44665e604c6bc57f5e73b43532185eb14e6cb9ab07dc64a1a0f74f4e243a5f84",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-596ff4f2147dbfbf804af86b4f23c27654a58577e0b1cf0d2329e7903510ac39",
+      "family": "builtin-plain",
+      "source": "\\lim x",
+      "sourceUTF8SHA256": "596ff4f2147dbfbf804af86b4f23c27654a58577e0b1cf0d2329e7903510ac39",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\lim"
+    },
+    {
+      "id": "w11-9153afc3f87a93db2d9cee0851099fe2e68d4fa03fbebadd4892e19bad17ec6c",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\lim x}",
+      "sourceUTF8SHA256": "9153afc3f87a93db2d9cee0851099fe2e68d4fa03fbebadd4892e19bad17ec6c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\lim"
+    },
+    {
+      "id": "w11-d4410c0381d9e132703c2ec5007d238a8af56353cb5c7fdb1486d527b195718b",
+      "family": "builtin-plain",
+      "source": "\\max x",
+      "sourceUTF8SHA256": "d4410c0381d9e132703c2ec5007d238a8af56353cb5c7fdb1486d527b195718b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\max"
+    },
+    {
+      "id": "w11-698d3312b3fcf6ddd8ceda6a359610d78616f4c1e47211767cb51e4fa14bf9d4",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\max x}",
+      "sourceUTF8SHA256": "698d3312b3fcf6ddd8ceda6a359610d78616f4c1e47211767cb51e4fa14bf9d4",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\max"
+    },
+    {
+      "id": "w11-499ca25b2cbd4e9387b0e798469f2f5c45eb521223be0f322d70de6c44a7f70f",
+      "family": "builtin-plain",
+      "source": "\\min x",
+      "sourceUTF8SHA256": "499ca25b2cbd4e9387b0e798469f2f5c45eb521223be0f322d70de6c44a7f70f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\min"
+    },
+    {
+      "id": "w11-8cab0513ee7ff6dfc5ecdb0ec28334229ebd86d6f082e298ca99f63184d3b20c",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\min x}",
+      "sourceUTF8SHA256": "8cab0513ee7ff6dfc5ecdb0ec28334229ebd86d6f082e298ca99f63184d3b20c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\min"
+    },
+    {
+      "id": "w11-513d37834147e494b01effb95b8b47f2ae23bf7d9a1f9c3ef1e1ce3ce12f52d0",
+      "family": "builtin-plain",
+      "source": "\\Pr x",
+      "sourceUTF8SHA256": "513d37834147e494b01effb95b8b47f2ae23bf7d9a1f9c3ef1e1ce3ce12f52d0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\Pr"
+    },
+    {
+      "id": "w11-58eb773307359a572657c6592829980f38df135dcf4eca942a76ec32bc715704",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\Pr x}",
+      "sourceUTF8SHA256": "58eb773307359a572657c6592829980f38df135dcf4eca942a76ec32bc715704",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\Pr"
+    },
+    {
+      "id": "w11-4ca36168a8112927d46b0cfff86e2b0b012768e0ea403d5267f4bb1f8e2a8518",
+      "family": "builtin-plain",
+      "source": "\\sup x",
+      "sourceUTF8SHA256": "4ca36168a8112927d46b0cfff86e2b0b012768e0ea403d5267f4bb1f8e2a8518",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "unchanged-from-v1",
+      "note": "\\sup"
+    },
+    {
+      "id": "w11-5a52a838363a2bb2305a0c2f1f4c35de5a74a47a178986392f7ea9ef9ed8d4c7",
+      "family": "builtin-textItalic",
+      "source": "\\mathit{\\sup x}",
+      "sourceUTF8SHA256": "5a52a838363a2bb2305a0c2f1f4c35de5a74a47a178986392f7ea9ef9ed8d4c7",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "suppress-effective-builtin-letter-italic-only",
+      "note": "\\sup"
+    },
+    {
+      "id": "w11-1f06a83f3396ea6c3420efd4c4e47402a66be81e81291be20405f3a50e7db404",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathrm{\\log x}}",
+      "sourceUTF8SHA256": "1f06a83f3396ea6c3420efd4c4e47402a66be81e81291be20405f3a50e7db404",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-roman-replaces-textItalic",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-cbed6ac797298132bf0413c8ebef5494743d2c92f03f3bcfb8eedfa0c7fef95e",
+      "family": "scope-boundary",
+      "source": "\\mathrm{\\mathit{\\log x}}",
+      "sourceUTF8SHA256": "cbed6ac797298132bf0413c8ebef5494743d2c92f03f3bcfb8eedfa0c7fef95e",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-textItalic-replaces-roman",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-aa70145e5a82ab569f8ab32e3e7b6439c596774542930bc952df0bc19738ef6f",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\boldsymbol{\\log x}}",
+      "sourceUTF8SHA256": "aa70145e5a82ab569f8ab32e3e7b6439c596774542930bc952df0bc19738ef6f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-boldSymbol-replaces-textItalic",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-00b3ff53c4c1111ce1e4c90eab4123ee0f4dae4b7e18c39336c99f3b39fe51e2",
+      "family": "scope-boundary",
+      "source": "\\boldsymbol{\\mathit{\\log x}}",
+      "sourceUTF8SHA256": "00b3ff53c4c1111ce1e4c90eab4123ee0f4dae4b7e18c39336c99f3b39fe51e2",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-textItalic-replaces-boldSymbol",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-22208c551c6a695b81a23d3eb01d6ee02c622ccdcd2a58a4c0e796fd7a789577",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathbf{\\log x}}",
+      "sourceUTF8SHA256": "22208c551c6a695b81a23d3eb01d6ee02c622ccdcd2a58a4c0e796fd7a789577",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-mathbf-replaces-textItalic",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-47e92c3139a03adef3890bd0058f25004c6fb5389a978230d3908231f7aa1b62",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathrm{a}\\log x}",
+      "sourceUTF8SHA256": "47e92c3139a03adef3890bd0058f25004c6fb5389a978230d3908231f7aa1b62",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "restore-textItalic-after-inner-roman",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-01538f5f403580f15c3f3378b0c7d987b992a7b89ef81091982550ac65453afb",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\log x}\\log x",
+      "sourceUTF8SHA256": "01538f5f403580f15c3f3378b0c7d987b992a7b89ef81091982550ac65453afb",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "restore-outer-default-after-textItalic",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-5204e7bd36aeb6a7089d56b21293791316508d4889644444f38f54af3236187c",
+      "family": "scope-boundary",
+      "source": "{\\scriptstyle \\mathit{\\log x}}",
+      "sourceUTF8SHA256": "5204e7bd36aeb6a7089d56b21293791316508d4889644444f38f54af3236187c",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "textItalic-in-scriptstyle",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-59c219c94020f97c25b221f3ce88e8a91a4624f17f9b162db44eaa4bd9e54f4b",
+      "family": "scope-boundary",
+      "source": "\\frac{\\mathit{\\log x}}{y}",
+      "sourceUTF8SHA256": "59c219c94020f97c25b221f3ce88e8a91a4624f17f9b162db44eaa4bd9e54f4b",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "textItalic-in-fraction",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-6214b59c63ce5b8fecffbd5b26e8b4170fd0c1b1252aecd68a0c97c074d8a45f",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\operatorname{log}x}",
+      "sourceUTF8SHA256": "6214b59c63ce5b8fecffbd5b26e8b4170fd0c1b1252aecd68a0c97c074d8a45f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "operatorname-body-control-unchanged",
+      "note": "\\log"
+    },
+    {
+      "id": "w11-c89f246df599ebc8f978582f98193ec789cc48f2aad98f35916fd787e26fa431",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathrm{\\inf x}}",
+      "sourceUTF8SHA256": "c89f246df599ebc8f978582f98193ec789cc48f2aad98f35916fd787e26fa431",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-roman-replaces-textItalic",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-4d6000ebc4dd240f9bab6acda2f22e34465175d6abc2c3d8bb7c5af0208d747d",
+      "family": "scope-boundary",
+      "source": "\\mathrm{\\mathit{\\inf x}}",
+      "sourceUTF8SHA256": "4d6000ebc4dd240f9bab6acda2f22e34465175d6abc2c3d8bb7c5af0208d747d",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-textItalic-replaces-roman",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-67b1eb177e4295322942fc8dfc6cfdafc4c74f661549b143c37913baeaffe45f",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\boldsymbol{\\inf x}}",
+      "sourceUTF8SHA256": "67b1eb177e4295322942fc8dfc6cfdafc4c74f661549b143c37913baeaffe45f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-boldSymbol-replaces-textItalic",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-9314dde91710e25479a57dbf8e8a308fe41b95ffa82186ccfa3b88c44494dc9f",
+      "family": "scope-boundary",
+      "source": "\\boldsymbol{\\mathit{\\inf x}}",
+      "sourceUTF8SHA256": "9314dde91710e25479a57dbf8e8a308fe41b95ffa82186ccfa3b88c44494dc9f",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-textItalic-replaces-boldSymbol",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-0e378117599db3f924695bfc20e271b412a7c0befe953eaf235aed91de3a8629",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathbf{\\inf x}}",
+      "sourceUTF8SHA256": "0e378117599db3f924695bfc20e271b412a7c0befe953eaf235aed91de3a8629",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "nearest-mathbf-replaces-textItalic",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-f9bfdecf762d5eb2e2ff88aabce00c9bc3aeb8c90a5b5f3c40eceecc5d8d7d19",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\mathrm{a}\\inf x}",
+      "sourceUTF8SHA256": "f9bfdecf762d5eb2e2ff88aabce00c9bc3aeb8c90a5b5f3c40eceecc5d8d7d19",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "restore-textItalic-after-inner-roman",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-b66c9f8ce85b048395f38d909c2da45563f4b8369b70c14fea5dc68f36cbcebc",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\inf x}\\inf x",
+      "sourceUTF8SHA256": "b66c9f8ce85b048395f38d909c2da45563f4b8369b70c14fea5dc68f36cbcebc",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "restore-outer-default-after-textItalic",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-6cd58cdd165a26cad93a2e725aa05bb91cf40b1af61aa0292a8318db9d3ddb64",
+      "family": "scope-boundary",
+      "source": "{\\scriptstyle \\mathit{\\inf x}}",
+      "sourceUTF8SHA256": "6cd58cdd165a26cad93a2e725aa05bb91cf40b1af61aa0292a8318db9d3ddb64",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "textItalic-in-scriptstyle",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-758a4ef9ba8bcdbc53085b683885904bb711939585078309c8adf73a678e13b0",
+      "family": "scope-boundary",
+      "source": "\\frac{\\mathit{\\inf x}}{y}",
+      "sourceUTF8SHA256": "758a4ef9ba8bcdbc53085b683885904bb711939585078309c8adf73a678e13b0",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "textItalic-in-fraction",
+      "note": "\\inf"
+    },
+    {
+      "id": "w11-5144af6139958a59d917c284e3dda94323150a421c89afa4c7d4a3bcb8f37b81",
+      "family": "scope-boundary",
+      "source": "\\mathit{\\operatorname{inf}x}",
+      "sourceUTF8SHA256": "5144af6139958a59d917c284e3dda94323150a421c89afa4c7d4a3bcb8f37b81",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "nominalSizes": [
+        20,
+        40
+      ],
+      "expectedPinnedAcceptance": "accept",
+      "v2PolicyToVerify": "operatorname-body-control-unchanged",
+      "note": "\\inf"
+    }
+  ]
+}

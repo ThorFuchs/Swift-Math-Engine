@@ -1,0 +1,99 @@
+import Foundation
+import CoreText
+import RhoeMath
+import RhoeMathModel
+import RhoeMathNativeContracts
+import RhoeMathNotation
+import RhoeMathCatalog
+import RhoeMathTeX
+import RhoeMathFontData
+import RhoeMathAppleFonts
+import RhoeMathOpenTypeResources
+import RhoeMathLayout
+
+struct Case { let id, source: String; let mode: MathMode; let budget: Int }
+struct Use: Encodable, Sendable { let resource: FontResource; let pointSize: DrawingPoints; let providerRevision: String }
+struct Record: Encodable {
+ let backend, id, source: String
+ let request: CompileRequest
+ let compilation: CompilationAvailability
+ let preparation: ResourcePreparationOutcome?
+ let outcome: NativeOutcome?
+ let fontUses: [Use]
+ let failure: String?
+}
+let cases: [Case] = [
+ .init(id:"fraction",source:#"\frac{x}{y}"#,mode:.display,budget:65536),
+ .init(id:"radical",source:#"\sqrt{x}"#,mode:.inline,budget:65536),
+ .init(id:"scripts",source:#"x_i^2"#,mode:.inline,budget:65536),
+ .init(id:"delimiter",source:#"\left(x\right)"#,mode:.display,budget:65536),
+ .init(id:"operator",source:#"\sum_{i=1}^n i"#,mode:.display,budget:65536),
+ .init(id:"accent",source:#"\hat{x}"#,mode:.inline,budget:65536),
+ .init(id:"table",source:#"\begin{matrix}x&y\\z&w\end{matrix}"#,mode:.display,budget:65536),
+ .init(id:"fraction-budget",source:#"\frac{x}{y}"#,mode:.display,budget:1),
+ .init(id:"radical-budget",source:#"\sqrt{x}"#,mode:.inline,budget:1),
+ .init(id:"scripts-budget",source:#"x_i^2"#,mode:.inline,budget:1),
+ .init(id:"delimiter-budget",source:#"\left(x\right)"#,mode:.display,budget:1),
+ .init(id:"operator-budget",source:#"\sum_{i=1}^n i"#,mode:.display,budget:1),
+ .init(id:"accent-budget",source:#"\hat{x}"#,mode:.inline,budget:1),
+ .init(id:"table-budget",source:#"\begin{matrix}x&y\\z&w\end{matrix}"#,mode:.display,budget:1),
+ .init(id:"malformed",source:#"\frac{x"#,mode:.inline,budget:65536)
+]
+func receipt(_ outcome: NativeOutcome, _ use: (FontID, DrawingPoints, (CTFont) throws -> Void) throws -> FontUseReceipt) throws -> [Use] {
+ guard case .laidOut(let result) = outcome else { return [] }
+ var receipts: [Use] = []
+ for operation in result.displayList.operations {
+  guard case .glyphs(let run) = operation else { continue }
+  let checked = try use(run.font,run.pointSize) { font in
+   guard run.glyphs.allSatisfy({ $0.glyph.rawValue != 0 && Int($0.glyph.rawValue) < CTFontGetGlyphCount(font) }) else { throw ContractError.invalid("live font glyph outside pinned face") }
+  }
+  receipts.append(.init(resource:checked.resource,pointSize:checked.pointSize,providerRevision:checked.providerRevision))
+ }
+ return receipts
+}
+let registry = try RegistrySnapshot.featuresPrimaryDotless()
+let engine = MathEngine(compiler: TeXCompiler(registry:registry))
+var records: [Record] = []
+for c in cases {
+ var budgets = EngineBudgets();budgets.drawOperations = c.budget
+ let request = try CompileRequest(sources:.init(primary:.init(key:.init(documentID:"SM0241."+c.id,revision:1),text:c.source,profile:.katex019)),registry:registry.identity,mode:c.mode,budgets:budgets)
+ let compilation = try engine.compile(request)
+ for backend in ["katex","opentype"] {
+  guard case .completed(.compiled(let document)) = compilation else {
+   records.append(.init(backend:backend,id:c.id,source:c.source,request:request,compilation:compilation,preparation:nil,outcome:nil,fontUses:[],failure:nil)); continue
+  }
+  do {
+   if backend == "katex" {
+    let owner = try KaTeXFontProvider(context:.featuresPrimaryDotless,operatorSelection:registry.operatorDelimiterSelection(),tableSelection:registry.tableSelection(),authoringSelection:registry.authoringSelection(),featureSelection:registry.featureSelection())
+    defer { try? owner.close() }
+    let input = try LayoutRequest(notation:document,profile:owner.context.layoutProfile,nominalSize:DrawingPoints(20),resources:owner.closure)
+    let prep = try owner.prepare(.init(profile:input.profile,resources:input.resources))
+    guard case .prepared = prep else { throw ContractError.invalid("actual KaTeX preparation unavailable") }
+    let result = try KaTeXLayout(metrics:owner.metrics).layout(input)
+    let uses = try receipt(result) { id,size,body in try owner.withVerifiedFont(id,pointSize:size,body:body) }
+    try owner.close()
+    records.append(.init(backend:backend,id:c.id,source:c.source,request:request,compilation:compilation,preparation:prep,outcome:result,fontUses:uses,failure:nil))
+   } else {
+    let owner = try OpenTypeFontProvider(data:OpenTypeMathResources.stixO3Data(),identity:.stixO3(),profile:.openTypeO3,maximumRequests:1)
+    defer { try? owner.close() }
+    let projection = try OpenTypeSemanticProjector().project(document,profile:owner.profile)
+    let input = try LayoutRequest(notation:document,profile:owner.profile,nominalSize:DrawingPoints(20),resources:owner.closure)
+    let layout = try OpenTypeLayout(metrics:owner.metrics,projection:projection,requestGate:owner.requestGate)
+    let (prep,result,uses) = try owner.perform(token:.init(id:"SM0241."+c.id,generation:1),request:input) { current in
+     let prep = try current.prepare(.init(profile:input.profile,resources:input.resources))
+     guard case .prepared = prep else { throw ContractError.invalid("actual OpenType preparation unavailable") }
+     let result = try layout.layout(input)
+     let uses = try receipt(result) { id,size,body in try current.withVerifiedFont(id,pointSize:size,body:body) }
+     return (prep,result,uses)
+    }
+    try owner.close()
+    records.append(.init(backend:backend,id:c.id,source:c.source,request:request,compilation:compilation,preparation:prep,outcome:result,fontUses:uses,failure:nil))
+   }
+  } catch {
+   records.append(.init(backend:backend,id:c.id,source:c.source,request:request,compilation:compilation,preparation:nil,outcome:nil,fontUses:[],failure:String(describing:error)))
+  }
+ }
+}
+let encoder = JSONEncoder();encoder.outputFormatting = [.sortedKeys,.withoutEscapingSlashes]
+let out = try encoder.encode(records)
+FileHandle.standardOutput.write(out);FileHandle.standardOutput.write(Data("\n".utf8))

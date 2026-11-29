@@ -1,0 +1,82 @@
+[
+  {
+    "bytes": 20476,
+    "destinationSHA256": "5430bd3b9224795f69aefaaadb636cc26a056d2cdbcae4335ad9b51fde58b988",
+    "digestCallReplacements": 1,
+    "donorBlob": "ff79dd09e35c345047df143bf953976fa998b9fa",
+    "donorSHA256": "dfa48754d00df5beb54e5392c3bc867fa05c2e411df6b4b8addcc58d1774f072",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/KaTeXFontProvider.swift",
+    "transformation": "digest boundary"
+  },
+  {
+    "bytes": 6568,
+    "destinationSHA256": "526028154485bc9428bd8a348a92eba23639a8145a731e5885e515db4caecabc",
+    "digestCallReplacements": 0,
+    "donorBlob": "a0b58ae2b230605ce71845b540abc0a0f1096f20",
+    "donorSHA256": "526028154485bc9428bd8a348a92eba23639a8145a731e5885e515db4caecabc",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/KaTeXPreparedTransaction.swift",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 21655,
+    "destinationSHA256": "7a646ac1bf07b10b93dd5bb754f69d8161d316c5219d583262599a37c51f78ad",
+    "digestCallReplacements": 0,
+    "donorBlob": "ae2ef02a298c628e6ed045b1c3e21eef1fb64a6e",
+    "donorSHA256": "7a646ac1bf07b10b93dd5bb754f69d8161d316c5219d583262599a37c51f78ad",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/OpenTypeFontProvider.swift",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 36587,
+    "destinationSHA256": "5a5b4a4467decdc6acddb0386136ae0c749c2f8c7a38588740c9c8ea3c088e54",
+    "digestCallReplacements": 0,
+    "donorBlob": "e2096b3cf7ec9c8790d5f2be4b9555b3aa1b5680",
+    "donorSHA256": "5a5b4a4467decdc6acddb0386136ae0c749c2f8c7a38588740c9c8ea3c088e54",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/OpenTypeMathTextOwner.swift",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 8973,
+    "destinationSHA256": "6222d9c4ff485953fb7c6c4d71031c451dc993a2e3f34eb9a518cda1d2c63758",
+    "digestCallReplacements": 1,
+    "donorBlob": "e9ad3f0eced243aa47e619d41929fb3f15979f1a",
+    "donorSHA256": "b749b4abd1eef1202593e27044eb163b97c8b0e83d1c92ebcf428c2454a7ced2",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/OpenTypeNativeFace.swift",
+    "transformation": "digest boundary"
+  },
+  {
+    "bytes": 11267,
+    "destinationSHA256": "b2e486aed2a070b877f4de4e0f963df6899c465fc24ce9931ac4792ae0ac4531",
+    "digestCallReplacements": 1,
+    "donorBlob": "91efb04509bff046bcd26e722750e4ca847a1322",
+    "donorSHA256": "59251c824f3bec58cd757ff2e72dfc83776deab536d33009fefe2fd3673659f0",
+    "mode": "100644",
+    "path": "Sources/RhoeMathAppleFonts/OpenTypeStyledTextShaper.swift",
+    "transformation": "digest boundary"
+  },
+  {
+    "bytes": 3335,
+    "destinationSHA256": "fe1947140e96d1077aae526eeae0ba3b8e6ba6cdd1c6fffc4ac85e6ec174b4cc",
+    "digestCallReplacements": 0,
+    "donorBlob": "62ac5d9a22b6476b67953ebd0a4bc7867a351034",
+    "donorSHA256": "fe1947140e96d1077aae526eeae0ba3b8e6ba6cdd1c6fffc4ac85e6ec174b4cc",
+    "mode": "100644",
+    "path": "Sources/RhoeMathNativeContractFixtures/PinnedKaTeXFontFixture.swift",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 1522,
+    "destinationSHA256": "0f31855fcf84cf4e6d954db46a891e5131807958dc40aae1e4640c21f4ce4d47",
+    "digestCallReplacements": 0,
+    "donorBlob": "06f3b64bbd90e1b62f111a9dc50f03a5015ba0bf",
+    "donorSHA256": "0f31855fcf84cf4e6d954db46a891e5131807958dc40aae1e4640c21f4ce4d47",
+    "mode": "100644",
+    "path": "Sources/RhoeMathNativeContracts/NativeFontAccess.swift",
+    "transformation": "byte-identical"
+  }
+]

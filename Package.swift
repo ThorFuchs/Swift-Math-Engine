@@ -1,6 +1,65 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
+var layoutTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathLayout", "RhoeMathFixtureKit", "RhoeMathContractFixtures"]
+var sharedTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]
+#if os(macOS)
+layoutTestDependencies += ["RhoeMathAppleFonts", "RhoeMathNativeContracts"]
+sharedTestDependencies += ["RhoeMathAppleFonts"]
+let nativeLayoutExcludes: [String] = []
+#else
+let nativeLayoutExcludes: [String] = [
+    "AuthoringDistanceUnderflowRegressionTests.swift",
+    "AuthoringSourceLayoutTests.swift",
+    "AuthoringStretchLayoutTests.swift",
+    "AuthoringTestSupport.swift",
+    "AuthoringTypedLayoutTests.swift",
+    "C04Support.swift",
+    "C05Support.swift",
+    "C06Support.swift",
+    "ClasslessMiddlePolicyTests.swift",
+    "CompatibilityDisplayEnvironmentTests.swift",
+    "CompatibilityStretchSourceLayoutTests.swift",
+    "DelimiterFenceRebuildTests.swift",
+    "EmptyFractionSourceTests.swift",
+    "FeatureDotlessTypedLayoutTests.swift",
+    "FeatureTypedLayoutTests.swift",
+    "FontStyleFixedNotationTests.swift",
+    "FontStyleLayoutTests.swift",
+    "GreekLayoutTests.swift",
+    "IndexedRootTests.swift",
+    "KaTeXLayoutTests.swift",
+    "LiveSourceLayoutTests.swift",
+    "OpenTypeDelimiterSourceTests.swift",
+    "OpenTypeLiveLayoutTests.swift",
+    "OpenTypeTraversalSourceTests.swift",
+    "OpenTypeW18LiveTests.swift",
+    "OpenTypeW23LiveTests.swift",
+    "OperatorDelimiterLayoutTests.swift",
+    "OrdinaryASCIITests.swift",
+    "PreparedTransactionTests.swift",
+    "RefinedDotlessConvergenceTests.swift",
+    "ScopedBuiltinNameConvergenceTests.swift",
+    "ScopedBuiltinNameCorrectionTests.swift",
+    "SymbolGeometryTests.swift",
+    "SymbolLayoutTests.swift",
+    "SymbolLiveSourceTests.swift",
+    "TableGeometryTests.swift",
+    "TableRuleExtentRegressionTests.swift",
+    "TableSourceLayoutTests.swift",
+    "TableStretchLayoutTests.swift",
+    "W23CommonEmptyFractionValidationTests.swift",
+    "W23CompatibilityContextTests.swift",
+    "W23RawDataLiteralContextTests.swift",
+    "W24SourceNativeLayoutTests.swift",
+    "W25SourceDelimiterLayoutTests.swift",
+    "W26SourceDecorationLayoutTests.swift",
+    "W26SourcePhysicalAccentTests.swift",
+    "W26SourceResourceAccountingTests.swift",
+    "W26SourceTableLayoutTests.swift",
+]
+#endif
+
 let package = Package(
     name: "SwiftMathEngine",
     platforms: [.macOS("27.0")],
@@ -46,14 +105,14 @@ let package = Package(
         .target(name: "RhoeMathFixtureKit", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "RhoeMathContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathFixtureKit", "SwiftMathDigest"]),
         .testTarget(name: "RhoeMathFixtureKitTests", dependencies: ["RhoeMathFixtureKit", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML"]),
-        .testTarget(name: "RhoeMathLayoutTests", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathLayout", "RhoeMathFixtureKit", "RhoeMathContractFixtures"]),
+        .testTarget(name: "RhoeMathLayoutTests", dependencies: layoutTestDependencies, exclude: nativeLayoutExcludes),
         .testTarget(name: "SM0232Tests", dependencies: ["RhoeMathContractFixtures", "RhoeMathFixtureKit", "RhoeMathModel", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathFontDataTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathMathMLTests", dependencies: ["RhoeMathFixtureKit", "RhoeMathContractFixtures", "RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathMathML", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathTeXTests", dependencies: ["RhoeMathContractFixtures", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathNotationTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
         .testTarget(name: "RhoeMathFoundationContractTests", dependencies: ["RhoeMath", "RhoeMathContractFixtures", "RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathContractTests"),
-        .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))], path: "Tests/RhoeMathOpenTypeSharedTests"),
+        .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/RhoeMathOpenTypeSharedTests"),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "RhoeMathModel", "RhoeMathNotation", "RhoeMathCatalog"])
     ],
@@ -61,5 +120,16 @@ let package = Package(
 )
 
 #if os(macOS)
-package.targets.append(.testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"]))
+package.products += [
+    .library(name: "RhoeMathNativeContracts", targets: ["RhoeMathNativeContracts"]),
+    .library(name: "RhoeMathAppleFonts", targets: ["RhoeMathAppleFonts"])
+]
+package.targets += [
+    .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
+    .target(name: "RhoeMathAppleFonts", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources", "SwiftMathDigest"]),
+    .target(name: "RhoeMathNativeContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathKaTeXResources"]),
+    .testTarget(name: "RhoeMathNativeContractTests", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
+    .testTarget(name: "RhoeMathAppleFontsTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathAppleFonts", "RhoeMathOpenTypeResources"]),
+    .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"])
+]
 #endif

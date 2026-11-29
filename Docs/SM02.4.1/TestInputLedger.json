@@ -1,0 +1,603 @@
+[
+  {
+    "bytes": 4899,
+    "destinationSHA256": "8ae1c6dff16bc932849efca34af9fa76c731e247031767b1990747d8a5091c9b",
+    "donorBlob": "e2672abf6f1a1bc6d13cacf6b93986a162f70e5a",
+    "donorSHA256": "8ae1c6dff16bc932849efca34af9fa76c731e247031767b1990747d8a5091c9b",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/KaTeXFontProviderTests.swift"
+  },
+  {
+    "bytes": 4306,
+    "destinationSHA256": "8040a1a72ba2fbb3ca7d5298509d89c929ec4067c7aaf74bbf8e3377498c2a31",
+    "donorBlob": "9881de1d8058a87db5bfafd8e00515f51010dda3",
+    "donorSHA256": "8040a1a72ba2fbb3ca7d5298509d89c929ec4067c7aaf74bbf8e3377498c2a31",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeBatchMeasurementTests.swift"
+  },
+  {
+    "bytes": 5171,
+    "destinationSHA256": "ae2d0c489a0277f0fa5e6a5bbfa953fe7263550b70f51d267ba523aa50657453",
+    "donorBlob": "9878d9c1847e3ffe206fe7c5a211142bbe474949",
+    "donorSHA256": "ae2d0c489a0277f0fa5e6a5bbfa953fe7263550b70f51d267ba523aa50657453",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeConstructionPreparationTests.swift"
+  },
+  {
+    "bytes": 3812,
+    "destinationSHA256": "b4d6c2f82b258744d0bf357a5ecaee760b998c9ef78f52c0e34c0d4dfdcb4260",
+    "donorBlob": "286549130181a2cc39e49ed7ba7ee4ab2395eb8c",
+    "donorSHA256": "b4d6c2f82b258744d0bf357a5ecaee760b998c9ef78f52c0e34c0d4dfdcb4260",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeNativeFaceTests.swift"
+  },
+  {
+    "bytes": 1704,
+    "destinationSHA256": "86fdc7e5d2bf75c3618cd7768d7c6224dee8e7e83669cc7c4f061a4b9966d23e",
+    "donorBlob": "edc6016f1c769228bc6be4546ca755d91ad1e694",
+    "donorSHA256": "86fdc7e5d2bf75c3618cd7768d7c6224dee8e7e83669cc7c4f061a4b9966d23e",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeStyledTextShaperTests.swift"
+  },
+  {
+    "bytes": 1094,
+    "destinationSHA256": "188b61a4dfacbe1b6a0fce306db2fb39b12aaeae7bf804324e4fd22ea93a375e",
+    "donorBlob": "b317583946e305ecabd6b9f2ca60c448897b5131",
+    "donorSHA256": "188b61a4dfacbe1b6a0fce306db2fb39b12aaeae7bf804324e4fd22ea93a375e",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeTextPreparationTests.swift"
+  },
+  {
+    "bytes": 3836,
+    "destinationSHA256": "48f11b8e56a06b1c86a577e25b68ae51aa9963edafe16e5b54d7af7bb894e654",
+    "donorBlob": "a76e7780525760b05232db5fe57823bef6f92cf5",
+    "donorSHA256": "48f11b8e56a06b1c86a577e25b68ae51aa9963edafe16e5b54d7af7bb894e654",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeW23PreparationTests.swift"
+  },
+  {
+    "bytes": 1964,
+    "destinationSHA256": "27ba23ab1d112c21de113f6ec93ab8809cc7fdb1b111ce83a2fc8a9fed049133",
+    "donorBlob": "a6de04c70b202cde4cb4dc144c95970ce4a6138c",
+    "donorSHA256": "27ba23ab1d112c21de113f6ec93ab8809cc7fdb1b111ce83a2fc8a9fed049133",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeW26AccentPreparationTests.swift"
+  },
+  {
+    "bytes": 1638,
+    "destinationSHA256": "81cb1c49af6390a4bfa4383ca36562cc39a1b985241ae3dd11edaa7313cf6250",
+    "donorBlob": "a025f20616a8e5b5c5ee1b010248f7ed6caa22cb",
+    "donorSHA256": "81cb1c49af6390a4bfa4383ca36562cc39a1b985241ae3dd11edaa7313cf6250",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/OpenTypeW26DecorationPreparationTests.swift"
+  },
+  {
+    "bytes": 4316,
+    "destinationSHA256": "8ece1fb924e8d305a7d2aabfad2d5b1c123243fb6010187453ec505f4a570c78",
+    "donorBlob": "0ac14ac09f8e204b1b10c26c94b1c5061c0252fa",
+    "donorSHA256": "8ece1fb924e8d305a7d2aabfad2d5b1c123243fb6010187453ec505f4a570c78",
+    "mode": "100644",
+    "path": "Tests/RhoeMathAppleFontsTests/STIXDirectSizeComparisonTests.swift"
+  },
+  {
+    "bytes": 1281,
+    "destinationSHA256": "672ac7bfe2bc369f92b487ba3963f8016e9d10997bfedc6633f7b281836b97f4",
+    "donorBlob": "b4005dbddd9fd594b590b037cee9c172acdab6b9",
+    "donorSHA256": "672ac7bfe2bc369f92b487ba3963f8016e9d10997bfedc6633f7b281836b97f4",
+    "mode": "100644",
+    "path": "Tests/RhoeMathNativeContractTests/NativeFontFixtureTests.swift"
+  },
+  {
+    "bytes": 1179,
+    "destinationSHA256": "0b1a7434417967a4368018335f3d0b4949dfdf2285a010a3399a17736d7d3527",
+    "donorBlob": "3e5ec42e80a7c8dc7a7aaa5fc886cdee3b12c1ca",
+    "donorSHA256": "0b1a7434417967a4368018335f3d0b4949dfdf2285a010a3399a17736d7d3527",
+    "mode": "100644",
+    "path": "Tests/RhoeMathNativeContractTests/NativeReceiptTests.swift"
+  },
+  {
+    "bytes": 7231,
+    "destinationSHA256": "8b16db79a45faad784c7eeb1d20e3c9fbf7a3de82b57668c67b7391eda24293d",
+    "donorBlob": "db712aafabc20b8ec038c6fb4f253831a2413a9e",
+    "donorSHA256": "8b16db79a45faad784c7eeb1d20e3c9fbf7a3de82b57668c67b7391eda24293d",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/AuthoringDistanceUnderflowRegressionTests.swift"
+  },
+  {
+    "bytes": 21685,
+    "destinationSHA256": "93e75ff2b454b2a4e70916b099905c28258ac5b466ded5fe733dbbecb43be791",
+    "donorBlob": "97f608e9e6f45b6a53a3cd6ec703eaeb3c1e675a",
+    "donorSHA256": "93e75ff2b454b2a4e70916b099905c28258ac5b466ded5fe733dbbecb43be791",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/AuthoringSourceLayoutTests.swift"
+  },
+  {
+    "bytes": 17950,
+    "destinationSHA256": "bf92d35874f866ceba94e9dda7de32064bee371438771457373d98ed54bdb77d",
+    "donorBlob": "c0969de3672b7804d1edfd24ab6bdc61593ac230",
+    "donorSHA256": "bf92d35874f866ceba94e9dda7de32064bee371438771457373d98ed54bdb77d",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/AuthoringStretchLayoutTests.swift"
+  },
+  {
+    "bytes": 3177,
+    "destinationSHA256": "01529cf09911fc70012bcd94829b0d1094c416211317243b4617dd5067bab1ec",
+    "donorBlob": "3ad95ba4ba325d0e5aed298288ef2ee9f2c41e7e",
+    "donorSHA256": "01529cf09911fc70012bcd94829b0d1094c416211317243b4617dd5067bab1ec",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/AuthoringTestSupport.swift"
+  },
+  {
+    "bytes": 12415,
+    "destinationSHA256": "6385ffcd9b7bc84fab740f8e459cb6e23a826bb20ec2edc5d90d34f6d2867b96",
+    "donorBlob": "b68d80fa401cf2868b135098388b63b4dd936e9b",
+    "donorSHA256": "6385ffcd9b7bc84fab740f8e459cb6e23a826bb20ec2edc5d90d34f6d2867b96",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/AuthoringTypedLayoutTests.swift"
+  },
+  {
+    "bytes": 5637,
+    "destinationSHA256": "f3a024202d0a8fc94f5633bf7a3cf86b4255021aa1880572ddda196261962606",
+    "donorBlob": "6fdca0e229561883e10c174d9d0a567ab7f8fcbb",
+    "donorSHA256": "f3a024202d0a8fc94f5633bf7a3cf86b4255021aa1880572ddda196261962606",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/C04Support.swift"
+  },
+  {
+    "bytes": 3642,
+    "destinationSHA256": "7beef75395a4eb683afc93bd1a5a35ace2110e0103aef0083d62b729a4023cf9",
+    "donorBlob": "a170817cf0750cbf81e4130185e2096960bf4910",
+    "donorSHA256": "7beef75395a4eb683afc93bd1a5a35ace2110e0103aef0083d62b729a4023cf9",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/C05Support.swift"
+  },
+  {
+    "bytes": 4996,
+    "destinationSHA256": "d064a2a3db7b139bf132b8cfa7a57d49e4774ba49d0f14b836d187101223afd0",
+    "donorBlob": "fe7fad30f8817fca0d2ffa42f1a20c0562263d0d",
+    "donorSHA256": "d064a2a3db7b139bf132b8cfa7a57d49e4774ba49d0f14b836d187101223afd0",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/C06Support.swift"
+  },
+  {
+    "bytes": 12859,
+    "destinationSHA256": "7a08ac952ca88e127f73d0305cf65cfffa8b1ebc321dbf26e840dd2d6e8e6082",
+    "donorBlob": "3492cbc84008504cdbe4584a030d73952a93a2e4",
+    "donorSHA256": "7a08ac952ca88e127f73d0305cf65cfffa8b1ebc321dbf26e840dd2d6e8e6082",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/ClasslessMiddlePolicyTests.swift"
+  },
+  {
+    "bytes": 11479,
+    "destinationSHA256": "12e7d89de0c416376c482b7646d19389cdb12283d158e16e7303c73457788d28",
+    "donorBlob": "58ffb61d998fa735ab1c7fa1d47d082ef4d42b53",
+    "donorSHA256": "12e7d89de0c416376c482b7646d19389cdb12283d158e16e7303c73457788d28",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/CompatibilityDisplayEnvironmentTests.swift"
+  },
+  {
+    "bytes": 16821,
+    "destinationSHA256": "5394a651b9ade2871fec54848ec661d92d27fff22b413db079dcacaadbe47d8f",
+    "donorBlob": "1f4351ac81906d65d7c94d4d95fc580f11443056",
+    "donorSHA256": "5394a651b9ade2871fec54848ec661d92d27fff22b413db079dcacaadbe47d8f",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/CompatibilityStretchSourceLayoutTests.swift"
+  },
+  {
+    "bytes": 10500,
+    "destinationSHA256": "7c33cc68f762c0c137e3e98cdab8fd8c65aebc9905c35ce8381290ac7808bfa8",
+    "donorBlob": "a7c0378fd56929d437afe1a0ba18733bca1df4e5",
+    "donorSHA256": "7c33cc68f762c0c137e3e98cdab8fd8c65aebc9905c35ce8381290ac7808bfa8",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/DelimiterFenceRebuildTests.swift"
+  },
+  {
+    "bytes": 19872,
+    "destinationSHA256": "b3987043bf6fee264c8a08d4503b513613ef1895b61607fe399f5eb95965fddc",
+    "donorBlob": "2be0959986c236863d12cf26b67d687e64bdd4d0",
+    "donorSHA256": "b3987043bf6fee264c8a08d4503b513613ef1895b61607fe399f5eb95965fddc",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/EmptyFractionSourceTests.swift"
+  },
+  {
+    "bytes": 5124,
+    "destinationSHA256": "a444d3859f8c2f374dd51726f911256e0ac20d6d4956813ddc2d4516cbb29767",
+    "donorBlob": "e0b666c4254991bc64b991e7f63df14e2cd6da0f",
+    "donorSHA256": "a444d3859f8c2f374dd51726f911256e0ac20d6d4956813ddc2d4516cbb29767",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/FeatureDotlessTypedLayoutTests.swift"
+  },
+  {
+    "bytes": 15998,
+    "destinationSHA256": "1fd92dc24928c0e52c8babecbf07e465288d39879a340d01671260ea19643682",
+    "donorBlob": "ecf640c2fe0094ed449716449096eb02e552ba31",
+    "donorSHA256": "1fd92dc24928c0e52c8babecbf07e465288d39879a340d01671260ea19643682",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/FeatureTypedLayoutTests.swift"
+  },
+  {
+    "bytes": 4803,
+    "destinationSHA256": "81255bd89fe5b8d978ca207d61dfa496f6be815cebbde6b70bafe9ba681a65e6",
+    "donorBlob": "58cedb3e84d658577b651f04bd35b1723d6a44a3",
+    "donorSHA256": "81255bd89fe5b8d978ca207d61dfa496f6be815cebbde6b70bafe9ba681a65e6",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/FontStyleFixedNotationTests.swift"
+  },
+  {
+    "bytes": 11557,
+    "destinationSHA256": "2e5e063837c21ec9ecd3d61d7f29a927cc02c2c26cf5c882c7a3cfde9cede290",
+    "donorBlob": "9965f51efcea590ff2d75fa816969676a9c2d4dc",
+    "donorSHA256": "2e5e063837c21ec9ecd3d61d7f29a927cc02c2c26cf5c882c7a3cfde9cede290",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/FontStyleLayoutTests.swift"
+  },
+  {
+    "bytes": 22322,
+    "destinationSHA256": "60259fb55c56d512fa39f00fd5aff7d8029fa12140dbb2e593199ee3f7146872",
+    "donorBlob": "d3b91ee51badf62d6ab53171fb56845cd4cd8c0a",
+    "donorSHA256": "60259fb55c56d512fa39f00fd5aff7d8029fa12140dbb2e593199ee3f7146872",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/GreekLayoutTests.swift"
+  },
+  {
+    "bytes": 12943,
+    "destinationSHA256": "63bed6350825e4ba20d9f90ae17d7d0af3be2873288605c860f753fa54ffbd8f",
+    "donorBlob": "78b25c3689351264eed5e93385bf525c0e4d3db4",
+    "donorSHA256": "63bed6350825e4ba20d9f90ae17d7d0af3be2873288605c860f753fa54ffbd8f",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/IndexedRootTests.swift"
+  },
+  {
+    "bytes": 12601,
+    "destinationSHA256": "23ef32023d4d3106c4f59f4629ea201282dbfadd465549cf4b2ef33b1dc04594",
+    "donorBlob": "2c4e46c7e8753a9043f343b21ecb99a3df1d3d0c",
+    "donorSHA256": "23ef32023d4d3106c4f59f4629ea201282dbfadd465549cf4b2ef33b1dc04594",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/KaTeXLayoutTests.swift"
+  },
+  {
+    "bytes": 13255,
+    "destinationSHA256": "5297e72499a55846027dc61d2e0bad73f1ce488b9dac95f61a1189efddb2c15f",
+    "donorBlob": "d695bcc5615d5ed8d33cc3fb07a18088b45b0cd5",
+    "donorSHA256": "5297e72499a55846027dc61d2e0bad73f1ce488b9dac95f61a1189efddb2c15f",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/LiveSourceLayoutTests.swift"
+  },
+  {
+    "bytes": 16902,
+    "destinationSHA256": "1959b84b2d32742fcd3e42fe117b57596487a8abdd266babdaf002e62d341475",
+    "donorBlob": "e6d84e3fd87bd5c3526e713e8309ffef30782570",
+    "donorSHA256": "1959b84b2d32742fcd3e42fe117b57596487a8abdd266babdaf002e62d341475",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OpenTypeDelimiterSourceTests.swift"
+  },
+  {
+    "bytes": 5840,
+    "destinationSHA256": "c015e0c7f4ed1af0cbfbf93fd065ae74768fb4c16dc2959af3194615ee85cb10",
+    "donorBlob": "c3893d295e4bbe311465a68bfaa94ff8f7e64dac",
+    "donorSHA256": "c015e0c7f4ed1af0cbfbf93fd065ae74768fb4c16dc2959af3194615ee85cb10",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OpenTypeLiveLayoutTests.swift"
+  },
+  {
+    "bytes": 10804,
+    "destinationSHA256": "b465d3aca442f2fd99b4c9759fb0d4b50b145b5f726af9cb754b4f95761bf364",
+    "donorBlob": "3e04bbe3d388c76dff822afad37bce62df5a10ab",
+    "donorSHA256": "b465d3aca442f2fd99b4c9759fb0d4b50b145b5f726af9cb754b4f95761bf364",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OpenTypeTraversalSourceTests.swift"
+  },
+  {
+    "bytes": 11338,
+    "destinationSHA256": "a64c8b1f4f6553c4a9fcc16e4f41b477a47061dc2730c7b72c1d8762327da47a",
+    "donorBlob": "0874684702bfa48e7ab4e6a355810d36f6da2efe",
+    "donorSHA256": "a64c8b1f4f6553c4a9fcc16e4f41b477a47061dc2730c7b72c1d8762327da47a",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OpenTypeW18LiveTests.swift"
+  },
+  {
+    "bytes": 12846,
+    "destinationSHA256": "43a4cd60e1a10292919a581ddedd6fb4a77c73c5a8b9929fee20beb9a0d53e6c",
+    "donorBlob": "9c5ead56a732b1b51da6c4d0df14654af6050edc",
+    "donorSHA256": "43a4cd60e1a10292919a581ddedd6fb4a77c73c5a8b9929fee20beb9a0d53e6c",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OpenTypeW23LiveTests.swift"
+  },
+  {
+    "bytes": 20578,
+    "destinationSHA256": "ae44b6e4bcd4c16387b009c6ce0a80e332854502ed8e7dbee3bd91808a6ca0a3",
+    "donorBlob": "4ba61a9f16918528ba7a8ec89491ede4f4b0378f",
+    "donorSHA256": "ae44b6e4bcd4c16387b009c6ce0a80e332854502ed8e7dbee3bd91808a6ca0a3",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OperatorDelimiterLayoutTests.swift"
+  },
+  {
+    "bytes": 11625,
+    "destinationSHA256": "a34f051c5b82704ad0d93be49c01676bd75b104af6a61a8a725bb769835d978e",
+    "donorBlob": "21027ca9721375423de417b71d260808fd55179a",
+    "donorSHA256": "a34f051c5b82704ad0d93be49c01676bd75b104af6a61a8a725bb769835d978e",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/OrdinaryASCIITests.swift"
+  },
+  {
+    "bytes": 9657,
+    "destinationSHA256": "604f625bfe1517be04d761c797436452e18408ecd675bb0e6e47646a127c7643",
+    "donorBlob": "8a22a6cae705ddf3f9b66b124da2a73701c37982",
+    "donorSHA256": "604f625bfe1517be04d761c797436452e18408ecd675bb0e6e47646a127c7643",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/PreparedTransactionTests.swift"
+  },
+  {
+    "bytes": 6834,
+    "destinationSHA256": "e1896b27135b8c6a7341a3e9fc8f5cad0438baa53dba7a18dcc7ec53da7ec972",
+    "donorBlob": "5156f6e25e6c7baebf6ce8a0a0de4470f4a24e8d",
+    "donorSHA256": "e1896b27135b8c6a7341a3e9fc8f5cad0438baa53dba7a18dcc7ec53da7ec972",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/RefinedDotlessConvergenceTests.swift"
+  },
+  {
+    "bytes": 5960,
+    "destinationSHA256": "e02cecebda5c2c7f4dedced0baff99ad0c786fc1642718ef97f178b0c95e4a62",
+    "donorBlob": "7a2ecc63be6217d27b62db18f5ee02ae6904325d",
+    "donorSHA256": "e02cecebda5c2c7f4dedced0baff99ad0c786fc1642718ef97f178b0c95e4a62",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameConvergenceTests.swift"
+  },
+  {
+    "bytes": 16385,
+    "destinationSHA256": "556993c2083751a08c77c5c52dd61a6044a4f257c9e2902fbfbe5b69a2f9dda2",
+    "donorBlob": "31b93fbab7e9fee5d0f1287552021462b425a4f1",
+    "donorSHA256": "556993c2083751a08c77c5c52dd61a6044a4f257c9e2902fbfbe5b69a2f9dda2",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameCorrectionTests.swift"
+  },
+  {
+    "bytes": 6426,
+    "destinationSHA256": "3e93d61279f270c8440d8d341927531c8b1bb6ec965087c08aa4b8ad3a1ba84b",
+    "donorBlob": "f900617553ea2b7a9f8b283eb7f90cf5bd146202",
+    "donorSHA256": "3e93d61279f270c8440d8d341927531c8b1bb6ec965087c08aa4b8ad3a1ba84b",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/SymbolGeometryTests.swift"
+  },
+  {
+    "bytes": 16409,
+    "destinationSHA256": "6e2e2457f969cc2de29ca429ccafcaa5572721ec3313a89e7e1152ab718acf9d",
+    "donorBlob": "a50c32dc13591b9dae139da4ce8e16f1bc5690c0",
+    "donorSHA256": "6e2e2457f969cc2de29ca429ccafcaa5572721ec3313a89e7e1152ab718acf9d",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/SymbolLayoutTests.swift"
+  },
+  {
+    "bytes": 14192,
+    "destinationSHA256": "da96de901eed3ef10bf5ddb3cfadf404d7f096f3b627ab8312670b5a315105a2",
+    "donorBlob": "bc7a87cd410f335e85e2a8bfcd4d458f09f8c2eb",
+    "donorSHA256": "da96de901eed3ef10bf5ddb3cfadf404d7f096f3b627ab8312670b5a315105a2",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/SymbolLiveSourceTests.swift"
+  },
+  {
+    "bytes": 11956,
+    "destinationSHA256": "4631be8043b7727d1da47156e618efcf5bb8bb6e38c1886be4d0d6f16bb34d33",
+    "donorBlob": "4706317a3429b95faeb08d1099ecf590c1987f94",
+    "donorSHA256": "4631be8043b7727d1da47156e618efcf5bb8bb6e38c1886be4d0d6f16bb34d33",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/TableGeometryTests.swift"
+  },
+  {
+    "bytes": 6913,
+    "destinationSHA256": "a4ffbb57cd02e717d87bf676a2e0dd45383420cd98a66584f497363e8bfa5c58",
+    "donorBlob": "e73446e5d31e20f01d6dc44bc6b3e2df3db951fc",
+    "donorSHA256": "a4ffbb57cd02e717d87bf676a2e0dd45383420cd98a66584f497363e8bfa5c58",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/TableRuleExtentRegressionTests.swift"
+  },
+  {
+    "bytes": 18145,
+    "destinationSHA256": "17519dc3bfd1a3f9d5e479467872a5ef2938c8815de2990e0f9cf00c6bc52c8f",
+    "donorBlob": "f26060b58874ed7b170ba31a1c60601c9d26119b",
+    "donorSHA256": "17519dc3bfd1a3f9d5e479467872a5ef2938c8815de2990e0f9cf00c6bc52c8f",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/TableSourceLayoutTests.swift"
+  },
+  {
+    "bytes": 16018,
+    "destinationSHA256": "0df66550711b64203180bdfb2da42b8e5b7371c0db5d6938939d39da66749016",
+    "donorBlob": "4132f7c189caf698b5d1311ac77fdec82f10dc47",
+    "donorSHA256": "0df66550711b64203180bdfb2da42b8e5b7371c0db5d6938939d39da66749016",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/TableStretchLayoutTests.swift"
+  },
+  {
+    "bytes": 7032,
+    "destinationSHA256": "d9b6a1c5867789f863ac522e901b1c51ff589b0cb83940a0f38d55c596083a88",
+    "donorBlob": "f836a157574e2e850c09a1931abcf5159bd889b2",
+    "donorSHA256": "d9b6a1c5867789f863ac522e901b1c51ff589b0cb83940a0f38d55c596083a88",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W23CommonEmptyFractionValidationTests.swift"
+  },
+  {
+    "bytes": 8306,
+    "destinationSHA256": "3cff72e3af77acbcfe8b045e4427f7d9700a5d5f4342c49c39b8f178ad2b31f2",
+    "donorBlob": "38adebe2a513f2019396e0e0b144c83bd998288d",
+    "donorSHA256": "3cff72e3af77acbcfe8b045e4427f7d9700a5d5f4342c49c39b8f178ad2b31f2",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W23CompatibilityContextTests.swift"
+  },
+  {
+    "bytes": 9251,
+    "destinationSHA256": "c8516e73877a8e1ce39e7f994646ca4cd5824b3e41da42eb08ce8a3311d165fe",
+    "donorBlob": "d59298c2ee94748250f6b9996096ba16c5f662dc",
+    "donorSHA256": "c8516e73877a8e1ce39e7f994646ca4cd5824b3e41da42eb08ce8a3311d165fe",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W23RawDataLiteralContextTests.swift"
+  },
+  {
+    "bytes": 22037,
+    "destinationSHA256": "d747a00d4fc406dd15d04df171ba67390a83ea272273ac6a5223ca3d13cb5b01",
+    "donorBlob": "27087b795ab0c221316a484335a552e9ffe29cd8",
+    "donorSHA256": "d747a00d4fc406dd15d04df171ba67390a83ea272273ac6a5223ca3d13cb5b01",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W24SourceNativeLayoutTests.swift"
+  },
+  {
+    "bytes": 34800,
+    "destinationSHA256": "eae17613c08d4f626f1e1ac021f769fe5680b166257ac1ee8556b50c42c45bc6",
+    "donorBlob": "851dbefbdf2d39b9e4c1246bc57692d6ef28a252",
+    "donorSHA256": "eae17613c08d4f626f1e1ac021f769fe5680b166257ac1ee8556b50c42c45bc6",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W25SourceDelimiterLayoutTests.swift"
+  },
+  {
+    "bytes": 10469,
+    "destinationSHA256": "f9f8d48100fe25a8c53719ba58f8d42d7e9a4e3ca6ec0698f4b366f7d51afedc",
+    "donorBlob": "f77f27287130f84afac360de5c70c5d640cb1c63",
+    "donorSHA256": "f9f8d48100fe25a8c53719ba58f8d42d7e9a4e3ca6ec0698f4b366f7d51afedc",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W26SourceDecorationLayoutTests.swift"
+  },
+  {
+    "bytes": 13037,
+    "destinationSHA256": "73f0645657e227f170bdd64b685e02dadf8afcd5f930514d9a943dcd6378ac26",
+    "donorBlob": "de8bd4038e467d6645ed3d5f9b6f30fb1faaab9b",
+    "donorSHA256": "73f0645657e227f170bdd64b685e02dadf8afcd5f930514d9a943dcd6378ac26",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W26SourcePhysicalAccentTests.swift"
+  },
+  {
+    "bytes": 7383,
+    "destinationSHA256": "a3f11de403456c192be382c3cc4dbd11172bbfa9f74994f144a14212d16c583a",
+    "donorBlob": "5c1be8deec373a6bcb635ac39e12502106aa03ac",
+    "donorSHA256": "a3f11de403456c192be382c3cc4dbd11172bbfa9f74994f144a14212d16c583a",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W26SourceResourceAccountingTests.swift"
+  },
+  {
+    "bytes": 6702,
+    "destinationSHA256": "0020f9d1f7593fac292555acff418cf067b010f2f08400b43b90b9076c23a999",
+    "donorBlob": "88c32e437aabcc25fde9e0b657bd6c97e034ad3d",
+    "donorSHA256": "0020f9d1f7593fac292555acff418cf067b010f2f08400b43b90b9076c23a999",
+    "mode": "100644",
+    "path": "Tests/RhoeMathLayoutTests/W26SourceTableLayoutTests.swift"
+  },
+  {
+    "bytes": 17415,
+    "destinationSHA256": "b732137d0562fc5e8867b934c0d0fa12aa8e0623e3753c943ba95880a8bc1f8e",
+    "donorBlob": "d56c6355392225a4187fe7c5d0b8fa784f1b1822",
+    "donorSHA256": "b732137d0562fc5e8867b934c0d0fa12aa8e0623e3753c943ba95880a8bc1f8e",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C05/Reference/expectations.json"
+  },
+  {
+    "bytes": 152806,
+    "destinationSHA256": "152728ba827e596f0f7630b81fc7460f7cda09b82aca09b43d0d95ef4134abed",
+    "donorBlob": "6236c1b6ef390c95f06245f7ba490a9bcffad521",
+    "donorSHA256": "152728ba827e596f0f7630b81fc7460f7cda09b82aca09b43d0d95ef4134abed",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C06/Reference/expectations.json"
+  },
+  {
+    "bytes": 95879,
+    "destinationSHA256": "1e72fc6b451a565e60b1eb7e89f4738eb74f35edfcf3c9c273015700b42ae04d",
+    "donorBlob": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+    "donorSHA256": "1e72fc6b451a565e60b1eb7e89f4738eb74f35edfcf3c9c273015700b42ae04d",
+    "mode": "100644",
+    "path": "ThirdParty/KaTeX/Source/src/fontMetricsData.js"
+  },
+  {
+    "bytes": 57172,
+    "destinationSHA256": "f1d58336f967b3f7052376c0e92a5f006f6f895fb63639ab2c2f39cd5d11e22d",
+    "donorBlob": "3876127aa7edd39ebb0db9b55d6c338da2a0af15",
+    "donorSHA256": "f1d58336f967b3f7052376c0e92a5f006f6f895fb63639ab2c2f39cd5d11e22d",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C08/Reference/source-corpus.json"
+  },
+  {
+    "bytes": 19832,
+    "destinationSHA256": "e992f30236015dc6d0002ac22cf4b19ad0db0e34920203488be678a560859c0f",
+    "donorBlob": "ddf0e14a23e7c52a4fabda23cc05c8d49b7b7ff6",
+    "donorSHA256": "e992f30236015dc6d0002ac22cf4b19ad0db0e34920203488be678a560859c0f",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C08/Reference/native-gap-controls.json"
+  },
+  {
+    "bytes": 339334,
+    "destinationSHA256": "4c0812a3444586ac369be17be1d2a438c92cb1659864ae731df75b0f8924c95a",
+    "donorBlob": "88417d20b7f2e31e29b184bbc9df17dcc0d0a779",
+    "donorSHA256": "4c0812a3444586ac369be17be1d2a438c92cb1659864ae731df75b0f8924c95a",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C07/Reference/symbols-main.json"
+  },
+  {
+    "bytes": 915633,
+    "destinationSHA256": "e41b333844e1e43310472e6ea4b11a25703ca11d1882e7dc7b47bd86868b93a5",
+    "donorBlob": "73e43a53f8b9c91f45cde720b07a7d1a39f65e01",
+    "donorSHA256": "e41b333844e1e43310472e6ea4b11a25703ca11d1882e7dc7b47bd86868b93a5",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C07/Reference/symbols-ams.json"
+  },
+  {
+    "bytes": 1141184,
+    "destinationSHA256": "2b4387213ed296cc71126cb9e1a1d19a9aff7d18fb16e8d02c6a680a3e50ba24",
+    "donorBlob": "1edb5549fe48b6361cee46a0ee6281f2ae55d574",
+    "donorSHA256": "2b4387213ed296cc71126cb9e1a1d19a9aff7d18fb16e8d02c6a680a3e50ba24",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C07/Reference/symbols-all.json"
+  },
+  {
+    "bytes": 11146,
+    "destinationSHA256": "0ea953123f8fced154252083cb6fdf2fe65cfd32a40be08ca44ce87f1ab85c89",
+    "donorBlob": "de89dc9c325e6a23a0a970b488e025281a1c533f",
+    "donorSHA256": "0ea953123f8fced154252083cb6fdf2fe65cfd32a40be08ca44ce87f1ab85c89",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C09/Reference/dotless-cases.json"
+  },
+  {
+    "bytes": 584683,
+    "destinationSHA256": "7bd49bf0d93653e2466ec3f73e4602774f143f8b70d8267e67f12a62e00d21c1",
+    "donorBlob": "f4283814096d4fa35b452d0230e234ac75747636",
+    "donorSHA256": "7bd49bf0d93653e2466ec3f73e4602774f143f8b70d8267e67f12a62e00d21c1",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C09/Reference/ScopedNameFix/A-scoped-records.json"
+  },
+  {
+    "bytes": 10803,
+    "destinationSHA256": "08a180d42e6464f40097a26b6322c6cbf340593a84522436e6a36635de7c4184",
+    "donorBlob": "db113a2301d43a999297b7be926eb4b66a60eab6",
+    "donorSHA256": "08a180d42e6464f40097a26b6322c6cbf340593a84522436e6a36635de7c4184",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C10/Reference/quality-probes.json"
+  },
+  {
+    "bytes": 51699,
+    "destinationSHA256": "3adfc57cdce84fb8b1f9308375da29facd6cb2460e3c4c405bcc60ebc37110af",
+    "donorBlob": "cbe3b776867062c65f7c49739b5b59e35a6bce22",
+    "donorSHA256": "3adfc57cdce84fb8b1f9308375da29facd6cb2460e3c4c405bcc60ebc37110af",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C10/Reference/scoped-name-regressions.json"
+  },
+  {
+    "bytes": 2917,
+    "destinationSHA256": "2a211c234e6547e32077b63cf80381e29cf199799c438760dd80e84627c8b662",
+    "donorBlob": "0875f0846de603343f655acda603b83b5e41c76f",
+    "donorSHA256": "2a211c234e6547e32077b63cf80381e29cf199799c438760dd80e84627c8b662",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/C/C11/MiddlePolicy/Reference/original-requests.json"
+  },
+  {
+    "bytes": 6947,
+    "destinationSHA256": "b90b7efb903721469590be4b1d6b3f378edbd68184950825b2ca19e27568bc1c",
+    "donorBlob": "8c21f5d5733cc5ee87eb1b30cfaae5f2b7bd59a7",
+    "donorSHA256": "b90b7efb903721469590be4b1d6b3f378edbd68184950825b2ca19e27568bc1c",
+    "mode": "100644",
+    "path": "Specs/A12/geometry.expected.json"
+  },
+  {
+    "bytes": 2493,
+    "destinationSHA256": "f91fed1c38362ee77ee173749e6d503d52a02c9638c764f3334401fe1eb05eae",
+    "disposition": "restored complete original conditional source",
+    "donorBlob": "732c181a335a84dda128eb2685a9db1dbf00607d",
+    "donorSHA256": "f91fed1c38362ee77ee173749e6d503d52a02c9638c764f3334401fe1eb05eae",
+    "mode": "100644",
+    "path": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift"
+  }
+]
