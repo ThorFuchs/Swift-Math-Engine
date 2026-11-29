@@ -9,6 +9,20 @@
     "publishedReplayLedger": false,
     "readerRefusal": "Evidence stream hash/length mismatch"
   },
+  "callerMutationDuringConsumption": {
+    "rawLogSHA256": "15e445fe987e58ce70e44338a8e008e12957c8914ca3ff32838347edc8fb1796",
+    "result": {
+      "callerExit": 1,
+      "case": "original K201 caller; disposable input modified during second-pass consumption",
+      "changedSHA256": "46f5dac48611cd51c13183814f5c41571ee9483fff989437c7842de0a92cda7f",
+      "inputBytes": 132095485,
+      "marker": "changed-after-65536-second-pass-bytes",
+      "originalSHA256": "86a0753c9efc4dd328869fcdea63b61419760ed2c806ba7ac81eb147adbcc9f6",
+      "publishedReplayLedger": false,
+      "readerRefusal": "Evidence stream hash/length mismatch"
+    },
+    "scope": "local macOS preflight of the revised probe; both hosted lanes remain required"
+  },
   "firstHostedLinuxAttempt": {
     "archiveSHA256": "4ad594a21da6eadb0910361901a2a689da66da0924ed3bb58c8c4c9efd11d7da",
     "commit": "18c9e764be25e258b1115c188cdf38208f45bf9f",
@@ -22,6 +36,13 @@
     "privateBackupManifestSHA256": "7e039765b023dd2ddad2a1df3d7f5b9249a1b0b2ef1958f39c99968edc711a5c",
     "result": "test command passed, but raw text omitted 40 individual Swift Testing completion records; membership stage failed rather than infer outcomes",
     "run": 46265309133
+  },
+  "fourthHostedLinuxAttempt": {
+    "archiveSHA256": "d54056f6d9cf77fe20fff756308cbde7bcb95b5794f6ce181a9e4219750799d5",
+    "commit": "d840b719b120386290d01b7c4d83434ed1ed0a27",
+    "privateBackupManifestSHA256": "a598718149b5f2d3684f8ca8aefbe19ad7533e4bb12f0fe45384e94f1b0c91b3",
+    "result": "all 779 tests, structured membership and 1221-row source/mode reconciliation passed; binary inventory found the test module in a shared library and the separate runner but did not yet associate them",
+    "run": 46269415278
   },
   "intermediateHostedLinuxAttempt": {
     "archiveSHA256": "ba17cd48ec431174d50c3aee408b3f841606a230752f2c083f4b38b07202c066",

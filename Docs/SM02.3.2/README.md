@@ -33,10 +33,12 @@ the second pass with a caller that publishes only after successful completion.
 A Linux-only control also preserves the original missing-local Git fallback
 refusals; the original macOS Git fallback tests remain unchanged.
 The unchanged K201 historical replay and macOS O301 worker tests are retained.
-The K201 replay publishes its ledger after the actual reader returns. A separate isolated process-interposition control mutates a disposable K201 copy
-immediately before the second open, runs the unchanged historical caller, and
-requires a hash refusal with no replay ledger publication. Local macOS preflight
-passed; both hosted executions remain required.
+The K201 replay publishes its ledger after the actual reader returns. Separate
+isolated process-interposition controls mutate disposable K201 copies immediately
+before the second open and after the first 65,536 second-pass bytes have been
+read. Each runs the unchanged historical caller and requires a hash refusal with
+no replay ledger publication. Local macOS preflight passed; both hosted
+executions remain required.
 
 `GeometryComparison.json` records ten unchanged fixed-geometry tests run on an
 independent donor source snapshot and on the destination. These are numerical
