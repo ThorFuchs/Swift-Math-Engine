@@ -1,0 +1,12 @@
+[
+  {
+    "donorBlob": "e73446e5d31e20f01d6dc44bc6b3e2df3db951fc",
+    "path": "Tests/RhoeMathLayoutTests/TableRuleExtentRegressionTests.swift",
+    "reason": "requires C13AuthoringEvidence from AuthoringTestSupport, whose complete original closure requires the unadmitted Apple font provider"
+  },
+  {
+    "donorBlob": "4706317a3429b95faeb08d1099ecf590c1987f94",
+    "path": "Tests/RhoeMathLayoutTests/TableGeometryTests.swift",
+    "reason": "requires C04Support, whose original closure requires the unadmitted Apple font provider"
+  }
+]

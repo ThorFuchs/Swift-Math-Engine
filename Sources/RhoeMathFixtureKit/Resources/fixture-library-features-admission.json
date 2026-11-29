@@ -1,0 +1,20 @@
+{
+  "catalogVersion": "proposal-w16-a15.1",
+  "catalogSHA256": "7bdb4a5caef7b97f0001dbcb0931c4f5c3e73ddee9fb5f7167ec2e0932471b7f",
+  "projectionVersion": "outline-proposal-w16-a15.1",
+  "projectionSHA256": "146cf8012fa46dfe8b45a2ebcf43c63bb40e10bb4e8d8420fe832ae29baa2204",
+  "baselineCatalogVersion": "seed-2026-10-21.2",
+  "baselineCatalogSHA256": "a31b8ae120eb621733269e987ec22fbe85ef49ac8f6ac93d66b38a7d39169279",
+  "parent": {
+    "catalogVersion": "review-2026-10-24.1",
+    "catalogSHA256": "f3dd2660f23204787d6010ae128faa59893e3c1c13dd2345a73cbec1cc7f544b",
+    "projectionVersion": "outline-2026-10-24.1",
+    "projectionSHA256": "273f202f829bb4e6d8c2a056911a2710d9eb0810757f476c5a61608b6b0ed2bd"
+  },
+  "revision": "E17.fixture-library.features.v1",
+  "implementationSHA": "00586a992ab5c599f33202712e30743325657009",
+  "operationCheckpointSHA": "00586a992ab5c599f33202712e30743325657009",
+  "nativeCards": {
+    "features-primary-dotless-v1": "e4b9e468eb01af4604e47d078825c1d7e08bc014026f9c29b856fc68e62b0c12"
+  }
+}

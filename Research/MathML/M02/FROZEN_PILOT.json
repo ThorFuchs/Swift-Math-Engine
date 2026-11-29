@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "status": "proposalOnly; no tests or fixtures activated",
+  "profile": "Existing direct Core candidate2025 and selected registry; no new producer/profile",
+  "cases": [
+    {
+      "id": "catalog:g00-f01",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f01",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "mi identifier, exact namespace, no invented CSS/font dependency",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g00-f02",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f02",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Ord/binary/relation order; explicit3/4/5mu glue only where class table requires; mo own spaces zero",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g00-f03",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f03",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "mfrac numerator/denominator order; nested msqrt and msup order",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g00-f04",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f04",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Each msubsup base/lower/upper order; no duplicate scripts",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g00-f05",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f05",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Display default sum uses munderover; inline default uses msubsup; nonaccent/movablelimits explicit",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g00-f06",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g00-f06",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Integral default side placement, explicit thin glue; source annotation exact",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g04-f07",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g04-f07",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "mroot radicand then index, including independent index style assertion",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g12-f01",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g12-f01",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Logical double-struck Unicode, no physical PUA leakage",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g12-f06",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g12-f06",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Finite boldsymbol logical recipes and outer class semantics; no unsupported mathvariant",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "catalog:g12-f08",
+      "lane": "sourcePositive",
+      "catalogFixtureID": "g12-f08",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "mstyle displaystyle/scriptlevel exact; no font-size inference",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:forced-both",
+      "lane": "sourcePositive",
+      "source": "\\sum\\limits_a^b",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "munderover in both modes; preserve direct intent even where pinned KaTeX both-script inline serializer differs",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:forced-lower",
+      "lane": "sourcePositive",
+      "source": "\\sum\\limits_a",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "munder in both modes; contrast pinned single-script handling",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:forced-side",
+      "lane": "sourcePositive",
+      "source": "\\sum\\nolimits_a^b",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "msubsup in both modes; ordered controls are last-wins",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:scoped-name",
+      "lane": "sourcePositive",
+      "source": "\\mathit{\\log_a^b x}",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Upright log normal mi and italic logical x; scoped-name spacing defined independently",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:authored-name",
+      "lane": "sourcePositive",
+      "source": "\\operatorname{a-b*c}_a^b",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Normalized '-'/'*' source leaves; rooted name body plus invisible U+2061; no invented parentheses",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:null-middle",
+      "lane": "sourcePositive",
+      "source": "\\left.\\frac{a}{b}\\middle|x\\right)",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Auto null mspace0.12em; marker ownership and stretch flags; no promise of browser/native geometry",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:grouped-middle",
+      "lane": "sourcePositive",
+      "source": "\\left(\\frac{a}{b}{\\middle|}\\middle|x\\right)",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Grouped marker retains nonparticipation/min=max1.2em; exposed marker participates; independent source ownership oracle",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "probe:fixed-null",
+      "lane": "sourcePositive",
+      "source": "\\Bigl( x\\Bigr.",
+      "provenance": "Current source/parser/MathML test contracts; one-off acceptance vector, not a second app fixture catalogue",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Fixed size1.8em for Bigl, null fixed width0em; explicit class metadata",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "negative:duplicate-script",
+      "lane": "sourceNegative",
+      "source": "x^2^3",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "source.rejected.invalidSyntax; Core not attempted",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "negative:orphan-middle",
+      "lane": "sourceNegative",
+      "source": "\\middle|",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "source.rejected.invalidSyntax; Core not attempted",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "negative:unclosed-fence",
+      "lane": "sourceNegative",
+      "source": "\\left(x",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "source.rejected.invalidSyntax; Core not attempted",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "negative:unrepresented-table",
+      "lane": "sourceNegative",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "source.rejected.unsupportedFeature; never report emitterGap or fake table",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "typed:forced-display-fraction",
+      "lane": "typedPositive",
+      "construction": "Use existing validated manual contract infrastructure; bypass source parsing explicitly",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Manually validated first-slice fraction display/no-bar: mfrac displaystyle=true scriptlevel=0 linethickness=0; do not claim source dfrac exists",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "typed:forced-text-fraction",
+      "lane": "typedPositive",
+      "construction": "Use existing validated manual contract infrastructure; bypass source parsing explicitly",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Manually validated first-slice fraction text/no-bar: displaystyle=false scriptlevel=0 linethickness=0",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "typed:escaping",
+      "lane": "typedPositive",
+      "construction": "Use existing validated manual contract infrastructure; bypass source parsing explicitly",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Manual text atom/source/origin recipe includes < > & quotes, tab/CR/LF and '<script>'; exact round-trip and no script element",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "typed:supplementary",
+      "lane": "typedPositive",
+      "construction": "Use existing validated manual contract infrastructure; bypass source parsing explicitly",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "expectedRule": "Manual text atom includes supplementary Unicode and composed/decomposed sequences; preserve exact scalar/UTF-8 sequence, not normalization",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:source-NUL",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Valid typed notation with source U+0000 => core.unsupported.unsupportedFeature before any node; no fabricated node span",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:node-NUL",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Valid manual text atom U+0000 => core.unsupported.unsupportedFeature with that node's source origin",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:registry-mismatch",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Validated notation/exporter registry identities differ => core.unsupported.resourceMismatch",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:element-budget",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Declared element budget3 (wrappers already3) => core.failed.resourceExhausted, no partial published bundle; add independent exact boundary control",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:escaped-byte-budget",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Escaped text exceeding8388608 UTF-8 output bytes => core.failed.resourceExhausted, not crash/truncate/success; repeat with final-append pressure as a separate assertion",
+      "status": "proposedNotRun"
+    },
+    {
+      "id": "backend:unadmitted-variant",
+      "lane": "backendNegative",
+      "construction": "Current validated manual contract; no source-parser evidence",
+      "modes": [
+        "singleControl"
+      ],
+      "expectedRule": "Manual first-slice bold atom without finite Unicode recipe => core.unsupported.unsupportedFeature",
+      "status": "proposedNotRun"
+    }
+  ],
+  "counts": {
+    "sourcePositiveDefinitions": 18,
+    "sourcePositiveModeCalls": 36,
+    "sourceNegativeDefinitions": 4,
+    "sourceNegativeModeCalls": 8,
+    "typedPositiveDefinitions": 4,
+    "typedPositiveModeCalls": 8,
+    "backendNegativeControls": 6,
+    "totalPlannedStageCases": 58
+  },
+  "oracles": "A reviews typed/profile rules before M02 implementation. Use independent namespace-aware FoundationXML assertions. Derive expected tags, Unicode, glue, attributes, order and exact outcomes from rules; emitter-generated snapshots are not the oracle.",
+  "comparison": "Do not require equality of serializer byte order, wrapper elision or provenance; check those policies explicitly. Never remove meaningful Unicode, spacing, limits or grouping differences to get a pass.",
+  "reuse": "Historical W11 3190 source-mode requests/3158 source-Core successes/32 source rejections remain original evidence;6316 native size attempts are not MathML cases. Reuse relevant raw outcomes by identity, no redundant full rerun.",
+  "browserLane": "Separately gated after XML/target pilot: exact browser version/platform/fonts/settings and trusted read-only XML preview; no native substitution, accessibility or pixel-equivalence claim."
+}

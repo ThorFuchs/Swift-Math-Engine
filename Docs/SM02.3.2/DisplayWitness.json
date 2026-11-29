@@ -1,0 +1,52 @@
+{
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "manifestSHA256": "9b3ea9fb1f0b545ec78627686f2fa4afae3c56ecc84c89d03c522c38231f6340",
+  "method": "unaltered donor modules, bounded original reader, direct CryptoKit and donor NativeEvidenceDigest, complete verification before observations",
+  "programSHA256": "ae285153ec69c56713e1ee7057f0acbd604bd063362eb97d10241150dbe785d6",
+  "rawDonorLogSHA256": "c944b03f172c45356e591c773ea668f44b3a5b3eb04062019e60a8ab7ad4a544",
+  "records": [
+    {
+      "bytes": 9296,
+      "corpus": "K201",
+      "donorBytesPath": "Docs/SM02.3.2/DonorWitness/SavedDisplay/K201-0.json",
+      "execution": 0,
+      "id": "k1-overrightarrow-short",
+      "operations": 5,
+      "profile": "RhoeTeXFeatures.v5",
+      "sha256": "2ba892e9374ea4062498ff5aad15f16a6d974b9336c69920b48673069c3c78d9"
+    },
+    {
+      "bytes": 9314,
+      "corpus": "K201",
+      "donorBytesPath": "Docs/SM02.3.2/DonorWitness/SavedDisplay/K201-1.json",
+      "execution": 1,
+      "id": "k1-overrightarrow-short",
+      "operations": 5,
+      "profile": "RhoeTeXFeatures.v5",
+      "sha256": "360c42901481c49f053b721cf6f9ab26c2a759d0d696b6d0b8cde0e00bb600e5"
+    },
+    {
+      "bytes": 1874,
+      "corpus": "O301",
+      "donorBytesPath": "Docs/SM02.3.2/DonorWitness/SavedDisplay/O301-0.json",
+      "execution": 0,
+      "id": "w19-o3-paren-short",
+      "operations": 3,
+      "profile": "OpenTypeMath.O3.v1",
+      "sha256": "15365a31f08ed3e8828a52b7a63497b51aa8e42168f9805f99ec9203093cae99"
+    },
+    {
+      "bytes": 1873,
+      "corpus": "O301",
+      "donorBytesPath": "Docs/SM02.3.2/DonorWitness/SavedDisplay/O301-1.json",
+      "execution": 1,
+      "id": "w19-o3-paren-short",
+      "operations": 3,
+      "profile": "OpenTypeMath.O3.v1",
+      "sha256": "ecce791e95b2c3c1445b286ae60f575e3026feae0d6cadd8345f20f5f5ffcf78"
+    }
+  ],
+  "schema": "SM02.3.2.saved-display-donor-oracle.v1",
+  "scope": "saved historical display-list decoding and serialization; not new physical layout or rendering"
+}

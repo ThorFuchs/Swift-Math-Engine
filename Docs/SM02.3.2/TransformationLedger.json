@@ -1,0 +1,63 @@
+[
+  {
+    "destinationSHA256": "3d7b997ed900f804668d874ebeafd012bcc287f02582a8d01867b03e383cfd37",
+    "donorSHA256": "3841ecf11fe929f2a88ee5d11580f72f600c9b4222139f221722760ffdecf6c7",
+    "edits": [
+      {
+        "after": "import SwiftMathDigest\n",
+        "before": "import CryptoKit\n",
+        "count": 1
+      },
+      {
+        "after": "Digest.hex(Digest.sha256(data))",
+        "before": "SHA256.hash(data: data).map { String(format: \"%02x\", $0) }.joined()",
+        "count": 1
+      }
+    ],
+    "path": "Sources/RhoeMathFixtureKit/NativeLabReport.swift",
+    "sourceWitness": "Docs/SM02.3.2/DonorSources/NativeLabReport.swift.txt"
+  },
+  {
+    "destinationSHA256": "4de2f6bb44d076fc498e553b0e8cf394fa229b77fae866dd5b9db43c07b6d96a",
+    "donorSHA256": "5e7aab1718131e40d40c3281457b3a6827bd9640790003672fb99d3c89725a83",
+    "edits": [
+      {
+        "after": "import SwiftMathDigest\n",
+        "before": "import CryptoKit\n",
+        "count": 1
+      },
+      {
+        "after": "var count = 0\n        var hasher = Digest.Accumulator()",
+        "before": "var count = 0, hasher = SHA256()",
+        "count": 1
+      },
+      {
+        "after": "func block(_ data: Data, hasher: inout Digest.Accumulator) throws {",
+        "before": "func block(_ data: Data) throws {",
+        "count": 1
+      },
+      {
+        "after": "count += data.count; hasher.update(data); try consume(data)",
+        "before": "count += data.count; hasher.update(data: data); try consume(data)",
+        "count": 1
+      },
+      {
+        "after": "try block(data, hasher: &hasher)",
+        "before": "try block(data)",
+        "count": 2
+      },
+      {
+        "after": "Digest.hex(hasher.finalize())",
+        "before": "hasher.finalize().map { String(format: \"%02x\", $0) }.joined()",
+        "count": 1
+      },
+      {
+        "after": "Digest.hex(Digest.sha256(data))",
+        "before": "SHA256.hash(data: data).map { String(format: \"%02x\", $0) }.joined()",
+        "count": 1
+      }
+    ],
+    "path": "Sources/RhoeMathContractFixtures/PinnedEvidenceStore.swift",
+    "sourceWitness": "Docs/SM02.3.2/DonorSources/PinnedEvidenceStore.swift.txt"
+  }
+]

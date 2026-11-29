@@ -1,0 +1,2490 @@
+{
+  "counts": {
+    "deferred; original native helper dependency": 2,
+    "deferred; prior blocker retained": 157,
+    "imported and hosted-qualified": 31,
+    "imported; hosted qualification pending": 58,
+    "portable subset; native Lab methods deferred": 1,
+    "portable subset; native method deferred": 1,
+    "previously admitted and hosted-qualified": 89
+  },
+  "deferredMethods": [
+    "w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile: requires RhoeMathAppleFonts on macOS",
+    "w23ReferenceAssetsRejectSymlinkManifestRootAncestorsAndFontDirectory",
+    "w23StagedOriginalAssetsVerifyAndChangedBytesAreRefused",
+    "w23ReferenceBootstrapAndPublicationRequireFreshCompleteCurrentKey"
+  ],
+  "files": [
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/KaTeXFontProviderTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExactProductionClosureAndActualFontUse,testPreparationLocksClosureAndProfile,testLifecycleRejectsReentryUnknownFontAndUseAfterClose,testCreatingThreadIsEnforcedWithoutSendableEscape"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeBatchMeasurementTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSelectedFiniteBatchConservesScalarMeasurementsOnTheSamePhysicalOwner,testEmptyDuplicateOversizedAndClosedBatchesRefuseWithoutLeakingAFont"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeConstructionPreparationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testO3PreparesExactByteDerivedPhysicalClosureOnSameCreatingThread,testO3ResourceCannotCrossOldProfilesAndOldPreparationStaysSemantic69Only"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeNativeFaceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExactActualEnvelopeAndAdvanceThenRejectsAccessAfterClose,testThrowingCallbackInvalidatesTheFaceAndNeverCallsItAgain,testWrongPhysicalThreadIsRejectedBeforeNativeAccessWithoutSendableEscape"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeStyledTextShaperTests.swift",
+      "status": "deferred",
+      "test_declarations": "explicitSTIXStyledFacesShapeAndRejectChangedBytes,expandedSTIXAccentsUsePhysicalDotlessBases"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeTextPreparationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPinnedTextPreparationMeasuresBlankAndRetainsOwner"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeW23PreparationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCommonOwnerPreparesOnlyTheExactFiniteByteDerivedClosure,testCommonResourceCannotMasqueradeAsAHistoricalProfileOrConversely"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeW26AccentPreparationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testRoleDataIsRequiredOnlyForExactV3AndNoOlderResourceCanBeMixed"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/OpenTypeW26DecorationPreparationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testV4RequiresBothExactResourcesWithoutExpandingAtomAuthority"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathAppleFonts,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathAppleFontsTests/STIXDirectSizeComparisonTests.swift",
+      "status": "deferred",
+      "test_declarations": "stixDirectSizeShapingComparisonRecordsActualObservations"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/AdmittedNativeBindingTests.swift",
+      "status": "imported",
+      "test_declarations": "admittedNativeBindingRejectsForeignTuples"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathContractTests/ContractTests.swift",
+      "donor_path": "Tests/RhoeMathContractTests/ContractTests.swift",
+      "status": "deferred",
+      "test_declarations": "unicodeSpansUseUTF8ScalarsAndExactRevisions,canonicallyEquivalentSpellingsRemainDistinctSourceAndCacheRecords,expansionOriginsRetainDefinitionAndInvocationRevisions,firstSlicePreservesFractionRadicalScriptsAndOperatorLimits,notationAdmissionRejectsDanglingSharedCyclicAndUnreachableNodes,decodingCannotBypassStructuralAdmissionOrSchemaVersion,registryDeclarationsAreExplicitAndDoNotClaimImplementation,geometryRetainsAdvanceAndOverhangSeparatelyAndRejectsNonfiniteValues,drawingFixtureHasExactIdentityAndNoSourceLayoutClaim,drawAdmissionRejectsStateLeaksMissingFontsAndNotdefGlyphs,requestEqualityIncludesExactSourceEvenWhenCallerReusesRevisionKey,observationsRejectStaleRequestsAndUnsupportedComparisonClaims,layoutResultsRetainExactResourcesAndCannotChangeProfileOnDecode"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/ConvergenceSelectionTests.swift",
+      "status": "imported",
+      "test_declarations": "w19ConvergenceManifestPreservesAllOldDataAndMakesTargetExplicit,w19IgnoredBreakWireKeepsOriginalCommandAndOptionalSizeWithoutChangingOldTables"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathContractTests/FacadeTests.swift",
+      "donor_path": "Tests/RhoeMathContractTests/FacadeTests.swift",
+      "status": "deferred",
+      "test_declarations": "absentDependenciesNeverSucceed,facadeRejectsManualSourceCompilationAndWrongPreparationIdentity,independentRadicalDrawingFixtureKeepsUnitsOriginsAndStandInIdentity"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/FeatureDotlessContractTests.swift",
+      "status": "imported",
+      "test_declarations": "featureDotlessSelectionConservesOriginalPrimaryAndAddsOnlyTwoPinnedAliases,featureDotlessProvenanceRequiresActualInvocationAndRejectsOldContract"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/FontStyleContractTests.swift",
+      "status": "imported",
+      "test_declarations": "fontStyleScopeSchemaIsExplicitAndHistoricalEncodingOmitsNewFields,fontRecipeCannotBeForgedByNamingARealPhysicalFont,finiteFontCompanionsKeepOriginalBytesAndRejectChangedDefinitions,fontSelectionsBindClosedRecipesAndPreserveIntrinsicWideIntent,refinedDotlessContextPreservesOldRecipesAndRejectsMixedAuthorities,selectedFontSourceKeysHaveOneMeaningAndUprightAliasesDoNotOverrideLiteralItalic"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathContractTests/GreekAtomContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "greekFaceSchemaIsExplicitAndLegacyRegistryBytesStayFrozen,greekFaceAdmissionKeepsFiniteScalarsVariantsAndAtomRoles,everyPinnedAliasRetainsActualSourceLineAndRejectsDefinitionTampering,pinnedOriginsKeepCallerArchivesExactAndRequireRealInvocationBytes,pinnedDefinitionBytesAndDistinctInvocationsAreBoundedGlobally,extendedRegistryRequiresMatchingVersionFaceAliasAndTarget"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/OpenTypeTextFaceContractTests.swift",
+      "status": "imported",
+      "test_declarations": "testCandidateFacesAreDistinctAndNotTheFrozenMathFace"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/OperatorDelimiterContractTests.swift",
+      "status": "imported",
+      "test_declarations": "operatorControlsPreserveDistinctOpAndOperatorNameRules,newOperatorMetadataIsVersionedAndOldEncodingOmitsIt,limitControlsAuthenticateSourceBytesAndCannotBeReordered,fenceMarkersRemainOwnedThroughGroupsAndRejectCrossFenceCapture,finiteSelectionsRejectUnknownAndMixedResourceAuthorities,finiteOperatorExpansionsAuthenticateInvocationDefinitionAndBudget,selectedNameRecipesKeepSubstitutionAndPhysicalPlanesFinite,explicitOperatorSelectorsKeepFontAuthorityAndHistoricalHelpersSeparate"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathPinnedEvidenceTests/PinnedEvidenceStoreTests.swift",
+      "donor_path": "Tests/RhoeMathContractTests/PinnedEvidenceStoreTests.swift",
+      "status": "deferred",
+      "test_declarations": "pinnedEvidenceGitDataAndTwoPassStreamKeepExactOriginalBytes,pinnedEvidenceCorruptPresentBytesAndWrongGitHashRefuse"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/RawDataContractTests.swift",
+      "status": "imported",
+      "test_declarations": "rawDataRegistryAndTransparentCarrierAreSeparateFromMainAndOldWire,rawDataOutputKeysRemainByteDistinctAndUnsafeDOMNamesAreRefused,rawDataForgedContextAndAggregateMetadataCannotBypassAdmission"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/SymbolAtomContractTests.swift",
+      "status": "imported",
+      "test_declarations": "symbolExtensionIsExplicitAndDoesNotWidenGreekOrLegacyAdmission,symbolSchemaCannotBeForgedByChangingOnlyEncodedVersion,symbolRegistryRequiresExactContractFaceAndSemanticTuple"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/TableContractTests.swift",
+      "status": "imported",
+      "test_declarations": "tablesRequireExplicitSchemaAndRoundTripWithoutChangingOldSelection,tableValidationRejectsSharedPaddingRaggednessAndDimensionExhaustion,tableIntentKeepsBoundedEnvironmentSemanticsAndEmptyPolicy,tableBoundaryResetsInheritedFontAndRejectsForgedPaddingProvenance,tableCellCannotCaptureAnOuterFenceMiddleOwner"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/TextAccentCommandTests.swift",
+      "status": "imported",
+      "test_declarations": "testPinnedTextAccentRegistrationAndCombiningMap"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/TextMacroWorkBudgetTests.swift",
+      "status": "imported",
+      "test_declarations": "testFirstFailureIsTerminalAndDoesNotCommitOrRefund,testIndependentReferenceCeilingAndLiveFrameAccounting,testInvalidUseAndFreshRequestRecovery"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/TextStyleIntentTests.swift",
+      "status": "imported",
+      "test_declarations": "testOldNotationRejectsTextIntentAndKeepsItsOldWireShape,testPinnedTextCommandsAndIndependentNestedAxes,testExplicitWeightAndShapeDoNotResetTheOtherAxes"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/W23RegistryTests.swift",
+      "status": "imported",
+      "test_declarations": "w23RegistryUsesNewPinAndPreservesTheLegacySelection,w23RegistryRejectsForgedSourceAndChangedPayloadWithAValidIdentity,w23SelectedFontMembershipMatchesExactRegistryAndRejectsSupersededRecipes"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathContractTests/W24SharedContractTests.swift",
+      "status": "imported",
+      "test_declarations": "w24ExactSelectionPreservesHistoricalSource,w24PinnedRelationChargesAndIndependentDefinitions,w24RelationMetadataRejectsChangedChargesAndCanonicalLookalikes,w24SelectionCannotBeSmuggledIntoFrozenMain9"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/AdmittedNativeExecutionTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/AdmittedNativeExecutionTests.swift",
+      "status": "deferred",
+      "test_declarations": "admittedExecutionPreservesRealProjectionUnsupportedAndRejectsForgedStages,admittedExecutionKeepsRealSourceRejectionSeparateFromProjection"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/E18ProfileLibraryTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/E18ProfileLibraryTests.swift",
+      "status": "deferred",
+      "test_declarations": "e19ProfileLibraryConservesAllOrderedOldObjectsAndBindsOnlyReleasedCards,e21O3LibraryAssociationPreserves227BytesAndRejectsForeignCards"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/E21FractionAdmissionTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/E21FractionAdmissionTests.swift",
+      "status": "deferred",
+      "test_declarations": "e21FractionAssociationConservesFrozenObjectsAndHistoricalCardMaps,e21AdmittedBlankReadsActualF02AndRefusesForeignProducerAndProjection"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/E25CurrentNativeBindingTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/E25CurrentNativeBindingTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSeparateAssociationConservesFrozen235AndOldCardMap,testCurrentBindingAndCardCannotBeRelabelledAsNewStructuralCapability"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/FeatureConsumerCardTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/FeatureConsumerCardTests.swift",
+      "status": "deferred",
+      "test_declarations": "featureConsumerBindsActualEngineAndRefusesUnreleasedBytes,featureLibraryPreservesParentAndOldLoader"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/FixtureCatalogTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/FixtureCatalogTests.swift",
+      "status": "deferred",
+      "test_declarations": "fixtureCatalogueIsCompleteAndUnique,renderingIsNotAComparisonPass,editedSourceDoesNotInheritFixtureExpectation,unreviewedCatalogueRevisionCannotEnterContractFixtures,duplicateFixtureDoesNotSatisfyReviewedIdentityEvenAtCorrectCount,canonicallyEquivalentSourceIsStillAnExactByteEdit"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/FixtureLibraryTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/FixtureLibraryTests.swift",
+      "status": "deferred",
+      "test_declarations": "childLibraryRequiresAndConservesAll168ParentObjects,versionedLibraryConservesBaselineAndScopesSelection,versionedLibraryRejectsChangedHistoricalObjectsEvenWithNewHash,newFixtureCannotDuplicateOldExactSourceAndMode,oneFixtureCanBeReferencedByDifferentCollections,versionedLibraryRejectsUnreviewedBytesAndPin,versionedLibraryRejectsDuplicateDanglingOversizedAndHiddenMembership,versionedReportRequiresWholeCurrentMembershipAndExactCard,releasedReviewLibraryLoadsExactAdmittedResourcesWithoutChangingBaseline"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/OpenTypeEmptyPaintEligibilityTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/OpenTypeEmptyPaintEligibilityTests.swift",
+      "status": "deferred",
+      "test_declarations": "e19BlankEligibilityRejectsLostRuleCounterexampleUsingActualSourceSemantics"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/RC1StructuralBindingTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/RC1StructuralBindingTests.swift",
+      "status": "deferred",
+      "test_declarations": "testBraceLabelCardAddsOnlyItsOwnExplicitAssociation,testStructuralCardAndLibraryAreExplicitAdditions,testReferenceIdentityUsesExactStructuralProfileAndSource"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W23PresentationPublicationTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/W23PresentationPublicationTests.swift",
+      "status": "deferred",
+      "test_declarations": "w23PresentationPublicationBindsActualSourceOutputAndRefusesStaleOrAlteredSerialization"
+    },
+    {
+      "currentDisposition": "portable subset; native Lab methods deferred",
+      "declared_or_specific_blocker": "Three original macOS methods require unadmitted RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/W23ReferenceContextTests.swift",
+      "status": "deferred",
+      "test_declarations": "w23ReferenceAssetsRejectSymlinkManifestRootAncestorsAndFontDirectory,w23ReferenceContextRejectsMixedPinOptionsAndSourceWithoutChangingOldDefaults,w23StagedOriginalAssetsVerifyAndChangedBytesAreRefused,w23ReferenceBootstrapAndPublicationRequireFreshCompleteCurrentKey"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W24CurrentContractTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/W24CurrentContractTests.swift",
+      "status": "deferred",
+      "test_declarations": "testEverydayDisplayEnvironmentConservesOriginalProvenanceAndTupleGuards,testPreEncodingBudgetVisitsNestedStringsAndCountsBase64WithoutExpansion,testCanonicallyEqualDiagnosticsHaveDistinctAuthorityBytes,testActualEverydayDocumentRoundtripAndForgedOriginRefusal,testActualEverydayPresentationBindsCurrentPolicyAndOldProfileRefusesNewRegistry,testCanonical235PreservesAllParentObjectsAndGroups,testSidecarKeepsUnknownDistinctFromIntentAndRejectsTamperedDecode,testEditedOrForeignRequestsDoNotInheritAnExpectation,testTransportBoundariesRefuseOverflowAndOversizedFileBeforeDecode"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W25PresentationPolicyTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/W25PresentationPolicyTests.swift",
+      "status": "deferred",
+      "test_declarations": "w25PublicationRequiresExplicitPolicyAndExactProducerCSSWithoutChangingReleasedWire"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathLabResources",
+      "destination": "Tests/RhoeMathFixtureKitTests/W26PresentationPolicyTests.swift",
+      "donor_path": "Tests/RhoeMathFixtureKitTests/W26PresentationPolicyTests.swift",
+      "status": "deferred",
+      "test_declarations": "w26PublicationRequiresActualNewProducerCSSAndCurrentPolicyWhileOldWireConserves"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/FeatureMetricTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testFiniteAccentRoutesKeepPhysicalFacesSeparateFromRequestedAlphabet"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/FontStyleRawDataTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testAll2038RawTuplesMatchIndependentPinnedObservationsWithoutActivatingFaces"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
+      "sourceAdaptation": "Linux verified source input; macOS original bundle assertion",
+      "status": "deferred",
+      "test_declarations": "testPinnedNumericInputsAndStyleParameters,testBoundedSFNTReadsPinnedFaceAndRejectsMalformedExtents,testPreparedGlyphRejectsInvalidIDsAndGeometry"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeCmapAndUnitsTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeCmap12UsesActualSupplementaryScalarsAndRejectsMissingGlyphs,openTypeCmap12RangesBudgetAndEveryTruncatedPrefixFailClosed,openTypeCmap4SignedDeltaAndRelativeGlyphArrayHaveNoReplacementFallback,openTypeCmap4HeaderAliasAndEscapedRangesAreRejectedBeforeLookup,openTypeKernHeightEqualitySelectsNextIntervalAndRetainsPresentZero,openTypeDesignUnitsScaleOnceAndRejectOverflowUnderflowOrInvalidSize"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeDecoderTransferTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeTransfer_independentConstantsAndRelativeDeviceVector,openTypeTransfer_everyTruncatedVectorPrefixIsRejected,openTypeTransfer_nullRequiredAndUnsupportedVersionDiffer,openTypeTransfer_escapedAndHeaderAliasingOffsetsAreRejected,openTypeTransfer_coverageFormatsAndCountGlyphOrderChecks,openTypeTransfer_glyphValueParentAndCoverageVector,openTypeTransfer_deviceFormatsSignedPackingAndVariationArePreserved,openTypeTransfer_kernHeightsAndLastIntervalVector,openTypeTransfer_independentVariantsAndAssemblyOffsets,openTypeTransfer_sharedGlobalBudgetAndOverflowAreRejected,openTypeTransfer_oversizedConnectorIsRawDataWithExplicitUnqualifiedGeometry,openTypeTransfer_sharedDeviceAliasesStillConsumeWorkBudget,openTypeTransfer_staticSFNTEnvelopeMissingTableAndOverlap"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeDisplayOperatorPlannerTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "actualPinnedOperatorsKeepTheMinimumAndFiniteShortfallExplicit,largeOperatorSelectionDoesNotRelaxTheOldStrictStretchTarget,missingNonBaseAndBoundedWorkRefuseWithoutAssemblyOrSyntheticGrowth"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeFiniteAccentPolicyTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "finiteVariantsReportTheirActualUnderfillWithoutChangingStrictPolicy,malformedAssemblyAndWorkBudgetAreNeverConvertedToFallback"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeFiniteBoundaryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeProductionDataAPIRecordsBelowEqualityAboveAndAbsentPresentZeroAtSixSizes,openTypeFractionLengthFieldsMatchRetainedRawSTIXWithoutPercentageConfusion"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeProductionSnapshotTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeActualSTIXSnapshotMatchesIndependentCmapAdvanceAndRawScales,openTypeActualSTIXKernBoundariesAbsentAndPresentZeroStayDistinct,openTypeSnapshotCannotBeCreatedWithCorruptedBytesOrForeignMathDigest"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeStretchPlannerTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeConstructionActualSTIXIdentityDirectionAndPhysicalClosure,openTypeStretchActualVariantsUseExactInclusiveBoundariesAndAngleInsufficiency,openTypeStretchActualAssembliesPreserveIndependentRepeatOverlapAndOvershootExamples,openTypeStretchMalformedUnusedAndUsedConnectorsHaveDifferentOutcomes,openTypeStretchAssemblyUpperThresholdIsInclusiveAndNextUpAddsBalancedExtenders,openTypeStretchEmptyExtenderlessNonGrowingDirectionAndTargetBoundaries,openTypeStretchBudgetsFailBeforeExpandedOutputAndCannotBeRaised"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeStructuralUnitsTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "openTypeStructuralLengthsKeepSignedDegreeKernAndUnsignedOperatorHeightUnits,openTypeStructuralDegreePercentageRemainsDimensionlessAcrossPointSizes"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW23InventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w23RawInventoryAccountsForEverySelectedScalarWithoutWideningOldMaps,w23RawInventoryRejectsRelabelledPhysicalResourceEvenWithTheSameFontBytes"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW25FontInventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "exactNewMapPreservesOldScalarAndPhysicalCoverage,everyAccentHasActualOptionalGlyphAttachmentAndHorizontalMembership,missingLogicalEntriesStayAbsentAndPhysicalIDsStayDeterministic"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW25HorizontalStretchTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "actualFiniteAccentVariantsUseStrictBoundariesAndSeparateHorizontalPolicy,absentWideAssemblyRemainsUnsupportedAndRealVectorAssemblyRetainsItsParts,horizontalLimitsAndVerticalDirectionRemainClosed"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW25MathAccessTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "structuralConstantsRetainDecodedSignedDesignUnits,nativeTextXHeightMatchesActualPinnedOS2Reference,attachmentsMatchEveryActualRecordAndPreserveAbsenceAndInvalidGlyphs"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW26AccentRoleInventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testSelectedExact95ClosureAndPhysicalOnlyPairKeepActualAbsence,testTamperedRoleAndGSUBBytesRefuseAndNextExactInventoryRemainsUsable"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW26DecorationRoleInventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testAll15ExactRolesHave61ActualGlyphsAndShortOriginalVariants,testOriginalGroupCeilingsAndFourBadRightJointsStayRequestLocal,testTamperedOrWrongRoleResourceRefusesAndExactDecodeStillWorks"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW26DotlessFontInventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testSuccessorAddsExactlyTwoCmapMeaningsWithoutChangingHistoricalSelections,testMathematicalDotlessCmapGlyphsStayDistinctFromExistingDtlsTargets"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW26GSUBAccentInventoryTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "testActualMathDefaultMappingsKeepPhysicalOnlySubstitutesAndDistinctAttachmentAbsence,testFlattenedHatMustNotReplaceConstructionLookupBeforeWidthSelection,testForeignTruncatedAndEntryExhaustedInputsRefuseWithoutChangingNextInventory"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathKaTeXResources,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathFontDataTests/OpenTypeW26StretchAccountingTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "observedVariantAndAssemblyKeepWholeOrdinaryPlanBytes,outputPartRefusalKeepsCandidateAndConsumedCountsWithoutAllocatingOutput,workRefusalDoesNotChargeTheRejectedIncrement,directionRefusalPreservesOriginalErrorBeforeAnyWork"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/HeadlessBraceLabelTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSharedSourceAlsoProducesCompatibilityPDFAndMathML,testExplicitBraceLabelsKeepOldProfileFrozen"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/HeadlessEngineTests.swift",
+      "status": "deferred",
+      "test_declarations": "headlessUnicodeCompositionSelectsFractionsAndEmptyWithoutChangingV4Legacy,headlessExplicitUnicodeTextUsesV4OpenTypeAndMathML,headlessRealDrawingFailureClosesAndDoesNotPublish,headlessFileWriteFailureIsOutputErrorAndRecovers,headlessInlineDisplayAndRepeatedResults,headlessDrawBudgetPropagatesAndRecovers,headlessConcurrentRequestsUseIndependentOwners,headlessCancellationAfterWorkClosesAndDoesNotPublish,headlessResourceCleanupReportsBothFailuresAndClosesOnce,headlessFractionProducesPDFPNGAndPresentationFromBothBackends,headlessMixedStyledAccentUsesBothRealNativeBackendsAndMathML,headlessRejectsInvalidRequestsAndPreservesDestinationOnFailure,headlessReportsBlankAdvanceAndBoundedRasterFailures,headlessMixedFractionStyledAccentRendersInOneRequest,headlessBlankTextBehavesExplicitlyOnBothBackends,headlessCancelledTaskStopsBeforeOpeningResources,headlessPNGHonorsTransparentAndOpaqueBackgrounds,headlessMissingOrChangedSuppliedResourcesNeverFallBack,headlessAcceptsOnlyExactSuppliedMathFontAndRequiresTextFaces,headlessRecordsExactMixedSliceEvidenceWhenRequested,headlessExplicitMacroStructuresRenderBothBackendsAndMathML,headlessExplicitMacroDefinitionsRenderBothBackendsAndMathML,headlessMacroExpansionV2RendersBothBackendsAndMathML,headlessSelectedBuiltinsRenderBothBackendsAndMathML"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/HeadlessSharedSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSharedV12RingCedillaAcrossOutputs,testRingCedillaInventoryRetainsPlacementAndFrozenPriorRecipes,testSharedV11DotlessTextAcrossOutputs,testSharedV10AboveAccentTextAcrossOutputs,testSharedV9TildeCircumflexTextAcrossOutputs,testSharedV8StyledPrecomposedTextAcrossOutputs,testSharedV7PrecomposedTextAcrossOutputs,testSharedV6GeneratedTextCommandsStyledUnicodeAndProvenance,testSharedV5GeneratedTextCarriesActualContributorsAcrossOutputs,testSharedV4GroupedFixedDelimiterProvenanceAndOutputs,testSharedV3MixedTextAndStructuralOutputsStayOnOneCompilation,testSharedV3ExplicitOperatorControlsAcrossOutputs,testSharedV3FixedDelimitersWideAccentsAndFlexibleMatrices,testSharedV2StructuralCasesDrawBothBackendsAndExportSameCompilation,testSharedV2GeneratedStructuralCommandsRetainProvenanceAcrossOutputs,testSharedExecutionRetainsActualCompilationAndPDFReceipt,testSharedExpressionsInInlineModeAndFailureRecovery,testSharedMathAndAuthoredTextDrawWithExplicitOpenTypeOwner,testSharedSourceDrawsKaTeXFontPDFForRealLabExpressions,testSharedSourceEmitsPresentationForRealLabExpressions"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/HeadlessStructuralCorpusTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPreviouslyBlockedCorpusViaPublicStructuralPath"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/HeadlessStructuralMathTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExplicitStructuralMathUsesOnePublicRoute,testStructuralSelectionDoesNotSilentlyChangeOtherRoutesOrFallback"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/S2MacroGapTests.swift",
+      "status": "deferred",
+      "test_declarations": "headlessS2MacroGapMatrixAndSameEngineRecovery"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedExecutionWorkerTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCrashIsolatedSharedExecution"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedRouteReplayTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSharedV12ReplayBatch"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedV13ReplayTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSharedV13ReplayBatch"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedV13SpacingTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSpacingAcrossLiveSharedOutputsAndFrozenSelection,testPositiveSpacingChangesBothNativeAdvancesAndRecovery,testOperatorAndUnderbraceReplayedAcrossOutputs,testV13PreservesPriorStyledUnicodeResource,testPriorLabSpacingCasesInDisplayMode,testOrdinaryAngleDelimitersAcrossOutputs"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedV14RelationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPinnedAuthoredRelationsAcrossBothNativeBackendsAndMathML,testUserOverrideScopeAndUnsupportedGeneratedRelation,testPinnedExpansionAndSourceBudgets,testInheritedV13SpacingAndAngle"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedV15GeneratedRelationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testGeneratedRelationsAcrossBothNativeBackendsAndMathML,testInheritedScopeBudgetsAndRecovery"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/SharedV4ReferenceCorpusTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCurrentSharedV4Corpus"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditAlternateSelectionsTests.swift",
+      "status": "deferred",
+      "test_declarations": "testOriginalFailuresAcrossExplicitSelections"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditArtifactTests.swift",
+      "status": "deferred",
+      "test_declarations": "testRetainSelectedActualOutputs"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditExtraTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAuditLabInputs"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditLabTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAuditLabInputs"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditOpenTypeReconciliationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testW24FailuresAgainstV5"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathHeadless,RhoeMathOpenTypeResources,RhoeMathNativeContracts",
+      "donor_path": "Tests/RhoeMathHeadlessTests/ZeroAuditOpenTypeResidualControlsTests.swift",
+      "status": "deferred",
+      "test_declarations": "testResidualAndNeighbourControls"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E05SelectionTests.swift",
+      "status": "deferred",
+      "test_declarations": "selectedSymbolsPreserveHistoricalRegistryAndRejectCrossContextRequests,selectedG00ExecutesFiveRealNativeRowsAndKeepsThreeUnsupported"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E06ASCIIMetricTests.swift",
+      "status": "deferred",
+      "test_declarations": "ordinaryASCIIAddedRecordsMatchPinnedMetricsCmapAndActualNativeFace"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E06ASCIISelectionTests.swift",
+      "status": "deferred",
+      "test_declarations": "ordinaryASCIIIsExplicitAndPreservesBothFrozenRegistryContexts,ordinaryASCIIExecutesAll62GlyphsWithExactOwnerAndRealPDFs,ordinaryASCIINewDescenderScriptsKeepRealSourceOriginsAndScriptScale"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E07GreekContextTests.swift",
+      "status": "deferred",
+      "test_declarations": "greekDataContextsPreserveASCIIAndExactInventoryWithoutMovingHelpers,greekCompilerCarriesRealProducerIntentAndPreservesHistoricalRejections"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E08SymbolContextTests.swift",
+      "status": "deferred",
+      "test_declarations": "symbolResourcesBindPublicAPIsToExactBytesAndConserveEarlierContexts,reviewedPhysicalLogicalPairsCannotBeSubstitutedByArbitraryCoreText"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/E20EmptyFractionAuthenticationTests.swift",
+      "status": "deferred",
+      "test_declarations": "e20EmptyPaintAuthenticatesSourceCurrentRequestAndActualGeometry"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/MacroDefinitionsCorpusTests.swift",
+      "status": "deferred",
+      "test_declarations": "testDefinitionsCorpusProducesActualPerStageResults"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/MacroDefinitionsV2CorpusTests.swift",
+      "status": "deferred",
+      "test_declarations": "testDefinitionsV2CorpusProducesActualPerStageResults"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/MacroKaTeXNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "testLiveMacroRendersWithExplicitKaTeXProfile,testLiveMacroRendersWithExplicitOpenTypeProfile,testSingleLiveMacroCompilationProducesThreeOutputs,testSingleLiveMacroScriptProducesThreeOutputs,testGeneratedMacroFractionAndRootProduceThreeOutputs,testExtendedMacroArgumentsAndIndexedRootsProduceThreeOutputs,testMacroDefinitionsProduceThreeOutputs,testMacroExpansionV2ProducesThreeOutputs,testSelectedBuiltinsProduceThreeOutputs"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/NativeAdmissionTests.swift",
+      "status": "deferred",
+      "test_declarations": "liveSourceUsesSameCThreadOwnerThroughRealDArtifactThenClose,nativeReportKeepsRejectionPendingReferenceAndExactGroupIdentitySeparate"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/OpenTypeStyledNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "combinedSTIXOwnerBindsSourceClustersAndDrawsStyledText,combinedSTIXOwnerDrawsAuthenticatedTextAccent,combinedSTIXMixedMathStyledRunsAndAccentDraw,combinedSTIXMultipleAccentsItalicAndMathDraw,expandedSTIXScaledUnicodeDotlessAndCircledNative,expandedV4UnicodeSourceMathMLAndSTIXNative,mixedSTIXClusterSidecarRoundTripRequiresLiveSource,headlessEmptyMixedScopeKeepsFrozenPreparationBoundary,headlessExpandedV4CompositionKeepsLegacyPreparationBoundary"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/RingCedillaResourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPreparedMarksDoNotBroadenV11"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextAccentNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "selectedTextAccentUsesPinnedKaTeXGeometry"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextAccentSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "textAccentV3PreservesThirteenCommandsAndExportsOriginalOwners"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextCompilationFacadeTests.swift",
+      "status": "deferred",
+      "test_declarations": "textFacadeCompilesActualSourceAndRecompilesInspection,textFacadeEmitsPresentationWithoutAuthorizingOldCoreRoute,textStylePresentationUsesScopedLogicalStylesAndLeavesOldPolicyFrozen,textUnicodeV2RetainsLiteralSourceAndExportsWithoutOpeningV1"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextKaTeXNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "textKaTeXNativeUsesMeasuredBlankAndRealPinnedPDF,textKaTeXStyledUsesSelectedFacesAndPreservesOldPlainPolicy"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextOpenTypeNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "textOpenTypeNativeDrawsMixedSourceWithPinnedSTIX"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextOpenTypeProjectionTests.swift",
+      "status": "deferred",
+      "test_declarations": "textOpenTypeProjectionRetainsAuthenticatedMixedSourceAndLogicalScalars,styledOpenTypeProjectionRetainsTextIntentAndMathTransition,headlessRuledFractionProjectionDoesNotBroadenFrozenTextProjection"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFixtureKit,RhoeMathAppleFonts,RhoeMathLayout,RhoeMathQuartz,RhoeMathFontData,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathIntegrationTests/TextUnicodeNativeTests.swift",
+      "status": "deferred",
+      "test_declarations": "finiteUnicodeTextUsesBothExactNativeSelections"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/CombinedEditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/ComparisonCalibrationChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/EditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/FontStyleEditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/GroupIdentifierChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L10EditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L10TraceChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L11CalibrationChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L12CoreChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L12InspectionChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L12StageChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L12StretchChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L12TableChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L13AuthoringChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L13AutomationChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L14LibraryChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L14LibraryNativeChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L16FeatureEditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L18ProfileLibraryChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L18ProfileReportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L18ProfileSchedulerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L18ProfileSelectionChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L18SavedProfileReportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L19O3ConsumerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L20FractionConsumerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L20O3SavedProfileReportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21DeadlinePolicyChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21FractionSavedProfileReportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21RealNativeWorkerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21ReferenceBootstrapChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21ReferencePageRecoveryChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L21WorkerJournalChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L22MathMLExportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L22W23PresentationChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L22W23ReferenceSessionChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L24CurrentFixtureReportChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L24HistoricalPresentation48Checks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L24PresentationBrowserChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/L26CurrentReportWindowChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/LifecycleChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/NativeChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/NativeRefinementChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/PairedLatencyChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/PresentationChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/RC1BraceLabelConsumerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/RC1SharedConsumerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/RC1StructuralConsumerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/ReferenceChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/ReferenceGeometryChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/ReferenceVisibilityChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/S1ComparisonChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/S1EditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/SchedulerChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/SelectedGroupChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/StructuralCorpusChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "standalone Lab or non-SwiftPM consumer",
+      "donor_path": "Tests/RhoeMathLabTests/SymbolEditingChecks.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringDistanceUnderflowRegressionTests.swift",
+      "status": "deferred",
+      "test_declarations": "testRealBPositiveNonzeroDistanceThatRoundsToZeroFailsResourceExhausted,testRealBNegativeNonzeroDistanceThatRoundsToZeroFailsResourceExhausted,testTypedPtAndExUnderflowFailsOnlyInStretchPreservingPrimaryAssociation,testExplicitZeroAndRepresentableUnitControlsRemainAvailable"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/AuthoringGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testMuUsesCurrentScriptQuadWhileFixedEmUsesTextOptions,testPtExZeroAndSignedNumericalConversionsAreFiniteWithoutClamping,testArrayRuleMetricIsDistinctFromScriptFractionThickness,testPositiveDistanceIsAbsorbedByDeepCellInsteadOfAddedToIt,testPositiveTerminalDistancePersistsAndJotFollowsAbsorption,testNegativeResidualMovesFollowingBaselineWithoutChangingRowDepth,testLeadingInteriorAndTerminalHorizontalRulesUseActualBoundaryBaselines,testRepeatedHorizontalRulePositionSeparationShiftsRowsButNotThickness,testSingleVerticalRulesHaveZeroAdvanceAndHalfThicknessExteriorInk,testRepeatedInteriorSeparatorsConsumeOnlyTheirCenterSeparation,testCrossingRulesStayGenericAndZeroExtentDoesNotDisappear,testRulesAndCellsShareOneBudgetAndMalformedCountsRejectBeforeEmission,testDashPlanChecksCountBeforeIntOrAllocationAndClipsLastRectangle"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringSourceLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllElevenPositiveSpellingsInAllFourStylesBothModesAt20And40,testExplicitGlueKeepsAutomaticBinaryRelationAndLocalFontBehavior,testDirectSubstackUsesActualScriptSubarrayTreeAndLimitPlacement,testPositiveDistanceUnitsTerminalRetentionAndDeepCellAbsorption,testSolidBoundaryRulesRetainOwnersAxisAndOverhangingInk,testHorizontalRulesAcrossAllTwentyThreeEnvironmentsAndFenceGrowth,testTopRuleKeepsRealSourceFenceAndCellGeometryWhileAddingOnlyInk,testOldTableAndNonTableControlsConserveGeometryAcrossExactSelections,testReservedAndMalformedSourceHasExplicitDiagnosticsWithoutLayoutSubstitution"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/AuthoringStretchGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringStretchGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testHorizontalEndpointRectanglesRetainSealedLogicalExtentAndActualOwner,testVerticalEndpointRectanglesAndMixedRepetitionsKeepOrientationAndPhase,testWholeTableAndRemainingRequestCapsIncludeSolidsAndActualChildCosts,testRequestDebitSpansSiblingTablesWithoutDoubleChargingChildWork,testSignedTerminalResidualPreservesStrutExtentAndRejectsNegativeLogicalTotal"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringStretchLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExactAuthorityProducersClosureAndOldPrimaryRemainDistinct,testManualNegativeRootUnsupportedAndPositiveTypedTransactionUsesActualPhysicalOwner,testManualSiblingTablesShareOneRequestDecorationAllowance,testAllFourNegativeAliasesAcrossStylesModesAndSizesRetainSignedMovement,testNegativeIntrinsicChildrenReportActualOriginsInAllFiveBindings,testSignedRowDistancesDashMixedRepeatsAndBareCrUseRealBTree,testPrimaryPositiveControlsAndTwentyThreeTablesRemainPhysicalEquals"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringTestSupport.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/AuthoringTypedLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllSixPositiveRecipesUseRealSharedSchemaAndPreparedMetricsAtEachStyle,testReservedTypedNegativeSpacesAndTableOptionsAreExplicitlyUnsupported,testZeroSpanRuleIsUnsupportedWhileRuleFreeEmptyTableRemainsValid,testSharedStructuralValidationRejectsOffGridNonfiniteAndConflictingMetadata,testAuthorityGuardsPrecedeLoadingAndResourcesConserveTheNineteenFaceClosure,testPreparedTransactionUsesTheSameFullAuthoringIdentityAndRealRequestTokens"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/C04Support.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/C05Support.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/C06ManualCompositions.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/C06ManualCompositions.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/C06Support.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/ClasslessMiddlePolicyTests.swift",
+      "status": "deferred",
+      "test_declarations": "testOriginalEightPerEdgeCorrectionsPreserveGlyphsOriginsAndFrozenV2,testBinaryNeighborsRemainBinaryWithExactlyOne4MuEdgeAndNoScriptGlue,testAuthoredGroupsClassWrappersRealRelationsAndExplicitGlueRemainOwned,testUnadmittedMathrelAndThickSpaceSourcesStayExplicitUnsupportedWithoutNativeSubstitution,testNestedInnerBoundaryUsesEApprovedZeroSourcePolicyWithIndependentOwners,testV3ClosureProfileIsolationAndAllScopedNameControlsInheritV2"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/CompatibilityDisplayEnvironmentTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllFiveDisplayFormsRetainExactAuthoredEnvironmentAndProvenance,testAlignmentPairGapsAndUnderfilledExplicitPairs,testGatherAllowsPinnedMultipleCenteredColumnsAndHasJot,testSignedRowDistancesAndTrailingRowsKeepActualSourceShape,testEquationIgnoredNewlineRemainsExplicitlyUnsupported,testNestedSplitAndCellStyleDoNotLeakIntoParentScope,testInlineAndFrozenSourceContextsDoNotAdmitTheFiveNewEnvironments"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/CompatibilityStretchSourceLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllSixteenDecorationsThroughActualSourceAndExactOwner,testPinnedWindowsPreserveArrowheadsAndLowerPlacement,testFrozenLegacyPathsAndWholeRequestPartAndSegmentLimits,testAllEightFractionCommandsPreserveOriginalSemanticOwners,testAllPinnedThicknessUnitsThroughRealGenfracSource,testSourceSignedThicknessStylesAndLongBracketLabel,testLowerAccentBodyUsesInheritedStyleAndOppositeLabelsKeepOneOwner,testOldContextsStillRejectReservedSource,testV2RegistrationIsExplicitAndOldV1SquareDelimiterGapRemains"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/DelimiterFenceRebuildTests.swift",
+      "status": "deferred",
+      "test_declarations": "testFixedUnchangedDepth128AndDepth129StateRefusal,testFixedChangedOrderGroupBoundaryAndOpaqueFence,testFixedLeftChildBoundaryErrorPrecedesMissingRightSibling,testActualBDeepFractionFencesKeepOriginalOwnershipAndFiniteGeometry"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/EmptyFractionInkBoundsTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/EmptyFractionInkBoundsTests.swift",
+      "status": "deferred",
+      "test_declarations": "testDirectedExtentAtBinaryHalfwayScalesAndExactAxisPreservation,testBlankIsCanonicalZeroAndExactBoundsSurvivePublicEncoding,testFinalRuleSumIsEnclosedBeyondRoundedDoubleEquality,testFinalTranslatedRuleIsIncludedAlongsideOriginalRootInk,testInvalidAndNonrepresentableBoundsFailWithActualSourceOwner"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/EmptyFractionSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualCanonicalAndFirstLevelWrappersAllStylesModesSizesHaveAuthenticBlankGeometry,testActualNestedEmptyChildrenKeepPaddingAndRequireOriginalOuterRule,testActualOneEmptyPositiveAndScriptChildrenNeverAcquireBlankEligibility,testActualThreeZeroInkNullSpaceControlsPaintPositiveBarsAndRejectDroppedCopies,testBlankResultCopiesRejectProfileProducerMetricsResourcesAndZeroAreaInjection,testSourceOwnedNewLaneGeometryGuardsClassifyInvalidAndUnrepresentableValues,testHistoricalEmptyFailureStaysAndPositiveNewLaneGeometryConservesOldConvergence,testActualNewFPublicInkContainsFinalOwnedRulesAcrossStylesModesAndSizes"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/EndpointDashGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/EndpointDashGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testShortSpanHasOneDeclaredFullSpanRectangle,testEndpointHalvesInteriorDashAndAdjustedGapsCoverDeclaredSpan,testRoundingTransitionsAreExplicitAndRemainEndpointBounded,testAllLinesShareOneRemainingBudgetBeforeSegmentEmission,testNonfiniteZeroAndExtremeWorkRejectBeforeIntOrSegmentLoop,testFourTeXPointRecipeIsFixedWhileScriptRuleThicknessScales,testPerRuleLimitPrecedesLargerRequestAllowance,testTableDecorationLimitIncludesSolidRectanglesAndRepeatedCopies"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/FeatureDotlessTypedLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExactPinnedDotlessBodiesUseExistingPhysicalGlyphsAndRejectTheOldRegistryOwner"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/FeatureGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/FeatureGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testLinesKeepThreeRuleGapAndSeparateInvisibleOuterKern,testFractionShiftsUseAxisRuleClearanceAndDisplayParameters,testExplicitZeroAndNegativeAreNoBarAndContinuedStrutIsDistinct,testFifteenUnitsConvertOnceAndStyleQuadIsNotTextQuad,testAllFinitePathsAreConvertedAndAggregateBudgetCannotBeResetBySiblings"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/FeatureSelectionTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/FeatureSelectionTests.swift",
+      "status": "deferred",
+      "test_declarations": "testDotlessContextRequiresItsExactReleasedRegistryAndConservesPhysicalPreparation,testExactFeatureSelectionDoesNotExpandOldContexts"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/FeatureTypedLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllFivePrimaryFractionsRetainForcedStyleAndRealDelimiterGlyphs,testAllEighteenPrimaryDecorationsUseExactPreparedFontsOrFinitePaths,testAllWideVariantsUseSourceCardinalityAndDoNotLeakClipState,testEmptyWideAccentsKeepLogicalHeightWithoutInventingPaintOrAdvance,testBraceLabelAndOppositeScriptPreserveEachActualChildExactlyOnce,testCharacterAccentScriptsUseUndecoratedAttachmentRatherThanAccentHeight,testWiderBraceLabelsExpandAdvanceWithoutStretchingTheOriginalThreePaths,testFeaturePathBudgetFailsClosedInsteadOfPublishingPartialList"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/FontStyleFixedNotationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testFixedTypedStyleScopeRestoresAndTransparentRowsPreserveOuterSpacing,testFixedNestedScriptStylesAndNewBoundedScriptRoot"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/FontStyleLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCompleteFinitePhysicalRecipePlanesAndActualCmap,testAll601PlannedInputsInBothModesAnd20And40ThroughActualBAndC,testKnown56WrapperGapsAreScopedAndDoNotPoisonUsablePreparation,testScopedStylesAndFontReplacementUseActualGlyphSizesAndRestore,testSelectionRegistryAndFrozenProfilesCannotBeMixed"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/GreekLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testBulk95Then98And123AgainstIndependentPinnedMetricsCmapInkAndInlineDisplayExtents,testExplicitContextsPreserveLegacyAndRejectUnavailableFacesResourcesAndImplicitGreek,testFixedGreekScriptFractionRootDiagnosticsAgainstIndependentReferenceAndBudget,testActualJoinedBGreekSourceThroughCLayoutPreservesAll123OriginsFacesAndIndependentGeometry"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/IndexedRootTests.swift",
+      "status": "deferred",
+      "test_declarations": "testLiveSelectedCanonicalIndexedRootsPreserveActualDegreeNodesAndProvenance,testAbsentPresentEmptyAndNonemptyDegreesHaveDistinctHorizontalGeometryInDisplayAndText,testFractionScriptDegreesCrampedBodyAndEmptyRadicandAgainstIndependentReference,testUnsupportedScriptAndTallRootsAndExhaustedDrawBudgetRemainExplicit,testIndexedRootFollowsPermutedIDsAndScalesAdvanceInkAndPlacements"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/KaTeXLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testFractionRootAndCrampedScriptClearancesAgainstPinnedNumbers,testSumLimitsSideSubscriptAndPinnedNumericExtents,testPairedScriptClearanceFromExplicitManualNotation,testDeterministicInspectionAndExactScalingPreserveInkAndAdvance,testGeometryFollowsRootReferencesWithPermutedIDsAndSourceIdentity,testLargeRootUsesPinnedPathAndUnsupportedRequestsStayExplicit"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/LiveSourceLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCanonicalLiveV2GeometryAndFullProvenanceAgainstSeparateFixedControls,testEditedLiveSourceRecomputesGeometryAndPreservesRevisionBudgetAfterProfileRejection"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/NegatedRelationGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/NegatedRelationGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "zeroLogicalMarkWidthRetainsPhysicalInkAndRelationAdvance,notElementSlashIsLeftLapWithTrailingMuNotAnAddedAdvance,incorrectLogicalMarkOrInvalidMuFailsThenValidGeometryStillWorks"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeBraceLabelGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeBraceLabelGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAboveAndBelowKeepThePinnedGapAndBaseWidth,testWideLabelExpandsContainerWithoutStretchingBase,testEmptyLabelAndInvalidSizeAreBounded"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeCommonSpacingTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeCommonSpacingTests.swift",
+      "status": "deferred",
+      "test_declarations": "completePinnedEightClassTablesIncludingTightOperatorSpaces,binaryCancellationPreservesGenuineBinaryAndOriginalClassInputs,directedTargetScalingNeverUnderfillsThePointExtent"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeDelimiterSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualFourteenLogicalEndpointsAcrossModesAndSizesKeepOriginalOwnership,testActualTallSourceSelectsMultipartBeyondReadyVariantsAndBalancedBraceSlots,testActualStylesNestedEmptyScriptsAndNullSidesKeepLocalAxisAndPinnedNullSpace,testActualAngleBeyondLargestVariantIsSourceAttributedUnsupportedWithoutPartialList,testO3StillRequiresRealBRecomputingValidationAndExactProfileOwner,testActualFractionRuleAndDelimiterInstancesShareOneOutputBudget,testActualNullOnlyFractionControlsCannotHideRequiredRuleFromNestedNullAdvance"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeExplicitSpacingTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeExplicitSpacingTests.swift",
+      "status": "deferred",
+      "test_declarations": "signedThinSpaceAndTextEmRemainDistinctAcrossActualFontSizeInputs,explicitGlueDoesNotBecomeAnOperandOrCancelGenuineBinarySpacing,rightScopedStyleAndItsOwnEmControlAutomaticOperatorSpace,unsupportedSizesAndExcessiveRowsFailWithoutChangingTheNextValidPlan"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeFractionGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeFractionGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAsymmetricChildrenClearBothRuleEdgesAndCenterAdvances,testEmptyAndNestedEmptyChildrenKeepLogicalExtentsWithoutPainting,testFractionTransitionsDifferFromScriptsAndCrampOnlyDenominatorImplicitly,testInvalidAndUnrepresentableFractionGeometryFailsWithoutTinyRuleSubstitution,testMixedCompositeScalarPeerUsesActualAConstantKernAtItsOwnSize"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeLiveLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualPublicSourceFirstFourSlicesPreserveDocumentNodesAndSTIXSizes,testCurrentRequestReentryStaleGenerationAndCloseGuardsUseActualBNotation,testForgedSemanticScalarAndMixedOwnerSnapshotAreRejectedByRealBoundaries,testCaughtNativeCallbackFailureStillInvalidatesTheWholeCurrentTransaction"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeRadicalScaleRegressionTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeRadicalScaleRegressionTests.swift",
+      "status": "deferred",
+      "test_declarations": "directedCeilingUsesTheMaterializationOperationRatherThanAnEquivalentRealNumberFormula"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeScriptGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeScriptGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testCombinedGapMovesUpperOnlyToItsCapThenDropsLower,testCompositeBaselineDropsUseInkWhileScalarAndCrampedShiftsRemainDistinct,testTwoHeightKernUsesBothGlyphsAndChoosesTheNonzeroMinimumSum,testCompositeCornerIsZeroWithoutSuppressingScalarPeerKernOrSubscriptHeights"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeStructuralGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeStructuralGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "openTypeRadicalConstructionTargetAndExcessExtentRetainTheBarGap,openTypeRadicalDegreeUsesPhysicalSignHeightAndClampsOnlyItsKernEnvelope,openTypeRadicalEmptyBodyHasSignAndLogicalSpaceWithoutZeroAreaOverbar,openTypeLimitsSatisfyIndependentBaselineAndInkGapConstraintsForBothSides,openTypeStructuralGeometryRejectsNonfiniteUnderflowAndInvalidParametersWithoutFallback"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeTraversalSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualDeepGroupsPreserveExactSingleAtomGeometryAcrossOldProfiles,testActualDeepFractionsRetainRuleOwnershipAndGlyphBeforeRuleOrder,testActualUpperBeforeLowerScriptsPreserveGlyphRuleAndSelectionOrder,testActualUpperFailurePrecedesLowerAndPublishesNoPartialSelections"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW18LiveTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualAllRootStylesModesAndSizesKeepLegacyAxisAndCorrectNamedProfiles,testActualRootGroupOverridesAndNestedScopeRestorationDoNotReadFirstGlyphSize,testActualSourceMixedCompositeBaseScalarAProducesNonzeroPeerKern,testActualO2NestedForcedEmptyAsymmetricAndScriptFractionsPreserveAllOwnership,testForcedDisplayFractionBarAndExposedScriptRootAxisRemainSeparate,testProfilesCannotCrossOwnerRequestOrProjectionAndOldO1StillRejectsFractions"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW23LiveTests.swift",
+      "status": "deferred",
+      "test_declarations": "testRealGreekVariantsClassesAlphabetsAndOrdinaryDelimiters,testRealOrdinaryIndexedNestedAndStyledRadicalsPreserveOriginalNodes,testRealSymbolicOperatorsInlineDisplayLimitsSideScriptsAndMixedConstructions,testRealNominalScalingAndBoundedReuseRetainTheSamePhysicalOwner,testUnselectedMathematicalGreekInputRemainsASourceGapBeforeNativePreparation,testRealTwentyFourNestedRadicalsKeepStrictExtentAcrossModes"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW24InventoryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW24InventoryTests.swift",
+      "status": "deferred",
+      "test_declarations": "newExactEnvelopeAddsOnlyFourSelectedMeaningsAndPreservesOldMappings,newReaderDoesNotMutateOrRelabelTheOldByteDerivedRecord"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25AccentPolicyTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25AccentPolicyTests.swift",
+      "status": "deferred",
+      "test_declarations": "finiteKindsStayInsideActualESelectionAndSegmentsNeverBecomeScalars,actualAttachmentAbsencePresentZeroAndSignedValuesRemainDistinct,baselineUsesNativeHeightOrUnderGapWithoutRecenteringRawMetrics"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25BarlessFractionGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25BarlessFractionGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "asymmetricStackClearsInkAndCentersActualAdvancesInsidePadding,sufficientGapKeepsFontShiftsAndZeroInkKeepsPaddingAndLogicalExtent,realTextAndDisplayStacksUseTheirActualTypedConstantsAtEachSize,invalidPaddingConstantsAndOverflowRefuseThenNormalStackRecovers"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlacementTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlacementTests.swift",
+      "status": "deferred",
+      "test_declarations": "readyVariantKeepsNativeBaselineAndActualInkDespiteAxis,assemblyUsesNominalAxisAndOriginalOffsetsWithUnequalAdvances,missingReorderedAndForeignObservationsRefuseBeforePlacement,overflowingNativeBoundsRefuseWithoutRecentering"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlannerTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25FixedDelimiterPlannerTests.swift",
+      "status": "deferred",
+      "test_declarations": "fixedOrdinalTargetsUseNominalEmAndActualFontAxis,eachTargetUsesOnlyItsRealConstructionAndRetainsStrictExtent,invalidOrdinalOrSizeRefusesBeforePlanningAndNextValidPlanSurvives,loweredWorkBudgetAndUnrepresentableScaleDoNotRelaxTheConstruction"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25InspectionWireTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25InspectionWireTests.swift",
+      "status": "deferred",
+      "test_declarations": "absentFixedDiagnosticsKeepTheExistingInspectionKeys"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25LineDecorationGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25LineDecorationGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "matchingRulesRetainGapThicknessExtraAndOriginalBodyBaseline,emptyAndNestedRulesRetainLogicalExtentWithoutInventingInk,realFontUsesSeparateOverAndUnderConstantsAtActualLocalSizes,wrongRecipeSideAndUnrepresentableThicknessRefuse"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25LineSegmentGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25LineSegmentGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "onePolygonRetainsBothTerminalsAndTheSourceMinimumSpan,underSegmentAndEmptyBaseKeepRealLogicalFrame,wrongRecipeSideAndUnrepresentableTerminalRefuse"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25SourceLengthTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25SourceLengthTests.swift",
+      "status": "deferred",
+      "test_declarations": "nominalTextUnitsAndActualFontExStayDistinctFromLocalMu,pinnedAbsoluteRatiosAndTypedTableUnitsKeepTheirActualMeanings,signedZeroBoundsAndUnrepresentableScaleRefuseWithoutSubstitution"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW25TableGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW25TableGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "asymmetricCellsAlignInOriginalColumnsAndKeepOriginalIDsAndOrder,authoredOnePointGapSurvivesAxisTranslationAndSignedGapRemainsExplicit,zeroInkCellsRetainAdvanceStrutsAndEmptyTableHasNoColumns,positiveDepthMinimumIsAbsorbedByAnAlreadyDeepActualCell,shapeIdentityAndBudgetFailuresDoNotAllocateAnUnboundedGrid"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW26AccentPhysicalPolicyTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW26AccentPhysicalPolicyTests.swift",
+      "status": "deferred",
+      "test_declarations": "testStrict655656657FontUnitsAcrossNucleusSizesWithoutRoundTripPromotion,testMissingInkAndInkBelowBaselineDoNotRequestFlattening"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW26HorizontalDecorationGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW26HorizontalDecorationGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualMarkInkClearsBothSidesWhileConstructionOwnsAdvance,testEmptyInkBodyRetainsPhysicalAdvanceAndInvalidInkDoesNotMakeAZeroRule"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW26TableFrameTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW26TableFrameTests.swift",
+      "status": "deferred",
+      "test_declarations": "trailingNegativeDistanceTranslatesRowsWithoutDeletingLogicalStruts,overlappingRowsKeepSourceFlowOffsetInsteadOfRecenteringVisibleUnion,ordinaryRowsAndDepthMinimaConservePreviousGeometry,invalidTrailingInputsRefuseAndNextBoundedPlanStillWorks"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/OpenTypeW26TableRuleGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/OpenTypeW26TableRuleGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPinnedCursorKeepsRepeatedHorizontalReferencesDistinctFromRowsAndInk,testVerticalRulesKeepZeroAdvanceAndOnlyRepeatedSeparationMovesColumns,testNativeDashPatternClipsEndWithoutChangingOriginalSpanAndCapsBeforeEmission,testInvertedFlowRefusesVerticalStrokeWithoutClampingOrPoisoningNextPlan"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OperatorDelimiterLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSelectedOperatorPlanesAndExactNativeCmap,testAll38RealSymbolSpellingsAndOrderedLimitsThroughActualBAndC,testFixedNullAndTallDelimiterGeometryUsesExactNodesAndBoundedPaths,testAllAutomaticDelimiterFamiliesBeyondSize4WithGroupedAndLocalStyleMiddles,testRealNamesCompoundsAndOwnedDelimiterTreesPreserveSourceIdentity,testAll40ClosedBuiltinNamesAndOnlyTypedBoldSymbolFaceException,testSingleCharacterMathopAxisAndCorrectionFollowIndependentTeXAcrossGroups"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/OrdinaryASCIITests.swift",
+      "status": "deferred",
+      "test_declarations": "testAll62PinnedMetricsAndActualNativeGlyphsAt20And40PointsUnderBothContexts,testFocusedUppercaseDescenderScriptsAndScaleAgainstIndependentPinnedReference,testASCIIContextDoesNotAdvanceHistoricalSelectionOrBypassSourceGuards"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/PreparedTransactionTests.swift",
+      "status": "deferred",
+      "test_declarations": "testFreshAndReusedGeometryAndExactRequestIdentity,testBoundedCountProfileMutationAndPhysicalThreadAreEnforced,testSelectedTransactionRejectsForeignThreadPerformAndFontAccessBeforeCallback,testFailureInvalidatesAndRejectsDuplicateAndAfterClose"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/RefinedDotlessConvergenceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExact24RecipeReplacementsAndPhysicalPreparationDelta,testReal32DotlessAnd24EthSourcesKeepExactStagesAndOldControls"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "destination": "Tests/RhoeMathLayoutTests/RingCedillaGeometryTests.swift",
+      "donor_path": "Tests/RhoeMathLayoutTests/RingCedillaGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testPinnedFirstBaselineAboveAndBelow"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameConvergenceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testScriptAndFractionCorrectionPreservesActualNodeGlyphAndVerticalPlanes,testUnaffectedPublicQualityListsRemainIdenticalAcrossExplicitProfiles"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/ScopedBuiltinNameCorrectionTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAdmittedV7ReproducesAllEightOriginalAListsExactly,testCandidateSuppressesExactlyMeasuredLogInfCorrectionWithoutChangingRawOrPhysicalPlanes,testCandidateAll40LabelsAndTypedScopeReplacementRestorationKeepPlainAndBoldPolicies,testOptInV2CorrectsActualAOriginsAndRejectsAdmittedV1ProfileMixing,testV2PublicLayoutHonorsNestedReplacementRestorationAndLeavesOtherMathitAtomsUnchanged"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/SymbolGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSixSelectedSymbolsUseExactPreparedGlyphsAndIndependentPinnedMetrics,testCandidateAndSelectedLiveCatalogueRowsAndPairedDescenderScripts"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/SymbolLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAll202MainSpellingsAgainstIndependentRawCmapNativeAdvanceAndHeaderBounds,testBulk540AMSSpellingsAgainstIndependentGlyphAndMetricData,testBulk675FullSpellingsPreservePhysicalAndLogicalTextFaceIntent,testSpacingCancellationRelationsPunctuationOperatorsGroupingAndTightStyles,testProfileSchemaStageAndHistoricalPreparationDoNotDrift"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/SymbolLiveSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAll202ActualBMainInputsInBothModesAt20And40ThroughRealC,testAll675ActualBInputsRetain24LogicalPhysicalMappingsThroughRealC,testIndependentTeXMathitRawVersusEffectiveAndExactGroupScriptRootBoundaries"
+    },
+    {
+      "currentDisposition": "deferred; original native helper dependency",
+      "declared_or_specific_blocker": "requires C04Support, whose original closure requires the unadmitted Apple font provider",
+      "donor_path": "Tests/RhoeMathLayoutTests/TableGeometryTests.swift",
+      "status": "deferred",
+      "test_declarations": "testZeroRuleBudgetKeepsOrdinaryTableGeometry,testTallRowsColumnMaximaAndCommonBaselinesPreservePrimitiveOwners,testLeftCenterRightOffsetsAndArrayExteriorInsetsAreSeparate,testSmallMatrixUsesBothPinnedHalfGapsAndOneAbsoluteScriptScale,testCasesStrutsAndLiteralOneEmGapAreIndependentOfGlyphInk,testEmptyAndRaggedGeometryKeepLogicalStrutsWithoutSyntheticDrawing,testNestedBoxesAreAtomicAndScalingDoublesAllPlacementCoordinates,testJotAffectsOnlyNonfinalRowDepthAndNoCellGlue,testDimensionOperationAndNonfiniteLimitsRejectBeforePublishingGeometry,testIndependentA12FrozenGeometryVectorsAt20And40DrawingPoints"
+    },
+    {
+      "currentDisposition": "deferred; original native helper dependency",
+      "declared_or_specific_blocker": "requires C13AuthoringEvidence from AuthoringTestSupport, whose complete original closure requires the unadmitted Apple font provider",
+      "donor_path": "Tests/RhoeMathLayoutTests/TableRuleExtentRegressionTests.swift",
+      "status": "deferred",
+      "test_declarations": "testTopRulePreservesLogicalExtentCellPositionsAndFenceInputWhileExpandingInk,testBottomBoundaryPreservesLogicalExtentAndCarriesOriginalInk,testInteriorBoundaryPreservesLogicalExtentAndBothCellBaselines,testCrossingBoundariesExpandInkWithoutChangingLogicalMetrics,testZeroSpanRemainsExplicitlyUnavailableAndEmptyControlHasNoRule"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/TableSourceLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllThirteenPrimaryNamesUseRealSourceProviderAndLayoutInBothModesAt20And40,testMatrixPositionsFollowIndependentMeasuredCellsAndPinnedStrutAxisEquations,testCellFontResetAndAbsoluteStyleDoNotLeakToOtherCells,testEmptyPaddingTrailingRowsAndUnusedPreamblePreserveActualCellOrigins,testCellBoundariesKeepUnaryBinarySpacingLocal,testTallNestedTablesAndRealCellFencesKeepNearestOwnership,testPrimarySelectionRejectsOldContextsReservedStretchAndCrossCellMiddles,testTableSelectionConservesInheritedV3NonTableGeometry"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/TableStretchLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAllTenActivatedNamesUseRealBAndNewCContextBothModesAt20And40,testEveryStarredLCROptionUsesActualColumnMaximaAndDefaultCenter,testAlignedOrdinaryPrefixesSupplyGlueAndOnlyAlignedHasInterpairQuad,testAlignmentJotEmptyRowAndTrailingBreakPoliciesAreDistinctFromMatrices,testSubarrayUsesAbsoluteScriptCellsInLimitsAndBothAlignments,testNestedAndLocalScopesKeepDisplayCellsAndDoNotLeakOuterFont,testFinitePairCountsOddWidthsAndRejectedSourceRemainBounded,testEveryPrimaryFamilyConservesGeometryAcrossTheDistinctNewSelection"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W23CommonEmptyFractionValidationTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualCommonEligibilityMatchesFrozenF02GeometryAndKeepsEntriesSeparate,testActualCommonPositiveWidthNullNestedAndScriptControlsCannotBeDroppedToEmpty,testCommonGuardRefusesChangedProducerMetricsAndUnobservedResourceAuthority,testActualDeepCommonEmptyGroupsHaveFlatProofAndExactOriginalOwnership"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W23CompatibilityContextTests.swift",
+      "status": "deferred",
+      "test_declarations": "testExplicitContextKeepsLegacyProfilesAndSelectsOnlyTheNewSourcePolicy,testCurrentAndFrozenOwnersKeepIdenticalPhysicalInventoryWithDistinctProducers,testActualCommonBSourceConservesF02GeometryAndItsOwnOriginalDocuments,testActualOldSourceCannotBeStampedAsTheCurrentLayoutAndKeepsDiagnosticSourceIdentity"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W23RawDataLiteralContextTests.swift",
+      "status": "deferred",
+      "test_declarations": "testSeparateLiteralContextKeepsPhysicalAndFrozenPolicies,testActualRawAndCommonOwnersRetainExactPhysicalInventoryWithSeparateProducers,testActualOneBodyRowsAreTransparentAcrossBinarySpacingAndStructuredBodies,testActualRawMetadataAndSourceCannotCrossCommonOrPilotContextGuards"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W24SourceNativeLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testRealEverydayCompositionUsesOneOriginalBTreeForBothNativeProfiles,testExplicitThinSpaceAddsSignedStyleScaledAdvanceWithoutChangingGlyphsOrNaturalSpacing,testNamedLabelsRetainOriginalLimitPolicyAndNeverUseSymbolDisplayVariants,testUnsupportedFixedGeometryThenNormalScaledCallUsesSameCreatingOwner,testRealEverydayEmptyFractionsAcrossStylesAndDeepWrappersRemainSeparateFromMain9,testRealPaintedNullScriptAndGlueCasesCannotBeReclassifiedAsBlank,testEverydayBlankRefusesCorruptedMetricsAndUnobservedResourceAuthority"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W25SourceDelimiterLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testActualFixedCommandsRetainOriginalIDsClassesOrdinalsAndStyles,testActualMiddleOwnersNullsHiddenAndNestedFencesUseOriginalRecords,testActualBinomialStylesAndEmptyFractionsKeepLogicalWidthAndRealOwners,testActualRulesRetainDecorationOwnerAndEmptyUnderlineLogicalExtent,testActualFixedWideNestedAndScriptedAccentsKeepRealNativeGlyphOwners,testActualAuthoredFractionUnitsAndContinuedStrutsKeepOriginalIntent,testActualTableCellsAndAuthoredGapPreserveDisplayProvenanceAndDepthMinimum,testCharacterAccentScriptsKeepInnerBaseICAndMathKernWithoutCrossingOuterGroup,testImplicitFractionBarsUseDirectLogicalConstructionInBothStyles,testTableImplicitSpacingUsesEnclosingStyleAndAuthoredDistancesKeepNominalUnits,testTableCellStyleResetsKeepActualGlyphSizesInsideEnclosingScripts,testRealSourceSegmentsRemainEndCappedPathsAndKeepTheirActualOwners"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W26SourceDecorationLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAll15ShortSourcesKeepOriginalOwnersAndActualPreparedHorizontalPlans,testLargeOriginalsRetainGroupCeilingsBadJointsAndSameOwnerRecovery,testLabelsRefuseExplicitlyAndNewFamiliesDoNotAcquireDotlessEligibility"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W26SourcePhysicalAccentTests.swift",
+      "status": "deferred",
+      "test_declarations": "testDotlessEligibilityIsLocalToActualCharacterOwnerAndRetainsStyledScripts,testFrozenV3StillRefusesDotlessMathScalarsAndRecoversWithOriginalControl,testFlatteningPreservesOriginalWidthPlanAndLeavesLargeUncoveredVariantAndEmptyInkControl"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W26SourceResourceAccountingTests.swift",
+      "status": "deferred",
+      "test_declarations": "testAutomaticAttemptKeepsOriginalOwnersAndExactPhysicalConstruction,testAccentControlsConserveWholeOutcomesAcrossModesStylesAndWrapping"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathFontData,RhoeMathLayout,RhoeMathAppleFonts,RhoeMathContractFixtures,RhoeMathFixtureKit,RhoeMathOpenTypeResources",
+      "donor_path": "Tests/RhoeMathLayoutTests/W26SourceTableLayoutTests.swift",
+      "status": "deferred",
+      "test_declarations": "testNegativeFinalSourceDistanceTranslatesActualRowsInBothModesAndEnclosingStyles,testSolidRuleOwnersAndRepeatedSeparatorWidthAreRealSourceWhileV1StillRefuses"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/ASCIICoverageSupport.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/ASCIICoverageSupport.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/ASCIICoverageTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/ASCIICoverageTests.swift",
+      "status": "deferred",
+      "test_declarations": "ordinaryASCIICandidateChecksAllScalarsAndFocusedSourceCoreRules,ordinaryASCIIContextChecksSourceCoreWithoutAdvancingE05,ASCIIInjectionKeepsSyntaxUnsupportedAndCrossRegistryControlsDistinct"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/ActivatedAuthoringStretchTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "activatedStretchExactFifteenAliasesUseReleasedIdentityAndDistinctProducers,activatedStretchAllAuthorizedSeedSourcesUseRealTypedSelectionWithoutNativeAssertions,activatedStretchNegativeSpacesRemainSourceAcceptedAndCoreUnsupportedAtEveryStyle,activatedStretchSignedDistancesKeepUnitsTerminalRowsAndActualSourceOrigins,activatedStretchMixedRulesKeepOrderedMultiplicityAcrossAllEnvironments,activatedStretchRuleBudgetsAreCheckedBeforeUnboundedPlanningOrCollapse,activatedStretchBareCrUsesLocalRowsWithoutOptionalDistanceOrFakeExpansionTokens,activatedStretchSourceFuelMalformedControlsAndImmutableCompilerStateRemainBounded,activatedStretchPreservesAllFrozenPrimarySourceAndCoreOutcomesExactly"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/AuthoringStretchPreparationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "authoringPrimaryStaysClosedForAllSixtyFiveFrozenStretchSeeds,authoringAllReservedNegativeSpacesRemainCoreUnsupportedAcrossStyles,authoringReservedSignedDistanceAndMixedRulesRemainTypedOnlyForCore,authoringReservedRepeatCeilingDoesNotCollapseLogicalMultiplicity,authoringPrimaryRetainsIndependentlyAdjudicatedDiagnosticPhases"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/ClasslessMiddlePolicyTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "classlessMiddleDefaultBundlesRetainExactHistoricalBytes,classlessMiddleBoundaryPreservesBinaryClassAndExactEdge,classlessMiddleRealRelationsScopesNullAndOverridesStayDistinct,classlessMiddleOtherRegistryPoliciesDoNotActivateOrChangeDefaults,classlessMiddleXmlOriginsAndSemanticFactsArePreserved,classlessMiddleXmlBudgetsAndFailureStateRemainBounded"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/CompatibilityDisplaySourceCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "k2FiveAuthoredDisplayFormsRetainExactNamesModeAndCoreMarkers,k2ModeOldSelectionColumnsPairsAndNumberedControlsStayDistinct,k2EmptyRaggedSpacingNestedAndInheritedK1StaySourceBacked,k2DisplayProvenanceModeAndSelectionForgeriesFailStructuralAdmission"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/CompatibilityExpansionCoreTargetContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "ordinaryFractionProjectionRetainsLogicalCoreAndOriginalTree,semanticScalarsFollowFixedLogicalTuplesIncludingHAndGreek,validUniverseScalarForgeryFailsRealSemanticValidation,newProjectionRejectsAtomOrderCoverageAndProducerDowngrade,oldO1AndCorrectedO1StillRejectFractionsWithRealAttribution,validCoreSurvivesNewBackendSemanticExclusions,foreignContextKeepsGenuinelyAbsentSemanticNodeAttribution,malformedFractionSourceDoesNotBecomeSemanticUnsupported,independentLogicalAuditRefusesLostOriginsDuplicateIDsAndNativeAttributes,lineSegmentSourceCompilesButFiniteCoreIsExplicitlyUnsupported,nestedLineSegmentCoreRejectionNamesItsOriginalOwner,oldFeatureSelectionsKeepTheirLineSegmentSourceExclusions,convergenceTargetRejectsOldPrimarySourceWithoutRelabellingItsCore"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/CompatibilityFractionSourceCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "k1AllEightFractionCommandsHaveRealOrderedRoleProvenanceAndCore,k1InfixCurrentGroupAndStyleRemainderBindWithoutLostChildren,k1GenfracBlankExplicitSignedStylesAndIgnoredArgumentsRemainDistinct,k1FractionProvenanceForgeriesAndDiscardedWorkFailBeforePublication,k1V2AllAuthoritativeDelimiterRolesPreserveLogicalSidesAndOriginalArguments,k1V2VerifiedPlainRecipesRetainParenthesesButNotAuthoredWrappers,k1V1SourceGapsAndLostParenthesesRemainHistoricallyAddressable"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/CompatibilityStretchSourceCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "k1AllSixteenDecorationSourcesKeepDeclaredCoreDisposition,k1DecorationOldContextsRejectAndNewPrimitiveArgumentsRemainInvalid,k1BracketLabelsCardinalityAliasesAndAggregateWorkStayOwnedOnce"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/ConvergenceCoreTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/ConvergenceCoreTests.swift",
+      "status": "deferred",
+      "test_declarations": "k19Independent240RationalVectorsAndFiniteHalfEvenBoundaries,k19TargetSourceAndProducerDispatchCannotRelabelHistoricalOutput,k19All15UnitsUseForcedInheritedScriptFractionAndTableLocalStyles,k19FullHistorical1221SourceAnd1101CoreReplayKeeps967BundlesAndEnumeratesNumericChanges"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/ConvergenceDisplaySourceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "k19EightOriginalNoOpControlsKeepOneRealRowAndCompleteSourceMetadata,k19OptionalSizeUsesPinnedUnanchoredFirstMatchAndActualNextToken,k19IgnoredBreakNestedOwnershipGlobalBudgetsAndFailedCallStateAreExact,k19All33OriginalAInputsUseActualRhoeFixedPolicyWithDistinctSourceFailures"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/CoreExporterTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/CoreExporterTests.swift",
+      "status": "deferred",
+      "test_declarations": "independentFixedNotationExportsOnlyDirectCoreWithExplicitDependencies,realSourceUsesTheSameIndependentCoreBackend,sumPlacementTracksEffectiveStyleIncludingFractionAndScriptChildren,sourceAndTextLabelsEscapeCentrallyWithoutExecutableMarkup,unsupportedStylesInvalidXMLAndElementExhaustionReturnExplicitOutcomes,forcedFractionStyleAndBarIntentAreExplicitCoreAttributes,indexedRootAndSingleOperatorAttachmentsUseCoreChildOrder,escapedCoreByteCeilingRejectsWithoutPublishingPartialOutput"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/CoreTargetContractSupport.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/CoreTargetContractTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/CoreTargetContractTests.swift",
+      "status": "deferred",
+      "test_declarations": "frozen58BaseStageCases,separatelyCountedMiddlePolicyExtension,exactResourceBoundaryExtension,independentXMLCheckerNegativeControls"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/DelimiterCoverageTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "schema5AllFixedDelimiterCommandsAndTokensUseLogicalCore,schema5FencesPreserveNearestOwnershipAndGroupedMiddleVisibility,schema5DelimiterPrimitiveBoundariesAndFailureStateStayLocal"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/E18PublicProfileSourceTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/E18PublicProfileSourceTests.swift",
+      "status": "deferred",
+      "test_declarations": "e18PublicNineCanonicalInputsKeepSourceCoreAndProjectionStagesSeparate"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/EmptyFractionSourceConservationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w20OriginalProfile5SourceTreesKeepRealOwnersAndIndependentCore,w20AllProposedSourcesKeepCanonicalCompilationAndCoreWithoutUsingPaintLabels,w20NestedPaddingNullAdvanceAndScriptsAreNotEmptyWidthSourceChildren,w20StructurallyValidProducerLabelCannotAuthenticateAChangedSourceTree,w20ConvergenceAuthenticationRejectsForeignContextRequestBudgetAndProducer,w20CanonicalUnicodeEqualityDoesNotReplaceExactOriginalSourceBytes"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/FeatureCoreTargetContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "compilerDerivedPrimaryRecipes,nestedStyleAndMixedBraceContexts,dotlessCompanionPreservesDualOutputAndOriginalInvocations,dotlessCompanionKeepsOldSelectionsAndFailureBudgetsDistinct,malformedManualFeatureContracts,manualExportsPolicyAndWorkBounds,syntheticXMLControlsAndOldCheckerIsolation"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/FontStyleCoverageTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/FontStyleCoverageTests.swift",
+      "status": "deferred",
+      "test_declarations": "schema4RemainderStylesKeepGroupBoundariesAndTightSpacing,schema4EmptyFontsAndPrimitiveEligibilityFollowPinnedScanner,schema4IndependentStyleNotationUsesActualRootAndAbsoluteStyle,selectedF1CompilesAllEightUnchangedFontStyleFixturesToLogicalCore,selectedF2All561WideAndTwelveCompanionsKeepIndependentUnicodeMeaning,selectedFontScopesReplaceRestoreAndKeepIntrinsicLiteralAndAliasOrigins,selectedFontNormalizationAndBoldSymbolClassesSurviveScriptsAndOuterLists"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/GreekAliasTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "greek123AllSpellingsRetainFiniteWrapperFaceAndDefinitionOrigins,finiteAliasesBudgetEachInvocationAndEachUniqueDefinitionBeforePublishing,finiteAliasesRemainAtomicInsideExistingArgumentAndAttachmentWindows"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/GreekCoverageSupport.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/GreekCoverageTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "greek95AllSpellingsHaveIndependentExactSourceNotationAndCore,greek98AddsAllThreeExactAMSInputsWithoutInventingUnicodeKappa,greekCompositionsKeepRootedAttachmentsAndExactUTF8Ranges,greekDoesNotAdmitCanonicalEquivalentsUnknownAlphabetsOrBadSyntax,greekCoreRetainsClosedScalarFaceAndRegistryGates"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/MacroPresentationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testSharedV2StructuralCasesUseLiveCompilationForPresentation,testLiveMacroExportsPresentationAndOldRouteRejects"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/OpenTypeDelimiterProjectionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "o3OriginalPublicDelimiterCorpusKeepsLogical14NullTreesAndIndependentCore,o3UnsupportedSourceAndSemanticStagesKeepRealNodeAttributionAndCore,o3RecomputingValidationRejectsForgedMeaningAndRetainedUnsupportedIntent,o3NullEndpointsDebitOneGlobalPayloadBudgetAndCallsRemainFresh,o3WireProfileMapPartitionsDoNotBroadenOld69OrDefaultDecode"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/OpenTypeFractionProjectionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "o2RealFracDfracTfracNestedEmptyAndStyleSourceRetainsCore,o2FiniteBoundaryDoesNotBroadenO1OrForceNewSourceSyntax,o2ExplicitProfileWireProducerAndForgedScalarStayBound,o2BudgetAndFailureAttributionUseOnlyOriginalValidatedNodes"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/OpenTypeSourceIndependenceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "o1Worksheet105SourceCoreProjectionPositivesAreIndependentOfFonts,o1WorksheetTenControlsKeepActualSourceAndProjectionBoundariesSeparate,o1ActualDigitGroupingGreekAndStyleOriginsRemainSourceBacked,o1All69ActualCompilerTuplesMatchExactSemanticContract,o1RealSourceCarrierRecomputationRejectsForgedValidMeaning,o1ActualCompiledContextAndPayloadCapsFailBeforeCarrier,o1RealCompiledUnsupportedMetadataCannotDisappearInAScalarCarrier,o1RealNumericGroupingPayloadForgeryAndExactBudgetBoundary"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/OperatorCoverageTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "schema5AllDirectOperatorsPreserveIdentityControlsAndCorePlacement,schema5OrderedControlsMayFollowScriptsAndRemainPerCall,schema5MathopKeepsStructuredBodyAndOuterOperatorClass,schema5IndependentInlineLimitsIgnoresReferenceSerializerBug"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/OperatorNameCoverageTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "schema5OperatorNameFlagsControlsAndSubstitutionsAreExact,schema5OperatorNamesKeepStructuredAndNestedOrdinaryGroups,schema5SevenCompoundsCarryAuthenticatedOriginsAndBoundedWork"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/PrimaryAuthoringParserCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "authoringAllPositiveSpellingsRetainIndependentUnitsStyleWidthsAndOrigins,authoringExplicitSpacesAreNeutralToBinaryCancellationAndDoNotCreateBarriers,authoringSubstackUsesRealUniqueScriptTablesAndOnlyRootRecipe,authoringAllTwentyThreeEnvironmentsRetainDistancesAndOrderedSolidBoundaries,authoringLiteralDistancesKeepTerminalRowAndDoNotNormalizeInternalWhitespace,authoringPreambleUsesEffectiveColumnsAndKeepsActualZeroBoundary,authoringMalformedReservedAndBudgetFailuresHaveFreshSourceState,authoringManualMetadataUsesSharedValidationAndExplicitCoreUnsupported,authoringOldSelectionsAndExplicitCorePolicyRemainFrozen,authoringFixedEmWrapperKeepsNeighborStyleAndChargesGeneratedElement"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/PrimaryEnvironmentParserCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "primaryTableAllThirteenNamesUseActualSharedShapeAndCore,primaryTableEmptyRaggedAndUnusedPreambleAreNotInventedColumns,primaryTableCellFontStyleAndFenceStateAreLocal,primaryTableDiagnosticsAndFreshStatePreserveStages,primaryTableOldProfilesAndCoreWrapperBoundsRemainExplicit"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/PrimaryFeatureSourceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "featuresPrimaryAllTwentyThreeCommandsLowerToClosedRealSourceOwnersInBothModes,featuresNucleusRespectsActualFontStyleMclassAndNestedDecorationBarriers,featuresWideSourceCardinalityUsesNormalizedOrdgroupItemsNotGlyphsOrTokens,featuresMixedBraceLabelsKeepUniqueLimitsThenOppositeSideOwnershipAndExactSpans,featuresArgumentEligibilityFuelAndFailedCallStateFollowFinitePrimaryRules,featuresOldContextsStayUnactivatedAndInheritedControlsKeepHistoricalProducers,featuresCoreAllPrimaryFormsExportLogicalOwnersWithoutPhysicalResourcesInBothModes,featuresCoreSixVerticalSlicesAndMixedBracesHaveValidExactCarrierAndLabelArity,featuresCoreChargesAnonymousCarriersAndFractionFencesBeforeReturningAnyBundle,featuresCoreKeepsWrongBindingsAndInheritedAuthoringExclusionsDistinct,featuresCoreRejectsValidStretchIntentAndUnnormalizedMixedBraceOwnership,featuresTypedNucleusAndOwnershipGuardsKeepWarningsBoundToActualFeatureSpans,featuresDotlessTypedAliasesRetainExactPinLogicalTextAndTargetFontRecipes,featuresDotlessExactContextCombinedFuelDefinitionBytesAndFailedCallState,featuresDotlessCoreRejectsOldRegistryProvenanceAndUnqualifiedPolicy"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/RC1MathMLContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "m13W24ActualRelationsRetainCanonicalMeaningAndRefuseOldTargets,m13W24BuiltinLabelsFollowActualScopeAndRestoreSiblings,m13W24AlphaGlueAndStructuredOperatorNamesKeepLogicalOwners,m13W24CoreRejectsManualProducerAndCrossRegistryWithoutChangingV3Policy,m25D1FixedMiddleNullAndNestedDelimitersKeepLogicalOwners,m25F1BarlessGeneralizedFractionsRetainChildrenFencesAndStyleOverrides,m25A1AccentsRulesAndCappedSegmentsPreserveNucleiAndAuthoredStyles,m25T1TablesKeepCellsAlignmentStyleAndAuthoredDisplayGapWithRecovery,m25PresentationPolicyIsExplicitAndReleasedV3KeepsItsWholeOutcome,m26T1SingleRulesKeepIndependentSidesBoundariesAndFullAuthoring,m26T1DisplayRulesComposeWithSignedGapsAndAuthoredCellStyles,m26T1RepeatedRulesArrayDistancesAndNegativeTrailingFramesStayExplicitWithRecovery,m26A1SelectedArrowsBracesHarpoonsAndBracketsKeepNucleiAndMixedStyles,m26PolicyKeepsReleasedAndW25OutcomesAndRefusesHistoricalTargets,m12Original48NewPresentationAndWholeOldOutcomeConservation,m12PresentationTargetIsExplicitAndDoesNotWidenOldSelections,m12SegmentShiftPolicyScopesAboveNucleiAndRetainsActualSourceContexts,m12CommonSourceRequiresExactProfileProducerRegistryAndExplicitTarget,m12RealCommonCompiler48PreservesWholeLogicalTreesAndExportsExplicitPresentation,m12AuthoredStylesResetCrampingOnlyAtOriginalOwners,m12RawStructuralPublicDTOJSONIsEscapedOrderedByteExactAndInert,m12RawStructuralNestedOwnersStyleAndTransparentBinarySpacingAreRetained,m12RawStructuralOldTargetsRefuseMetadataAndAnnotationConsumesOutputBudget,m12RealRawCompilerToPresentationPreservesLiteralMetadataSpansAndTransparentMath"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/RC1MathMLGapTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "m12AuthoredGapTokensAndProvenanceAcrossAll16Originals,m12GapDeepCellControlsAndFiniteNegativeBoundary"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/RegistryCoverageSupport.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/RegistryCoverageSupport.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/RegistryCoverageTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/RegistryCoverageTests.swift",
+      "status": "deferred",
+      "test_declarations": "injectedSixSymbolsMatchEnumeratedArithmeticScriptsAndIndexedCore,candidateInjectionPreservesHistoricalRejectionsAndRegistryGuards,selectedRegistryRetainsIndependentCoverageAndHistoricalDefaults,selectedScriptsPreserveDistinctUTF8UTF16CoordinatesAfterUnicodeComment"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/SelectedSealParityTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "selectedSealKeepsBuiltinNamesUprightInsideMathit"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/StretchEnvironmentParserCoreTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "stretchSixStarredFamiliesUseExactOptionalAlignmentAndFences,stretchSubarrayHasOneScriptColumnInsideRealLimits,stretchEmbeddedEmptyAndPairCapacityDoNotInventColumns,stretchAlignmentPrefixesAreAtomicOrdinaryAndPreserveBinaryAndRelationEdges,stretchIndependentADiagnosticsAndFixedResourceBoundsRemainPerCall,stretchSelectionCannotActivatePrimaryOrLegacyContextsAndScopesRestore,stretchChangesConserveAllFortyEightOriginalPrimaryBundlesExactly"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathMathMLTests/SymbolCoverageTests.swift",
+      "donor_path": "Tests/RhoeMathMathMLTests/SymbolCoverageTests.swift",
+      "status": "deferred",
+      "test_declarations": "mainSymbolsPreserveSourceTuplesAndExportIndependentNotation,sourceClassSpacingAndUnaryCancellationSurviveCoreScriptAttachment,symbolContextRetainsArgumentBoundariesAndFailureCategories,symbolContextRetainsAllFrozenGreekAliasAtomsAndBudgetsNewCoreSpaces,all540And675SourceAndIndependentCoreAtomsMatchAuthoritativeFacts,ordinarySymbolMeaningDoesNotChangeItsSourceSpacingOrInferAliases"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/TableAuthoringCoreTargetContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "authoringPositiveSpacesFollowPinnedStyleUnits,authoringSubstackKeepsLogicalTreeAndRealOrigins,authoringTableMetadataIsExplicitlyUnsupportedByCore,authoringSelectionAndTargetStayClosed"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/TableCoreTargetContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "primaryEnvironmentsAndShapeProbes,finiteTableStyleCheckerControls,newTableRegistryDoesNotSilentlyEnableLegacyCore,t2StretchLogicalTablesAndAuthoredPrefixes,t2ConservesPrimaryPresentationAndSelection,t2KeepsOldSelectionAndExcludedGrammarExplicit"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathMathMLTests/W23OpenTypeProjectionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w23PublicProjectionBindsOriginalCommonTreeAndRecomputesLogicalUnicode,w23PublicProjectionRetainsAllEightOriginalAtomClasses,w23PublicProjectionRetainsIndexedRadicalsAndOperatorStylesControlsAndScripts,w23PublicProjectionKeepsFixedMiddleAutomaticAndNullDelimiterIntent,w23PublicProjectionRejectsAllowedButIncorrectScalarsAndIncompleteOrReorderedPartitions,w23PublicProjectionRefusesOldSourceRestampingAndPreservesHistoricalPath,w23PublicProjectionBudgetRefusalDoesNotLeakIntoTheNextCall,w23PublicProjectionKeepsCurrentSelectedDataGapsExplicit,w23PublicProjectionUsesExactSelectedFontRecipesAndOriginalLogicalText,w23PublicProjectionRejectsGloballyValidButUnselectedRecipeClaims,w23PublicProjectionRefusesResolvedStyleThatTheLogicalScalarCannotCarry"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathNativeContracts,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathNativeContractTests/NativeFontFixtureTests.swift",
+      "status": "deferred",
+      "test_declarations": "exactPinnedFontLoadsWithoutRegistrationAndRejectsInvalidUse"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathNativeContracts,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathNativeContractTests/NativeReceiptTests.swift",
+      "status": "deferred",
+      "test_declarations": "nativeReceiptRejectsSubstitutionAndSizeChanges"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathNotationTests/AuthoringBuilderTests.swift",
+      "status": "imported",
+      "test_declarations": "authoringBuilderPreservesActualEmptySpaceIntentAndRoundTrip,authoringBuilderRejectsConflictsMissingAuthoredCoverageAndSharedChildren,authoringBuilderDirectSubstackRecipeCountsOnlyGeneratedTableRootsGlobally"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathNotationTests/NotationBuilderTests.swift",
+      "status": "imported",
+      "test_declarations": "builderCannotPublishMissingSharedOrUnreachableChildren,builderEnforcesNodeBudgetAndOriginBeforePublication"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathNotationTests/OpenTypeLogicalScalarsTests.swift",
+      "status": "imported",
+      "test_declarations": "logicalProjectionMapsLatinGreekVariantsAndPreservesCase,logicalProjectionPreservesAllAtomClassesAndOrdinaryDelimiterMeaning,logicalProjectionUsesReleasedRecipeMeaningWithoutPhysicalOrDoubleStyling,logicalProjectionPreservesLargeOperatorMeaningAndRetainedLimitPolicy,logicalProjectionFailsClosedWithoutPartialBudgetDebit,logicalProjectionAccountsForEveryCurrentSelectedSymbolDeclaration"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathNotationTests/OpenTypeNamedOperatorScalarsTests.swift",
+      "status": "imported",
+      "test_declarations": "candidateNamedOperatorKeepsUprightLabelAndOriginalLimitControls,candidateNamedOperatorDoesNotConflatePlainStarredAndExplicitLimits,candidateNamedOperatorUsesActualInheritedBoldSymbolScope,candidateNameLeafUsesFiniteMinusAndAsteriskMeaningOnce,candidateNamedOperatorRejectsForgedLabelAndSymbolWithoutBudgetDebit,candidateNameLeafRefusesForgedRecipeAndGeneralText,candidateNamedOperatorBudgetRefusalIsAtomicAndRecoveryIsFresh"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathNotationTests/TransientArgumentBuilderTests.swift",
+      "status": "imported",
+      "test_declarations": "transientArgumentsDiscardNodesWithoutRefundingSourceWork,transientDiscardCannotLeaveDanglingRetainedOwnership"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/CompatibilityRegistrationTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w18RegisteredDelimiterSelectionsAppendOnlyAuthoritativeThirtyFour"
+    },
+    {
+      "currentDisposition": "portable subset; native method deferred",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift",
+      "sourceAdaptation": "portable subset; native method deferred",
+      "status": "deferred",
+      "test_declarations": "w18CompatibilityPreparationRequiresItsExactNewSelection,w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/DisplayEnvironmentContractTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "imported",
+      "test_declarations": "w18DisplaySelectionAddsFiveAndConservesExactOldTwentyThree,w18DisplayOriginalModeNameAndSelectorGuardsDoNotActivateOldFixtures"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/O3SemanticContractTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w19O3PartitionsAuthenticateOriginalEndpointsAndKeepOldMapClosed,w19O3ResourceAndLogicalConstructionRoutingAreExplicit"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeSharedTests.swift",
+      "sourceAdaptation": "test-only provider import",
+      "status": "deferred",
+      "test_declarations": "finiteOpenTypeResourceAndOldResolutionEncodingsStaySeparate,designUnitsAndPercentagesScaleOnceFromNominal,projectionRetainsRealCompiledDocumentAndRejectsIncompleteForeignOrPhysicalPayload"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeW18SelectionTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w18ProjectionDiscriminatorPreservesOldWireAndOriginalDocument,w18ProjectionRejectsProfileProducerOrderAndLegacyForgery,w18FinitePoliciesDoNotActivateGenericOpenTypeOrChangeResources,w18StretchSelectionConservesDotlessAndAllOldSelections"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W23LogicalMapTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w23LogicalEnvelopeMatchesExactResourceAndDoesNotAlterOldSelections,w23AtomSelectionDoesNotWidenTheHistoricalConstructorOrWire,w23ResourceDescriptorKeepsPhysicalIdentityAndSeparatesTheNewMap"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W25StructuralResourceTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w25ResourcesKeepPhysicalBytesAndSeparateStructuralSelection,w25DescriptorRejectsOldOrRehashedForeignResourceTuple,w25LogicalAccentEnvelopeDoesNotWidenOldSelectionOrAdmitPrivateGlyphs"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W26AccentContextTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w26AccentContextSeparatesPhysicalAuthorityFromLogicalMeaning,w26AccentRoleBytesPreserveActualAbsenceAndOriginalConstruction"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W26DecorationContextTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "deferred",
+      "test_declarations": "w26DecorationPhysicalRolesKeepAtomAuthorityAndOriginalContextsFrozen"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "RhoeMathOpenTypeResources,RhoeMathFontData,RhoeMathAppleFonts",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W26DotlessContextTests.swift",
+      "sourceAdaptation": "test-only provider import",
+      "status": "deferred",
+      "test_declarations": "w26DotlessSuccessorAddsExactlyTwoMeaningsWithoutChangingFrozenResources,w26DotlessSelectionRejectsRetagsAndUnselectedScalars"
+    },
+    {
+      "currentDisposition": "imported and hosted-qualified",
+      "declared_or_specific_blocker": "none for this file",
+      "donor_path": "Tests/RhoeMathOpenTypeSharedTests/W26StructuralContextTests.swift",
+      "sourceAdaptation": "unchanged",
+      "status": "imported",
+      "test_declarations": "w26StructuralContextKeepsOldResourcesAndDistinctExecutionPolicy,w26StructuralContextDoesNotInventFontOrScalarAuthority"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathQuartz,RhoeMathNativeContracts,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathQuartzTests/HostDrawingExamples.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathQuartz,RhoeMathNativeContracts,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathQuartzTests/QuartzRendererTests.swift",
+      "status": "deferred",
+      "test_declarations": "testViewportPreservesAdvanceOverhangAndBaseline,testReleasedFixturesDrawWithExactFontReceipts,testCoordinatesAndBackingScaleAgreeWithoutChangingGeometry,testRulesPathsTransformOrderAndClipInPixels,testCallerStateAndPathRestoredOnSuccessAndThrow,testMismatchedClosureAndClosedProviderFailBeforePainting,testBadFontCallbacksAndReceiptsProduceSharedDiagnostics,testPDFHasSameListPageBoundsAndExtractableFixtureDigits,testVectorPDFMatchesDirectRasterAndWritesOptInEvidence"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathSwiftUI,RhoeMathQuartz,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathSwiftUITests/FixedInputHostExample.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathSwiftUI,RhoeMathQuartz,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathSwiftUITests/HostIntegrationExamples.swift",
+      "status": "deferred",
+      "test_declarations": "-"
+    },
+    {
+      "currentDisposition": "deferred; prior blocker retained",
+      "declared_or_specific_blocker": "RhoeMathSwiftUI,RhoeMathQuartz,RhoeMathContractFixtures,RhoeMathNativeContractFixtures",
+      "donor_path": "Tests/RhoeMathSwiftUITests/SwiftUISurfaceTests.swift",
+      "status": "deferred",
+      "test_declarations": "testVectorSurfaceSizeAndLightDarkForeground,testActualFirstAndLastBaselineAlignment,testOutcomeBindingAndExplicitDrawingAvailability"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/ArgumentBoundaryTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "primitiveFunctionsRequireTheirPinnedEligibilityAndAuthoredBraces,requiredScannedArgumentsDoNotConsumeAdjacentOuterExpressions,emptyRootIndexPreservesPresenceAndScannedBodyDispatch,sumAndScriptIntentStaySeparateFromUnadmittedPostfixControls,repeatCompilationIsDeterministicWithoutPersistentParserState"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/FeatureSizeSyntaxTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "featureSizeLiteralGrammarRetainsBlankSignedZeroAndFirstSubstringMatch,featureSizeIncrementalPrefixStopsAtOriginalTokenBoundary,featureSizeInvalidUnitAndResourceFailuresRemainDistinctWithOriginalRange"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/GeneratedRelationProvenanceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testGeneratedRelationBindsTheActualConsumedTokenAndContributors,testRelationBindingRejectsNonRelationAndWrongConsumedToken"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/KaTeX0191DotsTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testSelectedResolutionAgainstPinnedActualParseTrees,testSelectionDistinguishesExpandedFutureFromFollowingToken"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroBuiltinExpansionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testSelectedBuiltinsAndExpandafterRetainRequestOwnedEvents,testUnsupportedAndMalformedBuiltinsRejectAndRecover"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroDefinitionPublicTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testDefinitionsRetainRealTokensAndFrozenSelection,testDefinitionScopeExpandedCaptureAndRecovery"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroDifferentialAuditTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testFinitePinnedMacroDifferentialRecordsActualSourceOutcomes"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroExpansionV2Tests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testSelectedExpansionUsesActualControlsAndConservesOldSelection,testExpansionRefusesUnknownAndUnportedBuiltinAndChargesOutput"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroPilotFrameTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testFixedAccentPilotBindsGeneratedCommandAndPreservesFrozenDefault,testOperatorPilotUsesActualGeneratedCommandAndDefaultScriptPlacement,testFencePilotKeepsGeneratedDelimitersAndNestedOwners,testMatrixPilotUsesGeneratedCellBoundariesAndRejectsRaggedRows,testBracePilotUsesActualGeneratedCommandAndArgumentOrigins,testBracePilotIsOptInBoundedAndRecoversOnNewRequest,testCenteredDotsAndBraceUseOneOwnedCursorWithActualOrigins,testCenteredDotsPilotRejectsUnimplementedTrailingSpace,testAuthoredTextBraceAndDotsShareOneCursorWithoutInventedSpans,testAuthoredTextPilotRefusesGeneratedTextAndOldRouteStaysFrozen,testExistingParseMachineConsumesGeneratedSymbolsAndRealOrigins,testDefinitionsRunAtTheirActualPosition,testNestedMacroExpansionUsesTheSameFrames,testLocalAndGlobalDefinitionsUseRealGroupScope,testScopeTraceRecordsActualBraceAndExecutionOrder,testLifecycleRejectsReorderedAndWrongScopeEvents,testLifecycleRejectsSubstitutedRealBraceToken,testIdenticalForeignRequestTraceCannotBeReused,testGlobalDefinitionTraceKeepsItsActualScopeAndLifetime,testGeneratedGroupBracesKeepActualScopeTokenIdentity,testEmptyGroupsRetainActualBracesAndUnclosedGroupsReject,testUnmigratedSyntaxRejectsAndAnotherRequestRecovers,testRecursiveExpansionStopsAtExistingBudgetAndFreshRequestRecovers"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroPilotWorkerTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testCrashIsolatedMacroPilotWorker"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/MacroPublicCompilationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testExplicitSharedSourceAuthenticatesActualDotsBraceAndAuthoredText,testPublicMacroCompilationRetainsActualTraceAndRejectsDecodedAuthority,testRejectedMacroDoesNotLeakAndNextRequestSucceeds,testRecursiveMacroReportsBudgetAndRecovers,testExplicitMacroScriptsPreserveGeneratedMarkerAndSource,testExplicitMacroScriptErrorsAndRecovery,testSelectedMacroStructuresUseActualGeneratedCommands,testSelectedMacroStructureBoundariesAndRecovery,testNestedMacroStructuresKeepTheirActualCommands,testExtendedMacroStructureScansUnbracedBeforeExpansion,testExtendedMacroIndexedRootRetainsActualBrackets,testExtendedMacroStructureFailuresAndRecovery,testSelectedPublicMacroCorpusRecordsEveryOutcomeAndRecovery"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/ParseMachineTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "parseMachineKeepsSemanticDepthSeparateFromPendingFrames,parseMachineRetainsRawNestingCeilingAndFailureLocation,parseMachineSpellingsKeepExactLexerBytesAndTrivia,parseMachineCleansNestedScopesAndCellsBeforeRethrow,parseMachinePreservesFullValidOutcomeAfterIndependentBudgetAndSyntaxFailures,parseMachineIndependentImmutableCompilerValuesKeepInterleavedOutcomes,parseMachinePendingStorageTracksNestingRatherThanFlatWidth,parseMachineNodeExhaustionUnwindsManySuspendedFrames"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathTeXTests/ParserWorkerStackTests.swift",
+      "donor_path": "Tests/RhoeMathTeXTests/ParserWorkerStackTests.swift",
+      "status": "deferred",
+      "test_declarations": "testFrozenO3Deep16KeepsExactReleasedDocumentsOnLabSizedWorkerStack,testBoundedWorkerMatchesLargeStackWithUnchangedBudgetAndFailedCallState"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/RawArgumentSyntaxTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "rawPercentLiteralRetainsOriginalBytesAndOutsideCommentBoundaries,rawPercentPinnedLiteralStylesAndNestedEscapedBraces,rawHtmlDataConsumerUsesFirstEqualsEscapedCommaAndExactWhitespace,rawSyntaxTruncationExpansionAndBudgetsRemainSeparate,rawPilotLexicalWindowsKeepInnerPercentAndResumeMathComments,rawPilotLexicalBudgetCountsRawTokensDespiteOneWindowMarker,rawPilotLexicalNormalModeConservesOriginalTokensAndFreshCallState,rawPilotStrictFalseIgnoresTrailingEOFCommentWithoutChangingOldScanner,rawPilotStrictFalseStillRejectsMissingRawArgumentAfterLeadingEOFComment"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/SymbolTokenTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "symbolTokensKeepAtWordsControlSymbolsCombiningMarksAndTriviaExact"
+    },
+    {
+      "currentDisposition": "imported; hosted qualification pending",
+      "declared_or_specific_blocker": "RhoeMathContractFixtures",
+      "destination": "Tests/RhoeMathTeXTests/TeXCompilerTests.swift",
+      "donor_path": "Tests/RhoeMathTeXTests/TeXCompilerTests.swift",
+      "status": "deferred",
+      "test_declarations": "realSourceMatchesIndependentNotationFixtures,lexerPreservesPinnedControlWordsTriviaAndScalarRanges,argumentScanningMatchesPinnedFractionAndPrimitiveRootDistinction,unsupportedMacrosAndRegistryMismatchNeverCompileOrLeakState,sourceTokensNodesAndDepthAreBoundedWithoutRecoverySuccess,modeAndExactSourceRemainRequestIdentity"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextCompilationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testPublicTextCompileRetainsOwnerAndMathWithoutOldRouteAuthority,testMalformedTextDoesNotLeakIntoNextRequest"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextConstructionFrameTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "textConstructionRetainsActualOwnerAndEmbeddedMath,textConstructionUsesSameMathMachineAndRestoresNestedOptions"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroArgumentScannerTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testUndelimitedSkipsSpaceAndPreservesNestedOwnersAndBraces,testDelimitedAllowsEmptyAndDoesNotMatchInsideGroups,testOpeningBraceDelimiterDoesNotLeakScannerDepth,testByteExactDelimiterAndBoundedFailure,testMalformedInputReportsRealOffenderAndRecoversOnNewRequest"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroCommandScannerTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testLiteralArityRetainsActualTokensWithoutSyntheticSignature,testZeroArityMalformedAndBudgetAreBounded"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroDefinitionScannerTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testOrderedParametersDelimitersAndUnexpandedBody,testEmptyDefinitionAndTerminalHashBraceRemainRealTokens,testTenthCharacterIsLiteralDelimiterAfterParameterOne,testMalformedAndBudgetFailuresThenFreshRecovery"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroExpansionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testRepeatedArgumentHasDistinctOutputAndOriginalReferences,testEmptyDefinitionExpandsToNoArtificialToken,testDelimitedArgumentAndEscapedHashKeepOrigins,testExpansionBudgetFailurePrecedesArgumentConsumption"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroFrontendStateTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testProductionParserAndMacroStateShareTheExactAuthoredTape,testSharedTapeRejectsChangedSourceIdentityBytesAndRawMode,testSharedTapeChargesTheSameLexicalWorkBeforeReferences,testRequestLocalMacroArenaRejectsCrossRequestTokenReplay,testCreatingMacroStateDoesNotChangeRealParserOutput,testActualExpansionTraceRetainsDefinitionAndGeneratedLinks,testParserHeadExpansionDoesNotRunLaterDefinitionsEarly,testParserHeadRespectsActualParserScopeTransitions,testNestedGeneratedContributionWalkKeepsActualAuthoredSpans,testActualLexerDefinitionInvocationAndSourceProvenance,testNestedExpansionUsesEarlierGeneratedTokenWithoutInventedSpan,testIterativeNestedStreamUsesOriginalSourceAndGeneratedAncestry,testIterativeRecursiveStreamFailsAtBudgetAndNewRequestRecovers,testDefinitionAndInvocationConsumeTheSameActualTokenStream,testParameterizedNestedExpansionConsumesArgumentAcrossChunks,testRecursiveExpansionStopsOnBudgetAndFreshStateRecovers,testForgedArgumentSpellingIsRejectedBeforeSubstitution,testGlobalDefinitionSurvivesScopeAndNewRequestHasNoBinding"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroInputIntegrityTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testArgumentRejectsDifferentConsumedTokenIncludingCanonicalEquivalentBytes,testDefinitionRejectsChangedNameAndParameterNumber,testExpansionRejectsChangedPrefixInsteadOfRecordingPeekedToken"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroNamespaceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testGlobalAssignmentRetainsInnermostUndoForLaterLocalWrite,testNestedLocalAndGlobalAssignmentsRestoreActualMeanings,testEmptyAuthoredBindingAndByteExactNamesAreNotCollapsed,testFailedAssignmentDoesNotChangeNamespaceAndFreshRequestRecovers"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroParserCursorTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testParserCursorConsumesGeneratedTokensWithOriginalContributors,testExistingSymbolLoweringConsumesGeneratedCursorWithRealContributors,testSymbolLoweringRejectsAnotherParsersCursorWithoutConsumingIt,testParserCursorUsesActualScopeTransitionsAndLazyDefinitions,testCursorFailureCannotResumeAndFreshRequestDoesNotLeakState,testArgumentWindowExpandsWithinItsBoundaryAndRetainsBraceOrigins,testNestedAndEmptyArgumentBoundariesDoNotExposeTail,testArgumentCannotReadPastBoundaryOrResumeAfterFailure,testSymbolBindingRequiresTheMostRecentlyConsumedToken,testCursorAttachesOnlyOnceAtTheStartOfTheParserTape,testLookaheadCannotCrossScopeChange"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/TextMacroTokenStreamTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testTokenIdentityAndExpansionEqualityAreUTF8Exact,testExpansionChunkPrecedesUnconsumedTailAndReleasesFrames,testEmptyExpansionDoesNotCreateFrameAndFailedPushIsAtomic,testDepthFailureDoesNotInstallAnotherFrame"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W23CommonSourceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w23CommonCompilerUsesExactNewBindingAndRetainsNotationEight,w23CommonCompilerPreservesOriginalTreeBytesWithoutRelabellingOldOutcomes,w23CommonCompilerRejectsCrossBindingAndPreservesOldProducer,w23CommonCompilerKeepsSyntaxAndBudgetFailuresDistinctWithFreshState,w23CommonCompilerIndependentAsyncChildrenKeepExactReturns,w23CommonDisplayProvenanceKeepsTheUnreviewedEquationBreakBoundaryExplicit,w23UnselectedMathematicalGreekLiteralStaysAnExplicitSourceGapInEverySelector"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W23RawDataSourceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w23RawSourceConsumesLiteralPercentAndRetainsEveryOriginalSpanAndBodyOwner,w23RawSourceBodyIsTransparentWhileInternalAuthoredGroupsRemainReal,w23RawSourceUsesExactOrderedPairsAndRetainsInertLiteralPayloads,w23RawSourceConsumesOnlyItsTwoArgumentsAndRetainsNestedStyleAndLimits,w23RawSourceKeepsMainUntrustedAndRejectsCrossProfileOrRegistry,w23RawSourceHasExplicitSyntaxExpansionNameAndEOFBoundariesWithFreshState,w23RawSourcePreservesExactLexicalWorkAndMetadataAndCombinedExpansionCaps,w23RawSourceOrdinaryMathRetainsCommonNodeBytesAndPerCallIsolation"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W24EverydayProjectionTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w24PublicProjectionRetainsCanonicalRelationsAndIntrinsicAlpha,w24PublicProjectionPreservesNamedBodyLimitsGlueAndEffectiveScopes,w24PublicProjectionRejectsForeignContextAndGeneralText,w24PublicProjectionRefusesForgedLogicalPayloadAndRecordOrder,w24PublicProjectionKeepsScalarBudgetFailureSeparateAndRecovers"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W24EverydaySourceTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w24RelationsRetainEveryInvocationDefinitionAndExactOriginalSpan,w24RelationExpansionBoundaryAndRecoveryUseActualSharedCharges,w24RelationDefinitionsChargeUniqueCanonicalKeysOncePerCall,w24IntrinsicAlphaRetainsFourBytesExactRecipeAndGenuineNormalReset,w24IntrinsicAlphaRefusesOtherAlphabetsAndUnselectedWideGreekWithFreshState,w24MixedOperatorsGlueScriptsAndRelationsUseOneValidatedTree,w24LimitControlsRequireTheOperatorInsideItsFontScopeAndRecover,w24SyntaxTextAndOperatorNameSubsetKeepFailuresDistinct,w24BindingDoesNotBroadenOldSelectorsOrAcceptForeignRequests"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W24PracticalCandidateTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "w24CandidateNamedSourceKeepsLabelsSpansAndFrozenProjectionBoundary,w24CandidateCustomNameRetainsStructuredBodyAndNormalization,w24CandidateOperatorRejectionsKeepOriginalStateAndBudget,w24CandidateNamedScopesFollowActualNestedTreeWithoutTextFlattening,w24CandidateNamedScopesRespectOriginalTableCellBoundary"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W25StructuralSourceContractTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testExplicitW25ProjectionRetainsW24MeaningAndRefusesCrossContextWires,testFixedSizesAndClassesRemainOriginalEndpointRecords,testMiddleNearestFenceParticipationAndNullMeaningSurviveProjection,testBarlessFractionsKeepChildrenDelimitersAndFullStyleIntent,testAccentOwnerAttachmentCardinalityAndAuthoredStyleAreRetained,testTablesKeepRectangularCellsStyleGapsAndDisplayOnlyProvenance,testStructuralFailuresAndProjectionForgeryKeepFreshPerCallState"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W25StructuralSourceMatrixTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testRecordExactAuthoringSeedsThroughPublicSourceAndProjection"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W26AccentSemanticConservationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testExplicitV5PreservesAllOriginalControlsAndFrozenCompatibleWires,testV5KeepsDottedDotlessCompositeUnderAndScriptOwners,testV3RejectsMixedProducerWiresForgedMeaningAndRecordOrder,testV3DoesNotExpandSourceGrammarAndRecoversOnSameCompiler"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W26DecorationSemanticConservationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testAllFifteenRolesPreserveV1V2V3MeaningAndWireInBothModes,testEmptyNestedWrappedAndWideBodiesStayLogicalWithoutNativeClaims,testBraceAndBracketLabelsKeepLimitsAndOppositeScriptOwners,testV4RejectsMixedWiresForgedMeaningAndPhysicalKeysAsAtoms"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W26DotlessSemanticConservationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testV5RetainsEveryOriginalDotlessRequestAndExactAliasMeaning,testV5RejectsMixedContextsWrongMeaningAndOriginalRecordReordering,testV5DoesNotExpandSourceGrammarAndRecoversOnSameCompiler"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W26FrozenDotlessProfileTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testWholeOriginalRequestsKeepSourceIntentAndFrozenRefusals,testFrozenProfilesKeepOriginalMapProducerAndScalarBoundaries"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/W26StructuralConservationTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testExplicitV2PreservesV1TreeAndWireAndRejectsMixedProducer,testRulesAndSignedTrailingDistancesKeepOriginalTableMetadata,testAccentScriptControlsRetainCharacterCompositeAndWrappedOwners,testMalformedAndUnadmittedSourceKeepsExactRefusalsAndFreshCompilerState"
+    },
+    {
+      "currentDisposition": "previously admitted and hosted-qualified",
+      "declared_or_specific_blocker": "hosted execution and complete membership reconciliation pending",
+      "donor_path": "Tests/RhoeMathTeXTests/ZeroAuditLexerTests.swift",
+      "status": "imported; qualification pending",
+      "test_declarations": "testLexerAudit"
+    }
+  ],
+  "notes": [
+    "New imports are candidate tests until final exact-revision hosted execution.",
+    "Original native helper and Apple font provider tests remain deferred.",
+    "Previous broad deferred reasons are preserved, not treated as independently re-audited."
+  ],
+  "schema": "SM02.3.2.test-dispositions.v1",
+  "sourceCount": 339
+}

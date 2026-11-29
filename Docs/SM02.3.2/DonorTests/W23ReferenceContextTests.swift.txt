@@ -1,0 +1,109 @@
+import Foundation
+import Testing
+import RhoeMathModel
+import RhoeMathFixtureKit
+#if os(macOS)
+import RhoeMathLabResources
+#endif
+
+#if os(macOS)
+@Test func w23ReferenceAssetsRejectSymlinkManifestRootAncestorsAndFontDirectory() throws {
+    let fm = FileManager.default
+    let original = try #require(ReferenceAssets.stagedW23Directory?.appendingPathComponent("katex"))
+    // Use this checkout's real directory, avoiding Darwin's /var temporary
+    // alias. The validator deliberately refuses named symlink ancestors.
+    let temporary = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent(".build/e23-reference-path-controls", isDirectory: true)
+        .appendingPathComponent("W23-reference-paths-" + UUID().uuidString, isDirectory: true)
+    print("W23_REFERENCE_PATH_CONTROL_ROOT=" + temporary.path)
+    try fm.createDirectory(at: temporary, withIntermediateDirectories: true)
+    defer { try? fm.removeItem(at: temporary) }
+    let real = temporary.appendingPathComponent("real", isDirectory: true)
+    try fm.copyItem(at: original, to: real)
+    #expect(try W23ReferenceAssetValidator.verify(katexDirectory: real).verifiedFileCount == 62)
+
+    let rootLink = temporary.appendingPathComponent("root-link", isDirectory: true)
+    try fm.createSymbolicLink(at: rootLink, withDestinationURL: real)
+    #expect(throws: (any Error).self) { try W23ReferenceAssetValidator.verify(katexDirectory: rootLink) }
+
+    let ancestor = temporary.appendingPathComponent("ancestor", isDirectory: true)
+    try fm.createSymbolicLink(at: ancestor, withDestinationURL: temporary)
+    #expect(throws: (any Error).self) {
+        try W23ReferenceAssetValidator.verify(katexDirectory: ancestor.appendingPathComponent("real", isDirectory: true))
+    }
+
+    let manifest = real.appendingPathComponent("asset-manifest.json")
+    try fm.removeItem(at: manifest)
+    try fm.createSymbolicLink(at: manifest, withDestinationURL: original.appendingPathComponent("asset-manifest.json"))
+    #expect(throws: (any Error).self) { try W23ReferenceAssetValidator.verify(katexDirectory: real) }
+    try fm.removeItem(at: manifest)
+    try fm.copyItem(at: original.appendingPathComponent("asset-manifest.json"), to: manifest)
+
+    let fonts = real.appendingPathComponent("fonts", isDirectory: true)
+    try fm.removeItem(at: fonts)
+    try fm.createSymbolicLink(at: fonts, withDestinationURL: original.appendingPathComponent("fonts", isDirectory: true))
+    #expect(throws: (any Error).self) { try W23ReferenceAssetValidator.verify(katexDirectory: real) }
+}
+#endif
+
+private func referenceKey(epoch: UInt64 = 1, backend: LayoutProfile = .rhoeTeXW23,
+                          sourceProfile: SourceProfile = .katex0191) throws -> W23ReferenceRequestIdentity {
+    let source = SourceDocument(key: .init(documentID: "W23.reference.guard", revision: 1), text: "x+y", profile: sourceProfile)
+    let request = try CompileRequest(sources: .init(primary: source), registry: W23Contract.sourceRegistry, mode: .inline)
+    return try .init(referenceContext: W23ReferenceContext.current(), request: request,
+        token: .init(id: "current-reference-request", generation: 1), instanceID: "new-window-instance", fixtureID: "current-fixture",
+        sourceEpoch: epoch, nativeProfile: backend, fontSizeCSSPixels: 20, dark: false)
+}
+
+@Test func w23ReferenceContextRejectsMixedPinOptionsAndSourceWithoutChangingOldDefaults() throws {
+    let c = try W23ReferenceContext.current()
+    #expect(c.sourceProfile == .katex0191 && c.katexVersion == "0.19.1")
+    #expect(try JSONDecoder().decode(W23ReferenceContext.self, from: InspectionEncoding.encode(c)) == c)
+    var object = try #require(JSONSerialization.jsonObject(with: InspectionEncoding.encode(c)) as? [String: Any])
+    object["optionsSHA256"] = String(repeating: "0", count: 64)
+    #expect(throws: (any Error).self) {
+        try JSONDecoder().decode(W23ReferenceContext.self, from: JSONSerialization.data(withJSONObject: object))
+    }
+    #expect(throws: (any Error).self) { try referenceKey(sourceProfile: .katex019) }
+    #expect(try FixtureCatalog.load().reference.version == "0.19.0")
+}
+
+#if os(macOS)
+@Test func w23StagedOriginalAssetsVerifyAndChangedBytesAreRefused() throws {
+    let directory = try #require(ReferenceAssets.stagedW23Directory?.appendingPathComponent("katex"))
+    let verified = try W23ReferenceAssetValidator.verify(katexDirectory: directory)
+    #expect(verified.verifiedFileCount == 62 && verified.fontFileCount == 60 && verified.CSSFontFaceCount == 20)
+    let temporary = FileManager.default.temporaryDirectory.appendingPathComponent("RhoeMath-W23-assets-" + UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: temporary) }
+    try FileManager.default.copyItem(at: directory, to: temporary)
+    let script = temporary.appendingPathComponent("katex.min.js")
+    var changed = try Data(contentsOf: script); changed.append(0x20); try changed.write(to: script)
+    #expect(throws: (any Error).self) { try W23ReferenceAssetValidator.verify(katexDirectory: temporary) }
+}
+
+@Test func w23ReferenceBootstrapAndPublicationRequireFreshCompleteCurrentKey() throws {
+    let directory = try #require(ReferenceAssets.stagedW23Directory?.appendingPathComponent("katex"))
+    let assets = try W23ReferenceAssetValidator.verify(katexDirectory: directory), key = try referenceKey()
+    // Constructor controls only. No WebKit execution is inferred from these
+    // synthetic observed flags; the real consumer qualification is independent.
+    let bootstrap = try W23ReferenceBootstrapReceipt(identity: key, assets: assets,
+        bootstrapProtocol: W23ReferenceContext.bootstrapProtocol, loadedVersion: "0.19.1",
+        fontFaceCount: 20, fontsReady: true, CSSReady: true)
+    let publication = try W23ReferencePublication(identity: key, bootstrap: bootstrap,
+        result: .init(state: .accepted, version: "0.19.1", fontsReady: true))
+    try publication.validateCurrent(key)
+    #expect(publication.warningMessages == nil && publication.unsupportedPlaceholderObserved == nil)
+    for current in [try referenceKey(epoch: 2), try referenceKey(backend: .openTypeW23)] {
+        #expect(throws: (any Error).self) { try publication.validateCurrent(current) }
+    }
+    #expect(throws: (any Error).self) {
+        try W23ReferenceBootstrapReceipt(identity: key, assets: assets, bootstrapProtocol: W23ReferenceContext.bootstrapProtocol,
+            loadedVersion: "0.19.0", fontFaceCount: 20, fontsReady: true, CSSReady: true)
+    }
+    #expect(throws: (any Error).self) {
+        try W23ReferencePublication(identity: key, bootstrap: bootstrap,
+            result: .init(state: .accepted, version: "0.19.0", fontsReady: true))
+    }
+}
+#endif
