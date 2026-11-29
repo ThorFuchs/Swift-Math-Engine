@@ -1,0 +1,270 @@
+{
+  "deferredMethods": [
+    "w18CompatibilityBridgeCreatesOneRealVerifiedOwnerAndConservesOldProfile: requires RhoeMathAppleFonts on macOS"
+  ],
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "files": [
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/FeatureMetricTests.swift",
+      "destinationSHA256": "4592db3044f4ffd58f19c1655add470bebc19d3334b642b4da855b0fe63c7525",
+      "disposition": "unchanged",
+      "donorBlob": "0b1f8368a7e3d44efc392379946089a0c0e4a5c1",
+      "donorPath": "Tests/RhoeMathFontDataTests/FeatureMetricTests.swift",
+      "originalSHA256": "4592db3044f4ffd58f19c1655add470bebc19d3334b642b4da855b0fe63c7525"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/FontStyleRawDataTests.swift",
+      "destinationSHA256": "3e6bf9f59c51c84b503c070aa79850350aee9b093659cfd923ae7ad9d35f299f",
+      "disposition": "unchanged",
+      "donorBlob": "5fb4f0ae5f0f2672ab41642c5f13ef809176ebcc",
+      "donorPath": "Tests/RhoeMathFontDataTests/FontStyleRawDataTests.swift",
+      "originalSHA256": "3e6bf9f59c51c84b503c070aa79850350aee9b093659cfd923ae7ad9d35f299f"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
+      "destinationSHA256": "1cc8608cf51d4de424ac673f7a03df6d7cfd39daeccdc6a2e2bf90a36f71c3fd",
+      "disposition": "unchanged",
+      "donorBlob": "0347becef819aefe588d934935c4fa430c751868",
+      "donorPath": "Tests/RhoeMathFontDataTests/KaTeXFontDataTests.swift",
+      "originalSHA256": "1cc8608cf51d4de424ac673f7a03df6d7cfd39daeccdc6a2e2bf90a36f71c3fd"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeCmapAndUnitsTests.swift",
+      "destinationSHA256": "51386ab63d4c4a6938e057fa227a2f20650aa864a1bb004e210c223ce5273435",
+      "disposition": "unchanged",
+      "donorBlob": "540754a6a23058e45d5d737db9da83e9e02cf959",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeCmapAndUnitsTests.swift",
+      "originalSHA256": "51386ab63d4c4a6938e057fa227a2f20650aa864a1bb004e210c223ce5273435"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeDecoderTransferTests.swift",
+      "destinationSHA256": "9686e0ed5d01c62505e059a39415436eae842b0dd085bdd0c6d9b3e123881d13",
+      "disposition": "unchanged",
+      "donorBlob": "b7431851192a9fcfd11f5ee6e323a0659cd2fcd7",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeDecoderTransferTests.swift",
+      "originalSHA256": "9686e0ed5d01c62505e059a39415436eae842b0dd085bdd0c6d9b3e123881d13"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeDisplayOperatorPlannerTests.swift",
+      "destinationSHA256": "5823b6ca605456464d3fed055e40596eb5edac830a9eeca2fe47dc0ddb3db169",
+      "disposition": "unchanged",
+      "donorBlob": "6fb335de22f3d0d4b0f10fb37095e2a8d7e1638e",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeDisplayOperatorPlannerTests.swift",
+      "originalSHA256": "5823b6ca605456464d3fed055e40596eb5edac830a9eeca2fe47dc0ddb3db169"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteAccentPolicyTests.swift",
+      "destinationSHA256": "c2ef245c803afb69f6c26c0f74f10cf1ce285668995af95e6b172afc18813ec0",
+      "disposition": "unchanged",
+      "donorBlob": "bc870cb4c0978c413b50c259b98e4e6cc2fd0716",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteAccentPolicyTests.swift",
+      "originalSHA256": "c2ef245c803afb69f6c26c0f74f10cf1ce285668995af95e6b172afc18813ec0"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteBoundaryTests.swift",
+      "destinationSHA256": "98abcff84b5e8a8099ec07d0718a6b55e74d65f62aab2eecd4352b83f37ba27f",
+      "disposition": "unchanged",
+      "donorBlob": "b4244a3aa18cd52ae1984ef120014b3001cd2cbe",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeFiniteBoundaryTests.swift",
+      "originalSHA256": "98abcff84b5e8a8099ec07d0718a6b55e74d65f62aab2eecd4352b83f37ba27f"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeProductionSnapshotTests.swift",
+      "destinationSHA256": "d5ed6fc65c749522c17d55e18a1ddbb789ad3e394be9b810ee9c4d39a4ac0951",
+      "disposition": "unchanged",
+      "donorBlob": "e5292d33d97f4e359d0d90e194957b39bef465d3",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeProductionSnapshotTests.swift",
+      "originalSHA256": "d5ed6fc65c749522c17d55e18a1ddbb789ad3e394be9b810ee9c4d39a4ac0951"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeStretchPlannerTests.swift",
+      "destinationSHA256": "bf47f2791e9698538928f667d2b64f414e7670257073863b8fe99d194b815277",
+      "disposition": "unchanged",
+      "donorBlob": "9442e6d770c77155f9e939b16664acd7895dcb8f",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeStretchPlannerTests.swift",
+      "originalSHA256": "bf47f2791e9698538928f667d2b64f414e7670257073863b8fe99d194b815277"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeStructuralUnitsTests.swift",
+      "destinationSHA256": "99c6922ae05b2f5f432e9b9759e2ad049997868275a23f9de490aaf2129eef80",
+      "disposition": "unchanged",
+      "donorBlob": "9a277c04ff474242faf1e8247f2fdad382c3bd36",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeStructuralUnitsTests.swift",
+      "originalSHA256": "99c6922ae05b2f5f432e9b9759e2ad049997868275a23f9de490aaf2129eef80"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW23InventoryTests.swift",
+      "destinationSHA256": "c9c4d6bfdbf8a974e1a608358af412d4c53bc79e7c41e1f4ffb9485a4efb54a2",
+      "disposition": "unchanged",
+      "donorBlob": "8e234a6e8f0feb9ecbd1f2d0b5d7bf205ee4e40b",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW23InventoryTests.swift",
+      "originalSHA256": "c9c4d6bfdbf8a974e1a608358af412d4c53bc79e7c41e1f4ffb9485a4efb54a2"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW25FontInventoryTests.swift",
+      "destinationSHA256": "eaab7e83931747c4d7d289ad35ee3da4fbc18fef5e826d40da8ff3d752f03060",
+      "disposition": "unchanged",
+      "donorBlob": "d9c3c71a60c52f12f2e63fc437686f9ab9cef824",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25FontInventoryTests.swift",
+      "originalSHA256": "eaab7e83931747c4d7d289ad35ee3da4fbc18fef5e826d40da8ff3d752f03060"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW25HorizontalStretchTests.swift",
+      "destinationSHA256": "89f6913b07c0ba03b55e921bc6864e762ed77f2994d5ef67e737a1428fa5db58",
+      "disposition": "unchanged",
+      "donorBlob": "aa56e3a6dbefb9c33d37cd5d8febeaa886ab3738",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25HorizontalStretchTests.swift",
+      "originalSHA256": "89f6913b07c0ba03b55e921bc6864e762ed77f2994d5ef67e737a1428fa5db58"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW25MathAccessTests.swift",
+      "destinationSHA256": "036c23b43ec88ec4be7be369d8073e722f5ffdf2b3fcd89743d7ad8949c607d9",
+      "disposition": "unchanged",
+      "donorBlob": "0f9db5acd255b95c12ae1cfdddebba5649e9113f",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW25MathAccessTests.swift",
+      "originalSHA256": "036c23b43ec88ec4be7be369d8073e722f5ffdf2b3fcd89743d7ad8949c607d9"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW26AccentRoleInventoryTests.swift",
+      "destinationSHA256": "1edf208ac4a137cefa77356d38325903c841695e669ef42be3fbc4c07675094d",
+      "disposition": "unchanged",
+      "donorBlob": "ad03377154c2b0611c246c1e0818ec94f186b53a",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26AccentRoleInventoryTests.swift",
+      "originalSHA256": "1edf208ac4a137cefa77356d38325903c841695e669ef42be3fbc4c07675094d"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DecorationRoleInventoryTests.swift",
+      "destinationSHA256": "3753976ed1f6d76428a1ba0976f683cef5c550ff1137ccb52ab7509c7be1ce9e",
+      "disposition": "unchanged",
+      "donorBlob": "e0775b2a15cfced754d17c4be90b8273c28e11e1",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DecorationRoleInventoryTests.swift",
+      "originalSHA256": "3753976ed1f6d76428a1ba0976f683cef5c550ff1137ccb52ab7509c7be1ce9e"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DotlessFontInventoryTests.swift",
+      "destinationSHA256": "801eff026c60f8e876ee492bacd77446a05dcf2f2e2a3d4e807ef638cb4cff24",
+      "disposition": "unchanged",
+      "donorBlob": "aa117ad3e06d9bf5aa9b0b2dd7f5a1c1f2547d4a",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26DotlessFontInventoryTests.swift",
+      "originalSHA256": "801eff026c60f8e876ee492bacd77446a05dcf2f2e2a3d4e807ef638cb4cff24"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW26GSUBAccentInventoryTests.swift",
+      "destinationSHA256": "3285e9ebf83698ae1c9527e00e4053aefb6f28b554a8f1412819dccbb8bb0c4d",
+      "disposition": "unchanged",
+      "donorBlob": "0189320b30bb58239d4e86e722508a86de9aa8e7",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26GSUBAccentInventoryTests.swift",
+      "originalSHA256": "3285e9ebf83698ae1c9527e00e4053aefb6f28b554a8f1412819dccbb8bb0c4d"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathFontDataTests/OpenTypeW26StretchAccountingTests.swift",
+      "destinationSHA256": "bd6560eebc466ffff9fefa59d5d8b9719966b34603197a988cd496c7d6b4d4ec",
+      "disposition": "unchanged",
+      "donorBlob": "e0e7dc9dad27c601299f5909a64a8b8fa5f18ada",
+      "donorPath": "Tests/RhoeMathFontDataTests/OpenTypeW26StretchAccountingTests.swift",
+      "originalSHA256": "bd6560eebc466ffff9fefa59d5d8b9719966b34603197a988cd496c7d6b4d4ec"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilityRegistrationTests.swift",
+      "destinationSHA256": "df53fdef2886c199f9d46827a1c09ccbbbd500ccaaf85a873ea734ddfe044d45",
+      "disposition": "unchanged",
+      "donorBlob": "b03c6eb59466e9b600e9f4c4f6027451a607a6ab",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilityRegistrationTests.swift",
+      "originalSHA256": "df53fdef2886c199f9d46827a1c09ccbbbd500ccaaf85a873ea734ddfe044d45"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift",
+      "destinationSHA256": "1e049e0c7e4bd86462a946986f4e29e04a9be2f48baf2d1b0ab41549f86903ef",
+      "disposition": "portable subset; native method deferred",
+      "donorBlob": "732c181a335a84dda128eb2685a9db1dbf00607d",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/CompatibilitySelectionBridgeTests.swift",
+      "originalSHA256": "f91fed1c38362ee77ee173749e6d503d52a02c9638c764f3334401fe1eb05eae"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/DisplayEnvironmentContractTests.swift",
+      "destinationSHA256": "fb5855c86e147388c166abd0cb5b4c1476e5f41b3f3a2eb5499f7686fd111149",
+      "disposition": "unchanged",
+      "donorBlob": "459eb9e0a963051758ccc1670821fb80fb78f6c9",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/DisplayEnvironmentContractTests.swift",
+      "originalSHA256": "fb5855c86e147388c166abd0cb5b4c1476e5f41b3f3a2eb5499f7686fd111149"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/O3SemanticContractTests.swift",
+      "destinationSHA256": "7cdeb10ebe0a3867154024c75b5a005170a51e5c5aeaaa2aaf6ba93202616d6c",
+      "disposition": "unchanged",
+      "donorBlob": "ead4438294fbb60271194b99861c5990add394b3",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/O3SemanticContractTests.swift",
+      "originalSHA256": "7cdeb10ebe0a3867154024c75b5a005170a51e5c5aeaaa2aaf6ba93202616d6c"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeSharedTests.swift",
+      "destinationSHA256": "e2977f3110560ce163d87f92dc4bbe7e60476fcb55fca0c47b859ee25b83b0da",
+      "disposition": "test-only provider import",
+      "donorBlob": "4208e6f964db7060a0cb1dadd1f8a0432fe93dc5",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeSharedTests.swift",
+      "originalSHA256": "73caf2b37cef97714bbb64b753e8be644d163f428e7618572c1fe366fb4931a2"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeW18SelectionTests.swift",
+      "destinationSHA256": "18b1c1467f7a7fef32a5c0d907262d1e775aaf347ab72dde114dbce0afecdea8",
+      "disposition": "unchanged",
+      "donorBlob": "9cc7d37cf4ff46872ba7287e8ba3e329738dbc80",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/OpenTypeW18SelectionTests.swift",
+      "originalSHA256": "18b1c1467f7a7fef32a5c0d907262d1e775aaf347ab72dde114dbce0afecdea8"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W23LogicalMapTests.swift",
+      "destinationSHA256": "dd44b1a94e3c7a297b2cc24c71729aa5fa0bc926fdac83a4c53c666d2fcaf7fb",
+      "disposition": "unchanged",
+      "donorBlob": "824cb378ff9a58a78f3f7b1005f82b64d5f8e46d",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W23LogicalMapTests.swift",
+      "originalSHA256": "dd44b1a94e3c7a297b2cc24c71729aa5fa0bc926fdac83a4c53c666d2fcaf7fb"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W25StructuralResourceTests.swift",
+      "destinationSHA256": "b270a2c1955903d76b202e3a0305d137cbe8406ebdc9a972631d5c501429c8ea",
+      "disposition": "unchanged",
+      "donorBlob": "0862fcd85d62442b3f74dc3737a4945ac6b7d04a",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W25StructuralResourceTests.swift",
+      "originalSHA256": "b270a2c1955903d76b202e3a0305d137cbe8406ebdc9a972631d5c501429c8ea"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W26AccentContextTests.swift",
+      "destinationSHA256": "edf64d46be65bd4c9b2d563afd8b88e94c375e4ca3d246212540b4a0ce510ed8",
+      "disposition": "unchanged",
+      "donorBlob": "8a44243e750998b1968fde735023030f3e7acea3",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26AccentContextTests.swift",
+      "originalSHA256": "edf64d46be65bd4c9b2d563afd8b88e94c375e4ca3d246212540b4a0ce510ed8"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W26DecorationContextTests.swift",
+      "destinationSHA256": "085799b4a0c26da548f0116cd5ec1ace2ba45f8cc50f5efab5cb41923faa5e4f",
+      "disposition": "unchanged",
+      "donorBlob": "2f70c937bc7b71e5a30551091d3f4e03e749d3dc",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26DecorationContextTests.swift",
+      "originalSHA256": "085799b4a0c26da548f0116cd5ec1ace2ba45f8cc50f5efab5cb41923faa5e4f"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W26DotlessContextTests.swift",
+      "destinationSHA256": "8d8f60347c534323a76c2eb92172c12210becfb4681e5786d87a7476aaa47631",
+      "disposition": "test-only provider import",
+      "donorBlob": "8957b70a5c4e9302e5ee60fd9f8dd1b8d94ce594",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26DotlessContextTests.swift",
+      "originalSHA256": "f49e723eeb8f47d3531991e4863831c61a9058fb96ec9da702a7efa32c327e54"
+    },
+    {
+      "destinationPath": "Tests/RhoeMathOpenTypeSharedTests/W26StructuralContextTests.swift",
+      "destinationSHA256": "1f12ef6bebc076f766c4ccc2d5b5a5541b356b2fa26ea51c334372d6b3e391b2",
+      "disposition": "unchanged",
+      "donorBlob": "9d624cb7d54c5960f4f128e2bd8a002ab23dddff",
+      "donorPath": "Tests/RhoeMathOpenTypeSharedTests/W26StructuralContextTests.swift",
+      "originalSHA256": "1f12ef6bebc076f766c4ccc2d5b5a5541b356b2fa26ea51c334372d6b3e391b2"
+    }
+  ],
+  "qualificationInput": {
+    "blob": "1d16f0bf548bd7a02050e31c58d565b9ce63d1dd",
+    "bytes": 1254096,
+    "path": "Coordination/W01/Outbox/C/C08/Reference/font-planes.json",
+    "sha256": "75d5bceb320a3098ef67719e58ee9884ae958479877e476df777adb4103b4741"
+  }
+}

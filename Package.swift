@@ -14,7 +14,10 @@ let package = Package(
         .library(name: "RhoeMathMathML", targets: ["RhoeMathMathML"]),
         .library(name: "SwiftMathTeX", targets: ["RhoeMathTeX"]),
         .library(name: "SwiftMathMathML", targets: ["RhoeMathMathML"]),
-        .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"])
+        .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"]),
+        .library(name: "RhoeMathFontData", targets: ["RhoeMathFontData"]),
+        .library(name: "RhoeMathKaTeXResources", targets: ["RhoeMathKaTeXResources"]),
+        .library(name: "RhoeMathOpenTypeResources", targets: ["RhoeMathOpenTypeResources"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git",
@@ -34,11 +37,15 @@ let package = Package(
         .target(name: "RhoeMathTeX", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
         .target(name: "RhoeMathMathML", dependencies: ["RhoeMathModel", "RhoeMathCatalog"]),
         .target(name: "SwiftMathStructural", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
+        .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel", "SwiftMathDigest"]),
+        .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
+        .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
+        .testTarget(name: "RhoeMathFontDataTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathMathMLTests", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathMathML", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathTeXTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
         .testTarget(name: "RhoeMathNotationTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
         .testTarget(name: "RhoeMathFoundationContractTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathContractTests"),
-        .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathOpenTypeSharedTests"),
+        .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))], path: "Tests/RhoeMathOpenTypeSharedTests"),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "RhoeMathModel", "RhoeMathNotation", "RhoeMathCatalog"])
     ],

@@ -1,0 +1,1831 @@
+{
+  "fontSHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+  "minimumConnectorOverlap": 100,
+  "nativeAdmission": false,
+  "nativeCard": null,
+  "operation": null,
+  "physicalGlyphCount": 61,
+  "physicalGlyphs": [
+    {
+      "CFFExpandedOutlineSHA256": "b44869f3946bff2a2eb86be5a6bcd410aecc0384fe9d05ad205c022b026cc6bd",
+      "CFFOutlineBounds": [
+        72,
+        59,
+        877,
+        460
+      ],
+      "CFFOutlineOperations": 15,
+      "advance": 948,
+      "glyph": 1506,
+      "glyphName": "uni2190",
+      "italicCorrection": null,
+      "leftSideBearing": 72,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "06959ca17ae372c3572e6ef8b8e38b25dccf83dbe74c9ff1fbc99a09c791f296",
+      "CFFOutlineBounds": [
+        56,
+        58,
+        505,
+        460
+      ],
+      "CFFOutlineOperations": 15,
+      "advance": 505,
+      "glyph": 1507,
+      "glyphName": "uni2190.var",
+      "italicCorrection": null,
+      "leftSideBearing": 56,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fedac8b66d9c1b287ac69acc60f22c409c9700e1b435ba3f86fc4eb3e3abac9d",
+      "CFFOutlineBounds": [
+        71,
+        58,
+        876,
+        459
+      ],
+      "CFFOutlineOperations": 15,
+      "advance": 948,
+      "glyph": 1510,
+      "glyphName": "uni2192",
+      "italicCorrection": null,
+      "leftSideBearing": 71,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "a52d49410192b4bd7d96ca41b9f0925402e12c1172c4a7e91af8893f8a10e703",
+      "CFFOutlineBounds": [
+        0,
+        58,
+        448,
+        460
+      ],
+      "CFFOutlineOperations": 15,
+      "advance": 505,
+      "glyph": 1511,
+      "glyphName": "uni2192.var",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5114e2ec52ab760407a64f1136e802c9a1f816b7dbf2bd70a7b12535323a1546",
+      "CFFOutlineBounds": [
+        39,
+        58,
+        909,
+        460
+      ],
+      "CFFOutlineOperations": 25,
+      "advance": 948,
+      "glyph": 1514,
+      "glyphName": "uni2194",
+      "italicCorrection": null,
+      "leftSideBearing": 39,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e6a8c20d688df8def44baf0deeb5f2a62529e0c107fc34dce0a8b40f825f5e6e",
+      "CFFOutlineBounds": [
+        55,
+        225,
+        922,
+        506
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 978,
+      "glyph": 1554,
+      "glyphName": "uni21BC",
+      "italicCorrection": null,
+      "leftSideBearing": 55,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "bc4c994963622225c7828d9947f7ae8b060aa536f47feab29a296610c76f1922",
+      "CFFOutlineBounds": [
+        55,
+        225,
+        922,
+        506
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 978,
+      "glyph": 1558,
+      "glyphName": "uni21C0",
+      "italicCorrection": null,
+      "leftSideBearing": 55,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "b14b41848d9694fab2cf2eb27544bbf43816c431908bd1d00888433490924c31",
+      "CFFOutlineBounds": [
+        0,
+        123,
+        322,
+        395
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 322,
+      "glyph": 1575,
+      "glyphName": "uni21D0.x",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "11b616a0acb3cd2de79c3d12a4ffb2753ca6fedb380919002821e1e1cc5dca94",
+      "CFFOutlineBounds": [
+        0,
+        -46,
+        826,
+        564
+      ],
+      "CFFOutlineOperations": 20,
+      "advance": 887,
+      "glyph": 1579,
+      "glyphName": "uni21D2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "818d9f3060cad5afcf8141b485041a0047f18cd42c07b006f3e4d49a99085cb1",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        630,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 630,
+      "glyph": 2065,
+      "glyphName": "uni23B4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "903164376f4d876ca9cc3e6b5e2bd5882b29812b4d84d152c4ecc38c70838a21",
+      "CFFOutlineBounds": [
+        0,
+        634,
+        750,
+        876
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 750,
+      "glyph": 2066,
+      "glyphName": "uni23B4.l",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "64eb9db36e19cbc60c2f5a8e0850102efe3318344b562530d9baebbe15f06d7b",
+      "CFFOutlineBounds": [
+        0,
+        634,
+        750,
+        876
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 750,
+      "glyph": 2067,
+      "glyphName": "uni23B4.r",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "677c2bd59ea028dcf1e728603c97ec1d8f011d6d20c0f94378aa8816fa333cf6",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1000,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1000,
+      "glyph": 2068,
+      "glyphName": "uni23B4.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f74cfa5610dc2484442a9e62cdb497e833278a5bab65f7bb9d0f0415fc1dbf12",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1500,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1500,
+      "glyph": 2069,
+      "glyphName": "uni23B4.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "0b38ce20bca4e5998f276e8aaad3db6ab1d90c88ef4cd03c12517061dde9aa4c",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1770,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1770,
+      "glyph": 2070,
+      "glyphName": "uni23B4.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "62c3bec6ae7891b98b0ac84bf61c08bced78200992ebb4de9344030f46627f9f",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        2180,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2180,
+      "glyph": 2071,
+      "glyphName": "uni23B4.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "587a15cbad87ab2d17f4d2d56f926a7377bf9325556fda1bd60dd323e0b1bbd6",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        2600,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2600,
+      "glyph": 2072,
+      "glyphName": "uni23B4.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e659a849d752a5ace6055f606bca3341f47df9057315ec2637cd77aa03148fa2",
+      "CFFOutlineBounds": [
+        0,
+        787,
+        750,
+        876
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 750,
+      "glyph": 2073,
+      "glyphName": "uni23B4.x",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "ec8a9eca59ba484bc0f6a78330369e9d9428351092f4101dfaa866d7631b0cd6",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        630,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 630,
+      "glyph": 2074,
+      "glyphName": "uni23B5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d52a70d3e835dad648acd0d6930d5e16adc8ee16d7a5345ae84bbbb8873f9938",
+      "CFFOutlineBounds": [
+        0,
+        -346,
+        750,
+        -104
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 750,
+      "glyph": 2075,
+      "glyphName": "uni23B5.l",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "48427e7d14fc123554b1d69e6b7990aa0582a76919f4340562b905da3d1fd3d8",
+      "CFFOutlineBounds": [
+        0,
+        -346,
+        750,
+        -104
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 750,
+      "glyph": 2076,
+      "glyphName": "uni23B5.r",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "653d9265128a00bda7e7a257985146a61043aa66c5c7782042269271ab1714ae",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        1000,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1000,
+      "glyph": 2077,
+      "glyphName": "uni23B5.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "050aa6936e9edc3d103f8c8687ea661e494c4088d3b62b157970911d0b907ead",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        1500,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1500,
+      "glyph": 2078,
+      "glyphName": "uni23B5.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d5334a823ddb1313ec28589806649c69f3825536bbd2c3fac5c23cc178ed3e94",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        1770,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1770,
+      "glyph": 2079,
+      "glyphName": "uni23B5.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c2862150509680741f9ef1727f0fc18d008707a48608a952f491f163e72113d9",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        2180,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2180,
+      "glyph": 2080,
+      "glyphName": "uni23B5.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d78035931b3c06b960ad9cd408bc70775f4210e0d1129c3689673a734a18d795",
+      "CFFOutlineBounds": [
+        0,
+        -252,
+        2600,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2600,
+      "glyph": 2081,
+      "glyphName": "uni23B5.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "cc033a882c20124a4ee95288a44713e1a64974b54bc4189b919fe63e9926b67d",
+      "CFFOutlineBounds": [
+        0,
+        -346,
+        750,
+        -257
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 750,
+      "glyph": 2082,
+      "glyphName": "uni23B5.x",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e6f1b5027e24ea906b3fbbffa5a746be3b6e527957f0237fad2465b103d2ebab",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        630,
+        826
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 630,
+      "glyph": 2105,
+      "glyphName": "uni23DE",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "95e49a5dcdcaa508cdaef5ea5af5fcb1c9081e45aa3bc3a4792ed23b288f6b55",
+      "CFFOutlineBounds": [
+        0,
+        542,
+        956,
+        876
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 956,
+      "glyph": 2106,
+      "glyphName": "uni23DE.l",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "689aa610cc75c0c95e13a93bff628b85815d6a8437205a788c9e0ffabdbd7e05",
+      "CFFOutlineBounds": [
+        0,
+        787,
+        942,
+        970
+      ],
+      "CFFOutlineOperations": 13,
+      "advance": 942,
+      "glyph": 2107,
+      "glyphName": "uni23DE.m",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5936c6ced876134433402a79aa0b82354635a854e03516569effb345c9e66c9f",
+      "CFFOutlineBounds": [
+        0,
+        542,
+        956,
+        876
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 956,
+      "glyph": 2108,
+      "glyphName": "uni23DE.r",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "621239cfdf085f2c749b2524de5e6c9230013f29f58f970ad4961c0e2d6cdfb5",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1000,
+        828
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1000,
+      "glyph": 2109,
+      "glyphName": "uni23DE.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6d213483f883b3297fe849b5ed77707d2907455cc4f2d18acb13196a7ffc1cf5",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1500,
+        835
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1500,
+      "glyph": 2110,
+      "glyphName": "uni23DE.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "fa295745b8e30dff601c85af7fdfb1baafb7fe084746ff09b57a869cfac4ffbe",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        1770,
+        835
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1770,
+      "glyph": 2111,
+      "glyphName": "uni23DE.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "58eb806c7e76b3d4af0f4196966fea00619de4ca56e3b3a52be8bc8a637dabb4",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        2180,
+        835
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 2180,
+      "glyph": 2112,
+      "glyphName": "uni23DE.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "dbee1cab3a967adb7fa2abd75a4a9b972d40e4e5d8f51fa3abc655986dd2e15c",
+      "CFFOutlineBounds": [
+        0,
+        588,
+        2600,
+        835
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 2600,
+      "glyph": 2113,
+      "glyphName": "uni23DE.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "667c1a888c6541a551cb86658681578852207fb9688b318feb3e62549b793653",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        630,
+        -62
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 630,
+      "glyph": 2114,
+      "glyphName": "uni23DF",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "7b646f500665bcb45a1e753a5b141d5824565be10c8ad9fcbe500a6e0cd840a1",
+      "CFFOutlineBounds": [
+        0,
+        -346,
+        956,
+        -12
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 956,
+      "glyph": 2115,
+      "glyphName": "uni23DF.l",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "44409b6f7308de3b21b32d7c072932bb61f7c6e8761db10be1896ffa5754fdad",
+      "CFFOutlineBounds": [
+        0,
+        -440,
+        942,
+        -257
+      ],
+      "CFFOutlineOperations": 13,
+      "advance": 942,
+      "glyph": 2116,
+      "glyphName": "uni23DF.m",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "eb0b459af3575494e025b4b0bca7feb61e9b2b0548efdd6a5838fe1ba633cca6",
+      "CFFOutlineBounds": [
+        0,
+        -346,
+        956,
+        -12
+      ],
+      "CFFOutlineOperations": 7,
+      "advance": 956,
+      "glyph": 2117,
+      "glyphName": "uni23DF.r",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f6687cb54302c7047d76cdc7e0139d3f9d929bcf7ed5cbba509aff1c6757937c",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        1000,
+        -60
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1000,
+      "glyph": 2118,
+      "glyphName": "uni23DF.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "892c10bb71743824a966bdc4908e2eca4182a55548a16e8a113c5e3910041ad8",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        1500,
+        -53
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1500,
+      "glyph": 2119,
+      "glyphName": "uni23DF.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "08954f74ba0b3ce04e0b042b17cd6343c8d875886717b924f46fa895adf60228",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        1770,
+        -53
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 1770,
+      "glyph": 2120,
+      "glyphName": "uni23DF.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "6d4b7fc2f8332583970db401086a1679849f6189826692958dcf6bd4e696ddcd",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        2180,
+        -53
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 2180,
+      "glyph": 2121,
+      "glyphName": "uni23DF.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3c7497bbe9eb306c4da07ce08119d6e871779d356a611e8c80fcbc783d32d585",
+      "CFFOutlineBounds": [
+        0,
+        -300,
+        2600,
+        -53
+      ],
+      "CFFOutlineOperations": 17,
+      "advance": 2600,
+      "glyph": 2122,
+      "glyphName": "uni23DF.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "dd7de7d799edc20df0d487f1fd9243eff319470838792123257ec2e8d4678f32",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        630,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 630,
+      "glyph": 2123,
+      "glyphName": "uni23E0",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "d6a4c0f31ce9ba1af6a4d61fe95bb73e26251257f49ace23107b69b5b1bc9dc2",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        1000,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1000,
+      "glyph": 2124,
+      "glyphName": "uni23E0.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "3ce2f95536f9f615e212fc9e02578bcb405f9ce40d37cf8b1b4beb0d5462ed58",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        1500,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1500,
+      "glyph": 2125,
+      "glyphName": "uni23E0.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "75d37e80a0ee6cde859217deb7338fb78f9a3c6171295950b0c2d2d29d5fb061",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        1770,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1770,
+      "glyph": 2126,
+      "glyphName": "uni23E0.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "5a7b29b0756d012207f0a8fef81f6b090c44e3ee3af3e84f05ae782ac5c061db",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        2180,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2180,
+      "glyph": 2127,
+      "glyphName": "uni23E0.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "546fdda7f2cc17e56c6cdefb0db56dd9c014c18525fa28baf4bf9f3680c540d5",
+      "CFFOutlineBounds": [
+        0,
+        576,
+        2600,
+        778
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2600,
+      "glyph": 2128,
+      "glyphName": "uni23E0.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "b8d8fcddaf0f988ac709d7e6bb615c7a283dffc4ac6a0c346415daf66ebe51fc",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        630,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 630,
+      "glyph": 2129,
+      "glyphName": "uni23E1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "c9b8cfc94d978026112253567f24ce5c8042c1010480c92bb3e5bf016edb95d5",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        1000,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1000,
+      "glyph": 2130,
+      "glyphName": "uni23E1.s1",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "414ec2493dc64b6155703a4cd523e5af7b2bc6e3fc625f4159b01198864fd5ae",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        1500,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1500,
+      "glyph": 2131,
+      "glyphName": "uni23E1.s2",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e49f05974636c53cc624fd2d4d8186283b190caf410b169042f01c47ad1cc24c",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        1770,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 1770,
+      "glyph": 2132,
+      "glyphName": "uni23E1.s3",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "09a439cbc4908df85b6183637364825fb57a1133fd213a3a06be3cc736d84c78",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        2180,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2180,
+      "glyph": 2133,
+      "glyphName": "uni23E1.s4",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "1d8aada11b2261fa987bf4d27d021d97cd0b33c9ff6690533e56553f1bc20bf5",
+      "CFFOutlineBounds": [
+        0,
+        -264,
+        2600,
+        -62
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 2600,
+      "glyph": 2134,
+      "glyphName": "uni23E1.s5",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "f6ddae46b631aef42e3bec73d6fbbe4307b991657d67efe279b5f883a6c6136c",
+      "CFFOutlineBounds": [
+        0,
+        225,
+        596,
+        293
+      ],
+      "CFFOutlineOperations": 5,
+      "advance": 596,
+      "glyph": 4814,
+      "glyphName": "horizontal.x",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "e6a8c20d688df8def44baf0deeb5f2a62529e0c107fc34dce0a8b40f825f5e6e",
+      "CFFOutlineBounds": [
+        55,
+        225,
+        922,
+        506
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 922,
+      "glyph": 4823,
+      "glyphName": "uni21BC.r0",
+      "italicCorrection": null,
+      "leftSideBearing": 55,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "43ee718dbcb8fd7acb1e04780468bb75b38698af021f7d915dc22e0fe448e40a",
+      "CFFOutlineBounds": [
+        0,
+        225,
+        867,
+        506
+      ],
+      "CFFOutlineOperations": 9,
+      "advance": 923,
+      "glyph": 4825,
+      "glyphName": "uni21C0.l0",
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "CFFExpandedOutlineSHA256": "176111f858e5699cb686e3ad0732a0fcdf7e3a28e60715d1eb2c285f816684ef",
+      "CFFOutlineBounds": [
+        61,
+        123,
+        383,
+        395
+      ],
+      "CFFOutlineOperations": 10,
+      "advance": 383,
+      "glyph": 4827,
+      "glyphName": "uni21D0.endl",
+      "italicCorrection": null,
+      "leftSideBearing": 61,
+      "topAccentAttachment": null
+    }
+  ],
+  "policy": {
+    "basis": "Original horizontal MATH variants/assembly under unchanged caps",
+    "braceLabels": "Original real script children/limits remain; implement exact owner rule or explicitly unsupported, never ordinary right-script reinterpretation",
+    "dotlessEligibility": "New fifteen decoration roles do not broaden the original v3 above-accent dotless family gate",
+    "groupCeiling": "No assembly for over/undergroup; preserve finite verified variant maximum",
+    "metrics": "Real actual font metrics/ink/attachments, no reference-pixel fitting",
+    "rightArrowJoint": "GID1511 startConnector0/endConnector200; original active joint cap0<minimum100 refuses. No swap/reflection/overlap change/fallback. Short original variant remains a separate request outcome."
+  },
+  "revision": "E26.STIXTwoMath.decoration-roles.v1",
+  "roles": [
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overbrace",
+      "glyph": 2105,
+      "glyphName": "uni23DE",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 300,
+              "flags": 0,
+              "fullAdvance": 957,
+              "glyph": 2106,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2073,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 300,
+              "flags": 0,
+              "fullAdvance": 943,
+              "glyph": 2107,
+              "startConnector": 300
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2073,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 957,
+              "glyph": 2108,
+              "startConnector": 300
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2105
+          },
+          {
+            "advance": 1001,
+            "glyph": 2109
+          },
+          {
+            "advance": 1501,
+            "glyph": 2110
+          },
+          {
+            "advance": 1771,
+            "glyph": 2111
+          },
+          {
+            "advance": 2181,
+            "glyph": 2112
+          },
+          {
+            "advance": 2601,
+            "glyph": 2113
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23DE",
+      "logicalScalar": 9182,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2073,
+        2105,
+        2106,
+        2107,
+        2108,
+        2109,
+        2110,
+        2111,
+        2112,
+        2113
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "underbrace",
+      "glyph": 2114,
+      "glyphName": "uni23DF",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 300,
+              "flags": 0,
+              "fullAdvance": 957,
+              "glyph": 2115,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2082,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 300,
+              "flags": 0,
+              "fullAdvance": 943,
+              "glyph": 2116,
+              "startConnector": 300
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2082,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 957,
+              "glyph": 2117,
+              "startConnector": 300
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2114
+          },
+          {
+            "advance": 1001,
+            "glyph": 2118
+          },
+          {
+            "advance": 1501,
+            "glyph": 2119
+          },
+          {
+            "advance": 1771,
+            "glyph": 2120
+          },
+          {
+            "advance": 2181,
+            "glyph": 2121
+          },
+          {
+            "advance": 2601,
+            "glyph": 2122
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23DF",
+      "logicalScalar": 9183,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2082,
+        2114,
+        2115,
+        2116,
+        2117,
+        2118,
+        2119,
+        2120,
+        2121,
+        2122
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overbracket",
+      "glyph": 2065,
+      "glyphName": "uni23B4",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 500,
+              "flags": 0,
+              "fullAdvance": 751,
+              "glyph": 2066,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2073,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 751,
+              "glyph": 2067,
+              "startConnector": 500
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2065
+          },
+          {
+            "advance": 1001,
+            "glyph": 2068
+          },
+          {
+            "advance": 1501,
+            "glyph": 2069
+          },
+          {
+            "advance": 1771,
+            "glyph": 2070
+          },
+          {
+            "advance": 2181,
+            "glyph": 2071
+          },
+          {
+            "advance": 2601,
+            "glyph": 2072
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23B4",
+      "logicalScalar": 9140,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2065,
+        2066,
+        2067,
+        2068,
+        2069,
+        2070,
+        2071,
+        2072,
+        2073
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "underbracket",
+      "glyph": 2074,
+      "glyphName": "uni23B5",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 500,
+              "flags": 0,
+              "fullAdvance": 751,
+              "glyph": 2075,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 600,
+              "flags": 1,
+              "fullAdvance": 751,
+              "glyph": 2082,
+              "startConnector": 600
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 751,
+              "glyph": 2076,
+              "startConnector": 500
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2074
+          },
+          {
+            "advance": 1001,
+            "glyph": 2077
+          },
+          {
+            "advance": 1501,
+            "glyph": 2078
+          },
+          {
+            "advance": 1771,
+            "glyph": 2079
+          },
+          {
+            "advance": 2181,
+            "glyph": 2080
+          },
+          {
+            "advance": 2601,
+            "glyph": 2081
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23B5",
+      "logicalScalar": 9141,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2074,
+        2075,
+        2076,
+        2077,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overgroup",
+      "glyph": 2123,
+      "glyphName": "uni23E0",
+      "horizontalConstruction": {
+        "assembly": null,
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2123
+          },
+          {
+            "advance": 1001,
+            "glyph": 2124
+          },
+          {
+            "advance": 1501,
+            "glyph": 2125
+          },
+          {
+            "advance": 1771,
+            "glyph": 2126
+          },
+          {
+            "advance": 2181,
+            "glyph": 2127
+          },
+          {
+            "advance": 2601,
+            "glyph": 2128
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23E0",
+      "logicalScalar": 9184,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2123,
+        2124,
+        2125,
+        2126,
+        2127,
+        2128
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "undergroup",
+      "glyph": 2129,
+      "glyphName": "uni23E1",
+      "horizontalConstruction": {
+        "assembly": null,
+        "variants": [
+          {
+            "advance": 631,
+            "glyph": 2129
+          },
+          {
+            "advance": 1001,
+            "glyph": 2130
+          },
+          {
+            "advance": 1501,
+            "glyph": 2131
+          },
+          {
+            "advance": 1771,
+            "glyph": 2132
+          },
+          {
+            "advance": 2181,
+            "glyph": 2133
+          },
+          {
+            "advance": 2601,
+            "glyph": 2134
+          }
+        ]
+      },
+      "logicalCodePoint": "U+23E1",
+      "logicalScalar": 9185,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        2129,
+        2130,
+        2131,
+        2132,
+        2133,
+        2134
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overleftarrow",
+      "glyph": 1506,
+      "glyphName": "uni2190",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 506,
+              "glyph": 1507,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1506
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2190",
+      "logicalScalar": 8592,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1506,
+        1507,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "underleftarrow",
+      "glyph": 1506,
+      "glyphName": "uni2190",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 506,
+              "glyph": 1507,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1506
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2190",
+      "logicalScalar": 8592,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1506,
+        1507,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overrightarrow",
+      "glyph": 1510,
+      "glyphName": "uni2192",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            },
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 505,
+              "glyph": 1511,
+              "startConnector": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1510
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2192",
+      "logicalScalar": 8594,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1510,
+        1511,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "underrightarrow",
+      "glyph": 1510,
+      "glyphName": "uni2192",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            },
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 505,
+              "glyph": 1511,
+              "startConnector": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1510
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2192",
+      "logicalScalar": 8594,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1510,
+        1511,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overleftrightarrow",
+      "glyph": 1514,
+      "glyphName": "uni2194",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 506,
+              "glyph": 1507,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            },
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 505,
+              "glyph": 1511,
+              "startConnector": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1514
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2194",
+      "logicalScalar": 8596,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1507,
+        1511,
+        1514,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "underleftrightarrow",
+      "glyph": 1514,
+      "glyphName": "uni2194",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 506,
+              "glyph": 1507,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            },
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 505,
+              "glyph": 1511,
+              "startConnector": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 948,
+            "glyph": 1514
+          }
+        ]
+      },
+      "logicalCodePoint": "U+2194",
+      "logicalScalar": 8596,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1507,
+        1511,
+        1514,
+        4814
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "Overrightarrow",
+      "glyph": 1579,
+      "glyphName": "uni21D2",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 150,
+              "flags": 0,
+              "fullAdvance": 384,
+              "glyph": 4827,
+              "startConnector": 150
+            },
+            {
+              "endConnector": 150,
+              "flags": 1,
+              "fullAdvance": 323,
+              "glyph": 1575,
+              "startConnector": 150
+            },
+            {
+              "endConnector": 200,
+              "flags": 0,
+              "fullAdvance": 887,
+              "glyph": 1579,
+              "startConnector": 500
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 887,
+            "glyph": 1579
+          }
+        ]
+      },
+      "logicalCodePoint": "U+21D2",
+      "logicalScalar": 8658,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1575,
+        1579,
+        4827
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overleftharpoon",
+      "glyph": 1554,
+      "glyphName": "uni21BC",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 450,
+              "flags": 0,
+              "fullAdvance": 923,
+              "glyph": 4823,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 978,
+            "glyph": 1554
+          }
+        ]
+      },
+      "logicalCodePoint": "U+21BC",
+      "logicalScalar": 8636,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1554,
+        4814,
+        4823
+      ]
+    },
+    {
+      "basis": "exact pinned stretchyMathML mapping, inactive native role candidate",
+      "command": "overrightharpoon",
+      "glyph": 1558,
+      "glyphName": "uni21C0",
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 250,
+              "flags": 1,
+              "fullAdvance": 597,
+              "glyph": 4814,
+              "startConnector": 250
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 923,
+              "glyph": 4825,
+              "startConnector": 450
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 978,
+            "glyph": 1558
+          }
+        ]
+      },
+      "logicalCodePoint": "U+21C0",
+      "logicalScalar": 8640,
+      "rawDisposition": "actualHorizontalDataOnly",
+      "rawPhysicalGlyphs": [
+        1558,
+        4814,
+        4825
+      ]
+    }
+  ],
+  "sourceAuditSHA256": "3024982f9f723ae523416c2da654c3d9c69fe694067820ce7e91228b07d9d624",
+  "sourceAuthority": "Only original typed DecorationIntent commands listed here; no atom logical-map/cmap expansion, private source parse or caller glyph map",
+  "sourcePath": "ThirdParty/KaTeX-0.19.1/Source/src/stretchy.ts",
+  "sourcePin": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
+  "sourceSHA256": "def0fb27cd6e85825662817d9186c0b341d6f55fe42ef495389b5bae832edce2",
+  "tableHashes": {
+    "CFF ": "6f1de29fd1b98bc62e3f76c724c503cb62fa9e2578f36a5cae130f65e88caedd",
+    "MATH": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+    "cmap": "b46600bf5be111844a69e64afc53430a01c9a58fe5efd4f88362501ee4b35c02",
+    "hmtx": "81f97260616384300bfcd66fd7a40488db8ec3f75a5f5594e4a354a5d7e4066d"
+  }
+}

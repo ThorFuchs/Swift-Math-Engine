@@ -1,0 +1,1679 @@
+{
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "files": [
+    {
+      "bytes": "8731",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "e5b8822be1c8050ec1ecf3e68951425ed25ad2c4",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/FeatureMetrics.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/FeatureMetrics.swift",
+      "sha256_where_hashed": "efd352c11a5e275c1182f443210251576639812455f622f32e021812bd15d23d"
+    },
+    {
+      "bytes": "795",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "263cd7954ad82bf53d937e0cf99d3fc3155d4226",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXFontStyleEffectiveMetrics.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXFontStyleEffectiveMetrics.swift",
+      "sha256_where_hashed": "b0622ed0f688f1317852237bf1c08d56817c65c3aed0d4723881612624a95e72"
+    },
+    {
+      "bytes": "68685",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "57107bbc7893140fdebe22be9a846de74eb3f580",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXFontStyleMetricTables.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXFontStyleMetricTables.swift",
+      "sha256_where_hashed": "6509e93be877239657c05de45220536af1d73569b6e85104cda402b039fd391a"
+    },
+    {
+      "bytes": "1210",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "7cc269cb4066579ed8fad446d09f61dc0fd8d1cc",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXGreekMetricTables.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXGreekMetricTables.swift",
+      "sha256_where_hashed": "534a00a8af2cfd98f83fe3b3e413e63860799060305e8c975ab32b5d0dd386be"
+    },
+    {
+      "bytes": "29322",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "9849afed21699d4a06f3d30e6ea708f0740a8416",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXMetricTables.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXMetricTables.swift",
+      "sha256_where_hashed": "a92773deb2d908d38d6b36ec4745f595ce9f4b57eb5e322236fb15325e47e74a"
+    },
+    {
+      "bytes": "33437",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "724de572eccdb9608575b4639baa45683ba54b34",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXMetrics.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXMetrics.swift",
+      "sha256_where_hashed": "89a0220d2c456517bcba56efb7459d29eab24ee597b290062507dc7eaaa94adf"
+    },
+    {
+      "bytes": "50422",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "4874b7e1189e16e054037f82882eec527581bf9c",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXPhysicalAdvances.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXPhysicalAdvances.swift",
+      "sha256_where_hashed": "37d8196b5ac0e415f7ec01c427b0a79bfe4098646df2b259abc646d3081ecc1f"
+    },
+    {
+      "bytes": "12710",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "8f249f0440d445449915fc2315173cb6c2c02636",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/KaTeXSymbolMetricTables.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/KaTeXSymbolMetricTables.swift",
+      "sha256_where_hashed": "eb08793fe0936af53e34880f2505b53745c3e9c0a24db2046509b003e6e56f97"
+    },
+    {
+      "bytes": "6280",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "d2433693a96fdf52eb1309da12be1bca51e88204",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeAccentRoleInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeAccentRoleInventory.swift",
+      "sha256_where_hashed": "f1de3a84d1c167f5c8d5fb4a228884d36754d1fc55e0ea68609cf48df37c8990"
+    },
+    {
+      "bytes": "6802",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "cb657db6030b7792126474290e297b2dc49a5fa1",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeCheckedReader.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeCheckedReader.swift",
+      "sha256_where_hashed": "bac4d7677ce9f9fee71f7abdfc7e9d535495c2ba25c7fe7e0dabe23849b00258"
+    },
+    {
+      "bytes": "2541",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "075d874f0bdd8a044edf8f64113b6640662ac977",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeConstructionInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeConstructionInventory.swift",
+      "sha256_where_hashed": "933e32b34f8940d2cd7577c501a4af5b6d087f19d747097aa078c81f135d34b6"
+    },
+    {
+      "bytes": "6598",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "6e675039540b0c9a825157518346643c4cd5f04e",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeDecorationRoleInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeDecorationRoleInventory.swift",
+      "sha256_where_hashed": "550e23416083c76eaa7d387808f0512660457f43323dedc5f084713022cb3454"
+    },
+    {
+      "bytes": "3442",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "1f26097052b3463d79eb6b3088e082c2453301b1",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeDisplayOperatorPlanner.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeDisplayOperatorPlanner.swift",
+      "sha256_where_hashed": "851b4a2eb4f3a9126086313518ddd41c948c377e9c9ddbf0cc630ac9fab2f8d6"
+    },
+    {
+      "bytes": "20055",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "e71514f5f5abf24dfc39481906508e7b5a774f0a",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeFontData.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeFontData.swift",
+      "sha256_where_hashed": "db4481d5fc5d288dcce15843f625b61c836a4d71bebd38585182ec08e92f1c47"
+    },
+    {
+      "bytes": "10186",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "071c8aa6441d94831688b1cd591c21f6d951c541",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeGSUBAccentInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeGSUBAccentInventory.swift",
+      "sha256_where_hashed": "b54f6c7beb89bf1c9f14f395385650006f457bd29ddf3d989a991cd492cf36f0"
+    },
+    {
+      "bytes": "4147",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "6038b2b82b3262c562e88c17cfc7168dbb52ebb6",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeGlyphConstruction.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeGlyphConstruction.swift",
+      "sha256_where_hashed": "8f974a5077610483e525cde92f50319e6d962bc271aedda99000ae32cd749927"
+    },
+    {
+      "bytes": "923",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "52420ae71d250836ef7f7decf71656a30573cb90",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeGlyphMeasurement.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeGlyphMeasurement.swift",
+      "sha256_where_hashed": "5d4a5a1387c517924021197e1b575d63eb1cd532158ecf321b278a2cb189f723"
+    },
+    {
+      "bytes": "13218",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "74c099bace38c82f52fa0e4be0cdf1e6a559288a",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeMathDecoder.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeMathDecoder.swift",
+      "sha256_where_hashed": "f7625d3b1820ea5b74b2b8b3e8b8076b5e471a4b506bcec1184c513fc77a4a62"
+    },
+    {
+      "bytes": "3293",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "06ca08217e2b15943026308b611daa9a89b87913",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeMathRawRecords.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeMathRawRecords.swift",
+      "sha256_where_hashed": "e38324e2654d4c5b0829e1c27df319edc40827696dca22e3edaf218ffaa53191"
+    },
+    {
+      "bytes": "18963",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "1e385a1be3985813e27138b551f5dc93beaf7703",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeRequestGate.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeRequestGate.swift",
+      "sha256_where_hashed": "ed9c707d4aa06854885e3c64e7fe32239aa62f8d2179d27b5e6aa52d0de12321"
+    },
+    {
+      "bytes": "2643",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "7940b338ac0e21b9a20a3619ed2829e68c5b8886",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeStretchAccounting.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeStretchAccounting.swift",
+      "sha256_where_hashed": "a6f05fb02dc39f4ea769feb36d251180d9e83e848cc03db28d8500dc0d3bfbc7"
+    },
+    {
+      "bytes": "15380",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "a136fb855b431399b076a4d10c4ccb7b54d5e246",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeStretchPlanner.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeStretchPlanner.swift",
+      "sha256_where_hashed": "4c65590f6704c6c37688babc09ad5ed435d201be2e8debc9e969cc83953742e7"
+    },
+    {
+      "bytes": "6134",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "38277b9db03d851a5d845a8229301dcdb147fffb",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeW23FontInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeW23FontInventory.swift",
+      "sha256_where_hashed": "b9880e8ffcf1364cd7201654c23223166f18c6486bb88cacb7c4d0f14ac23280"
+    },
+    {
+      "bytes": "1632",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "e7fe43ccb2faf301b98e012dbd1c06590f65e4d2",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeW24FontInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeW24FontInventory.swift",
+      "sha256_where_hashed": "7e559cf6a151fd489d7324be6b7deca8a394a1244d510119bc3f0a1b62919a3b"
+    },
+    {
+      "bytes": "4206",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "0e06ba22658a9db37338be95503ed071a250df82",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/OpenTypeW25FontInventory.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/OpenTypeW25FontInventory.swift",
+      "sha256_where_hashed": "0ef4c8c94135d0ec4e8875d81fe51dab237cf6546f9725771b3351dcb152f94e"
+    },
+    {
+      "bytes": "25939",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "0408c744e375929890ae4c5a8ed06c6516e5aba9",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/PreparedOpenTypeMetrics.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/PreparedOpenTypeMetrics.swift",
+      "sha256_where_hashed": "67265f7579225371513d0399c644dc8ab4a73e5aca7b2a6629fd37cb234d91cd"
+    },
+    {
+      "bytes": "2692",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "d712c106fa4c38621fb1254524727d6505958649",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/PreparedOpenTypeText.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/PreparedOpenTypeText.swift",
+      "sha256_where_hashed": "bc5f00d5bcf382f09fb9d628e09a6314423eee84b48d30f7926f26e892728ef8"
+    },
+    {
+      "bytes": "2550",
+      "disposition": "direct",
+      "donor_target": "RhoeMathFontData",
+      "git_object": "ec30119f0ad4168db3d9f99b80a6a0393feaeb2e",
+      "mode": "100644",
+      "path": "Sources/RhoeMathFontData/SFNTIdentity.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathFontData/SFNTIdentity.swift",
+      "sha256_where_hashed": "dbb8dade23978a1ad7f75c168c1cace3c631b080c7a04132bca396e62b920557"
+    },
+    {
+      "bytes": "1106",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "c37651203aeca4fdd659d7495c5b1dbbee165ce6",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/KaTeXFontAssets.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/KaTeXFontAssets.swift",
+      "sha256_where_hashed": "95522f8188afc1b89a85cdc131feb54c2322ac710eaad9a94a534e440c6a5842"
+    },
+    {
+      "bytes": "7843",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "6fd6c652ed4939c9ce52b9bd9d297929cafe0ce0",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/FONT-LICENSE.txt",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/FONT-LICENSE.txt",
+      "sha256_where_hashed": "d57533af95e6b8daf6cd9180282564dc08c7a3be71c1c0363dbd2d78ff531653"
+    },
+    {
+      "bytes": "63632",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "c6f9a5e7c03f9e64e9c7b4773a8e37ade8eaf406",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_AMS-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_AMS-Regular.ttf",
+      "sha256_where_hashed": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "bytes": "12368",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "9ff4a5e04421e5107f74c28e27354e0b2a4e7ef8",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Bold.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Bold.ttf",
+      "sha256_where_hashed": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "bytes": "12344",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "f522294ff0f3f8c52dfdaef7ebfaa06ebfcfaabf",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Regular.ttf",
+      "sha256_where_hashed": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "bytes": "19584",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "4e98259c3b54076d684bf3459baeaeae8dbce97a",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Bold.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Bold.ttf",
+      "sha256_where_hashed": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "bytes": "19572",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "b8461b275fae76efd0d21fd0f1aaa696a5b10f9a",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Regular.ttf",
+      "sha256_where_hashed": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "bytes": "51336",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "4060e627dc341c1854260cbc3f7386e222a4d297",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Bold.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Bold.ttf",
+      "sha256_where_hashed": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "bytes": "32968",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "dc007977ee709a236d9e82719cf7d4e5577a81b9",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-BoldItalic.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-BoldItalic.ttf",
+      "sha256_where_hashed": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "bytes": "33580",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "0e9b0f354ad460202bba554359f5adcc8da666b7",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Italic.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Italic.ttf",
+      "sha256_where_hashed": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "bytes": "53580",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "dd45e1ed2e18b32c516d9b481ebed3cb8bffa711",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf",
+      "sha256_where_hashed": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "bytes": "31196",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "728ce7a1e2cb689df32c3a6c26e1bd072dcf2acb",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-BoldItalic.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-BoldItalic.ttf",
+      "sha256_where_hashed": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "bytes": "31308",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "70d559b4e937ca1b805eb39f544cbebe3c58ca6f",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-Italic.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-Italic.ttf",
+      "sha256_where_hashed": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "bytes": "24504",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "2f65a8a3a6d3628d11ea9c26c9077cef672fe427",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Bold.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Bold.ttf",
+      "sha256_where_hashed": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "bytes": "22364",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "d5850df98ec19de2eee9ff922ef59586efe471d0",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Italic.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Italic.ttf",
+      "sha256_where_hashed": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "bytes": "19436",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "537279f6bd2184ed32f1a5168850609147d58ee6",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Regular.ttf",
+      "sha256_where_hashed": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "bytes": "16648",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "fd679bf374af72f2a183b97b40c9c7e9e51fbe5e",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Script-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Script-Regular.ttf",
+      "sha256_where_hashed": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "bytes": "12228",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "871fd7d19d8658f64d8696ed9cdfc82c821ed76d",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size1-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size1-Regular.ttf",
+      "sha256_where_hashed": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "bytes": "11508",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "7a212caf91c0007e826fee2d622bf48acbd30dde",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size2-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size2-Regular.ttf",
+      "sha256_where_hashed": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "bytes": "7588",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "00bff3495fa9d2f98c1c9ce436add6a1bcfe87fb",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size3-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size3-Regular.ttf",
+      "sha256_where_hashed": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "bytes": "10364",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "74f08921f00f71f413ca42c9d1c90202e672ef38",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size4-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size4-Regular.ttf",
+      "sha256_where_hashed": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "bytes": "27556",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "c83252c5714c71a3e0ec62195884167339a0129b",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Typewriter-Regular.ttf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Typewriter-Regular.ttf",
+      "sha256_where_hashed": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "bytes": "1107",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "37c6433e3bedca7a97e08fe35d98582a5f7bac0c",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/LICENSE",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/LICENSE",
+      "sha256_where_hashed": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "bytes": "5773",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "64a9dd61a42febbb4de4188f6bef7b38e61339dd",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/font-inventory.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/font-inventory.json",
+      "sha256_where_hashed": "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc"
+    },
+    {
+      "bytes": "12064",
+      "disposition": "direct",
+      "donor_target": "RhoeMathKaTeXResources",
+      "git_object": "010ba10662465decb3a045769ed10151e34c5a51",
+      "mode": "100644",
+      "path": "Sources/RhoeMathKaTeXResources/Resources/font-notices.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathKaTeXResources/Resources/font-notices.json",
+      "sha256_where_hashed": "6bf502501f3d281b5cd1b124ff868a903d31099e6ea492a4a1ce9d6dca98813d"
+    },
+    {
+      "bytes": "5268",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "b8c371c8251cd50c8a25e1df94eeaa01727f702f",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/OpenTypeMathResources.swift",
+      "phase": "SM02",
+      "policy": "SOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/OpenTypeMathResources.swift",
+      "sha256_where_hashed": "743a1c74b2c16b1bcbab83babd99c3edb55192495a714deea35c0c49bd930ea2"
+    },
+    {
+      "bytes": "1153",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "5c538da931908081e15079ac0b056414d029a0da",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/MANIFEST.json",
+      "sha256_where_hashed": "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
+    },
+    {
+      "bytes": "1547",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "9345ce2cf6bcb68225a2072788671234ca910bbb",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/O3-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/O3-MANIFEST.json",
+      "sha256_where_hashed": "b74f08771ce40c7dabaf424043dfefb5f6e36066e20f7d2c80d5297d6a1f522b"
+    },
+    {
+      "bytes": "2471",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "52a6196db3490cfacf46dea7acd50638af7cbcce",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/O3-SEMANTIC-MAP.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/O3-SEMANTIC-MAP.json",
+      "sha256_where_hashed": "a08193e55eb5b1f89477278f459b0374d5ab1825e9ef139c3135444aa399921a"
+    },
+    {
+      "bytes": "647",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "9c2d35cfc3cf6b8fb37b8f9e25acd5c99c172086",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-AUTHORS.txt",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-AUTHORS.txt",
+      "sha256_where_hashed": "90b935aecac16c23d142cb96cbd06b4e9d505fffddb17ec9fe38c41c05608ad7"
+    },
+    {
+      "bytes": "4519",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "11b7b8e8892a6ec8fbe709cc10fa7a12d53a4501",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-OFL.txt",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-OFL.txt",
+      "sha256_where_hashed": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a"
+    },
+    {
+      "bytes": "92",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "43eb6f063d95ab19de2d97518ca8872acf88d769",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-TRADEMARKS.txt",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-TRADEMARKS.txt",
+      "sha256_where_hashed": "ca9b6efa4ba532c4bbd16a012220c511df75cedaf4f2b28bfc270ba5b0dba0a4"
+    },
+    {
+      "bytes": "871",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "7d27144cd1dc716acd2812ff746aacc811b7a8c0",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-fonts-README.md",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-fonts-README.md",
+      "sha256_where_hashed": "8007e5e907752ccc01d8215ab51e3b6f738a47179c77d30c3efb4a15943f9ae0"
+    },
+    {
+      "bytes": "838652",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "29aa3b941578bd5afe71682724370e62f5879e55",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoMath-Regular.otf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoMath-Regular.otf",
+      "sha256_where_hashed": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
+    },
+    {
+      "bytes": "295708",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "e617a64192ad144f772abe64028526044c21ec67",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Bold.otf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Bold.otf",
+      "sha256_where_hashed": "7ef76c666a6704f76ed3fa27bcdda55b36e558b5c2c93b49b03d854db96bdeb5"
+    },
+    {
+      "bytes": "316136",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "a64f1a9057a4a61acd1412f43cfb181ad71ddca1",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-BoldItalic.otf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-BoldItalic.otf",
+      "sha256_where_hashed": "90e88f2ac79d6c00a5ce2d8446bfdf9457aed6afc1159cde33262979d82c8586"
+    },
+    {
+      "bytes": "308096",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "19599296e920420d942ba5327d704c17119a1f14",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Italic.otf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Italic.otf",
+      "sha256_where_hashed": "cd64481fd10b69469074a3a8172fb5a22cb4116941d8aceafb8c77756b563df8"
+    },
+    {
+      "bytes": "292140",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "630bf714c11899702dae297fb320b1c97484f3c3",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Regular.otf",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Regular.otf",
+      "sha256_where_hashed": "c4864ca6ec071c2d31d0d8309001faa1ee3517fffb53a31a405a697b71f52ca1"
+    },
+    {
+      "bytes": "13980",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "a362056f5e1565b60b9dc262eb7b91d042ea5705",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W23-LOGICAL-MAP.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W23-LOGICAL-MAP.json",
+      "sha256_where_hashed": "f3da955a5589c0959490d23f6569c73c71e3498749e60ab062bc4a19ec7b14f5"
+    },
+    {
+      "bytes": "5449",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "1ad16ed06d1e37f82df8c6414933eac148099ba6",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W23-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W23-MANIFEST.json",
+      "sha256_where_hashed": "942ddaf3ae1bdb1860945d9249e719a59c570b21ceead3990e603fd9a2f60df2"
+    },
+    {
+      "bytes": "14461",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "edc80b56f03cedf2b54508a56ae9e25e2f174073",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W24-LOGICAL-MAP.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W24-LOGICAL-MAP.json",
+      "sha256_where_hashed": "dd620d6383a0111efad4cf848fdfb45dab8fd22249467fd3fac6860f9126a313"
+    },
+    {
+      "bytes": "5597",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "2fdcb4c6908d2e8a97a5879a609f511bd95b8467",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W24-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W24-MANIFEST.json",
+      "sha256_where_hashed": "19797958f73743842d0eccc00405d4545151c4ec866111ecda51ce95b710e8a2"
+    },
+    {
+      "bytes": "15238",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "409ce2c0421ae13ef9c4ef5bd6c0cfb91018d307",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W25-LOGICAL-MAP.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W25-LOGICAL-MAP.json",
+      "sha256_where_hashed": "6e736b74b8573bc7e2ee8d3f8345035ec1a584077a28358b2ef3908b2ec5657e"
+    },
+    {
+      "bytes": "6261",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "b873e85ffa51f9d27091343ca37254f820cf4d74",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W25-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W25-MANIFEST.json",
+      "sha256_where_hashed": "d96dea0835c562d310025acef9613d30e4363b228f668104b7d122b4618a58e1"
+    },
+    {
+      "bytes": "6760",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "a2d046766fd59a5c1218c2abe4188b03afe0689e",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-ACCENT-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-ACCENT-MANIFEST.json",
+      "sha256_where_hashed": "530dfa3e6e1b6ee1d256df4a1fcef4837c844bbd11ae467cdb20ba2d98ba13cd"
+    },
+    {
+      "bytes": "60762",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "768a641224ed3c612058d12a5eeabc4ecf5b474b",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-ACCENT-ROLES.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-ACCENT-ROLES.json",
+      "sha256_where_hashed": "a314b051ae9811c69d32cef87af132a57f1ff36e8ffcd281f8df9d0aaf0f0a28"
+    },
+    {
+      "bytes": "7011",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "d6b0a47b6aa97938b4fdef0cb527fa1ab69321a7",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DECORATION-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DECORATION-MANIFEST.json",
+      "sha256_where_hashed": "546f2e6c0c73872c2c041af5c76509b6995b5ac1d210fa75c09a758541e19ea7"
+    },
+    {
+      "bytes": "46150",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "46651dbcd86b21947c9bcb0431bfffc70efbb952",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DECORATION-ROLES.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DECORATION-ROLES.json",
+      "sha256_where_hashed": "dca1ab5bff0fbc407926540107d37e7d18761e4957c2530e0cd4117c86150a10"
+    },
+    {
+      "bytes": "16162",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "82260fcfe2fc99c9e322b374ddca800c053b4c92",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DOTLESS-LOGICAL-MAP.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DOTLESS-LOGICAL-MAP.json",
+      "sha256_where_hashed": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2"
+    },
+    {
+      "bytes": "7544",
+      "disposition": "direct",
+      "donor_target": "RhoeMathOpenTypeResources",
+      "git_object": "679a63d492c4c2cd6c661e774dd2f5e78c6ee8f2",
+      "mode": "100644",
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DOTLESS-MANIFEST.json",
+      "phase": "SM02",
+      "policy": "RESOURCE",
+      "proposed_path": "Sources/RhoeMathOpenTypeResources/Resources/W26-DOTLESS-MANIFEST.json",
+      "sha256_where_hashed": "561172ccdac2fbe79fab5dcb5341e8b2096397b042990827f6228eb422ccc463"
+    }
+  ],
+  "fontNoticeInventory": [
+    {
+      "bytes": 63632,
+      "gitBlob": "c6f9a5e7c03f9e64e9c7b4773a8e37ade8eaf406",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_AMS"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_AMS.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_AMS-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_AMS-Regular.ttf",
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "bytes": 12368,
+      "gitBlob": "9ff4a5e04421e5107f74c28e27354e0b2a4e7ef8",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Caligraphic"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Caligraphic.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold"
+        ],
+        "6": [
+          "KaTeX_Caligraphic-Bold"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Bold.ttf",
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "bytes": 12344,
+      "gitBlob": "f522294ff0f3f8c52dfdaef7ebfaa06ebfcfaabf",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Caligraphic"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Caligraphic.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Caligraphic-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Caligraphic-Regular.ttf",
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "bytes": 19584,
+      "gitBlob": "4e98259c3b54076d684bf3459baeaeae8dbce97a",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Fraktur"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Fraktur.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold"
+        ],
+        "6": [
+          "KaTeX_Fraktur-Bold"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Bold.ttf",
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "bytes": 19572,
+      "gitBlob": "b8461b275fae76efd0d21fd0f1aaa696a5b10f9a",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Fraktur"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Fraktur.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Fraktur-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Fraktur-Regular.ttf",
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "bytes": 51336,
+      "gitBlob": "4060e627dc341c1854260cbc3f7386e222a4d297",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Main"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Main.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold"
+        ],
+        "6": [
+          "KaTeX_Main-Bold"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Bold.ttf",
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "bytes": 32968,
+      "gitBlob": "dc007977ee709a236d9e82719cf7d4e5577a81b9",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Main"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Main.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold Italic"
+        ],
+        "6": [
+          "KaTeX_Main-BoldItalic"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-BoldItalic.ttf",
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "bytes": 33580,
+      "gitBlob": "0e9b0f354ad460202bba554359f5adcc8da666b7",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Main"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Main.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Italic"
+        ],
+        "6": [
+          "KaTeX_Main-Italic"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Italic.ttf",
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "bytes": 53580,
+      "gitBlob": "dd45e1ed2e18b32c516d9b481ebed3cb8bffa711",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Main"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Main.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Main-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf",
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "bytes": 31196,
+      "gitBlob": "728ce7a1e2cb689df32c3a6c26e1bd072dcf2acb",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Math"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Math.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold Italic"
+        ],
+        "6": [
+          "KaTeX_Math-BoldItalic"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-BoldItalic.ttf",
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "bytes": 31308,
+      "gitBlob": "70d559b4e937ca1b805eb39f544cbebe3c58ca6f",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Math"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Math.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Italic"
+        ],
+        "6": [
+          "KaTeX_Math-Italic"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Math-Italic.ttf",
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "bytes": 24504,
+      "gitBlob": "2f65a8a3a6d3628d11ea9c26c9077cef672fe427",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_SansSerif"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_SansSerif.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold"
+        ],
+        "6": [
+          "KaTeX_SansSerif-Bold"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Bold.ttf",
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "bytes": 22364,
+      "gitBlob": "d5850df98ec19de2eee9ff922ef59586efe471d0",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_SansSerif"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_SansSerif.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Italic"
+        ],
+        "6": [
+          "KaTeX_SansSerif-Italic"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Italic.ttf",
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "bytes": 19436,
+      "gitBlob": "537279f6bd2184ed32f1a5168850609147d58ee6",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_SansSerif"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_SansSerif.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_SansSerif-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_SansSerif-Regular.ttf",
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "bytes": 16648,
+      "gitBlob": "fd679bf374af72f2a183b97b40c9c7e9e51fbe5e",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Script"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Script.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Script-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Script-Regular.ttf",
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "bytes": 12228,
+      "gitBlob": "871fd7d19d8658f64d8696ed9cdfc82c821ed76d",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Size1"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Size1.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Size1-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size1-Regular.ttf",
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "bytes": 11508,
+      "gitBlob": "7a212caf91c0007e826fee2d622bf48acbd30dde",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Size2"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Size2.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Size2-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size2-Regular.ttf",
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "bytes": 7588,
+      "gitBlob": "00bff3495fa9d2f98c1c9ce436add6a1bcfe87fb",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Size3"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Size3.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Size3-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size3-Regular.ttf",
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "bytes": 10364,
+      "gitBlob": "74f08921f00f71f413ca42c9d1c90202e672ef38",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Size4"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Size4.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Size4-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Size4-Regular.ttf",
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "bytes": 27556,
+      "gitBlob": "c83252c5714c71a3e0ec62195884167339a0129b",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright (c) 2009-2010 Design Science, Inc.\nCopyright (c) 2014-2018 Khan Academy"
+        ],
+        "1": [
+          "KaTeX_Typewriter"
+        ],
+        "13": [
+          "Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)\nCopyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),\nwith Reserved Font Name KaTeX_Typewriter.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license available with a FAQ at:\nhttp://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "http://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "KaTeX_Typewriter-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Typewriter-Regular.ttf",
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "bytes": 838652,
+      "gitBlob": "29aa3b941578bd5afe71682724370e62f5879e55",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
+        ],
+        "1": [
+          "STIX Two Math"
+        ],
+        "13": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "https://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "STIXTwoMath-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoMath-Regular.otf",
+      "sha256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
+    },
+    {
+      "bytes": 295708,
+      "gitBlob": "e617a64192ad144f772abe64028526044c21ec67",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
+        ],
+        "1": [
+          "STIX Two Text"
+        ],
+        "13": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "https://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold"
+        ],
+        "6": [
+          "STIXTwoText-Bold"
+        ]
+      },
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Bold.otf",
+      "sha256": "7ef76c666a6704f76ed3fa27bcdda55b36e558b5c2c93b49b03d854db96bdeb5"
+    },
+    {
+      "bytes": 316136,
+      "gitBlob": "a64f1a9057a4a61acd1412f43cfb181ad71ddca1",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
+        ],
+        "1": [
+          "STIX Two Text"
+        ],
+        "13": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "https://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Bold Italic"
+        ],
+        "6": [
+          "STIXTwoText-BoldItalic"
+        ]
+      },
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-BoldItalic.otf",
+      "sha256": "90e88f2ac79d6c00a5ce2d8446bfdf9457aed6afc1159cde33262979d82c8586"
+    },
+    {
+      "bytes": 308096,
+      "gitBlob": "19599296e920420d942ba5327d704c17119a1f14",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
+        ],
+        "1": [
+          "STIX Two Text"
+        ],
+        "13": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "https://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Italic"
+        ],
+        "6": [
+          "STIXTwoText-Italic"
+        ]
+      },
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Italic.otf",
+      "sha256": "cd64481fd10b69469074a3a8172fb5a22cb4116941d8aceafb8c77756b563df8"
+    },
+    {
+      "bytes": 292140,
+      "gitBlob": "630bf714c11899702dae297fb320b1c97484f3c3",
+      "license": "OFL-1.1",
+      "nameRecords": {
+        "0": [
+          "Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)"
+        ],
+        "1": [
+          "STIX Two Text"
+        ],
+        "13": [
+          "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+        ],
+        "14": [
+          "https://scripts.sil.org/OFL"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "6": [
+          "STIXTwoText-Regular"
+        ]
+      },
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIXTwoText-Regular.otf",
+      "sha256": "c4864ca6ec071c2d31d0d8309001faa1ee3517fffb53a31a405a697b71f52ca1"
+    }
+  ],
+  "katexUpstream": {
+    "archiveSHA256": "d8e49f2fea6eeed7cdae2cf4fd48e2f1d348758aa9e5740715e4533c2c96d1ee",
+    "archiveSHA512Verified": true,
+    "commit": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+    "fontsMatchedByteForByte": 20,
+    "license": "OFL-1.1; MIT for KaTeX-derived tables",
+    "version": "0.19.0"
+  },
+  "mitDerivedSources": [
+    "KaTeXFontStyleMetricTables.swift",
+    "KaTeXGreekMetricTables.swift",
+    "KaTeXMetricTables.swift",
+    "KaTeXSymbolMetricTables.swift"
+  ],
+  "notices": [
+    {
+      "path": "Sources/RhoeMathKaTeXResources/Resources/LICENSE",
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "path": "Sources/RhoeMathKaTeXResources/Resources/FONT-LICENSE.txt",
+      "sha256": "d57533af95e6b8daf6cd9180282564dc08c7a3be71c1c0363dbd2d78ff531653"
+    },
+    {
+      "path": "Sources/RhoeMathKaTeXResources/Resources/font-notices.json",
+      "sha256": "6bf502501f3d281b5cd1b124ff868a903d31099e6ea492a4a1ce9d6dca98813d"
+    },
+    {
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-OFL.txt",
+      "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a"
+    },
+    {
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-AUTHORS.txt",
+      "sha256": "90b935aecac16c23d142cb96cbd06b4e9d505fffddb17ec9fe38c41c05608ad7"
+    },
+    {
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-TRADEMARKS.txt",
+      "sha256": "ca9b6efa4ba532c4bbd16a012220c511df75cedaf4f2b28bfc270ba5b0dba0a4"
+    },
+    {
+      "path": "Sources/RhoeMathOpenTypeResources/Resources/STIX-fonts-README.md",
+      "sha256": "8007e5e907752ccc01d8215ab51e3b6f738a47179c77d30c3efb4a15943f9ae0"
+    }
+  ],
+  "obligations": "Preserve original font bytes and embedded names; retain OFL license/copyright/RFN declarations and STIX trademark notices. Preserve KaTeX-derived MIT attribution and license. Different products and artifacts must retain applicable notices; this verification does not authorize a general release.",
+  "officialReferences": [
+    "https://openfontlicense.org/",
+    "https://github.com/stipub/stixfonts/blob/master/OFL.txt",
+    "https://github.com/KaTeX/KaTeX"
+  ],
+  "originalSourceHistory": "27 scoped commits identify Thorsten Fuchs as Git author; this is provenance evidence, not an independent legal ownership adjudication.",
+  "ownerDecision": "Repository owner authorized public transfer of this exact 78-file scope, subject to applicable rights and notices.",
+  "schema": "SM02.3.1.scoped-rights-and-notices.v1",
+  "scope": "three identified donor modules only; no general publication admission",
+  "stixUpstream": {
+    "commit": "744a22a4dd626cd14d75728aef34fc8ad7c85db0",
+    "gitBlobsMatched": 5,
+    "license": "OFL-1.1",
+    "release": "v2.13b171"
+  }
+}

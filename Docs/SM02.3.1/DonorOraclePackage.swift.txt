@@ -1,0 +1,9 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "DonorFontOracle", platforms: [.macOS("27.0")], targets: [
+ .target(name: "RhoeMathModel", resources: [.process("Resources")]),
+ .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel"]),
+ .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
+ .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel"], resources: [.process("Resources")]),
+ .testTarget(name: "RhoeMathFontDataTests", dependencies: ["RhoeMathModel","RhoeMathFontData","RhoeMathKaTeXResources","RhoeMathOpenTypeResources"])
+], swiftLanguageModes: [.v6])
