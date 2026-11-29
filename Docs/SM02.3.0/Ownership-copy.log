@@ -1,0 +1,8 @@
+Apple Swift 6.4.2; -emit-sil; expected exit 1
+Ownership-copy.swift:4:17: error: 'copy' cannot be applied to noncopyable types
+2 | func probe() {
+3 |     let state = Digest.Accumulator()
+4 |     let other = copy state
+  |                 `- error: 'copy' cannot be applied to noncopyable types
+5 |     _ = other.finalize()
+6 | }

@@ -1,0 +1,12 @@
+Apple Swift 6.4.2; -emit-sil; expected exit 1
+Ownership-reuse.swift:4:9: error: 'state' used after consume
+2 | import SwiftMathDigest
+3 | func probe() {
+4 |     var state = Digest.Accumulator()
+  |         `- error: 'state' used after consume
+5 |     _ = state.finalize()
+  |               `- note: consumed here
+6 |     state.update(Data())
+  |           `- note: used here
+7 | }
+8 |
