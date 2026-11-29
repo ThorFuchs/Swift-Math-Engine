@@ -1,0 +1,38 @@
+{
+  "comparisons": {
+    "destination": {
+      "logSHA256": "0c0dfa8ec19fd1835521624466d5eb46c7b08f5e741be1a3686a49139519e4f8",
+      "tests": [
+        "FeatureGeometryTests.testAllFinitePathsAreConvertedAndAggregateBudgetCannotBeResetBySiblings",
+        "FeatureGeometryTests.testExplicitZeroAndNegativeAreNoBarAndContinuedStrutIsDistinct",
+        "FeatureGeometryTests.testFifteenUnitsConvertOnceAndStyleQuadIsNotTextQuad",
+        "FeatureGeometryTests.testFractionShiftsUseAxisRuleClearanceAndDisplayParameters",
+        "FeatureGeometryTests.testLinesKeepThreeRuleGapAndSeparateInvisibleOuterKern",
+        "OpenTypeFractionGeometryTests.testAsymmetricChildrenClearBothRuleEdgesAndCenterAdvances",
+        "OpenTypeFractionGeometryTests.testEmptyAndNestedEmptyChildrenKeepLogicalExtentsWithoutPainting",
+        "OpenTypeFractionGeometryTests.testFractionTransitionsDifferFromScriptsAndCrampOnlyDenominatorImplicitly",
+        "OpenTypeFractionGeometryTests.testInvalidAndUnrepresentableFractionGeometryFailsWithoutTinyRuleSubstitution",
+        "OpenTypeFractionGeometryTests.testMixedCompositeScalarPeerUsesActualAConstantKernAtItsOwnSize"
+      ]
+    },
+    "donor": {
+      "logSHA256": "131879222bdb9378935ef0be99121a7990df7b449b53502b3ef206f10f633be4",
+      "tests": [
+        "FeatureGeometryTests.testAllFinitePathsAreConvertedAndAggregateBudgetCannotBeResetBySiblings",
+        "FeatureGeometryTests.testExplicitZeroAndNegativeAreNoBarAndContinuedStrutIsDistinct",
+        "FeatureGeometryTests.testFifteenUnitsConvertOnceAndStyleQuadIsNotTextQuad",
+        "FeatureGeometryTests.testFractionShiftsUseAxisRuleClearanceAndDisplayParameters",
+        "FeatureGeometryTests.testLinesKeepThreeRuleGapAndSeparateInvisibleOuterKern",
+        "OpenTypeFractionGeometryTests.testAsymmetricChildrenClearBothRuleEdgesAndCenterAdvances",
+        "OpenTypeFractionGeometryTests.testEmptyAndNestedEmptyChildrenKeepLogicalExtentsWithoutPainting",
+        "OpenTypeFractionGeometryTests.testFractionTransitionsDifferFromScriptsAndCrampOnlyDenominatorImplicitly",
+        "OpenTypeFractionGeometryTests.testInvalidAndUnrepresentableFractionGeometryFailsWithoutTinyRuleSubstitution",
+        "OpenTypeFractionGeometryTests.testMixedCompositeScalarPeerUsesActualAConstantKernAtItsOwnSize"
+      ]
+    }
+  },
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "kind": "independent unmodified donor snapshot against destination; original fixed numerical assertions",
+  "limitations": "geometry kernels only; no native preparation or physical rendering",
+  "platform": "local macOS preflight; not hosted qualification"
+}

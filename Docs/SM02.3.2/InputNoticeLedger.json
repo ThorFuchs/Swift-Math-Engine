@@ -1,0 +1,51 @@
+[
+  {
+    "bytes": 27029,
+    "gitBlob": "9b80783921d5bce7f21f2a90e6cd5ed1cdb68748",
+    "mode": "100644",
+    "path": "Specs/A04/registry.candidate.json",
+    "sha256": "56976dafd4cea06a153bf2206960e8cb2ea224409455ae37db2682f80347a05c"
+  },
+  {
+    "bytes": 8889,
+    "gitBlob": "c105d2c6f42c94758e1008024f20e79005d637ee",
+    "mode": "100644",
+    "path": "Specs/A03/registry.candidate.json",
+    "sha256": "26f33092b9ff90c9465c32b0fbbe7cb7a5a945ce0c35772047ba1926c554bcbf"
+  },
+  {
+    "bytes": 5419619,
+    "gitBlob": "206d6914b301d410ba344236498748576fd9b0e8",
+    "mode": "100644",
+    "path": "Specs/A07/ledger.json",
+    "sha256": "76283b339ec3795cb3bad2b2fa21092fcbd5d4336560a890677e19757542aa76"
+  },
+  {
+    "bytes": 13539,
+    "gitBlob": "d464dbe6fd6447b8331c666daa625ed42380c9f6",
+    "mode": "100644",
+    "path": "Research/MathML/M02/FROZEN_PILOT.json",
+    "sha256": "f13f17dd1da82e63dd38a5dacf26f69c66b24382efdd75e658cf8bda94e722dc"
+  },
+  {
+    "bytes": 906412,
+    "gitBlob": "1fe644907b344bd70bf2006e63141d011f87d68f",
+    "mode": "100644",
+    "path": "Coordination/W01/Outbox/B/B08/Inputs/literal-facts.json",
+    "sha256": "57e0adc239d822f824b4c2680fbc16eadcaea25d43229a1e7ffe1bbb91eb7ff6"
+  },
+  {
+    "bytes": 1107,
+    "gitBlob": "37c6433e3bedca7a97e08fe35d98582a5f7bac0c",
+    "mode": "100644",
+    "path": "ThirdParty/KaTeX/LICENSE",
+    "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+  },
+  {
+    "bytes": 7843,
+    "gitBlob": "6fd6c652ed4939c9ce52b9bd9d297929cafe0ce0",
+    "mode": "100644",
+    "path": "ThirdParty/KaTeX/FONT-LICENSE.txt",
+    "sha256": "d57533af95e6b8daf6cd9180282564dc08c7a3be71c1c0363dbd2d78ff531653"
+  }
+]

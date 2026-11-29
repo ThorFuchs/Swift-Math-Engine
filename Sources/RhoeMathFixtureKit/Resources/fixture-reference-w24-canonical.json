@@ -1,0 +1,1902 @@
+{
+  "aPlanSHA256": "9a8f97a1d8f9cdcc6f638041c6d890e53659ebf94f2e8c2b4942e2a1193c6fab",
+  "assetManifestSHA256": "1bc042e0037b52954f30a5cf94dabe62d5d2eb47199940222cdac71f89659432",
+  "catalogSHA256": "f6ebc0e2fe6f033776515f690c84cdbc536f0a1e7cf0ce258984910ae678fc67",
+  "entries": [
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f01",
+      "source": "x",
+      "sourceUTF8SHA256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f02",
+      "source": "a+b=c",
+      "sourceUTF8SHA256": "a905cf241ebaf447326121024ec60934437875c4022f5ffc7881a22f73891e9a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f03",
+      "source": "\\frac{1}{\\sqrt{1+x^2}}",
+      "sourceUTF8SHA256": "9ff2f9bf8cacfc3af5739d64a4e0fabc599ceac2a8e8147a8be74f47144b6f0b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f04",
+      "source": "x_i^2+y_j^3",
+      "sourceUTF8SHA256": "a1a24b6d7ff9ac5bbd9b5c7f742144ecff6ab09b94a8fe5e39491e9314a91af1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f05",
+      "source": "\\sum_{n=1}^{N}a_n",
+      "sourceUTF8SHA256": "7ae6831219c2d7f6fcd9b9646fee01a521af3b78bbd099a650067f0fa82d37fb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f06",
+      "source": "\\int_0^1 x^2\\,dx",
+      "sourceUTF8SHA256": "48d9eba8d0edb1792e862fb46dfabcc6c73cec15d1c8c8344ba75e3996bd00f2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f07",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "sourceUTF8SHA256": "07cb8af7adf91e894af3e204fdc36bf2bdd00c8f7fdd44603498d33fb8f2192b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g00-f08",
+      "source": "x=1\\quad\\text{for }n>0",
+      "sourceUTF8SHA256": "f4813d1aa6a23823bbe07dbf85898e5a343b4981f9dee6017ef2afa4cb139b9d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f01",
+      "source": "\\alpha+\\beta+\\gamma",
+      "sourceUTF8SHA256": "ac0e270d127f1251066caf02f55ad80a86e2012baa5a961df6393443465c1515"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f02",
+      "source": "\\lambda+\\Lambda+\\pi+\\Pi",
+      "sourceUTF8SHA256": "b2f853bc5e700266759da9b031253650c5688681105ab01cae109fd016569737"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f03",
+      "source": "\\epsilon+\\varepsilon+\\phi+\\varphi",
+      "sourceUTF8SHA256": "a84f38ca324bea0126b2ad34bf11a347ccdb0eba3366ea92d16c4c879f1dbf3f"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f04",
+      "source": "12345.6789",
+      "sourceUTF8SHA256": "f40a853572939cfe1c3090946207c9088b8b0534160b610d680a2972599c5a81"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f05",
+      "source": "ABCxyz",
+      "sourceUTF8SHA256": "39c38cc4e1fa5edaa96416239c06de453c8a431523274bef050adc47c389bb93"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f06",
+      "source": "α+β=γ",
+      "sourceUTF8SHA256": "bbddb050697fb7679b72253085657b527a7240c20e8ee34c907f5df8e8e951a3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f07",
+      "source": "\\infty+\\partial+\\nabla",
+      "sourceUTF8SHA256": "95bbfbe8c7dbae90eb7270593368465c51754abb77b55d55b28da9417808497e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f08",
+      "source": "e^{i\\pi}+1=0",
+      "sourceUTF8SHA256": "0348fa2fede0817a9866bcb4769dfbfbaa983b05a159b8cd4008042557ac372a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f09",
+      "source": "\\alphax",
+      "sourceUTF8SHA256": "2c808f8c5aaafccb93139e6908752cf578b913019e05468f0eee08c146a0c77d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g01-f10",
+      "source": "\\alpha x",
+      "sourceUTF8SHA256": "e38f763163ffb5a79c846ddc36938a42c99243bc7a619991457333a72a6a1244"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f01",
+      "source": "a\\times b+a\\cdot b",
+      "sourceUTF8SHA256": "559deb4097dcd68930f3c24df509cf3dca540a78e5e0e5e97dfb4555b4276ee6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f02",
+      "source": "a\\leq b\\neq c\\geq d",
+      "sourceUTF8SHA256": "ef960706289583fea6c5bfe255d13d60deae560a1668932ae8772896b30f331d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f03",
+      "source": "x\\in A\\subseteq B",
+      "sourceUTF8SHA256": "c49a1a47a242b21d29e78a8aa0c4608ce10361687bbdcaaa8e3b268e1f5b447a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f04",
+      "source": "P\\land Q\\implies R",
+      "sourceUTF8SHA256": "5cd157e496049c84687233246d715293dfd64ddd32a97d0e4ae97e2b39887572"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f05",
+      "source": "(a,b;c)",
+      "sourceUTF8SHA256": "4cc72f02c47eb4b4bc9b0775668fbc992b7aa6660b5329c5f3eec2ead60c0284"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f06",
+      "source": "a\\mathrel{\\star}b",
+      "sourceUTF8SHA256": "6b1ce42e21eaa69337b1f8430dcf1cd7ead35b39bb13e33e41fee5aa8ae86e3a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f07",
+      "source": "a\\mathbin{\\diamond}b",
+      "sourceUTF8SHA256": "2f0d3746218df6c126d408ac298fa42acb5cfa57f38bb59f8da4261adf60dc2c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g02-f08",
+      "source": "a\\notin B,\\quad a\\not\\equiv b",
+      "sourceUTF8SHA256": "cad2bd7c1f28b6a24f1c7297f340e9245a8f2503ac4517fa9411eba08c549256"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f01",
+      "source": "x^{n+1}",
+      "sourceUTF8SHA256": "fcf9a5759e3745ad33db300feae74dc2e9ae36e9bb50a808a035cfd226d3366d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f02",
+      "source": "a_{i+j}",
+      "sourceUTF8SHA256": "99db2f82db0bb7509425dc265bd80bbe424a6eab6a24fcd04e51363aaf299864"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f03",
+      "source": "x_i^2+x^2_i",
+      "sourceUTF8SHA256": "45f869f3849ab95d24fb7407adb79238fcbc81f8f21bda4bdd5eb6428a35db30"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f04",
+      "source": "x^{y^{z}}",
+      "sourceUTF8SHA256": "9719fb79a13746a6fc9c15dd4c02e28d049cad577ba9fdf9ff4778941b8784e4"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f05",
+      "source": "{}^{14}_{6}\\mathrm{C}",
+      "sourceUTF8SHA256": "9d8400eea31e4a0909ef874cca238695d1c18d85e7caeb3cd12981ea87d16a0e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f06",
+      "source": "\\sum\\limits_{i=1}^{n}i",
+      "sourceUTF8SHA256": "3f4bbb764ef5e5f20261dec9ba88942af4e81885c9f95398cfe760ba1b50f09d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g03-f07",
+      "source": "\\sum\\nolimits_{i=1}^{n}i",
+      "sourceUTF8SHA256": "a95bce1fe9e26e5df1fdaaa39e2baa81ef95e2312e78aff48af1a0e5c5a78e28"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": false,
+      "expected": null,
+      "fixtureID": "g03-f08",
+      "source": "\\frac{x_i^2}{y_j}",
+      "sourceUTF8SHA256": "c6b74dab725ad714e81cba1491930c8f77b35b991a2454f3c4ee3b01e0b968b7"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f01",
+      "source": "\\frac{a+b}{c+d}",
+      "sourceUTF8SHA256": "3a938f0d52502f4e1075eccbb7ceae97833148ce0d201fd8ac0617d54f48e3f3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f02",
+      "source": "\\dfrac{a}{b}",
+      "sourceUTF8SHA256": "f2b1d13523e7dc7425500f7c98b2f49d4d89084fcb4d0203b0566631ac35f3f2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f03",
+      "source": "\\tfrac{a}{b}",
+      "sourceUTF8SHA256": "d2e9b0117400ca4eca14771daaccb7f605b25ce6c35b15b031d84f47c2554710"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f04",
+      "source": "\\frac{1}{1+\\frac{1}{x}}",
+      "sourceUTF8SHA256": "06f09fb5042c65acfbea55f833daea191747dcb3a506d81a9d5af0d8e7e8125f"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f05",
+      "source": "\\binom{n}{k}",
+      "sourceUTF8SHA256": "5840353ec5fdfdd5ab3e1f8e8c9a857cd5cc0d6a3c0d63a500633f6350dc42b3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f06",
+      "source": "\\sqrt{a^2+b^2}",
+      "sourceUTF8SHA256": "ed13ca79b0f21f70633e836bfd6f39f6782572edc138e81d29c86941d7be9383"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f07",
+      "source": "\\sqrt[3]{x+y}",
+      "sourceUTF8SHA256": "7b96ec366541d8464a9d9ac567c5c4c6bc02eff7d3609237c5731fa3d00992d6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f08",
+      "source": "\\sqrt{1+\\sqrt{x}}",
+      "sourceUTF8SHA256": "78255e454325c9d7a0a321d081b154aca1f3312514ec6848aa338bf6937ef85a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f09",
+      "source": "\\frac12",
+      "sourceUTF8SHA256": "88e4b0887a42e385ba7aae4165ad75cf680d0651d2ac7e6375a48ec656f8bd79"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g04-f10",
+      "source": "\\sqrt[3]x",
+      "sourceUTF8SHA256": "8a8b1d7f7fabd431b955d2fca0fede425d60b00b008bfef41182ea17be500cbd"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f01",
+      "source": "(a+b)",
+      "sourceUTF8SHA256": "276da98621f88f8c3665af380d00a23c218cab82148981648396ecdf5ab10646"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f02",
+      "source": "\\left(\\frac{a}{b}\\right)",
+      "sourceUTF8SHA256": "61333304524cba58a5fd6ce6ccd9157aa4b55bd69aa1b73fd8495473eb85614d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f03",
+      "source": "\\left[\\sqrt{x}\\right]",
+      "sourceUTF8SHA256": "ad4e43a661e26ba1d11395efcfae0f85de1f761de753595286f0a3cbd674bc78"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f04",
+      "source": "\\left\\{x\\in A\\right\\}",
+      "sourceUTF8SHA256": "c7e92ab0f495eb946197567f6539a3163035e852af824d9e9bf6f4793aae0cb8"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f05",
+      "source": "\\left\\lVert x\\right\\rVert",
+      "sourceUTF8SHA256": "7ae3a27d7fc0a9406d1235d3d5481322f24138027bec29e7109631c5ea424f28"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f06",
+      "source": "\\left.\\frac{df}{dx}\\right|_{x=0}",
+      "sourceUTF8SHA256": "7d2ca29d93d8d2af3de9e9944e3716fb0c6d64588b4fae3f743635d7dc456208"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f07",
+      "source": "\\Bigl(\\frac{a}{b}\\Bigr)",
+      "sourceUTF8SHA256": "9b483ff003602e31cea72df91d844bb658d828962eb44a82514a8bf3af2dbf21"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g05-f08",
+      "source": "\\left\\{x\\middle|x>0\\right\\}",
+      "sourceUTF8SHA256": "15083e7f84e8cec58e6dbf3b20cbb6c6ef41525d8286909eaffb9cd9af29dfd2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f01",
+      "source": "\\sum_{k=0}^{n}k^2",
+      "sourceUTF8SHA256": "d5ea7fc25c6dfcde4ffaefdf0fc7468f9bd2aca3f6aa216bc0af89497f5d7a52"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f02",
+      "source": "\\prod_{k=1}^{n}k",
+      "sourceUTF8SHA256": "068c6062dbd011607f1aec6bb69f8e8b830167fc58b6a87c313f9ca5c02dbb83"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f03",
+      "source": "\\bigcup_{i\\in I}A_i",
+      "sourceUTF8SHA256": "7ac68107a58e0dce2a94be1f31b817d182e0b4b8ad84f6f496e563db16505aa2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f04",
+      "source": "\\bigcap_{i\\in I}A_i",
+      "sourceUTF8SHA256": "cb81e70b48f2200c5ba47ae4c14d45aa652084bdd0bb30531704598ea2d2209e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f05",
+      "source": "\\int_a^b f(x)\\,dx",
+      "sourceUTF8SHA256": "8fdff274944bdf975d29c95687968ec0a7b3c9440eee1560b67a68495d90e1e8"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f06",
+      "source": "\\oint_C f(z)\\,dz",
+      "sourceUTF8SHA256": "10f1ca117be77d98fc1c76ca03461e8a46cfc06d73750d53a9a63af573df1906"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g06-f07",
+      "source": "\\iint_D f(x,y)\\,dx\\,dy",
+      "sourceUTF8SHA256": "11cfb4198c3e96e426afc9626892a22d031716d5dd5d7777c2d13eaa26aa9b13"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": false,
+      "expected": null,
+      "fixtureID": "g06-f08",
+      "source": "\\sum_{k=0}^{n}a_k",
+      "sourceUTF8SHA256": "f2788c77bc589cce92620e5d5b3493cbcf3e881ae1830b654e8b8f859de2fce4"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f01",
+      "source": "\\sin x+\\cos x",
+      "sourceUTF8SHA256": "53cccc400dd7687fea092340d889543549e045e0ba7e28434e507d1ec5f98340"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f02",
+      "source": "\\sin(x+y)",
+      "sourceUTF8SHA256": "fdc4c1a46faf629e15812ee01bb36d51aaec6db3b2ac7299d654ff1243cedb6c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f03",
+      "source": "\\sin^2 x+\\cos^2 x",
+      "sourceUTF8SHA256": "ac19fc2240d4607056084f2381801b30d94cd54fad9f7c81a515cce24aa8fcdb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f04",
+      "source": "\\log_b x+\\ln x",
+      "sourceUTF8SHA256": "b0b2a251e726dbaeae0787e12def4aa34cd70ca05eca3d09fa3ef9ce16765f9e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f05",
+      "source": "\\lim_{x\\to0}\\frac{\\sin x}{x}",
+      "sourceUTF8SHA256": "feb0a9d7d609069981e3d4ffffa781b1a13d4f2466a81967f721166190271229"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f06",
+      "source": "\\operatorname{rank}(A)",
+      "sourceUTF8SHA256": "c516c8f3c78afccba87f86636ad0ad039836373fe09f24807612ddefbde51c6c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f07",
+      "source": "n>0\\quad\\text{and}\\quad x\\in A",
+      "sourceUTF8SHA256": "0ad5185f056b2f2fd6a8375dcf06c2c3ccf7f62ebac8760851fa4ad312aecf76"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g07-f08",
+      "source": "a\\equiv b\\pmod n",
+      "sourceUTF8SHA256": "6df8d2ad8621495d3e55d18de48ca762bbf31d9d1023f6cb7462e2690fbd29c6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f01",
+      "source": "\\hat{x}",
+      "sourceUTF8SHA256": "434d0cbc753410c7110f3d7e152c4faba254a4c4246d3f89d79f2d5b6e17982b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f02",
+      "source": "\\widehat{ABC}",
+      "sourceUTF8SHA256": "585ebe50f40da9ac602d27f15ed513699b13a49e4ef088f41267cdcd24ceeba1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f03",
+      "source": "\\vec{v}",
+      "sourceUTF8SHA256": "0fb6da3c26758e4f74120879b2c4bbee02a323ee97bb01b93580e462f85d590a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f04",
+      "source": "\\overrightarrow{AB}",
+      "sourceUTF8SHA256": "d6b0307710e0b8182c9b8605b75935bb87bef98d3210a16125c4c900de4d649a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f05",
+      "source": "\\overline{a+b}",
+      "sourceUTF8SHA256": "4aecb97acbaaf0ea65d413f140400837b5158dbff983249b4514bec0ea706b61"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f06",
+      "source": "\\underline{a+b}",
+      "sourceUTF8SHA256": "c08080fa645e99ad2146109f3668bc122ace2f607427fe1400cdc3a49a4c4d78"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f07",
+      "source": "\\overbrace{a+\\cdots+a}^{n\\text{ terms}}",
+      "sourceUTF8SHA256": "21f8b2266dd8525929e303ae8cb8dd54c0c7cbf2bfa69fbcdf973fe35c9de835"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g08-f08",
+      "source": "\\underbrace{x_1+\\cdots+x_n}_{S}",
+      "sourceUTF8SHA256": "40fdcebbaeae2e61987cb4bda91b0a68a7a72b872003bedccb4c7f2681fa0905"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f01",
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "sourceUTF8SHA256": "16af63a4946948cf888c18e3a1e23b27516375a909dfd8e70ebcadd0746bb873"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f02",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "sourceUTF8SHA256": "07cb8af7adf91e894af3e204fdc36bf2bdd00c8f7fdd44603498d33fb8f2192b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f03",
+      "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+      "sourceUTF8SHA256": "7cab514b102db4ff8db1ff0353ce3490f7551d9b4cb6c4c210fdf1406114efca"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f04",
+      "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+      "sourceUTF8SHA256": "f3de01b71566859ba3de9f3c931fec439c0a4d5496f8f5f853175d807da5bcdd"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f05",
+      "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+      "sourceUTF8SHA256": "75169487e59d3120f5c1a59aac0a076aaed2c1706491f573e089be15d5ab1cfe"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": false,
+      "expected": null,
+      "fixtureID": "g09-f06",
+      "source": "\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)",
+      "sourceUTF8SHA256": "90f3d4766dc9ddb9b70733e59b634784c7154cb709586eb2d52c23a2e5f2436e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f07",
+      "source": "\\begin{array}{lr}a&100\\\\bbb&2\\end{array}",
+      "sourceUTF8SHA256": "1949e12f21ee972440721a6af0cd764398a0bb6ce8dd19f561fd4891ee01e0ac"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g09-f08",
+      "source": "\\begin{array}{c|c}a&b\\\\[4pt]\\hline c&d\\end{array}",
+      "sourceUTF8SHA256": "157ca789e44abebc932ac386343001761714361ea6648f83cbdb7818f8bb2fe8"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f01",
+      "source": "f(x)=\\begin{cases}x^2&x\\geq0\\\\-x&x<0\\end{cases}",
+      "sourceUTF8SHA256": "40dcd65f7e90256273e8f295a5c46aeee2619da837c087e6f20056d66cb9a2d3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f02",
+      "source": "\\begin{dcases}\\frac{1}{x}&x>0\\\\0&x=0\\end{dcases}",
+      "sourceUTF8SHA256": "f1a3f9a411cd002e3f00a5c4dc41f846c2a4444535e663bc774d18b0c5ad3e1c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f03",
+      "source": "\\begin{rcases}a\\\\b\\end{rcases}x",
+      "sourceUTF8SHA256": "19b47686d68b4c3bc502581437500c2c736fbf63ea45fac52b5eb69ab5f64e75"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f04",
+      "source": "\\begin{aligned}a&=b+c\\\\d&=e+f\\end{aligned}",
+      "sourceUTF8SHA256": "4dde8b126e0b1cde327663453080e948aae4eda86ead33dd91fd649899b32057"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f05",
+      "source": "\\begin{gathered}a=b\\\\c=d\\end{gathered}",
+      "sourceUTF8SHA256": "9301f2732f2d836f053da7e95bfb478cd739bdd58f7ff0247cc8fb45247bcfbc"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f06",
+      "source": "\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\x&=y&z&=w\\end{alignedat}",
+      "sourceUTF8SHA256": "4ed7357435a5d80b4636dae31cbcee87c3c0a4f6ec8fb4ec60898404a035f8be"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f07",
+      "source": "\\sum_{\\substack{i\\in I\\\\j\\in J}}a_{ij}",
+      "sourceUTF8SHA256": "155039a3fbf0f6d39c669d2eaa1a104a5bde17bbb1a75646763d0036d434e922"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g10-f08",
+      "source": "a^2+b^2=c^2\\tag{P}",
+      "sourceUTF8SHA256": "e49d0e73856013e249fdd1edf822fc4c0160ea4d2ba416f8029afccc0ddd4572"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f01",
+      "source": "A\\leftarrow B\\rightarrow C",
+      "sourceUTF8SHA256": "29d2483c973db8968f4d5c76f8ec0e27049bd2148f649a7a45846d55aec80577"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f02",
+      "source": "A\\longleftarrow B\\longrightarrow C",
+      "sourceUTF8SHA256": "b29a17f81920a05c736ad3b6b0f5f7df66f8651b84aa520c593322c3edcbae61"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f03",
+      "source": "A\\Leftarrow B\\Rightarrow C",
+      "sourceUTF8SHA256": "aeb8b13d29b4acf0cdbc9d86896941dce6cda75e5077bd98a383b3e492ebcd32"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f04",
+      "source": "A\\twoheadrightarrow B",
+      "sourceUTF8SHA256": "42a89b4d6170df2ff92b0c8e674d3d74948f83a03a2291c305b544e3eb827388"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f05",
+      "source": "A\\xrightarrow{f}B",
+      "sourceUTF8SHA256": "16da99b0f057c3088402d4ccd373efdbaa36eb4f72ac3cb6ab1aa5b1c314037b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f06",
+      "source": "A\\xrightarrow[g]{f}B",
+      "sourceUTF8SHA256": "1d4832adbb629db097b7a9c1515caec00bf110ab99adac28e2378f994c450ced"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f07",
+      "source": "\\bra{\\psi}\\ket{\\phi}",
+      "sourceUTF8SHA256": "fcfeb3d9b3575ef8885c2c267c22559ebba193771cd665855b131b60466e0373"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g11-f08",
+      "source": "\\overset{!}{=}\\quad\\underset{x}{\\lim}",
+      "sourceUTF8SHA256": "67627d8b0fe1359f5755620806a413f3d0f89ba7ad6e5c32297c980a1bfb5b69"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f01",
+      "source": "\\mathbb{R}+\\mathbb{C}",
+      "sourceUTF8SHA256": "e11dec49e6323ce2730cadf531ab1595c7c2c4e9439fd4964f737456505a3079"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f02",
+      "source": "\\mathcal{F}(x)",
+      "sourceUTF8SHA256": "54bcb5ad7f432134e29dd894edec065d8e47d3446dce3ca21f42366fff99b16c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f03",
+      "source": "\\mathfrak{g}",
+      "sourceUTF8SHA256": "2693ab7346271a772dee3e4bba88b54d8638db75bb7499c0dbcdbe6e1f980829"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f04",
+      "source": "\\mathsf{ABCxyz}",
+      "sourceUTF8SHA256": "763f049b0fe4e7e9273119ad6bb274b675e122e465200ba80dcc6cb67ad6223c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f05",
+      "source": "\\mathtt{ABC123}",
+      "sourceUTF8SHA256": "6ff3339bc00faab39f2a56f4fd740db0703776bf6c3f8a234c1f9f4d4dbb8a07"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f06",
+      "source": "\\boldsymbol{\\alpha+x}",
+      "sourceUTF8SHA256": "cfab47da3381565e5a4c794924871f054a12e81bec0a3adf6a768bca73c9b652"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f07",
+      "source": "\\mathit{abc}+\\mathrm{abc}",
+      "sourceUTF8SHA256": "a5a8f9816f316f80df0e256f020da0a703555816423cc24faa55eab12522b73f"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g12-f08",
+      "source": "{\\displaystyle\\frac{a}{b}}+{\\scriptstyle\\frac{a}{b}}",
+      "sourceUTF8SHA256": "e229b7a1d4dfdbfd4d766081e93495d4e9dbc800c0b42375261dbbec962798b9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f01",
+      "source": "a\\,b\\:c\\;d\\quad e\\qquad f",
+      "sourceUTF8SHA256": "2e9f0c134a8fede61d3b70a313bab94a52a274db9f5342c9abd22a982eb4143b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f02",
+      "source": "a\\!b",
+      "sourceUTF8SHA256": "e38bd0859b160d21e8e97cc794940a9048ecf8e054285007ab23de10822e0679"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f03",
+      "source": "a\\kern{4pt}b",
+      "sourceUTF8SHA256": "93e3cc3b643a726aace22a393f019373952795b999c0dfc2eda81fb40300e88b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f04",
+      "source": "\\rule{1em}{0.4pt}",
+      "sourceUTF8SHA256": "624dd3771647e17102214a8e0dfeb7d4773115fa5306f9811cbffbb0d0d92ebb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f05",
+      "source": "a+\\phantom{x^2}+b",
+      "sourceUTF8SHA256": "79c19cca3c68529f938a588536c04aacd28c75484892efeae288cfa4246fe834"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f06",
+      "source": "a+\\hphantom{xyz}+b",
+      "sourceUTF8SHA256": "a324e586fff5d2a314367f391c888d9011a739f46f91df9282f4c3463546f4b2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f07",
+      "source": "a\\vphantom{\\frac{1}{x}}+b",
+      "sourceUTF8SHA256": "aff04c1cc8888fef0959b66bcf037ad736ac82f261bc540418b3407a6a4bdd22"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g13-f08",
+      "source": "\\smash{\\frac{a}{b}}+x",
+      "sourceUTF8SHA256": "82e3996d69ef57a5b0323efd18bcf242a31b1b975a0fd72271b2b413c8cdc7f9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f01",
+      "source": "\\def\\foo{x+1}\\foo",
+      "sourceUTF8SHA256": "9717c2585f38185fdd5b6c30639b3c49fd2c42356a56a33c8f8c668b0592c747"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f02",
+      "source": "\\def\\foo#1{#1^2}\\foo{x}",
+      "sourceUTF8SHA256": "870aae22da26514024f11afd461367231397968b884e70c0a7c60c80deabaab0"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f03",
+      "source": "\\newcommand{\\foo}[2]{#1+#2}\\foo{a}{b}",
+      "sourceUTF8SHA256": "c54f07d63a84e778237cff78edef25f23bdbd6c581010ea6203362a500a0eff3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f04",
+      "source": "\\let\\foo\\alpha\\foo",
+      "sourceUTF8SHA256": "2a5cc5cade42eb23264408cab60d1b9857ed1c8721a777fa7eaa8b735e070fa6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f05",
+      "source": "\\def\\foo{x}\\expandafter\\frac\\foo{y}",
+      "sourceUTF8SHA256": "46173880c158c687ecdb3a51226092a8367b20dec9b1e2a5892e0d16e88614fb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f06",
+      "source": "\\mathchoice{D}{T}{S}{SS}",
+      "sourceUTF8SHA256": "51860d13738554d6ac60284c0f3652669d52fd9d0d469ebd2a38f158c5685132"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f07",
+      "source": "\\gdef\\foo{x}\\foo",
+      "sourceUTF8SHA256": "067fd83853114d62b18958873a3115976f30e6a7abdf9552d5aa483581395c37"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f08",
+      "source": "\\def\\foo{x}\\edef\\bar{\\foo+1}\\bar",
+      "sourceUTF8SHA256": "def5bcbadbc9fb114f20ade6aa7a1a096b91ba65685d79662986baf3fcbfa7e9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f09",
+      "source": "{\\def\\foo{x}}\\foo",
+      "sourceUTF8SHA256": "169951d97e0f354dcfb6ae2284894d8b2e76edad2def76a9d2d37ea847449650"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g14-f10",
+      "source": "\\def\\foo{x}{\\def\\foo{y}\\foo}\\foo",
+      "sourceUTF8SHA256": "9d049ae2fb1183ed82798fdd6ea708d12749caa1aa1218aa278004b85fa6c4fa"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f01",
+      "source": "\\notARhoeCommand{x}",
+      "sourceUTF8SHA256": "bc0503a3a34349273f5f7a7148835dfa4d41f7d4930f98c3b6fca6d0818a0345"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f02",
+      "source": "{x+1",
+      "sourceUTF8SHA256": "fbae800298be85a706a53cf43604e44a1cec725654c0eb15aff4a0436dfe994d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f03",
+      "source": "\\frac{x}",
+      "sourceUTF8SHA256": "abd99329925ec5a294efcc5d23767e7ed98233bd28a7015af674d047339b4c3c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f04",
+      "source": "x^2^3",
+      "sourceUTF8SHA256": "63676da458acb33f9539ebd5a25aed23d93f680256d3b33a769ba3126ac387e2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f05",
+      "source": "x}",
+      "sourceUTF8SHA256": "545e14ce73ce5636c4dabd1af86f6704fec818598eb9f5a5b0f0fe1ba1eabfcb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f06",
+      "source": "\\left(x",
+      "sourceUTF8SHA256": "b8b7925b201c7f3dae8036db658a8953ca2bc083f8c030e22912d3ab0161da7e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f07",
+      "source": "\\begin{unknownRhoeEnvironment}x\\end{unknownRhoeEnvironment}",
+      "sourceUTF8SHA256": "4a430fd5196d5a7537563381c2ef45de14aaf414e224bcbde3046af0fb266150"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f08",
+      "source": "\\def\\loop{\\loop}\\loop",
+      "sourceUTF8SHA256": "f262327602f8db991ef01bcc7a1c183c0d1f6ee762c66a973af9b1c521def781"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f09",
+      "source": "x_\\sqrt x",
+      "sourceUTF8SHA256": "9f506d720cd28e7cfb22ea2994603fb5eb196a181d03df419d653da491fc1dc6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "g15-f10",
+      "source": "x_1_2",
+      "sourceUTF8SHA256": "463cc1e2f01d19b7689cf42906a849c2bcdab784130a57d4b7b9d885d8d855c7"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-braces-distance",
+      "source": "\\begin{Bmatrix}a&b\\\\[2pt]c&d\\end{Bmatrix}",
+      "sourceUTF8SHA256": "46ea201e3ce976a6d580677759780ee6a8f70b8503f671ade2849f6557835fd1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-display-array-distance",
+      "source": "\\begin{darray}{lc}a&b\\\\[2pt]c&d\\end{darray}",
+      "sourceUTF8SHA256": "0ccdbfd6c3fab301f069040fc2c6265a77051ba92f140cae5d38d620c14a5fc6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-display-right-cases-distance",
+      "source": "\\begin{drcases}a&b\\\\[2pt]c&d\\end{drcases}",
+      "sourceUTF8SHA256": "9f3e71b8fb8519da704773b46fa775923446a5ea116900f11142cee3bd95a50a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-right-distance",
+      "source": "\\begin{matrix*}[r]a&b\\\\[2pt]c&d\\end{matrix*}",
+      "sourceUTF8SHA256": "26159cf782adfa1624f4d160178b5d1d430347425dcc6de4ccfdc1a484bb4d83"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-parentheses-right-distance",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\[2pt]c&d\\end{pmatrix*}",
+      "sourceUTF8SHA256": "b40ba7f2cdefbb170a062a503d9523968ab2704119a6cc2b9ec3d2eb385209cf"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-brackets-right-distance",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\[2pt]c&d\\end{bmatrix*}",
+      "sourceUTF8SHA256": "40093360b99e8f93dd16e7ef8e5c410186f102ed254ae5d974f7242019ae21ba"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-braces-right-distance",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\[2pt]c&d\\end{Bmatrix*}",
+      "sourceUTF8SHA256": "6f127c1abe2d00ccfcb693bb79d3c07378a146301155150b9a3a03b8fd2876de"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-bars-right-distance",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\[2pt]c&d\\end{vmatrix*}",
+      "sourceUTF8SHA256": "af0268dcd1cd61398b4c51f31ad16639003bacea9ea1796ac23566fedca5411d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-double-bars-right-distance",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\[2pt]c&d\\end{Vmatrix*}",
+      "sourceUTF8SHA256": "d6a8f0123b428f8333d2443697e33839ba7ded610ca19d2d2292c763968c4337"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-script-column-distance",
+      "source": "\\begin{subarray}{c}a+b\\\\[2pt]c+d\\end{subarray}",
+      "sourceUTF8SHA256": "43f295a7a48a636d3238d1cfed479acc82b93008e3a6478bb6e4a95f9f807a87"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-medium",
+      "source": "a\\: b",
+      "sourceUTF8SHA256": "92566e2888c8895f5d4d88f4c479f4d6bb4df9db64602f7e5940525a95282f53"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-quad",
+      "source": "a\\quad b",
+      "sourceUTF8SHA256": "01d9791fad7a2ed44341b308f3784b611663ed20cf21ed464d0626da0ba6d5cb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-script-quad",
+      "source": "x^{a\\quad b}",
+      "sourceUTF8SHA256": "3058ee385cf663343b6e350e8423ef3a691a2fc1eae46bd06e4f9a9ea8da4d52"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-script-enspace",
+      "source": "x^{a\\enspace b}",
+      "sourceUTF8SHA256": "d5f3547948fd5d309cb35215d869fc63726008c5e5601f0288b3a31e9e25fdce"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-repeated-qquad",
+      "source": "a\\qquad \\qquad b",
+      "sourceUTF8SHA256": "b573fd84f92da3c96047214bb7ff8ede4bc92b890e27cf00ddd14c2ad8bd02f0"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-binary-thick",
+      "source": "a+\\; b",
+      "sourceUTF8SHA256": "e45daf61107980ff4619054784e272a19631429eba6acd97067736620e11ba0d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "substack-two-rows",
+      "source": "\\substack{a\\\\b}",
+      "sourceUTF8SHA256": "43c3b63e83f8722576d311aceaf980acf31cbc9cf5a081cbc4cf76f2249dbcef"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "substack-nested",
+      "source": "\\substack{\\substack{a\\\\b}\\\\c}",
+      "sourceUTF8SHA256": "4a4e4e518af0c4bff1628fa5f8ed2db84f483012b2960275f132f6e1d7ad41a3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "substack-sum-limit",
+      "source": "\\sum_{\\substack{i=1\\\\j=1}}a_{ij}",
+      "sourceUTF8SHA256": "1939096976c72c4a43449268fb5fcc470721967dd6915b1cc7d14b086d665044"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-half-ex-distance",
+      "source": "\\begin{array}{lc}a&b\\\\[.5ex]c&d\\end{array}",
+      "sourceUTF8SHA256": "e86a2244245c682291c4baa8cda16b4c1e6da267757814aa43b0d8e7852db792"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-solid-vertical",
+      "source": "\\begin{array}{|l|c|}a&b\\\\c&d\\end{array}",
+      "sourceUTF8SHA256": "e355a0182695ebbc951f68c77b12254926564d23872f68d2c1a22c61e505d473"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-top-rule",
+      "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
+      "sourceUTF8SHA256": "1f0332d8f18ebbe3135aa0dd1cfde3dee593e64f6e5d51e14fda17066b37f933"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-dashed-row",
+      "source": "\\begin{array}{lc}a&b\\\\\\hdashline c&d\\end{array}",
+      "sourceUTF8SHA256": "7aee3fcfe6a3a64d1648e17d2f5a4d50ceeaba2ab8c7045637a8f1212f739fef"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-mixed-columns",
+      "source": "\\begin{array}{|l:c|}a&b\\\\c&d\\end{array}",
+      "sourceUTF8SHA256": "da6d77b235cca444ad8af200a81480bfea903077600144c6e57669ee8d1a67c3"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-double-rule",
+      "source": "\\begin{matrix}a&b\\\\\\hline\\hline c&d\\end{matrix}",
+      "sourceUTF8SHA256": "372de15a6ec1200d93501171eac18333c66f49af9b9bf7323494b8aa6d990397"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-double-column",
+      "source": "\\begin{array}{l||c}a&b\\\\c&d\\end{array}",
+      "sourceUTF8SHA256": "e39f33560febe4f933e5bf9410612ae59d07ce09933e4acc19e98d7923360491"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "space-negative-medium",
+      "source": "a\\negmedspace b",
+      "sourceUTF8SHA256": "1d65e56fdeed9e915a71430bca68589a7201a881ca46c1b62619ead64132f023"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-negative-distance",
+      "source": "\\begin{array}{lc}a&b\\\\[-2pt]c&d\\end{array}",
+      "sourceUTF8SHA256": "43f9cd34e801fb54742a5fa4c0538f11aaa902827c4af58f0a8bfc045fc71e96"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-cr-separator",
+      "source": "\\begin{array}{lc}a&b\\cr c&d\\end{array}",
+      "sourceUTF8SHA256": "341697c4bd37b6ce0b8959319aa5d5edd762b2d903431f65e73b8d10a05a1b07"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-deep-fraction-distance",
+      "source": "\\begin{array}{lc}\\frac{\\frac{a}{b}}{\\frac{c}{d}}&e\\\\[2pt]f&g\\end{array}",
+      "sourceUTF8SHA256": "b89979b1ff743d037c1507a007faa4b3bec68e1dfc698af731e6336932b11951"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "table-fraction-distance",
+      "source": "\\begin{array}{lc}\\frac{a}{b}&c\\\\[2pt]d&e\\end{array}",
+      "sourceUTF8SHA256": "6caabedecf4575df74caffbb4da4179c6b256742dfdef07d0aa6b66282015e0a"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "matrix-nested-ruled-array",
+      "source": "\\begin{pmatrix}\\begin{array}{l|c}a&b\\\\\\hline c&d\\end{array}&e\\\\f&g\\end{pmatrix}",
+      "sourceUTF8SHA256": "ee6cbf8a8d6b89fcef154ca17ce146dad78157a9f6c1db8b7d9aa02731ac3813"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-acute",
+      "source": "\\acute{x}",
+      "sourceUTF8SHA256": "c74b87e1058ee594684de35b936aec80675a952b680f3ace06989c56d5782ffe"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-grave",
+      "source": "\\grave{x}",
+      "sourceUTF8SHA256": "b823d8590a116513d9da5904536d0b0bcf7a1a2f489bb4ef5f9a083a1fbc8869"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-ddot",
+      "source": "\\ddot{x}",
+      "sourceUTF8SHA256": "0ebc412c3797280c8bbf3c6644631c918c99b5a0cfe6fa66c95c4a5c991e36b1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-tilde",
+      "source": "\\tilde{x}",
+      "sourceUTF8SHA256": "d4f7f41ae2bd29cd74b610df1f52ed3e34ee07e9ab7325e18652d681c27b068c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-bar",
+      "source": "\\bar{x}",
+      "sourceUTF8SHA256": "310e8ba87f2646d646ea25a72c290f8663655df22aa15e8e2a6423a4e43f9bde"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-breve",
+      "source": "\\breve{x}",
+      "sourceUTF8SHA256": "1cb6b164d0bd6e2e90bd0734ac88e0e6cf8dd525c0740c3851d2ba8b1857713f"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-check",
+      "source": "\\check{x}",
+      "sourceUTF8SHA256": "5b911bfe5e313e87ed7cef012ac87ef85dcc935d031e47dd85ba29bda0f05e02"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-vec",
+      "source": "\\vec{x}",
+      "sourceUTF8SHA256": "6e2c286eac5b03a21414c9618de9038cdda83c58945042b0e34e230a3dc787b9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-dot",
+      "source": "\\dot{x}",
+      "sourceUTF8SHA256": "f4297a008c0edcb4e434c65021bc1e1ba0e531b39934811b8a24ec6a8d8e6f0c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-mathring",
+      "source": "\\mathring{x}",
+      "sourceUTF8SHA256": "f30f217af582dfe2862711e0688fc28600aca4d9cfb2f9ab54ca964b6786c521"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-widehat",
+      "source": "\\widehat{x+y+z}",
+      "sourceUTF8SHA256": "4a32dfd009cfaa0f891af3503531d8846b05c316c63481242a173e19dfba76c6"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-widecheck",
+      "source": "\\widecheck{x+y+z}",
+      "sourceUTF8SHA256": "bdb3fe0f4d0b4207a2ef12d44c3f1c860606d096161408e3d8080d5fbf759926"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-widetilde",
+      "source": "\\widetilde{x+y+z}",
+      "sourceUTF8SHA256": "dd955a538da438b58faf3eec68a0ec2f85bdd7d016e1878109401b90503ffef2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-wide-long",
+      "source": "\\widetilde{a+b+c+d+e+f+g+h}",
+      "sourceUTF8SHA256": "6105df021c9dc9273b0259e62bf9ab6c99d94953e3bdc8d2459785651ac0d3e1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-wide-tall",
+      "source": "\\widehat{\\frac{a}{b}}",
+      "sourceUTF8SHA256": "f131efd81234a8b9a34b03cda2c5a8b14e787919de7e3885136205ac5365bf30"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-wide-nested",
+      "source": "\\widehat{\\widetilde{x+y}}",
+      "sourceUTF8SHA256": "6bc2d10e77ddd2ee6e563409c9031fb3773ebb6a2631439419cc434c7c7f452b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overline",
+      "source": "\\overline{x+y+z}",
+      "sourceUTF8SHA256": "9d00628f09eb79aded8258b770edb36c7f0164b299542b44213fbac7194cfe90"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-underline",
+      "source": "\\underline{x+y+z}",
+      "sourceUTF8SHA256": "4109cf810d2d5067cbebf585f825a4c1093bec8f02c247d8eea7367f75866c5f"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overbrace",
+      "source": "\\overbrace{a+b}^{n}",
+      "sourceUTF8SHA256": "7406d315bbb024fe481378a5fbebd6fb2a5506f0be813a6afe7df1651e663625"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-underbrace",
+      "source": "\\underbrace{a+b}_{n}",
+      "sourceUTF8SHA256": "abb95e117124b8da532f465d4ac0b6fc9578119103044e34efb7ccb62b2ef41b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-brace-label-wide",
+      "source": "\\overbrace{x+y}^{a+b+c+d+e}",
+      "sourceUTF8SHA256": "b5a24c896b01a3dba32ab3387e4f42f65bc0ee9948277dcb34750e0021d77a3d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-brace-side-script",
+      "source": "\\overbrace{a+b}_i",
+      "sourceUTF8SHA256": "cf40ab3f0fa72ac324aadd958e14f1dda1036ff4759c9f04d8a38e877a1f7bf9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-brace-nested",
+      "source": "\\overbrace{\\underbrace{a+b}_{k}+c}^{n}",
+      "sourceUTF8SHA256": "1d4c6a198d519689baacd6b10d1eb4c6836b655f1a10b56acae95a6563559dce"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-dbinom",
+      "source": "\\dbinom{n}{k}",
+      "sourceUTF8SHA256": "789c4008b5bc8ffde00544781825b2d06598710c959c40c9ca1059e0911baab2"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-tbinom",
+      "source": "\\tbinom{n}{k}",
+      "sourceUTF8SHA256": "ab357deac9257b0a907a373d2b9e9b2f1595aab70a617432f2a1cbcded340c06"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-regression-frac",
+      "source": "\\frac{a}{b}",
+      "sourceUTF8SHA256": "a576b0ce4208984a1783f5f0b561ef2ef2943fa122f992b09511847405e53769"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-fraction-forced-display",
+      "source": "x^{\\dfrac{a}{b}}",
+      "sourceUTF8SHA256": "0ae53c9a02ae048809550a88a5abc35d5ea8911506eae10bda17c2394cabc9e9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-fraction-forced-text",
+      "source": "\\displaystyle\\tfrac{a}{b}",
+      "sourceUTF8SHA256": "e58c522aba82d8a1e7c9d37d15d141a9d65f0b34f112b33c54d14d4bd4e25326"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-binom-forced-display",
+      "source": "x^{\\dbinom{n}{k}}",
+      "sourceUTF8SHA256": "596f710f860aaf92b39178cfb19bebe19546a973e3f2787efe25d74cfdfe56c9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-binom-forced-text",
+      "source": "\\displaystyle\\tbinom{n}{k}",
+      "sourceUTF8SHA256": "685e43abbae70361fdbb98385493052a94f91e5372bab382473d121f505b75d4"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overrightarrow",
+      "source": "\\overrightarrow{x+y+z}",
+      "sourceUTF8SHA256": "255cdcca431de37b05c013ed7ac62f6ca3d4450bfb03c78b1f3048c37591c1dc"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overleftarrow",
+      "source": "\\overleftarrow{x+y+z}",
+      "sourceUTF8SHA256": "d1475a9faef8e6c312690b5edc9c43865ac408bf1db51e674ac11aa09d7b46a0"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overlinesegment",
+      "source": "\\overlinesegment{x+y+z}",
+      "sourceUTF8SHA256": "895ff3879c187bd43782874ca81f67ef21f135d504e61e2b8a77fe6637b5dae7"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-utilde",
+      "source": "\\utilde{x+y+z}",
+      "sourceUTF8SHA256": "acf06114cbde95336fe83a58fda8715b70cda2d210ead89d3c2078985ddf7b4c"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-overbracket",
+      "source": "\\overbracket{a+b}^{n}",
+      "sourceUTF8SHA256": "3bb413047f923f7c864ec7bd10cd064f527d3afcbe29b1d3405eb4f01d337466"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-underbracket",
+      "source": "\\underbracket{a+b}_{n}",
+      "sourceUTF8SHA256": "3a28d64431844ca3269de8ab006645497cdcd3cb9d9d254daa9d19e7c813b898"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-cfrac",
+      "source": "\\cfrac{a}{b}",
+      "sourceUTF8SHA256": "fcb836f4e99c79649db6f1c13048398b715b6aee62e6f25926eba8b3a8282512"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-genfrac",
+      "source": "\\genfrac{(}{)}{0pt}{0}{n}{k}",
+      "sourceUTF8SHA256": "e45e759f76141972c5e07673e2668b76f6f697d1b476a289e0cfac82a4dbd036"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-over",
+      "source": "{a \\over b}",
+      "sourceUTF8SHA256": "3214854b5e57b9ea894242536006ed409428649d894405f7f4475c88d0ebeb66"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-choose",
+      "source": "{a \\choose b}",
+      "sourceUTF8SHA256": "c887290bf6c2d6a62d5b0e59f220620dcedb5218a5a851ff98e256f58624e8b4"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-atop",
+      "source": "{a \\atop b}",
+      "sourceUTF8SHA256": "311a4520ef9f25261ec9ba6f768076c527e41c1e05f4bf01b62a56a0fc5302df"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-brace",
+      "source": "{a \\brace b}",
+      "sourceUTF8SHA256": "5906c45a17c9eba6ff15047f95540ee8f3129443064700bf16aaa16b34e8880e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-brack",
+      "source": "{a \\brack b}",
+      "sourceUTF8SHA256": "94a4ae2b26c5b63490ad23ef696f59c38caedbef240834d4fdd05e5747798a93"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-surface-above",
+      "source": "{a \\above 0.4pt b}",
+      "sourceUTF8SHA256": "7212b14e371143e676048db975093fb274fcb7e09aa2008e02aca5896f43882d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-genfrac-default",
+      "source": "\\genfrac{}{}{}{}{a}{b}",
+      "sourceUTF8SHA256": "fb85aa1de73f06caf571b946c8fc3e52cb3199a0547a8b7c13aac44922b626a8"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-genfrac-zero-unit",
+      "source": "\\genfrac{(}{)}{0em}{}{a}{b}",
+      "sourceUTF8SHA256": "03538a5b77a594568efc5810e4972fe378324824dfeb32a737a27ece6918f5eb"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-negative-missing-hat",
+      "source": "\\hat",
+      "sourceUTF8SHA256": "c09c5743d71e374a5ccd3becde1956756d0a3f789a09755bbe4094d7ced49b38"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-negative-missing-fraction",
+      "source": "\\dfrac{a}",
+      "sourceUTF8SHA256": "3046dbaf1bb9503344fef6f49528d9ec785e591a13a73a78bf71a4fd18517411"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-negative-double-infix",
+      "source": "{a\\over b\\over c}",
+      "sourceUTF8SHA256": "2e5920d4a673b88f86017abaccd51ce390d9eb1582abe526a8aa26c2701cd84e"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "w16-negative-genfrac-bad-unit",
+      "source": "\\genfrac{}{}{1zz}{}{a}{b}",
+      "sourceUTF8SHA256": "8bff5902215897aab609cf236c341f3baa6c7729ce6c7ad016288efb212dc554"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-55038328ce810a71",
+      "source": "\\overrightarrow{x}",
+      "sourceUTF8SHA256": "be79caa516d5dffb9759462a0939def3ea4143d48fc92e1cf12607b6465f731d"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-7ae0e597b0d7edb7",
+      "source": "\\overlinesegment{\\frac{x_i}{y^2}}",
+      "sourceUTF8SHA256": "9a7fae0eae5eedec018feb7341722ec6bf7600fef8c348633b474a6bed785e0b"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-e4d8cd289c4addeb",
+      "source": "\\cfrac{1}{1+\\cfrac{1}{x}}",
+      "sourceUTF8SHA256": "263eb3eeaeaad465becd4fa9f6476e98b383555ab94c25801034f760d74eb3fd"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-9cae2092de902872",
+      "source": "\\begin{gather*}\\frac{x}{y}\\end{gather*}",
+      "sourceUTF8SHA256": "2dd103efd97566513bf29253a574fbf74f94db2c82cb3c02903d66f73c194ce4"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": false,
+      "expected": null,
+      "fixtureID": "a18-e18-fbd834398ab4f21b",
+      "source": "\\scriptstyle x_i^A",
+      "sourceUTF8SHA256": "49ccfe4dd778779e6cc0121c0e9da27b82e725e23a4c1f3e4d3d7391fbf75b15"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-c40254ec96fbe9b3",
+      "source": "\\frac{}{}",
+      "sourceUTF8SHA256": "1543d8f9fd411efeb33235239201ccd9b17bb437324bcaae5ba90d262b7484b1"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-24f34f454b45877c",
+      "source": "\\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+      "sourceUTF8SHA256": "b1ca690b2af83df829d1ad0b7460af2e0e2b323894d35b52300190c0458899d9"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-56f5b526b4124e5a",
+      "source": "\\sqrt{x}",
+      "sourceUTF8SHA256": "8941b0b67710ea93828734049fcc7f874798241a2828b2acb014a0acfb6a0857"
+    },
+    {
+      "basis": "Inherited new-context intent unknown",
+      "displayMode": true,
+      "expected": null,
+      "fixtureID": "a18-e18-165a53a19344f829",
+      "source": "\\frac{a}",
+      "sourceUTF8SHA256": "0919561801a84fef95199d0ea17b7f372acd807f5c657d9cd4c3eb22448ba00f"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f01",
+      "source": "\\alpha+\\Gamma+\\vartheta",
+      "sourceUTF8SHA256": "3b0fdd3770b4641966598dcecbc531bb8c950b07608ec9b7e62be739f1c6d83e"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f02",
+      "source": "\\langle a+b\\rangle+(x_i)+[y^2]+|z|",
+      "sourceUTF8SHA256": "2ba418542766a136a11d50edcdda8fd76c2a1c36b2f76f7fe8b2feae1c0bd556"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f03",
+      "source": "\\sqrt[3]{\\frac{a}{b}}",
+      "sourceUTF8SHA256": "932a4b20b08fe016cc48e66024926851a718f2714e2f6bd20077b9b80deefe0c"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f04",
+      "source": "\\sum_{i=1}^{n}a_i+\\prod_{j=1}^{m}b_j",
+      "sourceUTF8SHA256": "a8f3fa73e2327829622d9aca3330cfec28537567bc95d93c05efa1619d87422c"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f05",
+      "source": "\\int_0^1 x\\,dx",
+      "sourceUTF8SHA256": "c349bdcc2a46da280463e1bc9482bd81a024008970929da0cb4d41d816ea3648"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f06",
+      "source": "\\overlinesegment{x}",
+      "sourceUTF8SHA256": "0cf22431c95d5d51523b71ac3b394f14f31580a59cac9f18ed3764587e11dff1"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f07",
+      "source": "\\begin{split}a&=b\\\\[1pt]a&=b\\end{split}",
+      "sourceUTF8SHA256": "a76635c04bf4ca2241e9c9dcd6684322bb8ff041de22a41c1110252fee66684d"
+    },
+    {
+      "basis": "A source-derived new-row intent; not observed",
+      "displayMode": true,
+      "expected": "accept",
+      "fixtureID": "w23-canonical-a22-f08",
+      "source": "\\newcommand{\\rhoeWNext}[1]{#1^2}\\rhoeWNext{x}+\\text{future text}",
+      "sourceUTF8SHA256": "f8f11bfeca6f7253d026694c0a398a9984f68f962366e7c8214329a1b596bc9e"
+    }
+  ],
+  "nativeProfiles": [
+    "RhoeTeX.W24.v1",
+    "OpenTypeMath.W24.v1"
+  ],
+  "observation": "notRun",
+  "optionsSHA256": "4671e119b9f134de8cf27620fb488eab33bb78b657d4cbc890ddbdc85b82bc7f",
+  "originalW23IntentSHA256": "310d5bcc8c5e81afde58c4dd76135e64f374c9a27baff72211c32274f6503503",
+  "projectionSHA256": "21037b21fbb219b9dd5d9d29c5f0857d3585de171f51848ecfa2bd3577c7e858",
+  "revision": "E24.canonical235-reference-intent.v1",
+  "sourceProfile": "KaTeXCompatibility.v0_19_1",
+  "sourceRegistry": {
+    "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+    "revision": "E24.everyday-source.v1"
+  },
+  "upstreamCommit": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66"
+}

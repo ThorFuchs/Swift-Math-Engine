@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "projectionVersion": "outline-proposal-w16-a15.1",
+  "catalogVersion": "proposal-w16-a15.1",
+  "collections": [
+    {
+      "id": "curated",
+      "title": "Start here",
+      "groups": [
+        {
+          "id": "start",
+          "title": "Start here",
+          "subtitle": "A small sample of structure and native/Core differences; stages remain runtime-specific.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g00-f02",
+            "g00-f03",
+            "g00-f04",
+            "g06-f01",
+            "g12-f01",
+            "g10-f07",
+            "g09-f08",
+            "table-dashed-row"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Feature library",
+      "groups": [
+        {
+          "id": "symbols",
+          "title": "Symbols and Greek",
+          "subtitle": "Letters, variants, numbers and exact command boundaries.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g01-f01",
+            "g01-f02",
+            "g01-f03",
+            "g01-f04",
+            "g01-f05",
+            "g01-f06",
+            "g01-f07",
+            "g01-f08",
+            "g01-f10"
+          ]
+        },
+        {
+          "id": "relations",
+          "title": "Relations and arrows",
+          "subtitle": "Finite released atoms and arrows; further compatibility is in the roadmap.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g02-f01",
+            "g02-f03",
+            "g02-f05",
+            "g11-f01",
+            "g11-f02",
+            "g11-f03",
+            "g11-f04"
+          ]
+        },
+        {
+          "id": "scripts",
+          "title": "Scripts and limits",
+          "subtitle": "Script ordering, operator limits and nested structure.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g03-f01",
+            "g03-f02",
+            "g03-f03",
+            "g03-f04",
+            "g03-f05",
+            "g03-f06",
+            "g03-f07",
+            "g03-f08"
+          ]
+        },
+        {
+          "id": "operators",
+          "title": "Large operators",
+          "subtitle": "Sums, products, unions and integrals.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g06-f01",
+            "g06-f02",
+            "g06-f03",
+            "g06-f04",
+            "g06-f05",
+            "g06-f06",
+            "g06-f07",
+            "g06-f08"
+          ]
+        },
+        {
+          "id": "functions",
+          "title": "Functions",
+          "subtitle": "Named functions and limit composition.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g07-f01",
+            "g07-f02",
+            "g07-f03",
+            "g07-f04",
+            "g07-f05",
+            "g07-f06"
+          ]
+        },
+        {
+          "id": "fractions",
+          "title": "Fractions and roots",
+          "subtitle": "Braced and unbraced arguments, nesting and indexed roots.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g04-f01",
+            "g04-f02",
+            "g04-f03",
+            "g04-f04",
+            "g04-f05",
+            "g04-f06",
+            "g04-f07",
+            "g04-f08",
+            "g04-f09",
+            "g04-f10"
+          ]
+        },
+        {
+          "id": "fences",
+          "title": "Delimiters",
+          "subtitle": "Fixed, automatic, invisible and middle delimiters; inspect each stage.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g05-f01",
+            "g05-f02",
+            "g05-f03",
+            "g05-f04",
+            "g05-f05",
+            "g05-f06",
+            "g05-f07",
+            "g05-f08"
+          ]
+        },
+        {
+          "id": "fonts",
+          "title": "Fonts and math styles",
+          "subtitle": "Logical alphabet, physical face and scoped style remain distinct.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g12-f01",
+            "g12-f02",
+            "g12-f03",
+            "g12-f04",
+            "g12-f05",
+            "g12-f06",
+            "g12-f07",
+            "g12-f08"
+          ]
+        },
+        {
+          "id": "matrices",
+          "title": "Matrices and arrays",
+          "subtitle": "Plain and fenced tables; the added environment recipes retain explicit row distances.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g09-f01",
+            "g09-f02",
+            "g09-f03",
+            "g09-f04",
+            "g09-f05",
+            "g09-f06",
+            "g09-f07",
+            "table-braces-distance",
+            "table-display-array-distance",
+            "table-script-column-distance"
+          ]
+        },
+        {
+          "id": "matrix-alignment",
+          "title": "Matrix alignment",
+          "subtitle": "Six starred environments with explicit right alignment and row distance.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "matrix-right-distance",
+            "matrix-parentheses-right-distance",
+            "matrix-brackets-right-distance",
+            "matrix-braces-right-distance",
+            "matrix-bars-right-distance",
+            "matrix-double-bars-right-distance"
+          ]
+        },
+        {
+          "id": "alignment",
+          "title": "Cases and alignment",
+          "subtitle": "Cases, aligned pairs and substack composition; source options are finite.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g10-f01",
+            "g10-f02",
+            "g10-f03",
+            "g10-f04",
+            "g10-f05",
+            "g10-f06",
+            "g10-f07",
+            "table-display-right-cases-distance"
+          ]
+        },
+        {
+          "id": "spacing",
+          "title": "Spacing and signed movement",
+          "subtitle": "Mu and em spaces, script scaling and bounded negative movement. Core may be unsupported.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g13-f01",
+            "g13-f02",
+            "space-medium",
+            "space-quad",
+            "space-script-quad",
+            "space-script-enspace",
+            "space-repeated-qquad",
+            "space-binary-thick",
+            "space-negative-medium"
+          ]
+        },
+        {
+          "id": "substacks",
+          "title": "Substacks",
+          "subtitle": "Direct and nested stacks and sum-limit composition.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g10-f07",
+            "substack-two-rows",
+            "substack-nested",
+            "substack-sum-limit"
+          ]
+        },
+        {
+          "id": "table-rules",
+          "title": "Rules and row distances",
+          "subtitle": "Solid, dashed, repeated and signed boundaries; native success does not imply Core export.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g09-f08",
+            "table-half-ex-distance",
+            "table-solid-vertical",
+            "table-top-rule",
+            "table-dashed-row",
+            "table-mixed-columns",
+            "matrix-double-rule",
+            "table-double-column",
+            "table-negative-distance",
+            "table-cr-separator"
+          ]
+        },
+        {
+          "id": "table-depth",
+          "title": "Depth and nested tables",
+          "subtitle": "Absorbed versus active row distances and nested fenced/rule composition.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "table-deep-fraction-distance",
+            "table-fraction-distance",
+            "matrix-nested-ruled-array"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "groups": [
+        {
+          "id": "roadmap-text",
+          "title": "Text in mathematics",
+          "subtitle": "Unimplemented text commands remain visible as source rejections.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g00-f08",
+            "g07-f07"
+          ]
+        },
+        {
+          "id": "roadmap-atoms",
+          "title": "Further atom compatibility",
+          "subtitle": "Exact unsupported relation/class/negation/modulo sources, not a whole-family completion claim.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g02-f02",
+            "g02-f04",
+            "g02-f06",
+            "g02-f07",
+            "g02-f08",
+            "g07-f08"
+          ]
+        },
+        {
+          "id": "roadmap-decoration",
+          "title": "Accents and decorations",
+          "subtitle": "Future-only under the current authoring context.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g08-f01",
+            "g08-f02",
+            "g08-f03",
+            "g08-f04",
+            "g08-f05",
+            "g08-f06",
+            "g08-f07",
+            "g08-f08"
+          ]
+        },
+        {
+          "id": "roadmap-labels",
+          "title": "Labels and attachments",
+          "subtitle": "Tags, labelled arrows, bra/ket and attachments remain future-only.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g10-f08",
+            "g11-f05",
+            "g11-f06",
+            "g11-f07",
+            "g11-f08"
+          ]
+        },
+        {
+          "id": "roadmap-boxes",
+          "title": "Boxes and presentation",
+          "subtitle": "Kern, rule, phantom and smash commands remain outside the released source surface.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g13-f03",
+            "g13-f04",
+            "g13-f05",
+            "g13-f06",
+            "g13-f07",
+            "g13-f08"
+          ]
+        },
+        {
+          "id": "roadmap-macros",
+          "title": "Display and macro compatibility",
+          "subtitle": "General macro declarations/expansion and mathchoice remain unimplemented.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g14-f01",
+            "g14-f02",
+            "g14-f03",
+            "g14-f04",
+            "g14-f05",
+            "g14-f06",
+            "g14-f07",
+            "g14-f08",
+            "g14-f09",
+            "g14-f10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "title": "Regression and diagnostics",
+      "groups": [
+        {
+          "id": "baseline-g00",
+          "title": "00 · First vertical slice",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G1",
+          "fixtureIDs": [
+            "g00-f01",
+            "g00-f02",
+            "g00-f03",
+            "g00-f04",
+            "g00-f05",
+            "g00-f06",
+            "g00-f07",
+            "g00-f08"
+          ]
+        },
+        {
+          "id": "baseline-g01",
+          "title": "01 · Symbols and Greek",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g01-f01",
+            "g01-f02",
+            "g01-f03",
+            "g01-f04",
+            "g01-f05",
+            "g01-f06",
+            "g01-f07",
+            "g01-f08",
+            "g01-f09",
+            "g01-f10"
+          ]
+        },
+        {
+          "id": "baseline-g02",
+          "title": "02 · Atoms and relations",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g02-f01",
+            "g02-f02",
+            "g02-f03",
+            "g02-f04",
+            "g02-f05",
+            "g02-f06",
+            "g02-f07",
+            "g02-f08"
+          ]
+        },
+        {
+          "id": "baseline-g03",
+          "title": "03 · Scripts and limits",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g03-f01",
+            "g03-f02",
+            "g03-f03",
+            "g03-f04",
+            "g03-f05",
+            "g03-f06",
+            "g03-f07",
+            "g03-f08"
+          ]
+        },
+        {
+          "id": "baseline-g04",
+          "title": "04 · Fractions and radicals",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g04-f01",
+            "g04-f02",
+            "g04-f03",
+            "g04-f04",
+            "g04-f05",
+            "g04-f06",
+            "g04-f07",
+            "g04-f08",
+            "g04-f09",
+            "g04-f10"
+          ]
+        },
+        {
+          "id": "baseline-g05",
+          "title": "05 · Delimiters",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g05-f01",
+            "g05-f02",
+            "g05-f03",
+            "g05-f04",
+            "g05-f05",
+            "g05-f06",
+            "g05-f07",
+            "g05-f08"
+          ]
+        },
+        {
+          "id": "baseline-g06",
+          "title": "06 · Large operators",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g06-f01",
+            "g06-f02",
+            "g06-f03",
+            "g06-f04",
+            "g06-f05",
+            "g06-f06",
+            "g06-f07",
+            "g06-f08"
+          ]
+        },
+        {
+          "id": "baseline-g07",
+          "title": "07 · Functions and text",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G2",
+          "fixtureIDs": [
+            "g07-f01",
+            "g07-f02",
+            "g07-f03",
+            "g07-f04",
+            "g07-f05",
+            "g07-f06",
+            "g07-f07",
+            "g07-f08"
+          ]
+        },
+        {
+          "id": "baseline-g08",
+          "title": "08 · Accents and decoration",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G3",
+          "fixtureIDs": [
+            "g08-f01",
+            "g08-f02",
+            "g08-f03",
+            "g08-f04",
+            "g08-f05",
+            "g08-f06",
+            "g08-f07",
+            "g08-f08"
+          ]
+        },
+        {
+          "id": "baseline-g09",
+          "title": "09 · Matrices and arrays",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G3",
+          "fixtureIDs": [
+            "g09-f01",
+            "g09-f02",
+            "g09-f03",
+            "g09-f04",
+            "g09-f05",
+            "g09-f06",
+            "g09-f07",
+            "g09-f08"
+          ]
+        },
+        {
+          "id": "baseline-g10",
+          "title": "10 · Cases and alignment",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G3",
+          "fixtureIDs": [
+            "g10-f01",
+            "g10-f02",
+            "g10-f03",
+            "g10-f04",
+            "g10-f05",
+            "g10-f06",
+            "g10-f07",
+            "g10-f08"
+          ]
+        },
+        {
+          "id": "baseline-g11",
+          "title": "11 · Arrows and brackets",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G3",
+          "fixtureIDs": [
+            "g11-f01",
+            "g11-f02",
+            "g11-f03",
+            "g11-f04",
+            "g11-f05",
+            "g11-f06",
+            "g11-f07",
+            "g11-f08"
+          ]
+        },
+        {
+          "id": "baseline-g12",
+          "title": "12 · Fonts and styles",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G3",
+          "fixtureIDs": [
+            "g12-f01",
+            "g12-f02",
+            "g12-f03",
+            "g12-f04",
+            "g12-f05",
+            "g12-f06",
+            "g12-f07",
+            "g12-f08"
+          ]
+        },
+        {
+          "id": "baseline-g13",
+          "title": "13 · Spacing and geometry",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g13-f01",
+            "g13-f02",
+            "g13-f03",
+            "g13-f04",
+            "g13-f05",
+            "g13-f06",
+            "g13-f07",
+            "g13-f08"
+          ]
+        },
+        {
+          "id": "baseline-g14",
+          "title": "14 · Macro compatibility",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g14-f01",
+            "g14-f02",
+            "g14-f03",
+            "g14-f04",
+            "g14-f05",
+            "g14-f06",
+            "g14-f07",
+            "g14-f08",
+            "g14-f09",
+            "g14-f10"
+          ]
+        },
+        {
+          "id": "baseline-g15",
+          "title": "15 · Diagnostics and bounds",
+          "subtitle": "Frozen baseline membership; original schema-1 reproduction remains independently addressable.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g15-f01",
+            "g15-f02",
+            "g15-f03",
+            "g15-f04",
+            "g15-f05",
+            "g15-f06",
+            "g15-f07",
+            "g15-f08",
+            "g15-f09",
+            "g15-f10"
+          ]
+        },
+        {
+          "id": "source-diagnostics",
+          "title": "Source diagnostics",
+          "subtitle": "Expected rejection is a successful diagnostic check, not native implementation. Large budget controls stay in the harness.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g01-f09",
+            "g15-f01",
+            "g15-f02",
+            "g15-f03",
+            "g15-f04",
+            "g15-f05",
+            "g15-f06",
+            "g15-f07",
+            "g15-f09",
+            "g15-f10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w16-feature-proposal",
+      "title": "Accents and fractions — proposal",
+      "groups": [
+        {
+          "id": "w16-fixed-1",
+          "title": "Fixed accents 1",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-acute",
+            "w16-surface-grave",
+            "w16-surface-ddot",
+            "w16-surface-tilde",
+            "w16-surface-bar",
+            "w16-surface-breve",
+            "w16-surface-check",
+            "g08-f01",
+            "w16-surface-vec",
+            "w16-surface-dot"
+          ]
+        },
+        {
+          "id": "w16-fixed-2",
+          "title": "Fixed accents 2",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-mathring"
+          ]
+        },
+        {
+          "id": "w16-wide",
+          "title": "Wide accents",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-widehat",
+            "w16-surface-widecheck",
+            "w16-surface-widetilde",
+            "w16-wide-long",
+            "w16-wide-tall",
+            "w16-wide-nested"
+          ]
+        },
+        {
+          "id": "w16-lines-braces",
+          "title": "Lines and braces",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-overline",
+            "w16-surface-underline",
+            "w16-surface-overbrace",
+            "w16-surface-underbrace",
+            "w16-brace-label-wide",
+            "w16-brace-side-script",
+            "w16-brace-nested"
+          ]
+        },
+        {
+          "id": "w16-fractions",
+          "title": "Fractions and binomials",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "g04-f02",
+            "g04-f03",
+            "g04-f05",
+            "w16-surface-dbinom",
+            "w16-surface-tbinom",
+            "w16-regression-frac",
+            "w16-fraction-forced-display",
+            "w16-fraction-forced-text",
+            "w16-binom-forced-display",
+            "w16-binom-forced-text"
+          ]
+        },
+        {
+          "id": "w16-horizontal",
+          "title": "Stretch horizontal accents",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-overrightarrow",
+            "w16-surface-overleftarrow",
+            "w16-surface-overlinesegment",
+            "w16-surface-utilde",
+            "w16-surface-overbracket",
+            "w16-surface-underbracket"
+          ]
+        },
+        {
+          "id": "w16-generalized",
+          "title": "Generalized fractions",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-surface-cfrac",
+            "w16-surface-genfrac",
+            "w16-surface-over",
+            "w16-surface-choose",
+            "w16-surface-atop",
+            "w16-surface-brace",
+            "w16-surface-brack",
+            "w16-surface-above",
+            "w16-genfrac-default",
+            "w16-genfrac-zero-unit"
+          ]
+        },
+        {
+          "id": "w16-diagnostics",
+          "title": "Diagnostics",
+          "subtitle": "Inactive proposal; individual runtime stages require a current admitted card.",
+          "gate": "G4",
+          "fixtureIDs": [
+            "w16-negative-missing-hat",
+            "w16-negative-missing-fraction",
+            "w16-negative-double-infix",
+            "w16-negative-genfrac-bad-unit"
+          ]
+        }
+      ]
+    }
+  ]
+}

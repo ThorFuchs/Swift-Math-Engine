@@ -1,0 +1,23 @@
+{
+  "catalogVersion": "review-2026-10-26.e18-profiles1",
+  "catalogSHA256": "e4a744a6fea72cb306cc5d2db59949ad1cb45e634b7ead6206b9904db8e1301c",
+  "projectionVersion": "outline-2026-10-26.e18-profiles1",
+  "projectionSHA256": "99737a6a6bc48db10013b30c84eb075bf5c1394a6c09717947129e94151417c4",
+  "baselineCatalogVersion": "seed-2026-10-21.2",
+  "baselineCatalogSHA256": "a31b8ae120eb621733269e987ec22fbe85ef49ac8f6ac93d66b38a7d39169279",
+  "parent": {
+    "catalogVersion": "proposal-w16-a15.1",
+    "catalogSHA256": "7bdb4a5caef7b97f0001dbcb0931c4f5c3e73ddee9fb5f7167ec2e0932471b7f",
+    "projectionVersion": "outline-proposal-w16-a15.1",
+    "projectionSHA256": "146cf8012fa46dfe8b45a2ebcf43c63bb40e10bb4e8d8420fe832ae29baa2204"
+  },
+  "revision": "E19.fixture-library.e18-profiles.v1",
+  "implementationSHA": "00586a992ab5c599f33202712e30743325657009",
+  "operationCheckpointSHA": "00586a992ab5c599f33202712e30743325657009",
+  "nativeCards": {
+    "features-primary-dotless-v1": "e4b9e468eb01af4604e47d078825c1d7e08bc014026f9c29b856fc68e62b0c12",
+    "e18-compatibility-profile5": "bd68bb6c1c1abe90eb1f233a507bbe548c09ec17997585cc904c8e6166c67b52",
+    "e18-opentype-o1-v2": "64ef38e2171f5c9ec5264aee879ccce66e94df72e0a7e025df2b468f54526dba",
+    "e18-opentype-o2": "64ef38e2171f5c9ec5264aee879ccce66e94df72e0a7e025df2b468f54526dba"
+  }
+}
