@@ -1,0 +1,91 @@
+import Foundation
+import SwiftUI
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
+import CryptoKit
+import RhoeMathHeadless
+import RhoeMathModel
+import RhoeMathSwiftUI
+
+struct Observation: Encodable {
+    let id: String
+    let width: Int
+    let height: Int
+    let rgbaSHA256: String
+    let pngSHA256: String
+    let opaquePixels: Int
+    let baselineX: Double
+    let baselineY: Double
+    let accessibility: String
+    let capability: String
+}
+func digest(_ data: Data) -> String {
+    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+}
+@MainActor func record<V: View>(_ view: V, id: String, baselineX: Double,
+                                baselineY: Double, root: URL) throws -> Observation {
+    let renderer = ImageRenderer(content: view)
+    renderer.scale = 2
+    guard let image = renderer.cgImage else { throw NSError(domain: "SM0243.noImage", code: 1) }
+    let width = image.width, height = image.height
+    guard width > 0, height > 0,
+          let context = CGContext(data: nil, width: width, height: height,
+              bitsPerComponent: 8, bytesPerRow: width * 4,
+              space: CGColorSpaceCreateDeviceRGB(),
+              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue)
+    else { throw NSError(domain: "SM0243.badImage", code: 1) }
+    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let pixels = Data(bytes: context.data!, count: width * height * 4)
+    let opaque = stride(from: 3, to: pixels.count, by: 4).filter { pixels[$0] > 0 }.count
+    guard opaque > 0 else { throw NSError(domain: "SM0243.emptyImage", code: 1) }
+    let url = root.appendingPathComponent(id + ".png")
+    guard let target = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)
+    else { throw NSError(domain: "SM0243.png", code: 1) }
+    CGImageDestinationAddImage(target, image, nil)
+    guard CGImageDestinationFinalize(target) else { throw NSError(domain: "SM0243.png", code: 2) }
+    return .init(id: id, width: width, height: height, rgbaSHA256: digest(pixels),
+                 pngSHA256: digest(try Data(contentsOf: url)), opaquePixels: opaque,
+                 baselineX: baselineX, baselineY: baselineY,
+                 accessibility: "Independent native formula", capability: "supported")
+}
+@MainActor func execute() throws {
+    let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    var rows: [Observation] = []
+    let engine = HeadlessEngine()
+    for (name, backend) in [("katex", HeadlessBackend.kaTeXFonts), ("opentype", .openType)] {
+        let result = try engine.render(.init(source: "x", documentID: "SM0243." + name, output: .pdf(backend)))
+        guard let layout = result.nativeLayout, let artifact = result.nativePDF else {
+            throw NSError(domain: "SM0243.noArtifact", code: 1)
+        }
+        let label = "Independent native formula"
+        let formula = try MathFormulaView(outcome: .laidOut(layout), artifact: artifact, accessibilityDescription: label)
+        guard formula.drawingCapability == .supported, formula.accessibilityDescription == label else {
+            throw NSError(domain: "SM0243.contract", code: 1)
+        }
+        let unavailable = try MathFormulaView(outcome: .notImplemented, accessibilityDescription: label)
+        guard unavailable.drawingCapability == .notImplemented else { throw NSError(domain: "SM0243.contract", code: 2) }
+        do {
+            _ = try MathFormulaView(outcome: .notImplemented, artifact: artifact, accessibilityDescription: label)
+            throw NSError(domain: "SM0243.unexpectedAdmission", code: 1)
+        } catch is ContractError { }
+        for (schemeName, scheme) in [("light", ColorScheme.light), ("dark", ColorScheme.dark)] {
+            let prefix = name + "-" + schemeName
+            let direct = MathDisplayListView(artifact: artifact, accessibilityDescription: label).environment(\.colorScheme, scheme)
+            let wrapped = formula.environment(\.colorScheme, scheme)
+            let first = try record(direct, id: prefix + "-direct", baselineX: Double(artifact.viewport.baseline.x),
+                                   baselineY: Double(artifact.viewport.baseline.y), root: root)
+            let second = try record(wrapped, id: prefix + "-formula", baselineX: Double(artifact.viewport.baseline.x),
+                                    baselineY: Double(artifact.viewport.baseline.y), root: root)
+            guard first.width == second.width, first.height == second.height,
+                  first.rgbaSHA256 == second.rgbaSHA256 else { throw NSError(domain: "SM0243.replayMismatch", code: 1) }
+            rows += [first, second]
+        }
+    }
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+    try encoder.encode(rows).write(to: root.appendingPathComponent("observations.json"), options: .withoutOverwriting)
+    print("SM0243_CONSUMER actual SwiftUI offscreen direct/formula drawings=8; unsupported artifact refused")
+}
+try await MainActor.run { try execute() }

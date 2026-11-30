@@ -1,0 +1,21 @@
+// swift-tools-version: 6.4
+import PackageDescription
+let package = Package(name: "SM0242DonorOracle", platforms: [.macOS("27.0")], targets: [
+ .target(name:"RhoeMathModel",resources:[.process("Resources")]),
+ .target(name:"RhoeMath",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathNotation",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathCatalog",dependencies:["RhoeMathModel"],resources:[.process("Resources")]),
+ .target(name:"RhoeMathTeX",dependencies:["RhoeMathModel","RhoeMathCatalog","RhoeMathNotation"]),
+ .target(name:"RhoeMathFontData",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathKaTeXResources",resources:[.copy("Resources")]),
+ .target(name:"RhoeMathOpenTypeResources",dependencies:["RhoeMathModel"],resources:[.process("Resources")]),
+ .target(name:"RhoeMathNativeContracts",dependencies:["RhoeMathModel"]),
+ .target(name:"RhoeMathAppleFonts",dependencies:["RhoeMathModel","RhoeMathFontData","RhoeMathNativeContracts","RhoeMathKaTeXResources"]),
+ .target(name:"RhoeMathLayout",dependencies:["RhoeMathModel","RhoeMathFontData","RhoeMathNotation"]),
+ .target(name:"RhoeMathMathML",dependencies:["RhoeMathModel","RhoeMathCatalog"]),
+ .target(name:"RhoeMathQuartz",dependencies:["RhoeMathModel","RhoeMathNativeContracts"]),
+ .target(name:"RhoeMathHeadless",dependencies:["RhoeMath","RhoeMathModel","RhoeMathCatalog","RhoeMathTeX","RhoeMathNotation","RhoeMathMathML","RhoeMathAppleFonts","RhoeMathLayout","RhoeMathQuartz","RhoeMathOpenTypeResources","RhoeMathNativeContracts"]),
+ .target(name:"RhoeMathSwiftUI",dependencies:["RhoeMathModel","RhoeMathQuartz"]),
+ .executableTarget(name:"SwiftUIWitness",dependencies:["RhoeMathHeadless","RhoeMathModel","RhoeMathSwiftUI"]),
+ .executableTarget(name:"RenderWitness",dependencies:["RhoeMathHeadless","RhoeMathModel","RhoeMathQuartz","RhoeMathCatalog","RhoeMathNativeContracts","RhoeMathAppleFonts","RhoeMathOpenTypeResources"])
+],swiftLanguageModes:[.v6])

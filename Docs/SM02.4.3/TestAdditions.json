@@ -1,0 +1,8 @@
+{
+  "linux": [],
+  "macos": [
+    "RhoeMathSwiftUITests.SwiftUISurfaceTests/testActualFirstAndLastBaselineAlignment",
+    "RhoeMathSwiftUITests.SwiftUISurfaceTests/testOutcomeBindingAndExplicitDrawingAvailability",
+    "RhoeMathSwiftUITests.SwiftUISurfaceTests/testVectorSurfaceSizeAndLightDarkForeground"
+  ]
+}
