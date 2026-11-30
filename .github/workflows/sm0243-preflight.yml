@@ -1,7 +1,5 @@
 name: SM02.4.3 SwiftUI hosted preflight
 on:
-  push:
-    branches: [codex/sm0243-swiftui]
   workflow_dispatch:
 permissions:
   contents: read
