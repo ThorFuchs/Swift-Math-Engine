@@ -24,8 +24,10 @@ jobs:
           swift --version > "$RUNNER_TEMP/sm0243-red/environment.log" 2>&1
           sw_vers >> "$RUNNER_TEMP/sm0243-red/environment.log" 2>&1
           xcodebuild -version >> "$RUNNER_TEMP/sm0243-red/environment.log" 2>&1
+          set +e
           swift build --target RhoeMathSwiftUI --jobs 2 > "$RUNNER_TEMP/sm0243-red/build.log" 2>&1
           code=$?
+          set -e
           printf '%s\n' "$code" > "$RUNNER_TEMP/sm0243-red/build.exit"
           cp Package.resolved "$RUNNER_TEMP/sm0243-red/Package.resolved.after"
           git status --porcelain --untracked-files=all > "$RUNNER_TEMP/sm0243-red/source-after"
