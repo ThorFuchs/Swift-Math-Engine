@@ -1,0 +1,171 @@
+{
+  "kind": "RC1.ZeroAudit.AdditionalNodeCases.v1",
+  "scope": "Targeted node witnesses, not an exhaustive grammar or trust-policy census.",
+  "cases": [
+    {
+      "id": "extra-color",
+      "source": "\\color{red}x",
+      "displayMode": true
+    },
+    {
+      "id": "extra-textcolor",
+      "source": "\\textcolor{red}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-fcolorbox",
+      "source": "\\fcolorbox{red}{blue}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-hbox",
+      "source": "\\hbox{abc}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-html",
+      "source": "\\htmlClass{myclass}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-htmlmathml",
+      "source": "\\html@mathml{x}{y}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-url",
+      "source": "\\url{https://example.com}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-href",
+      "source": "\\href{https://example.com}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-image",
+      "source": "\\includegraphics[width=1em]{x.png}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-verb",
+      "source": "\\verb|a%b|",
+      "displayMode": true
+    },
+    {
+      "id": "extra-kern",
+      "source": "x\\kern1em y",
+      "displayMode": true
+    },
+    {
+      "id": "extra-lap",
+      "source": "\\llap{x}y",
+      "displayMode": true
+    },
+    {
+      "id": "extra-choice",
+      "source": "\\mathchoice{D}{T}{S}{SS}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-phantom",
+      "source": "\\phantom{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-vphantom",
+      "source": "\\vphantom{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-pmb",
+      "source": "\\pmb{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-raisebox",
+      "source": "\\raisebox{1em}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-sizing",
+      "source": "{\\Large x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-smash",
+      "source": "\\smash[t]{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-vcenter",
+      "source": "\\vcenter{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-xarrow",
+      "source": "\\xrightarrow[a]{b}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-reflect",
+      "source": "\\reflectbox{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-tag",
+      "source": "x=1\\tag{A}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-overbrace",
+      "source": "\\overbrace{x}^{a}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-infix",
+      "source": "{a\\over b}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-environment",
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-cd",
+      "source": "\\begin{CD}A@>f>>B\\end{CD}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-enclose",
+      "source": "\\boxed{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-raw",
+      "source": "\\htmlId{xyz}{x}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-rule",
+      "source": "\\rule{1em}{1pt}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-rowbreak",
+      "source": "\\begin{array}{c}a\\\\[2pt]b\\end{array}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-text",
+      "source": "\\text{A B}",
+      "displayMode": true
+    },
+    {
+      "id": "extra-size",
+      "source": "\\rule{2em}{1pt}",
+      "displayMode": true
+    }
+  ]
+}

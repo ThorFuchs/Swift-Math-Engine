@@ -1,0 +1,68 @@
+{
+  "readers": [
+    {
+      "expectedCases": 309,
+      "inputBlob": "0a4c2d5555e690d8eb22d767b703d6c23adf07d0",
+      "inputSHA256": "050d9c6122dcb827ce56947c5890988f3da55cb0979568be2aac151484c47db3",
+      "method": "SharedRouteReplayTests/testSharedV12ReplayBatch",
+      "originalInput": "Specs/RC1/S2/SHARED_REPLAY_INPUTS.json",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedCases": 309,
+      "inputBlob": "0a4c2d5555e690d8eb22d767b703d6c23adf07d0",
+      "inputSHA256": "050d9c6122dcb827ce56947c5890988f3da55cb0979568be2aac151484c47db3",
+      "method": "SharedV13ReplayTests/testSharedV13ReplayBatch",
+      "originalInput": "Specs/RC1/S2/SHARED_REPLAY_INPUTS.json",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedCases": 30,
+      "inputBlob": "d27adc93a6a473d0c3669566a02ae1230d72e7e5",
+      "inputSHA256": "6fffe8c6c5943f104d5c428f93d3af12d25aca9772ce9c57b752376e989afcff",
+      "method": "ZeroAuditAlternateSelectionsTests/testOriginalFailuresAcrossExplicitSelections",
+      "originalInput": "Specs/RC1/ZeroAudit/LAB_STAGE_MATRIX.jsonl",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedCases": 33,
+      "inputBlob": "063a7ac0e90a01184691257b245ae944e3aaefd9",
+      "inputSHA256": "f7a0e09ec7932a8f1b059623ae10aff414bfcfe197a31334957256417a0cb3b4",
+      "method": "ZeroAuditExtraTests/testAuditLabInputs",
+      "originalInput": "Specs/RC1/ZeroAudit/EXTRA_NODE_CASES.json",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedCases": 96,
+      "inputBlob": "d27adc93a6a473d0c3669566a02ae1230d72e7e5",
+      "inputSHA256": "6fffe8c6c5943f104d5c428f93d3af12d25aca9772ce9c57b752376e989afcff",
+      "method": "ZeroAuditOpenTypeReconciliationTests/testW24FailuresAgainstV5",
+      "originalInput": "Specs/RC1/ZeroAudit/LAB_STAGE_MATRIX.jsonl",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedCases": 25,
+      "inputBlob": "3bde780f464ae888c86e2e9f340711002aa6d094",
+      "inputSHA256": "6673846a8e9490a951ff33fe56732b45c1dbeab012b5780b9088a5571140ada9",
+      "method": "ZeroAuditOpenTypeResidualControlsTests/testResidualAndNeighbourControls",
+      "originalInput": "Specs/RC1/ZeroAudit/RESIDUAL_CONTROL_INPUTS.jsonl",
+      "qualification": "original assertion scope; observations are not donor equivalence"
+    },
+    {
+      "expectedOutputs": 24,
+      "inputSHA256": "f6ebc0e2fe6f033776515f690c84cdbc536f0a1e7cf0ce258984910ae678fc67",
+      "method": "ZeroAuditArtifactTests/testRetainSelectedActualOutputs",
+      "originalInput": "Sources/RhoeMathFixtureKit/Resources/fixtures-w24-canonical.json"
+    },
+    {
+      "expectedCases": 235,
+      "inputSHA256": "f6ebc0e2fe6f033776515f690c84cdbc536f0a1e7cf0ce258984910ae678fc67",
+      "method": "ZeroAuditLabTests/testAuditLabInputs",
+      "originalInput": "Sources/RhoeMathFixtureKit/Resources/fixtures-w24-canonical.json"
+    }
+  ],
+  "schema": "SM02.4.2.supervised-input-closure.v1",
+  "scope": "Exact original fixture bytes and path contracts; generated output roots are separate.",
+  "sealedDonor": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "status": "planned, subject to hosted results"
+}

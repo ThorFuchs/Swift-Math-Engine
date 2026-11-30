@@ -50,3 +50,5 @@ stage render-reader-destination "$RUNNER_TEMP/sm0242-artifact-reader" "$out/rend
 stage render-comparison python3 Scripts/SM02.4.2/compare_render.py "$out/render-donor" "$out/render-destination" "$out/render-comparison.json"
 stage render-client-verify python3 Scripts/SM02.4.2/verify_client.py "$out" "$GITHUB_SHA"
 stage shared-evidence-verify python3 Scripts/SM02.4.2/verify_shared.py "$out" "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})"
+
+source Scripts/SM02.4.2/audit-qualification.inc

@@ -248,5 +248,45 @@
     "path": "Tools/RC1/run_rm012_worker_matrix.py",
     "sha256": "14c04eaa66b811e286287b905b5ba9f9a2734cbcc67a71d69329bd48eca217f7",
     "transformation": "byte-identical"
+  },
+  {
+    "bytes": 90193,
+    "destinationBlob": "0a4c2d5555e690d8eb22d767b703d6c23adf07d0",
+    "destinationSHA256": "050d9c6122dcb827ce56947c5890988f3da55cb0979568be2aac151484c47db3",
+    "donorBlob": "0a4c2d5555e690d8eb22d767b703d6c23adf07d0",
+    "mode": "100644",
+    "path": "Specs/RC1/S2/SHARED_REPLAY_INPUTS.json",
+    "sha256": "050d9c6122dcb827ce56947c5890988f3da55cb0979568be2aac151484c47db3",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 248786,
+    "destinationBlob": "d27adc93a6a473d0c3669566a02ae1230d72e7e5",
+    "destinationSHA256": "6fffe8c6c5943f104d5c428f93d3af12d25aca9772ce9c57b752376e989afcff",
+    "donorBlob": "d27adc93a6a473d0c3669566a02ae1230d72e7e5",
+    "mode": "100644",
+    "path": "Specs/RC1/ZeroAudit/LAB_STAGE_MATRIX.jsonl",
+    "sha256": "6fffe8c6c5943f104d5c428f93d3af12d25aca9772ce9c57b752376e989afcff",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 3613,
+    "destinationBlob": "063a7ac0e90a01184691257b245ae944e3aaefd9",
+    "destinationSHA256": "f7a0e09ec7932a8f1b059623ae10aff414bfcfe197a31334957256417a0cb3b4",
+    "donorBlob": "063a7ac0e90a01184691257b245ae944e3aaefd9",
+    "mode": "100644",
+    "path": "Specs/RC1/ZeroAudit/EXTRA_NODE_CASES.json",
+    "sha256": "f7a0e09ec7932a8f1b059623ae10aff414bfcfe197a31334957256417a0cb3b4",
+    "transformation": "byte-identical"
+  },
+  {
+    "bytes": 5947,
+    "destinationBlob": "3bde780f464ae888c86e2e9f340711002aa6d094",
+    "destinationSHA256": "6673846a8e9490a951ff33fe56732b45c1dbeab012b5780b9088a5571140ada9",
+    "donorBlob": "3bde780f464ae888c86e2e9f340711002aa6d094",
+    "mode": "100644",
+    "path": "Specs/RC1/ZeroAudit/RESIDUAL_CONTROL_INPUTS.jsonl",
+    "sha256": "6673846a8e9490a951ff33fe56732b45c1dbeab012b5780b9088a5571140ada9",
+    "transformation": "byte-identical"
   }
 ]

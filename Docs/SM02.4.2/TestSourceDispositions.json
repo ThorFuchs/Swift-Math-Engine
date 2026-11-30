@@ -3010,6 +3010,8 @@
   "supervisedExecutionsPlanned": [
     "96-case original structural corpus",
     "18-case original shared V4 corpus",
-    "24 isolated shared workers across Debug and Release"
+    "24 isolated shared workers across Debug and Release",
+    "six original ZeroAudit tests with original inputs",
+    "both original 309-case shared replay profiles in bounded batches"
   ]
 }
