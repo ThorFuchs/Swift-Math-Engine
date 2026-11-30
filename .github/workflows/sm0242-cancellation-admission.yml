@@ -1,0 +1,47 @@
+name: SM02.4.2 cancellation admission witness
+on:
+  push:
+    branches: [codex/sm0242-cancellation-admission]
+permissions:
+  contents: read
+jobs:
+  cancellation:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      SM0242_CANDIDATE: dd71beb57a9e7aaf32f080b541a3e73d4ed20620
+      SM0242_TREE: a7d22e2c54a3e97717ac010a61f6e534dbbb1d53
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Execute bounded candidate witness
+        shell: bash
+        run: |
+          set +e
+          python3 Qualification/SM02.4.2/run_cancellation.py > "$RUNNER_TEMP/cancellation-driver.log" 2>&1
+          result=$?
+          mkdir -p "$RUNNER_TEMP/sm0242-cancellation-evidence"
+          cp "$RUNNER_TEMP/cancellation-driver.log" "$RUNNER_TEMP/sm0242-cancellation-evidence/driver.log"
+          printf '%s\n' "$result" > "$RUNNER_TEMP/sm0242-cancellation-evidence/driver.exit"
+          cat "$RUNNER_TEMP/cancellation-driver.log"
+          exit "$result"
+      - name: Package raw evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sm0242-cancellation-evidence" "$RUNNER_TEMP/sm0242-cancellation-upload"
+          python3 -c 'import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); files=sorted(x for x in p.rglob("*") if x.is_file() and x.name!="SHA256SUMS"); (p/"SHA256SUMS").write_text("".join(hashlib.sha256(x.read_bytes()).hexdigest()+"  "+str(x.relative_to(p))+"\n" for x in files))' "$RUNNER_TEMP/sm0242-cancellation-evidence"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/sm0242-cancellation-upload/evidence.tar.gz" sm0242-cancellation-evidence
+          cd "$RUNNER_TEMP/sm0242-cancellation-upload"
+          shasum -a 256 evidence.tar.gz > SHA256SUMS
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm0242-cancellation-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm0242-cancellation-upload
+          if-no-files-found: error
+          retention-days: 90
