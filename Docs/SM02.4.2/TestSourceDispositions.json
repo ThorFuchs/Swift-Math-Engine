@@ -3004,6 +3004,7 @@
   ],
   "ownerPrivateInput": "one original layout test remains deferred; private bytes absent",
   "priorDispositionSHA256": "60ab0da9f7169b8d10f6d4d01a5beb33379f43909d17f821bd3854700ba214b8",
+  "qualificationScheduling": "On macOS, the unchanged cancellation method executes once in its own process; all other tests retain their original scheduling. Raw reports and exact combined membership are independently checked.",
   "schema": "SM02.4.2.test-source-dispositions.v1",
   "sealedBase": "d504f5b0f5f02ec53f2120165e989dfed37a47ca",
   "status": "source plan; hosted results pending",

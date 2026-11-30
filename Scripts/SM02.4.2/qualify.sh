@@ -72,11 +72,16 @@ if [ "$(cat "$out/restore.exit")" = 0 ]; then
  export RHOE_B25_EVIDENCE_ROOT="$out/w25-output"
  export SM023_FIXTURE_ROOT="$root"
  export SM0232_DISPLAY_OUTPUT="$out/display-witness"
- stage test swift test --jobs 2 --xunit-output "$out/test-results.xml" --skip testIndependentTeXMathitRawVersusEffectiveAndExactGroupScriptRootBoundaries
+ if [ "$RUNNER_OS" = macOS ]; then
+   stage test bash Scripts/SM02.4.2/run_partitioned_tests.sh "$out"
+ else
+   stage test swift test --jobs 2 --xunit-output "$out/test-results.xml" --skip testIndependentTeXMathitRawVersusEffectiveAndExactGroupScriptRootBoundaries
+ fi
  stage stream-controls python3 Scripts/SM02.3.0/verify_stream.py "$out"
  stage font-observation python3 Scripts/SM02.3.1/verify_observation.py "$out"
  if [ "$RUNNER_OS" = macOS ]; then platform=macos; else platform=linux; fi
  stage membership python3 Scripts/SM02.4.2/membership.py "$out" "$platform"
+ if [ "$RUNNER_OS" = macOS ]; then stage partition-controls python3 Scripts/SM02.4.2/verify_partition.py "$out"; fi
  stage native-tests python3 Scripts/SM02.4.1/verify_native_tests.py "$out" "$platform"
  stage reader-coverage python3 Scripts/SM02.3.2/verify_coverage.py "$out" "$platform"
  mutation="${RUNNER_TEMP}/sm02-3-2-mutation-root"

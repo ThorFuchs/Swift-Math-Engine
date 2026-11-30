@@ -11,3 +11,9 @@ The original test sources retain their assertions, including deliberate default-
 The native rendering witness runs the original engine and independently rebuilt exact donor sources on the admitted macOS host. It produces fresh PDF and PNG bytes for both existing layout backends, exercises real display-list replay, and verifies failures followed by same-engine recovery. The independent CoreGraphics, PDFKit and ImageIO reader records bounds and decoded pixels. Raw artifact hashes remain separate from representation comparisons; any PDF differences must be confined to specifically recorded Quartz metadata fields or the comparison fails.
 
 The original `ZeroAuditOpenTypeResidualControlsTests.swift` contains one trailing-whitespace line. It is retained as part of its byte-identical donor identity.
+
+## Cancellation test scheduling
+
+The first hosted candidate failed the original `headlessCancellationAfterWorkClosesAndDoesNotPublish` assertion. A separate hosted diagnostic reproduced the same symptom in three of six concurrent runs and recorded its test-only 15-second semaphore expiring before the cancelling task resumed. Its independently reconstructed receipt SHA-256 is `8f50959596e7870ef3080d412cd8e196c85b630d3b2ff9e9043a84e95f3a9ec2`. The diagnostic's timestamp instrumentation can affect timing and does not prove the earlier uninstrumented failure's cause.
+
+The macOS qualification runs this one original test once in a separate process. Its source, barrier, assertions and recovery are unchanged. Every other test keeps its original scheduling, including the original concurrent-owner test. Both raw test logs and structured reports are retained separately, then combined without altering testcase bytes. Membership is independently checked; duplicate, missing and failed isolated-test controls must be refused. This is test-runner scheduling only, not a production cancellation change. Linux remains on the original test command.
