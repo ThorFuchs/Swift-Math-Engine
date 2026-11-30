@@ -1,0 +1,49 @@
+name: SM02.4.2 cancellation timing diagnostic
+on:
+  push:
+    branches: [codex/sm0242-cancellation-diagnostic]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run original tests and timing witness
+        shell: bash
+        run: |
+          set +e
+          out="$RUNNER_TEMP/sm0242-cancellation-diagnostic"
+          mkdir -p "$out"
+          {
+            printf 'diagnostic_commit=%s\nsource_candidate=%s\n' "$(git rev-parse HEAD)" 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c
+            printf 'runner_os=%s\nrunner_arch=%s\nimage_version=%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "${ImageVersion:-unknown}"
+            git rev-parse HEAD^{tree}; uname -srm; sw_vers; xcodebuild -version; swift --version; xcrun --show-sdk-version
+          } > "$out/environment.log" 2>&1
+          git status --porcelain --untracked-files=all > "$out/source-before.log"
+          git diff --name-only 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c HEAD -- Sources Package.swift Package.resolved Tests ':(exclude)Tests/RhoeMathHeadlessTests/SM0242CancellationDiagnostic.swift' > "$out/source-bridge.log"
+          git rev-parse 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c^{tree} > "$out/source-candidate-tree.log"
+          test ! -s "$out/source-bridge.log" || exit 1
+          swift test --jobs 2 --filter RhoeMathHeadlessTests --xunit-output "$out/results.xml" > "$out/test.log" 2>&1
+          result=$?
+          printf '%s\n' "$result" > "$out/test.exit"
+          git status --porcelain --untracked-files=all > "$out/source-after.log"
+          python3 - "$out" <<'PYHASH'
+          import hashlib, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          files = sorted(p for p in root.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
+          (root / 'SHA256SUMS').write_text(''.join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for p in files))
+          PYHASH
+          exit "$result"
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm0242-cancellation-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm0242-cancellation-diagnostic
+          if-no-files-found: error
+          retention-days: 90
