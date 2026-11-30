@@ -26,7 +26,7 @@ jobs:
           shasum -a 256 evidence.tar.gz > SHA256SUMS
       - name: Preserve preflight evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92f4886f43607fa02
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sm0243-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/sm0243-preflight-upload
