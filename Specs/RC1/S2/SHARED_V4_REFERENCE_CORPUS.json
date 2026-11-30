@@ -1,0 +1,189 @@
+{
+  "schema": "RC1.SharedV4.ReferenceCorpus.v1",
+  "node": "v26.5.0",
+  "katex": "0.19.1",
+  "distributionSHA256": "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545",
+  "options": {
+    "displayMode": false,
+    "strict": "warn",
+    "trust": false,
+    "maxExpand": 1000,
+    "macroState": "fresh-per-call",
+    "output": "htmlAndMathml"
+  },
+  "scope": "Reference execution only; native, MathML semantic and visual comparisons are independent.",
+  "cases": [
+    {
+      "id": "limits",
+      "source": "\\sum\\limits_{i}^{n}i",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "supsub",
+        "mathord"
+      ],
+      "htmlSHA256": "99b1afbbef6c93ff9ff170efb159ed7f129093ffb73c4ca3cfb1f3a4e2a4cad0",
+      "htmlBytes": 1442
+    },
+    {
+      "id": "nolimits",
+      "source": "\\sum\\nolimits_{i}^{n}i",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "supsub",
+        "mathord"
+      ],
+      "htmlSHA256": "418a182c9d94d8d3721e2f6864f43f5fcf8c9bafb2b55b78a6e6c8b78fceae1f",
+      "htmlBytes": 1435
+    },
+    {
+      "id": "fixed",
+      "source": "\\bigl(x\\bigr)",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "delimsizing",
+        "mathord",
+        "delimsizing"
+      ],
+      "htmlSHA256": "cba48c94e0d1c9e3be8db7c68702ddf592296eb45fbac5cc7e995a8bb53e629e",
+      "htmlBytes": 706
+    },
+    {
+      "id": "grouped-fixed",
+      "source": "\\big{(}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "delimsizing"
+      ],
+      "htmlSHA256": "f1b9b0b9c5a36fbe9eed32cd218d27f8796a963893ea350ff13ed55bd94070d4",
+      "htmlBytes": 513
+    },
+    {
+      "id": "bad-empty-fixed",
+      "source": "\\big{}",
+      "reference": "rejected",
+      "error": "KaTeX parse error: Invalid delimiter type 'ordgroup' at position 5: \\big{̲}̲"
+    },
+    {
+      "id": "bad-many-fixed",
+      "source": "\\big{ab}",
+      "reference": "rejected",
+      "error": "KaTeX parse error: Invalid delimiter type 'ordgroup' at position 5: \\big{̲a̲b̲}̲"
+    },
+    {
+      "id": "bad-nested-fixed",
+      "source": "\\big{{(}}",
+      "reference": "rejected",
+      "error": "KaTeX parse error: Invalid delimiter type 'ordgroup' at position 6: \\big{{̲(̲}̲}"
+    },
+    {
+      "id": "widehat",
+      "source": "\\widehat{abc}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "accent"
+      ],
+      "htmlSHA256": "2793c4588254481baa7c44ab88077291f851ca280fb10469b2a3e6ec186e55d1",
+      "htmlBytes": 1179
+    },
+    {
+      "id": "ragged-matrix",
+      "source": "\\begin{matrix}a&b\\\\c\\end{matrix}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "array"
+      ],
+      "htmlSHA256": "70513a3d1d2da0b8318521fb3531c04c406b689039fa110869d5ae9fed4da66e",
+      "htmlBytes": 1738
+    },
+    {
+      "id": "pmatrix",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "leftright"
+      ],
+      "htmlSHA256": "aa657a1eaa4120464f876401aad666af836922c987bdf958d17030d7a470fdac",
+      "htmlBytes": 2380
+    },
+    {
+      "id": "array-lr",
+      "source": "\\begin{array}{lr}a&b\\\\c&d\\end{array}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "array"
+      ],
+      "htmlSHA256": "a3f833dc805cf2bdeb30680eb2fe7709e5e3e7fd733af2e128e6f2f86b5999ec",
+      "htmlBytes": 2205
+    },
+    {
+      "id": "mixed-fence",
+      "source": "\\left(x+\\text{hi}\\right)",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "leftright"
+      ],
+      "htmlSHA256": "6774bd1d7b70a602d1e8b6f9c99730dc576d3f94dcf62d1de524720bf1355589",
+      "htmlBytes": 858
+    },
+    {
+      "id": "arrow",
+      "source": "\\overrightarrow{xy}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "accent"
+      ],
+      "htmlSHA256": "bcbc65efd445a8ef2d19c03646baf743b5e30698ea5f16c7394424694a709414",
+      "htmlBytes": 1770
+    },
+    {
+      "id": "plain-text",
+      "source": "\\text{hi}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "text"
+      ],
+      "htmlSHA256": "e57d64a2a7d0908d174ef8021acaaa27074981f7e26647f6b4fb29c8615351a2",
+      "htmlBytes": 433
+    },
+    {
+      "id": "generated-text-leaf",
+      "source": "\\def\\f{hi}\\text{\\f}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "text"
+      ],
+      "htmlSHA256": "14b605e27fde9c054f6964c0fb1d3e7a4a48120d1f97b9c4756b5d05c59d6db0",
+      "htmlBytes": 443
+    },
+    {
+      "id": "generated-text-command",
+      "source": "\\def\\f{\\text}\\f{hi}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "text"
+      ],
+      "htmlSHA256": "5133cbd07ac1eff0a36ab26b3c1fc7684b0c4d6e1b0cb420dbcc54903c81dcf4",
+      "htmlBytes": 443
+    },
+    {
+      "id": "styled-text",
+      "source": "\\textbf{hi}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "text"
+      ],
+      "htmlSHA256": "1d9106f0aa4828fd24b4c41049a26a8e9d138db7fc6561f3a5cdfa3e509b4d33",
+      "htmlBytes": 461
+    },
+    {
+      "id": "unicode-text",
+      "source": "\\text{café}",
+      "reference": "accepted",
+      "topLevelTypes": [
+        "text"
+      ],
+      "htmlSHA256": "d4b7a3332e45ac6ae099cf1b87a34bb9a5defcdc9115dad6999ee986b069e733",
+      "htmlBytes": 911
+    }
+  ]
+}

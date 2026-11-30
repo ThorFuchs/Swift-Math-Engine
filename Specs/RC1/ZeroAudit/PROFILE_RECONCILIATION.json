@@ -1,0 +1,3363 @@
+{
+  "context": {
+    "fontClosure": {
+      "fonts": [
+        {
+          "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+          "faceIndex": 0,
+          "features": [],
+          "glyphCount": 6760,
+          "id": "stix-two-math/2.13b171/regular",
+          "postScriptName": "STIXTwoMath-Regular",
+          "unitsPerEm": 1000,
+          "variations": []
+        }
+      ],
+      "resolution": {
+        "openTypeMath": {
+          "_0": {
+            "decoderRevision": "W17.C.opentype-decoder.v1",
+            "devicePolicy": "W17.design-units-no-device.v1",
+            "font": {
+              "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+              "faceIndex": 0,
+              "features": [],
+              "glyphCount": 6760,
+              "id": "stix-two-math/2.13b171/regular",
+              "postScriptName": "STIXTwoMath-Regular",
+              "unitsPerEm": 1000,
+              "variations": []
+            },
+            "manifestSHA256": "561172ccdac2fbe79fab5dcb5341e8b2096397b042990827f6228eb422ccc463",
+            "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+            "revision": "E26.STIXTwoMath.dotless.v1",
+            "semanticMap": {
+              "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+              "revision": "W26.E.logical-dotless-envelope.v1"
+            }
+          }
+        }
+      },
+      "stage": "observed"
+    },
+    "labW24": {
+      "admissionSHA": "6bbb00fd3632bd119f4a191af084b8a578f140dd",
+      "cardSHA256": "44d342e559f82de9aa340ff4097981b66ba208259631a9e311310b1d6fbe9d5c",
+      "compilerProducer": "W24.B.TeX.everyday.v1",
+      "layoutProducer": "W24.C.opentype-layout.everyday.v1",
+      "metricsProducer": "W24.C.opentype-metrics.everyday.v1",
+      "operationSHA": "15a4250ebd79cba20cf8d7aaae77f68128fa2ab5",
+      "preparationContext": "OpenTypeMath.W24.v1",
+      "profile": "OpenTypeMath.W24.v1",
+      "projectionProducer": "W24.B.OpenType.everyday.v1",
+      "providerProducer": "W24.C.opentype-provider.everyday.v1",
+      "registry": {
+        "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+        "revision": "E24.everyday-source.v1"
+      },
+      "rendererProducer": "W01.D.quartz.v1",
+      "revision": "E25.W24-native-binding.v1",
+      "selection": "e24-opentype-everyday-v1",
+      "semanticMap": {
+        "digest": "dd620d6383a0111efad4cf848fdfb45dab8fd22249467fd3fac6860f9126a313",
+        "revision": "W24.E.logical-everyday-envelope.v2"
+      }
+    },
+    "newProfile": "OpenTypeMath.W25.v5",
+    "registry": {
+      "digest": "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec",
+      "revision": "E24.everyday-source.v1"
+    },
+    "resource": {
+      "decoderRevision": "W17.C.opentype-decoder.v1",
+      "devicePolicy": "W17.design-units-no-device.v1",
+      "font": {
+        "binarySHA256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "faceIndex": 0,
+        "features": [],
+        "glyphCount": 6760,
+        "id": "stix-two-math/2.13b171/regular",
+        "postScriptName": "STIXTwoMath-Regular",
+        "unitsPerEm": 1000,
+        "variations": []
+      },
+      "manifestSHA256": "561172ccdac2fbe79fab5dcb5341e8b2096397b042990827f6228eb422ccc463",
+      "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+      "revision": "E26.STIXTwoMath.dotless.v1",
+      "semanticMap": {
+        "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+        "revision": "W26.E.logical-dotless-envelope.v1"
+      }
+    },
+    "source": "02621c98d7c6195c5f8bf865825d0ff811c88da8"
+  },
+  "contextSHA256": "213d9fa6f5da488efc3c478aa3daea50a2ca1786ac09328cbaba2a1e61e4fa34",
+  "counts": {
+    "drawStatus": {
+      "notRun": 14,
+      "returned": 82
+    },
+    "layoutStatus": {
+      "laidOut": 82,
+      "notRun": 1,
+      "unsupported": 13
+    },
+    "preparationStatus": {
+      "notRun": 1,
+      "prepared": 95
+    },
+    "projectionStatus": {
+      "failed": 1,
+      "projected": 95
+    },
+    "sourceStatus": {
+      "compiled": 96
+    }
+  },
+  "harnessSHA256": "40599fa4c8104f04d654fa01ae57f982beafdc06f816b9f8682d16c94d453754",
+  "inputSHA256": "6fffe8c6c5943f104d5c428f93d3af12d25aca9772ce9c57b752376e989afcff",
+  "journalSHA256": "80b9e1dc92557ac529f682e34d8adabec9212ca571d06b6bae5d32db74f2d495",
+  "kind": "RC1.ZeroAudit.OpenTypeProfileReconciliation.v1",
+  "rows": [
+    {
+      "caseID": "g00-f07",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "v5": {
+        "caseID": "g00-f07",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68191,
+        "pdfPages": 1,
+        "pdfPath": "g00-f07.pdf",
+        "pdfSHA256": "5af1061c6048c9e1c2a0aba0527b8f6daa5a13591106fdd144200665ba53d495",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g00-f07.pdf"
+    },
+    {
+      "caseID": "g04-f05",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\binom{n}{k}",
+      "v5": {
+        "caseID": "g04-f05",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67887,
+        "pdfPages": 1,
+        "pdfPath": "g04-f05.pdf",
+        "pdfSHA256": "dbbaef009c2a7f0839e44bfdc631a69938b0acd04152bbb654a8f360ee6ea057",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\binom{n}{k}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g04-f05.pdf"
+    },
+    {
+      "caseID": "g05-f07",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 standalone fixed/middle delimiter geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\Bigl(\\frac{a}{b}\\Bigr)",
+      "v5": {
+        "caseID": "g05-f07",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 standalone fixed/middle delimiter geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67902,
+        "pdfPages": 1,
+        "pdfPath": "g05-f07.pdf",
+        "pdfSHA256": "750db2ba6182a5a5deb60da10f4906c77502e8a1d865d323285035fa7254222d",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\Bigl(\\frac{a}{b}\\Bigr)",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g05-f07.pdf"
+    },
+    {
+      "caseID": "g05-f08",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 standalone fixed/middle delimiter geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\left\\{x\\middle|x>0\\right\\}",
+      "v5": {
+        "caseID": "g05-f08",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 standalone fixed/middle delimiter geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132937,
+        "pdfPages": 1,
+        "pdfPath": "g05-f08.pdf",
+        "pdfSHA256": "a2df929f097db6f21e6ae52aa1738544fa781d5d382e6711030ea4e7117ae31c",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\left\\{x\\middle|x>0\\right\\}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g05-f08.pdf"
+    },
+    {
+      "caseID": "g08-f01",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\hat{x}",
+      "v5": {
+        "caseID": "g08-f01",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67604,
+        "pdfPages": 1,
+        "pdfPath": "g08-f01.pdf",
+        "pdfSHA256": "32d6a24b38a1ec590a4ad39b44fe113e84d037b9bd50116b6106e3b0ef4dc4b0",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\hat{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g08-f01.pdf"
+    },
+    {
+      "caseID": "g08-f02",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widehat{ABC}",
+      "v5": {
+        "caseID": "g08-f02",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67640,
+        "pdfPages": 1,
+        "pdfPath": "g08-f02.pdf",
+        "pdfSHA256": "2891928d7124db387c585dc4f66f6da71dd49ced027f0f5686a2bfd99be85adc",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widehat{ABC}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g08-f02.pdf"
+    },
+    {
+      "caseID": "g08-f03",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\vec{v}",
+      "v5": {
+        "caseID": "g08-f03",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67537,
+        "pdfPages": 1,
+        "pdfPath": "g08-f03.pdf",
+        "pdfSHA256": "52a75921feefc260d0f869a6eccada67798c61f74a97859876808d175b9f86d6",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\vec{v}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g08-f03.pdf"
+    },
+    {
+      "caseID": "g08-f04",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overrightarrow{AB}",
+      "v5": {
+        "caseID": "g08-f04",
+        "diagnostics": [
+          "W26 original horizontal construction: active joint below minimum overlap"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overrightarrow{AB}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "g08-f05",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overline{a+b}",
+      "v5": {
+        "caseID": "g08-f05",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132451,
+        "pdfPages": 1,
+        "pdfPath": "g08-f05.pdf",
+        "pdfSHA256": "f90d140f74154baba52c95dc73e18951d76dd700be48ae35f994bb2e83df65c4",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overline{a+b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g08-f05.pdf"
+    },
+    {
+      "caseID": "g08-f06",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\underline{a+b}",
+      "v5": {
+        "caseID": "g08-f06",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132452,
+        "pdfPages": 1,
+        "pdfPath": "g08-f06.pdf",
+        "pdfSHA256": "e8d062da6a515f0b03626bea3c20a0d63a0c81a6fa9860d40ee54f888127f137",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\underline{a+b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g08-f06.pdf"
+    },
+    {
+      "caseID": "g09-f01",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "v5": {
+        "caseID": "g09-f01",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67956,
+        "pdfPages": 1,
+        "pdfPath": "g09-f01.pdf",
+        "pdfSHA256": "d7686f1572629faa99ce554fef8433ef047604845789f7881161dcf2a09431cd",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f01.pdf"
+    },
+    {
+      "caseID": "g09-f02",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "v5": {
+        "caseID": "g09-f02",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68191,
+        "pdfPages": 1,
+        "pdfPath": "g09-f02.pdf",
+        "pdfSHA256": "67a9549b4003df12c03772e69ada0bf22f2a4290e08642ed5cac8581ae268445",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f02.pdf"
+    },
+    {
+      "caseID": "g09-f03",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+      "v5": {
+        "caseID": "g09-f03",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68158,
+        "pdfPages": 1,
+        "pdfPath": "g09-f03.pdf",
+        "pdfSHA256": "2254ca461ec248d9125312b5f56259148bf22f7040be819042ece40381b28578",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f03.pdf"
+    },
+    {
+      "caseID": "g09-f04",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+      "v5": {
+        "caseID": "g09-f04",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132791,
+        "pdfPages": 1,
+        "pdfPath": "g09-f04.pdf",
+        "pdfSHA256": "310a86358ec2e753233c3ea5d6308d5a6614b256e9140336a340a686002e3c5c",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f04.pdf"
+    },
+    {
+      "caseID": "g09-f05",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+      "v5": {
+        "caseID": "g09-f05",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68095,
+        "pdfPages": 1,
+        "pdfPath": "g09-f05.pdf",
+        "pdfSHA256": "cc59edd125b45f58b4b373335b4bf7a36377f37279a7be3be2d52e8596a172f1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f05.pdf"
+    },
+    {
+      "caseID": "g09-f06",
+      "displayMode": false,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)",
+      "v5": {
+        "caseID": "g09-f06",
+        "diagnostics": [],
+        "displayMode": false,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68197,
+        "pdfPages": 1,
+        "pdfPath": "g09-f06.pdf",
+        "pdfSHA256": "a94828e0d7f478e92f75add1fa6177f66a5bcba70b3be79d378ceca4a19f078c",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f06.pdf"
+    },
+    {
+      "caseID": "g09-f07",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lr}a&100\\\\bbb&2\\end{array}",
+      "v5": {
+        "caseID": "g09-f07",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132603,
+        "pdfPages": 1,
+        "pdfPath": "g09-f07.pdf",
+        "pdfSHA256": "2336236f36d5e97ccd90cf8da4602d8f116a8ae334375391a943aabb4020e2e4",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lr}a&100\\\\bbb&2\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f07.pdf"
+    },
+    {
+      "caseID": "g09-f08",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{c|c}a&b\\\\[4pt]\\hline c&d\\end{array}",
+      "v5": {
+        "caseID": "g09-f08",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67979,
+        "pdfPages": 1,
+        "pdfPath": "g09-f08.pdf",
+        "pdfSHA256": "9fba4e220899267eae91cd84fcf536752db2fab10ea29ef95e6e08154bd5b489",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{c|c}a&b\\\\[4pt]\\hline c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g09-f08.pdf"
+    },
+    {
+      "caseID": "g10-f01",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "f(x)=\\begin{cases}x^2&x\\geq0\\\\-x&x<0\\end{cases}",
+      "v5": {
+        "caseID": "g10-f01",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 133129,
+        "pdfPages": 1,
+        "pdfPath": "g10-f01.pdf",
+        "pdfSHA256": "a03864d58fb35e07ba2771c966e5c0b6c8501accc554dba68917d2208b1cd17f",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "f(x)=\\begin{cases}x^2&x\\geq0\\\\-x&x<0\\end{cases}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f01.pdf"
+    },
+    {
+      "caseID": "g10-f02",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{dcases}\\frac{1}{x}&x>0\\\\0&x=0\\end{dcases}",
+      "v5": {
+        "caseID": "g10-f02",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132741,
+        "pdfPages": 1,
+        "pdfPath": "g10-f02.pdf",
+        "pdfSHA256": "7e6c3d16e0ac5f3e05d5081a4f42482b350335f3a52c68c8f4f8c9afe3f2edde",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{dcases}\\frac{1}{x}&x>0\\\\0&x=0\\end{dcases}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f02.pdf"
+    },
+    {
+      "caseID": "g10-f03",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{rcases}a\\\\b\\end{rcases}x",
+      "v5": {
+        "caseID": "g10-f03",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68042,
+        "pdfPages": 1,
+        "pdfPath": "g10-f03.pdf",
+        "pdfSHA256": "729452ef2073356cbf95d06bfbb71accdaefe184fa63659d4e1db910c660257b",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{rcases}a\\\\b\\end{rcases}x",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f03.pdf"
+    },
+    {
+      "caseID": "g10-f04",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{aligned}a&=b+c\\\\d&=e+f\\end{aligned}",
+      "v5": {
+        "caseID": "g10-f04",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 133085,
+        "pdfPages": 1,
+        "pdfPath": "g10-f04.pdf",
+        "pdfSHA256": "5ab5acd5afd584318b051c8bad5468260f419f57f3f0be00729c455256452c80",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{aligned}a&=b+c\\\\d&=e+f\\end{aligned}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f04.pdf"
+    },
+    {
+      "caseID": "g10-f05",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{gathered}a=b\\\\c=d\\end{gathered}",
+      "v5": {
+        "caseID": "g10-f05",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132735,
+        "pdfPages": 1,
+        "pdfPath": "g10-f05.pdf",
+        "pdfSHA256": "63bfb040308050add008fd9eebaeec871af47e562dbcc08013e77db7a7b4e462",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{gathered}a=b\\\\c=d\\end{gathered}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f05.pdf"
+    },
+    {
+      "caseID": "g10-f06",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\x&=y&z&=w\\end{alignedat}",
+      "v5": {
+        "caseID": "g10-f06",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 133351,
+        "pdfPages": 1,
+        "pdfPath": "g10-f06.pdf",
+        "pdfSHA256": "0fe5f19223c36d8325301e87abc061ad21e97137359add09bf1f4374b0313b13",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{alignedat}{2}a&=b&\\quad c&=d\\\\x&=y&z&=w\\end{alignedat}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f06.pdf"
+    },
+    {
+      "caseID": "g10-f07",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\sum_{\\substack{i\\in I\\\\j\\in J}}a_{ij}",
+      "v5": {
+        "caseID": "g10-f07",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68109,
+        "pdfPages": 1,
+        "pdfPath": "g10-f07.pdf",
+        "pdfSHA256": "f8f677bed66ff2d74611397f8b96ba486092a477ec7bb07a0285e63b0f854c80",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\sum_{\\substack{i\\in I\\\\j\\in J}}a_{ij}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/g10-f07.pdf"
+    },
+    {
+      "caseID": "g12-f06",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "OpenTypeProjectionFailure(code: RhoeMathModel.Diagnostic.Code.unsupportedFeature, nodeID: Optional(RhoeMathModel.NodeID(rawValue: 1)), message: \"Resolved font style has no selected single-STIX logical scalar representation: a08-font-3ed9f223c124a93f06b956a8\"): ",
+        "stage": "projection",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\boldsymbol{\\alpha+x}",
+      "v5": {
+        "caseID": "g12-f06",
+        "diagnostics": [
+          "OpenTypeProjectionFailure(code: RhoeMathModel.Diagnostic.Code.unsupportedFeature, nodeID: Optional(RhoeMathModel.NodeID(rawValue: 1)), message: \"Resolved font style has no selected single-STIX logical scalar representation: a08-font-3ed9f223c124a93f06b956a8\")"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "notRun",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "OpenTypeProjectionFailure(code: RhoeMathModel.Diagnostic.Code.unsupportedFeature, nodeID: Optional(RhoeMathModel.NodeID(rawValue: 1)), message: \"Resolved font style has no selected single-STIX logical scalar representation: a08-font-3ed9f223c124a93f06b956a8\"): ",
+          "stage": "projection",
+          "status": "failed"
+        },
+        "preparationStatus": "notRun",
+        "projectionStatus": "failed",
+        "source": "\\boldsymbol{\\alpha+x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "table-braces-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{Bmatrix}a&b\\\\[2pt]c&d\\end{Bmatrix}",
+      "v5": {
+        "caseID": "table-braces-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68301,
+        "pdfPages": 1,
+        "pdfPath": "table-braces-distance.pdf",
+        "pdfSHA256": "52ef70595382e91feed03fa9fc035d2d768750e1445dfe7a761209fd1955bb35",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{Bmatrix}a&b\\\\[2pt]c&d\\end{Bmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-braces-distance.pdf"
+    },
+    {
+      "caseID": "table-display-array-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{darray}{lc}a&b\\\\[2pt]c&d\\end{darray}",
+      "v5": {
+        "caseID": "table-display-array-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67957,
+        "pdfPages": 1,
+        "pdfPath": "table-display-array-distance.pdf",
+        "pdfSHA256": "2e7a0fb9aeae2bec55ff5fa4b9730a873fd8eb21c831ac4b89de79c54e6facf1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{darray}{lc}a&b\\\\[2pt]c&d\\end{darray}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-display-array-distance.pdf"
+    },
+    {
+      "caseID": "table-display-right-cases-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{drcases}a&b\\\\[2pt]c&d\\end{drcases}",
+      "v5": {
+        "caseID": "table-display-right-cases-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68130,
+        "pdfPages": 1,
+        "pdfPath": "table-display-right-cases-distance.pdf",
+        "pdfSHA256": "9b5942701c2fb00d6eddce9feede10c032a0c5c4290b1e27da7e3fa5de520f50",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{drcases}a&b\\\\[2pt]c&d\\end{drcases}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-display-right-cases-distance.pdf"
+    },
+    {
+      "caseID": "matrix-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{matrix*}[r]a&b\\\\[2pt]c&d\\end{matrix*}",
+      "v5": {
+        "caseID": "matrix-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67958,
+        "pdfPages": 1,
+        "pdfPath": "matrix-right-distance.pdf",
+        "pdfSHA256": "a69591e762ecdbe82fc91e7d0838d2cfa148558df542e526751c3d5cd25bb0ed",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{matrix*}[r]a&b\\\\[2pt]c&d\\end{matrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-right-distance.pdf"
+    },
+    {
+      "caseID": "matrix-parentheses-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{pmatrix*}[r]a&b\\\\[2pt]c&d\\end{pmatrix*}",
+      "v5": {
+        "caseID": "matrix-parentheses-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68189,
+        "pdfPages": 1,
+        "pdfPath": "matrix-parentheses-right-distance.pdf",
+        "pdfSHA256": "c51f627660994338cc0165f640661112f574e237ef32d8bfa308533281e41cc1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{pmatrix*}[r]a&b\\\\[2pt]c&d\\end{pmatrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-parentheses-right-distance.pdf"
+    },
+    {
+      "caseID": "matrix-brackets-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{bmatrix*}[r]a&b\\\\[2pt]c&d\\end{bmatrix*}",
+      "v5": {
+        "caseID": "matrix-brackets-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68162,
+        "pdfPages": 1,
+        "pdfPath": "matrix-brackets-right-distance.pdf",
+        "pdfSHA256": "ce7d27e7a6f883e5a35d38b1eb5067e001d613c28b1a8ad8223540503e5b8d93",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{bmatrix*}[r]a&b\\\\[2pt]c&d\\end{bmatrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-brackets-right-distance.pdf"
+    },
+    {
+      "caseID": "matrix-braces-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{Bmatrix*}[r]a&b\\\\[2pt]c&d\\end{Bmatrix*}",
+      "v5": {
+        "caseID": "matrix-braces-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68302,
+        "pdfPages": 1,
+        "pdfPath": "matrix-braces-right-distance.pdf",
+        "pdfSHA256": "b73ac94dd79e189814d7f983a4bcc926a742c037220b86b5d204265a25661f50",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{Bmatrix*}[r]a&b\\\\[2pt]c&d\\end{Bmatrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-braces-right-distance.pdf"
+    },
+    {
+      "caseID": "matrix-bars-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{vmatrix*}[r]a&b\\\\[2pt]c&d\\end{vmatrix*}",
+      "v5": {
+        "caseID": "matrix-bars-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132804,
+        "pdfPages": 1,
+        "pdfPath": "matrix-bars-right-distance.pdf",
+        "pdfSHA256": "8b005febc3c549617103def0a4e2a453edcda17796dc18412d61a440929a757a",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{vmatrix*}[r]a&b\\\\[2pt]c&d\\end{vmatrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-bars-right-distance.pdf"
+    },
+    {
+      "caseID": "matrix-double-bars-right-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{Vmatrix*}[r]a&b\\\\[2pt]c&d\\end{Vmatrix*}",
+      "v5": {
+        "caseID": "matrix-double-bars-right-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68099,
+        "pdfPages": 1,
+        "pdfPath": "matrix-double-bars-right-distance.pdf",
+        "pdfSHA256": "82e85fdd54765c576abebd14a4c59a620b52f401898c730dce7831cd84093cd8",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{Vmatrix*}[r]a&b\\\\[2pt]c&d\\end{Vmatrix*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-double-bars-right-distance.pdf"
+    },
+    {
+      "caseID": "table-script-column-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{subarray}{c}a+b\\\\[2pt]c+d\\end{subarray}",
+      "v5": {
+        "caseID": "table-script-column-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132757,
+        "pdfPages": 1,
+        "pdfPath": "table-script-column-distance.pdf",
+        "pdfSHA256": "310d09d110e4caff996d1b7bf5d7731587a5538486b39902e7e47010b7aea3e1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{subarray}{c}a+b\\\\[2pt]c+d\\end{subarray}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-script-column-distance.pdf"
+    },
+    {
+      "caseID": "substack-two-rows",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\substack{a\\\\b}",
+      "v5": {
+        "caseID": "substack-two-rows",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67655,
+        "pdfPages": 1,
+        "pdfPath": "substack-two-rows.pdf",
+        "pdfSHA256": "94c721c257bd45b0ab9c2d20338d15c9c86cb50dca5ca5ee859def75b0bb81ec",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\substack{a\\\\b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/substack-two-rows.pdf"
+    },
+    {
+      "caseID": "substack-nested",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\substack{\\substack{a\\\\b}\\\\c}",
+      "v5": {
+        "caseID": "substack-nested",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67798,
+        "pdfPages": 1,
+        "pdfPath": "substack-nested.pdf",
+        "pdfSHA256": "829c0d45bc4341d0ff20333aca227dc108ba1bef4c0596294618f6f2cced67aa",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\substack{\\substack{a\\\\b}\\\\c}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/substack-nested.pdf"
+    },
+    {
+      "caseID": "substack-sum-limit",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\sum_{\\substack{i=1\\\\j=1}}a_{ij}",
+      "v5": {
+        "caseID": "substack-sum-limit",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132741,
+        "pdfPages": 1,
+        "pdfPath": "substack-sum-limit.pdf",
+        "pdfSHA256": "6c3304b8a9c62f51e51c06e94da4bc80c96bf980995286141be0de1dced4fdeb",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\sum_{\\substack{i=1\\\\j=1}}a_{ij}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/substack-sum-limit.pdf"
+    },
+    {
+      "caseID": "table-half-ex-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}a&b\\\\[.5ex]c&d\\end{array}",
+      "v5": {
+        "caseID": "table-half-ex-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67963,
+        "pdfPages": 1,
+        "pdfPath": "table-half-ex-distance.pdf",
+        "pdfSHA256": "9e2231e95583f2469bddd952d7722702eec327c648f27427d9f7434193dd7319",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}a&b\\\\[.5ex]c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-half-ex-distance.pdf"
+    },
+    {
+      "caseID": "table-solid-vertical",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{|l|c|}a&b\\\\c&d\\end{array}",
+      "v5": {
+        "caseID": "table-solid-vertical",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67979,
+        "pdfPages": 1,
+        "pdfPath": "table-solid-vertical.pdf",
+        "pdfSHA256": "f3aa0ccbf9ac953d25b56edf2d7af7b7308ab237c4f9846fa894543d17bed024",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{|l|c|}a&b\\\\c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-solid-vertical.pdf"
+    },
+    {
+      "caseID": "table-top-rule",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
+      "v5": {
+        "caseID": "table-top-rule",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67973,
+        "pdfPages": 1,
+        "pdfPath": "table-top-rule.pdf",
+        "pdfSHA256": "ca60f51e2a6e85b80f6d4b9474a0185dfd227b0a1aa767328405222b3c568afc",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-top-rule.pdf"
+    },
+    {
+      "caseID": "table-dashed-row",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}a&b\\\\\\hdashline c&d\\end{array}",
+      "v5": {
+        "caseID": "table-dashed-row",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68024,
+        "pdfPages": 1,
+        "pdfPath": "table-dashed-row.pdf",
+        "pdfSHA256": "6bcc79b9ca48a6e3afcd89ff2ce40f854830c7cb79ca4c0fcd3c1a72030bbc95",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}a&b\\\\\\hdashline c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-dashed-row.pdf"
+    },
+    {
+      "caseID": "table-mixed-columns",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{|l:c|}a&b\\\\c&d\\end{array}",
+      "v5": {
+        "caseID": "table-mixed-columns",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68029,
+        "pdfPages": 1,
+        "pdfPath": "table-mixed-columns.pdf",
+        "pdfSHA256": "7bcf536f2f272a1609699af87c386ca0ca51c58a60c97bc5b0cc26f91f476f04",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{|l:c|}a&b\\\\c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-mixed-columns.pdf"
+    },
+    {
+      "caseID": "matrix-double-rule",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{matrix}a&b\\\\\\hline\\hline c&d\\end{matrix}",
+      "v5": {
+        "caseID": "matrix-double-rule",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67974,
+        "pdfPages": 1,
+        "pdfPath": "matrix-double-rule.pdf",
+        "pdfSHA256": "05ade16fd93f914f5b493a2e2fb2c16e3b92552812c1badad248e7d1a81a9959",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{matrix}a&b\\\\\\hline\\hline c&d\\end{matrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-double-rule.pdf"
+    },
+    {
+      "caseID": "table-double-column",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{l||c}a&b\\\\c&d\\end{array}",
+      "v5": {
+        "caseID": "table-double-column",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67977,
+        "pdfPages": 1,
+        "pdfPath": "table-double-column.pdf",
+        "pdfSHA256": "f376ea84c2eeeb7a0688aac5d84099615b39725974ca566a784937d4f5435e0f",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{l||c}a&b\\\\c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-double-column.pdf"
+    },
+    {
+      "caseID": "table-negative-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}a&b\\\\[-2pt]c&d\\end{array}",
+      "v5": {
+        "caseID": "table-negative-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67956,
+        "pdfPages": 1,
+        "pdfPath": "table-negative-distance.pdf",
+        "pdfSHA256": "a7d2770eea090d8857d3a5baab73f1474e62d8a85efcb743ff9a76a08c8c8b6e",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}a&b\\\\[-2pt]c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-negative-distance.pdf"
+    },
+    {
+      "caseID": "table-cr-separator",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}a&b\\cr c&d\\end{array}",
+      "v5": {
+        "caseID": "table-cr-separator",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67955,
+        "pdfPages": 1,
+        "pdfPath": "table-cr-separator.pdf",
+        "pdfSHA256": "e79fd1afa6a2fe4595f09804323fe06e352c5bcb0658e295445af7fcc54f6541",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}a&b\\cr c&d\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-cr-separator.pdf"
+    },
+    {
+      "caseID": "table-deep-fraction-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}\\frac{\\frac{a}{b}}{\\frac{c}{d}}&e\\\\[2pt]f&g\\end{array}",
+      "v5": {
+        "caseID": "table-deep-fraction-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68503,
+        "pdfPages": 1,
+        "pdfPath": "table-deep-fraction-distance.pdf",
+        "pdfSHA256": "0023c9d02fcb866add0b44383879e23b306292c078555eaadd2b773259c11117",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}\\frac{\\frac{a}{b}}{\\frac{c}{d}}&e\\\\[2pt]f&g\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-deep-fraction-distance.pdf"
+    },
+    {
+      "caseID": "table-fraction-distance",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{array}{lc}\\frac{a}{b}&c\\\\[2pt]d&e\\end{array}",
+      "v5": {
+        "caseID": "table-fraction-distance",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68117,
+        "pdfPages": 1,
+        "pdfPath": "table-fraction-distance.pdf",
+        "pdfSHA256": "0ce2b19fd5e1c6aae9f90c03c390c32f2072b6ba4805f6219eec67e63b2f725a",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{array}{lc}\\frac{a}{b}&c\\\\[2pt]d&e\\end{array}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/table-fraction-distance.pdf"
+    },
+    {
+      "caseID": "matrix-nested-ruled-array",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{pmatrix}\\begin{array}{l|c}a&b\\\\\\hline c&d\\end{array}&e\\\\f&g\\end{pmatrix}",
+      "v5": {
+        "caseID": "matrix-nested-ruled-array",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68710,
+        "pdfPages": 1,
+        "pdfPath": "matrix-nested-ruled-array.pdf",
+        "pdfSHA256": "9085e8d6d9f62a7f91324abd2e8167c1f068484e7e479c5e0d3c01dac5a7cb0d",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{pmatrix}\\begin{array}{l|c}a&b\\\\\\hline c&d\\end{array}&e\\\\f&g\\end{pmatrix}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/matrix-nested-ruled-array.pdf"
+    },
+    {
+      "caseID": "w16-surface-acute",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\acute{x}",
+      "v5": {
+        "caseID": "w16-surface-acute",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67600,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-acute.pdf",
+        "pdfSHA256": "51d24549598234d053c7adb2ac3ae5d4e068b1677b03157cd07f7fd2345999a9",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\acute{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-acute.pdf"
+    },
+    {
+      "caseID": "w16-surface-grave",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\grave{x}",
+      "v5": {
+        "caseID": "w16-surface-grave",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67602,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-grave.pdf",
+        "pdfSHA256": "12887ea46102f35e7341a61ef90d04b9842752dc812541d228ed76f94510b039",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\grave{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-grave.pdf"
+    },
+    {
+      "caseID": "w16-surface-ddot",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\ddot{x}",
+      "v5": {
+        "caseID": "w16-surface-ddot",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67601,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-ddot.pdf",
+        "pdfSHA256": "19114c264943cd36d3fe641d078100d989cf345b97989283440432f0015c1249",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\ddot{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-ddot.pdf"
+    },
+    {
+      "caseID": "w16-surface-tilde",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\tilde{x}",
+      "v5": {
+        "caseID": "w16-surface-tilde",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67615,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-tilde.pdf",
+        "pdfSHA256": "2a0294122871f2e724dc28cc5f2db17710725828a0555b6b01fd997e79419b41",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\tilde{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-tilde.pdf"
+    },
+    {
+      "caseID": "w16-surface-bar",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\bar{x}",
+      "v5": {
+        "caseID": "w16-surface-bar",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67597,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-bar.pdf",
+        "pdfSHA256": "19bafd0c73dd6b6fbc40f87defbf8c4cb97996114f3417811d2b36eddb46de99",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\bar{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-bar.pdf"
+    },
+    {
+      "caseID": "w16-surface-breve",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\breve{x}",
+      "v5": {
+        "caseID": "w16-surface-breve",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67600,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-breve.pdf",
+        "pdfSHA256": "ea86ac0353959dc85d5520eb3877d5e33ea4d7dc4696c10eeda5971955330198",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\breve{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-breve.pdf"
+    },
+    {
+      "caseID": "w16-surface-check",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\check{x}",
+      "v5": {
+        "caseID": "w16-surface-check",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67611,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-check.pdf",
+        "pdfSHA256": "f1dcd906a6f177834726476910c4694097e12a23c2c0ae6ac236ff7bd3154e45",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\check{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-check.pdf"
+    },
+    {
+      "caseID": "w16-surface-vec",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\vec{x}",
+      "v5": {
+        "caseID": "w16-surface-vec",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67624,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-vec.pdf",
+        "pdfSHA256": "e1cdb270ac3a29ebf386560c0779a0cafb448317aff8675f4e5c6c166558baf6",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\vec{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-vec.pdf"
+    },
+    {
+      "caseID": "w16-surface-dot",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\dot{x}",
+      "v5": {
+        "caseID": "w16-surface-dot",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67600,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-dot.pdf",
+        "pdfSHA256": "7ab667494fe841f3ae7835ce53556c15cd84b8634d8fc1a4f41747dd908abb92",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\dot{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-dot.pdf"
+    },
+    {
+      "caseID": "w16-surface-mathring",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\mathring{x}",
+      "v5": {
+        "caseID": "w16-surface-mathring",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67606,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-mathring.pdf",
+        "pdfSHA256": "8fd4183b9bf1ae8daf250d709b31bc2b1574e051f4e7405e0954250d4bca1931",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\mathring{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-mathring.pdf"
+    },
+    {
+      "caseID": "w16-surface-widehat",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widehat{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-widehat",
+        "diagnostics": [
+          "Accent exceeds actual finite horizontal variants and has no sufficient assembly"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widehat{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-widecheck",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widecheck{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-widecheck",
+        "diagnostics": [
+          "Accent exceeds actual finite horizontal variants and has no sufficient assembly"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widecheck{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-widetilde",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widetilde{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-widetilde",
+        "diagnostics": [
+          "Accent exceeds actual finite horizontal variants and has no sufficient assembly"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widetilde{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-wide-long",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widetilde{a+b+c+d+e+f+g+h}",
+      "v5": {
+        "caseID": "w16-wide-long",
+        "diagnostics": [
+          "Accent exceeds actual finite horizontal variants and has no sufficient assembly"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widetilde{a+b+c+d+e+f+g+h}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-wide-tall",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widehat{\\frac{a}{b}}",
+      "v5": {
+        "caseID": "w16-wide-tall",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67747,
+        "pdfPages": 1,
+        "pdfPath": "w16-wide-tall.pdf",
+        "pdfSHA256": "c8730b6316e9f7c1201b1e45ff3755752913f4784ff55930d6545f81b5e0b3cf",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widehat{\\frac{a}{b}}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-wide-tall.pdf"
+    },
+    {
+      "caseID": "w16-wide-nested",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\widehat{\\widetilde{x+y}}",
+      "v5": {
+        "caseID": "w16-wide-nested",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132678,
+        "pdfPages": 1,
+        "pdfPath": "w16-wide-nested.pdf",
+        "pdfSHA256": "a4170496b305ff47e213e0795c2952b8002a0b6e7cc1b8493fda5fcbb1561754",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\widehat{\\widetilde{x+y}}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-wide-nested.pdf"
+    },
+    {
+      "caseID": "w16-surface-overline",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overline{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-overline",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132638,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-overline.pdf",
+        "pdfSHA256": "b1979e2ac9a263da9c152d170a6f5b6352a294ad3c61b3fa29551a5da884a65c",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overline{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-overline.pdf"
+    },
+    {
+      "caseID": "w16-surface-underline",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\underline{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-underline",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132636,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-underline.pdf",
+        "pdfSHA256": "d96b047958e9206ab279b3402f454a6dd2db1ea5b3ce827693f0fb547f082101",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\underline{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-underline.pdf"
+    },
+    {
+      "caseID": "w16-surface-overbrace",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overbrace{a+b}^{n}",
+      "v5": {
+        "caseID": "w16-surface-overbrace",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overbrace{a+b}^{n}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-underbrace",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\underbrace{a+b}_{n}",
+      "v5": {
+        "caseID": "w16-surface-underbrace",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\underbrace{a+b}_{n}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-brace-label-wide",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overbrace{x+y}^{a+b+c+d+e}",
+      "v5": {
+        "caseID": "w16-brace-label-wide",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overbrace{x+y}^{a+b+c+d+e}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-brace-side-script",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overbrace{a+b}_i",
+      "v5": {
+        "caseID": "w16-brace-side-script",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132734,
+        "pdfPages": 1,
+        "pdfPath": "w16-brace-side-script.pdf",
+        "pdfSHA256": "8f22c388f93e1f6b90130ffd1fcca3b64161a92565ec063995bbbc25f9d4a50f",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overbrace{a+b}_i",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-brace-side-script.pdf"
+    },
+    {
+      "caseID": "w16-brace-nested",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overbrace{\\underbrace{a+b}_{k}+c}^{n}",
+      "v5": {
+        "caseID": "w16-brace-nested",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overbrace{\\underbrace{a+b}_{k}+c}^{n}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-dbinom",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\dbinom{n}{k}",
+      "v5": {
+        "caseID": "w16-surface-dbinom",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67887,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-dbinom.pdf",
+        "pdfSHA256": "ff126a99b9377b22d09fa4623b46501a9033e7e88e64d971a62ecc2a0c27af42",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\dbinom{n}{k}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-dbinom.pdf"
+    },
+    {
+      "caseID": "w16-surface-tbinom",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\tbinom{n}{k}",
+      "v5": {
+        "caseID": "w16-surface-tbinom",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67887,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-tbinom.pdf",
+        "pdfSHA256": "0969610531573b9928a80feb89c2f86302d0ed92201e1b8f638191663b770c46",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\tbinom{n}{k}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-tbinom.pdf"
+    },
+    {
+      "caseID": "w16-binom-forced-display",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "x^{\\dbinom{n}{k}}",
+      "v5": {
+        "caseID": "w16-binom-forced-display",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68082,
+        "pdfPages": 1,
+        "pdfPath": "w16-binom-forced-display.pdf",
+        "pdfSHA256": "7bd87b9506a8b24212a8f3a39256e01ac478fc686fca5d8d9cd6d68dde345c10",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "x^{\\dbinom{n}{k}}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-binom-forced-display.pdf"
+    },
+    {
+      "caseID": "w16-binom-forced-text",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\displaystyle\\tbinom{n}{k}",
+      "v5": {
+        "caseID": "w16-binom-forced-text",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67887,
+        "pdfPages": 1,
+        "pdfPath": "w16-binom-forced-text.pdf",
+        "pdfSHA256": "0c2003668e950bc840f2a93e6d5f0d26c4771fb10f8e272a82628215fbf080e9",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\displaystyle\\tbinom{n}{k}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-binom-forced-text.pdf"
+    },
+    {
+      "caseID": "w16-surface-overrightarrow",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overrightarrow{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-overrightarrow",
+        "diagnostics": [
+          "W26 original horizontal construction: active joint below minimum overlap"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overrightarrow{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-overleftarrow",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overleftarrow{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-overleftarrow",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132850,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-overleftarrow.pdf",
+        "pdfSHA256": "04d132470d33d620df0210f7a662f86023c6ff9a163730895419b58d66871340",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overleftarrow{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-overleftarrow.pdf"
+    },
+    {
+      "caseID": "w16-surface-overlinesegment",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overlinesegment{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-overlinesegment",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132679,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-overlinesegment.pdf",
+        "pdfSHA256": "8b317699f45e20bc9f6a818d02287bdcbef8d448af25b867414e94d30d716689",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overlinesegment{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-overlinesegment.pdf"
+    },
+    {
+      "caseID": "w16-surface-utilde",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\utilde{x+y+z}",
+      "v5": {
+        "caseID": "w16-surface-utilde",
+        "diagnostics": [
+          "Accent exceeds actual finite horizontal variants and has no sufficient assembly"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\utilde{x+y+z}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-overbracket",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overbracket{a+b}^{n}",
+      "v5": {
+        "caseID": "w16-surface-overbracket",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overbracket{a+b}^{n}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-underbracket",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\underbracket{a+b}_{n}",
+      "v5": {
+        "caseID": "w16-surface-underbracket",
+        "diagnostics": [
+          "W26 brace/bracket label limits remain explicitly unimplemented; original children retained"
+        ],
+        "displayMode": true,
+        "drawStatus": "notRun",
+        "layoutStatus": "unsupported",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\underbracket{a+b}_{n}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": null
+    },
+    {
+      "caseID": "w16-surface-genfrac",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\genfrac{(}{)}{0pt}{0}{n}{k}",
+      "v5": {
+        "caseID": "w16-surface-genfrac",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67887,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-genfrac.pdf",
+        "pdfSHA256": "4802887346649c6138489f5be3fab0422d6672510b33d5e56dbcf62eaaaa0b39",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\genfrac{(}{)}{0pt}{0}{n}{k}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-genfrac.pdf"
+    },
+    {
+      "caseID": "w16-surface-choose",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "{a \\choose b}",
+      "v5": {
+        "caseID": "w16-surface-choose",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67892,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-choose.pdf",
+        "pdfSHA256": "09b34a3099bb7d84324b959986dbbc63b50dea42131943e891501f007a33065a",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "{a \\choose b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-choose.pdf"
+    },
+    {
+      "caseID": "w16-surface-atop",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "{a \\atop b}",
+      "v5": {
+        "caseID": "w16-surface-atop",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67652,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-atop.pdf",
+        "pdfSHA256": "b243362b12872d41d7961ff0015d727d36ef80b87daba829efc8f668d66d2772",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "{a \\atop b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-atop.pdf"
+    },
+    {
+      "caseID": "w16-surface-brace",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "{a \\brace b}",
+      "v5": {
+        "caseID": "w16-surface-brace",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 68002,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-brace.pdf",
+        "pdfSHA256": "db5adda1faae06983c534dc580dd31a8a1f2a1802d5b79d29b21333d7a84a4b1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "{a \\brace b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-brace.pdf"
+    },
+    {
+      "caseID": "w16-surface-brack",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "{a \\brack b}",
+      "v5": {
+        "caseID": "w16-surface-brack",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67861,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-brack.pdf",
+        "pdfSHA256": "8b3879388e506b11525be3ec20f8c346895d7fe19e334e816ae51ae7f4d53099",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "{a \\brack b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-brack.pdf"
+    },
+    {
+      "caseID": "w16-surface-above",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 generalized fraction geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "{a \\above 0.4pt b}",
+      "v5": {
+        "caseID": "w16-surface-above",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 generalized fraction geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67665,
+        "pdfPages": 1,
+        "pdfPath": "w16-surface-above.pdf",
+        "pdfSHA256": "adc580621e4bb316825aebad3a1a525cf95341b2e5ea10a7b230582c212b4e4e",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "{a \\above 0.4pt b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-surface-above.pdf"
+    },
+    {
+      "caseID": "w16-genfrac-zero-unit",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\genfrac{(}{)}{0em}{}{a}{b}",
+      "v5": {
+        "caseID": "w16-genfrac-zero-unit",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Fraction requires the finite O2 ruled-fraction profile",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67892,
+        "pdfPages": 1,
+        "pdfPath": "w16-genfrac-zero-unit.pdf",
+        "pdfSHA256": "0ad289b62239f6c608c7f1b663858d7b83699fe8f620f75f001cf762e9b71e0b",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\genfrac{(}{)}{0em}{}{a}{b}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w16-genfrac-zero-unit.pdf"
+    },
+    {
+      "caseID": "a18-e18-55038328ce810a71",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overrightarrow{x}",
+      "v5": {
+        "caseID": "a18-e18-55038328ce810a71",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67608,
+        "pdfPages": 1,
+        "pdfPath": "a18-e18-55038328ce810a71.pdf",
+        "pdfSHA256": "89524d90a0090a057a39ef96b94b55f347383ff7135f0e0e8ab29fbd9de6c35a",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overrightarrow{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/a18-e18-55038328ce810a71.pdf"
+    },
+    {
+      "caseID": "a18-e18-7ae0e597b0d7edb7",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overlinesegment{\\frac{x_i}{y^2}}",
+      "v5": {
+        "caseID": "a18-e18-7ae0e597b0d7edb7",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132714,
+        "pdfPages": 1,
+        "pdfPath": "a18-e18-7ae0e597b0d7edb7.pdf",
+        "pdfSHA256": "0cc6b8dc815df8932ef3ae39ca7a723691862e1ee73034ce189b666d7e15a0e3",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overlinesegment{\\frac{x_i}{y^2}}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/a18-e18-7ae0e597b0d7edb7.pdf"
+    },
+    {
+      "caseID": "a18-e18-9cae2092de902872",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{gather*}\\frac{x}{y}\\end{gather*}",
+      "v5": {
+        "caseID": "a18-e18-9cae2092de902872",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67732,
+        "pdfPages": 1,
+        "pdfPath": "a18-e18-9cae2092de902872.pdf",
+        "pdfSHA256": "0cf53bbc25dffb0697b39d9a07de98724c7b359ef95e430e2120617e15d920cf",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{gather*}\\frac{x}{y}\\end{gather*}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/a18-e18-9cae2092de902872.pdf"
+    },
+    {
+      "caseID": "w23-canonical-a22-f06",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\overlinesegment{x}",
+      "v5": {
+        "caseID": "w23-canonical-a22-f06",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: W23 decoration/explicit glue/space geometry not implemented",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 67602,
+        "pdfPages": 1,
+        "pdfPath": "w23-canonical-a22-f06.pdf",
+        "pdfSHA256": "8fb0ecc463f81ec7049a597e998ff297a0fb1cc5b2e9e37d93f04c5b229b20d1",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\overlinesegment{x}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w23-canonical-a22-f06.pdf"
+    },
+    {
+      "caseID": "w23-canonical-a22-f07",
+      "displayMode": true,
+      "labV5Adoption": "notAdmitted",
+      "priorW24": {
+        "message": "Layout did not complete: Notation outside bounded OpenType O1",
+        "stage": "layout",
+        "status": "failed"
+      },
+      "quality": "notRun",
+      "source": "\\begin{split}a&=b\\\\[1pt]a&=b\\end{split}",
+      "v5": {
+        "caseID": "w23-canonical-a22-f07",
+        "diagnostics": [],
+        "displayMode": true,
+        "drawStatus": "returned",
+        "layoutStatus": "laidOut",
+        "newProfile": "OpenTypeMath.W25.v5",
+        "oldW24": {
+          "message": "Layout did not complete: Notation outside bounded OpenType O1",
+          "stage": "layout",
+          "status": "failed"
+        },
+        "pdfBytes": 132445,
+        "pdfPages": 1,
+        "pdfPath": "w23-canonical-a22-f07.pdf",
+        "pdfSHA256": "7ceae4ad855e78d2b197ecd9979c98325bee0ef6de99b473ece92d05d369ffdc",
+        "preparationStatus": "prepared",
+        "projectionStatus": "projected",
+        "source": "\\begin{split}a&=b\\\\[1pt]a&=b\\end{split}",
+        "sourceStatus": "compiled"
+      },
+      "v5PDFArchive": ".local-archive/S2/zero-audit-window280/Checks/e26-zero-audit-profiles01/artifacts/w23-canonical-a22-f07.pdf"
+    }
+  ],
+  "scope": "Same exact 96 inputs and math modes, current W25V5 direct production components versus earlier W24 headless observations. V5 is not an admitted Lab/headless selection. PDF drawing is not visual or semantic equivalence.",
+  "source": "02621c98d7c6195c5f8bf865825d0ff811c88da8",
+  "total": 96,
+  "v5pdfReopenedWithPages": 82
+}
