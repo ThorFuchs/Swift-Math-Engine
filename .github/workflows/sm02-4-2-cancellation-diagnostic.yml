@@ -8,11 +8,12 @@ permissions:
 jobs:
   macos:
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Run original tests and timing witness
         shell: bash
         run: |
@@ -25,12 +26,21 @@ jobs:
             git rev-parse HEAD^{tree}; uname -srm; sw_vers; xcodebuild -version; swift --version; xcrun --show-sdk-version
           } > "$out/environment.log" 2>&1
           git status --porcelain --untracked-files=all > "$out/source-before.log"
-          git diff --name-only 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c HEAD -- Sources Package.swift Package.resolved Tests ':(exclude)Tests/RhoeMathHeadlessTests/SM0242CancellationDiagnostic.swift' > "$out/source-bridge.log"
+          git diff --name-only 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c HEAD -- Sources Package.swift Package.resolved Tests ':(exclude)Tests/RhoeMathHeadlessTests/SM0242CancellationDiagnostic.swift' ':(exclude)Tests/RhoeMathHeadlessTests/HeadlessEngineTests.swift' > "$out/source-bridge.log"
+          bridge=$?
+          git diff --no-ext-diff 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c HEAD -- Tests/RhoeMathHeadlessTests/HeadlessEngineTests.swift > "$out/original-test-instrumentation.patch"
           git rev-parse 1b6c7df703c16f336a85b1eb2d2d15c32c5c5a2c^{tree} > "$out/source-candidate-tree.log"
-          test ! -s "$out/source-bridge.log" || exit 1
+          if [ "$bridge" -ne 0 ] || [ -s "$out/source-bridge.log" ]; then exit 1; fi
           swift test --jobs 2 --filter RhoeMathHeadlessTests --xunit-output "$out/results.xml" > "$out/test.log" 2>&1
           result=$?
           printf '%s\n' "$result" > "$out/test.exit"
+          status="$result"
+          for attempt in 1 2 3 4 5; do
+            swift test --skip-build --disable-xctest --jobs 2 --filter RhoeMathHeadlessTests --xunit-output "$out/repeat-$attempt.xml" > "$out/repeat-$attempt.log" 2>&1
+            code=$?
+            printf '%s\n' "$code" > "$out/repeat-$attempt.exit"
+            if [ "$code" -ne 0 ]; then status=1; fi
+          done
           git status --porcelain --untracked-files=all > "$out/source-after.log"
           python3 - "$out" <<'PYHASH'
           import hashlib, pathlib, sys
@@ -38,7 +48,7 @@ jobs:
           files = sorted(p for p in root.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
           (root / 'SHA256SUMS').write_text(''.join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for p in files))
           PYHASH
-          exit "$result"
+          exit "$status"
       - name: Preserve diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

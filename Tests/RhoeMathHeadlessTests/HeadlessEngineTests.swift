@@ -293,9 +293,14 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
         let (ready, signal) = AsyncStream<Void>.makeStream()
         let release = DispatchSemaphore(value: 0)
         let fault = DrawingFault()
+        let trace = SM0242CancellationTrace()
         let hooks = HeadlessTestHooks(beforePublication: {
+            trace.mark("hook-enter")
             signal.yield(())
-            _ = release.wait(timeout: .now() + 15)
+            trace.mark("after-yield")
+            let result = release.wait(timeout: .now() + 15)
+            trace.mark(result == .timedOut ? "wait-timeout" : "wait-released")
+            trace.timedOut.withLock { $0 = (result == .timedOut) }
         }, ownerClosed: { fault.recordClose($0) })
         let engine = HeadlessEngine(testHooks: hooks)
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -308,9 +313,15 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
         let task = Task.detached { try engine.write(.init(source: "x", output: output), to: destination) }
         var iterator = ready.makeAsyncIterator()
         _ = await iterator.next()
-        task.cancel(); release.signal(); signal.finish()
+        trace.mark("parent-resumed")
+        task.cancel(); trace.mark("cancel-returned"); release.signal(); signal.finish()
         do { _ = try await task.value; Issue.record("Cancelled request succeeded") }
         catch let failure as HeadlessFailure { #expect(failure.stage == .cancelled) }
+        trace.mark("task-finished")
+        let traceRecord: [String: Any] = ["format": mathML ? "mathml" : "pdf", "eventsNanoseconds": trace.events.withLock { $0 }, "timedOut": trace.timedOut.withLock { $0 }.map { String($0) } ?? "missing"]
+        if let traceBytes = try? JSONSerialization.data(withJSONObject: traceRecord, options: [.sortedKeys]) {
+            print("SM0242_ORIGINAL_CANCELLATION_TRACE " + String(decoding: traceBytes, as: UTF8.self))
+        }
         #expect(try Data(contentsOf: destination) == original)
         #expect(fault.observation.1 == (mathML ? [] : [true]))
         // The synchronization hook is one-shot in this test; recovery uses the same unmodified configuration.

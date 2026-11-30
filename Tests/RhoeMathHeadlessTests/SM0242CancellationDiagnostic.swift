@@ -5,7 +5,7 @@ import Synchronization
 import Testing
 @testable import RhoeMathHeadless
 
-private final class SM0242CancellationTrace: Sendable {
+final class SM0242CancellationTrace: Sendable {
     let events = Mutex<[String: UInt64]>([:])
     let timedOut = Mutex<Bool?>(nil)
     let closed = Mutex<[Bool]>([])
