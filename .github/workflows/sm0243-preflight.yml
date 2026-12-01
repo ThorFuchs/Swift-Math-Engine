@@ -1,0 +1,32 @@
+name: SM02.4.3 SwiftUI hosted preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run focused SwiftUI preflight
+        shell: bash
+        run: bash Scripts/SM02.4.3/preflight.sh
+      - name: Package preflight evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/sm0243-preflight-upload"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/sm0243-preflight-upload/evidence.tar.gz" sm0243-preflight
+          cd "$RUNNER_TEMP/sm0243-preflight-upload"
+          shasum -a 256 evidence.tar.gz > SHA256SUMS
+      - name: Preserve preflight evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm0243-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm0243-preflight-upload
+          if-no-files-found: error
+          retention-days: 90

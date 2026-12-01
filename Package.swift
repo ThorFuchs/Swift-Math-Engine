@@ -126,7 +126,8 @@ package.products += [
     .library(name: "RhoeMathQuartz", targets: ["RhoeMathQuartz"]),
     .library(name: "SwiftMathQuartz", targets: ["RhoeMathQuartz"]),
     .library(name: "RhoeMathHeadless", targets: ["RhoeMathHeadless"]),
-    .library(name: "SwiftMathNative", targets: ["RhoeMathHeadless"])
+    .library(name: "SwiftMathNative", targets: ["RhoeMathHeadless"]),
+    .library(name: "SwiftMathSwiftUI", targets: ["RhoeMathSwiftUI"])
 ]
 package.targets += [
     .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
@@ -138,6 +139,8 @@ package.targets += [
     .target(name: "RhoeMathHeadless", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathQuartz", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts"]),
     .testTarget(name: "RhoeMathQuartzTests", dependencies: ["RhoeMathQuartz", "RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
     .testTarget(name: "RhoeMathHeadlessTests", dependencies: ["RhoeMathHeadless", "RhoeMathModel", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathQuartz"]),
-    .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"])
+    .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"]),
+    .target(name: "RhoeMathSwiftUI", dependencies: ["RhoeMathModel", "RhoeMathQuartz"]),
+    .testTarget(name: "RhoeMathSwiftUITests", dependencies: ["RhoeMathModel", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures", "RhoeMathQuartz", "RhoeMathSwiftUI"])
 ]
 #endif

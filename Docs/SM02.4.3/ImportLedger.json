@@ -1,0 +1,52 @@
+{
+  "schema": "SM02.4.3.import-ledger.v1",
+  "donorCommit": "591a1745c4243d28b460c33d2fa47d94f05fbd51",
+  "donorTree": "b3dfe605a0668d522fbda513040958b39028c9ce",
+  "files": [
+    {
+      "path": "Sources/RhoeMathSwiftUI/MathDisplayListView.swift",
+      "mode": "100644",
+      "donorBlob": "8acd12d19b1e782125a3fb72622354d9675fcaec",
+      "sha256": "88d6db64a4dcbb5c6a71be0f83889e773dc8aa22e270a5d2dd7ecf3ec4c1df4b",
+      "bytes": 1919,
+      "role": "production",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "Sources/RhoeMathSwiftUI/MathFormulaView.swift",
+      "mode": "100644",
+      "donorBlob": "a5f37a96aed28623ef273417be0b4d5caebee033",
+      "sha256": "70100a1a0b6f7aa6ca960c4209b278ee74053af7266aa04ccf38003499b150fb",
+      "bytes": 2727,
+      "role": "production",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "Tests/RhoeMathSwiftUITests/FixedInputHostExample.swift",
+      "mode": "100644",
+      "donorBlob": "b0119e198d45404d41db58399abc1d6462aadb5c",
+      "sha256": "9e9bcd2e4e797956286f47133408ed518f259d79b076a92c190b03b301f785ab",
+      "bytes": 822,
+      "role": "support",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "Tests/RhoeMathSwiftUITests/HostIntegrationExamples.swift",
+      "mode": "100644",
+      "donorBlob": "83a58f00a34604edf7a12ba0c86f73a4e8fd749f",
+      "sha256": "4733d24507622b47ae91e4a903b2f60cd49345bc29bd2620e7573e7c23c538a9",
+      "bytes": 1133,
+      "role": "support",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "Tests/RhoeMathSwiftUITests/SwiftUISurfaceTests.swift",
+      "mode": "100644",
+      "donorBlob": "e60d977e7c053d81ef3e1a7f6915d40eacb71363",
+      "sha256": "6c461d5565827eca96d365f47319becce3827d8971043999afa817e340bef027",
+      "bytes": 11997,
+      "role": "test",
+      "transformation": "byte-identical"
+    }
+  ]
+}
