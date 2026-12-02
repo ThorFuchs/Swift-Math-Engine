@@ -166,7 +166,7 @@ NATIVECLIENT
    if [ "$(cat "$out/worker-release-build.exit")" = 0 ]; then
      stage worker-release python3 Scripts/SM02.2/worker_matrix.py --configuration release --output "$out/workers/release"
      stage worker-compare python3 Scripts/SM02.2/compare_workers.py "$out/workers"
-     source Scripts/SM02.4.2/mac-qualification.inc
+     source Scripts/SM02.4.3-R1/mac-render-qualification.inc
    fi
  fi
  client="${RUNNER_TEMP}/sm02-2-client"
