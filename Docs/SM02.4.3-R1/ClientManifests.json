@@ -1,0 +1,35 @@
+{
+  "base": "71ed2387d0fa472fd869747a3f72d4fd60261fe6",
+  "clients": {
+    "client": {
+      "delimiter": "CLIENT",
+      "source": "Scripts/SM02.4.3/qualify.sh",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name: \"StructuralConsumer\", platforms: [.macOS(\"27.0\")], dependencies: [\n .package(url: \"https://github.com/ThorFuchs/Swift-Math-Engine.git\", revision: \"${GITHUB_SHA}\")\n], targets: [.executableTarget(name: \"StructuralConsumer\", dependencies: [\n .product(name: \"SwiftMathStructural\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathModel\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathCatalog\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathMathML\", package: \"Swift-Math-Engine\")\n])])"
+    },
+    "fixture-client": {
+      "delimiter": "FIXTURECLIENT",
+      "source": "Scripts/SM02.4.3/qualify.sh",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name: \"FixtureConsumer\", platforms: [.macOS(\"27.0\")], dependencies: [\n .package(url: \"https://github.com/ThorFuchs/Swift-Math-Engine.git\", revision: \"${GITHUB_SHA}\")\n], targets: [.executableTarget(name: \"FixtureConsumer\", dependencies: [\n .product(name: \"RhoeMathFixtureKit\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathLayout\", package: \"Swift-Math-Engine\")\n])])"
+    },
+    "font-client": {
+      "delimiter": "FONTCLIENT",
+      "source": "Scripts/SM02.4.3/qualify.sh",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name: \"FontConsumer\", platforms: [.macOS(\"27.0\")], dependencies: [\n .package(url: \"https://github.com/ThorFuchs/Swift-Math-Engine.git\", revision: \"${GITHUB_SHA}\")\n], targets: [.executableTarget(name: \"FontConsumer\", dependencies: [\n .product(name: \"RhoeMathModel\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathFontData\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathKaTeXResources\", package: \"Swift-Math-Engine\"),\n .product(name: \"RhoeMathOpenTypeResources\", package: \"Swift-Math-Engine\")\n])])"
+    },
+    "native-client": {
+      "delimiter": "NATIVECLIENT",
+      "source": "Scripts/SM02.4.3/qualify.sh",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name:\"SM0241NativeClient\", platforms:[.macOS(\"27.0\")],dependencies:[.package(url:\"https://github.com/ThorFuchs/Swift-Math-Engine.git\",revision:\"$GITHUB_SHA\")],targets:[\n .executableTarget(name:\"LiveWitness\",dependencies:[\n  .product(name:\"RhoeMath\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathModel\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathCatalog\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathTeX\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathNotation\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathFontData\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathAppleFonts\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathNativeContracts\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathOpenTypeResources\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathLayout\",package:\"Swift-Math-Engine\")\n ])\n],swiftLanguageModes:[.v6])"
+    },
+    "render-client": {
+      "delimiter": "NATIVECLIENT42",
+      "source": "Scripts/SM02.4.2/mac-qualification.inc",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name:\"SM0242NativeClient\", platforms:[.macOS(\"27.0\")],dependencies:[.package(url:\"https://github.com/ThorFuchs/Swift-Math-Engine.git\",revision:\"$GITHUB_SHA\")],targets:[\n .executableTarget(name:\"RenderWitness\",dependencies:[\n  .product(name:\"SwiftMathNative\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathModel\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathQuartz\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathCatalog\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathAppleFonts\",package:\"Swift-Math-Engine\"), .product(name:\"RhoeMathOpenTypeResources\",package:\"Swift-Math-Engine\"),\n  .product(name:\"RhoeMathNativeContracts\",package:\"Swift-Math-Engine\")\n ])\n],swiftLanguageModes:[.v6])"
+    },
+    "swiftui-client": {
+      "delimiter": "UICLIENT",
+      "source": "Scripts/SM02.4.3/mac-qualification.inc",
+      "template": "// swift-tools-version: 6.4\nimport PackageDescription\nlet package = Package(name:\"SM0243ExternalClient\", platforms:[.macOS(\"27.0\")], dependencies:[\n .package(url:\"https://github.com/ThorFuchs/Swift-Math-Engine.git\",revision:\"$GITHUB_SHA\")\n], targets:[.executableTarget(name:\"SwiftUIWitness\",dependencies:[\n .product(name:\"SwiftMathSwiftUI\",package:\"Swift-Math-Engine\"),\n .product(name:\"SwiftMathNative\",package:\"Swift-Math-Engine\"),\n .product(name:\"RhoeMathModel\",package:\"Swift-Math-Engine\")\n])], swiftLanguageModes:[.v6])"
+    }
+  }
+}

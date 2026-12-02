@@ -1,7 +1,7 @@
 name: SM02.4.3 SwiftUI conservation macOS
 on:
   push:
-    branches: [codex/sm0243-swiftui]
+    branches: [codex/sm0243-swiftui, codex/sm0243-r1-resolution]
   workflow_dispatch:
 permissions:
   contents: read
