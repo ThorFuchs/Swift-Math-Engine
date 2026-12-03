@@ -26,6 +26,7 @@ source Scripts/SM02.4.3-R1/client-admission.inc
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all
 stage pin-tests python3 -B Scripts/SM02.4.3-R1/test_pins.py
+stage entrypoints python3 -B Scripts/SM02.4.3-R1/check_entrypoints.py
 stage manifest-tests python3 -B Scripts/SM02.4.3-R1/test_manifests.py
 stage imports python3 Scripts/SM02.2/verify_imports.py
 stage transformations python3 Scripts/SM02.2/verify_transformations.py
