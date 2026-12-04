@@ -1,0 +1,31 @@
+name: SM02.4.3 concurrent-owner repetitions
+on:
+  push:
+    branches: [codex/sm0243-r1-resolution]
+permissions:
+  contents: read
+jobs:
+  concurrent-owner:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run three bounded original-test repetitions
+        run: python3 -B Scripts/SM02.4.3-R1/concurrent_repetitions.py
+      - name: Package evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/sm0243-owner-upload"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/sm0243-owner-upload/evidence.tar.gz" sm0243-r1-concurrent
+          cd "$RUNNER_TEMP/sm0243-owner-upload"
+          shasum -a 256 evidence.tar.gz > SHA256SUMS
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sm0243-owner-repetitions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sm0243-owner-upload
+          if-no-files-found: error
+          retention-days: 90

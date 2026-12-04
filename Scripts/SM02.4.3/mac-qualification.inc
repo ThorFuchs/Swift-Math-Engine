@@ -24,21 +24,30 @@ let package = Package(name:"SM0243ExternalClient", platforms:[.macOS("27.0")], d
  .product(name:"RhoeMathModel",package:"Swift-Math-Engine")
 ])], swiftLanguageModes:[.v6])
 UICLIENT
+stage swiftui-client-constraint python3 "$workspace/Scripts/SM02.4.3-R1/constrain.py" "$uiclient/Package.swift"
 cp Docs/SM02.4.3/DonorWitness/main.swift.txt "$uiclient/Sources/SwiftUIWitness/main.swift"
 cp "$uiclient/Package.swift" "$out/swiftui-client-Package.swift"
 cp "$uiclient/Sources/SwiftUIWitness/main.swift" "$out/swiftui-client-main.swift"
 cd "$uiclient" || exit 1
-stage swiftui-client-build swift build --verbose --jobs 2 --scratch-path "$uiclientbuild"
-if [ -f Package.resolved ]; then cp Package.resolved "$out/swiftui-client-Package.resolved"; fi
-stage swiftui-client-graph swift package --scratch-path "$uiclientbuild" show-dependencies --format json
-stage swiftui-client-checkout git -C "$uiclientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
-uibinary="$uiclientbuild/$(swift build --scratch-path "$uiclientbuild" --show-bin-path | sed "s|^$uiclientbuild/||")/SwiftUIWitness"
-stage swiftui-client-linkage otool -L "$uibinary"
+if client_prepare swiftui-client "$uiclientbuild" && \
+   client_stage swiftui-client-build swift build --verbose --jobs 2 --scratch-path "$uiclientbuild" --force-resolved-versions && \
+   client_guard swiftui-client "$uiclientbuild" after-build && \
+   client_stage swiftui-client-graph swift package --scratch-path "$uiclientbuild" --force-resolved-versions show-dependencies --format json && \
+   client_guard swiftui-client "$uiclientbuild" after-graph && \
+   client_stage swiftui-client-checkout git -C "$uiclientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD; then
+ uibinary="$uiclientbuild/$(swift build --scratch-path "$uiclientbuild" --force-resolved-versions --show-bin-path | sed "s|^$uiclientbuild/||")/SwiftUIWitness"
+ client_stage swiftui-client-linkage otool -L "$uibinary" || status=1
+ cd "$workspace" || exit 1
+ if client_stage swiftui-donor "$uioraclebuild/debug/SwiftUIWitness" "$out/swiftui-donor" && \
+    client_stage swiftui-client "$uibinary" "$out/swiftui-client" && \
+    client_guard swiftui-client "$uiclientbuild" after-execution; then
+   cp "$client_root/Package.resolved" "$out/swiftui-client-Package.resolved"
+   stage swiftui-reader-build swiftc Scripts/SM02.4.3/ArtifactReader.swift -o "$RUNNER_TEMP/sm0243-artifact-reader"
+   stage swiftui-reader-donor "$RUNNER_TEMP/sm0243-artifact-reader" "$out/swiftui-donor"
+   stage swiftui-reader-client "$RUNNER_TEMP/sm0243-artifact-reader" "$out/swiftui-client"
+   stage swiftui-compare python3 Scripts/SM02.4.3/compare_ui.py "$out/swiftui-donor" "$out/swiftui-client" "$out/swiftui-comparison.json"
+   stage swiftui-client-verify python3 Scripts/SM02.4.3/verify_client.py "$out" "$GITHUB_SHA"
+   client_guard swiftui-client "$uiclientbuild" final || status=1
+ fi
+else status=1; fi
 cd "$workspace" || exit 1
-stage swiftui-donor "$uioraclebuild/debug/SwiftUIWitness" "$out/swiftui-donor"
-stage swiftui-client "$uibinary" "$out/swiftui-client"
-stage swiftui-reader-build swiftc Scripts/SM02.4.3/ArtifactReader.swift -o "$RUNNER_TEMP/sm0243-artifact-reader"
-stage swiftui-reader-donor "$RUNNER_TEMP/sm0243-artifact-reader" "$out/swiftui-donor"
-stage swiftui-reader-client "$RUNNER_TEMP/sm0243-artifact-reader" "$out/swiftui-client"
-stage swiftui-compare python3 Scripts/SM02.4.3/compare_ui.py "$out/swiftui-donor" "$out/swiftui-client" "$out/swiftui-comparison.json"
-stage swiftui-client-verify python3 Scripts/SM02.4.3/verify_client.py "$out" "$GITHUB_SHA"

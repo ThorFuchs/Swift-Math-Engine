@@ -7,7 +7,7 @@ assert linux.resolve()!=mac.resolve() and re.fullmatch('[0-9a-f]{40}',commit) an
 repo=pathlib.Path(__file__).resolve().parents[2]
 worker='RhoeMathTeXTests.MacroPilotWorkerTests/testCrashIsolatedMacroPilotWorker'
 required={'source-before','imports','transformations','xml-diagnostic','restore','graph','dump','target-closure','build','discover','test','membership','client-build','client-graph','client-checkout','client-run','client-linkage','client-verify','source-after','stream-controls','font-imports','font-tests','font-targets','font-observation','font-client-build','font-client-graph','font-client-checkout','font-client-source','font-client-run','font-client-linkage','font-client-verify','layout-imports','layout-targets','reader-coverage','caller-mutation','caller-mutation-during','caller-source-after','fixture-client-build','fixture-client-graph','fixture-client-checkout','fixture-client-run','fixture-client-linkage','fixture-client-verify','native-imports','native-targets','native-tests','render-imports','render-targets'}
-required |= {'swiftui-imports','swiftui-targets'}
+required |= {'swiftui-imports','swiftui-targets','pin-tests','manifest-tests','entrypoints'}
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def verify(root,platform):
  index=root/'SHA256SUMS'; hashes={}
@@ -111,6 +111,7 @@ with tempfile.TemporaryDirectory(prefix='sm0242-audits-') as directory:
  assert fresh.read_bytes()==(mac/'supervised-audits.json').read_bytes()
 for root,platform in [(linux,'linux'),(mac,'macos')]:
  subprocess.run([sys.executable,str(repo/'Scripts/SM02.4.3/verify_targets.py'),str(root/'dump.log'),platform],check=True,stdout=subprocess.DEVNULL)
+ subprocess.run([sys.executable,str(repo/'Scripts/SM02.4.3-R1/verify_resolution.py'),str(root),platform,commit],check=True,stdout=subprocess.DEVNULL)
 with tempfile.TemporaryDirectory(prefix='sm0243-original-') as directory:
  scratch=pathlib.Path(directory);shutil.copyfile(mac/'swiftui-original.log',scratch/'swiftui-original.log');shutil.copytree(mac/'swiftui-original',scratch/'swiftui-original')
  subprocess.run([sys.executable,str(repo/'Scripts/SM02.4.3/verify_original_tests.py'),str(scratch)],check=True,stdout=subprocess.DEVNULL)

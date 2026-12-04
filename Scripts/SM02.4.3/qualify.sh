@@ -14,6 +14,7 @@ stage() {
   printf 'SM02_STAGE %s exit=%s\n' "$name" "$result"
   if [ "$result" -ne 0 ]; then status=1; fi
 }
+source Scripts/SM02.4.3-R1/client-admission.inc
 {
  printf 'commit=%s\ntree=%s\ngithub_sha=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" "${GITHUB_SHA:-unknown}"
  printf 'run_id=%s\nrun_attempt=%s\nrunner_os=%s\nrunner_arch=%s\nimage_os=%s\nimage_version=%s\n' "${GITHUB_RUN_ID:-unknown}" "${GITHUB_RUN_ATTEMPT:-unknown}" "${RUNNER_OS:-unknown}" "${RUNNER_ARCH:-unknown}" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
@@ -24,6 +25,9 @@ stage() {
 } > "$out/environment.log" 2>&1
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all
+stage pin-tests python3 -B Scripts/SM02.4.3-R1/test_pins.py
+stage entrypoints python3 -B Scripts/SM02.4.3-R1/check_entrypoints.py
+stage manifest-tests python3 -B Scripts/SM02.4.3-R1/test_manifests.py
 stage imports python3 Scripts/SM02.2/verify_imports.py
 stage transformations python3 Scripts/SM02.2/verify_transformations.py
 stage font-imports python3 Scripts/SM02.3.1/transform.py
@@ -134,27 +138,36 @@ let package = Package(name:"SM0241NativeClient", platforms:[.macOS("27.0")],depe
  ])
 ],swiftLanguageModes:[.v6])
 NATIVECLIENT
+ stage native-client-constraint python3 "$workspace/Scripts/SM02.4.3-R1/constrain.py" "$nativeclient/Package.swift"
    cp Docs/SM02.4.1/DonorWitness/main.swift.txt "$nativeclient/Sources/LiveWitness/main.swift"
    cp "$nativeclient/Package.swift" "$out/native-client-Package.swift"
    cd "$nativeclient" || exit 1
-   stage native-client-build swift build --verbose --jobs 2 --scratch-path "$nativebuild"
-   if [ -f Package.resolved ]; then cp Package.resolved "$out/native-client-Package.resolved"; fi
-   stage native-client-graph swift package --scratch-path "$nativebuild" show-dependencies --format json
-   stage native-client-checkout git -C "$nativebuild/checkouts/Swift-Math-Engine" rev-parse HEAD
-   nativebinary="$nativebuild/$(swift build --scratch-path "$nativebuild" --show-bin-path | sed "s|^$nativebuild/||")/LiveWitness"
-   stage native-client-linkage otool -L "$nativebinary"
+   if client_prepare native-client "$nativebuild" && \
+      client_stage native-client-build swift build --verbose --jobs 2 --scratch-path "$nativebuild" --force-resolved-versions && \
+      client_guard native-client "$nativebuild" after-build && \
+      client_stage native-client-graph swift package --scratch-path "$nativebuild" --force-resolved-versions show-dependencies --format json && \
+      client_guard native-client "$nativebuild" after-graph && \
+      client_stage native-client-checkout git -C "$nativebuild/checkouts/Swift-Math-Engine" rev-parse HEAD; then
+     nativebinary="$nativebuild/$(swift build --scratch-path "$nativebuild" --force-resolved-versions --show-bin-path | sed "s|^$nativebuild/||")/LiveWitness"
+     client_stage native-client-linkage otool -L "$nativebinary" || status=1
+     cd "$workspace" || exit 1
+     if client_stage native-donor-live "$oraclebuild/debug/LiveWitness" && \
+        client_stage native-destination-live "$nativebinary" && \
+        client_guard native-client "$nativebuild" after-execution; then
+       cp "$client_root/Package.resolved" "$out/native-client-Package.resolved"
+       stage native-live-compare python3 Scripts/SM02.4.1/compare_live.py "$out/native-donor-live.log" "$out/native-destination-live.log" "$out/native-live-comparison.json"
+       stage native-client-verify python3 Scripts/SM02.4.1/verify_native_client.py "$out" "$GITHUB_SHA"
+       client_guard native-client "$nativebuild" final || status=1
+     fi
+   else status=1; fi
    cd "$workspace" || exit 1
-   stage native-donor-live "$oraclebuild/debug/LiveWitness"
-   stage native-destination-live "$nativebinary"
-   stage native-live-compare python3 Scripts/SM02.4.1/compare_live.py "$out/native-donor-live.log" "$out/native-destination-live.log" "$out/native-live-comparison.json"
-   stage native-client-verify python3 Scripts/SM02.4.1/verify_native_client.py "$out" "$GITHUB_SHA"
    stage donor-comparison bash Scripts/SM02.2/run_oracle.sh "$out"
    stage worker-debug python3 Scripts/SM02.2/worker_matrix.py --configuration debug --output "$out/workers/debug"
    stage worker-release-build swift build --configuration release --build-tests --jobs 2 -Xswiftc -enable-testing
    if [ "$(cat "$out/worker-release-build.exit")" = 0 ]; then
      stage worker-release python3 Scripts/SM02.2/worker_matrix.py --configuration release --output "$out/workers/release"
      stage worker-compare python3 Scripts/SM02.2/compare_workers.py "$out/workers"
-     source Scripts/SM02.4.2/mac-qualification.inc
+     source Scripts/SM02.4.3-R1/mac-render-qualification.inc
    fi
  fi
  client="${RUNNER_TEMP}/sm02-2-client"
@@ -172,19 +185,27 @@ let package = Package(name: "StructuralConsumer", platforms: [.macOS("27.0")], d
  .product(name: "RhoeMathMathML", package: "Swift-Math-Engine")
 ])])
 CLIENT
+ stage client-constraint python3 "$workspace/Scripts/SM02.4.3-R1/constrain.py" "$client/Package.swift"
  cp "$workspace/Scripts/SM02.2/StructuralClient/main.swift" "$client/Sources/StructuralConsumer/main.swift"
  cp "$client/Package.swift" "$out/client-Package.swift"
  cp "$client/Sources/StructuralConsumer/main.swift" "$out/client-main.swift"
  cd "$client" || exit 1
- stage client-build swift build --verbose --jobs 2 --scratch-path "$clientbuild"
- if [ -f Package.resolved ]; then cp Package.resolved "$out/client-Package.resolved"; fi
- stage client-graph swift package --scratch-path "$clientbuild" show-dependencies --format json
- stage client-checkout git -C "$clientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
- stage client-run swift run --jobs 2 --scratch-path "$clientbuild" --force-resolved-versions StructuralConsumer
- binary="$clientbuild/$(swift build --scratch-path "$clientbuild" --show-bin-path | sed "s|^$clientbuild/||")/StructuralConsumer"
- if [ "$RUNNER_OS" = macOS ]; then stage client-linkage otool -L "$binary"; else stage client-linkage ldd "$binary"; fi
+ if client_prepare client "$clientbuild" && \
+    client_stage client-build swift build --verbose --jobs 2 --scratch-path "$clientbuild" --force-resolved-versions && \
+    client_guard client "$clientbuild" after-build && \
+    client_stage client-graph swift package --scratch-path "$clientbuild" --force-resolved-versions show-dependencies --format json && \
+    client_guard client "$clientbuild" after-graph && \
+    client_stage client-checkout git -C "$clientbuild/checkouts/Swift-Math-Engine" rev-parse HEAD && \
+    client_stage client-run swift run --jobs 2 --scratch-path "$clientbuild" --force-resolved-versions StructuralConsumer && \
+    client_guard client "$clientbuild" after-execution; then
+   cp "$client_root/Package.resolved" "$out/client-Package.resolved"
+   binary="$clientbuild/$(swift build --scratch-path "$clientbuild" --force-resolved-versions --show-bin-path | sed "s|^$clientbuild/||")/StructuralConsumer"
+   if [ "$RUNNER_OS" = macOS ]; then stage client-linkage otool -L "$binary"; else stage client-linkage ldd "$binary"; fi
+   cd "$workspace" || exit 1
+   stage client-verify python3 Scripts/SM02.2/verify_client.py "$out" "$GITHUB_SHA"
+   client_guard client "$clientbuild" final || status=1
+ else status=1; fi
  cd "$workspace" || exit 1
- stage client-verify python3 Scripts/SM02.2/verify_client.py "$out" "$GITHUB_SHA"
  fontclient="${RUNNER_TEMP}/sm0231-font-client"
  fontbuild="${RUNNER_TEMP}/sm0231-font-build"
  mkdir -p "$fontclient/Sources/FontConsumer"
@@ -200,21 +221,30 @@ let package = Package(name: "FontConsumer", platforms: [.macOS("27.0")], depende
  .product(name: "RhoeMathOpenTypeResources", package: "Swift-Math-Engine")
 ])])
 FONTCLIENT
+ stage font-client-constraint python3 "$workspace/Scripts/SM02.4.3-R1/constrain.py" "$fontclient/Package.swift"
  cp "$workspace/Scripts/SM02.3.1/FontConsumer/main.swift" "$fontclient/Sources/FontConsumer/main.swift"
  cp "$fontclient/Package.swift" "$out/font-client-Package.swift"
  cp "$fontclient/Sources/FontConsumer/main.swift" "$out/font-client-main.swift"
  cd "$fontclient" || exit 1
- stage font-client-build swift build --verbose --jobs 2 --scratch-path "$fontbuild"
- if [ -f Package.resolved ]; then cp Package.resolved "$out/font-client-Package.resolved"; fi
- stage font-client-graph swift package --scratch-path "$fontbuild" show-dependencies --format json
- stage font-client-checkout git -C "$fontbuild/checkouts/Swift-Math-Engine" rev-parse HEAD
- fontsource="$fontbuild/checkouts/Swift-Math-Engine/Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf"
- stage font-client-source python3 "$workspace/Scripts/SM02.3.1/verify_katex_file.py" "$fontsource"
- stage font-client-run env SM0231_KATEX_SOURCE="$fontsource" swift run --jobs 2 --scratch-path "$fontbuild" --force-resolved-versions FontConsumer
- fontbinary="$fontbuild/$(swift build --scratch-path "$fontbuild" --show-bin-path | sed "s|^$fontbuild/||")/FontConsumer"
- if [ "$RUNNER_OS" = macOS ]; then stage font-client-linkage otool -L "$fontbinary"; else stage font-client-linkage ldd "$fontbinary"; fi
+ if client_prepare font-client "$fontbuild" && \
+    client_stage font-client-build swift build --verbose --jobs 2 --scratch-path "$fontbuild" --force-resolved-versions && \
+    client_guard font-client "$fontbuild" after-build && \
+    client_stage font-client-graph swift package --scratch-path "$fontbuild" --force-resolved-versions show-dependencies --format json && \
+    client_guard font-client "$fontbuild" after-graph && \
+    client_stage font-client-checkout git -C "$fontbuild/checkouts/Swift-Math-Engine" rev-parse HEAD; then
+   fontsource="$fontbuild/checkouts/Swift-Math-Engine/Sources/RhoeMathKaTeXResources/Resources/Fonts/KaTeX_Main-Regular.ttf"
+   if client_stage font-client-source python3 "$workspace/Scripts/SM02.3.1/verify_katex_file.py" "$fontsource" && \
+      client_stage font-client-run env SM0231_KATEX_SOURCE="$fontsource" swift run --jobs 2 --scratch-path "$fontbuild" --force-resolved-versions FontConsumer && \
+      client_guard font-client "$fontbuild" after-execution; then
+     cp "$client_root/Package.resolved" "$out/font-client-Package.resolved"
+     fontbinary="$fontbuild/$(swift build --scratch-path "$fontbuild" --force-resolved-versions --show-bin-path | sed "s|^$fontbuild/||")/FontConsumer"
+     if [ "$RUNNER_OS" = macOS ]; then stage font-client-linkage otool -L "$fontbinary"; else stage font-client-linkage ldd "$fontbinary"; fi
+     cd "$workspace" || exit 1
+     stage font-client-verify python3 Scripts/SM02.3.1/verify_font_client.py "$out" "$GITHUB_SHA"
+     client_guard font-client "$fontbuild" final || status=1
+   fi
+ else status=1; fi
  cd "$workspace" || exit 1
- stage font-client-verify python3 Scripts/SM02.3.1/verify_font_client.py "$out" "$GITHUB_SHA"
  fixtureclient="${RUNNER_TEMP}/sm0232-fixture-client"
  fixturebuild="${RUNNER_TEMP}/sm0232-fixture-build"
  mkdir -p "$fixtureclient/Sources/FixtureConsumer"
@@ -228,19 +258,27 @@ let package = Package(name: "FixtureConsumer", platforms: [.macOS("27.0")], depe
  .product(name: "RhoeMathLayout", package: "Swift-Math-Engine")
 ])])
 FIXTURECLIENT
+ stage fixture-client-constraint python3 "$workspace/Scripts/SM02.4.3-R1/constrain.py" "$fixtureclient/Package.swift"
  cp "$workspace/Scripts/SM02.3.2/FixtureConsumer/main.swift" "$fixtureclient/Sources/FixtureConsumer/main.swift"
  cp "$fixtureclient/Package.swift" "$out/fixture-client-Package.swift"
  cp "$fixtureclient/Sources/FixtureConsumer/main.swift" "$out/fixture-client-main.swift"
  cd "$fixtureclient" || exit 1
- stage fixture-client-build swift build --verbose --jobs 2 --scratch-path "$fixturebuild"
- if [ -f Package.resolved ]; then cp Package.resolved "$out/fixture-client-Package.resolved"; fi
- stage fixture-client-graph swift package --scratch-path "$fixturebuild" show-dependencies --format json
- stage fixture-client-checkout git -C "$fixturebuild/checkouts/Swift-Math-Engine" rev-parse HEAD
- stage fixture-client-run swift run --jobs 2 --scratch-path "$fixturebuild" --force-resolved-versions FixtureConsumer
- fixturebinary="$fixturebuild/$(swift build --scratch-path "$fixturebuild" --show-bin-path | sed "s|^$fixturebuild/||")/FixtureConsumer"
- if [ "$RUNNER_OS" = macOS ]; then stage fixture-client-linkage otool -L "$fixturebinary"; else stage fixture-client-linkage ldd "$fixturebinary"; fi
+ if client_prepare fixture-client "$fixturebuild" && \
+    client_stage fixture-client-build swift build --verbose --jobs 2 --scratch-path "$fixturebuild" --force-resolved-versions && \
+    client_guard fixture-client "$fixturebuild" after-build && \
+    client_stage fixture-client-graph swift package --scratch-path "$fixturebuild" --force-resolved-versions show-dependencies --format json && \
+    client_guard fixture-client "$fixturebuild" after-graph && \
+    client_stage fixture-client-checkout git -C "$fixturebuild/checkouts/Swift-Math-Engine" rev-parse HEAD && \
+    client_stage fixture-client-run swift run --jobs 2 --scratch-path "$fixturebuild" --force-resolved-versions FixtureConsumer && \
+    client_guard fixture-client "$fixturebuild" after-execution; then
+   cp "$client_root/Package.resolved" "$out/fixture-client-Package.resolved"
+   fixturebinary="$fixturebuild/$(swift build --scratch-path "$fixturebuild" --force-resolved-versions --show-bin-path | sed "s|^$fixturebuild/||")/FixtureConsumer"
+   if [ "$RUNNER_OS" = macOS ]; then stage fixture-client-linkage otool -L "$fixturebinary"; else stage fixture-client-linkage ldd "$fixturebinary"; fi
+   cd "$workspace" || exit 1
+   stage fixture-client-verify python3 Scripts/SM02.3.2/verify_fixture_client.py "$out" "$GITHUB_SHA"
+   client_guard fixture-client "$fixturebuild" final || status=1
+ else status=1; fi
  cd "$workspace" || exit 1
- stage fixture-client-verify python3 Scripts/SM02.3.2/verify_fixture_client.py "$out" "$GITHUB_SHA"
  if [ "$RUNNER_OS" = macOS ]; then source Scripts/SM02.4.3/mac-qualification.inc; fi
 fi
 cp Package.resolved "$out/Package.resolved.after"

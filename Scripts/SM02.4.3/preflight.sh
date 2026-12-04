@@ -13,12 +13,14 @@ stage() {
   printf 'SM02_STAGE %s exit=%s\n' "$name" "$result"
   if [ "$result" -ne 0 ]; then status=1; fi
 }
+source Scripts/SM02.4.3-R1/client-admission.inc
 {
   git rev-parse HEAD HEAD^{tree}; swift --version; sw_vers; xcodebuild -version; xcrun --show-sdk-version
   printf 'run=%s attempt=%s image=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "${ImageVersion:-unknown}"
 } > "$out/environment.log" 2>&1
 cp Package.resolved "$out/Package.resolved.before"
 stage source-before git status --porcelain --untracked-files=all
+stage entrypoints python3 -B Scripts/SM02.4.3-R1/check_entrypoints.py
 stage imports python3 Scripts/SM02.4.3/verify_imports.py --tracked
 stage dump swift package dump-package
 stage targets python3 Scripts/SM02.4.3/verify_targets.py "$out/dump.log" macos
