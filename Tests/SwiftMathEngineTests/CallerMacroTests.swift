@@ -123,6 +123,9 @@ extension CallerMacroTests {
         let opts = options([("caller", #"\def\half#1{\frac{#1}{2}}"#)])
         let expression = try engine.compile(#"\half{x}"#, options: opts)
         XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mfrac"))
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<mfrac"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
         XCTAssertTrue(try engine.pdf(expression).starts(with: Array("%PDF".utf8)))
         XCTAssertEqual(Array(try engine.png(expression).prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
         for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {

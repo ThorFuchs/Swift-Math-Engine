@@ -49,7 +49,7 @@ The official Swift 6.4.2 compiler and matching WASI SDK built the separate WASI 
 
 The SM07.1.1 baseline did not accept caller definitions; SM07.1.2 adds them through separately authenticated source documents as described below.
 
-The current public W24 selection explicitly refuses the tested Core export for both macro and plain compilation; the Core method exists but no successful public Core example is established here. Presentation export remains available.
+The SM07.1.1 public W24 selection refused the tested Core export for both macro and plain compilation. SM07.1.3 adds the separate bounded Core policy described below.
 
 The font provider is an application-supplied byte source, with no network or installation behavior. Today its OpenType inputs must match the pinned STIX identities; KaTeX replacement bytes are unsupported. Future arbitrary fonts require an explicit identity and validation/fallback contract through the existing resource provider, not an implicit system lookup. Existing bundled fonts, metrics and notices remain unchanged.
 
@@ -80,8 +80,26 @@ Caller names are byte-exact and duplicates within a set are rejected. Distinct s
 
 ## Core and WASI status
 
-For `x+1` with the public W24 selection, both `.source` and `.disabled` compilation followed by `mathMLCore` (the `.candidate2025` target) return `unsupported` and a `resourceMismatch` diagnostic: `Core target requires its exact released source selection`. Simple arithmetic is representable in Core, and the existing lower-level first-slice structural test successfully exports its separately selected source to Core; the public facade does not currently select that path. Presentation output is not relabeled as Core.
+Before SM07.1.3, `x+1` with either public W24 compiler selection followed by `mathMLCore` returned `unsupported` and `resourceMismatch`: `Core target requires its exact released source selection`. The historical `candidate2025` selection deliberately excludes W24, and the public W26 Presentation policy also admits only Presentation output. The lower-level first-slice Core route uses a different registry and source selection. SM07.1.3 introduces a separate explicit W24 Core policy; it retains the exact authenticated W24 compilation and registry rather than substituting or recompiling a first-slice document.
 
 The preceding WASI diagnosis remains unresolved. A minimal next diagnostic would use the same Swift 6.4.2 compiler, matching WASI SDK and WasmKit 0.3.1 to repeat the existing isolated plain and macro cases with symbolized stack traces, compare their runtime shutdown and notation-validation failures, and retain the exact executable and resource identities. This proposal is not evidence that the trap has been fixed or that WASI compilation is supported.
 
 On the local macOS development host, the SM07.1.2 macro, public API, CLI, structural, TeX, native and foundation selection passed 86 XCTest methods. After the final diagnostic-path adjustment, the seven caller-macro tests, the separate provenance test and the existing lower-level Core example were rerun successfully. The independent `SwiftMathMacroConsumer` executable, which imports only `SwiftMathEngine`, built and printed `Caller macro consumer passed`. Linux, iOS and WASI execution were not performed for this increment.
+
+
+## SM07.1.3 public MathML Core
+
+```swift
+let engine = MathEngine()
+let compiled = try engine.compile(#"\frac{x}{\sqrt{2}}"#)
+let core = try engine.mathMLCore(compiled)
+let presentation = try engine.presentationMathML(compiled)
+```
+
+The facade selects `CorePresentationPolicy.coreW24` with the existing `candidate2025` target and direct exporter. The new policy verifies the W24 registry, profile, producer and notation schema, and accepts only the existing plain W24 or live authenticated V15 compilation. It retains the original source annotation and emits no Presentation stylesheet. The initial finite policy supports direct ordinary atoms, rows, groups, ordinary fractions, radicals and side scripts. Other intents—including font styling, text, generalized fractions, delimiters, operators and tables—return explicit `unsupportedFeature` diagnostics until separately implemented for this policy. Such refusals do not claim that MathML Core can never represent the mathematical expression. Resource identity mismatches remain `resourceMismatch`; malformed TeX remains a compilation error. The historical Core and Presentation policies retain their existing selectors and do not silently relabel each other's output.
+
+The ordinary first-slice lower-level Core checks and the public cases are separate tests. The historical M05 feature Core suite also requires its own fresh `RHOE_M05_EVIDENCE_DIR`; it was not run successfully in this increment because that directory was not configured. This is not a full MathML Core or product qualification claim.
+
+The local SM07.1.3 development regression selection passed 90 XCTest methods and eight Swift Testing Core checks; after the final byte-exact symbol check, the three public Core tests and the registry-policy test passed again. The separate engine-only macro/Core consumer built and ran. The M05 feature Core suite was also attempted but its seven tests failed at setup because the required fresh `RHOE_M05_EVIDENCE_DIR` was not configured; their feature assertions were not reached.
+
+A separate WASI diagnostic using Swift 6.4.2, its matching WASI SDK and WasmKit 0.3.1 built successfully. SHA-256, resources, request creation and compiler construction controls exited successfully. Plain compilation reached its success marker, then the process trapped in `__stdio_exit`. One macro diagnostic trapped during authenticated notation validation in Swift metadata machinery; a later independently recorded macro run produced no output for over two minutes and was terminated. Its exit is not a semantic result. Both sets of symbolized traces and hashes are preserved in the private work area. These observations do not establish the root cause or WASI compiler support.

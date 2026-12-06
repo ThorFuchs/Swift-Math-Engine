@@ -13,4 +13,9 @@ guard output.markup.contains("<mfrac"), output.markup.contains("<msqrt"),
       output.markup.contains(source), !output.markup.contains(#"\def\square"#) else {
     fatalError("Consumer macro result or source annotation differs")
 }
-print("Caller macro consumer passed")
+let core = try engine.mathMLCore(compiled)
+guard core.markup.contains("<mfrac"), core.markup.contains("<msqrt"),
+      core.markup.contains(source), core.stylesheet.isEmpty else {
+    fatalError("Consumer Core output differs")
+}
+print("Caller macro and Core consumer passed")

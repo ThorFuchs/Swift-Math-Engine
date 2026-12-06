@@ -68,10 +68,9 @@ extension SwiftMathEngineTests {
         let expression = try engine.compile(#"\frac{x}{2}"#)
         let presentation = try engine.presentationMathML(expression)
         XCTAssertTrue(presentation.markup.contains("<mfrac"))
-        // Core policy may intentionally refuse this authenticated macro profile.
-        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
-        }
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<mfrac"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
         XCTAssertTrue(try engine.pdf(expression).starts(with: Array("%PDF".utf8)))
         XCTAssertEqual(Array(try engine.png(expression).prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
         let outputs = try engine.withLayout(expression, outputs: [.pdf, .png(pixelsPerPoint: 2)]) { $0 }
@@ -79,14 +78,14 @@ extension SwiftMathEngineTests {
         XCTAssertEqual(try engine.presentationMathML(expression).markup, presentation.markup)
     }
 
-    func testCoreRefusesCurrentPlainProfile() throws {
+    func testCoreSupportsCurrentPlainProfile() throws {
         var options = MathCompileOptions(); options.macros = .disabled
         let engine = MathEngine()
         let expression = try engine.compile("x+1", options: options)
         XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<math"))
-        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
-        }
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<math"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
     }
 
     func testSuppliedInvalidFontDoesNotFallBack() throws {

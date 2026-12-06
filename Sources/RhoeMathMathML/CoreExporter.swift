@@ -15,6 +15,8 @@ public enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
     case structuralW26
     /// Separate authenticated text style policy; historical W26 output is frozen.
     case textStylesV2
+    /// A finite, CSS-free Core projection of the exact W24 compilation.
+    case coreW24
 }
 
 /// Direct logical MathML recipes, independent of native layout. Historical Core
@@ -124,12 +126,17 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
     public static let presentationW24Revision = "W24.M13.presentation.v3"
     public static let presentationW25Revision = "W25.M.presentation.v1"
     public static let presentationW26Revision = "W26.M.presentation.v1"
+    public static let coreW24Revision = "SM07.1.3.MathMLCore.W24.v1"
 
     private var usesW25Presentation: Bool {
         presentationPolicy == .structuralW25 && supportsW24Source && middleSpacing == .classlessMiddle
     }
 
     public func producerRevision(for target: CoreTarget) -> String? {
+        if presentationPolicy == .coreW24 {
+            return supportsW24Source && middleSpacing == .classlessMiddle && target == .candidate2025
+                ? Self.coreW24Revision : nil
+        }
         if presentationPolicy == .textStylesV2 {
             return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
                 ? "E26.M.presentation.text.v2" : nil
@@ -251,6 +258,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         guard let historicalProducer = producerRevision(for: target) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])
         }
+        let coreW24 = presentationPolicy == .coreW24 && target == .candidate2025
         let styledText = presentationPolicy == .textStylesV2 || macroShared
         guard !styledText || authenticatedText else {
             return .unsupported([diagnostic(.resourceMismatch, "Text style policy requires a live authenticated text compilation")])
@@ -258,9 +266,9 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         let expandedText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV4
         let accentText = authenticatedText && (notation.draft.sources.primary.profile == .katex0191TextV3 || expandedText)
         let unicodeText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV2
-        let outputProducer = authenticatedMacro ? (macroSharedV15 ? "RC1.S2.presentation.macro.shared.v15" : macroSharedV14 ? "RC1.S2.presentation.macro.shared.v14" : macroSharedV13 ? "RC1.S2.presentation.macro.shared.v13" : macroSharedV12 ? "RC1.S2.presentation.macro.shared.v12" : macroSharedV11 ? "RC1.S2.presentation.macro.shared.v11" : macroSharedV10 ? "RC1.S2.presentation.macro.shared.v10" : macroSharedV9 ? "RC1.S2.presentation.macro.shared.v9" : macroSharedV8 ? "RC1.S2.presentation.macro.shared.v8" : macroSharedV7 ? "RC1.S2.presentation.macro.shared.v7" : macroSharedV6 ? "RC1.S2.presentation.macro.shared.v6" : macroSharedV5 ? "RC1.S2.presentation.macro.shared.v5" : macroSharedV4 ? "RC1.S2.presentation.macro.shared.v4" : macroSharedV3 ? "RC1.S2.presentation.macro.shared.v3" : macroSharedV2 ? "RC1.S2.presentation.macro.shared.v2" : macroShared ? "RC1.S2.presentation.macro.shared.v1" : macroBuiltins ? "RC1.S2.presentation.macro.builtins.v1" : macroDefinitionsV2 ? "RC1.S2.presentation.macro.definitions.v2" : macroDefinitions ? "RC1.S2.presentation.macro.definitions.v1" : macroExtendedStructures ? "RC1.S2.presentation.macro.structures.v2" : macroStructures ? "RC1.S2.presentation.macro.structures.v1" : macroScripts ? "RC1.S2.presentation.macro.symbols-scripts.v1" : "RC1.S2.presentation.macro.symbols.v1") : authenticatedText ? (expandedText ? "E26.M.presentation.text.expanded.v1" : accentText ? "E26.M.presentation.text.accent.v1" : unicodeText ? "E26.M.presentation.text.unicode.v1" : styledText ? "E26.M.presentation.text.v2" : "E26.M.presentation.text.v1") : historicalProducer
-        let w26Presentation = presentationPolicy == .structuralW26 || styledText
-        let w25Presentation = presentationPolicy == .structuralW25 || w26Presentation
+        let outputProducer = coreW24 ? Self.coreW24Revision : authenticatedMacro ? (macroSharedV15 ? "RC1.S2.presentation.macro.shared.v15" : macroSharedV14 ? "RC1.S2.presentation.macro.shared.v14" : macroSharedV13 ? "RC1.S2.presentation.macro.shared.v13" : macroSharedV12 ? "RC1.S2.presentation.macro.shared.v12" : macroSharedV11 ? "RC1.S2.presentation.macro.shared.v11" : macroSharedV10 ? "RC1.S2.presentation.macro.shared.v10" : macroSharedV9 ? "RC1.S2.presentation.macro.shared.v9" : macroSharedV8 ? "RC1.S2.presentation.macro.shared.v8" : macroSharedV7 ? "RC1.S2.presentation.macro.shared.v7" : macroSharedV6 ? "RC1.S2.presentation.macro.shared.v6" : macroSharedV5 ? "RC1.S2.presentation.macro.shared.v5" : macroSharedV4 ? "RC1.S2.presentation.macro.shared.v4" : macroSharedV3 ? "RC1.S2.presentation.macro.shared.v3" : macroSharedV2 ? "RC1.S2.presentation.macro.shared.v2" : macroShared ? "RC1.S2.presentation.macro.shared.v1" : macroBuiltins ? "RC1.S2.presentation.macro.builtins.v1" : macroDefinitionsV2 ? "RC1.S2.presentation.macro.definitions.v2" : macroDefinitions ? "RC1.S2.presentation.macro.definitions.v1" : macroExtendedStructures ? "RC1.S2.presentation.macro.structures.v2" : macroStructures ? "RC1.S2.presentation.macro.structures.v1" : macroScripts ? "RC1.S2.presentation.macro.symbols-scripts.v1" : "RC1.S2.presentation.macro.symbols.v1") : authenticatedText ? (expandedText ? "E26.M.presentation.text.expanded.v1" : accentText ? "E26.M.presentation.text.accent.v1" : unicodeText ? "E26.M.presentation.text.unicode.v1" : styledText ? "E26.M.presentation.text.v2" : "E26.M.presentation.text.v1") : historicalProducer
+        let w26Presentation = target == .presentationW23 && (presentationPolicy == .structuralW26 || styledText)
+        let w25Presentation = target == .presentationW23 && (presentationPolicy == .structuralW25 || w26Presentation)
         if supportsW24Source {
             let textV1 = notation.schemaVersion == TextCompilationContract.notationSchemaVersion
                 && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.compilerProducer)
@@ -280,9 +288,12 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                 && notation.draft.sources.primary.profile == W24Contract.sourceProfile
             let macroMatch = authenticatedMacro && notation.schemaVersion == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion)
                 && notation.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : MacroCompilationContract.compilerProducer)
-                && notation.draft.sources.primary.profile == W24Contract.sourceProfile && w26Presentation
-            guard target == .presentationW23, textMatch || oldMatch || macroMatch else {
-                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
+                && notation.draft.sources.primary.profile == W24Contract.sourceProfile && (w26Presentation || coreW24)
+            guard (target == .presentationW23 && (textMatch || oldMatch || macroMatch))
+                    || (coreW24 && (oldMatch || (macroSharedV15 && macroMatch))) else {
+                return .unsupported([diagnostic(.resourceMismatch, coreW24
+                    ? "W24 Core requires the exact everyday source schema, registry, compiler and profile"
+                    : "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
             }
         } else if supportsW23RawDataLiteral {
             guard target == .presentationW23,
@@ -301,6 +312,38 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
             guard notation.draft.producer == .compatibilityCompiler(revision: sourceProducer),
                   notation.draft.sources.primary.profile == .katex019 else {
                 return .unsupported([diagnostic(.resourceMismatch, target == .presentationW23 ? "W23 Presentation pilot requires its original exact source producer/profile" : "W19 Core target requires the original exact source producer/profile")])
+            }
+        }
+        if coreW24 {
+            // Admit only the notation shapes covered by the direct Core recipes.
+            // Retain every original node and reject other intents instead of
+            // silently dropping presentation or physical semantics.
+            for node in notation.draft.nodes {
+                guard node.fontScope == nil, node.mathStyle == nil, node.atomClassOverride == nil,
+                      node.fontRecipe == nil, node.operatorIntent == nil, node.delimiterIntent == nil,
+                      node.fenceIntent == nil, node.operatorNameAtom == nil, node.glueIntent == nil,
+                      node.spaceIntent == nil, node.decorationIntent == nil, node.generalizedFractionIntent == nil,
+                      node.rawDataAnnotation == nil, node.negatedRelationIntent == nil, node.textIntent == nil else {
+                    return .unsupported([diagnostic(.unsupportedFeature, "Notation requires a Core policy not yet implemented for the W24 public path", node: node)])
+                }
+                switch node.kind {
+                case .atom(let text, let role, _, let variant):
+                    guard (variant == .normal || variant == .italic), role != .text,
+                          node.coreText.map({ $0.utf8.elementsEqual(text.utf8) }) ?? true else {
+                        return .unsupported([diagnostic(.unsupportedFeature, "Atom requires a Core policy not yet implemented for the W24 public path", node: node)])
+                    }
+                case .row, .group, .radical: break
+                case .fraction(_, _, let style, let bar):
+                    guard style == .inherited && bar else {
+                        return .unsupported([diagnostic(.unsupportedFeature, "Fraction style requires a Core policy not yet implemented for the W24 public path", node: node)])
+                    }
+                case .scripts(_, _, _, let placement):
+                    guard placement == .side else {
+                        return .unsupported([diagnostic(.unsupportedFeature, "Operator limits require a Core policy not yet implemented for the W24 public path", node: node)])
+                    }
+                case .largeOperator, .table:
+                    return .unsupported([diagnostic(.unsupportedFeature, "Notation requires a Core policy not yet implemented for the W24 public path", node: node)])
+                }
             }
         }
         guard middleSpacing == .legacyRelations || supportsClasslessMiddle else {
