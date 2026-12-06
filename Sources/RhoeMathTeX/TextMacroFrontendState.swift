@@ -135,7 +135,7 @@ final class TextMacroFrontendState {
                  precharged: TextMacroWorkBudget) throws {
         var work = precharged
         let original = parserTape.tokens
-        guard original.count <= Int(UInt32.max), parserTape.spellings.count == original.count else {
+        guard UInt64(original.count) <= UInt64(UInt32.max), parserTape.spellings.count == original.count else {
             throw ContractError.limitExceeded("token IDs")
         }
         // References are retained once in the ordered stream and once in the
@@ -428,7 +428,7 @@ final class TextMacroFrontendState {
         var definition = try isCommand
             ? TextMacroCommandScanner.scan(&input, work: &work, arena: arena, allowLargeArity: expandedControls)
             : TextMacroDefinitionScanner.scan(&input, work: &work, validatedArena: arena)
-        guard definitions.count < Int(UInt32.max), let name = arena[definition.nameID] else {
+        guard UInt64(definitions.count) < UInt64(UInt32.max), let name = arena[definition.nameID] else {
             throw ContractError.limitExceeded("macro definitions")
         }
         if isCommand {
@@ -506,7 +506,7 @@ final class TextMacroFrontendState {
         try work.charge(.tokens)
         let event = try TextMacroExpansion.expand(definitionID: id, definition: definitions[Int(id)].definition,
             invocationID: invocation.id, arena: arena, input: &input, work: &work)
-        guard event.output.count <= Int(UInt32.max - nextTokenID),
+        guard UInt64(event.output.count) <= UInt64(UInt32.max - nextTokenID),
               event.output.count <= Int.max / 4 else { throw ContractError.limitExceeded("generated token IDs") }
         // Charge retained arena, origin, event-link and returned-stream references.
         try work.charge(.tokens, amount: event.output.count * 4)

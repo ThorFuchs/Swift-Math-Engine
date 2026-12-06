@@ -1,6 +1,11 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
+var facadeDependencies: [Target.Dependency] = ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog"]
+#if os(macOS)
+facadeDependencies.append(.target(name: "RhoeMathHeadless", condition: .when(platforms: [.macOS, .iOS])))
+#endif
+
 var layoutTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathLayout", "RhoeMathFixtureKit", "RhoeMathContractFixtures"]
 var sharedTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]
 #if os(macOS)
@@ -64,6 +69,8 @@ let package = Package(
     name: "SwiftMathEngine",
     platforms: [.macOS("27.0")],
     products: [
+        .library(name: "SwiftMathEngine", targets: ["SwiftMathEngine"]),
+        .executable(name: "swift-math", targets: ["SwiftMathCLI"]),
         .library(name: "SwiftMathBootstrap", targets: ["SwiftMathBootstrap"]),
         .library(name: "RhoeMathModel", targets: ["RhoeMathModel"]),
         .library(name: "RhoeMathNotation", targets: ["RhoeMathNotation"]),
@@ -85,8 +92,11 @@ let package = Package(
                  exact: "5.2.0")
     ],
     targets: [
+        .target(name: "SwiftMathEngine", dependencies: facadeDependencies),
+        .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathEngine"]),
+        .testTarget(name: "SwiftMathEngineTests", dependencies: ["SwiftMathEngine"]),
         .target(name: "SwiftMathDigest", dependencies: [
-            .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))
+            .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux, .wasi]))
         ]),
         .target(name: "SwiftMathBootstrap", dependencies: ["SwiftMathDigest"]),
         .testTarget(name: "SwiftMathDigestTests", dependencies: ["SwiftMathDigest"]),
@@ -121,6 +131,7 @@ let package = Package(
 
 #if os(macOS)
 package.products += [
+    .library(name: "SwiftMathUI", targets: ["SwiftMathUI"]),
     .library(name: "RhoeMathNativeContracts", targets: ["RhoeMathNativeContracts"]),
     .library(name: "RhoeMathAppleFonts", targets: ["RhoeMathAppleFonts"]),
     .library(name: "RhoeMathQuartz", targets: ["RhoeMathQuartz"]),
@@ -130,6 +141,8 @@ package.products += [
     .library(name: "SwiftMathSwiftUI", targets: ["RhoeMathSwiftUI"])
 ]
 package.targets += [
+    .target(name: "SwiftMathUI", dependencies: ["SwiftMathEngine", "RhoeMathSwiftUI", "RhoeMathHeadless", "RhoeMathQuartz"]),
+    .testTarget(name: "SwiftMathUITests", dependencies: ["SwiftMathUI", "SwiftMathEngine"]),
     .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
     .target(name: "RhoeMathAppleFonts", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources", "SwiftMathDigest"]),
     .target(name: "RhoeMathNativeContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathKaTeXResources"]),

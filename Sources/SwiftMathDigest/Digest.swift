@@ -1,11 +1,11 @@
 import Foundation
 
-#if os(Linux)
+#if os(Linux) || os(WASI)
 import Crypto
 #elseif canImport(CryptoKit)
 import CryptoKit
 #else
-#error("SwiftMathDigest requires CryptoKit or the admitted Linux Crypto provider")
+#error("SwiftMathDigest requires CryptoKit or the selected Swift Crypto provider")
 #endif
 
 /// Package-only SHA-256 boundary. No provider-specific values cross this boundary.
@@ -26,7 +26,7 @@ package enum Digest {
         }
     }
 
-    #if os(Linux)
+    #if os(Linux) || os(WASI)
     package static let provider = "Swift Crypto"
     #else
     package static let provider = "CryptoKit"

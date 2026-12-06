@@ -30,7 +30,7 @@ public struct NotationBuilder {
                                 rawDataAnnotation: RawDataAnnotation? = nil,
                                 negatedRelationIntent: NegatedRelationIntent? = nil,
                                 textIntent: TextNodeIntent? = nil) throws -> NodeID {
-        guard allocatedNodeWork < request.budgets.nodes, nodes.count < Int(UInt32.max) else {
+        guard allocatedNodeWork < request.budgets.nodes, UInt64(nodes.count) < UInt64(UInt32.max) else {
             throw ContractError.limitExceeded("nodes")
         }
         try request.sources.validate(origin, allowGeneratedRelation: allowGeneratedRelation)

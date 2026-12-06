@@ -1,0 +1,143 @@
+import Foundation
+import RhoeMathModel
+import RhoeMathCatalog
+import SwiftMathStructural
+
+/// Selects request-local macro handling. Definitions in source never persist across calls.
+public enum MathMacroPolicy: Sendable { case source, disabled }
+public enum MathMode: Sendable { case inline, display }
+
+public struct MathResourceLimits: Sendable {
+    public var sourceBytes = 65_536
+    public var tokens = 16_384
+    public var expansionSteps = 1_000
+    public var nodes = 16_384
+    public var depth = 128
+    public var drawOperations = 65_536
+    public init() {}
+    package var internalValue: EngineBudgets {
+        .init(sourceBytes: sourceBytes, tokens: tokens, expansionSteps: expansionSteps,
+              nodes: nodes, depth: depth, drawOperations: drawOperations)
+    }
+}
+
+public struct MathCompileOptions: Sendable {
+    public var mode: MathMode = .inline
+    public var documentID = "math"
+    public var revision: UInt64 = 0
+    public var macros: MathMacroPolicy = .source
+    public var limits = MathResourceLimits()
+    public init() {}
+}
+
+/// Half-open UTF-8 byte offsets in the specified source revision.
+public struct MathSourceRange: Sendable, Equatable {
+    public let documentID: String
+    public let revision: UInt64
+    public let start: Int
+    public let end: Int
+}
+public struct MathDiagnosticCode: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+}
+public enum MathDiagnosticSeverity: String, Sendable { case note, warning, error }
+public struct MathDiagnostic: Sendable, Equatable {
+    public let code: MathDiagnosticCode
+    public let severity: MathDiagnosticSeverity
+    public let message: String
+    public let ranges: [MathSourceRange]
+    package init(_ diagnostic: Diagnostic) {
+        code = .init(rawValue: diagnostic.code.rawValue); severity = .init(rawValue: diagnostic.severity.rawValue) ?? .error; message = diagnostic.message
+        ranges = diagnostic.spans.map { .init(documentID: $0.source.documentID, revision: $0.source.revision, start: $0.start, end: $0.end) }
+    }
+}
+public struct MathCompilationError: Error, Sendable {
+    public let diagnostics: [MathDiagnostic]
+    package init(_ diagnostics: [MathDiagnostic]) { self.diagnostics = diagnostics }
+}
+public struct MathOutputError: Error, Sendable {
+    public enum Kind: String, Sendable { case unavailable, unsupported, failed }
+    public let kind: Kind
+    public let message: String
+    public let diagnostics: [MathDiagnostic]
+    package init(_ kind: Kind, _ message: String, diagnostics: [MathDiagnostic] = []) {
+        self.kind = kind; self.message = message; self.diagnostics = diagnostics
+    }
+}
+public struct MathMLResult: Sendable {
+    public let markup: String
+    public let stylesheet: String
+    public let diagnostics: [MathDiagnostic]
+}
+
+/// Opaque live compilation; it cannot be decoded into an authenticated result.
+public struct CompiledMath: Sendable {
+    package enum Storage: Sendable { case macro(AuthenticatedMacroCompilation), plain(ValidatedNotationDocument) }
+    package let storage: Storage
+    package let registry: RegistrySnapshot
+    public let source: String
+    public let options: MathCompileOptions
+}
+
+/// Structural operations do not load physical fonts or platform rendering frameworks.
+public struct MathEngine: Sendable {
+    public init() {}
+
+    public func compile(_ source: String, options: MathCompileOptions = .init()) throws -> CompiledMath {
+        do {
+            let registry = try RegistrySnapshot.w24EverydaySource()
+            let document = SourceDocument(key: .init(documentID: options.documentID, revision: options.revision), text: source, profile: W24Contract.sourceProfile)
+            let request = try CompileRequest(sources: .init(primary: document), registry: registry.identity,
+                mode: options.mode == .inline ? .inline : .display, budgets: options.limits.internalValue)
+            let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+            switch options.macros {
+            case .source:
+                switch try engine.compileMacro(.init(compile: request, selection: .sharedV15)) {
+                case .compiled(let value): return .init(storage: .macro(value), registry: registry, source: source, options: options)
+                case .rejected(let diagnostics): throw MathCompilationError(diagnostics.map(MathDiagnostic.init))
+                }
+            case .disabled:
+                switch try engine.compile(request) {
+                case .compiled(let value): return .init(storage: .plain(value), registry: registry, source: source, options: options)
+                case .rejected(let diagnostics): throw MathCompilationError(diagnostics.map(MathDiagnostic.init))
+                case .notRun: throw MathCompilationError([.init(code: "notRun", severity: "error", message: "Compiler did not run", ranges: [])])
+                }
+            }
+        } catch let error as MathCompilationError { throw error }
+        catch { throw MathCompilationError([.init(code: "request", severity: "error", message: String(describing: error), ranges: [])]) }
+    }
+
+    public func presentationMathML(_ expression: CompiledMath) throws -> MathMLResult {
+        try export(expression, target: .presentationW23)
+    }
+    public func mathMLCore(_ expression: CompiledMath) throws -> MathMLResult {
+        try export(expression, target: .candidate2025)
+    }
+    public func svg(_ expression: CompiledMath) throws -> String {
+        throw MathOutputError(.unavailable, "SVG rendering is not available")
+    }
+    private func export(_ expression: CompiledMath, target: CoreTarget) throws -> MathMLResult {
+        do {
+            let engine = StructuralEngine(registry: expression.registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+            let result: CoreExportOutcome
+            switch expression.storage {
+            case .macro(let value): result = try engine.exportMacro(value, target: target)
+            case .plain(let value): result = try engine.export(value, target: target)
+            }
+            switch result {
+            case .exported(let output): return .init(markup: output.markup, stylesheet: output.css, diagnostics: output.diagnostics.map(MathDiagnostic.init))
+            case .unavailable(let d): throw MathOutputError(.unavailable, "MathML is unavailable", diagnostics: d.map(MathDiagnostic.init))
+            case .unsupported(let d): throw MathOutputError(.unsupported, "This MathML policy does not support the expression", diagnostics: d.map(MathDiagnostic.init))
+            case .failed(let d): throw MathOutputError(.failed, "MathML export failed", diagnostics: d.map(MathDiagnostic.init))
+            }
+        } catch let error as MathOutputError { throw error }
+        catch { throw MathOutputError(.failed, String(describing: error)) }
+    }
+}
+
+extension MathDiagnostic {
+    package init(code: String, severity: String, message: String, ranges: [MathSourceRange]) {
+        self.code = .init(rawValue: code); self.severity = .init(rawValue: severity) ?? .error; self.message = message; self.ranges = ranges
+    }
+}

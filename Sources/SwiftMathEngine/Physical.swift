@@ -1,0 +1,92 @@
+import Foundation
+#if canImport(RhoeMathHeadless)
+import RhoeMathHeadless
+#endif
+
+public enum MathLayoutProfile: Sendable { case kaTeXCompatible, openTypeMath }
+public enum MathTextFace: String, Hashable, Sendable { case regular, italic, bold, boldItalic }
+/// The application supplies bytes; the current renderer verifies them against its pinned font identities.
+public protocol MathFontProvider: Sendable {
+    func mathFontData() throws -> Data
+    func textFontData(for face: MathTextFace) throws -> Data?
+}
+public extension MathFontProvider { func textFontData(for face: MathTextFace) throws -> Data? { nil } }
+public struct MathLayoutOptions: Sendable {
+    public var profile: MathLayoutProfile = .openTypeMath
+    public var pointSize: Double = 20
+    public var padding: Double = 2
+    public var maxPixels: Int = 16_777_216
+    public var fontProvider: (any MathFontProvider)? = nil
+    public init() {}
+}
+public enum MathPhysicalOutput: Sendable { case pdf, png(pixelsPerPoint: Double) }
+public struct MathFontIdentifier: Sendable, Equatable {
+    public let id: String
+    public let sha256: String
+    public let faceIndex: UInt32
+    public let postScriptName: String
+}
+public struct MathRenderedOutput: Sendable {
+    public let data: Data
+    public let mediaType: String
+    public let width: Double
+    public let height: Double
+    public let baseline: Double
+    public let fonts: [MathFontIdentifier]
+}
+
+extension MathEngine {
+    /// Both outputs are drawn from one layout while native resources remain owned by the engine.
+    public func withLayout<T>(_ expression: CompiledMath, options: MathLayoutOptions = .init(),
+                              outputs: [MathPhysicalOutput], _ body: ([MathRenderedOutput]) throws -> T) throws -> T {
+        #if canImport(RhoeMathHeadless)
+        let values = try nativeResults(expression, options: options, outputs: outputs)
+        let snapshots = try values.map { value -> MathRenderedOutput in
+            guard let viewport = value.viewport else { throw MathOutputError(.failed, "Native viewport is missing") }
+            return .init(data: value.data, mediaType: value.mediaType, width: viewport.width,
+                         height: viewport.height, baseline: viewport.baselineY,
+                         fonts: value.fontResources.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
+        }
+        return try body(snapshots)
+        #else
+        throw MathOutputError(.unavailable, "Physical rendering is unavailable on this platform")
+        #endif
+    }
+    public func pdf(_ expression: CompiledMath, options: MathLayoutOptions = .init()) throws -> Data {
+        try withLayout(expression, options: options, outputs: [.pdf]) { $0[0].data }
+    }
+    public func png(_ expression: CompiledMath, options: MathLayoutOptions = .init(), pixelsPerPoint: Double = 2) throws -> Data {
+        try withLayout(expression, options: options, outputs: [.png(pixelsPerPoint: pixelsPerPoint)]) { $0[0].data }
+    }
+
+    #if canImport(RhoeMathHeadless)
+    package func nativeResults(_ expression: CompiledMath, options: MathLayoutOptions,
+                               outputs: [MathPhysicalOutput]) throws -> [HeadlessResult] {
+        guard case .macro(let compilation) = expression.storage else {
+            throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
+        }
+        let backend: HeadlessBackend = options.profile == .openTypeMath ? .openType : .kaTeXFonts
+        let requested: [HeadlessOutput] = outputs.map {
+            switch $0 { case .pdf: .pdf(backend); case .png(let scale): .png(backend, pixelsPerPoint: scale) }
+        }
+        guard let first = requested.first else { throw MathOutputError(.failed, "At least one output is required") }
+        let resources: HeadlessOpenTypeResources
+        if let provider = options.fontProvider {
+            guard backend == .openType else { throw MathOutputError(.unsupported, "Custom KaTeX fonts are not supported") }
+            var faces: [HeadlessTextFace: Data] = [:]
+            for face in [MathTextFace.regular, .italic, .bold, .boldItalic] {
+                if let data = try provider.textFontData(for: face), let native = HeadlessTextFace(rawValue: face.rawValue) { faces[native] = data }
+            }
+            resources = .supplied(.init(math: try provider.mathFontData(), textFaces: faces))
+        } else { resources = .packaged }
+        let request = HeadlessRequest(source: expression.source, documentID: expression.options.documentID,
+            revision: expression.options.revision, input: .sharedV15,
+            mode: expression.options.mode == .inline ? .inline : .display, output: first,
+            pointSize: options.pointSize, padding: options.padding, maxPixels: options.maxPixels,
+            budgets: expression.options.limits.internalValue)
+        do { return try HeadlessEngine(openTypeResources: resources).renderSharedCompilation(compilation, request: request, outputs: requested) }
+        catch let failure as HeadlessFailure { throw MathOutputError(.failed, failure.message, diagnostics: failure.diagnostics.map(MathDiagnostic.init)) }
+        catch { throw MathOutputError(.failed, String(describing: error)) }
+    }
+    #endif
+}

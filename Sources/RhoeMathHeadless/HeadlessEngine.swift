@@ -261,6 +261,50 @@ public struct HeadlessEngine: Sendable {
 
     private func macroKaTeX(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                             _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        try macroKaTeXMany(compilation, request, registry, producer, outputs: [request.output])[0]
+    }
+    private func macroOpenType(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+                               _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        try macroOpenTypeMany(compilation, request, registry, producer, outputs: [request.output])[0]
+    }
+    private func replacingOutput(_ request: HeadlessRequest, _ output: HeadlessOutput) -> HeadlessRequest {
+        .init(source: request.source, documentID: request.documentID, revision: request.revision,
+              input: request.input, mode: request.mode, output: output, pointSize: request.pointSize,
+              padding: request.padding, foreground: request.foreground, background: request.background,
+              maxPixels: request.maxPixels, budgets: request.budgets, openTypeMathSelection: request.openTypeMathSelection)
+    }
+
+    /// Layout once and draw each requested output while the same native owner is live.
+    package func renderSharedCompilation(_ compilation: AuthenticatedMacroCompilation, request: HeadlessRequest,
+                                         outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
+        try cancelled()
+        guard compilation.request.selection == .sharedV15, request.input == .sharedV15,
+              request.source.utf8.elementsEqual(compilation.request.compile.sources.primary.text.utf8),
+              request.documentID == compilation.request.compile.sources.primary.key.documentID,
+              request.revision == compilation.request.compile.sources.primary.key.revision,
+              (request.mode == .inline) == (compilation.request.compile.mode == .inline),
+              !outputs.isEmpty, outputs.count <= 8,
+              let selected = backend(outputs[0]), outputs.allSatisfy({ backend($0) == selected }),
+              !request.documentID.isEmpty, request.documentID.utf8.count <= 1024,
+              request.pointSize.isFinite, (1...512).contains(request.pointSize),
+              request.padding.isFinite, (0...1024).contains(request.padding),
+              request.foreground.isValid, request.background.isValid,
+              (1...67_108_864).contains(request.maxPixels) else {
+            throw HeadlessFailure(.request, "Invalid shared layout request")
+        }
+        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
+        guard registry.identity == compilation.request.compile.registry else {
+            throw HeadlessFailure(.resources, "Compilation registry does not match the layout registry")
+        }
+        let producer = compilation.request.selection.compilerProducer
+        switch selected {
+        case .kaTeXFonts: return try macroKaTeXMany(compilation, request, registry, producer, outputs: outputs)
+        case .openType: return try macroOpenTypeMany(compilation, request, registry, producer, outputs: outputs)
+        }
+    }
+
+    private func macroKaTeXMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+                            _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
         let owner = try stage(.resources) { try kaTeXOwner(registry) }
         return try withHeadlessResource({
             try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) })
@@ -274,14 +318,14 @@ public struct HeadlessEngine: Sendable {
                 return try layouter.layoutMacro(compilation, nominalSize: DrawingPoints(request.pointSize), resources: owner.closure)
             })
             try cancelled()
-            return try nativeResult(layout, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+            return try outputs.map { try nativeResult(layout, fonts: owner, request: replacingOutput(request, $0), profile: .katex0191, registry: registry.identity, producer: producer) }
         }, close: { try closeOwner(owner) })
     }
 
-    private func macroOpenType(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
-                               _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+    private func macroOpenTypeMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+                               _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
         if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            return try sharedOpenTypeText(compilation, request, registry, producer)
+            return try sharedOpenTypeTextMany(compilation, request, registry, producer, outputs: outputs)
         }
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
         let shared = compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))
@@ -304,13 +348,13 @@ public struct HeadlessEngine: Sendable {
                 try requirePrepared(stage(.resources) { try current.prepare(.init(profile: selected, resources: current.closure)) })
                 let result = try requireLayout(stage(.layout) { try layout.layout(layoutRequest) })
                 try cancelled()
-                return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+                return try outputs.map { try nativeResult(result, fonts: current, request: replacingOutput(request, $0), profile: .katex0191, registry: registry.identity, producer: producer) }
             }
         }, close: { try closeOwner(owner) })
     }
 
-    private func sharedOpenTypeText(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
-                                    _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+    private func sharedOpenTypeTextMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+                                    _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
         let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
         let math = try openTypeMathData(structural: true)
         var faces: [OpenTypeTextFace: Data] = [:]
@@ -327,7 +371,7 @@ public struct HeadlessEngine: Sendable {
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }
                 try cancelled()
-                return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+                return try outputs.map { try nativeResult(result, fonts: current, request: replacingOutput(request, $0), profile: .katex0191, registry: registry.identity, producer: producer) }
             }
         }, close: { try closeOwner(owner) })
     }
