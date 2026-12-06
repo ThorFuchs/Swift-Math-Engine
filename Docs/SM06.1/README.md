@@ -1,5 +1,7 @@
 # SM06.1 — SVG development increment
 
+> **Current RC1 scope:** macOS, iOS/iPadOS and Linux. WASI is deferred under [CT-D10](../CT-D10/README.md); the WASI observations below are retained as historical evidence.
+
 `MathEngine.svg(_:options:)` returns standalone SVG text from a retained `CompiledMath`. `MathPhysicalOutput.svg` also participates in `withLayout`, so SVG, PDF and PNG may be produced from one existing physical layout while the native resource owner is alive.
 
 ```swift

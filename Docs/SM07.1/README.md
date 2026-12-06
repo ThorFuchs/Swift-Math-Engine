@@ -1,5 +1,7 @@
 # SM07.1 public API foundation
 
+> **Current RC1 scope:** macOS, iOS/iPadOS and Linux. WASI is deferred under [CT-D10](../CT-D10/README.md); the WASI observations below are retained as historical evidence.
+
 This is an isolated development increment based on the SM05.1 compositional branch; it is not release admission or a claim of full KaTeX compatibility.
 
 ```swift
@@ -82,7 +84,7 @@ Caller names are byte-exact and duplicates within a set are rejected. Distinct s
 
 Before SM07.1.3, `x+1` with either public W24 compiler selection followed by `mathMLCore` returned `unsupported` and `resourceMismatch`: `Core target requires its exact released source selection`. The historical `candidate2025` selection deliberately excludes W24, and the public W26 Presentation policy also admits only Presentation output. The lower-level first-slice Core route uses a different registry and source selection. SM07.1.3 introduces a separate explicit W24 Core policy; it retains the exact authenticated W24 compilation and registry rather than substituting or recompiling a first-slice document.
 
-The preceding WASI diagnosis remains unresolved. A minimal next diagnostic would use the same Swift 6.4.2 compiler, matching WASI SDK and WasmKit 0.3.1 to repeat the existing isolated plain and macro cases with symbolized stack traces, compare their runtime shutdown and notation-validation failures, and retain the exact executable and resource identities. This proposal is not evidence that the trap has been fixed or that WASI compilation is supported.
+The preceding WASI diagnosis remains unresolved. The earlier proposal to repeat those cases is superseded by CT-D10 and is not current RC1 work. The observations do not establish that the trap has been fixed or that WASI compilation is supported.
 
 On the local macOS development host, the SM07.1.2 macro, public API, CLI, structural, TeX, native and foundation selection passed 86 XCTest methods. After the final diagnostic-path adjustment, the seven caller-macro tests, the separate provenance test and the existing lower-level Core example were rerun successfully. The independent `SwiftMathMacroConsumer` executable, which imports only `SwiftMathEngine`, built and printed `Caller macro consumer passed`. Linux, iOS and WASI execution were not performed for this increment.
 

@@ -46,10 +46,20 @@ public struct MathFormulaView: View {
         if let artifact {
             MathDisplayListView(artifact: artifact, accessibilityDescription: accessibilityDescription)
         } else {
-            ContentUnavailableView {
-                Label(status, systemImage: "function")
-            } description: {
-                Text(diagnostics.map(\.message).joined(separator: "\n"))
+            if #available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *) {
+                ContentUnavailableView {
+                    Label(status, systemImage: "function")
+                } description: {
+                    Text(diagnostics.map(\.message).joined(separator: "\n"))
+                }
+            } else {
+                VStack(spacing: 8) {
+                    Label(status, systemImage: "function").font(.headline)
+                    Text(diagnostics.map(\.message).joined(separator: "\n"))
+                        .font(.subheadline)
+                }
+                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
             }
         }
     }
