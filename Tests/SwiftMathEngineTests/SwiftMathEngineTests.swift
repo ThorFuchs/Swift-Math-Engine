@@ -24,6 +24,19 @@ final class SwiftMathEngineTests: XCTestCase {
         XCTAssertNoThrow(try engine.compile("x+1", options: options))
     }
 
+    func testSourceMacroStateIsRequestLocalAndBudgeted() throws {
+        let engine = MathEngine()
+        let source = #"\def\f#1{\frac{#1}{2}}\f{x}"#
+        XCTAssertTrue(try engine.presentationMathML(engine.compile(source)).markup.contains("<mfrac"))
+        XCTAssertThrowsError(try engine.compile(#"\f{x}"#), "A source definition must not leak to the next request")
+        XCTAssertNoThrow(try engine.compile("x+1"), "A rejected request must not poison later requests")
+        var limited = MathCompileOptions(); limited.limits.expansionSteps = 2
+        XCTAssertThrowsError(try engine.compile(#"\def\f{\f}\f"#, options: limited)) { error in
+            let diagnostics = (error as? MathCompilationError)?.diagnostics ?? []
+            XCTAssertTrue(diagnostics.contains { $0.code.rawValue == "resourceExhausted" })
+        }
+    }
+
     func testExplicitCoreAndUnsupportedPhysicalRoutes() throws {
         let engine = MathEngine()
         let compiled = try engine.compile("x+1")
@@ -47,6 +60,32 @@ extension SwiftMathEngineTests {
             XCTAssertEqual(artifacts[0].width, artifacts[1].width)
             XCTAssertEqual(artifacts[0].height, artifacts[1].height)
             XCTAssertEqual(artifacts[0].baseline, artifacts[1].baseline)
+        }
+    }
+
+    func testPublicConsumerReusesOneCompilationAcrossOutputs() throws {
+        let engine = MathEngine()
+        let expression = try engine.compile(#"\frac{x}{2}"#)
+        let presentation = try engine.presentationMathML(expression)
+        XCTAssertTrue(presentation.markup.contains("<mfrac"))
+        // Core policy may intentionally refuse this authenticated macro profile.
+        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+        XCTAssertTrue(try engine.pdf(expression).starts(with: Array("%PDF".utf8)))
+        XCTAssertEqual(Array(try engine.png(expression).prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
+        let outputs = try engine.withLayout(expression, outputs: [.pdf, .png(pixelsPerPoint: 2)]) { $0 }
+        XCTAssertEqual(outputs.map(\.mediaType), ["application/pdf", "image/png"])
+        XCTAssertEqual(try engine.presentationMathML(expression).markup, presentation.markup)
+    }
+
+    func testCoreRefusesCurrentPlainProfile() throws {
+        var options = MathCompileOptions(); options.macros = .disabled
+        let engine = MathEngine()
+        let expression = try engine.compile("x+1", options: options)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<math"))
+        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
         }
     }
 

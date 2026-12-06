@@ -95,6 +95,7 @@ let package = Package(
         .target(name: "SwiftMathEngine", dependencies: facadeDependencies),
         .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathEngine"]),
         .testTarget(name: "SwiftMathEngineTests", dependencies: ["SwiftMathEngine"]),
+        .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
         .target(name: "SwiftMathDigest", dependencies: [
             .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux, .wasi]))
         ]),
