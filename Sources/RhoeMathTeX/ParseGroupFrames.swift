@@ -157,7 +157,11 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if let next = try input.peek(), ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) {
-                guard p.macroStructuresEnabled, !primitive else {
+                // Like the ordinary parser, a fraction may itself be a
+                // primitive argument (for example, in \sqrt\frac12 or a
+                // script). Keep the original braced-only selection unchanged.
+                let primitiveFraction = p.macroExtendedStructuresEnabled && next.spelling == "\\frac"
+                guard p.macroStructuresEnabled, !primitive || primitiveFraction else {
                     throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro structure command") }
