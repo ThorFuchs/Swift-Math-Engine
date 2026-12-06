@@ -1,4 +1,5 @@
 import RhoeMathModel
+import RhoeMathCatalog
 
 /// Request-owned building block for the existing TeX frontend. This is not a
 /// public compiler, a second source archive, or an admitted registry selection.
@@ -313,7 +314,11 @@ final class TextMacroFrontendState {
         lifecycle.append(.scripts(node: node, lowerMarkerID: lower, upperMarkerID: upper, scope: scopeIDs.last))
     }
     func recordStructure(node: NodeID, commandID: UInt32) throws {
-        guard let token = arena[commandID], ["\\frac", "\\sqrt"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) else {
+        guard let token = arena[commandID] else { throw ContractError.invalid("Missing actual structure token") }
+        let fraction = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst()))
+        let admittedFraction = token.spelling.hasPrefix("\\") && fraction?.isPrimary == true
+        let admittedFont = FontStyleRegistry.fontCommands.contains { $0.spelling.utf8.elementsEqual(token.spelling.utf8) }
+        guard ["\\frac", "\\sqrt"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
             throw ContractError.invalid("Structure command is not an actual selected token")
         }
         try work.charge(.tokens)

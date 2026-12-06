@@ -386,7 +386,7 @@ final class CompatibilityParser {
         var scopeOpeners: [UInt32: UInt32] = [:], groupedScopeClosers: [UInt32: UInt32] = [:]
         var nextScope: UInt32 = 0
         var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0
-        var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
+        var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>()
@@ -638,11 +638,31 @@ final class CompatibilityParser {
                 if let lower { guard try input.inspectConsumedToken(id: lower).spelling == "_" else { throw ContractError.invalid("Invalid lower script token") } }
                 if let upper { guard try input.inspectConsumedToken(id: upper).spelling == "^" else { throw ContractError.invalid("Invalid upper script token") } }
             case .structure(let node, let commandID, let scope):
-                guard macroStructuresEnabled, scope == scopes.last, structureNodes.insert(node).inserted,
+                guard macroStructuresEnabled, scope == scopes.last,
                       Int(node.rawValue) < builder.nodes.count else { throw ContractError.invalid("Invalid macro structure node or scope") }
-                let command = try input.inspectConsumedToken(id: commandID).spelling
-                switch (command, builder.nodes[Int(node.rawValue)].kind) {
-                case ("\\frac", .fraction), ("\\sqrt", .radical): break
+                let token = try input.inspectConsumedToken(id: commandID)
+                let owner = builder.nodes[Int(node.rawValue)]
+                switch (token.spelling, owner.kind) {
+                case ("\\frac", .fraction), ("\\sqrt", .radical):
+                    guard structureNodes.insert(node).inserted else { throw ContractError.invalid("Duplicate macro structure") }
+                case (_, .fraction(let numerator, let denominator, _, _)):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          let intent = owner.generalizedFractionIntent, intent.command.isPrimary,
+                          intent.command.command == token.spelling,
+                          Int(numerator.rawValue) < builder.nodes.count, Int(denominator.rawValue) < builder.nodes.count,
+                          owner.origin.spans == macroPilotSpans(token.location) + builder.nodes[Int(numerator.rawValue)].origin.spans + builder.nodes[Int(denominator.rawValue)].origin.spans,
+                          structureNodes.insert(node).inserted else {
+                        throw ContractError.invalid("Macro fraction does not match its consumed command")
+                    }
+                case (_, .row(let children)):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          let font = registry.fontCommand(for: token.spelling), children.count == 1,
+                          owner.fontScope == font.alphabet, owner.origin.recipeID == "macro-font:" + font.spelling,
+                          Int(children[0].rawValue) < builder.nodes.count,
+                          owner.origin.spans == macroPilotSpans(token.location) + builder.nodes[Int(children[0].rawValue)].origin.spans,
+                          fontNodes.insert(node).inserted else {
+                        throw ContractError.invalid("Macro font scope differs from its consumed command or body")
+                    }
                 default: throw ContractError.invalid("Macro structure does not match its consumed command")
                 }
             case .decoration(let node, let commandID, let scope):
@@ -718,6 +738,9 @@ final class CompatibilityParser {
         }
         guard builder.nodes.filter({ if case .fraction = $0.kind { true } else if case .radical = $0.kind { true } else { false } }).count == structureNodes.count else {
             throw ContractError.invalid("Unbound macro structure node")
+        }
+        guard builder.nodes.filter({ $0.origin.recipeID?.hasPrefix("macro-font:") == true }).count == fontNodes.count else {
+            throw ContractError.invalid("Unbound macro font scope")
         }
         guard builder.nodes.filter({ $0.decorationIntent != nil }).count == decorationNodes.count else {
             throw ContractError.invalid("Unbound macro decoration node")
@@ -987,13 +1010,36 @@ final class CompatibilityParser {
         }
         try input.chargeRetainedSpans(spans.count)
         let kind: NotationKind
+        let intent: GeneralizedFractionIntent?
+        let recipe: String
         switch (command.spelling, children.count) {
-        case ("\\frac", 2): kind = .fraction(numerator: children[0], denominator: children[1], style: .inherited, bar: true)
-        case ("\\sqrt", 1): kind = .radical(radicand: children[0], index: nil)
-        case ("\\sqrt", 2) where macroExtendedStructuresEnabled: kind = .radical(radicand: children[1], index: children[0])
-        default: throw ContractError.invalid("Invalid selected macro structure")
+        case ("\\frac", 2):
+            kind = .fraction(numerator: children[0], denominator: children[1], style: .inherited, bar: true)
+            intent = nil; recipe = "macro-structure:" + command.spelling
+        case ("\\sqrt", 1):
+            kind = .radical(radicand: children[0], index: nil)
+            intent = nil; recipe = "macro-structure:" + command.spelling
+        case ("\\sqrt", 2) where macroExtendedStructuresEnabled:
+            kind = .radical(radicand: children[1], index: children[0])
+            intent = nil; recipe = "macro-structure:" + command.spelling
+        default:
+            guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, children.count == 2,
+                  command.spelling.hasPrefix("\\"),
+                  let fraction = FeatureFractionCommand(rawValue: String(command.spelling.dropFirst())),
+                  fraction.isPrimary, featureSelection?.admits(fraction) == true else {
+                throw ContractError.invalid("Invalid selected macro structure")
+            }
+            try input.chargeFeatureWork()
+            let style: FeatureFractionStyle = [.dfrac, .dbinom].contains(fraction) ? .display
+                : [.tfrac, .tbinom].contains(fraction) ? .text : .inherited
+            let binomial = [.binom, .dbinom, .tbinom].contains(fraction)
+            let thickness: FractionThickness = binomial ? .none : .defaultRule
+            intent = .init(command: fraction, style: style, thickness: thickness,
+                           leftDelimiterID: binomial ? "(" : nil, rightDelimiterID: binomial ? ")" : nil)
+            kind = .fraction(numerator: children[0], denominator: children[1], style: style.legacyStyle, bar: thickness.hasBar)
+            recipe = FeatureContract.fractionRecipeID(fraction)
         }
-        let node = try builder.append(kind, origin: .init(spans: spans, recipeID: "macro-structure:" + command.spelling))
+        let node = try builder.append(kind, origin: .init(spans: spans, recipeID: recipe), generalizedFractionIntent: intent)
         try input.bindStructure(node: node, commandID: command.id)
         return node
     }

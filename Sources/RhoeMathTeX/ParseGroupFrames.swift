@@ -128,6 +128,15 @@ final class TeXGroupFrame: TeXParseFrame {
                 m.finishNode(node)
                 return
             }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), let font = p.registry.fontCommand(for: next.spelling) {
+                guard functionContext.permits(allowedInArgument: font.allowedInPrimitiveArgument),
+                      let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Font command is outside the selected argument context", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroFontFrame(command: command, font: font, depth: depth))
+                return
+            }
             if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
                next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
                 // text.ts admits its text functions in argument context. The
@@ -172,8 +181,11 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXMacroBraceFrame(command: command, kind: kind, depth: depth))
                 return
             }
-            if let next = try input.peek(), ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) {
-                let allowedInArgument = p.macroExtendedStructuresEnabled && next.spelling == "\\frac"
+            if let next = try input.peek(),
+               ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) ||
+                (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer &&
+                 FeatureFractionCommand(rawValue: String(next.spelling.dropFirst()))?.isPrimary == true && next.spelling.hasPrefix("\\")) {
+                let allowedInArgument = p.macroExtendedStructuresEnabled && next.spelling != "\\sqrt"
                 guard p.macroStructuresEnabled, functionContext.permits(allowedInArgument: allowedInArgument) else {
                     throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)
                 }
@@ -250,6 +262,52 @@ final class TeXGroupFrame: TeXParseFrame {
         if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
         throw p.failure(.unsupportedFeature, "Input is outside the released registry/implementation: " + spelling)
     }
+}
+
+/// A font owner is parsed on the same live macro cursor and restores its
+/// enclosing alphabet even when a nested argument fails.
+final class TeXMacroFontFrame: TeXParseFrame {
+    let command: TextMacroParserCursor.Token
+    let font: FontCommandDeclaration
+    let depth: Int
+    private var waiting = false
+    private var outer: MathAlphabet?
+    private var ownsAlphabet = false
+
+    init(command: TextMacroParserCursor.Token, font: FontCommandDeclaration, depth: Int) {
+        self.command = command; self.font = font; self.depth = depth
+    }
+
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing live macro font cursor") }
+        if !waiting {
+            guard font.argumentKind == .scanned else { throw ContractError.invalid("Unsupported font argument form") }
+            outer = p.alphabet; p.alphabet = font.alphabet; ownsAlphabet = true; waiting = true
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+            return
+        }
+        let body = try m.takeNode()
+        let commandSpans = p.macroPilotSpans(command.location)
+        let bodySpans = p.builder.nodes[Int(body.rawValue)].origin.spans
+        guard !commandSpans.isEmpty, commandSpans.count <= p.request.budgets.tokens,
+              bodySpans.count <= p.request.budgets.tokens - commandSpans.count else {
+            throw ContractError.limitExceeded("macro font provenance")
+        }
+        try input.chargeRetainedSpans(commandSpans.count + bodySpans.count)
+        let override = font.alphabet == .boldSymbol ? p.binrelClass(body) : nil
+        let node = try p.builder.append(.row([body]),
+            origin: .init(spans: commandSpans + bodySpans, recipeID: "macro-font:" + font.spelling),
+            fontScope: font.alphabet, atomClassOverride: override)
+        try input.bindStructure(node: node, commandID: command.id)
+        restore(p); m.finishNode(node)
+    }
+
+    private func restore(_ parser: CompatibilityParser) {
+        if ownsAlphabet { parser.alphabet = outer; ownsAlphabet = false }
+    }
+
+    func unwind(_ m: TeXParseMachine, error: inout any Error) { restore(m.parser) }
 }
 
 final class TeXFontFrame: TeXParseFrame {
@@ -400,7 +458,7 @@ final class TeXMacroStructureFrame: TeXParseFrame {
                     return
                 }
             }
-            let required = command.spelling == "\\frac" || hasIndex ? 2 : 1
+            let required = command.spelling == "\\sqrt" && !hasIndex ? 1 : 2
             if children.count == required {
                 m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input)); return
             }
