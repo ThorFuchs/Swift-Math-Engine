@@ -7,10 +7,12 @@ struct MacroFractionArgument {
     let text: String
     let ids: [UInt32]
     let spans: [SourceSpan]
+    let spellings: [String]
 }
 
 extension CompatibilityParser {
-    func scanMacroFractionArgument(_ input: TextMacroParserCursor, textMode: Bool = false) throws -> MacroFractionArgument {
+    func scanMacroFractionArgument(_ input: TextMacroParserCursor, textMode: Bool = false,
+                                   delimiterDepth: Int? = nil) throws -> MacroFractionArgument {
         if !input.hasCachedLookahead {
             while let token = try input.peekRaw(), token.spelling == " " { try input.consumeRawSpace() }
         }
@@ -19,24 +21,37 @@ extension CompatibilityParser {
         else { try input.enterScope() }
         var ids: [UInt32] = origin.braceTokenIDs.prefix(1).map { $0 }
         var spans = origin.outerBraces.prefix(1).flatMap(macroPilotSpans)
-        var value = ""
+        var value = "", spellings: [String] = [], nestedScopes = 0
         while let next = try (textMode ? input.peekText() : input.peek()) {
             guard ids.count < request.budgets.tokens, let token = try input.consume() else {
                 throw ContractError.limitExceeded("macro fraction metadata")
             }
-            value += next.spelling; ids.append(token.id); spans.append(contentsOf: macroPilotSpans(token.location))
+            value += next.spelling
+            if delimiterDepth != nil { spellings.append(token.spelling) }
+            ids.append(token.id); spans.append(contentsOf: macroPilotSpans(token.location))
             guard value.utf8.count <= request.budgets.tokens, spans.count <= request.budgets.tokens else {
                 throw ContractError.limitExceeded("macro fraction metadata")
             }
+            if let delimiterDepth {
+                if token.spelling == "{" {
+                    nestedScopes += 1
+                    try checkDepth(delimiterDepth + nestedScopes)
+                    try input.enterScope(openingTokenID: token.id)
+                } else if token.spelling == "}" {
+                    guard nestedScopes > 0 else { throw ContractError.invalid("Unexpected closing delimiter-argument group") }
+                    try input.leaveScope(closingTokenID: token.id); nestedScopes -= 1
+                }
+            }
         }
-        guard input.isAtArgumentEnd else { throw ContractError.invalid("Fraction metadata crossed its argument boundary") }
+        guard input.isAtArgumentEnd, nestedScopes == 0 else { throw ContractError.invalid("Fraction metadata crossed its argument boundary") }
         try input.closeArgument()
         if origin.braceTokenIDs.count == 2 {
             try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
             ids.append(origin.braceTokenIDs[1]); spans.append(contentsOf: macroPilotSpans(origin.outerBraces[1]))
         } else { try input.leaveScope() }
         try input.chargeRetainedSpans(spans.count)
-        return .init(text: value, ids: ids, spans: spans)
+        try input.chargeRetainedSpans(spellings.count)
+        return .init(text: value, ids: ids, spans: spans, spellings: spellings)
     }
 
     func scanMacroFractionSize(_ input: TextMacroParserCursor) throws -> (argument: MacroFractionArgument, value: FeatureLength, blank: Bool) {
@@ -57,7 +72,7 @@ extension CompatibilityParser {
                 throw try macroPilotFailure("Invalid fraction dimension", input: input, code: .invalidSyntax)
             }
             try input.chargeRetainedSpans(spans.count)
-            argument = .init(text: value, ids: ids, spans: spans)
+            argument = .init(text: value, ids: ids, spans: spans, spellings: [])
         }
         guard let span = argument.spans.first else { throw ContractError.invalid("Fraction size has no original source") }
         let parsed = try FeatureSizeSyntax.parse(argument.text, range: span.start..<span.end)
@@ -82,10 +97,10 @@ final class TeXMacroGeneralFractionFrame: TeXParseFrame {
         let p = m.parser
         guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing macro fraction cursor") }
         if phase == 0 {
-            let lhs = try p.scanMacroFractionArgument(input)
-            let rhs = try p.scanMacroFractionArgument(input)
-            left = try delimiter(lhs.text, cls: .open, parser: p)
-            right = try delimiter(rhs.text, cls: .close, parser: p)
+            let lhs = try p.scanMacroFractionArgument(input, delimiterDepth: depth + 1)
+            let rhs = try p.scanMacroFractionArgument(input, delimiterDepth: depth + 1)
+            left = try delimiter(lhs, cls: .open, parser: p, input: input)
+            right = try delimiter(rhs, cls: .close, parser: p, input: input)
             let size = try p.scanMacroFractionSize(input)
             if !size.blank {
                 thickness = .explicit(size.value)
@@ -125,8 +140,32 @@ final class TeXMacroGeneralFractionFrame: TeXParseFrame {
                                                          intent: intent, metadata: metadata, input: input))
     }
 
-    private func delimiter(_ text: String, cls: AtomClass, parser: CompatibilityParser) throws -> String? {
-        if text.isEmpty { return nil }
+    private func delimiter(_ argument: MacroFractionArgument, cls: AtomClass, parser: CompatibilityParser,
+                           input: TextMacroParserCursor) throws -> String? {
+        try input.chargeRetainedSpans(argument.spellings.count)
+        let tokens = argument.spellings.filter { $0 != " " }
+        if tokens.isEmpty { return nil }
+        if tokens.count != 1 || tokens[0] == "{" || tokens[0] == "}" {
+            // A group or a sequence is an ordgroup after the reference's
+            // single-level normalization. Validate the admitted symbol-only
+            // contents; other functions need the full metadata parser.
+            for token in tokens where token != "{" && token != "}" {
+                guard let symbol = parser.registry.symbol(for: token), symbol.limits == nil,
+                      symbol.builtinAlias == nil else {
+                    throw ContractError.invalid("Composite delimiter contains an unselected math atom")
+                }
+                guard let anchor = argument.spans.first else { throw ContractError.invalid("Composite delimiter has no source") }
+                let range = anchor.start..<anchor.end
+                try parser.validateIntrinsicSymbol(symbol, spelling: token, range: range)
+                if let (source, recipe, _) = try parser.selectedSymbolFont(symbol, diagnosticRange: range) {
+                    guard recipe.source == source, FontStyleContract.admits(recipe) else {
+                        throw ContractError.invalid("Composite delimiter has no selected intrinsic font recipe")
+                    }
+                }
+            }
+            return nil
+        }
+        let text = tokens[0]
         guard let symbol = parser.registry.symbol(for: text) else {
             throw ContractError.invalid("Generalized fraction delimiter is outside the selected symbol inventory")
         }

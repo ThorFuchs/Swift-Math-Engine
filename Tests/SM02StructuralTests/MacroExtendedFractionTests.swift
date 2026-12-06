@@ -4,11 +4,12 @@ import RhoeMathCatalog
 import SwiftMathStructural
 
 final class MacroExtendedFractionTests: XCTestCase {
-    private func request(_ text: String, _ registry: RegistrySnapshot, selection: MacroSelection = .sharedV15) throws -> MacroCompileRequest {
+    private func request(_ text: String, _ registry: RegistrySnapshot, selection: MacroSelection = .sharedV15,
+                         budgets: EngineBudgets = .init()) throws -> MacroCompileRequest {
         let source = SourceDocument(key: .init(documentID: "extended-fraction", revision: 1),
                                     text: text, profile: W24Contract.sourceProfile)
         return try .init(compile: .init(sources: .init(primary: source), registry: registry.identity,
-                                       mode: .inline, budgets: .init()), selection: selection)
+                                       mode: .inline, budgets: budgets), selection: selection)
     }
 
     func testExtendedFractionsComposeWithMacrosAndPreserveOrigins() throws {
@@ -102,6 +103,91 @@ final class MacroExtendedFractionTests: XCTestCase {
         }
         guard case .compiled = try engine.compileMacro(request(#"{x\over y}z"#, registry)) else {
             return XCTFail("A valid request must recover after failure")
+        }
+    }
+
+    func testCompositeDelimiterArgumentsRespectGroupingAndExpansion() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let cases: [(String, String?, String?)] = [
+            (#"\genfrac{(x}{y)}{0pt}{1}{a}{b}z"#, nil, nil),
+            (#"\genfrac{{(}}{{)}}{0pt}{1}{a}{b}z"#, nil, nil),
+            (#"\genfrac{{(}x}{)}{0pt}{1}{a}{b}z"#, nil, ")"),
+            (#"\genfrac{( + x}{)}{0pt}{1}{a}{b}z"#, nil, ")"),
+            (#"\def\D{(x}\genfrac{\D}{)}{0pt}{1}{a}{b}z"#, nil, ")"),
+            (#"\def\D{{(}}\genfrac{\D}{)}{0pt}{1}{a}{b}z"#, nil, ")"),
+            (#"\def\D{(x}\genfrac{{\D}}{)}{0pt}{1}{a}{b}z"#, nil, ")"),
+            (#"\mathbf{\genfrac{(x}{)}{0pt}{1}{a}{b}}z"#, nil, ")"),
+            (#"\genfrac(){0pt}{1}{a}{b}z"#, "(", ")")
+        ]
+        for (text, left, right) in cases {
+            let input = try request(text, registry)
+            let result = try engine.compileMacro(input)
+            guard case .compiled(let compilation) = result else { XCTFail("Expected \(text), got \(result)"); continue }
+            let fraction = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.generalizedFractionIntent?.command == .genfrac })
+            let intent = try XCTUnwrap(fraction.generalizedFractionIntent)
+            XCTAssertEqual(intent.leftDelimiterID, left, text)
+            XCTAssertEqual(intent.rightDelimiterID, right, text)
+            let provenance = try XCTUnwrap(intent.macroProvenance)
+            XCTAssertEqual(provenance.arguments.prefix(2).map(\.role), [.leftDelimiter, .rightDelimiter])
+            for argument in provenance.arguments.prefix(2) {
+                for span in argument.origin.spans { try input.compile.sources.primary.validate(span) }
+            }
+            if text.hasPrefix(#"\def"#) {
+                let generated = Set(compilation.inspection.trace.generated.map(\.id))
+                XCTAssertTrue(provenance.metadataTokenIDs[0].contains { generated.contains($0) }, text)
+                if text.hasPrefix(#"\def\D{{(}}"#) {
+                    XCTAssertTrue(compilation.inspection.trace.events.contains {
+                        if case .enterScope(_, _, let opening?) = $0 { return generated.contains(opening) }
+                        return false
+                    }, "A macro-generated group must enter its actual scope")
+                }
+            }
+            XCTAssertTrue(fraction.origin.spans.allSatisfy { $0.end <= text.utf8.count - 1 }, text)
+            XCTAssertTrue(compilation.inspection.draft.nodes.contains {
+                if case .atom(let value, _, _, _) = $0.kind { return value == "z" && $0.origin.spans.contains { $0.start == text.utf8.count - 1 } }
+                return false
+            }, text)
+            guard case .exported(let result) = try engine.exportMacro(compilation) else { XCTFail("Expected MathML for \(text)"); continue }
+            XCTAssertTrue(result.markup.contains("<mfrac"), text)
+        }
+    }
+
+    func testInvalidCompositeDelimiterArgumentsRejectAndRecover() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        for text in [#"\genfrac{(\unknown}{)}{}{0}{a}{b}"#, #"\genfrac{(^}{)}{}{0}{a}{b}"#,
+                     #"\genfrac{\sqrt{x}}{)}{}{0}{a}{b}"#,
+                     #"\genfrac{{(}{)}{}{0}{a}{b}"#] {
+            guard case .rejected = try engine.compileMacro(request(text, registry)) else {
+                XCTFail("Expected rejection for \(text)"); continue
+            }
+        }
+        guard case .compiled = try engine.compileMacro(request(#"\genfrac{(x}{)}{}{0}{a}{b}z"#, registry)) else {
+            return XCTFail("A valid request must recover after malformed delimiter metadata")
+        }
+        let nested = String(repeating: "{", count: 16) + "x" + String(repeating: "}", count: 16)
+        let tooDeep = #"\genfrac{"# + nested + #"}{)}{}{0}{a}{b}"#
+        guard case .rejected(let diagnostics) = try engine.compileMacro(request(tooDeep, registry, budgets: .init(depth: 8))) else {
+            return XCTFail("Excessively nested delimiter metadata must respect the depth budget")
+        }
+        XCTAssertTrue(diagnostics.contains { $0.code == .resourceExhausted })
+    }
+
+    func testCompositeDelimiterInterpretationMatchesExistingSourceCompiler() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        for text in [#"\genfrac{(x}{y)}{}{0}{a}{b}z"#, #"\genfrac{{(}}{{)}}{}{0}{a}{b}z"#,
+                     #"\genfrac{{(}x}{)}{}{0}{a}{b}z"#] {
+            let input = try request(text, registry)
+            guard case .compiled(let plain) = try engine.compile(input.compile),
+                  case .compiled(let macro) = try engine.compileMacro(input) else {
+                XCTFail("Both existing compiler routes must accept \(text)"); continue
+            }
+            let reference = try XCTUnwrap(plain.draft.nodes.first { $0.generalizedFractionIntent?.command == .genfrac }?.generalizedFractionIntent)
+            let observed = try XCTUnwrap(macro.inspection.draft.nodes.first { $0.generalizedFractionIntent?.command == .genfrac }?.generalizedFractionIntent)
+            XCTAssertEqual(observed.leftDelimiterID, reference.leftDelimiterID, text)
+            XCTAssertEqual(observed.rightDelimiterID, reference.rightDelimiterID, text)
         }
     }
 }

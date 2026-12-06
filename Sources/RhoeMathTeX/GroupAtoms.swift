@@ -103,7 +103,7 @@ extension CompatibilityParser {
         return node
     }
 
-    private func validateIntrinsicSymbol(_ symbol: SymbolDeclaration, spelling: String, range: Range<Int>) throws {
+    func validateIntrinsicSymbol(_ symbol: SymbolDeclaration, spelling: String, range: Range<Int>) throws {
         if registry.isW24EverydaySource, spelling.utf8.elementsEqual(W24Contract.intrinsicAlphaInput.utf8) {
             guard alphabet == nil || alphabet == .normal else {
                 throw TeXFailure(code: .unsupportedFeature,
@@ -118,8 +118,9 @@ extension CompatibilityParser {
         }
     }
 
-    func lowerSymbol(_ symbol: SymbolDeclaration, origin: NotationOrigin,
-                             diagnosticRange range: Range<Int>) throws -> NodeID {
+    /// Resolve the selected font without allocating a notation node. This
+    /// also lets scanned metadata validate the same symbol contract.
+    func selectedSymbolFont(_ symbol: SymbolDeclaration, diagnosticRange range: Range<Int>) throws -> (FontSourceAtom, FontAtomRecipe, MathAlphabet?)? {
         if atomContractRevision == FontStyleContract.revision || operatorContext {
             let source = FontSourceAtom(text: symbol.text, role: symbol.role, atomClass: symbol.atomClass,
                 variant: symbol.variant, compatibilityFace: symbol.compatibilityFace, coreText: symbol.coreText)
@@ -143,13 +144,21 @@ extension CompatibilityParser {
                 guard let recipe else {
                     throw TeXFailure(code: .unsupportedFeature, message: "No selected finite font recipe for this source atom/alphabet", range: range)
                 }
-                let atom = try builder.append(.atom(text: recipe.physicalText, role: source.role,
-                    atomClass: source.atomClass, variant: source.variant), origin: origin, fontRecipe: recipe)
-                if let implicit {
-                    return try builder.append(.row([atom]), origin: .init(spans: origin.spans, recipeID: "pinned-font-scope"), fontScope: implicit)
-                }
-                return atom
+                return (source, recipe, implicit)
             }
+        }
+        return nil
+    }
+
+    func lowerSymbol(_ symbol: SymbolDeclaration, origin: NotationOrigin,
+                             diagnosticRange range: Range<Int>) throws -> NodeID {
+        if let (source, recipe, implicit) = try selectedSymbolFont(symbol, diagnosticRange: range) {
+            let atom = try builder.append(.atom(text: recipe.physicalText, role: source.role,
+                atomClass: source.atomClass, variant: source.variant), origin: origin, fontRecipe: recipe)
+            if let implicit {
+                return try builder.append(.row([atom]), origin: .init(spans: origin.spans, recipeID: "pinned-font-scope"), fontScope: implicit)
+            }
+            return atom
         }
         return try builder.append(.atom(text: symbol.text, role: symbol.role, atomClass: symbol.atomClass,
                                         variant: symbol.variant),

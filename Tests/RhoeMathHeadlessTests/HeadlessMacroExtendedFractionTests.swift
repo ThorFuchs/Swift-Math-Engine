@@ -7,7 +7,8 @@ import RhoeMathHeadless
 final class HeadlessMacroExtendedFractionTests: XCTestCase {
     func testExtendedFractionsProducePDFAndPNG() throws {
         let engine = HeadlessEngine()
-        for source in [#"\cfrac{x}{\frac{1}{y}}z"#, #"\genfrac{(}{)}{0pt}{1}{x}{y}z"#, #"{x\over y}z"#, #"{x\above 1pt y}z"#] {
+        for source in [#"\cfrac{x}{\frac{1}{y}}z"#, #"\genfrac{(}{)}{0pt}{1}{x}{y}z"#,
+                       #"\genfrac{(x}{)}{0pt}{1}{a}{b}z"#, #"{x\over y}z"#, #"{x\above 1pt y}z"#] {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 let pdf = try engine.render(.init(source: source, input: .sharedV15, output: .pdf(backend)))
                 XCTAssertFalse(try XCTUnwrap(pdf.nativeLayout).displayList.operations.isEmpty)
