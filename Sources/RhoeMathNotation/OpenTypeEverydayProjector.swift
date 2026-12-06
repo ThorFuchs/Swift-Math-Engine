@@ -40,7 +40,9 @@ extension OpenTypeSemanticProjector {
             throw OpenTypeProjectionFailure(code: .resourceMismatch,
                 message: "Everyday projection requires the exact W24 source/compiler tuple")
         }
-        guard document.draft.sources.definitions.isEmpty else {
+        // The V15 shared path accepts only the live authenticated macro result;
+        // older finite profiles retain their original definition-source refusal.
+        guard document.draft.sources.definitions.isEmpty || macroSharedV15 else {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature,
                 message: "Everyday projection does not admit author macro definitions")
         }

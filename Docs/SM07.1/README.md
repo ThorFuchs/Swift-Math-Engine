@@ -11,7 +11,7 @@ print(mathML.markup)
 // Preserve mathML.stylesheet where the Presentation policy requires it.
 ```
 
-`CompiledMath` retains the live authenticated result, rather than a decodable AST. Macro definitions in source are enabled by default and are request-local. Set `MathCompileOptions.macros = .disabled` to select the existing non-macro compiler. Supplying an external macro dictionary is not yet implemented. Source ranges are half-open UTF-8 byte offsets with document identity and revision. MathML Core is explicitly selected with `mathMLCore` and can return an unsupported error; it never falls back to Presentation.
+`CompiledMath` retains the live authenticated result, rather than a decodable AST. Macro definitions in source are enabled by default and are request-local. Set `MathCompileOptions.macros = .disabled` to select the existing non-macro compiler. Caller definitions can be supplied as a `MathMacroSet`; each declaration is a separately identified source document as described below. Source ranges are half-open UTF-8 byte offsets with document identity and revision. MathML Core is explicitly selected with `mathMLCore` and can return an unsupported error; it never falls back to Presentation.
 
 On supported Apple platforms, `pdf` and `png` use the existing native owners and renderers. `withLayout` accepts an explicit output list, performs one layout and produces immutable output snapshots while the native owner is valid; the callback receives only data/metrics after owner cleanup. The returned font identities expose selected binary digests. Both KaTeX and OpenType profiles use the existing pinned resources. A supplied `MathFontProvider` provides bytes but the existing renderer still enforces the pinned STIX identities; arbitrary custom math fonts are not yet supported. No network download, system-font installation or silent fallback occurs. SVG and non-Apple physical rendering report unavailability.
 
@@ -47,7 +47,7 @@ The official Swift 6.4.2 compiler and matching WASI SDK built the separate WASI 
 
 ## SM07.1.1 development findings
 
-The public options currently select request-local source macros or disable macros; they do not yet accept a caller-supplied macro set. The authenticated macro request rejects auxiliary definition sources and its token tape is tied to the primary document. A provenance-aware extension must admit and budget definition sources, retain their separate source identities in traces, and define caller/builtin and source-definition precedence, duplicates and validation. Prefixing definitions to the expression would change the authenticated primary source and its MathML source annotation, so it is not used as a substitute.
+The SM07.1.1 baseline did not accept caller definitions; SM07.1.2 adds them through separately authenticated source documents as described below.
 
 The current public W24 selection explicitly refuses the tested Core export for both macro and plain compilation; the Core method exists but no successful public Core example is established here. Presentation export remains available.
 
@@ -57,4 +57,31 @@ The external consumer also constructs `MathView` from the already compiled expre
 
 With the matching official Swift 6.4.2 WASI compiler/SDK and WasmKit 0.3.1, the isolated SHA-256, resource, source-document, W24 registry, compile-request and compiler-construction controls exited successfully. A plain `TeXCompiler` call printed its successful-compilation marker but the process exited with a trap in `__stdio_exit`; it is not a passing runtime test. The macro-enabled public compile trapped in generic metadata/allocation while constructing authenticated notation, with `OperatorDelimiterContract.validate` present in that stack. These finite observations do not establish the root cause or rule out earlier corruption; macro expansion and MathML output are not qualified on WASI.
 
-The local SM07.1.1 macOS regression selection passed 78 XCTest methods: eight public-engine, three CLI, one SwiftUI, five structural, 55 TeX, three headless and three foundation tests. The standalone SwiftPM consumer built and executed with the new SwiftUI example. The suite exercises source-macro request isolation, recursion budgets, retained Presentation/PDF/PNG and scoped multi-output reuse, explicit Core refusal, and CLI input/output and failure codes. It does not exercise a caller-supplied macro set because that contract remains unimplemented.
+The local SM07.1.1 macOS regression selection passed 78 XCTest methods: eight public-engine, three CLI, one SwiftUI, five structural, 55 TeX, three headless and three foundation tests. The standalone SwiftPM consumer built and executed with the new SwiftUI example. The suite exercises source-macro request isolation, recursion budgets, retained Presentation/PDF/PNG and scoped multi-output reuse, explicit Core refusal, and CLI input/output and failure codes. That earlier run predates caller-supplied macro sets.
+
+
+## SM07.1.2 caller macro sources
+
+```swift
+import SwiftMathEngine
+var options = MathCompileOptions()
+options.macroSet = MathMacroSet([
+    MathMacroDefinition(source: #"\def\square#1{#1^2}"#,
+                        documentID: "caller.square", revision: 1)
+])
+let engine = MathEngine()
+let compiled = try engine.compile(#"\sqrt{\square{x}}"#, options: options)
+let presentation = try engine.presentationMathML(compiled)
+```
+
+Each immutable definition supplies its exact original UTF-8 declaration, document ID and revision. The current input contract admits **one `\def` declaration per definition source**, including the existing parser's parameter and delimiter forms; the declaration must start at the beginning of its source, and other declaration forms as caller inputs are rejected. The compiler scans and validates each definition before parsing the primary expression, records its actual token identities and source ranges, and installs it into the existing request-local macro namespace. The primary source and its Presentation MathML source annotation remain unchanged. Definition diagnostics identify the definition document; failed macro expansion carries the real invocation and definition spans when available.
+
+Caller names are byte-exact and duplicates within a set are rejected. Distinct source identities, including the primary identity, are required. Caller definitions shadow the compiler's expandable builtins and commands, matching the existing authored-before-builtin lookup. An expression's own `\def` or `\renewcommand` can replace a caller definition according to the existing namespace and group-scope rules; `\newcommand` rejects an already-defined name. Definitions and all subsequent assignments are request-local. The existing source-byte, token, expansion and depth budgets apply to the combined source archive and expansion. Invalid syntax and invalid parameter references in parameterized definitions are rejected; recursion is bounded by the existing expansion limits. Passing a nonempty macro set with macro mode disabled is an error. This is the existing selected macro subset, not a claim of full KaTeX macro compatibility.
+
+## Core and WASI status
+
+For `x+1` with the public W24 selection, both `.source` and `.disabled` compilation followed by `mathMLCore` (the `.candidate2025` target) return `unsupported` and a `resourceMismatch` diagnostic: `Core target requires its exact released source selection`. Simple arithmetic is representable in Core, and the existing lower-level first-slice structural test successfully exports its separately selected source to Core; the public facade does not currently select that path. Presentation output is not relabeled as Core.
+
+The preceding WASI diagnosis remains unresolved. A minimal next diagnostic would use the same Swift 6.4.2 compiler, matching WASI SDK and WasmKit 0.3.1 to repeat the existing isolated plain and macro cases with symbolized stack traces, compare their runtime shutdown and notation-validation failures, and retain the exact executable and resource identities. This proposal is not evidence that the trap has been fixed or that WASI compilation is supported.
+
+On the local macOS development host, the SM07.1.2 macro, public API, CLI, structural, TeX, native and foundation selection passed 86 XCTest methods. After the final diagnostic-path adjustment, the seven caller-macro tests, the separate provenance test and the existing lower-level Core example were rerun successfully. The independent `SwiftMathMacroConsumer` executable, which imports only `SwiftMathEngine`, built and printed `Caller macro consumer passed`. Linux, iOS and WASI execution were not performed for this increment.

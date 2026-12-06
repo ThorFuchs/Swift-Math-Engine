@@ -8,5 +8,10 @@ let package = Package(
     name: "SwiftMathConsumer",
     platforms: [.macOS("27.0")],
     dependencies: [.package(path: "../..")],
-    targets: [.executableTarget(name: "SwiftMathConsumer", dependencies: consumerDependencies)]
+    targets: [
+        .executableTarget(name: "SwiftMathConsumer", dependencies: consumerDependencies),
+        .executableTarget(name: "SwiftMathMacroConsumer", dependencies: [
+            .product(name: "SwiftMathEngine", package: "Swift-Math-Engine")
+        ])
+    ]
 )

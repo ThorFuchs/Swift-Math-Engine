@@ -1181,7 +1181,10 @@ final class CompatibilityParser {
     func text(at index: Int) -> String { tokenTape.spellings[index] }
     /// Reuse this parser's exact authored lexer output; this does not activate macro parsing.
     func makeMacroState() throws -> TextMacroFrontendState {
-        try TextMacroFrontendState(source: request.sources.primary, budgets: request.budgets, parserTape: tokenTape)
+        try request.sources.validate(budgets: request.budgets)
+        let state = try TextMacroFrontendState(source: request.sources.primary, budgets: request.budgets, parserTape: tokenTape)
+        try state.installCallerDefinitions(request.sources.definitions, budgets: request.budgets)
+        return state
     }
     /// Construct lazy request-local input from this parser's exact tape. This
     /// does not activate macros or advance the existing parser cursor.

@@ -97,10 +97,16 @@ public enum TextCompilationContract {
         let source = draft.sources.primary
         let expectedProducer = sharedMacro ? (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer) ? MacroCompilationContract.sharedV15CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer) ? MacroCompilationContract.sharedV14CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer) ? MacroCompilationContract.sharedV13CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer) ? MacroCompilationContract.sharedV12CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer) ? MacroCompilationContract.sharedV11CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer) ? MacroCompilationContract.sharedV10CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer) ? MacroCompilationContract.sharedV9CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer) ? MacroCompilationContract.sharedV8CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer) ? MacroCompilationContract.sharedV7CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer) ? MacroCompilationContract.sharedV6CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV5CompilerProducer) ? MacroCompilationContract.sharedV5CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV4CompilerProducer) ? MacroCompilationContract.sharedV4CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV3CompilerProducer) ? MacroCompilationContract.sharedV3CompilerProducer : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV2CompilerProducer) ? MacroCompilationContract.sharedV2CompilerProducer : MacroCompilationContract.sharedCompilerProducer) : source.profile == .katex0191TextV1 ? compilerProducer
             : source.profile == .katex0191TextV2 ? unicodeCompilerProducer : source.profile == .katex0191TextV3 ? accentCompilerProducer : expandedCompilerProducer
-        guard ((sharedMacro && source.profile == .katex0191) || (!sharedMacro && (source.profile == .katex0191TextV1 || source.profile == .katex0191TextV2 || source.profile == .katex0191TextV3 || source.profile == .katex0191TextV4))), draft.sources.definitions.isEmpty,
+        guard ((sharedMacro && source.profile == .katex0191) || (!sharedMacro && (source.profile == .katex0191TextV1 || source.profile == .katex0191TextV2 || source.profile == .katex0191TextV3 || source.profile == .katex0191TextV4))), (draft.sources.definitions.isEmpty || (sharedMacro && expectedProducer == MacroCompilationContract.sharedV15CompilerProducer)),
               draft.registry == (try W24Contract.sourceRegistry),
               draft.producer == .compatibilityCompiler(revision: expectedProducer) else {
             throw ContractError.invalid("Text notation has an incompatible source selection")
+        }
+        func validateContributor(_ span: SourceSpan) throws {
+            guard let document = ([source] + draft.sources.definitions).first(where: { $0.key == span.source }) else {
+                throw ContractError.invalid("Text contributor source is missing")
+            }
+            try document.validate(span)
         }
         var nodes: [NodeID: NotationNode] = [:]
         for node in draft.nodes { nodes[node.id] = node }
@@ -127,7 +133,7 @@ public enum TextCompilationContract {
                           effective == (inherited ?? .init()).applying(command) else {
                         throw ContractError.invalid("Macro text scope has invalid contributors or inherited style")
                     }
-                    for span in contributors { try source.validate(span) }
+                    for span in contributors { try validateContributor(span) }
                     childStyle = effective
                 case .leaf(let kind, let authoredSpan, let logical):
                     guard inherited != nil, case .atom(let text, .text, .ordinary, .normal) = node.kind,
@@ -155,7 +161,7 @@ public enum TextCompilationContract {
                           contributors.count <= budgets.tokens, node.origin.spans == contributors else {
                         throw ContractError.invalid("Generated text leaf lacks its selected contributor identity")
                     }
-                    for span in contributors { try source.validate(span) }
+                    for span in contributors { try validateContributor(span) }
                     guard (kind == .space && logical == "\u{00a0}") ||
                           (kind == .ordinary && logical.unicodeScalars.count == 1) else {
                         throw ContractError.invalid("Generated text leaf is outside the selected text slice")

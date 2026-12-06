@@ -7,6 +7,23 @@ import SwiftMathStructural
 public enum MathMacroPolicy: Sendable { case source, disabled }
 public enum MathMode: Sendable { case inline, display }
 
+/// One original TeX \def declaration, with its own immutable source identity.
+public struct MathMacroDefinition: Sendable {
+    public let source: String
+    public let documentID: String
+    public let revision: UInt64
+    public init(source: String, documentID: String, revision: UInt64 = 0) {
+        self.source = source; self.documentID = documentID; self.revision = revision
+    }
+}
+
+/// Definitions are installed into a fresh namespace for each compilation.
+public struct MathMacroSet: Sendable {
+    public let definitions: [MathMacroDefinition]
+    public init(_ definitions: [MathMacroDefinition]) { self.definitions = definitions }
+}
+
+
 public struct MathResourceLimits: Sendable {
     public var sourceBytes = 65_536
     public var tokens = 16_384
@@ -26,6 +43,7 @@ public struct MathCompileOptions: Sendable {
     public var documentID = "math"
     public var revision: UInt64 = 0
     public var macros: MathMacroPolicy = .source
+    public var macroSet = MathMacroSet([])
     public var limits = MathResourceLimits()
     public init() {}
 }
@@ -88,7 +106,13 @@ public struct MathEngine: Sendable {
         do {
             let registry = try RegistrySnapshot.w24EverydaySource()
             let document = SourceDocument(key: .init(documentID: options.documentID, revision: options.revision), text: source, profile: W24Contract.sourceProfile)
-            let request = try CompileRequest(sources: .init(primary: document), registry: registry.identity,
+            guard options.macros == .source || options.macroSet.definitions.isEmpty else {
+                throw MathCompilationError([.init(code: "invalidMacroConfiguration", severity: "error", message: "Caller definitions require source macro mode", ranges: [])])
+            }
+            let definitions = options.macroSet.definitions.map { definition in
+                SourceDocument(key: .init(documentID: definition.documentID, revision: definition.revision), text: definition.source, profile: W24Contract.sourceProfile)
+            }
+            let request = try CompileRequest(sources: .init(primary: document, definitions: definitions), registry: registry.identity,
                 mode: options.mode == .inline ? .inline : .display, budgets: options.limits.internalValue)
             let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
             switch options.macros {

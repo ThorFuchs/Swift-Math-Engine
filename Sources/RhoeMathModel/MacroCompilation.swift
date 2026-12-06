@@ -133,7 +133,7 @@ public struct MacroCompileRequest: Codable, Hashable, Sendable {
     public let selection: MacroSelection
     public init(compile: CompileRequest, selection: MacroSelection) throws {
         guard compile.sources.primary.profile == W24Contract.sourceProfile,
-              compile.sources.definitions.isEmpty,
+              (compile.sources.definitions.isEmpty || selection == .sharedV15),
               compile.registry == (try W24Contract.sourceRegistry) else {
             throw ContractError.invalid("Macro request requires the exact W24 base source and registry")
         }

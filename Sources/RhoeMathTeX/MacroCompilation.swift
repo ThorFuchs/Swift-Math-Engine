@@ -12,10 +12,12 @@ extension TeXCompiler: MacroCompiling {
         guard registry.isW24EverydaySource, registry.identity == compile.registry else {
             return reject(.resourceMismatch, "Macro compiler requires the exact W24 base registry")
         }
+        var capturedParser: CompatibilityParser?
         do {
             let parser = try CompatibilityParser(request: compile, registry: registry,
                 lexer: .init(bytes: Array(source.text.utf8), tokenBudget: compile.budgets.tokens),
                 compilerRevision: request.selection.compilerProducer, fontRecipes: fontRecipes)
+            capturedParser = parser
             let structural = request.selection == .sharedV2 || request.selection == .sharedV3 || request.selection == .sharedV4 || request.selection == .sharedV5 || request.selection == .sharedV6 || request.selection == .sharedV7 || request.selection == .sharedV8 || (request.selection == .sharedV9 || (request.selection == .sharedV10 || (request.selection == .sharedV11 || (request.selection == .sharedV12 || (request.selection == .sharedV13 || (request.selection == .sharedV14 || request.selection == .sharedV15))))))
             let shared = request.selection == .sharedV1 || structural
             let builtins = request.selection == .builtinsV1 || shared
@@ -29,17 +31,28 @@ extension TeXCompiler: MacroCompiling {
                 producer: .compatibilityCompiler(revision: request.selection.compilerProducer),
                 root: old.root, nodes: old.nodes, atomContractRevision: old.atomContractRevision)
             return .compiled(try AuthenticatedMacroCompilation(request: request, draft: draft, trace: trace))
+        } catch let failure as CallerDefinitionFailure {
+            return .rejected([.init(code: failure.code, severity: .error, backend: .source, sourceProfile: source.profile,
+                spans: [failure.span], message: failure.message)])
         } catch let failure as TeXFailure {
             return .rejected([.init(code: failure.code, severity: .error, backend: .source,
                 sourceProfile: source.profile, spans: [.init(source: source.key, start: failure.range.lowerBound, end: failure.range.upperBound)], message: failure.message)])
         } catch let failure as TextMacroWorkBudget.Failure {
-            return reject(.resourceExhausted, "Macro work budget exhausted: " + failure.dimension.rawValue)
+            let spans = capturedParser?.activeMacroCursor?.failedExpansionSpans ?? []
+            return .rejected([.init(code: .resourceExhausted, severity: .error, backend: .source, sourceProfile: source.profile,
+                spans: spans, message: "Macro work budget exhausted: " + failure.dimension.rawValue)])
         } catch ContractError.limitExceeded(let budget) {
-            return reject(.resourceExhausted, "Macro/source budget exhausted: " + budget)
+            let spans = capturedParser?.activeMacroCursor?.failedExpansionSpans ?? []
+            return .rejected([.init(code: .resourceExhausted, severity: .error, backend: .source, sourceProfile: source.profile,
+                spans: spans, message: "Macro/source budget exhausted: " + budget)])
         } catch ContractError.invalid(let message) {
-            return reject(.invalidNotation, message)
+            let spans = capturedParser?.activeMacroCursor?.failedExpansionSpans ?? []
+            return .rejected([.init(code: .invalidNotation, severity: .error, backend: .source, sourceProfile: source.profile,
+                spans: spans, message: message)])
         } catch {
-            return reject(.unsupportedFeature, "Macro source rejected: \(error)")
+            let spans = capturedParser?.activeMacroCursor?.failedExpansionSpans ?? []
+            return .rejected([.init(code: .unsupportedFeature, severity: .error, backend: .source, sourceProfile: source.profile,
+                spans: spans, message: "Macro source rejected: \(error)")])
         }
     }
 }

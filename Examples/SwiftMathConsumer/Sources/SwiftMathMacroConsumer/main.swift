@@ -1,0 +1,16 @@
+import SwiftMathEngine
+
+var options = MathCompileOptions()
+options.macroSet = MathMacroSet([
+    MathMacroDefinition(source: #"\def\square#1{#1^2}"#, documentID: "consumer.square", revision: 1),
+    MathMacroDefinition(source: #"\def\half#1{\frac{\square{#1}}{2}}"#, documentID: "consumer.half", revision: 1)
+])
+let engine = MathEngine()
+let source = #"\sqrt{\half{x}}"#
+let compiled = try engine.compile(source, options: options)
+let output = try engine.presentationMathML(compiled)
+guard output.markup.contains("<mfrac"), output.markup.contains("<msqrt"),
+      output.markup.contains(source), !output.markup.contains(#"\def\square"#) else {
+    fatalError("Consumer macro result or source annotation differs")
+}
+print("Caller macro consumer passed")

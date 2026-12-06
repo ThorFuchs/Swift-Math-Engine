@@ -12,6 +12,7 @@ final class TextMacroParserCursor {
     }
 
     private let state: TextMacroFrontendState
+    var failedExpansionSpans: [SourceSpan] { state.failedExpansionSpans }
     private let builtinControls: Bool
     private var stream = TextMacroTokenStream()
     private var cached: Token?

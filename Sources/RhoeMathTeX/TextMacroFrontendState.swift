@@ -5,6 +5,12 @@ import RhoeMathCatalog
 /// public compiler, a second source archive, or an admitted registry selection.
 /// The flat parser must eventually drive these operations at its actual scope
 /// and token-consumption points; eager preprocessing would change semantics.
+struct CallerDefinitionFailure: Error {
+    let code: Diagnostic.Code
+    let message: String
+    let span: SourceSpan
+}
+
 final class TextMacroFrontendState {
     /// Parser-facing location identity. Generated tokens have no synthetic
     /// byte offset; their contributors refer only to actual authored spans.
@@ -85,6 +91,9 @@ final class TextMacroFrontendState {
     private(set) var generatedOrigins: [UInt32: TextMacroExpansionToken.Origin] = [:]
     private(set) var generatedEventIndices: [UInt32: Int] = [:]
     private(set) var expansionEvents: [TextMacroExpansionResult] = []
+    private var auxiliaryReferences: [TextMacroTokenReference] = []
+    private var auxiliarySpans: [SourceSpan] = []
+    private var totalOriginalCount: Int { originalTokens.count + auxiliaryReferences.count }
     private var nextTokenID: UInt32
     private var nextScopeID: UInt32 = 0
     private var scopeIDs: [UInt32] = []
@@ -95,6 +104,7 @@ final class TextMacroFrontendState {
         let definition: TextMacroScannedDefinition
     }
     private var definitions: [InstalledDefinition] = []
+    private(set) var failedExpansionSpans: [SourceSpan] = []
 
     convenience init(source: SourceDocument, budgets: EngineBudgets) throws {
         try SourceArchive(primary: source).validate(budgets: budgets)
@@ -150,6 +160,75 @@ final class TextMacroFrontendState {
         self.arena = arena
         self.nextTokenID = UInt32(original.count)
         self.work = work
+    }
+
+    /// Install one real declaration per separately identified definition source.
+    /// All original tokens enter the request arena before any expansion token.
+    func installCallerDefinitions(_ sources: [SourceDocument], budgets: EngineBudgets) throws {
+        guard generatedOrigins.isEmpty, definitions.isEmpty else { throw ContractError.invalid("Caller definitions must precede expansion") }
+        var tapes: [(SourceDocument, [TextMacroTokenReference])] = []
+        for document in sources {
+            do {
+                try work.charge(.sourceBytes, amount: document.text.utf8.count)
+                let lexer = TeXLexer(bytes: Array(document.text.utf8), tokenBudget: budgets.tokens)
+                let tape = try TeXParserTokenTape.scan(source: document, lexer: lexer, mode: .ordinary, maximumDepth: min(budgets.depth, 128)) {
+                    try self.work.charge(.tokens)
+                }
+                guard UInt64(tape.tokens.count) <= UInt64(UInt32.max - nextTokenID) else { throw ContractError.limitExceeded("caller macro token IDs") }
+                guard tape.tokens.count <= Int.max / 3 else { throw ContractError.limitExceeded("caller macro token work") }
+                try work.charge(.tokens, amount: tape.tokens.count * 3)
+                var refs: [TextMacroTokenReference] = []
+                for (token, spelling) in zip(tape.tokens, tape.spellings) {
+                    let reference = TextMacroTokenReference(id: nextTokenID, spelling: spelling, arenaIdentity: arenaIdentity)
+                    nextTokenID += 1
+                    arena[reference.id] = reference
+                    auxiliaryReferences.append(reference)
+                    auxiliarySpans.append(try document.span(token.spellingRange))
+                    refs.append(reference)
+                }
+                tapes.append((document, refs))
+            } catch let failure as TextMacroWorkBudget.Failure { throw failure }
+              catch {
+                let span = try document.span(0..<document.text.utf8.count)
+                throw CallerDefinitionFailure(code: .invalidSyntax, message: "Invalid caller macro definition: \(error)", span: span)
+            }
+        }
+        var names = Set<[UInt8]>()
+        for (document, tokens) in tapes {
+            do {
+                guard tokens.count >= 2, tokens[0].spelling == "\\def", tokens[1].spelling.hasPrefix("\\"), tokens[1].spelling.count > 1 else {
+                    throw ContractError.invalid("Expected one \\def declaration with a control-sequence name")
+                }
+                guard names.insert(Array(tokens[1].spelling.utf8)).inserted else { throw ContractError.invalid("Duplicate caller macro name") }
+                var reader = TextMacroArrayInput(tokens: tokens, cursor: 1)
+                try define(command: tokens[0], input: &reader, expandedControls: false, builtinControls: true)
+                guard let installed = definitions.last else { throw ContractError.invalid("Definition was not installed") }
+                let body = installed.definition.body.argumentIDs
+                if installed.definition.parameterCount > 0 {
+                    var index = 0
+                    while index < body.count {
+                        try work.charge(.tokens)
+                        guard let token = arena[body[index]] else { throw ContractError.invalid("Missing definition token") }
+                        if token.spelling == "#" {
+                            guard index + 1 < body.count, let next = arena[body[index + 1]] else { throw ContractError.invalid("Incomplete macro parameter") }
+                            if next.spelling != "#" {
+                                let bytes = Array(next.spelling.utf8)
+                                guard bytes.count == 1, (49...57).contains(bytes[0]), Int(bytes[0] - 48) <= installed.definition.parameterCount else {
+                                    throw ContractError.invalid("Invalid macro parameter reference")
+                                }
+                            }
+                            index += 2
+                        } else { index += 1 }
+                    }
+                }
+                while let next = reader.peek(), next.spelling == " " { _ = try reader.pop(work: &work) }
+                guard reader.peek() == nil else { throw ContractError.invalid("A caller definition source must contain exactly one declaration") }
+            } catch let failure as TextMacroWorkBudget.Failure { throw failure }
+              catch {
+                let span = try document.span(0..<document.text.utf8.count)
+                throw CallerDefinitionFailure(code: .invalidSyntax, message: "Invalid caller macro definition: \(error)", span: span)
+            }
+        }
     }
 
     func enterScope(openingTokenID: UInt32? = nil, bracket: Bool = false) throws {
@@ -504,8 +583,25 @@ final class TextMacroFrontendState {
               case .authored(let id) = namespace.lookup(invocation.spelling),
               Int(id) < definitions.count else { throw ContractError.invalid("Undefined authored macro") }
         try work.charge(.tokens)
-        let event = try TextMacroExpansion.expand(definitionID: id, definition: definitions[Int(id)].definition,
-            invocationID: invocation.id, arena: arena, input: &input, work: &work)
+        let event: TextMacroExpansionResult
+        do {
+            event = try TextMacroExpansion.expand(definitionID: id, definition: definitions[Int(id)].definition,
+                invocationID: invocation.id, arena: arena, input: &input, work: &work)
+        } catch {
+            var actual = invocation.id
+            while Int(actual) >= totalOriginalCount, let index = generatedEventIndices[actual],
+                  expansionEvents.indices.contains(index), expansionEvents[index].invocationID < actual {
+                actual = expansionEvents[index].invocationID
+            }
+            failedExpansionSpans = (try? sourceSpan(for: actual)).map { [$0] } ?? []
+            let installed = definitions[Int(id)]
+            if let start = try? sourceSpan(for: installed.primitiveTokenID),
+               let endID = installed.definition.body.removedOuterBraceIDs.last,
+               let end = try? sourceSpan(for: endID), start.source == end.source, start.start <= end.end {
+                failedExpansionSpans.append(.init(source: start.source, start: start.start, end: end.end))
+            }
+            throw error
+        }
         guard UInt64(event.output.count) <= UInt64(UInt32.max - nextTokenID),
               event.output.count <= Int.max / 4 else { throw ContractError.limitExceeded("generated token IDs") }
         // Charge retained arena, origin, event-link and returned-stream references.
@@ -642,8 +738,11 @@ final class TextMacroFrontendState {
     }
 
     func sourceSpan(for tokenID: UInt32) throws -> SourceSpan {
-        guard Int(tokenID) < originalTokens.count else { throw ContractError.invalid("Unknown original token") }
-        return try source.span(originalTokens[Int(tokenID)].spellingRange)
+        let index = Int(tokenID)
+        if index < originalTokens.count { return try source.span(originalTokens[index].spellingRange) }
+        let auxiliary = index - originalTokens.count
+        guard auxiliarySpans.indices.contains(auxiliary) else { throw ContractError.invalid("Unknown original token") }
+        return auxiliarySpans[auxiliary]
     }
 
     /// Resolve only an exact arena token from this request. This is an internal
@@ -652,7 +751,7 @@ final class TextMacroFrontendState {
         guard let known = arena[token.id], known == token else {
             throw TextMacroArgumentError.mismatchedArenaToken(token.id)
         }
-        if Int(token.id) < originalTokens.count { return .authored(try sourceSpan(for: token.id)) }
+        if Int(token.id) < totalOriginalCount { return .authored(try sourceSpan(for: token.id)) }
         guard let origin = generatedOrigins[token.id], let eventIndex = generatedEventIndices[token.id],
               expansionEvents.indices.contains(eventIndex), expansionEvents[eventIndex].invocationID < token.id else {
             throw ContractError.invalid("Missing or invalid generated parser location")
@@ -668,16 +767,16 @@ final class TextMacroFrontendState {
         let generatedCount = generatedOrigins.count
         guard generatedCount == generatedEventIndices.count,
               generatedCount <= Int.max / 2,
-              originalTokens.count <= Int.max - 2 * generatedCount,
-              originalTokens.count + 2 * generatedCount <= Int.max - definitions.count,
-              originalTokens.count + 2 * generatedCount + definitions.count <= Int.max - expansionEvents.count,
-              originalTokens.count + 2 * generatedCount + definitions.count + expansionEvents.count <= Int.max - lifecycle.count else {
+              totalOriginalCount <= Int.max - 2 * generatedCount,
+              totalOriginalCount + 2 * generatedCount <= Int.max - definitions.count,
+              totalOriginalCount + 2 * generatedCount + definitions.count <= Int.max - expansionEvents.count,
+              totalOriginalCount + 2 * generatedCount + definitions.count + expansionEvents.count <= Int.max - lifecycle.count else {
             throw ContractError.limitExceeded("macro trace records")
         }
         // The sort materializes IDs as well as the generated result records.
-        try work.charge(.tokens, amount: originalTokens.count + 2 * generatedCount + definitions.count + expansionEvents.count + lifecycle.count)
+        try work.charge(.tokens, amount: totalOriginalCount + 2 * generatedCount + definitions.count + expansionEvents.count + lifecycle.count)
         var originals: [TokenTrace.Original] = []
-        for reference in references {
+        for reference in references + auxiliaryReferences {
             originals.append(.init(id: reference.id, spelling: reference.spelling, span: try sourceSpan(for: reference.id)))
         }
         var generated: [TokenTrace.Generated] = []
@@ -704,7 +803,7 @@ final class TextMacroFrontendState {
         var pending = [tokenID]
         var result: [SourceSpan] = []
         while let id = pending.popLast() {
-            if Int(id) < originalTokens.count {
+            if Int(id) < totalOriginalCount {
                 try work.charge(.tokens)
                 result.append(try sourceSpan(for: id))
                 continue
