@@ -42,7 +42,9 @@ final class SwiftMathEngineTests: XCTestCase {
         let compiled = try engine.compile("x+1")
         do { _ = try engine.mathMLCore(compiled) }
         catch let error as MathOutputError { XCTAssertFalse(error.message.isEmpty) }
+        #if !os(macOS)
         XCTAssertThrowsError(try engine.svg(compiled)) { XCTAssertTrue($0 is MathOutputError) }
+        #endif
     }
 }
 

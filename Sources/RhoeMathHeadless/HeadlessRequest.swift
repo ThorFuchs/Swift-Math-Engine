@@ -48,6 +48,7 @@ public enum HeadlessOpenTypeMathSelection: String, Sendable {
 public enum HeadlessOutput: Sendable {
     case pdf(HeadlessBackend)
     case png(HeadlessBackend, pixelsPerPoint: Double)
+    case svg(HeadlessBackend)
     /// The named broader Presentation MathML target, not strict MathML Core.
     case presentationMathML
 }

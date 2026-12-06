@@ -138,9 +138,6 @@ public struct MathEngine: Sendable {
     public func mathMLCore(_ expression: CompiledMath) throws -> MathMLResult {
         try export(expression, target: .candidate2025)
     }
-    public func svg(_ expression: CompiledMath) throws -> String {
-        throw MathOutputError(.unavailable, "SVG rendering is not available")
-    }
     private func export(_ expression: CompiledMath, target: CoreTarget) throws -> MathMLResult {
         do {
             let engine = StructuralEngine(registry: expression.registry, middleSpacing: .classlessMiddle,

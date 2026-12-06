@@ -11,15 +11,24 @@ public protocol MathFontProvider: Sendable {
     func textFontData(for face: MathTextFace) throws -> Data?
 }
 public extension MathFontProvider { func textFontData(for face: MathTextFace) throws -> Data? { nil } }
+/// sRGB components in the closed range 0...1; validated when rendering.
+public struct MathColor: Sendable {
+    public let red: Double, green: Double, blue: Double, alpha: Double
+    public init(red: Double, green: Double, blue: Double, alpha: Double = 1) {
+        self.red = red; self.green = green; self.blue = blue; self.alpha = alpha
+    }
+    public static let black = Self(red: 0, green: 0, blue: 0)
+}
 public struct MathLayoutOptions: Sendable {
     public var profile: MathLayoutProfile = .openTypeMath
     public var pointSize: Double = 20
     public var padding: Double = 2
+    public var foreground: MathColor = .black
     public var maxPixels: Int = 16_777_216
     public var fontProvider: (any MathFontProvider)? = nil
     public init() {}
 }
-public enum MathPhysicalOutput: Sendable { case pdf, png(pixelsPerPoint: Double) }
+public enum MathPhysicalOutput: Sendable { case svg, pdf, png(pixelsPerPoint: Double) }
 public struct MathFontIdentifier: Sendable, Equatable {
     public let id: String
     public let sha256: String
@@ -36,7 +45,7 @@ public struct MathRenderedOutput: Sendable {
 }
 
 extension MathEngine {
-    /// Both outputs are drawn from one layout while native resources remain owned by the engine.
+    /// Requested outputs are drawn from one layout while native resources remain owned by the engine.
     public func withLayout<T>(_ expression: CompiledMath, options: MathLayoutOptions = .init(),
                               outputs: [MathPhysicalOutput], _ body: ([MathRenderedOutput]) throws -> T) throws -> T {
         #if canImport(RhoeMathHeadless)
@@ -51,6 +60,11 @@ extension MathEngine {
         #else
         throw MathOutputError(.unavailable, "Physical rendering is unavailable on this platform")
         #endif
+    }
+    public func svg(_ expression: CompiledMath, options: MathLayoutOptions = .init()) throws -> String {
+        let data = try withLayout(expression, options: options, outputs: [.svg]) { $0[0].data }
+        guard let value = String(data: data, encoding: .utf8) else { throw MathOutputError(.failed, "SVG is not UTF-8") }
+        return value
     }
     public func pdf(_ expression: CompiledMath, options: MathLayoutOptions = .init()) throws -> Data {
         try withLayout(expression, options: options, outputs: [.pdf]) { $0[0].data }
@@ -67,7 +81,7 @@ extension MathEngine {
         }
         let backend: HeadlessBackend = options.profile == .openTypeMath ? .openType : .kaTeXFonts
         let requested: [HeadlessOutput] = outputs.map {
-            switch $0 { case .pdf: .pdf(backend); case .png(let scale): .png(backend, pixelsPerPoint: scale) }
+            switch $0 { case .svg: .svg(backend); case .pdf: .pdf(backend); case .png(let scale): .png(backend, pixelsPerPoint: scale) }
         }
         guard let first = requested.first else { throw MathOutputError(.failed, "At least one output is required") }
         let resources: HeadlessOpenTypeResources
@@ -82,7 +96,9 @@ extension MathEngine {
         let request = HeadlessRequest(source: expression.source, documentID: expression.options.documentID,
             revision: expression.options.revision, input: .sharedV15,
             mode: expression.options.mode == .inline ? .inline : .display, output: first,
-            pointSize: options.pointSize, padding: options.padding, maxPixels: options.maxPixels,
+            pointSize: options.pointSize, padding: options.padding,
+            foreground: .init(red: options.foreground.red, green: options.foreground.green, blue: options.foreground.blue, alpha: options.foreground.alpha),
+            maxPixels: options.maxPixels,
             budgets: expression.options.limits.internalValue)
         do { return try HeadlessEngine(openTypeResources: resources).renderSharedCompilation(compilation, request: request, outputs: requested) }
         catch let failure as HeadlessFailure { throw MathOutputError(.failed, failure.message, diagnostics: failure.diagnostics.map(MathDiagnostic.init)) }

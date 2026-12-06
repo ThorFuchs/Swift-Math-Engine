@@ -13,7 +13,7 @@ print(mathML.markup)
 
 `CompiledMath` retains the live authenticated result, rather than a decodable AST. Macro definitions in source are enabled by default and are request-local. Set `MathCompileOptions.macros = .disabled` to select the existing non-macro compiler. Caller definitions can be supplied as a `MathMacroSet`; each declaration is a separately identified source document as described below. Source ranges are half-open UTF-8 byte offsets with document identity and revision. MathML Core is explicitly selected with `mathMLCore` and can return an unsupported error; it never falls back to Presentation.
 
-On supported Apple platforms, `pdf` and `png` use the existing native owners and renderers. `withLayout` accepts an explicit output list, performs one layout and produces immutable output snapshots while the native owner is valid; the callback receives only data/metrics after owner cleanup. The returned font identities expose selected binary digests. Both KaTeX and OpenType profiles use the existing pinned resources. A supplied `MathFontProvider` provides bytes but the existing renderer still enforces the pinned STIX identities; arbitrary custom math fonts are not yet supported. No network download, system-font installation or silent fallback occurs. SVG and non-Apple physical rendering report unavailability.
+On supported Apple platforms, `pdf` and `png` use the existing native owners and renderers. `withLayout` accepts an explicit output list, performs one layout and produces immutable output snapshots while the native owner is valid; the callback receives only data/metrics after owner cleanup. The returned font identities expose selected binary digests. Both KaTeX and OpenType profiles use the existing pinned resources. A supplied `MathFontProvider` provides bytes but the existing renderer still enforces the pinned STIX identities; arbitrary custom math fonts are not yet supported. No network download, system-font installation or silent fallback occurs. SVG is available through the scoped Apple physical route; non-Apple physical rendering remains unavailable. See `Docs/SM06.1/README.md` for the portable serializer and outline-resolution boundary.
 
 ```swift
 var options = MathLayoutOptions()
@@ -29,7 +29,7 @@ import SwiftMathUI
 MathView(expression: compiled)
 ```
 
-The `swift-math` executable supports `check`, `render --format mathml`, and `version`; input defaults to stdin and `-o` selects a file. Rendering writes MathML to stdout or the selected file. Presentation CSS is separately returned by the library; use `--stylesheet PATH` to save it from the CLI. Diagnostics and stylesheet notices go to stderr. Unknown output formats are explicitly unavailable. CLI input uses the existing 65,536-byte default bound.
+The `swift-math` executable supports `check`, `render --format mathml`, `render --format svg`, and `version`; input defaults to stdin and `-o` selects a file. Rendering writes MathML to stdout or the selected file. Presentation CSS is separately returned by the library; use `--stylesheet PATH` to save it from the CLI. Diagnostics and stylesheet notices go to stderr. Unknown output formats are explicitly unavailable. CLI input uses the existing 65,536-byte default bound.
 
 ```sh
 printf '%s' '\frac{1}{\sqrt{x}}' | swift-math render - --format mathml --stylesheet math.css

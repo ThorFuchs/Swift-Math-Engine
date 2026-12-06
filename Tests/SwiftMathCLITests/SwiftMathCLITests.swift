@@ -42,8 +42,31 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(standard.0, 0); XCTAssertTrue(standard.1.contains("<math")); XCTAssertTrue(standard.2.contains("stylesheet"))
     }
 
+    #if os(macOS)
+    func testSVGFromStdinAndFile() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let input = root.appendingPathComponent("input.tex"), output = root.appendingPathComponent("output.svg")
+        try Data(#"\frac{x}{2}"#.utf8).write(to: input)
+        let written = try runCLI(["render", input.path, "--format", "svg", "-o", output.path])
+        XCTAssertEqual(written.0, 0); XCTAssertEqual(written.1, ""); XCTAssertEqual(written.2, "")
+        XCTAssertTrue(try String(contentsOf: output, encoding: .utf8).contains("<svg"))
+        let standard = try runCLI(["render", "-", "--format", "svg"], input: "x")
+        XCTAssertEqual(standard.0, 0); XCTAssertTrue(standard.1.contains("<path")); XCTAssertEqual(standard.2, "")
+        let katex = try runCLI(["render", "-", "--format", "svg", "--profile", "katex"], input: "x")
+        XCTAssertEqual(katex.0, 0); XCTAssertTrue(katex.1.contains("<path")); XCTAssertEqual(katex.2, "")
+        let badProfile = try runCLI(["render", "--format", "svg", "--profile", "unknown"])
+        XCTAssertEqual(badProfile.0, 2); XCTAssertTrue(badProfile.2.contains("profile"))
+        let malformed = try runCLI(["render", "-", "--format", "svg"], input: "x^")
+        XCTAssertEqual(malformed.0, 2); XCTAssertEqual(malformed.1, ""); XCTAssertTrue(malformed.2.contains("invalidSyntax"))
+        let wrongOption = try runCLI(["render", "--format", "svg", "--stylesheet", output.path])
+        XCTAssertEqual(wrongOption.0, 2)
+    }
+    #endif
+
     func testStableFailureCodes() throws {
-        let unsupported = try runCLI(["render", "--format", "svg"])
+        let unsupported = try runCLI(["render", "--format", "unknown"])
         XCTAssertEqual(unsupported.0, 3); XCTAssertEqual(unsupported.1, ""); XCTAssertTrue(unsupported.2.contains("unavailable"))
         let missing = try runCLI(["check", "/nonexistent/swift-math-input"])
         XCTAssertEqual(missing.0, 5); XCTAssertEqual(missing.1, ""); XCTAssertFalse(missing.2.isEmpty)

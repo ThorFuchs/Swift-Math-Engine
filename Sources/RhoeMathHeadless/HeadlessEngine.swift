@@ -13,6 +13,7 @@ import RhoeMathLayout
 import RhoeMathQuartz
 import RhoeMathOpenTypeResources
 import RhoeMathNativeContracts
+import SwiftMathSVG
 
 // Internal, per-engine test instrumentation. Production callers cannot select it.
 struct HeadlessTestHooks: Sendable {
@@ -463,7 +464,7 @@ public struct HeadlessEngine: Sendable {
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
     }
     private func backend(_ output: HeadlessOutput) -> HeadlessBackend? {
-        switch output { case .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
+        switch output { case .pdf(let b), .png(let b, _), .svg(let b): b; case .presentationMathML: nil }
     }
     private func requirePrepared(_ value: ResourcePreparationOutcome) throws {
         switch value { case .prepared: return
@@ -526,6 +527,18 @@ public struct HeadlessEngine: Sendable {
                 return output as Data
             }
             media = "image/png"; pixels = (w, h); pdf = nil
+        case .svg:
+            guard list.resources == drawingFonts.closure else { throw HeadlessFailure(.resources, "Display list/provider closure mismatch") }
+            let frame = SVGRenderer.Viewport(width: viewport.size.width, height: viewport.size.height,
+                baselineX: viewport.baseline.x, baselineY: viewport.baseline.y, scale: viewport.scale)
+            let fg = SVGRenderer.Color(red: request.foreground.red, green: request.foreground.green, blue: request.foreground.blue, alpha: request.foreground.alpha)
+            let bg = SVGRenderer.Color(red: request.background.red, green: request.background.green, blue: request.background.blue, alpha: request.background.alpha)
+            bytes = try stage(.drawing) {
+                try SVGRenderer.render(list, viewport: frame, foreground: fg, background: bg) { resource, size, glyph in
+                    try SVGFontOutlines.resolve(resource, size: size, glyph: glyph, fonts: drawingFonts)
+                }
+            }
+            media = "image/svg+xml"; pixels = nil; pdf = nil
         case .presentationMathML: throw HeadlessFailure(.output, "MathML has no native drawing stage")
         }
         testHooks?.beforePublication?()
@@ -534,7 +547,7 @@ public struct HeadlessEngine: Sendable {
             baselineX: viewport.baseline.x, baselineY: viewport.baseline.y, pixelWidth: pixels?.0, pixelHeight: pixels?.1)
         return HeadlessResult(data: bytes, mediaType: media, stylesheet: nil, sourceDocument: layout.request.notation.draft.sources.primary, sourceProfile: profile, registry: registry,
             compilerProducer: producer, backend: backend(request.output), layoutProfile: list.profile, layoutProducer: list.producer,
-            rendererRevision: QuartzRenderer.revision, fontResources: list.resources.fonts,
+            rendererRevision: media == "image/svg+xml" ? SVGRenderer.revision : QuartzRenderer.revision, fontResources: list.resources.fonts,
             metrics: list.metrics, viewport: frame, mathMLTarget: nil, mathMLProducer: nil,
             nativeLayout: layout, nativePDF: pdf)
     }

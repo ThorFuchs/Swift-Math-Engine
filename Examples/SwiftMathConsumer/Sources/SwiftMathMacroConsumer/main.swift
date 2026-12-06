@@ -18,4 +18,10 @@ guard core.markup.contains("<mfrac"), core.markup.contains("<msqrt"),
       core.markup.contains(source), core.stylesheet.isEmpty else {
     fatalError("Consumer Core output differs")
 }
-print("Caller macro and Core consumer passed")
+#if os(macOS)
+let svg = try engine.svg(compiled)
+guard svg.contains("<svg"), svg.contains("<path"), !svg.contains("<text") else {
+    fatalError("Consumer SVG output differs")
+}
+#endif
+print("Caller macro, Core and available SVG consumer passed")

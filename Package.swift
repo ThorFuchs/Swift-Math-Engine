@@ -93,6 +93,8 @@ let package = Package(
     ],
     targets: [
         .target(name: "SwiftMathEngine", dependencies: facadeDependencies),
+        .target(name: "SwiftMathSVG", dependencies: ["RhoeMathModel"]),
+        .testTarget(name: "SwiftMathSVGTests", dependencies: ["SwiftMathSVG", "RhoeMathModel", "RhoeMathContractFixtures"]),
         .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathEngine"]),
         .testTarget(name: "SwiftMathEngineTests", dependencies: ["SwiftMathEngine"]),
         .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
@@ -150,7 +152,7 @@ package.targets += [
     .testTarget(name: "RhoeMathNativeContractTests", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
     .testTarget(name: "RhoeMathAppleFontsTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathAppleFonts", "RhoeMathOpenTypeResources"]),
     .target(name: "RhoeMathQuartz", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts"]),
-    .target(name: "RhoeMathHeadless", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathQuartz", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts"]),
+    .target(name: "RhoeMathHeadless", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathQuartz", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts", "SwiftMathSVG"]),
     .testTarget(name: "RhoeMathQuartzTests", dependencies: ["RhoeMathQuartz", "RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
     .testTarget(name: "RhoeMathHeadlessTests", dependencies: ["RhoeMathHeadless", "RhoeMathModel", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathQuartz"]),
     .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"]),
