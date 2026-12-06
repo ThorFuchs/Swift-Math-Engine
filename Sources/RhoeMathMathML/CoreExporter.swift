@@ -976,7 +976,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                             let value: String
                             if target == .convergenceW19 || target == .presentationW23 {
                                 guard let origin = fraction.thicknessOrigin, !origin.spans.isEmpty,
-                                      fraction.provenance != nil else {
+                                      fraction.provenance != nil || fraction.macroProvenance != nil else {
                                     throw CoreFailure.unsupported("W19 fraction conversion requires its original numeric owner/provenance")
                                 }
                                 do {

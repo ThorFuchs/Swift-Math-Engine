@@ -316,7 +316,7 @@ final class TextMacroFrontendState {
     func recordStructure(node: NodeID, commandID: UInt32) throws {
         guard let token = arena[commandID] else { throw ContractError.invalid("Missing actual structure token") }
         let fraction = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst()))
-        let admittedFraction = token.spelling.hasPrefix("\\") && fraction?.isPrimary == true
+        let admittedFraction = token.spelling.hasPrefix("\\") && fraction != nil
         let admittedFont = FontStyleRegistry.fontCommands.contains { $0.spelling.utf8.elementsEqual(token.spelling.utf8) }
         guard ["\\frac", "\\sqrt"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
             throw ContractError.invalid("Structure command is not an actual selected token")

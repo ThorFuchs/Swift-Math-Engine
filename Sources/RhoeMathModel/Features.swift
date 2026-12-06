@@ -91,11 +91,12 @@ public struct GeneralizedFractionIntent: Codable, Hashable, Sendable {
     public let rightDelimiterID: String?
     /// W18 original ignored/scanned arguments; absent in all historical wire records.
     public let provenance: FractionSourceProvenance?
+    public let macroProvenance: MacroFractionSourceProvenance?
     public init(command: FeatureFractionCommand, style: FeatureFractionStyle, thickness: FractionThickness,
                 thicknessOrigin: NotationOrigin? = nil, leftDelimiterID: String? = nil, rightDelimiterID: String? = nil,
-                provenance: FractionSourceProvenance? = nil) {
+                provenance: FractionSourceProvenance? = nil, macroProvenance: MacroFractionSourceProvenance? = nil) {
         self.command = command; self.style = style; self.thickness = thickness; self.thicknessOrigin = thicknessOrigin
-        self.leftDelimiterID = leftDelimiterID; self.rightDelimiterID = rightDelimiterID; self.provenance = provenance
+        self.leftDelimiterID = leftDelimiterID; self.rightDelimiterID = rightDelimiterID; self.provenance = provenance; self.macroProvenance = macroProvenance
     }
     public var isContinued: Bool { command == .cfrac }
 }

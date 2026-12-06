@@ -97,6 +97,7 @@ final class TeXSequenceFrame: TeXParseFrame {
     private var start: Int?
     private var children: [NodeID] = []
     private var infix: FeatureInfixScan?
+    private var macroInfix: (token: TextMacroParserCursor.Token, command: FeatureFractionCommand, pivot: Int, size: (MacroFractionArgument, FeatureLength)?)?
     private var awaitingAtom = false
 
     init(depth: Int, breakOnInfix: Bool = false) { self.depth = depth; self.breakOnInfix = breakOnInfix }
@@ -131,11 +132,30 @@ final class TeXSequenceFrame: TeXParseFrame {
                     || (p.macroDefinitionsEnabled && ["\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(token.spelling)) {
                     try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled); continue
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   token.spelling.hasPrefix("\\"),
+                   let command = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst())),
+                   [.over, .choose, .atop, .brace, .brack, .above].contains(command) {
+                    guard macroInfix == nil, p.featureSelection?.admits(command) == true,
+                          let consumed = try input.consume() else {
+                        throw try p.macroPilotFailure("Only one selected infix fraction is allowed per group", input: input, code: .invalidSyntax)
+                    }
+                    let size: (MacroFractionArgument, FeatureLength)?
+                    if command == .above {
+                        let parsed = try p.scanMacroFractionSize(input)
+                        size = (parsed.argument, parsed.value)
+                    } else { size = nil }
+                    macroInfix = (consumed, command, children.count, size)
+                    continue
+                }
                 awaitingAtom = true
                 try m.descend(self, TeXAtomFrame(depth: depth))
                 return
             }
-            if children.count == 1 { m.finishNode(children[0]) }
+            if let infix = macroInfix {
+                m.finishNode(try p.appendMacroPilotInfix(command: infix.token, fraction: infix.command,
+                    numerator: Array(children[..<infix.pivot]), denominator: Array(children[infix.pivot...]), size: infix.size, input: input))
+            } else if children.count == 1 { m.finishNode(children[0]) }
             else { m.finishNode(try p.appendMacroPilotRow(children, input: input)) }
             return
         }

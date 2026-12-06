@@ -137,6 +137,16 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXMacroFontFrame(command: command, font: font, depth: depth))
                 return
             }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), next.spelling == "\\genfrac" {
+                guard functionContext.permits(allowedInArgument: true),
+                      p.featureSelection?.admits(.genfrac) == true,
+                      let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Generalized fraction is not selected", input: input)
+                }
+                try m.push(TeXMacroGeneralFractionFrame(command: command, depth: depth))
+                return
+            }
             if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
                next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
                 // text.ts admits its text functions in argument context. The
@@ -184,7 +194,7 @@ final class TeXGroupFrame: TeXParseFrame {
             if let next = try input.peek(),
                ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) ||
                 (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer &&
-                 FeatureFractionCommand(rawValue: String(next.spelling.dropFirst()))?.isPrimary == true && next.spelling.hasPrefix("\\")) {
+                 (FeatureFractionCommand(rawValue: String(next.spelling.dropFirst()))?.isPrimary == true || next.spelling == "\\cfrac") && next.spelling.hasPrefix("\\")) {
                 let allowedInArgument = p.macroExtendedStructuresEnabled && next.spelling != "\\sqrt"
                 guard p.macroStructuresEnabled, functionContext.permits(allowedInArgument: allowedInArgument) else {
                     throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)

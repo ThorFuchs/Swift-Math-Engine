@@ -133,9 +133,15 @@ final class TextMacroParserCursor {
     }
     /// Existing observed brace lookahead and raw scanned arguments share one path.
     func openScannedArgument() throws -> ArgumentOrigin {
-        if cached != nil { return try openPeekedGroup() }
+        if let token = cached {
+            if token.spelling == "{" { return try openPeekedGroup() }
+            // The cached expanded token is still the actual stream head.
+            // Scanning it as one argument must not expand it a second time.
+            cached = nil
+        }
         return try openArgument()
     }
+    var hasCachedLookahead: Bool { cached != nil }
     func openOptionalArgument() throws -> ArgumentOrigin {
         try requireUsable()
         do {

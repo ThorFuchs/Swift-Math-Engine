@@ -9,6 +9,18 @@ public struct FractionArgumentSource: Codable, Hashable, Sendable {
     public let origin: NotationOrigin
     public init(role: FractionArgumentRole, origin: NotationOrigin) { self.role = role; self.origin = origin }
 }
+/// Macro-expanded fractions can have several non-contiguous source
+/// contributors; the token identity is authenticated by the live compiler.
+public struct MacroFractionSourceProvenance: Codable, Hashable, Sendable {
+    public let commandTokenID: UInt32
+    public let commandOrigin: NotationOrigin
+    public let arguments: [FractionArgumentSource]
+    /// Tokens of the non-expression metadata arguments, in role order.
+    public let metadataTokenIDs: [[UInt32]]
+    public init(commandTokenID: UInt32, commandOrigin: NotationOrigin, arguments: [FractionArgumentSource], metadataTokenIDs: [[UInt32]] = []) {
+        self.commandTokenID = commandTokenID; self.commandOrigin = commandOrigin; self.arguments = arguments; self.metadataTokenIDs = metadataTokenIDs
+    }
+}
 public struct FractionSourceProvenance: Codable, Hashable, Sendable {
     public let command: SourceSpan
     public let scope: SourceSpan
@@ -38,6 +50,33 @@ extension FeatureContract {
     }
     static func validateFractionProvenance(_ fraction: GeneralizedFractionIntent, draft: NotationDraft,
         budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
+        if let macro = fraction.macroProvenance {
+            guard draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer),
+                  fraction.provenance == nil, !macro.commandOrigin.spans.isEmpty else {
+                throw ContractError.invalid("Macro fraction provenance requires the authenticated macro selection")
+            }
+            let roles: [FractionArgumentRole] = fraction.command == .genfrac
+                ? [.leftDelimiter, .rightDelimiter, .thickness, .style, .numerator, .denominator]
+                : fraction.command == .above ? [.thickness, .numerator, .denominator] : [.numerator, .denominator]
+            guard !fraction.command.isPrimary, macro.arguments.map(\.role) == roles,
+                  macro.metadataTokenIDs.count == roles.count - 2,
+                  macro.metadataTokenIDs.allSatisfy({ !$0.isEmpty }),
+                  macro.metadataTokenIDs.reduce(0, { $0 + $1.count }) <= budgets.tokens else {
+                throw ContractError.invalid("Macro fraction argument roles differ from the command")
+            }
+            for origin in [macro.commandOrigin] + macro.arguments.map(\.origin) {
+                guard origin.spans.count <= budgets.tokens - spanWork,
+                      origin.expansions.count <= budgets.expansionSteps - expansionWork else {
+                    throw ContractError.limitExceeded("Macro fraction provenance aggregate work")
+                }
+                spanWork += origin.spans.count; expansionWork += origin.expansions.count
+                try draft.sources.validate(origin, allowGeneratedRelation: true)
+            }
+            return
+        }
+        guard draft.producer != .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer) || fraction.command.isPrimary else {
+            throw ContractError.invalid("Extended macro fraction requires token-based source provenance")
+        }
         let selections = try [stretchDotlessSourceRegistry, TableContract.displaySourceRegistry, stretchDotlessSourceRegistryV2, TableContract.displaySourceRegistryV2, convergenceSourceRegistry]
         let common = draft.registry == (try W23Contract.sourceRegistry)
             && draft.sources.primary.profile == W23Contract.sourceProfile

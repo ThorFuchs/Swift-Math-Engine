@@ -222,6 +222,7 @@ final class CompatibilityParser {
     private var macroDotsBindings: [MacroPilotDotsBinding] = []
     private var macroTextLeafBindings: [MacroPilotTextLeafBinding] = []
     private var macroTextScopeBindings: [MacroPilotTextScopeBinding] = []
+    private var macroFractionMetadata: [NodeID: [UInt32]] = [:]
     var activeMacroCursor: TextMacroParserCursor? { macroPilotStarted ? ownedMacroCursor : nil }
     let tokens: [TeXToken]
     /// Read-only compatibility view for existing parser inspection/tests.
@@ -646,13 +647,44 @@ final class CompatibilityParser {
                 case ("\\frac", .fraction), ("\\sqrt", .radical):
                     guard structureNodes.insert(node).inserted else { throw ContractError.invalid("Duplicate macro structure") }
                 case (_, .fraction(let numerator, let denominator, _, _)):
+                    let infix = [FeatureFractionCommand.over, .choose, .atop, .brace, .brack, .above]
+                    let numeratorSpans = builder.nodes.indices.contains(Int(numerator.rawValue)) ? builder.nodes[Int(numerator.rawValue)].origin.spans : []
+                    let denominatorSpans = builder.nodes.indices.contains(Int(denominator.rawValue)) ? builder.nodes[Int(denominator.rawValue)].origin.spans : []
+                    let metadataIDs = macroFractionMetadata[node] ?? []
+                    var metadataSpans: [SourceSpan] = []
+                    for id in metadataIDs { metadataSpans += macroPilotSpans(try input.inspectConsumedToken(id: id).location) }
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-                          let intent = owner.generalizedFractionIntent, intent.command.isPrimary,
+                          let intent = owner.generalizedFractionIntent,
+                          intent.command.isPrimary || intent.command == .cfrac || intent.command == .genfrac || infix.contains(intent.command),
+                          (intent.command == .genfrac || intent.command == .above) == !metadataIDs.isEmpty,
                           intent.command.command == token.spelling,
                           Int(numerator.rawValue) < builder.nodes.count, Int(denominator.rawValue) < builder.nodes.count,
-                          owner.origin.spans == macroPilotSpans(token.location) + builder.nodes[Int(numerator.rawValue)].origin.spans + builder.nodes[Int(denominator.rawValue)].origin.spans,
+                          owner.origin.spans == (infix.contains(intent.command)
+                            ? numeratorSpans + macroPilotSpans(token.location) + metadataSpans + denominatorSpans
+                            : macroPilotSpans(token.location) + metadataSpans + numeratorSpans + denominatorSpans),
                           structureNodes.insert(node).inserted else {
                         throw ContractError.invalid("Macro fraction does not match its consumed command")
+                    }
+                    if !intent.command.isPrimary {
+                        guard let provenance = intent.macroProvenance, provenance.commandTokenID == commandID,
+                              provenance.commandOrigin.spans == macroPilotSpans(token.location),
+                              provenance.metadataTokenIDs.flatMap({ $0 }) == metadataIDs,
+                              provenance.arguments.suffix(2).map(\.origin.spans) == [numeratorSpans, denominatorSpans],
+                              provenance.arguments.dropLast(2).flatMap(\.origin.spans) == metadataSpans else {
+                            throw ContractError.invalid("Macro fraction provenance does not match consumed tokens")
+                        }
+                        for (argument, ids) in zip(provenance.arguments.dropLast(2), provenance.metadataTokenIDs) {
+                            var actual: [SourceSpan] = []
+                            for id in ids { actual += macroPilotSpans(try input.inspectConsumedToken(id: id).location) }
+                            guard argument.origin.spans == actual else {
+                                throw ContractError.invalid("Macro fraction metadata differs from its token origins")
+                            }
+                        }
+                        if case .explicit = intent.thickness {
+                            guard intent.thicknessOrigin?.spans == provenance.arguments.first(where: { $0.role == .thickness })?.origin.spans else {
+                                throw ContractError.invalid("Macro fraction thickness provenance does not match its argument")
+                            }
+                        }
                     }
                 case (_, .row(let children)):
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
@@ -1026,20 +1058,81 @@ final class CompatibilityParser {
             guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, children.count == 2,
                   command.spelling.hasPrefix("\\"),
                   let fraction = FeatureFractionCommand(rawValue: String(command.spelling.dropFirst())),
-                  fraction.isPrimary, featureSelection?.admits(fraction) == true else {
+                  fraction.isPrimary || fraction == .cfrac, featureSelection?.admits(fraction) == true else {
                 throw ContractError.invalid("Invalid selected macro structure")
             }
             try input.chargeFeatureWork()
-            let style: FeatureFractionStyle = [.dfrac, .dbinom].contains(fraction) ? .display
+            let style: FeatureFractionStyle = [.dfrac, .dbinom, .cfrac].contains(fraction) ? .display
                 : [.tfrac, .tbinom].contains(fraction) ? .text : .inherited
             let binomial = [.binom, .dbinom, .tbinom].contains(fraction)
             let thickness: FractionThickness = binomial ? .none : .defaultRule
+            let provenance: MacroFractionSourceProvenance? = fraction == .cfrac
+                ? .init(commandTokenID: command.id, commandOrigin: .init(spans: macroPilotSpans(command.location)), arguments: [
+                    .init(role: .numerator, origin: builder.nodes[Int(children[0].rawValue)].origin),
+                    .init(role: .denominator, origin: builder.nodes[Int(children[1].rawValue)].origin)]) : nil
             intent = .init(command: fraction, style: style, thickness: thickness,
-                           leftDelimiterID: binomial ? "(" : nil, rightDelimiterID: binomial ? ")" : nil)
+                           leftDelimiterID: binomial ? "(" : nil, rightDelimiterID: binomial ? ")" : nil,
+                           macroProvenance: provenance)
             kind = .fraction(numerator: children[0], denominator: children[1], style: style.legacyStyle, bar: thickness.hasBar)
             recipe = FeatureContract.fractionRecipeID(fraction)
         }
         let node = try builder.append(kind, origin: .init(spans: spans, recipeID: recipe), generalizedFractionIntent: intent)
+        try input.bindStructure(node: node, commandID: command.id)
+        return node
+    }
+
+    func appendMacroPilotInfix(command: TextMacroParserCursor.Token, fraction: FeatureFractionCommand,
+                               numerator: [NodeID], denominator: [NodeID], size: (MacroFractionArgument, FeatureLength)? = nil,
+                               input: TextMacroParserCursor) throws -> NodeID {
+        guard featureSelection?.admits(fraction) == true, [.over, .choose, .atop, .brace, .brack, .above].contains(fraction),
+              (fraction == .above) == (size != nil),
+              let anchor = macroPilotSpans(command.location).first else {
+            throw ContractError.invalid("Invalid macro infix fraction")
+        }
+        func side(_ nodes: [NodeID]) throws -> NodeID {
+            if nodes.count == 1 { return nodes[0] }
+            if nodes.isEmpty {
+                try input.chargeRetainedSpans(1)
+                return try builder.append(.row([]), origin: .init(spans: [request.sources.primary.span(anchor.start..<anchor.start)], recipeID: "row"))
+            }
+            return try appendMacroPilotRow(nodes, input: input)
+        }
+        let leftNode = try side(numerator), rightNode = try side(denominator)
+        let spans = builder.nodes[Int(leftNode.rawValue)].origin.spans + macroPilotSpans(command.location) + (size?.0.spans ?? []) + builder.nodes[Int(rightNode.rawValue)].origin.spans
+        guard spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("macro infix provenance") }
+        try input.chargeRetainedSpans(spans.count); try input.chargeFeatureWork()
+        let thickness: FractionThickness = fraction == .over ? .defaultRule : fraction == .above ? .explicit(size!.1) : .none
+        let left = fraction == .choose ? "(" : fraction == .brace ? "\\{" : fraction == .brack ? "[" : nil
+        let right = fraction == .choose ? ")" : fraction == .brace ? "\\}" : fraction == .brack ? "]" : nil
+        var arguments: [FractionArgumentSource] = []
+        if let size { arguments.append(.init(role: .thickness, origin: .init(spans: size.0.spans))) }
+        arguments += [.init(role: .numerator, origin: builder.nodes[Int(leftNode.rawValue)].origin),
+                      .init(role: .denominator, origin: builder.nodes[Int(rightNode.rawValue)].origin)]
+        let provenance = MacroFractionSourceProvenance(commandTokenID: command.id,
+            commandOrigin: .init(spans: macroPilotSpans(command.location)), arguments: arguments,
+            metadataTokenIDs: size.map { [$0.0.ids] } ?? [])
+        let intent = GeneralizedFractionIntent(command: fraction, style: .inherited, thickness: thickness,
+                                               thicknessOrigin: size.map { .init(spans: $0.0.spans) },
+                                               leftDelimiterID: left, rightDelimiterID: right, macroProvenance: provenance)
+        let node = try builder.append(.fraction(numerator: leftNode, denominator: rightNode, style: .inherited, bar: thickness.hasBar),
+                                      origin: .init(spans: spans, recipeID: FeatureContract.fractionRecipeID(fraction)), generalizedFractionIntent: intent)
+        try input.bindStructure(node: node, commandID: command.id)
+        if let size { macroFractionMetadata[node] = size.0.ids }
+        return node
+    }
+
+    func appendMacroPilotGeneralFraction(command: TextMacroParserCursor.Token, numerator: NodeID, denominator: NodeID,
+                                         intent: GeneralizedFractionIntent, metadata: [MacroFractionArgument],
+                                         input: TextMacroParserCursor) throws -> NodeID {
+        let ids = metadata.flatMap(\.ids)
+        let spans = macroPilotSpans(command.location) + metadata.flatMap(\.spans) + builder.nodes[Int(numerator.rawValue)].origin.spans + builder.nodes[Int(denominator.rawValue)].origin.spans
+        guard metadata.count == 4, !ids.isEmpty, ids.count <= request.budgets.tokens, spans.count <= request.budgets.tokens else {
+            throw ContractError.limitExceeded("macro generalized fraction provenance")
+        }
+        try input.chargeRetainedSpans(spans.count); try input.chargeFeatureWork()
+        let node = try builder.append(.fraction(numerator: numerator, denominator: denominator, style: intent.style.legacyStyle, bar: intent.thickness.hasBar),
+                                      origin: .init(spans: spans, recipeID: FeatureContract.fractionRecipeID(.genfrac)), generalizedFractionIntent: intent)
+        macroFractionMetadata[node] = ids
         try input.bindStructure(node: node, commandID: command.id)
         return node
     }
