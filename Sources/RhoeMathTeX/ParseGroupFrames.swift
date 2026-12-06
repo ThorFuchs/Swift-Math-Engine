@@ -2,10 +2,22 @@
 import RhoeMathModel
 import RhoeMathCatalog
 
+/// KaTeX's parseFunction permits a function in a primitive argument only when
+/// its declaration admits argument context. Scanned groups remain separate:
+/// they first restrict the cursor to the original argument window.
+private enum TeXFunctionArgumentContext {
+    case atom, primitive
+
+    func permits(allowedInArgument: Bool) -> Bool {
+        self == .atom || allowedInArgument
+    }
+}
+
 /// Tail dispatch: this frame retains no suspended group call after selection.
 final class TeXGroupFrame: TeXParseFrame {
     let depth: Int
     let primitive: Bool
+    private var functionContext: TeXFunctionArgumentContext { primitive ? .primitive : .atom }
     init(depth: Int, asPrimitiveArgument: Bool = false) { self.depth = depth; primitive = asPrimitiveArgument }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
@@ -13,21 +25,21 @@ final class TeXGroupFrame: TeXParseFrame {
         if let input = p.activeMacroCursor {
             if let next = try input.peek(), p.macroExpandedStructuralEnabled,
                let fixed = p.registry.fixedDelimiterCommand(for: next.spelling) {
-                guard !primitive, let command = try input.consume() else {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Fixed delimiter requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
                 try m.push(TeXMacroFixedDelimiterFrame(command: command, fixed: fixed, depth: depth))
                 return
             }
             if let next = try input.peek(), next.spelling == "\\begin", p.macroMatrixPilotEnabled {
-                guard !primitive, let command = try input.consume() else {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Matrix requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
                 try m.push(TeXMacroMatrixFrame(command: command, depth: depth))
                 return
             }
             if let next = try input.peek(), p.macroFencePilotEnabled, ["\\left", "\\middle"].contains(next.spelling) {
-                guard !primitive, let command = try input.consume() else {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Fence requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
                 try m.push(TeXMacroFenceFrame(command: command, depth: depth))
@@ -101,7 +113,7 @@ final class TeXGroupFrame: TeXParseFrame {
             if let next = try input.peek(), p.macroOperatorPilotEnabled,
                let definition = p.registry.operatorDefinition(for: next.spelling), definition.expansion == nil,
                definition.kind == .symbol || definition.kind == .builtInName {
-                guard !primitive || definition.allowedInPrimitiveArgument else {
+                guard functionContext.permits(allowedInArgument: definition.allowedInPrimitiveArgument) else {
                     throw try p.macroPilotFailure("Operator requires braces in a primitive argument", input: input, code: .invalidSyntax)
                 }
                 guard let token = try input.consume() else { throw ContractError.invalid("Missing macro operator command") }
@@ -118,7 +130,11 @@ final class TeXGroupFrame: TeXParseFrame {
             }
             if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
                next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
-                guard !primitive, let command = try input.consume() else {
+                // text.ts admits its text functions in argument context. The
+                // current shared selection adds that composition while older
+                // selections retain their original admission boundaries.
+                let argumentTextEnabled = p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer
+                guard functionContext.permits(allowedInArgument: argumentTextEnabled), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Text pilot requires a non-primitive authored command", input: input)
                 }
                 try m.push(TeXMacroAuthoredTextFrame(command: command, depth: depth))
@@ -132,7 +148,7 @@ final class TeXGroupFrame: TeXParseFrame {
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
                kind.command == next.spelling, kind.recipe == .brace {
-                guard p.macroBracePilotEnabled, !primitive, p.featureSelection?.admits(kind) == true else {
+                guard p.macroBracePilotEnabled, functionContext.permits(allowedInArgument: false), p.featureSelection?.admits(kind) == true else {
                     throw try p.macroPilotFailure("Brace decoration is outside the selected macro parser pilot", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro brace command") }
@@ -141,7 +157,7 @@ final class TeXGroupFrame: TeXParseFrame {
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
                kind.command == next.spelling, kind.recipe == .fixedAccent, p.macroAccentPilotEnabled {
-                guard !primitive, p.featureSelection?.admits(kind) == true else {
+                guard functionContext.permits(allowedInArgument: false), p.featureSelection?.admits(kind) == true else {
                     throw try p.macroPilotFailure("Accent is outside the selected macro parser pilot", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro accent command") }
@@ -150,18 +166,15 @@ final class TeXGroupFrame: TeXParseFrame {
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
                kind.command == next.spelling, [.stretchAccent, .rule].contains(kind.recipe), p.macroExpandedStructuralEnabled {
-                guard !primitive, p.featureSelection?.admits(kind) == true, let command = try input.consume() else {
+                guard functionContext.permits(allowedInArgument: false), p.featureSelection?.admits(kind) == true, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Wide decoration is outside the selected macro route", input: input)
                 }
                 try m.push(TeXMacroBraceFrame(command: command, kind: kind, depth: depth))
                 return
             }
             if let next = try input.peek(), ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) {
-                // Like the ordinary parser, a fraction may itself be a
-                // primitive argument (for example, in \sqrt\frac12 or a
-                // script). Keep the original braced-only selection unchanged.
-                let primitiveFraction = p.macroExtendedStructuresEnabled && next.spelling == "\\frac"
-                guard p.macroStructuresEnabled, !primitive || primitiveFraction else {
+                let allowedInArgument = p.macroExtendedStructuresEnabled && next.spelling == "\\frac"
+                guard p.macroStructuresEnabled, functionContext.permits(allowedInArgument: allowedInArgument) else {
                     throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro structure command") }
