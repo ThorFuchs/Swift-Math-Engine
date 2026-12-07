@@ -11,6 +11,8 @@ Swift Math Engine is a Swift package for compiling mathematical TeX into a retai
 
 The compiler and canonical notation are shared by both physical layout profiles. Apple rendering uses CoreText and Quartz; Linux rendering uses FreeType and Cairo. Both consume the shared display list. Presentation MathML does not require physical font loading. MathML Core is an explicit, bounded policy and can reject expressions it cannot represent.
 
+The macro-aware compiler supports the pinned KaTeX extensible `\x…` arrow family with upper and optional lower labels, including the three source-registered mhchem arrows. Both layout profiles use the original fixed-end vector shapes with their own label metrics; the existing 400-em vector envelope remains enforced. Presentation MathML is available for these arrows. The current MathML Core policy rejects their attachment notation with a typed unsupported error, and the pinned parser profile rejects `\displaylimits`.
+
 ## Swift example
 
 ```swift

@@ -106,7 +106,7 @@ struct FeaturePathDrawing {
     let scaleX, scaleY, x, top: Double
     let clip: Ink
     private var source: [FeaturePathCommand]? {
-        FeaturePathData.paths[name] ?? FeaturePathData.compatibilityStretchPaths[name]
+        FeaturePathData.paths[name] ?? FeaturePathData.compatibilityStretchPaths[name] ?? FeaturePathData.extensibleArrowPaths[name]
     }
     var elementCount: Int { source?.count ?? 0 }
     func conservativeInk() throws -> Ink? {

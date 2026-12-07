@@ -118,4 +118,80 @@ final class OperatorFamilyPublicTests: XCTestCase {
         XCTAssertNoThrow(try engine.compile(#"A\xrightarrow{f}B"#))
     }
 
+    func testEveryExtensibleArrowRendersInBothProfiles() throws {
+        let engine = MathEngine()
+        let names = ["xleftarrow", "xrightarrow", "xLeftarrow", "xRightarrow", "xleftrightarrow", "xLeftrightarrow",
+            "xhookleftarrow", "xhookrightarrow", "xtwoheadleftarrow", "xtwoheadrightarrow", "xleftharpoonup",
+            "xrightharpoonup", "xleftharpoondown", "xrightharpoondown", "xleftrightharpoons", "xrightleftharpoons",
+            "xtofrom", "xmapsto", "xlongequal", "xrightleftarrows", "xrightequilibrium", "xleftequilibrium"]
+        #if os(macOS) || os(Linux)
+        for name in names {
+            let expression = try engine.compile("\\" + name + "[g]{f}")
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<munderover"), name)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let output = try engine.withLayout(expression, options: options, outputs: [.svg]) { $0[0] }
+                let svg = String(decoding: output.data, as: UTF8.self)
+                XCTAssertTrue(svg.contains("viewBox="), name)
+                XCTAssertGreaterThanOrEqual(svg.components(separatedBy: "<path").count - 1, 3, name)
+                XCTAssertGreaterThan(output.width, 0, name)
+                XCTAssertGreaterThan(output.height, 0, name)
+                XCTAssertFalse(output.fonts.isEmpty, name)
+            }
+        }
+        #endif
+    }
+
+    func testExtensibleArrowCompositionAndRecovery() throws {
+        let engine = MathEngine()
+        for source in [#"\xRightarrow[]{x}z"#, #"\xmapsto{}{z}"#,
+                       #"\def\A#1{\xhookrightarrow[#1]{\frac{x}{y}}}\sqrt{\A{a}_i}"#] {
+            let expression = try engine.compile(source)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains(source), source)
+        }
+        for source in [#"\xhookleftarrow"#, #"\xleftrightarrow[unclosed"#, #"\xmapsto[x]"#] {
+            XCTAssertThrowsError(try engine.compile(source), source)
+        }
+        XCTAssertNoThrow(try engine.compile(#"\xleftrightarrow{f}z"#))
+        XCTAssertNoThrow(try engine.compile(#"\sum\limits_i^n"#))
+        XCTAssertNoThrow(try engine.compile(#"\sum\nolimits_i^n"#))
+        XCTAssertThrowsError(try engine.compile(#"\sum\displaylimits_i"#))
+    }
+
+    func testLimitOverridesAndCoreArrowRefusalsRemainExplicit() throws {
+        let engine = MathEngine()
+        for (mode, source, tag) in [(MathMode.inline, #"\sum\limits_i^n"#, "<munderover"),
+                                    (MathMode.display, #"\sum\nolimits_i^n"#, "<msubsup")] {
+            var options = MathCompileOptions(); options.mode = mode
+            let compiled = try engine.compile(source, options: options)
+            XCTAssertTrue(try engine.presentationMathML(compiled).markup.contains(tag), source)
+        }
+        for source in [#"\xRightarrow{f}"#, #"\xmapsto[g]{f}"#] {
+            let compiled = try engine.compile(source)
+            XCTAssertThrowsError(try engine.mathMLCore(compiled)) { error in
+                guard let error = error as? MathOutputError else { return XCTFail("Expected typed refusal") }
+                XCTAssertEqual(error.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
+            }
+        }
+    }
+
+    func testNestedArrowRespectsInlineAndDisplayStyles() throws {
+        let engine = MathEngine()
+        let source = #"\frac{\xLeftrightarrow[g]{\sqrt{x}}}{2}"#
+        var inlineOptions = MathCompileOptions(); inlineOptions.mode = .inline
+        var displayOptions = MathCompileOptions(); displayOptions.mode = .display
+        let inline = try engine.compile(source, options: inlineOptions)
+        let display = try engine.compile(source, options: displayOptions)
+        XCTAssertTrue(try engine.presentationMathML(inline).markup.contains("<munderover"))
+        XCTAssertTrue(try engine.presentationMathML(display).markup.contains("<munderover"))
+        #if os(macOS) || os(Linux)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let a = try engine.withLayout(inline, options: layout, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(display, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertNotEqual(a.height, b.height, "Display style must not be collapsed into inline style")
+        }
+        #endif
+    }
+
 }

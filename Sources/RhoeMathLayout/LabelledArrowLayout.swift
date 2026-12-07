@@ -9,12 +9,10 @@ extension Worker {
             throw unsupported(node, "Labelled arrows require the compatibility stretch context")
         }
         let em = nominal * style.multiplier
-        let width = max(1.469 * em, upper.width + 0.6 * em, (lower?.width ?? 0) + 0.6 * em)
-        let height = 0.522 * em
+        let width = max(upper.width + 0.6 * em, (lower?.width ?? 0) + 0.6 * em)
+        let height = LabelledArrowGeometry.height(arrow.command, em: em)
         let axis = style.parameters.axis * em
-        let kind: DecorationKind = arrow.command == .right ? .overrightarrow : .overleftarrow
-        let plan = try CompatibilityStretchGeometry.plan(.init(kind: kind, nucleus: .composite),
-            width: width, height: axis - height / 2, depth: 0, em: em)
+        let plan = try LabelledArrowGeometry.plan(arrow.command, width: width, axis: axis, em: em)
         try work.charge(plan.paths, limit: request.notation.budgets.drawOperations, enforcePartLimit: true)
         try preflightCombination([upper] + (lower.map { [$0] } ?? []), additionalOperations: plan.paths.count * 4)
         var result = Box(); result.width = plan.width; result.atom = .relation
@@ -25,7 +23,7 @@ extension Worker {
             if let ink = try path.conservativeInk() { result.ink = result.ink.map { $0.union(ink) } ?? ink }
         }
         var upperY = axis + height / 2 + 0.111 * em
-        if upper.depth > 0.25 * em { upperY += upper.depth }
+        if upper.depth > 0.25 * em || arrow.command == .leftEquilibrium { upperY += upper.depth }
         result.add(upper, x: (plan.width - upper.width) / 2, y: upperY)
         if let lower {
             let lowerY = axis - height / 2 - 0.111 * em - lower.height

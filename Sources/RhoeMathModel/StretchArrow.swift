@@ -1,8 +1,53 @@
-/// Source-level direction for the shared, horizontally stretched labelled arrow.
-public enum StretchArrowCommand: String, Codable, Hashable, Sendable {
+/// Exact registered KaTeX extensible-arrow spellings.
+public enum StretchArrowCommand: String, Codable, Hashable, Sendable, CaseIterable {
     case right = "\\xrightarrow"
     case left = "\\xleftarrow"
-    public var scalar: String { self == .right ? "→" : "←" }
+    case doubleLeft = "\\xLeftarrow"
+    case doubleRight = "\\xRightarrow"
+    case both = "\\xleftrightarrow"
+    case doubleBoth = "\\xLeftrightarrow"
+    case hookLeft = "\\xhookleftarrow"
+    case hookRight = "\\xhookrightarrow"
+    case twoHeadLeft = "\\xtwoheadleftarrow"
+    case twoHeadRight = "\\xtwoheadrightarrow"
+    case harpoonLeftUp = "\\xleftharpoonup"
+    case harpoonRightUp = "\\xrightharpoonup"
+    case harpoonLeftDown = "\\xleftharpoondown"
+    case harpoonRightDown = "\\xrightharpoondown"
+    case harpoonsLeftRight = "\\xleftrightharpoons"
+    case harpoonsRightLeft = "\\xrightleftharpoons"
+    case toFrom = "\\xtofrom"
+    case mapsto = "\\xmapsto"
+    case longEqual = "\\xlongequal"
+    case rightLeftArrows = "\\xrightleftarrows"
+    case rightEquilibrium = "\\xrightequilibrium"
+    case leftEquilibrium = "\\xleftequilibrium"
+    public var scalar: String {
+        switch self {
+        case .right: "→"
+        case .left: "←"
+        case .doubleLeft: "⇐"
+        case .doubleRight: "⇒"
+        case .both: "↔"
+        case .doubleBoth: "⇔"
+        case .hookLeft: "↩"
+        case .hookRight: "↪"
+        case .twoHeadLeft: "↞"
+        case .twoHeadRight: "↠"
+        case .harpoonLeftUp: "↼"
+        case .harpoonRightUp: "⇀"
+        case .harpoonLeftDown: "↽"
+        case .harpoonRightDown: "⇁"
+        case .harpoonsLeftRight: "⇋"
+        case .harpoonsRightLeft: "⇌"
+        case .toFrom: "⇄"
+        case .mapsto: "↦"
+        case .longEqual: "="
+        case .rightLeftArrows: "⇄"
+        case .rightEquilibrium: "⇌"
+        case .leftEquilibrium: "⇋"
+        }
+    }
 }
 
 public struct StretchArrowIntent: Codable, Hashable, Sendable {

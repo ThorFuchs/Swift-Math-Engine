@@ -86,4 +86,19 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testExtensibleArrowVariantsRenderOnSimulator() throws {
+        let engine = MathEngine()
+        for source in [#"\xRightarrow{f}"#, #"\xhookrightarrow[g]{\frac{x}{y}}"#,
+                       #"\xleftrightharpoons{a}"#, #"\xmapsto{h}"#] {
+            let expression = try engine.compile(source)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("stretchy=\"true\""))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                XCTAssertGreaterThanOrEqual(String(decoding: outputs[0].data, as: UTF8.self).components(separatedBy: "<path").count - 1, 2)
+            }
+        }
+    }
+
 }

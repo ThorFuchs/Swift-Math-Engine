@@ -1337,12 +1337,10 @@ private struct OpenTypeWorker {
     /// font glyph. Labels and limit placement retain this profile's MATH metrics.
     private mutating func labelledArrow(_ node: NotationNode, arrow: StretchArrowIntent, upper: OpenTypeBox,
                                         lower: OpenTypeBox?, size: DrawingPoints) throws -> OpenTypeBox {
-        let target = max(1.469 * size.value, upper.width + 0.6 * size.value, (lower?.width ?? 0) + 0.6 * size.value)
-        let kind: DecorationKind = arrow.command == .right ? .overrightarrow : .overleftarrow
+        let target = max(upper.width + 0.6 * size.value, (lower?.width ?? 0) + 0.6 * size.value)
         let axis = try metrics.data.points(metrics.data.length(.axisHeight),at:size).value
-        let height = 0.522 * size.value
-        let plan = try CompatibilityStretchGeometry.plan(.init(kind:kind,nucleus:.composite),width:target,
-            height:axis-height/2,depth:0,em:size.value)
+        let height = LabelledArrowGeometry.height(arrow.command, em:size.value)
+        let plan = try LabelledArrowGeometry.plan(arrow.command,width:target,axis:axis,em:size.value)
         try featurePathBudget.charge(plan.paths,limit:request.notation.budgets.drawOperations,enforcePartLimit:true)
         var base = OpenTypeBox(); base.width = plan.width; base.atomClass = .relation
         base.logicalBottom = axis-height/2; base.logicalTop = axis+height/2
