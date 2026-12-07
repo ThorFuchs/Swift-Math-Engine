@@ -23,13 +23,13 @@ package enum FreeTypeSVGRenderer {
     }
     package static func kaTeX(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
                               pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
-                              outputs: [Output], maxPixels: Int) throws -> [Result] {
+                              outputs: [Output], maxPixels: Int, equationWidth: Double? = nil) throws -> [Result] {
         try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
         let owner = try FreeTypeKaTeXOwner(registry: registry)
         return try withOwner({
             let spaces = try owner.prepareSharedTextSpaces()
             let outcome = try KaTeXLayout(metrics: owner.metrics).layoutSharedMacro(
-                compilation, spaces: spaces, nominalSize: DrawingPoints(pointSize))
+                compilation, spaces: spaces, nominalSize: DrawingPoints(pointSize), equationWidth: equationWidth.map { try DrawingPoints($0) })
             guard case .laidOut(let layout) = outcome else { throw LayoutFailure(outcome: outcome) }
             let list = layout.displayList
             guard list.resources == owner.closure else { throw ContractError.invalid("Display list/provider closure mismatch") }
@@ -47,22 +47,23 @@ package enum FreeTypeSVGRenderer {
     }
     package static func openType(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
                                  pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
-                                 outputs: [Output], maxPixels: Int) throws -> [Result] {
+                                 outputs: [Output], maxPixels: Int, equationWidth: Double? = nil) throws -> [Result] {
         try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
         if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil || $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
             return try openTypeText(compilation: compilation, registry: registry, pointSize: pointSize, padding: padding,
-                                    color: color, outputs: outputs, maxPixels: maxPixels)
+                                    color: color, outputs: outputs, maxPixels: maxPixels, equationWidth: equationWidth)
         }
         let projection = try OpenTypeSemanticProjector().projectMacro(compilation)
         let owner = try FreeTypeOpenTypeOwner(profile: compilation.request.selection.openTypeProfile)
         return try withOwner({
             let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                                            nominalSize: DrawingPoints(pointSize), resources: owner.closure, overflow: .unbounded)
+                                            nominalSize: DrawingPoints(pointSize), resources: owner.closure, overflow: .unbounded,
+                                            equationWidth: equationWidth.map { try DrawingPoints($0) })
             let key = compilation.request.compile.sources.primary.key
             try owner.begin(request, token: RequestToken(id: key.documentID, generation: key.revision))
             let layout = try OpenTypeLayout(metrics: owner.metrics, projection: projection, requestGate: owner.gate)
             let outcome = try layout.layout(request)
-            guard case .laidOut(let result) = outcome else { throw ContractError.invalid("OpenType layout did not complete: \(outcome)") }
+            guard case .laidOut(let result) = outcome else { throw LayoutFailure(outcome: outcome) }
             let list = result.displayList
             guard list.resources == owner.closure else { throw ContractError.invalid("Display list/provider closure mismatch") }
             let results = try render(list, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels) { resource, size, glyph in
@@ -74,14 +75,14 @@ package enum FreeTypeSVGRenderer {
     }
 
     private static func openTypeText(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot, pointSize: Double, padding: Double,
-                                     color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int) throws -> [Result] {
+                                     color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int, equationWidth: Double?) throws -> [Result] {
         let projection = try SharedOpenTypeTextProjector().project(compilation)
         let size = try DrawingPoints(pointSize)
         let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
         let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size, registry: registry, needsDigits: needsDigits)
         return try withOwner({
             let key = compilation.request.compile.sources.primary.key
-            let prepared = try owner.prepare(projection, size: size, token: RequestToken(id: key.documentID, generation: key.revision))
+            let prepared = try owner.prepare(projection, size: size, token: RequestToken(id: key.documentID, generation: key.revision), equationWidth: equationWidth.map { try DrawingPoints($0) })
             let layout = try OpenTypeSharedTextLayout(metrics: owner.math.metrics, requestGate: owner.math.gate)
             let result = try layout.layout(prepared, projection: projection)
             let list = result.displayList

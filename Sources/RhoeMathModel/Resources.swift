@@ -199,20 +199,30 @@ public struct LayoutRequest: Codable, Hashable, Sendable {
     public let nominalSize: DrawingPoints
     public let resources: FontClosure
     public let overflow: OverflowPolicy
+    /// Width of a top-level display equation, excluding output padding.
+    public let equationWidth: DrawingPoints?
     public init(notation: ValidatedNotationDocument, profile: LayoutProfile, nominalSize: DrawingPoints,
-                resources: FontClosure, overflow: OverflowPolicy = .unbounded) throws {
+                resources: FontClosure, overflow: OverflowPolicy = .unbounded, equationWidth: DrawingPoints? = nil) throws {
         guard nominalSize.value > 0 else { throw ContractError.invalid("Nominal size must be positive") }
         try overflow.validate()
+        if let equationWidth {
+            guard equationWidth.value > 0, equationWidth.value <= 65_536,
+                  notation.draft.mode == .display,
+                  profile == .rhoeTeXMacroSharedV15 || profile == .openTypeMacroSharedV15 else {
+                throw ContractError.invalid("Equation width requires a positive bounded current display layout")
+            }
+        }
         self.notation = notation; self.profile = profile; self.nominalSize = nominalSize
-        self.resources = resources; self.overflow = overflow
+        self.resources = resources; self.overflow = overflow; self.equationWidth = equationWidth
     }
-    private enum CodingKeys: String, CodingKey { case notation, profile, nominalSize, resources, overflow }
+    private enum CodingKeys: String, CodingKey { case notation, profile, nominalSize, resources, overflow, equationWidth }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(notation: c.decode(ValidatedNotationDocument.self, forKey: .notation),
                       profile: c.decode(LayoutProfile.self, forKey: .profile),
                       nominalSize: c.decode(DrawingPoints.self, forKey: .nominalSize),
                       resources: c.decode(FontClosure.self, forKey: .resources),
-                      overflow: c.decode(OverflowPolicy.self, forKey: .overflow))
+                      overflow: c.decode(OverflowPolicy.self, forKey: .overflow),
+                      equationWidth: c.decodeIfPresent(DrawingPoints.self, forKey: .equationWidth))
     }
 }

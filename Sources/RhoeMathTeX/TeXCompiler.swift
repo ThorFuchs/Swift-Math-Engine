@@ -601,7 +601,7 @@ final class CompatibilityParser {
                 for id in [invocationID, sourceID] + contributors { _ = try input.inspectConsumedToken(id: id) }
             case .standaloneSuppression(let node, let body, let controlIDs, let scope):
                 guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-                      request.mode == .display, scope == nil, scopes.isEmpty,
+                      scope == nil, scopes.isEmpty,
                       !controlIDs.isEmpty, Set(controlIDs).count == controlIDs.count,
                       Int(node.rawValue) < builder.nodes.count, Int(body.rawValue) < builder.nodes.count,
                       case .row(let children) = builder.nodes[Int(node.rawValue)].kind, children == [body],

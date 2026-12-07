@@ -27,6 +27,9 @@ public struct MathLayoutOptions: Sendable {
     public var profile: MathLayoutProfile = .openTypeMath
     public var pointSize: Double = 20
     public var padding: Double = 2
+    /// Drawing width, in points, for a display expression.
+    /// Padding is additional. Insufficient width returns an unsupported error.
+    public var availableWidth: Double? = nil
     public var foreground: MathColor = .black
     public var maxPixels: Int = 16_777_216
     public var fontProvider: (any MathFontProvider)? = nil
@@ -49,6 +52,16 @@ public struct MathRenderedOutput: Sendable {
 }
 
 extension MathEngine {
+    private func checkedEquationWidth(_ expression: CompiledMath, options: MathLayoutOptions) throws -> Double? {
+        guard let width = options.availableWidth else { return nil }
+        guard width.isFinite, width > 0, width <= 65_536 else { throw MathOutputError(.failed, "Available width must be finite and in (0, 65536]") }
+        guard expression.options.mode == .display, case .macro(let compilation) = expression.storage else {
+            throw MathOutputError(.unsupported, "Available width requires a display expression")
+        }
+        _ = compilation
+        return width
+    }
+
     /// Requested outputs are drawn from one layout while native resources remain owned by the engine.
     public func withLayout<T>(_ expression: CompiledMath, options: MathLayoutOptions = .init(),
                               outputs: [MathPhysicalOutput], _ body: ([MathRenderedOutput]) throws -> T) throws -> T {
@@ -62,6 +75,7 @@ extension MathEngine {
         }
         return try body(snapshots)
         #elseif canImport(SwiftMathFreeType)
+        let equationWidth = try checkedEquationWidth(expression, options: options)
         guard !outputs.isEmpty, outputs.count <= 8 else { throw MathOutputError(.failed, "One to eight outputs are required") }
         guard options.fontProvider == nil else { throw MathOutputError(.unsupported, "Custom fonts are not supported on Linux") }
         guard case .macro(let compilation) = expression.storage else {
@@ -85,9 +99,9 @@ extension MathEngine {
             }
             let values = try options.profile == .kaTeXCompatible
                 ? FreeTypeSVGRenderer.kaTeX(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
-                                            padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels)
+                                            padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels, equationWidth: equationWidth)
                 : FreeTypeSVGRenderer.openType(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
-                                               padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels)
+                                               padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels, equationWidth: equationWidth)
             snapshots = values.map { value in
                 MathRenderedOutput(data: value.data, mediaType: value.mediaType, width: value.width,
                     height: value.height, baseline: value.baseline,
@@ -136,6 +150,7 @@ extension MathEngine {
     #if canImport(RhoeMathHeadless)
     package func nativeResults(_ expression: CompiledMath, options: MathLayoutOptions,
                                outputs: [MathPhysicalOutput]) throws -> [HeadlessResult] {
+        let equationWidth = try checkedEquationWidth(expression, options: options)
         guard case .macro(let compilation) = expression.storage else {
             throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
         }
@@ -159,7 +174,7 @@ extension MathEngine {
             pointSize: options.pointSize, padding: options.padding,
             foreground: .init(red: options.foreground.red, green: options.foreground.green, blue: options.foreground.blue, alpha: options.foreground.alpha),
             maxPixels: options.maxPixels,
-            budgets: expression.options.limits.internalValue)
+            budgets: expression.options.limits.internalValue, equationWidth: equationWidth)
         do { return try HeadlessEngine(openTypeResources: resources).renderSharedCompilation(compilation, request: request, outputs: requested) }
         catch let failure as HeadlessFailure {
             throw MathOutputError(failure.code == .unsupportedFeature ? .unsupported : .failed, failure.message, diagnostics: failure.diagnostics.map(MathDiagnostic.init))

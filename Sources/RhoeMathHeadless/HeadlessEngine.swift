@@ -103,6 +103,12 @@ public struct HeadlessEngine: Sendable {
               (1...67_108_864).contains(request.maxPixels) else {
             throw HeadlessFailure(.request, "Invalid document identity, size, color, padding or pixel limit")
         }
+        if let width = request.equationWidth {
+            guard width.isFinite, width > 0, width <= 65_536,
+                  request.input == .sharedV15, request.mode == .display, backend(request.output) != nil else {
+                throw HeadlessFailure(.request, "Equation width requires a current display layout", code: .unsupportedFeature)
+            }
+        }
         if request.input != .math && request.input != .macroStructuresV2 && request.input != .macroDefinitionsV1 && request.input != .macroDefinitionsV2 && request.input != .macroBuiltinsV1 && request.input != .sharedV1 && request.input != .sharedV2 && request.input != .sharedV3 && request.input != .sharedV4 && request.input != .sharedV5 && request.input != .sharedV6 && request.input != .sharedV7 && request.input != .sharedV8 && (request.input != .sharedV9 && (request.input != .sharedV10 && (request.input != .sharedV11 && (request.input != .sharedV12 && (request.input != .sharedV13 && (request.input != .sharedV14 && request.input != .sharedV15)))))) && request.mode != .inline {
             throw HeadlessFailure(.request, "The selected mixed-text profile is inline only")
         }
@@ -272,7 +278,8 @@ public struct HeadlessEngine: Sendable {
         .init(source: request.source, documentID: request.documentID, revision: request.revision,
               input: request.input, mode: request.mode, output: output, pointSize: request.pointSize,
               padding: request.padding, foreground: request.foreground, background: request.background,
-              maxPixels: request.maxPixels, budgets: request.budgets, openTypeMathSelection: request.openTypeMathSelection)
+              maxPixels: request.maxPixels, budgets: request.budgets, openTypeMathSelection: request.openTypeMathSelection,
+              equationWidth: request.equationWidth)
     }
 
     /// Layout once and draw each requested output while the same native owner is live.
@@ -292,6 +299,11 @@ public struct HeadlessEngine: Sendable {
               request.foreground.isValid, request.background.isValid,
               (1...67_108_864).contains(request.maxPixels) else {
             throw HeadlessFailure(.request, "Invalid shared layout request")
+        }
+        if let width = request.equationWidth {
+            guard width.isFinite, width > 0, width <= 65_536, request.mode == .display else {
+                throw HeadlessFailure(.request, "Equation width requires a current display layout", code: .unsupportedFeature)
+            }
         }
         let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
         guard registry.identity == compilation.request.compile.registry else {
@@ -314,7 +326,8 @@ public struct HeadlessEngine: Sendable {
             let layout = try requireLayout(stage(.layout) {
                 let layouter = KaTeXLayout(metrics: owner.metrics)
                 if let sharedSpaces {
-                    return try layouter.layoutSharedMacro(compilation, spaces: sharedSpaces, nominalSize: DrawingPoints(request.pointSize))
+                    return try layouter.layoutSharedMacro(compilation, spaces: sharedSpaces, nominalSize: DrawingPoints(request.pointSize),
+                                                          equationWidth: request.equationWidth.map { try DrawingPoints($0) })
                 }
                 return try layouter.layoutMacro(compilation, nominalSize: DrawingPoints(request.pointSize), resources: owner.closure)
             })
@@ -344,7 +357,7 @@ public struct HeadlessEngine: Sendable {
         }
         return try withHeadlessResource({
             try owner.performMacro(token: .init(id: request.documentID, generation: request.revision), compilation: compilation,
-                                   nominalSize: DrawingPoints(request.pointSize)) { current, layoutRequest in
+                                   nominalSize: DrawingPoints(request.pointSize), equationWidth: request.equationWidth.map { try DrawingPoints($0) }) { current, layoutRequest in
                 let layout = try stage(.layout) { try OpenTypeLayout(metrics: current.metrics, projection: projection, requestGate: current.requestGate) }
                 try requirePrepared(stage(.resources) { try current.prepare(.init(profile: selected, resources: current.closure)) })
                 let result = try requireLayout(stage(.layout) { try layout.layout(layoutRequest) })
@@ -371,7 +384,7 @@ public struct HeadlessEngine: Sendable {
         }
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
-            return try owner.performShared(token: token, compilation: compilation) { current, _ in
+            return try owner.performShared(token: token, compilation: compilation, equationWidth: request.equationWidth.map { try DrawingPoints($0) }) { current, _ in
                 let prepared = try stage(.projection) { try current.prepareShared(projection) }
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }

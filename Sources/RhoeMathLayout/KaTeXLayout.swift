@@ -46,7 +46,8 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
 
     /// Bounded combined source route with the same prepared KaTeX text faces.
     public func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
-                                  nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
+                                  nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
+                                  equationWidth: DrawingPoints? = nil) throws -> NativeOutcome {
         guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))), metrics.context == .w24EverydaySource,
               spaces.resources == metrics.closure, spaces.unicodeSelection,
               spaces.sharedV8Accents == (compilation.request.selection == .sharedV8),
@@ -57,7 +58,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
             return .unsupported([diagnostic(.resourceMismatch, "Shared macro text requires its exact prepared KaTeX closure", sourceProfile: .katex0191)])
         }
         let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.kaTeXProfile,
-                                        nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
+                                        nominalSize: nominalSize, resources: spaces.resources, overflow: overflow, equationWidth: equationWidth)
         return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true)
     }
 
@@ -625,7 +626,17 @@ struct Worker {
             }
             boxes[id] = box
         }
-        guard let root = boxes[draft.root] else { throw ContractError.invalid("Missing root layout") }
+        guard let intrinsicRoot = boxes[draft.root] else { throw ContractError.invalid("Missing root layout") }
+        var root = intrinsicRoot
+        if let width = request.equationWidth {
+            let placement = try EquationWidthPlacement.plan(width:width.value,
+                body:.init(width:root.width, minX:root.ink?.minX ?? 0, maxX:root.ink?.maxX ?? root.width),
+                labels:[], left:false, gap:0)
+            if root.width != width.value {
+                var framed = Box(); framed.add(root, x:placement.bodyX, y:0); framed.width = width.value
+                root = framed
+            }
+        }
         if metrics.context.usesAuthoringContract && root.width < 0, let node = nodes[draft.root] {
             throw unsupported(node, "Signed root advance cannot be represented by the public formula metrics")
         }

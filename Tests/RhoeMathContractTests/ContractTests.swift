@@ -216,6 +216,10 @@ private func changed(_ document: ValidatedNotationDocument, root: NodeID? = nil,
     let result = try LayoutResult(request: request, displayList: linked)
     let bytes = try InspectionEncoding.encode(result)
     #expect(try JSONDecoder().decode(LayoutResult.self, from: bytes) == result)
+    let encodedRequest = try InspectionEncoding.encode(request)
+    let requestObject = try #require(JSONSerialization.jsonObject(with: encodedRequest) as? [String: Any])
+    #expect(requestObject["equationWidth"] == nil)
+    #expect(try JSONDecoder().decode(LayoutRequest.self, from: encodedRequest) == request)
     let differentProfile = try LayoutRequest(notation: notation, profile: .openTypeV1,
         nominalSize: DrawingPoints(20), resources: fixed.resources)
     #expect(throws: ContractError.self) { try LayoutResult(request: differentProfile, displayList: linked) }

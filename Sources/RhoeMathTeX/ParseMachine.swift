@@ -72,7 +72,7 @@ final class TeXParseMachine {
     }
 
     func run() throws -> NodeID {
-        if parser.activeMacroCursor != nil, parser.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, parser.request.mode == .display {
+        if parser.activeMacroCursor != nil, parser.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
             try push(TeXMacroDisplayRootFrame())
         } else { try push(TeXSequenceFrame(depth: 1)) }
         while let frame = frames.popLast() {
@@ -210,6 +210,9 @@ final class TeXSequenceFrame: TeXParseFrame {
                         throw try p.macroPilotFailure("Equation tag requires a display environment", input: input, code: .unsupportedFeature)
                     }
                     if control.spelling == "\\tag" {
+                        guard p.request.mode == .display else {
+                            throw try p.macroPilotFailure("Equation tags require display mode", input: input, code: .unsupportedFeature)
+                        }
                         guard owner.current.manual == nil && !owner.parsingTag else { throw try p.macroPilotFailure("Multiple equation tags on one row", input: input, code: .invalidSyntax) }
                         while let next = try input.peekRaw(), next.spelling == " " { try input.consumeRawSpace() }
                         let star: TextMacroParserCursor.Token?

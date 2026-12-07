@@ -31,13 +31,13 @@ package final class FreeTypeOpenTypeTextOwner {
         } catch { try? math.close(); throw error }
     }
 
-    package func prepare(_ projection: SharedOpenTypeTextProjection, size: DrawingPoints, token: RequestToken) throws -> PreparedOpenTypeSharedText {
+    package func prepare(_ projection: SharedOpenTypeTextProjection, size: DrawingPoints, token: RequestToken, equationWidth: DrawingPoints? = nil) throws -> PreparedOpenTypeSharedText {
         let compilation = projection.compilation
         let mathRequest = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                                            nominalSize: size, resources: math.closure, overflow: .unbounded)
+                                            nominalSize: size, resources: math.closure, overflow: .unbounded, equationWidth: equationWidth)
         try math.begin(mathRequest, token: token); active = true
         let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                                        nominalSize: size, resources: closure, overflow: .unbounded)
+                                        nominalSize: size, resources: closure, overflow: .unbounded, equationWidth: equationWidth)
         return try SharedTextRunPreparer.prepare(projection, mathRequest: mathRequest, request: request,
                                                  token: token, owner: math.metrics.ownerIdentity, styledDigit: { node, recipe in
             guard let digitFonts = self.digitFonts else { throw ContractError.invalid("Missing styled-digit font owner") }

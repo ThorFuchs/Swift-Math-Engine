@@ -97,16 +97,19 @@ public struct HeadlessRequest: Sendable {
     public let maxPixels: Int
     public let budgets: HeadlessBudgets
     public let openTypeMathSelection: HeadlessOpenTypeMathSelection
+    public let equationWidth: Double?
     public init(source: String, documentID: String = "headless", revision: UInt64 = 0,
                 input: HeadlessInput = .math, mode: HeadlessMode = .inline,
                 output: HeadlessOutput, pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
                 maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(),
-                openTypeMathSelection: HeadlessOpenTypeMathSelection = .established) {
+                openTypeMathSelection: HeadlessOpenTypeMathSelection = .established,
+                equationWidth: Double? = nil) {
         self.source = source; self.documentID = documentID; self.revision = revision
         self.input = input; self.mode = mode; self.output = output; self.pointSize = pointSize
         self.padding = padding; self.foreground = foreground; self.background = background
         self.maxPixels = maxPixels; self.budgets = budgets; self.openTypeMathSelection = openTypeMathSelection
+        self.equationWidth = equationWidth
     }
 }
 

@@ -65,14 +65,14 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     }
 
     public func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
-        body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
+        equationWidth: DrawingPoints? = nil, body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))), pthread_equal(thread, pthread_self()) != 0,
               !closed, active == nil, math.profile == compilation.request.selection.openTypeProfile else {
             throw ContractError.invalid("Shared combined owner requires its current source and physical thread")
         }
-        return try math.performMacro(token: token, compilation: compilation, nominalSize: size) { _, mathRequest in
+        return try math.performMacro(token: token, compilation: compilation, nominalSize: size, equationWidth: equationWidth) { _, mathRequest in
             let combined = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                                             nominalSize: size, resources: closure)
+                                             nominalSize: size, resources: closure, equationWidth: equationWidth)
             active = combined; activeMath = mathRequest; activeToken = token
             defer { active = nil; activeMath = nil; activeToken = nil; expandedFonts = false }
             return try body(self, combined)

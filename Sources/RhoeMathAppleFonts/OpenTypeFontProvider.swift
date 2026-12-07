@@ -140,11 +140,11 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
 
     /// Explicit live macro operation; the selected profile, owner, token and thread remain checked.
     public func performMacro<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
-        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
+        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded, equationWidth: DrawingPoints? = nil,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
         guard profile == compilation.request.selection.openTypeProfile else { throw ContractError.invalid("Macro operation requires its explicit OpenType profile") }
         let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                                        nominalSize: nominalSize, resources: closure, overflow: overflow)
+                                        nominalSize: nominalSize, resources: closure, overflow: overflow, equationWidth: equationWidth)
         return try perform(token: token, request: request) { current in try body(current, request) }
     }
 

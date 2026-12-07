@@ -423,11 +423,65 @@ final class TableCompositionTests: XCTestCase {
         XCTAssertNoThrow(try engine.presentationMathML(empty))
         let next = try engine.compile(#"\notag\begin{equation}x\end{equation}"#, options:options)
         XCTAssertEqual(next.nextEquationNumber, 42)
-        XCTAssertThrowsError(try engine.compile(#"x\notag"#))
+        let inline = try engine.compile(#"x\notag+\nonumber y"#)
+        XCTAssertTrue(try engine.presentationMathML(inline).markup.contains("<mi"))
+        XCTAssertTrue(try engine.mathMLCore(inline).markup.contains("<mi"))
+        XCTAssertEqual(inline.nextEquationNumber, 1)
+        let plainInline = try engine.compile("x+y")
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let suppressed = try engine.withLayout(inline, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            let plain = try engine.withLayout(plainInline, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertEqual(suppressed[0].width, plain.width, accuracy: 0.0001)
+            XCTAssertEqual(suppressed[0].height, plain.height, accuracy: 0.0001)
+        }
+        XCTAssertThrowsError(try engine.compile(#"x\tag{A}"#))
         XCTAssertNoThrow(try engine.compile(#"x+1"#, options:options))
         XCTAssertNoThrow(try engine.compile(#"\color{red}\left(x\right)"#, options:options))
         XCTAssertThrowsError(try engine.compile(#"\color{red}\let\saved=\current@color x"#, options:options)) { error in
             XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
+        }
+    }
+
+    func testWidthAwareEquationTagsUseSharedGeometry() throws {
+        let engine = MathEngine()
+        let source = #"\begin{align}x&=\frac{1}{2}\tag{A}\\y&=\sqrt{z}\tag*{B}\end{align}"#
+        var right = MathCompileOptions(); right.mode = .display; right.startingEquationNumber = 8
+        var left = right; left.equationTagSide = .left
+        let r = try engine.compile(source, options:right), l = try engine.compile(source, options:left)
+        XCTAssertEqual(r.nextEquationNumber, 8); XCTAssertEqual(l.nextEquationNumber, 8)
+        let markup = try engine.presentationMathML(r).markup
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var intrinsic = MathLayoutOptions(); intrinsic.profile = profile
+            let before = try engine.withLayout(r, options:intrinsic, outputs:[.svg]) { $0[0] }
+            var wide = intrinsic; wide.availableWidth = 300
+            let output = try engine.withLayout(r, options:wide, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            let opposite = try engine.withLayout(l, options:wide, outputs:[.svg]) { $0[0] }
+            XCTAssertEqual(output.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            XCTAssertEqual(output[0].width, 304, accuracy:0.01)
+            XCTAssertLessThan(before.width, output[0].width)
+            XCTAssertEqual(output[0].height, opposite.height, accuracy:0.01)
+            XCTAssertNotEqual(output[0].data, opposite.data)
+            XCTAssertEqual(try engine.presentationMathML(r).markup, markup)
+            let untagged = try engine.compile(#"\frac{x}{2}"#, options:right)
+            let centered = try engine.withLayout(untagged, options:wide, outputs:[.svg]) { $0[0] }
+            XCTAssertEqual(centered.width, 304, accuracy:0.01)
+            let nested = try engine.compile(#"\begin{equation}\textcolor{red}{\begin{matrix}a&b\\c&d\end{matrix}}\tag{N}\end{equation}"#, options:right)
+            let nestedOutput = try engine.withLayout(nested, options:wide, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            XCTAssertEqual(nestedOutput[0].width, 304, accuracy:0.01)
+            XCTAssertEqual(nestedOutput.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            var narrow = intrinsic; narrow.availableWidth = 10
+            XCTAssertThrowsError(try engine.svg(r, options:narrow)) { error in
+                XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+            }
+        }
+        var unsupported = MathLayoutOptions(); unsupported.availableWidth = 300
+        XCTAssertThrowsError(try engine.svg(engine.compile("x"), options:unsupported)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+        for invalid in [0.0, -1.0, .infinity, .nan] {
+            var layout = MathLayoutOptions(); layout.availableWidth = invalid
+            XCTAssertThrowsError(try engine.svg(r, options:layout))
         }
     }
 

@@ -372,7 +372,17 @@ private struct OpenTypeWorker {
     }
 
     mutating func run() throws -> LayoutResult {
-        let box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
+        var box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
+        if let width = request.equationWidth {
+            let placement = try EquationWidthPlacement.plan(width:width.value,
+                body:.init(width:box.width, minX:box.ink?.minX ?? 0, maxX:box.ink?.maxX ?? box.width),
+                labels:[], left:false, gap:0)
+            if box.width != width.value {
+                var framed = OpenTypeBox()
+                try append(box, to:&framed, x:placement.bodyX)
+                framed.width = width.value; box = framed
+            }
+        }
         guard box.unresolvedMiddles == 0 else {
             throw Unsupported(message:"Unresolved middle outside its original transparent fence body",spans:[])
         }
@@ -1107,8 +1117,33 @@ private struct OpenTypeWorker {
         try charge(plan.cells.count+rows.count+gaps.count)
         let padding = intent.isArray && !rows.isEmpty ? halfColumn:0
         let tagWidth = children.dropFirst(next).map(\.width).max() ?? 0
-        let bodyOffset = intent.tagsOnLeft == true ? tagWidth + ownerSize.value : 0
-        var result = OpenTypeBox(); result.width = bodyOffset + plan.advance + 2*padding
+        let bodyWidth = plan.advance + 2*padding
+        var placementStrokes: [OpenTypeTableRuleGeometry.Stroke]?
+        if request.equationWidth != nil, structuralV2, let authoring = intent.authoring,
+           !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
+            placementStrokes = try OpenTypeTableRuleGeometry.plan(table:plan, horizontal:authoring.horizontalRules, vertical:authoring.verticalRules,
+                padding:padding, halfColumn:halfColumn, thickness:OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value,
+                repeatGap:OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value,
+                operationLimit:min(AuthoringContract.maximumTableDecorationOperations,min(remainingRules,remainingTableDecorations)))
+        }
+        var widthPlacement: EquationWidthPlacement?
+        if let width = request.equationWidth, !intent.rowTags.isEmpty,
+           EquationWidthPlacement.isRoot(node.id, root:request.notation.draft.root, nodes:nodes) {
+            var minX = 0.0, maxX = bodyWidth
+            for (index, cell) in plan.cells.enumerated() {
+                if let ink = children[index].ink {
+                    minX = min(minX, cell.x + padding + ink.minX)
+                    maxX = max(maxX, cell.x + padding + ink.maxX)
+                }
+            }
+            for stroke in placementStrokes ?? [] { minX = min(minX, stroke.x); maxX = max(maxX, stroke.x + stroke.width) }
+            let extents = children.dropFirst(next).map { EquationWidthPlacement.Extent(width:$0.width, minX:$0.ink?.minX ?? 0, maxX:$0.ink?.maxX ?? $0.width) }
+            widthPlacement = try EquationWidthPlacement.plan(width:width.value,
+                body:.init(width:bodyWidth, minX:minX, maxX:maxX), labels:extents,
+                left:intent.tagsOnLeft == true, gap:ownerSize.value)
+        }
+        let bodyOffset = widthPlacement?.bodyX ?? (intent.tagsOnLeft == true ? tagWidth + ownerSize.value : 0)
+        var result = OpenTypeBox(); result.width = bodyOffset + bodyWidth
         for (index,placement) in plan.cells.enumerated() {
             try append(children[index],to:&result,x:placement.x+padding+bodyOffset,y:placement.baseline)
         }
@@ -1117,16 +1152,21 @@ private struct OpenTypeWorker {
             let start = intent.tagsOnLeft == true ? 0 : result.width + ownerSize.value
             for (index, tag) in intent.rowTags.enumerated() {
                 let label = children[next + index]
-                try append(label, to: &result, x: start + tagWidth - label.width, y: plan.rowBaselines[tag.row])
+                try append(label, to: &result, x: widthPlacement?.labelsX[index] ?? (start + tagWidth - label.width), y: plan.rowBaselines[tag.row])
             }
-            if intent.tagsOnLeft != true { result.width = start + tagWidth }
+            if let width = request.equationWidth, widthPlacement != nil { result.width = width.value }
+            else if intent.tagsOnLeft != true { result.width = start + tagWidth }
         }
         if structuralV2, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
-            let strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,
-                padding:padding,halfColumn:halfColumn,thickness:OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value,
-                repeatGap:OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value,
-                operationLimit:min(AuthoringContract.maximumTableDecorationOperations,min(remainingRules,remainingTableDecorations)))
+            let strokes: [OpenTypeTableRuleGeometry.Stroke]
+            if let placementStrokes { strokes = placementStrokes }
+            else {
+                strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,
+                    padding:padding,halfColumn:halfColumn,thickness:OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value,
+                    repeatGap:OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value,
+                    operationLimit:min(AuthoringContract.maximumTableDecorationOperations,min(remainingRules,remainingTableDecorations)))
+            }
             try charge(strokes.count+authoring.horizontalRules.count+authoring.verticalRules.count)
             remainingRules -= strokes.count; remainingTableDecorations -= strokes.count
             for stroke in strokes {
@@ -2163,7 +2203,8 @@ public struct OpenTypeSharedTextLayout {
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
               prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
               projection.compilation.notation == request.notation, request.profile == metrics.profile,
-              request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed else {
+              request.nominalSize == prepared.mathRequest.nominalSize, request.equationWidth == prepared.mathRequest.equationWidth,
+              request.resources.stage == .observed else {
             throw ContractError.invalid("Shared text source, owner or resource mismatch")
         }
         let digitNodes = Set(request.notation.draft.nodes.filter { $0.fontRecipe.map(StyledDigitContract.admits) == true }.map(\.id))
@@ -2182,6 +2223,9 @@ public struct OpenTypeSharedTextLayout {
         let checked = try SharedOpenTypeTextProjector().project(prepared.compilation)
         guard checked.atoms == projection.atoms, checked.delimiters == projection.delimiters else { throw ContractError.invalid("Shared text projection differs from its source") }
         var worker = try OpenTypeWorker(request: request, metrics: metrics, shared: checked, prepared: prepared)
-        return try worker.run()
+        do { return try worker.run() }
+        catch let failure as Unsupported where request.equationWidth != nil {
+            throw OpenTypeProjectionFailure(code: .unsupportedFeature, message: failure.message)
+        }
     }
 }

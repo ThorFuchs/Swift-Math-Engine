@@ -121,6 +121,15 @@ extension Worker {
             }
             let labelWidth = labels.map { $0.1.width }.max() ?? 0
             let left = intent.tagsOnLeft == true
+            if let width = request.equationWidth, EquationWidthPlacement.isRoot(node.id, root:request.notation.draft.root, nodes:nodes) {
+                let body = EquationWidthPlacement.Extent(width:geometry.box.width, minX:geometry.box.ink?.minX ?? 0, maxX:geometry.box.ink?.maxX ?? geometry.box.width)
+                let extents = labels.map { EquationWidthPlacement.Extent(width:$0.1.width, minX:$0.1.ink?.minX ?? 0, maxX:$0.1.ink?.maxX ?? $0.1.width) }
+                let placement = try EquationWidthPlacement.plan(width:width.value, body:body, labels:extents, left:left, gap:em)
+                var result = Box(); result.add(geometry.box, x:placement.bodyX, y:0)
+                for (index, item) in labels.enumerated() { result.add(item.1, x:placement.labelsX[index], y:geometry.rowBaselines[item.0.row]) }
+                result.width = width.value
+                return result
+            }
             var result = Box()
             result.add(geometry.box, x: left ? labelWidth + em : 0, y: 0)
             for (tag, label) in labels {

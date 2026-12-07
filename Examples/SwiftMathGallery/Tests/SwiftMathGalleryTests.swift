@@ -445,6 +445,25 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testWidthAwareEquationRendersNatively() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            for side in [MathEquationTagSide.left, .right] {
+                var compile = MathCompileOptions(); compile.mode = .display; compile.equationTagSide = side
+                let expression = try engine.compile(#"\begin{equation}\frac{x}{2}\tag{Q}\end{equation}"#, options: compile)
+                for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                    var options = MathViewOptions(); options.layout.profile = profile
+                    options.layout.availableWidth = 300; options.layout.padding = 2
+                    let exports = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                    XCTAssertEqual(exports[0].width, 304, accuracy: 0.001)
+                    let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                    renderer.scale = 2
+                    XCTAssertNotNil(renderer.cgImage)
+                }
+            }
+        }
+    }
+
     func testStandaloneLeftTagRendersNatively() throws {
         try MainActor.assumeIsolated {
             var compile = MathCompileOptions(); compile.mode = .display; compile.equationTagSide = .left

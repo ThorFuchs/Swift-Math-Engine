@@ -38,7 +38,7 @@ public struct MathResourceLimits: Sendable {
     }
 }
 
-/// Intrinsic tag placement; page-edge placement requires a consumer viewport.
+/// Selects the tag side; an optional layout width places tags at that edge.
 public enum MathEquationTagSide: Sendable { case left, right }
 
 public struct MathCompileOptions: Sendable {
