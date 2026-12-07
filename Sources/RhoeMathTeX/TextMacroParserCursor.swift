@@ -85,6 +85,27 @@ final class TextMacroParserCursor {
         } catch { failed = true; throw error }
     }
 
+    func executeAliasAssignment() throws {
+        try requireUsable()
+        do {
+            guard textBuiltinControls, let first = try consume() else { throw ContractError.invalid("Alias assignment is not selected") }
+            let prefix: Token?
+            let command: Token
+            var prefixSpaces: [UInt32] = []
+            if first.spelling == "\\global" {
+                prefix = first
+                while stream.peek()?.spelling == " " {
+                    guard let space = try state.pop(from: &stream) else { throw ContractError.invalid("Missing global prefix space") }
+                    prefixSpaces.append(space.id)
+                }
+                guard let actual = try state.pop(from: &stream) else { throw ContractError.invalid("Missing global assignment") }
+                command = Token(reference: actual, location: try state.parserLocation(for: actual))
+            } else { prefix = nil; command = first }
+            try state.assignAlias(command: command.reference, prefix: prefix?.reference, prefixSpaces: prefixSpaces, input: &stream)
+            lastConsumed = nil
+        } catch { failed = true; throw error }
+    }
+
     struct ArgumentOrigin {
         let skippedSpaces: [TextMacroFrontendState.ParserLocation]
         let outerBraces: [TextMacroFrontendState.ParserLocation]

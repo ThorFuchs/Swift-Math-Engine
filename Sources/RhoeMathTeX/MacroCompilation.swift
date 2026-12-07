@@ -111,6 +111,8 @@ extension CompatibilityParser {
             case .ignoredProvide(let primitive, let nameID, let declaration, let arity, let body, let scope):
                 .ignoredProvide(primitiveID: primitive, nameID: nameID,
                     declaration: argument(declaration), arityTokenIDs: arity, body: argument(body), scope: scope)
+            case .aliasAssignment(let command, let prefix, let target, let source, let middle, let syntax, let definition, let scope, let global):
+                .aliasAssignment(commandID: command, prefixID: prefix, targetID: target, sourceID: source, middleID: middle, syntaxIDs: syntax, definitionID: definition, scope: scope, global: global)
             case .currentColor(let command, let arguments, let scope): .currentColor(commandID: command, argumentIDs: arguments, scope: scope)
             case .expansion(let index, let invocation, let scope): .expansion(index: index, invocationID: invocation, scope: scope)
             case .noExpand(let primitive, let target, let scope): .noExpand(primitiveID: primitive, targetID: target, scope: scope)

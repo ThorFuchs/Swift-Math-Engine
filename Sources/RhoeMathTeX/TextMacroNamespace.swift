@@ -10,6 +10,7 @@ struct TextMacroNamespace {
     }
     enum Meaning: Equatable {
         case authored(UInt32) // A definition can have an empty replacement.
+        case alias(definitionID: UInt32, contributors: [UInt32])
         case primitive(Primitive)
         case frozenToken(UInt32)
         case currentColor(UInt32)

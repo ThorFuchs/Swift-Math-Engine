@@ -558,6 +558,19 @@ final class CompatibilityParser {
                 }
                 try input.chargeRetainedSpans(arityIDs.count)
                 for id in arityIDs { _ = try input.inspectConsumedToken(id: id) }
+            case .aliasAssignment(let commandID, let prefixID, let targetID, let sourceID, let middleID, let syntaxIDs, let definitionID, let scope, let global):
+                let command = try input.inspectConsumedToken(id: commandID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, Int(definitionID) < definitionCount,
+                      ["\\let", "\\futurelet"].contains(command.spelling),
+                      (command.spelling == "\\futurelet") == (middleID != nil),
+                      global == (prefixID != nil) else { throw ContractError.invalid("Invalid alias assignment lifecycle") }
+                if let prefixID { guard try input.inspectConsumedToken(id: prefixID).spelling == "\\global" else { throw ContractError.invalid("Invalid global alias prefix") } }
+                for id in [targetID, sourceID] + syntaxIDs + (middleID.map { [$0] } ?? []) { _ = try input.inspectConsumedToken(id: id) }
+                if try input.inspectConsumedToken(id: targetID).spelling == "\\current@color" {
+                    currentColor = .nonString
+                    if global { for index in colorScopes.indices { colorScopes[index] = .nonString } }
+                }
             case .currentColor(let commandID, let argumentIDs, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let actual = try argumentIDs.map { try input.inspectConsumedToken(id: $0) }

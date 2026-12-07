@@ -308,6 +308,22 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testMacroAliasCompositionOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let source = #"\def\A#1{\frac{#1}{\sqrt{2}}}\let\B=\A\def\A#1{#1}\B{x}+\text{$\B{y}$}"#
+            let expression = try engine.compile(source)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mfrac"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options:options.layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content:MathView(expression:expression, options:options))
+                renderer.scale = 2; XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testTextMathMacroCompositionOnSimulator() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

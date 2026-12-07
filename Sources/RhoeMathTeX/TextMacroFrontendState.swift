@@ -28,6 +28,7 @@ final class TextMacroFrontendState {
             case leaveScope(id: UInt32, closingTokenID: UInt32?)
             case definition(id: UInt32, primitiveTokenID: UInt32, scope: UInt32?, global: Bool)
             case ignoredProvide(primitiveTokenID: UInt32, nameID: UInt32, declaration: TextMacroScannedArgument, arityTokenIDs: [UInt32], body: TextMacroScannedArgument, scope: UInt32?)
+            case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
             case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
             case noExpand(primitiveTokenID: UInt32, targetTokenID: UInt32, scope: UInt32?)
             case builtinChoice(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
@@ -105,6 +106,7 @@ final class TextMacroFrontendState {
     private(set) var generatedOrigins: [UInt32: TextMacroExpansionToken.Origin] = [:]
     private(set) var generatedEventIndices: [UInt32: Int] = [:]
     private(set) var expansionEvents: [TextMacroExpansionResult] = []
+    private var aliasExpansionContributors: [Int: [UInt32]] = [:]
     private var auxiliaryReferences: [TextMacroTokenReference] = []
     private var auxiliarySpans: [SourceSpan] = []
     private var totalOriginalCount: Int { originalTokens.count + auxiliaryReferences.count }
@@ -607,7 +609,7 @@ final class TextMacroFrontendState {
                 guard try expandSelectedOnce(in: &stream, textMode: textMode) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
-            guard case .authored = namespace.lookup(token.spelling) else { return token }
+            guard isAuthored(token.spelling) else { return token }
             guard let invocation = try stream.pop(work: &work) else {
                 throw ContractError.invalid("Missing macro stream head")
             }
@@ -698,6 +700,58 @@ final class TextMacroFrontendState {
         lifecycle.append(.definition(id: id, primitiveTokenID: command.id, scope: scopeIDs.last, global: global))
     }
 
+    /// Snapshot an already-authored definition. The source and lookahead are
+    /// read without expansion; futurelet reinserts both tokens in parser order.
+    func assignAlias(command: TextMacroTokenReference, prefix: TextMacroTokenReference?, prefixSpaces: [UInt32], input: inout TextMacroTokenStream) throws {
+        guard arena[command.id] == command, ["\\let", "\\futurelet"].contains(command.spelling),
+              prefix == nil || (prefix?.spelling == "\\global" && arena[prefix!.id] == prefix!) else {
+            throw ContractError.invalid("Invalid alias assignment primitive")
+        }
+        guard let target = try pop(from: &input), !["\\", "{", "}", "$", "&", "#", "^", "_", "EOF", " "].contains(target.spelling) else {
+            throw ContractError.invalid("Expected an alias control sequence")
+        }
+        guard prefixSpaces.allSatisfy({ arena[$0]?.spelling == " " }) else { throw ContractError.invalid("Invalid global prefix spaces") }
+        var syntax = prefixSpaces
+        var middle: TextMacroTokenReference?
+        let source: TextMacroTokenReference
+        if command.spelling == "\\futurelet" {
+            guard let m = try pop(from: &input), let s = try pop(from: &input) else {
+                throw ContractError.invalid("Incomplete futurelet assignment")
+            }
+            middle = m; source = s
+        } else {
+            while let next = input.peek(), next.spelling == " " {
+                guard let space = try pop(from: &input) else { throw ContractError.invalid("Missing assignment space") }
+                syntax.append(space.id)
+            }
+            if input.peek()?.spelling == "=" {
+                guard let equals = try pop(from: &input) else { throw ContractError.invalid("Missing assignment equals") }
+                syntax.append(equals.id)
+                if input.peek()?.spelling == " " {
+                    guard let space = try pop(from: &input) else { throw ContractError.invalid("Missing assignment space") }
+                    syntax.append(space.id)
+                }
+            }
+            guard let s = try pop(from: &input) else { throw ContractError.invalid("Missing alias meaning") }
+            source = s
+        }
+        let definitionID: UInt32
+        let inherited: [UInt32]
+        switch namespace.lookup(source.spelling) {
+        case .authored(let id): definitionID = id; inherited = []
+        case .alias(let id, let ids): definitionID = id; inherited = ids
+        default:
+            let span = try authoredContributions(for: source.id).first ?? sourceSpan(for: command.id)
+            throw CallerDefinitionFailure(code: .unsupportedFeature, message: "Alias to a non-authored meaning is not supported", span: span)
+        }
+        let contributors = [prefix?.id, command.id, target.id, middle?.id, source.id].compactMap { $0 } + syntax + inherited
+        try work.charge(.tokens, amount: contributors.count + 1)
+        try namespace.assign(target.spelling, meaning: .alias(definitionID: definitionID, contributors: contributors), global: prefix != nil, work: &work)
+        lifecycle.append(.aliasAssignment(commandID: command.id, prefixID: prefix?.id, targetID: target.id, sourceID: source.id,
+                                          middleID: middle?.id, syntaxIDs: syntax, definitionID: definitionID, scope: scopeIDs.last, global: prefix != nil))
+        if let middle { try push([middle, source], onto: &input) }
+    }
+
     /// Caller is positioned on an original authored invocation. Generated
     /// references use the overload below, driven by the same frontend state.
     func expand(cursor: inout Int) throws -> TextMacroExpansionResult {
@@ -726,9 +780,16 @@ final class TextMacroFrontendState {
     func expand<Input: TextMacroScanInput>(invocation: TextMacroTokenReference,
                 input: inout Input) throws -> MaterializedExpansion {
         guard let known = arena[invocation.id], known == invocation,
-              case .authored(let id) = namespace.lookup(invocation.spelling),
-              Int(id) < definitions.count else { throw ContractError.invalid("Undefined authored macro") }
-        try work.charge(.tokens)
+              let meaning = namespace.lookup(invocation.spelling) else { throw ContractError.invalid("Undefined authored macro") }
+        let id: UInt32
+        let aliasContributors: [UInt32]
+        switch meaning {
+        case .authored(let value): id = value; aliasContributors = []
+        case .alias(let value, let contributors): id = value; aliasContributors = contributors
+        default: throw ContractError.invalid("Undefined authored macro")
+        }
+        guard Int(id) < definitions.count else { throw ContractError.invalid("Undefined authored macro") }
+        try work.charge(.tokens, amount: 1 + aliasContributors.count)
         let event: TextMacroExpansionResult
         do {
             event = try TextMacroExpansion.expand(definitionID: id, definition: definitions[Int(id)].definition,
@@ -753,6 +814,7 @@ final class TextMacroFrontendState {
         // Charge retained arena, origin, event-link and returned-stream references.
         try work.charge(.tokens, amount: event.output.count * 4)
         let eventIndex = expansionEvents.count
+        if !aliasContributors.isEmpty { aliasExpansionContributors[eventIndex] = aliasContributors }
         try work.charge(.tokens) // ordered expansion event
         var generated: [TextMacroTokenReference] = []
         for item in event.output {
@@ -785,7 +847,7 @@ final class TextMacroFrontendState {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
-            if case .authored = namespace.lookup(token.spelling) {
+            if isAuthored(token.spelling) {
                 let expansion = try expand(invocation: token, input: &stream)
                 try stream.push(expansion.tokens, work: &work)
             } else if selectedControls && token.spelling == "\\noexpand" {
@@ -818,7 +880,10 @@ final class TextMacroFrontendState {
     }
 
     private func isAuthored(_ spelling: String) -> Bool {
-        if case .authored = namespace.lookup(spelling) { return true }; return false
+        switch namespace.lookup(spelling) {
+        case .authored, .alias: return true
+        default: return false
+        }
     }
     func hasAuthoredDefinition(_ spelling: String) -> Bool { isAuthored(spelling) }
     private func isSelectedBuiltin(_ spelling: String) -> Bool {
@@ -970,11 +1035,12 @@ final class TextMacroFrontendState {
             case .argument(let argument, let marker, let number, _):
                 links = [event.invocationID, marker, number, argument]
             }
-            guard links.allSatisfy({ $0 < id && arena[$0] != nil }) else {
+            let allLinks = links + (aliasExpansionContributors[eventIndex] ?? [])
+            guard allLinks.allSatisfy({ $0 < id && arena[$0] != nil }) else {
                 throw ContractError.invalid("Cyclic or unknown macro provenance")
             }
-            try work.charge(.tokens, amount: links.count)
-            pending.append(contentsOf: links.reversed())
+            try work.charge(.tokens, amount: allLinks.count)
+            pending.append(contentsOf: allLinks.reversed())
         }
         return result
     }

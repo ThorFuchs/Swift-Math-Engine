@@ -218,6 +218,10 @@ final class TeXSequenceFrame: TeXParseFrame {
                     } else { owner.current.suppressions.append(control) }
                     continue
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   ["\\let", "\\futurelet", "\\global"].contains(token.spelling) {
+                    try input.executeAliasAssignment(); continue
+                }
                 if token.spelling.utf8.elementsEqual("\\def".utf8) || token.spelling.utf8.elementsEqual("\\gdef".utf8)
                     || (p.macroDefinitionsEnabled && ["\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(token.spelling)) {
                     try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled); continue

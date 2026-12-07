@@ -21,6 +21,50 @@ final class TextModeMacroCompositionTests: XCTestCase {
         return reader.value
     }
 
+    func testAuthoredMacroAliasSnapshotAndScope() throws {
+        let engine = MathEngine()
+        let examples: [(String, String)] = [
+            (#"\def\A{x}\let\B=\A\def\A{y}\B+\A"#, "x+y"),
+            (#"\def\A{x}\def\B{y}{\let\B=\A\B}\B"#, "xy"),
+            (#"\def\A{x}{\global\let\B=\A}\B"#, "x"),
+            (#"\def\A{x}\text{\let\B=\A\B}+\A"#, "x+x"),
+            (#"\def\A{x}\def\C{y}\futurelet\B\C\A+\B"#, "yx+x"),
+            (#"\def\A{x}\let\B=\A\expandafter\B\TextOrMath{z}{y}"#, "xy"),
+            (#"\def\A#1#2{#1}\let\TextOrMath=\A\text{\TextOrMath{yes}{no}}"#, "yes"),
+            (#"\def\A{x}\let\B=\A\let\C=\B\def\A{y}\C"#, "x")
+        ]
+        for (source, expected) in examples {
+            let markup = try engine.presentationMathML(engine.compile(source)).markup
+            XCTAssertEqual(try visible(markup).filter { !$0.isWhitespace }, expected, source)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\let\A=\undefined\A"#)) { error in
+            XCTAssertEqual((error as? MathCompilationError)?.diagnostics.first?.code.rawValue, "unsupportedFeature")
+        }
+        XCTAssertThrowsError(try engine.compile(#"\futurelet\A\B"#))
+        XCTAssertNoThrow(try engine.compile("x+1"))
+        var caller = MathCompileOptions()
+        caller.macroSet = MathMacroSet([.init(source:#"\def\A{q}"#, documentID:"caller.alias")])
+        let captured = try engine.compile(#"\let\B=\A\def\A{z}\B"#, options:caller)
+        XCTAssertEqual(try visible(engine.presentationMathML(captured).markup), "q")
+        XCTAssertTrue(try engine.presentationMathML(captured).markup.contains("caller.alias"))
+        var limited = MathCompileOptions(); limited.limits.expansionSteps = 8
+        XCTAssertThrowsError(try engine.compile(#"\def\A{\B}\let\B=\A\B"#, options:limited))
+        XCTAssertNoThrow(try engine.compile("x+1"))
+    }
+
+    func testAuthoredAliasCompositionAcrossPhysicalRoutes() throws {
+        let engine = MathEngine()
+        let source = #"\def\A#1{\frac{#1}{\sqrt{2}}}\let\B=\A\def\A#1{#1}\textcolor{blue}{\begin{matrix}\B{x}&\sum_{i=1}^{n}i\\\text{$\B{z}$}&y\end{matrix}}"#
+        let expression = try engine.compile(source)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("<mfrac")); XCTAssertTrue(markup.contains("<msqrt"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let outputs = try engine.withLayout(expression, options:options, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+    }
+
     func testModeSelectionAndNestedCrossFamilyComposition() throws {
         let engine = MathEngine()
         let source = #"\text{T \TextOrMath{yes}{no} $\TextOrMath{\unknown}{\frac{1}{\sqrt{x}}}$ Z}+\overrightarrow{\frac{a}{b}}"#

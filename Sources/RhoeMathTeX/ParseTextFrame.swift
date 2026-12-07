@@ -85,6 +85,10 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   ["\\let", "\\futurelet", "\\global"].contains(expanded.spelling) {
+                    try input.executeAliasAssignment(); continue
+                }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                    ["\\def", "\\gdef", "\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(expanded.spelling) {
                     try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled, textMode: true)
                     continue

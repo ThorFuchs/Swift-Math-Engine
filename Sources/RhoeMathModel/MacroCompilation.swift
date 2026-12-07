@@ -180,6 +180,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case leaveScope(id: UInt32, closingID: UInt32?)
         case definition(id: UInt32, primitiveID: UInt32, scope: UInt32?, global: Bool)
         case ignoredProvide(primitiveID: UInt32, nameID: UInt32, declaration: Argument, arityTokenIDs: [UInt32], body: Argument, scope: UInt32?)
+        case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
         case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
         case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
         case noExpand(primitiveID: UInt32, targetID: UInt32, scope: UInt32?)

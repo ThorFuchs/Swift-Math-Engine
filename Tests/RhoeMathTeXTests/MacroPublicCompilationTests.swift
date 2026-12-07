@@ -35,6 +35,27 @@ final class MacroPublicCompilationTests: XCTestCase {
             return XCTFail("Fresh shared request did not recover")
         }
     }
+    func testAliasTraceRetainsAssignmentInvocationAndDefinition() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let source = #"\let\B = \A\def\A{z}\B"#
+        let primary = SourceDocument(key:.init(documentID:"alias.main", revision:1), text:source, profile:W24Contract.sourceProfile)
+        let definition = SourceDocument(key:.init(documentID:"alias.caller", revision:1), text:#"\def\A{x}"#, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:primary, definitions:[definition]), registry:registry.identity, mode:.inline)
+        let olderSource = SourceDocument(key:.init(documentID:"alias.old", revision:1), text:#"\def\A{x}\let\B=\A\B"#, profile:W24Contract.sourceProfile)
+        let older = try CompileRequest(sources:.init(primary:olderSource), registry:registry.identity, mode:.inline)
+        guard case .rejected = try TeXCompiler(registry:registry).compileMacro(.init(compile:older, selection:.sharedV14)) else { return XCTFail("Historical selection unexpectedly accepted alias assignment") }
+        guard case .compiled(let value) = try TeXCompiler(registry:registry).compileMacro(.init(compile:compile, selection:.sharedV15)) else { return XCTFail("Expected actual alias compilation") }
+        let trace = value.inspection.trace
+        let event = try XCTUnwrap(trace.events.first { if case .aliasAssignment = $0 { true } else { false } })
+        guard case .aliasAssignment(let command, _, let target, let sourceID, _, let syntax, _, _, false) = event else { return XCTFail("Missing alias event") }
+        func spelling(_ id: UInt32) -> String? { trace.originals.first { $0.id == id }?.spelling }
+        XCTAssertEqual(spelling(command), "\\let"); XCTAssertEqual(spelling(target), "\\B"); XCTAssertEqual(spelling(sourceID), "\\A")
+        XCTAssertTrue(syntax.contains { spelling($0) == "=" })
+        let rendered = value.inspection.draft.nodes.filter { $0.origin.spans.contains { $0.source.documentID == "alias.caller" } }
+        XCTAssertTrue(rendered.contains { $0.origin.spans.contains { $0.source.documentID == "alias.main" && $0.start == 0 } })
+        XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(value.inspection)), value.inspection)
+    }
+
     func testFractionMetadataTreesKeepLiveTraceAndSourceIdentity() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let primary = SourceDocument(key:.init(documentID:"metadata.main", revision:3),
