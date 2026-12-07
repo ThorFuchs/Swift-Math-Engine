@@ -2,7 +2,7 @@
 import RhoeMathModel
 
 final class TeXMacroMatrixFrame: TeXParseFrame {
-    static let supported: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .array, .darray]
+    static let supported: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .dcases, .rcases, .drcases, .array, .darray]
     static func delimiters(for environment: TableEnvironment) -> (String, String)? {
         switch environment {
         case .pmatrix: ("(", ")")
@@ -10,7 +10,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         case .Bmatrix: ("\\{", "\\}")
         case .vmatrix: ("|", "|")
         case .Vmatrix: ("\\Vert", "\\Vert")
-        case .cases: ("\\{", ".")
+        case .cases, .dcases: ("\\{", ".")
+        case .rcases, .drcases: (".", "\\}")
         default: nil
         }
     }

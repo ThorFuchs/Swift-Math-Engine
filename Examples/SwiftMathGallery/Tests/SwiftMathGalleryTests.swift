@@ -272,6 +272,22 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testDisplayAndRightCasesRenderNatively() throws {
+        try MainActor.assumeIsolated {
+            for environment in ["dcases", "rcases", "drcases"] {
+                let source = "\\begin{" + environment + #"}\frac{x}{2}&\sqrt{y}\end{"# + environment + "}"
+                let expression = try MathEngine().compile(source)
+                for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                    var options = MathViewOptions(); options.layout.profile = profile
+                    let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                    renderer.scale = 2
+                    let image = try XCTUnwrap(renderer.cgImage)
+                    XCTAssertGreaterThan(image.width, 0); XCTAssertGreaterThan(image.height, 0)
+                }
+            }
+        }
+    }
+
     func testColorBoxesRemainVisibleInBothAppearances() throws {
         try MainActor.assumeIsolated {
             let expression = try MathEngine().compile(#"\colorbox{yellow}{A}+\fcolorbox{red}{#00ff00}{B}"#)
