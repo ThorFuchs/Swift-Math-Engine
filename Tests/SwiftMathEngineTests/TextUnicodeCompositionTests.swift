@@ -81,6 +81,32 @@ final class TextUnicodeCompositionTests: XCTestCase {
             }
         }
     }
+    func testGroupedAccentMacroBeginningWithNestedModeOrColor() throws {
+        let engine = MathEngine()
+        let examples = [#"\def\M{$x^2$}\text{\textcircled{\M}}"#,
+                        #"\def\M{\(\frac{x}{2}\)}\text{\'{\M}}"#,
+                        #"\def\M{\textcolor{red}{ab}}\text{\'{\M}}"#,
+                        #"\def\M{\sout{ab}}\text{\textcircled{\M}}"#]
+        for source in examples {
+            let expression = try engine.compile(source)
+            XCTAssertEqual(expression.source, source)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("<mover"), source)
+            if source.contains("textcolor") { XCTAssertTrue(markup.contains("mathcolor=\"#ff0000\"")) }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            }
+        }
+        var caller = MathCompileOptions()
+        caller.macroSet = MathMacroSet([.init(source: #"\def\M{$x^2$}"#, documentID: "caller.accent.math")])
+        let external = try engine.compile(#"\text{\textcircled{\M}}"#, options: caller)
+        XCTAssertTrue(try engine.presentationMathML(external).markup.contains("caller.accent.math"))
+        XCTAssertThrowsError(try engine.compile(#"\def\M{$x}\text{\'{\M}}"#))
+        XCTAssertNoThrow(try engine.compile(#"\text{\'{a}}"#))
+    }
+
     func testGroupedAccentHonorsDepthBudgetAndRecovers() throws {
         let engine = MathEngine()
         let source = #"\text{\'{a{b{c{d}}}}}"#

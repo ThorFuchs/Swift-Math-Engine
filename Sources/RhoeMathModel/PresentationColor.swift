@@ -1,5 +1,18 @@
 import Foundation
 
+/// Source-selected marks with shared logical and physical enclosure behavior.
+public enum EnclosureKind: String, Codable, Hashable, Sendable {
+    case cancel = "\\cancel", bcancel = "\\bcancel", xcancel = "\\xcancel", sout = "\\sout"
+    public var mathMLNotation: String {
+        switch self {
+        case .cancel: "updiagonalstrike"
+        case .bcancel: "downdiagonalstrike"
+        case .xcancel: "updiagonalstrike downdiagonalstrike"
+        case .sout: "horizontalstrike"
+        }
+    }
+}
+
 /// Authenticated source presentation attached to a transparent mathematical row.
 public struct PresentationIntent: Codable, Hashable, Sendable {
     public let command: String
@@ -9,6 +22,8 @@ public struct PresentationIntent: Codable, Hashable, Sendable {
     public let borderArgumentTokenIDs: [UInt32]
     public var isBox: Bool { command == "\\colorbox" || command == "\\fcolorbox" || command == "\\fbox" }
     public var usesForegroundBorder: Bool { command == "\\fbox" }
+    public var enclosure: EnclosureKind? { EnclosureKind(rawValue: command) }
+    public var preservesInheritedPaint: Bool { isBox || enclosure != nil }
     public let color: DisplayColor
     public let commandTokenID: UInt32
     public let argumentTokenIDs: [UInt32]
@@ -213,7 +228,7 @@ package enum PresentationPaint {
         let nodes = Dictionary(uniqueKeysWithValues: notation.draft.nodes.map { ($0.id, $0) })
         var pending: [(NodeID, DisplayColor?)] = [(notation.draft.root, nil)], result: [NodeID: DisplayColor] = [:]
         while let (id, inherited) = pending.popLast(), let node = nodes[id] {
-            let color = node.presentationIntent.flatMap { $0.isBox ? nil : $0.color } ?? inherited
+            let color = node.presentationIntent.flatMap { $0.preservesInheritedPaint ? nil : $0.color } ?? inherited
             if let color { result[id] = color }
             for child in node.kind.children { pending.append((child, color)) }
         }

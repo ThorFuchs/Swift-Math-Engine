@@ -185,9 +185,9 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             if let intent = node.presentationIntent {
                 let isColorRow: Bool = { if case .row(let children) = node.kind { return children.count == 1 }; return false }()
                 let isRightDelimiter: Bool = { if case .atom = node.kind { return node.delimiterIntent?.side == .right && intent.command == "\\color" }; return false }()
-                guard authenticatedMacro && sharedV15Producer, ["\\color", "\\textcolor", "\\colorbox", "\\fcolorbox", "\\fbox"].contains(intent.command),
+                guard authenticatedMacro && sharedV15Producer, (["\\color", "\\textcolor", "\\colorbox", "\\fcolorbox", "\\fbox"].contains(intent.command) || intent.enclosure != nil),
                       isColorRow || isRightDelimiter,
-                      (intent.usesForegroundBorder ? intent.argumentTokenIDs.isEmpty && intent.specification == "transparent" : !intent.argumentTokenIDs.isEmpty),
+                      (intent.usesForegroundBorder || intent.enclosure != nil ? intent.argumentTokenIDs.isEmpty && intent.specification == "transparent" : !intent.argumentTokenIDs.isEmpty),
                       intent.argumentTokenIDs.count <= budgets.tokens,
                       intent.borderArgumentTokenIDs.count <= budgets.tokens,
                       [0, 2].contains(intent.bodyBraceTokenIDs.count),

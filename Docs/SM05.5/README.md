@@ -1,5 +1,9 @@
 # Generalized fractions, accents and decorations
 
-The first bounded SM05.5 increment adds the pinned `\fbox` text-mode box in both math and text contexts. It uses the existing authenticated text owner, shared box geometry and display list. Its unfilled border uses the inherited foreground, so a consumer's default color and enclosing source color remain distinct. Presentation MathML emits `menclose notation="box"`; MathML Core retains its explicit box refusal.
+`\fbox` uses the existing authenticated text owner, shared box geometry and display list. Its unfilled border uses inherited foreground paint. Presentation MathML emits `menclose notation="box"`; MathML Core retains its explicit box refusal.
 
-Caller-defined macros may produce or shadow `\fbox`, and the actual command, argument and expansion identities remain in the macro trace. This increment does not claim complete fraction, accent or decoration coverage. Other reference enclosures, including cancellation and phase marks, remain separate work.
+The macro-aware compiler accepts `\cancel`, `\bcancel`, `\xcancel` and `\sout`. The cancellation marks use shared 0.046em vector strokes and the pinned single-character versus composite viewport rules; their ink may overhang while the original logical advance and baseline remain. Strikeout uses the selected profile's x-height and the reference 0.08em painted line, with a separate logical strut for short content. Source-defined and consumer foreground colors flow through the common display-list paint contract. Presentation MathML uses the corresponding `menclose` notation; MathML Core retains an explicit enclosure refusal.
+
+Grouped text accents now handle an argument whose single caller-macro token expands to an initial nested math transition or selected text presentation command. Original command, argument and expansion identities remain authenticated.
+
+This increment does not claim complete fraction, accent or decoration coverage. The pinned STIX horizontal construction for `\overrightarrow{x+y}` has an active connector below the minimum overlap and remains an explicit OpenType refusal; the KaTeX-compatible profile renders it. Other reference enclosures, including phase marks, remain separate work. The reference's optional strict-mode warning for `\sout` in math mode is not surfaced by this increment.

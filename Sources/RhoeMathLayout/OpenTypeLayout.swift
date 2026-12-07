@@ -736,7 +736,31 @@ private struct OpenTypeWorker {
             }
             result = box
         case .row:
-            if let presentation = node.presentationIntent, presentation.isBox {
+            if let enclosure = node.presentationIntent?.enclosure {
+                guard children.count == 1, case .row(let ids) = node.kind, ids.count == 1 else { throw ContractError.invalid("Invalid enclosure body") }
+                let body = children[0]
+                let xHeight: Double
+                if enclosure == .sout {
+                    guard let units = metrics.data.typographicXHeight(), units.value > 0 else {
+                        throw Unsupported(message:"Strikeout requires an authenticated font x-height",spans:node.origin.spans)
+                    }
+                    xHeight = try metrics.data.points(units, at: size).value
+                } else { xHeight = 0.431 * size.value }
+                let marks = try EnclosureGeometry.marks(enclosure, width: body.width, height: max(0, body.top), depth: max(0, -body.bottom),
+                    em: size.value, xHeight: xHeight, character: EnclosureGeometry.isCharacter(ids[0], nodes: nodes))
+                let elements = marks.reduce(0) { $0 + $1.vertices.count + 1 }
+                guard elements <= remainingRules else { throw ContractError.limitExceeded("Enclosure path element budget") }
+                remainingRules -= elements; try charge(elements)
+                var box = OpenTypeBox(); box.width = body.width
+                try append(body, to: &box)
+                for mark in marks {
+                    box.addPolygon(.init(vertices:try EnclosureGeometry.points(mark),x:0,y:0,node:node.id))
+                    box.ink = box.ink.map { $0.union(mark.ink) } ?? mark.ink
+                }
+                box.logicalTop = try EnclosureGeometry.logicalHeight(enclosure, bodyHeight: max(0, body.top), xHeight: xHeight, nominal: request.nominalSize.value, rule: 0.04)
+                box.logicalBottom = body.bottom
+                box.atomClass = .ordinary; box.fragments = nil; result = box
+            } else if let presentation = node.presentationIntent, presentation.isBox {
                 guard children.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
                 let body = children[0], em = size.value, pad = 0.3 * em
                 let border = presentation.usesForegroundBorder || presentation.borderColor != nil ? 0.04 * em : 0

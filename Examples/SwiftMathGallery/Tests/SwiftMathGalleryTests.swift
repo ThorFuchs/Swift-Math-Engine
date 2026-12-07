@@ -272,6 +272,42 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testGroupedAccentWithMacroMathOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions()
+            compile.macroSet = MathMacroSet([.init(source: #"\def\M{$x^2$}"#, documentID: "caller.accent.math")])
+            let expression = try engine.compile(#"\text{\textcircled{\M}}"#, options: compile)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("caller.accent.math"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
+    func testCancellationAndStrikeoutOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions()
+            compile.macroSet = MathMacroSet([.init(source: #"\def\C#1{\xcancel{#1}}"#, documentID: "caller.cancel")])
+            let expression = try engine.compile(#"\textcolor{red}{\C{\frac{x}{2}}}+\text{\sout{old $y$}}"#, options: compile)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("updiagonalstrike downdiagonalstrike"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testForegroundBoxOnSimulator() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

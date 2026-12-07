@@ -252,7 +252,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         }
         if target != .presentationW23, let owner = notation.draft.nodes.first(where: { $0.presentationIntent != nil }),
            !(target == .candidate2025 && presentationPolicy == .coreW24 && authenticatedMacro && macroSharedV15
-             && !notation.draft.nodes.contains(where: { $0.presentationIntent?.isBox == true })) {
+             && !notation.draft.nodes.contains(where: { $0.presentationIntent.map { $0.isBox || $0.enclosure != nil } == true })) {
             return .unsupported([diagnostic(.unsupportedFeature, "Color is not selected by this MathML Core policy", node: owner)])
         }
         if target != .presentationW23, notation.draft.sources.primary.profile == RawDataContract.sourceProfile,
@@ -489,7 +489,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                 case .largeOperator: return .operator
                 case .scripts(let base, _, _, _): current = base
                 case .group(let body) where fontContext && (node.fontScope != nil || node.mathStyle != nil): current = body
-                case .row(let children) where fontContext && children.count == 1: current = children[0]
+                case .row(let children) where fontContext && children.count == 1 && node.presentationIntent?.enclosure == nil: current = children[0]
                 default: return .ordinary
                 }
             }
@@ -498,7 +498,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         func transparent(_ node: NotationNode) -> Bool {
             guard fontContext, node.atomClassOverride == nil, node.operatorIntent == nil,
                   node.fenceIntent == nil, node.glueIntent == nil, node.spaceIntent == nil,
-                  node.decorationIntent == nil, node.generalizedFractionIntent == nil, node.presentationIntent?.isBox != true,
+                  node.decorationIntent == nil, node.generalizedFractionIntent == nil, node.presentationIntent?.isBox != true, node.presentationIntent?.enclosure == nil,
                   !(authenticatedText && node.textIntent != nil) else { return false }
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
@@ -841,6 +841,12 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let enclosure = node.presentationIntent?.enclosure {
+                            guard target == .presentationW23, children.count == 1 else { throw CoreFailure.unsupported("Enclosure is outside this MathML policy") }
+                            tag = "menclose"; attributes += " notation=\"" + enclosure.mathMLNotation + "\""
+                            content = [.node(children[0], style)]
+                            break
+                        }
                         if let box = node.presentationIntent, box.isBox {
                             guard target == .presentationW23, children.count == 1 else { throw CoreFailure.unsupported("Color box is outside this MathML policy") }
                             if box.usesForegroundBorder {

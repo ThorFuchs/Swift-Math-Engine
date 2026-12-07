@@ -414,6 +414,7 @@ struct TableLayoutGeometry {
             case .radical(_, let em, let width, let x, let top, _): coordinates = [em, width, x, top]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]
             case .featurePath(let path, _): coordinates = [path.scaleX, path.scaleY, path.x, path.top, path.clip.minX, path.clip.minY, path.clip.maxX, path.clip.maxY]
+            case .polygon(let points, let x, let y, _): coordinates = [x, y] + points.flatMap { [$0.x.value, $0.y.value] }
             }
             guard coordinates.allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite table primitive") }
         }

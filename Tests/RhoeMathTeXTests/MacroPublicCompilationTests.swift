@@ -96,6 +96,23 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
     }
 
+    func testMacroEnclosureRetainsItsActualCommandAndArgument() throws {
+        let source = #"\def\D#1{\xcancel{#1}}\D{\frac{x}{2}}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "cancel-trace", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .inline)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected macro-generated cancellation")
+        }
+        let inspected = compilation.inspection
+        let owner = try XCTUnwrap(inspected.draft.nodes.first { $0.presentationIntent?.enclosure == .xcancel })
+        let command = try XCTUnwrap(owner.presentationIntent?.commandTokenID)
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == command && $0.spelling == #"\xcancel"# })
+        XCTAssertTrue(inspected.trace.events.contains { if case .structure(let node, let token, _) = $0 { return node == owner.id && token == command }; return false })
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testMacroFboxRetainsItsRealCommand() throws {
         let source = #"\def\B#1{\fbox{#1}}\B{A}"#
         let registry = try RegistrySnapshot.w24EverydaySource()

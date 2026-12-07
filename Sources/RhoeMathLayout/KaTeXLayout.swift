@@ -274,6 +274,7 @@ enum Primitive {
     case glyph(KaTeXFace, GlyphID, Double, Double, Double, NodeID)
     case rule(Double, Double, Double, Double, NodeID)
     case paintedRule(Double, Double, Double, Double, NodeID, DisplayColor)
+    case polygon([MathPoint], Double, Double, NodeID)
     case radical(Int, Double, Double, Double, Double, NodeID) // shape, em, width, x, top
     case featurePath(FeaturePathDrawing, NodeID)
     case operatorPath(OperatorPathShape, Double, Double, Double, Double, NodeID) // shape, middle SVG units, em, x, top
@@ -283,6 +284,7 @@ enum Primitive {
     func translated(_ x: Double, _ y: Double) -> Self {
         switch self {
         case .featurePath(let path, let node): .featurePath(path.translated(x, y), node)
+        case .polygon(let points, let px, let py, let node): .polygon(points, px + x, py + y, node)
         case .glyph(let face, let glyph, let size, let px, let py, let node):
             .glyph(face, glyph, size, px + x, py + y, node)
         case .rule(let px, let py, let w, let h, let node): .rule(px + x, py + y, w, h, node)
@@ -433,6 +435,24 @@ struct Worker {
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):
+                if let enclosure = node.presentationIntent?.enclosure {
+                    guard ids.count == 1 else { throw ContractError.invalid("Invalid enclosure body") }
+                    let body = try child(ids[0])
+                    let marks = try EnclosureGeometry.marks(enclosure, width: body.width, height: body.height, depth: body.depth,
+                        em: em, xHeight: style.parameters.xHeight * em,
+                        character: EnclosureGeometry.isCharacter(ids[0], nodes: nodes))
+                    try preflightCombination([body], additionalOperations: marks.count)
+                    var result = Box(); result.add(body, x: 0, y: 0)
+                    for mark in marks {
+                        result.primitives.append(.polygon(try EnclosureGeometry.points(mark), 0, 0, node.id))
+                        result.ink = result.ink.map { $0.union(mark.ink) } ?? mark.ink
+                    }
+                    result.width = body.width
+                    result.height = try EnclosureGeometry.logicalHeight(enclosure, bodyHeight: body.height, xHeight: style.parameters.xHeight * em, nominal: nominal, rule: style.parameters.rule)
+                    result.depth = body.depth
+                    result.atom = .ordinary; result.fragments = nil; result.italic = 0
+                    box = result; break
+                }
                 if let presentation = node.presentationIntent, presentation.isBox {
                     guard ids.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
                     let body = try child(ids[0])
@@ -588,6 +608,11 @@ struct Worker {
         var operations: [DisplayOperation] = []
         for primitive in root.primitives {
             switch primitive {
+            case .polygon(let vertices, let x, let y, let node):
+                guard let first = vertices.first else { throw ContractError.invalid("Empty enclosure path") }
+                var path: [PathElement] = [.move(try point(first.x.value + x, first.y.value + y))]
+                for vertex in vertices.dropFirst() { path.append(.line(try point(vertex.x.value + x, vertex.y.value + y))) }
+                path.append(.close); operations.append(.fillPath(path, node: node))
             case .featurePath(let path, let node):
                 operations.append(.pushState)
                 operations.append(.clip(try rect(path.clip.minX, path.clip.minY, path.clip.maxX - path.clip.minX, path.clip.maxY - path.clip.minY)))
