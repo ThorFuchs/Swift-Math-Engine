@@ -58,3 +58,17 @@ import RhoeMathModel
         #expect(throws: CoreW23DisplayGaps.Failure.self) { _ = try CoreW23DisplayGaps.plan(rows: rows, intent: intent, style: .script) }
     }
 }
+
+@Test func customStretchScalesBothMathMLStrutDimensions() throws {
+    let source = SourceKey(documentID: "stretch-gap", revision: 1)
+    let origin = NotationOrigin(spans: [.init(source: source, start: 0, end: 1)])
+    let gap = TableRowDistance(row: 0, length: .init(value: 1, unit: .pt), origin: origin)
+    let original = TableIntent(environment: .alignStar, columnAlignments: [.center], authoring: .init(rowDistances: [gap]))
+    let stretched = TableIntent(environment: .alignStar, columnAlignments: [.center], authoring: .init(rowDistances: [gap]),
+                                stretch: .init(value: 2, origin: origin))
+    let rows = [[NodeID(rawValue: 0)], [NodeID(rawValue: 1)]]
+    let old = try CoreW23DisplayGaps.plan(rows: rows, intent: original, style: .display)
+    let new = try CoreW23DisplayGaps.plan(rows: rows, intent: stretched, style: .display)
+    #expect(old.rows[0].strutHeight == "0.84em" && old.rows[0].strutDepth == "0.46em")
+    #expect(new.rows[0].strutHeight == "1.68em" && new.rows[0].strutDepth == "0.82em")
+}

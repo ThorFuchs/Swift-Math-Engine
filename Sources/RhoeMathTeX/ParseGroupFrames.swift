@@ -47,6 +47,14 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXMacroFixedDelimiterFrame(command: command, fixed: fixed, depth: depth))
                 return
             }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), next.spelling == "\\substack", p.macroMatrixPilotEnabled {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Substack requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroSubstackFrame(command: command, depth: depth))
+                return
+            }
             if let next = try input.peek(), next.spelling == "\\begin", p.macroMatrixPilotEnabled {
                 guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Matrix requires a non-primitive argument", input: input, code: .invalidSyntax)

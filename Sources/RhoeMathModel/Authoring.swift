@@ -16,7 +16,7 @@ public enum ExplicitSpaceIntent: String, Codable, Hashable, Sendable, CaseIterab
     public var isNegative: Bool { value < 0 }
 }
 public enum AuthoringTier: String, Codable, Hashable, Sendable { case primary, stretch }
-public enum TableLengthUnit: String, Codable, Hashable, Sendable { case pt, em, ex }
+public enum TableLengthUnit: String, Codable, Hashable, Sendable { case pt, mm, cm, `in`, bp, pc, dd, cc, nd, nc, sp, px, em, ex, mu }
 /// Logical TeX length, not measured drawing coordinates. Layout owns conversion.
 public struct TableLength: Codable, Hashable, Sendable {
     public let value: Double
@@ -81,7 +81,7 @@ public enum AuthoringContract {
         default: nil
         }
     }
-    static func validate(_ draft: NotationDraft, budgets: EngineBudgets) throws {
+    static func validate(_ draft: NotationDraft, budgets: EngineBudgets, authenticatedMacro: Bool = false) throws {
         let selected = draft.atomContractRevision == revision || draft.atomContractRevision == FeatureContract.revision
         var records = 0, rules = 0, originRecords = 0
         func validateOrigin(_ origin: NotationOrigin) throws {
@@ -142,6 +142,11 @@ public enum AuthoringContract {
             for distance in a.rowDistances {
                 guard distance.row > previous, distance.row < rows.count else { throw ContractError.invalid("Duplicate or invalid retained distance row") }
                 guard distance.length.value.isFinite else { throw ContractError.invalid("Nonfinite table distance") }
+                if ![TableLengthUnit.pt, .em, .ex].contains(distance.length.unit) {
+                    guard authenticatedMacro, draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer) else {
+                        throw ContractError.invalid("Extended table units require the authenticated current macro selection")
+                    }
+                }
                 guard abs(distance.length.value) <= maximumLengthMagnitude else { throw ContractError.limitExceeded("table distance magnitude") }
                 previous = distance.row; try validateOrigin(distance.origin)
             }

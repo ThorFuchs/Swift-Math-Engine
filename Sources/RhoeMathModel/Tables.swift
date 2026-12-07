@@ -63,6 +63,12 @@ public struct TableRowSuppression: Codable, Hashable, Sendable {
 }
 
 /// Logical configuration only. Measured widths, row struts and coordinates belong to layout.
+public struct TableStretch: Codable, Hashable, Sendable {
+    public let value: Double
+    public let origin: NotationOrigin
+    package init(value: Double, origin: NotationOrigin) { self.value = value; self.origin = origin }
+}
+
 public struct TableIntent: Codable, Hashable, Sendable {
     public let environment: TableEnvironment
     public let columnAlignments: [TableColumnAlignment]
@@ -75,10 +81,11 @@ public struct TableIntent: Codable, Hashable, Sendable {
     public let rowSuppressions: [TableRowSuppression]
     public let standaloneTag: Bool?
     public let tagsOnLeft: Bool?
-    public init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = [], authoredEnvironmentName: String? = nil, rowTags: [TableRowTag] = [], rowSuppressions: [TableRowSuppression] = [], standaloneTag: Bool? = nil, tagsOnLeft: Bool? = nil) {
-        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks; self.authoredEnvironmentName = authoredEnvironmentName; self.rowTags = rowTags; self.rowSuppressions = rowSuppressions; self.standaloneTag = standaloneTag; self.tagsOnLeft = tagsOnLeft
+    public let stretch: TableStretch?
+    public init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = [], authoredEnvironmentName: String? = nil, rowTags: [TableRowTag] = [], rowSuppressions: [TableRowSuppression] = [], standaloneTag: Bool? = nil, tagsOnLeft: Bool? = nil, stretch: TableStretch? = nil) {
+        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks; self.authoredEnvironmentName = authoredEnvironmentName; self.rowTags = rowTags; self.rowSuppressions = rowSuppressions; self.standaloneTag = standaloneTag; self.tagsOnLeft = tagsOnLeft; self.stretch = stretch
     }
-    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks, authoredEnvironmentName, rowTags, rowSuppressions, standaloneTag, tagsOnLeft }
+    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks, authoredEnvironmentName, rowTags, rowSuppressions, standaloneTag, tagsOnLeft, stretch }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(environment:try c.decode(TableEnvironment.self,forKey:.environment),
@@ -91,7 +98,8 @@ public struct TableIntent: Codable, Hashable, Sendable {
             rowTags:try c.decodeIfPresent([TableRowTag].self,forKey:.rowTags) ?? [],
             rowSuppressions:try c.decodeIfPresent([TableRowSuppression].self,forKey:.rowSuppressions) ?? [],
             standaloneTag:try c.decodeIfPresent(Bool.self,forKey:.standaloneTag),
-            tagsOnLeft:try c.decodeIfPresent(Bool.self,forKey:.tagsOnLeft))
+            tagsOnLeft:try c.decodeIfPresent(Bool.self,forKey:.tagsOnLeft),
+            stretch:try c.decodeIfPresent(TableStretch.self,forKey:.stretch))
     }
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy:CodingKeys.self)
@@ -104,6 +112,7 @@ public struct TableIntent: Codable, Hashable, Sendable {
         if !rowSuppressions.isEmpty { try c.encode(rowSuppressions,forKey:.rowSuppressions) }
         try c.encodeIfPresent(standaloneTag,forKey:.standaloneTag)
         try c.encodeIfPresent(tagsOnLeft,forKey:.tagsOnLeft)
+        try c.encodeIfPresent(stretch,forKey:.stretch)
     }
     public var cellStyle: MathStyle { environment.cellStyle }
     public var resetsCellFont: Bool { true }
@@ -171,6 +180,14 @@ public enum TableContract {
             guard case .table(let rows, let intent) = node.kind else { continue }
             try validate(rows: rows, intent: intent, budgets: budgets)
             try validateDisplay(intent, node: node, draft: draft, budgets: budgets, authenticatedMacro: authenticatedMacro, spanWork: &displaySpanWork, expansionWork: &displayExpansionWork)
+            if let stretch = intent.stretch {
+                guard authenticatedMacro, draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer),
+                      !intent.isCases, !intent.isSmall, stretch.value.isFinite, stretch.value > 0,
+                      stretch.value <= AuthoringContract.maximumLengthMagnitude, !stretch.origin.spans.isEmpty else {
+                    throw ContractError.invalid("Custom table stretch requires its authenticated current source")
+                }
+                try draft.sources.validate(stretch.origin)
+            }
             if intent.authoredEnvironmentName != nil || !intent.rowTags.isEmpty || !intent.rowSuppressions.isEmpty || intent.standaloneTag != nil || intent.tagsOnLeft != nil {
                 guard authenticatedMacro, intent.environment.isDisplayEnvironment, (intent.displayProvenance?.macroBound == true || intent.standaloneTag == true),
                       (intent.tagsOnLeft == nil || (intent.tagsOnLeft == true && !intent.rowTags.isEmpty)),

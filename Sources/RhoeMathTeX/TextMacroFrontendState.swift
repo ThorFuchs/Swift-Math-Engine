@@ -45,12 +45,14 @@ final class TextMacroFrontendState {
             case groupedDelimiter(node: NodeID, commandID: UInt32, openingID: UInt32, delimiterID: UInt32, closingID: UInt32, scope: UInt32?)
             case fence(node: NodeID, left: NodeID, right: NodeID, scope: UInt32?)
             case matrix(node: NodeID, beginID: UInt32, endID: UInt32, beginNameIDs: [UInt32], endNameIDs: [UInt32], separatorIDs: [UInt32], scope: UInt32?)
+            case substack(node: NodeID, commandID: UInt32, argumentIDs: [UInt32], separatorIDs: [UInt32], scope: UInt32?)
             case matrixFence(node: NodeID, table: NodeID, scope: UInt32?)
             case arrayPreamble(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
             case tableOptions(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
             case tableRules(node: NodeID, tokenIDs: [UInt32], boundaries: [Int], scope: UInt32?)
             case tableDistance(node: NodeID, row: Int, tokenIDs: [UInt32], scope: UInt32?)
             case tableNamespace(beginID: UInt32, scope: UInt32?)
+            case tableStretch(beginID: UInt32, definitionID: UInt32, tokenIDs: [UInt32], scope: UInt32?)
             case scripts(node: NodeID, lowerMarkerID: UInt32?, upperMarkerID: UInt32?, scope: UInt32?)
             case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
             case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
@@ -437,6 +439,14 @@ final class TextMacroFrontendState {
         lifecycle.append(.matrix(node: node, beginID: beginID, endID: endID,
             beginNameIDs: beginNameIDs, endNameIDs: endNameIDs, separatorIDs: separatorIDs, scope: scopeIDs.last))
     }
+    func recordSubstack(node: NodeID, commandID: UInt32, argumentIDs: [UInt32], separatorIDs: [UInt32]) throws {
+        guard arena[commandID]?.spelling == "\\substack", (1...2).contains(argumentIDs.count),
+              (argumentIDs + separatorIDs).allSatisfy({ arena[$0] != nil }) else {
+            throw ContractError.invalid("Substack requires its actual command and argument tokens")
+        }
+        try work.charge(.tokens, amount: 1 + argumentIDs.count + separatorIDs.count)
+        lifecycle.append(.substack(node: node, commandID: commandID, argumentIDs: argumentIDs, separatorIDs: separatorIDs, scope: scopeIDs.last))
+    }
     func recordMatrixFence(node: NodeID, table: NodeID) throws {
         try work.charge(.tokens)
         lifecycle.append(.matrixFence(node: node, table: table, scope: scopeIDs.last))
@@ -461,8 +471,32 @@ final class TextMacroFrontendState {
         try work.charge(.tokens, amount: tokenIDs.count * 2 + 1)
         lifecycle.append(.tableRules(node: node, tokenIDs: tokenIDs, boundaries: boundaries, scope: scopeIDs.last))
     }
+    struct StretchRead {
+        let value: Double
+        let tokenLocations: [ParserLocation]
+    }
+    func readTableStretch(beginID: UInt32) throws -> StretchRead? {
+        guard arena[beginID]?.spelling == "\\begin" else { throw ContractError.invalid("Stretch requires its actual table owner") }
+        guard let meaning = namespace.lookup("\\arraystretch") else { return nil }
+        guard case .authored(let id) = meaning, Int(id) < definitions.count else {
+            throw ContractError.invalid("Arraystretch binding is not an authored macro")
+        }
+        let installed = definitions[Int(id)], definition = installed.definition
+        guard definition.parameterCount == 0 else { throw ContractError.invalid("Arraystretch must expand without arguments") }
+        let body = try definition.body.argumentIDs.map { id -> TextMacroTokenReference in
+            guard let token = arena[id] else { throw ContractError.invalid("Arraystretch body lost its token") }; return token
+        }
+        try work.charge(.expansionSteps)
+        try work.charge(.referenceMaxExpand)
+        let output = try expandKnownStream(body, selectedControls: true, builtinControls: true)
+        let value = try ArrayStretchSyntax.parse(output.map(\.spelling).joined())
+        let ids = [installed.primitiveTokenID, definition.nameID] + output.map(\.id)
+        try work.charge(.tokens, amount: ids.count + 1)
+        lifecycle.append(.tableStretch(beginID: beginID, definitionID: id, tokenIDs: ids, scope: scopeIDs.last))
+        return .init(value: value, tokenLocations: try parserLocations(for: ids))
+    }
     func installTableNamespace(beginID: UInt32) throws {
-        guard arena[beginID]?.spelling == "\\begin", !scopeIDs.isEmpty else { throw ContractError.invalid("Table namespace needs an actual begin token and scope") }
+        guard ["\\begin", "\\substack"].contains(arena[beginID]?.spelling ?? ""), !scopeIDs.isEmpty else { throw ContractError.invalid("Table namespace needs an actual owner token and scope") }
         try work.charge(.tokens)
         try namespace.assign("\\cr", meaning: .primitive(.tableRowBreak), global: false, work: &work)
         lifecycle.append(.tableNamespace(beginID: beginID, scope: scopeIDs.last))

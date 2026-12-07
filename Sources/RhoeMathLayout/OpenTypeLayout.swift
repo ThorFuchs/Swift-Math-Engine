@@ -988,7 +988,7 @@ private struct OpenTypeWorker {
         // The selected default has ten TeX points per em; smallmatrix's column
         // separation alone uses its reset script size (array.ts:312-333).
         let implicitPoint = ownerSize.value/10
-        let stretch = intent.environment.isSmall ? 0.5 : intent.isCases ? 1.2 : 1
+        let stretch = intent.environment.isSmall ? 0.5 : intent.isCases ? 1.2 : intent.stretch?.value ?? 1
         let baselineSkip = 12*implicitPoint*stretch
         let strutTop = 0.7*baselineSkip, strutDepth = 0.3*baselineSkip
         let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : 5*implicitPoint

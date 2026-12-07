@@ -16,7 +16,7 @@ extension Worker {
         let em = nominal * style.multiplier
         guard em.isFinite, em > 0 else { throw ContractError.limitExceeded("Invalid table style scale") }
         let columns = intent.columnAlignments.count
-        let stretch = intent.isCases ? 1.2 : (intent.isSmall ? 0.5 : 1)
+        let stretch = intent.isCases ? 1.2 : (intent.isSmall ? 0.5 : intent.stretch?.value ?? 1)
         // Pinned ptPerEm=10; row struts use the table's outer style em while
         // cells have already been measured in the absolute forced cell style.
         let skip = 1.2 * stretch * em
@@ -70,6 +70,9 @@ extension Worker {
                 case .pt: converted = try ExplicitSpaceGeometry.texPoints(distance.length.value, nominal: nominal)
                 case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal)
                 case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal)
+                default:
+                    guard let unit = FeatureLengthUnit(rawValue: distance.length.unit.rawValue) else { throw ContractError.invalid("Unknown table unit") }
+                    converted = try FeatureGeometry.lengthPoints(.init(value: distance.length.value, unit: unit), nominal: nominal, style: style)
                 }
                 if stretchAuthoring && distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")

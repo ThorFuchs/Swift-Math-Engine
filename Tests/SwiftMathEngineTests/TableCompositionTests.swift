@@ -448,21 +448,124 @@ final class TableCompositionTests: XCTestCase {
         XCTAssertNoThrow(try engine.compile(#"\begin{equation}x\end{equation}"#, options: options))
     }
 
-    func testTableAuthoringInvalidInputAndBudgets() throws {
+    func testRequestLocalArrayStretch() throws {
         let engine = MathEngine()
-        XCTAssertThrowsError(try engine.compile(#"\def\arraystretch{2}\begin{matrix}x\end{matrix}"#)) { error in
+        let plain = try engine.compile(#"\begin{matrix}a\\b\end{matrix}"#)
+        let expanded = try engine.compile(#"\def\S{2}\def\arraystretch{\S}\begin{matrix}a\\b\end{matrix}"#)
+        let markup = try engine.presentationMathML(expanded).markup
+        let spacing = try XCTUnwrap(markup.components(separatedBy: "rowspacing=\"").dropFirst().first?.components(separatedBy: "em\"").first.flatMap(Double.init))
+        XCTAssertEqual(spacing, 1.16, accuracy: 1e-12)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let a = try engine.withLayout(plain, options: options, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(expanded, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            XCTAssertGreaterThan(b[0].height, a.height)
+            XCTAssertEqual(b.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+        let scoped = try engine.compile(#"\def\arraystretch{2}{\def\arraystretch{3}\begin{matrix}a\\b\end{matrix}}\begin{matrix}a\\b\end{matrix}"#)
+        let scopedMarkup = try engine.presentationMathML(scoped).markup
+        let values = scopedMarkup.components(separatedBy: "rowspacing=\"").dropFirst().compactMap { $0.components(separatedBy: "em\"").first.flatMap(Double.init) }
+        XCTAssertEqual(values.count, 2)
+        if values.count == 2 { XCTAssertEqual(values[0], 2.16, accuracy: 1e-12); XCTAssertEqual(values[1], 1.16, accuracy: 1e-12) }
+        var caller = MathCompileOptions()
+        caller.macroSet = MathMacroSet([.init(source: #"\def\arraystretch{1.5}"#, documentID: "caller.stretch")])
+        XCTAssertTrue(try engine.presentationMathML(engine.compile(#"\begin{matrix}x\\y\end{matrix}"#, options: caller)).markup.contains("rowspacing="))
+        var display = MathCompileOptions(); display.mode = .display
+        let withGap = try engine.compile(#"\def\arraystretch{2}\begin{align}x&=1\\[2mm]y&=2\end{align}"#, options: display)
+        let gapMarkup = try engine.presentationMathML(withGap).markup
+        XCTAssertTrue(gapMarkup.contains("data-row-distance-origin"))
+        XCTAssertTrue(gapMarkup.contains("height=\"1.68em\""))
+        for spelling in ["1.5suffix", "15e-1", "1.5e"] {
+            let value = try engine.compile(#"\def\arraystretch{"# + spelling + #"}\begin{matrix}a\\b\end{matrix}"#)
+            let output = try engine.presentationMathML(value).markup
+            let actual = try XCTUnwrap(output.components(separatedBy: "rowspacing=\"").dropFirst().first?.components(separatedBy: "em\"").first.flatMap(Double.init))
+            XCTAssertEqual(actual, 0.66, accuracy: 1e-12, spelling)
+        }
+        let rounded = try engine.compile(#"\def\arraystretch{1.234567}\begin{matrix}a\\b\end{matrix}"#)
+        XCTAssertTrue(try engine.presentationMathML(rounded).markup.contains("rowspacing=\"0.3946em\""))
+        var bounded = MathCompileOptions(); bounded.limits.expansionSteps = 8
+        XCTAssertThrowsError(try engine.compile(#"\def\arraystretch{\arraystretch}\begin{matrix}x\end{matrix}"#, options: bounded))
+        for invalid in ["0", "-1", "abc"] {
+            XCTAssertThrowsError(try engine.compile(#"\def\arraystretch{"# + invalid + #"}\begin{matrix}x\end{matrix}"#))
+        }
+        XCTAssertNoThrow(try engine.compile(#"\def\arraystretch{0}\begin{cases}x\end{cases}"#))
+        XCTAssertNoThrow(try engine.compile(#"\begin{matrix}x\end{matrix}"#))
+    }
+
+    func testMacroAwareSubstackComposition() throws {
+        let engine = MathEngine()
+        for source in [#"\sum_{\substack{i=1\\j=2}} x"#,
+                       #"\def\S{\substack{a\\\frac{b}{c}}}\sqrt{\S}+y"#,
+                       #"\substack{\begin{matrix}a&b\end{matrix}\\c}"#,
+                       #"\substack{}+z"#] {
+            let expression = try engine.compile(source)
+            XCTAssertEqual(expression.source, source)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("<mtable"), source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let svg = try engine.withLayout(expression, options: options, outputs: [.svg]) { $0[0] }
+                XCTAssertFalse(svg.data.isEmpty)
+            }
+        }
+        let ruled = try engine.compile(#"\substack{\hline a\\\hdashline b}"#)
+        XCTAssertTrue(try engine.presentationMathML(ruled).markup.contains("mtable"))
+        let spaced = try engine.compile(#"\substack{a\\[2mm]b}"#)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let svg = try engine.withLayout(spaced, options: options, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(svg.height, 0)
+        }
+        XCTAssertNoThrow(try engine.compile(#"\substack x+y"#))
+        XCTAssertThrowsError(try engine.compile(#"\def\begin#1{x}\substack{a}"#)) { error in
             XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
         }
+        XCTAssertThrowsError(try engine.compile(#"\substack{a&b}"#))
+        XCTAssertThrowsError(try engine.compile(#"\substack{a"#))
+        XCTAssertNoThrow(try engine.compile(#"\substack{a\\b}+x"#))
+        let shadowed = try engine.presentationMathML(engine.compile(#"\def\substack#1{#1} \substack{x}"#)).markup
+        XCTAssertFalse(shadowed.contains("<mtable"))
+    }
+
+    func testExtendedRowDistanceUnits() throws {
+        let engine = MathEngine()
+        for unit in ["pt", "mm", "cm", "in", "bp", "pc", "dd", "cc", "nd", "nc", "sp", "px", "em", "ex", "mu"] {
+            let source = #"\begin{matrix}x\\[1"# + unit + #"]y\end{matrix}"#
+            XCTAssertNoThrow(try engine.compile(source), unit)
+        }
+        var options = MathCompileOptions(); options.mode = .display
+        let expression = try engine.compile(#"\def\G{2mm}\begin{align}x&=1\\[\G]y&=2\end{align}"#, options: options)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("data-row-distance-origin"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let rendered = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            XCTAssertEqual(rendered.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+        let units = ["pt", "mm", "cm", "in", "bp", "pc", "dd", "cc", "nd", "nc", "sp", "px", "em", "ex", "mu"]
+        let allRows = #"\begin{align}"# + units.map { #"x&=1\\[0.01"# + $0 + "]" }.joined() + #"y&=2\end{align}"#
+        let all = try engine.compile(allRows, options: options)
+        XCTAssertEqual(try engine.presentationMathML(all).markup.components(separatedBy: "data-row-distance-origin").count - 1, units.count)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let svg = try engine.withLayout(all, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(svg.height, 0)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\begin{matrix}x\\[2zz]y\end{matrix}"#))
+        XCTAssertNoThrow(try engine.compile("x"))
+    }
+
+    func testTableAuthoringInvalidInputAndBudgets() throws {
+        let engine = MathEngine()
         XCTAssertNoThrow(try engine.compile(#"\def\arraystretch{2}\begin{cases}x\end{cases}"#))
         let padded = try engine.presentationMathML(engine.compile(#"\begin{array}{|c|c|}x\end{array}"#)).markup
         XCTAssertEqual(padded.components(separatedBy: "<mtd").count - 1, 2)
         for source in [#"\begin{array}{@{}c}x\end{array}"#,
-                       #"\begin{matrix}x\hline y\end{matrix}"#, #"\begin{matrix}x\\[2mm]y\end{matrix}"#,
+                       #"\begin{matrix}x\hline y\end{matrix}"#,
                        #"\begin{matrix}x\\[nope]y\end{matrix}"#] {
             XCTAssertThrowsError(try engine.compile(source), source)
         }
-        for (source, expected) in [(#"\begin{array}{z}x\end{array}"#, "invalidSyntax"),
-                                   (#"\begin{matrix}x\\[2mm]y\end{matrix}"#, "unsupportedFeature")] {
+        for (source, expected) in [(#"\begin{array}{z}x\end{array}"#, "invalidSyntax")] {
             XCTAssertThrowsError(try engine.compile(source)) { error in
                 XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == expected } == true, source)
             }

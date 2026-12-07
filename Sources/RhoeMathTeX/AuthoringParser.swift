@@ -85,7 +85,7 @@ extension CompatibilityParser {
         let unit = String(decoding: bytes[unitStart..<i], as: UTF8.self)
         spaces()
         guard i == end else { throw fail(.invalidSyntax, "Row distance must fully match the finite literal grammar") }
-        let admittedUnit = TableLengthUnit(rawValue: unit)
+        let admittedUnit = ["pt", "em", "ex"].contains(unit) ? TableLengthUnit(rawValue: unit) : nil
         let excludedUnits = ["mm", "cm", "in", "bp", "pc", "dd", "cc", "nd", "nc", "sp", "px", "mu"]
         guard admittedUnit != nil || excludedUnits.contains(unit) else { throw fail(.invalidSyntax, "Unknown row distance unit") }
         guard digits <= AuthoringContract.maximumNumericDigits, fractionDigits <= AuthoringContract.maximumFractionDigits else {

@@ -96,6 +96,48 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
     }
 
+    func testArrayStretchTraceRetainsDefinitionAndExpandedTokens() throws {
+        let source = #"\def\S{1.5}\def\arraystretch{\S}\begin{matrix}a\\b\end{matrix}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "stretch-trace", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .inline)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected macro-expanded arraystretch")
+        }
+        let inspected = compilation.inspection
+        let events = inspected.trace.events.compactMap { event -> (UInt32, UInt32, [UInt32])? in
+            if case .tableStretch(let owner, let definition, let tokens, _) = event { return (owner, definition, tokens) }; return nil
+        }
+        let (_, _, tokens) = try XCTUnwrap(events.first)
+        XCTAssertEqual(events.count, 1); XCTAssertGreaterThan(tokens.count, 2)
+        XCTAssertTrue(inspected.trace.generated.contains { tokens.contains($0.id) && $0.spelling == "1" })
+        let stretch = inspected.draft.nodes.compactMap { node -> TableStretch? in
+            if case .table(_, let intent) = node.kind { return intent.stretch }; return nil
+        }.first
+        XCTAssertEqual(try XCTUnwrap(stretch).value, 1.5)
+        XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
+    }
+
+    func testMacroSubstackRetainsActualCommandAndArgumentTokens() throws {
+        let source = #"\def\S{\substack{a\\b}}\S+x"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "substack-trace", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .inline)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected macro-generated substack")
+        }
+        let inspected = compilation.inspection
+        let events = inspected.trace.events.compactMap { event -> (UInt32, [UInt32], [UInt32])? in
+            if case .substack(_, let command, let arguments, let separators, _) = event { return (command, arguments, separators) }
+            return nil
+        }
+        let (command, arguments, separators) = try XCTUnwrap(events.first)
+        XCTAssertEqual(events.count, 1); XCTAssertEqual(arguments.count, 2); XCTAssertEqual(separators.count, 1)
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == command && $0.spelling == #"\substack"# })
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testStandaloneTagRetainsGeneratedCommandAuthority() throws {
         let source = #"\def\T{\tag*{Q}}\frac{x}{2}\T"#
         let registry = try RegistrySnapshot.w24EverydaySource()

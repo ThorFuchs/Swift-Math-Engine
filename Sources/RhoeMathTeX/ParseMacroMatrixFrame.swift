@@ -60,6 +60,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var cellStartedAfterRowBreak = false
     private var rowDistances: [TableRowDistance] = []
     private var rowDistanceIDs: [[UInt32]] = []
+    private var stretch: TableStretch?
 
     init(command: TextMacroParserCursor.Token, depth: Int) { self.command = command; self.depth = depth }
 
@@ -149,9 +150,12 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 alignmentPairs = count; optionIDs = argument.ids; try retain(argument.spans, p: p, input: input)
                 if environment == .alignatStar { pairOrigin = .init(spans: argument.spans) }
             }
-            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-               !environment.isCases, !environment.isSmall, try input.hasAuthoredDefinition("\\arraystretch") {
-                throw try p.macroPilotFailure("Custom arraystretch is outside the current table layout contract", input: input, code: .unsupportedFeature)
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, !environment.isCases, !environment.isSmall,
+               let read = try input.readTableStretch(beginID: command.id) {
+                let origins = read.tokenLocations.flatMap(p.macroPilotSpans)
+                guard !origins.isEmpty else { throw ContractError.invalid("Arraystretch has no source identity") }
+                try retain(origins, p: p, input: input)
+                stretch = .init(value: read.value, origin: .init(spans: origins, recipeID: "macro-table-stretch"))
             }
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
                 try input.enterScope(); ownsTableScope = true
@@ -250,7 +254,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                         ids.append(closing.id); spans.append(contentsOf: closingSpans)
                         guard let first = spans.first else { throw ContractError.invalid("Row distance has no source") }
                         let parsed = try FeatureSizeSyntax.parse(value, range: first.start..<first.end)
-                        guard let unit = TableLengthUnit(rawValue: parsed.value.unit.rawValue) else {
+                        guard let unit = TableLengthUnit(rawValue: parsed.value.unit.rawValue),
+                              p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer || [.pt, .em, .ex].contains(unit) else {
                             throw try p.macroPilotFailure("Row-distance unit is outside the pt/em/ex selection", input: input, code: .unsupportedFeature)
                         }
                         guard abs(parsed.value.value) <= AuthoringContract.maximumLengthMagnitude else { throw ContractError.limitExceeded("Row-distance magnitude") }
@@ -405,7 +410,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs,
                                  authoring: authoring, displayProvenance: displayProvenance,
                                  authoredEnvironmentName: authoredName == environment.rawValue ? nil : authoredName, rowTags: rowTags, rowSuppressions: rowSuppressions,
-                                 tagsOnLeft: p.request.equationTagsOnLeft == true && !rowTags.isEmpty ? true : nil)
+                                 tagsOnLeft: p.request.equationTagsOnLeft == true && !rowTags.isEmpty ? true : nil, stretch: stretch)
         try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
         let node = try p.builder.append(.table(rows: rows, intent: intent),
             origin: .init(spans: spans, recipeID: "matrix"))

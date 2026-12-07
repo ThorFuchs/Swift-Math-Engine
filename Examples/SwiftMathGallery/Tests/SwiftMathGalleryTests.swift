@@ -272,6 +272,22 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testMacroSubstackAndTableStretchOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let source = #"\def\S{1.5}\def\arraystretch{\S}\begin{matrix}\sum_{\substack{i=1\\j=2}}x\\[2mm]y\end{matrix}"#
+            let expression = try engine.compile(source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testStandaloneLeftTagRendersNatively() throws {
         try MainActor.assumeIsolated {
             var compile = MathCompileOptions(); compile.mode = .display; compile.equationTagSide = .left

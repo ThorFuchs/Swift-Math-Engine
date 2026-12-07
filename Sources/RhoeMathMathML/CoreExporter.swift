@@ -964,6 +964,16 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         try TableContract.validate(rows: rows, intent: intent, budgets: notation.budgets)
                         tag = "mtable"
                         let gapPlan = presentationGaps[id]
+                        if let stretch = intent.stretch, gapPlan == nil {
+                            let addsJot = intent.isAlignment || intent.environment == .gathered || intent.environment == .gatherStar
+                            let gap = 0.16 + stretch.value - 1 + (addsJot ? 0.09 : 0)
+                            // Pinned units.makeEm rounds to four decimal places.
+                            var token = String(format: "%.4f", locale: Locale(identifier: "en_US_POSIX"), gap)
+                            while token.last == "0" { token.removeLast() }
+                            if token.last == "." { token.removeLast() }
+                            if token == "-0" { token = "0" }
+                            attributes += " rowspacing=\"" + (try XMLWriter.escape(token)) + "em\""
+                        }
                         let rulePlan = presentationRules[id]
                         var tableClasses: [String] = []
                         if gapPlan != nil {
@@ -1024,7 +1034,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                                     guard elementCount <= notation.budgets.drawOperations else {
                                         throw CoreFailure.exhausted("W23 display-gap cell wrapper element budget exhausted")
                                     }
-                                    content.append(.raw("<mpadded depth=\"" + gap.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"0.84em\" depth=\""
+                                    content.append(.raw("<mpadded depth=\"" + gap.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"" + gap.strutHeight + "\" depth=\""
                                         + gap.strutDepth + "\"></mspace>"))
                                 }
                                 content.append(.raw(styleOpen))

@@ -6,6 +6,7 @@ import RhoeMathModel
 enum CoreW23DisplayGaps {
     struct Failure: Error { let message: String }
     struct Row {
+        let strutHeight: String
         let strutDepth: String
         let depthAdjustment: String
         let distance: TableRowDistance?
@@ -27,8 +28,8 @@ enum CoreW23DisplayGaps {
             return max(1, a)
         }
         func adding(_ other: Self) -> Self {
-            // Six-decimal, 1024-unit input and the closed pt/em/ex ratios bound
-            // reduced denominators <=1e9 and intermediate integers below1e15.
+            // Six-decimal, bounded inputs and pinned unit ratios keep the
+            // intermediate integer products inside the Int64 domain.
             let g = Self.gcd(d, other.d)
             return Self(n * (other.d / g) + other.n * (d / g), d * (other.d / g))
         }
@@ -52,6 +53,17 @@ enum CoreW23DisplayGaps {
         case .em: return Rational(raw, 1_000_000)
         case .pt: return Rational(raw, 10_000_000)
         case .ex: return Rational(raw * 431, 1_000_000_000)
+        case .mu: return Rational(raw, 18_000_000)
+        case .mm: return Rational(raw * 7227, 25_400_000_000)
+        case .cm: return Rational(raw * 7227, 2_540_000_000)
+        case .in: return Rational(raw * 7227, 1_000_000_000)
+        case .bp, .px: return Rational(raw * 803, 8_000_000_000)
+        case .pc: return Rational(raw * 12, 10_000_000)
+        case .dd: return Rational(raw * 1238, 11_570_000_000)
+        case .cc: return Rational(raw * 14856, 11_570_000_000)
+        case .nd: return Rational(raw * 685, 6_420_000_000)
+        case .nc: return Rational(raw * 1370, 1_070_000_000)
+        case .sp: return Rational(raw, 655_360_000_000)
         }
     }
     static func plan(rows: [[NodeID]], intent: TableIntent, style: MathStyle, permitsRules: Bool = false) throws -> Plan {
@@ -71,20 +83,31 @@ enum CoreW23DisplayGaps {
             }
             byRow[distance.row] = distance
         }
+        let baseHeight: Rational
+        let baseDepth: Rational
+        if let stretch = intent.stretch {
+            let recovered = (stretch.value * 1_000_000).rounded(.toNearestOrEven)
+            guard recovered > 0, Double(Int64(recovered)) / 1_000_000 == stretch.value else {
+                throw Failure(message: "Display gaps require an exactly represented six-decimal arraystretch")
+            }
+            baseHeight = Rational(Int64(recovered) * 84, 100_000_000)
+            baseDepth = Rational(Int64(recovered) * 36, 100_000_000)
+        } else { baseHeight = Rational(84, 100); baseDepth = Rational(36, 100) }
+        let (heightToken, _) = try baseHeight.token()
         var result: [Row] = [], rounded: [NotationOrigin] = []
         for index in rows.indices {
             let distance = byRow[index]
             let gap = try distance.map { try rational($0.length) } ?? Rational(0)
-            let strutDepth = Rational(36, 100).adding(gap.n > 0 ? gap : Rational(0))
+            let strutDepth = baseDepth.adding(gap.n > 0 ? gap : Rational(0))
             let adjustment = Rational(index + 1 < rows.count ? 3 : 0, 10)
                 .adding(gap.n < 0 ? gap : Rational(0))
-            guard Rational(36, 100).adding(adjustment).n >= 0 else {
+            guard baseDepth.adding(adjustment).n >= 0 else {
                 throw Failure(message: "W23 negative row gap would require depth below zero; no clamped or dropped-gap output is emitted")
             }
             let (depthToken, a) = try strutDepth.token()
             let (adjustmentToken, b) = try adjustment.token(signed: true)
             if a || b, let distance { rounded.append(distance.origin) }
-            result.append(.init(strutDepth: depthToken, depthAdjustment: adjustmentToken, distance: distance))
+            result.append(.init(strutHeight: heightToken, strutDepth: depthToken, depthAdjustment: adjustmentToken, distance: distance))
         }
         return .init(rows: result, roundedOrigins: rounded)
     }

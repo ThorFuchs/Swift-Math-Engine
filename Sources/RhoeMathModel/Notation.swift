@@ -345,14 +345,15 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         }
         if operators { try OperatorDelimiterContract.validate(draft, budgets: budgets) }
         if tables { try TableContract.validate(draft, budgets: budgets, authenticatedMacro: authenticatedMacro) }
-        try AuthoringContract.validate(draft, budgets: budgets)
+        try AuthoringContract.validate(draft, budgets: budgets, authenticatedMacro: authenticatedMacro)
         try FeatureContract.validate(draft, budgets: budgets)
         try RawDataContract.validate(draft, budgets: budgets)
         let authoringOrigins: [NotationOrigin] = authoring ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard case .table(_, let intent) = node.kind else { return [] }
             let a = intent.authoring
             return (a?.rowDistances.map(\.origin) ?? []) + (a?.horizontalRules.map(\.origin) ?? [])
-                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? []) + intent.ignoredDisplayBreaks.compactMap(\.sizeOrigin)
+                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? [])
+                + (intent.stretch.map { [$0.origin] } ?? []) + intent.ignoredDisplayBreaks.compactMap(\.sizeOrigin)
         } : []
         let featureOrigins: [NotationOrigin] = features ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard let fraction = node.generalizedFractionIntent else { return [] }

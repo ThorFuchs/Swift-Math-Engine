@@ -389,6 +389,16 @@ final class TextMacroParserCursor {
         do { try state.recordMatrix(node: node, beginID: beginID, endID: endID, beginNameIDs: beginNameIDs, endNameIDs: endNameIDs, separatorIDs: separatorIDs) }
         catch { failed = true; throw error }
     }
+    func readTableStretch(beginID: UInt32) throws -> TextMacroFrontendState.StretchRead? {
+        try requireUsable()
+        do { return try state.readTableStretch(beginID: beginID) }
+        catch { failed = true; throw error }
+    }
+    func bindSubstack(node: NodeID, commandID: UInt32, argumentIDs: [UInt32], separatorIDs: [UInt32]) throws {
+        try requireUsable()
+        do { try state.recordSubstack(node: node, commandID: commandID, argumentIDs: argumentIDs, separatorIDs: separatorIDs) }
+        catch { failed = true; throw error }
+    }
     func bindMatrixFence(node: NodeID, table: NodeID) throws {
         try requireUsable()
         do { try state.recordMatrixFence(node: node, table: table) }

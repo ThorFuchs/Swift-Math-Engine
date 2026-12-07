@@ -41,8 +41,7 @@ enum OpenTypeSourceLength {
 
     static func points(_ length: TableLength, nominal: DrawingPoints, local: DrawingPoints,
                        data: OpenTypeFontData) throws -> Double {
-        let unit: FeatureLengthUnit
-        switch length.unit { case .pt: unit = .pt; case .em: unit = .em; case .ex: unit = .ex }
+        guard let unit = FeatureLengthUnit(rawValue: length.unit.rawValue) else { throw ContractError.invalid("Unknown table unit") }
         return try points(FeatureLength(value:length.value,unit:unit),nominal:nominal,local:local,data:data)
     }
 }
