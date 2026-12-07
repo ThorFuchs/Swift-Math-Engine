@@ -1,5 +1,7 @@
 import Foundation
 import XCTest
+import SwiftUI
+import SwiftMathUI
 import SwiftMathEngine
 
 final class SwiftMathGalleryTests: XCTestCase {
@@ -97,6 +99,28 @@ final class SwiftMathGalleryTests: XCTestCase {
                 let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
                 XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
                 XCTAssertGreaterThanOrEqual(String(decoding: outputs[0].data, as: UTF8.self).components(separatedBy: "<path").count - 1, 2)
+            }
+        }
+    }
+
+    func testExtensibleArrowsDrawThroughSwiftMathUI() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let expression = try engine.compile(#"\xleftrightharpoons[g]{f}"#)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let output = try engine.withLayout(expression, options: options.layout, outputs: [.pdf]) { $0[0] }
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.cgImage)
+                XCTAssertEqual(Double(image.width) / 2, output.width, accuracy: 1)
+                XCTAssertEqual(Double(image.height) / 2, output.height, accuracy: 1)
+                let context = try XCTUnwrap(CGContext(data: nil, width: image.width, height: image.height,
+                    bitsPerComponent: 8, bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                let pixels = UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self), count: image.width * image.height * 4)
+                XCTAssertGreaterThan(stride(from: 3, to: pixels.count, by: 4).filter { pixels[$0] > 128 }.count, 20)
             }
         }
     }
