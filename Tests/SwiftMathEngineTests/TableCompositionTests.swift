@@ -359,6 +359,63 @@ final class TableCompositionTests: XCTestCase {
         XCTAssertTrue(try engine.presentationMathML(inner).markup.contains(">M<"))
     }
 
+    func testStandaloneDisplayTagsAndMacroProvenance() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display; options.startingEquationNumber = 9
+        options.macroSet = MathMacroSet([.init(source: #"\def\T{\tag*{Label $x^2$}}"#, documentID: "caller.standalone")])
+        for source in [#"\frac{x}{2}+\sqrt y\tag{A}"#, #"x+1\T"#, #"\tag*{}"#, #"\begin{matrix}x&y\end{matrix}\tag{M}"#] {
+            let expression = try engine.compile(source, options: options)
+            XCTAssertEqual(expression.source, source)
+            XCTAssertEqual(expression.nextEquationNumber, 9)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("rhoe-equation-tag"), source)
+            XCTAssertTrue(markup.contains("data-display-tag=\"standalone\""))
+            XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
+                XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+            }
+            if source.contains(#"\T"#) { XCTAssertTrue(markup.contains("caller.standalone")) }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            }
+        }
+        let scoped = #"\def\T{A}{\def\T{B}x\tag{\T}}"#
+        let markup = try engine.presentationMathML(engine.compile(scoped, options: options)).markup
+        XCTAssertTrue(markup.contains(">A<")); XCTAssertFalse(markup.contains(">B<"))
+        XCTAssertThrowsError(try engine.compile(#"x\tag{A}\tag{B}"#, options: options))
+        XCTAssertThrowsError(try engine.compile(#"x\tag{A}"#))
+    }
+
+    func testIntrinsicLeftAndRightEquationTags() throws {
+        let engine = MathEngine()
+        let source = #"\begin{align}x&=1\tag{A}\\y&=\sqrt2\notag\end{align}"#
+        var right = MathCompileOptions(); right.mode = .display
+        var left = right; left.equationTagSide = .left
+        let leftExpression = try engine.compile(source, options: left)
+        let rightExpression = try engine.compile(source, options: right)
+        let leftMarkup = try engine.presentationMathML(leftExpression).markup
+        let rightMarkup = try engine.presentationMathML(rightExpression).markup
+        let lrow = try XCTUnwrap(leftMarkup.components(separatedBy: "<mtr").dropFirst().first)
+        let rrow = try XCTUnwrap(rightMarkup.components(separatedBy: "<mtr").dropFirst().first)
+        XCTAssertLessThan(try XCTUnwrap(lrow.range(of: "rhoe-equation-tag")).lowerBound, try XCTUnwrap(lrow.range(of: "text-align:right\"")).lowerBound)
+        XCTAssertGreaterThan(try XCTUnwrap(rrow.range(of: "rhoe-equation-tag")).lowerBound, try XCTUnwrap(rrow.range(of: "text-align:right\"")).lowerBound)
+        XCTAssertEqual(leftMarkup.components(separatedBy: "rhoe-equation-tag").count - 1, 2)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let a = try engine.withLayout(leftExpression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            let b = try engine.withLayout(rightExpression, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertEqual(a[0].width, b.width, accuracy: 0.001)
+            XCTAssertEqual(a[0].height, b.height, accuracy: 0.001)
+            XCTAssertNotEqual(a[0].data, b.data)
+            XCTAssertEqual(a.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+        let standalone = try engine.compile(#"x\tag{L}"#, options: left)
+        let standaloneMarkup = try engine.presentationMathML(standalone).markup
+        XCTAssertTrue(standaloneMarkup.contains("data-display-tag=\"standalone\""))
+        XCTAssertFalse(standaloneMarkup.contains("data-display-environment=\"equation*\""))
+    }
+
     func testEquationTagErrorsAndRecovery() throws {
         let engine = MathEngine()
         var options = MathCompileOptions(); options.mode = .display
@@ -368,11 +425,13 @@ final class TableCompositionTests: XCTestCase {
                        #"\begin{equation}x\\y\end{equation}"#] {
             XCTAssertThrowsError(try engine.compile(source, options: options), source)
         }
-        XCTAssertThrowsError(try engine.compile(#"\tag{a}"#, options: options))
-        XCTAssertThrowsError(try engine.compile(#"\begin{equation*}x\tag{$y\notag$}\end{equation*}"#, options: options))
-        XCTAssertThrowsError(try engine.compile(#"\begin{align}x&=1\\\notag\end{align}"#, options: options)) { error in
-            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
-        }
+        XCTAssertThrowsError(try engine.compile(#"\tag{a}"#))
+        let tagSuppression = try engine.compile(#"\begin{align}x&=1\tag{$y\notag$}\\z&=2\end{align}"#, options: options)
+        XCTAssertEqual(tagSuppression.nextEquationNumber, 2)
+        let trailing = try engine.compile(#"\begin{align}x&=1\\\notag\end{align}"#, options: options)
+        XCTAssertEqual(trailing.nextEquationNumber, 2)
+        let trailingMarkup = try engine.presentationMathML(trailing).markup
+        XCTAssertEqual(trailingMarkup.components(separatedBy: "<mtr").count - 1, 1)
         var invalid = options; invalid.startingEquationNumber = 0
         XCTAssertThrowsError(try engine.compile("x", options: invalid)) { error in
             XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "invalidEquationNumber" } == true)

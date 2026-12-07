@@ -76,6 +76,49 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display, startingEquationNumber: 0))
     }
 
+    func testDiscardedTrailingSuppressionRetainsActualToken() throws {
+        let source = #"\begin{align}x&=1\\\notag\end{align}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "trailing-suppression", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected actual suppressed trailing row")
+        }
+        let inspected = compilation.inspection
+        let tables = inspected.draft.nodes.compactMap { node -> ([[NodeID]], TableIntent)? in
+            if case .table(let rows, let intent) = node.kind { return (rows, intent) }; return nil
+        }
+        let (rows, table) = try XCTUnwrap(tables.first)
+        XCTAssertEqual(rows.count, 1)
+        let suppression = try XCTUnwrap(table.rowSuppressions.first)
+        XCTAssertEqual(suppression.row, 1); XCTAssertEqual(suppression.discardedTrailing, true)
+        XCTAssertTrue(inspected.trace.originals.contains { $0.id == suppression.tokenIDs[0] && $0.spelling == #"\notag"# })
+        XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
+    }
+
+    func testStandaloneTagRetainsGeneratedCommandAuthority() throws {
+        let source = #"\def\T{\tag*{Q}}\frac{x}{2}\T"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "standalone-tag", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected standalone macro-generated tag")
+        }
+        let inspected = compilation.inspection
+        let tables = inspected.draft.nodes.compactMap { node -> TableIntent? in
+            if case .table(_, let intent) = node.kind, intent.standaloneTag == true { return intent }
+            return nil
+        }
+        let table = try XCTUnwrap(tables.first)
+        XCTAssertEqual(tables.count, 1)
+        XCTAssertNil(table.displayProvenance)
+        guard case .explicit(let command, let star?) = try XCTUnwrap(table.rowTags.first).kind else { return XCTFail("Expected explicit starred tag") }
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == command && $0.spelling == #"\tag"# })
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == star && $0.spelling == "*" })
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testEquationTagsRetainMacroAndSuppressionSources() throws {
         let source = #"\def\T{\tag*{Q}}\begin{align}x&=1\T\\y&=2\notag\\z&=3\end{align}"#
         let registry = try RegistrySnapshot.w24EverydaySource()

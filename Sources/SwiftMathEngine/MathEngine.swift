@@ -38,6 +38,9 @@ public struct MathResourceLimits: Sendable {
     }
 }
 
+/// Intrinsic tag placement; page-edge placement requires a consumer viewport.
+public enum MathEquationTagSide: Sendable { case left, right }
+
 public struct MathCompileOptions: Sendable {
     public var mode: MathMode = .inline
     public var documentID = "math"
@@ -46,6 +49,7 @@ public struct MathCompileOptions: Sendable {
     public var macroSet = MathMacroSet([])
     /// First automatic equation number for this compilation; nil selects 1.
     public var startingEquationNumber: Int? = nil
+    public var equationTagSide: MathEquationTagSide = .right
     public var limits = MathResourceLimits()
     public init() {}
 }
@@ -133,7 +137,7 @@ public struct MathEngine: Sendable {
             }
             let request = try CompileRequest(sources: .init(primary: document, definitions: definitions), registry: registry.identity,
                 mode: options.mode == .inline ? .inline : .display, budgets: options.limits.internalValue,
-                startingEquationNumber: options.startingEquationNumber)
+                startingEquationNumber: options.startingEquationNumber, equationTagsOnLeft: options.equationTagSide == .left ? true : nil)
             let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
             switch options.macros {
             case .source:

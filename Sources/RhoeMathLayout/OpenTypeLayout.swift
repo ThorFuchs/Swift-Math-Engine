@@ -1045,19 +1045,20 @@ private struct OpenTypeWorker {
         }
         try charge(plan.cells.count+rows.count+gaps.count)
         let padding = intent.isArray && !rows.isEmpty ? halfColumn:0
-        var result = OpenTypeBox(); result.width = plan.advance+2*padding
+        let tagWidth = children.dropFirst(next).map(\.width).max() ?? 0
+        let bodyOffset = intent.tagsOnLeft == true ? tagWidth + ownerSize.value : 0
+        var result = OpenTypeBox(); result.width = bodyOffset + plan.advance + 2*padding
         for (index,placement) in plan.cells.enumerated() {
-            try append(children[index],to:&result,x:placement.x+padding,y:placement.baseline)
+            try append(children[index],to:&result,x:placement.x+padding+bodyOffset,y:placement.baseline)
         }
         result.logicalBottom = plan.logicalBottom; result.logicalTop = plan.logicalTop
         if !intent.rowTags.isEmpty {
-            let maxWidth = children.dropFirst(next).map(\.width).max() ?? 0
-            let start = result.width + ownerSize.value
+            let start = intent.tagsOnLeft == true ? 0 : result.width + ownerSize.value
             for (index, tag) in intent.rowTags.enumerated() {
                 let label = children[next + index]
-                try append(label, to: &result, x: start + maxWidth - label.width, y: plan.rowBaselines[tag.row])
+                try append(label, to: &result, x: start + tagWidth - label.width, y: plan.rowBaselines[tag.row])
             }
-            result.width = start + maxWidth
+            if intent.tagsOnLeft != true { result.width = start + tagWidth }
         }
         if structuralV2, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
@@ -1068,8 +1069,8 @@ private struct OpenTypeWorker {
             try charge(strokes.count+authoring.horizontalRules.count+authoring.verticalRules.count)
             remainingRules -= strokes.count; remainingTableDecorations -= strokes.count
             for stroke in strokes {
-                result.addRule(.init(x:stroke.x,y:stroke.y,width:stroke.width,height:stroke.height,node:node.id))
-                let ink = Ink(minX:stroke.x,minY:stroke.y,maxX:stroke.x+stroke.width,maxY:stroke.y+stroke.height)
+                result.addRule(.init(x:stroke.x+bodyOffset,y:stroke.y,width:stroke.width,height:stroke.height,node:node.id))
+                let ink = Ink(minX:stroke.x+bodyOffset,minY:stroke.y,maxX:stroke.x+bodyOffset+stroke.width,maxY:stroke.y+stroke.height)
                 result.ink = result.ink.map { $0.union(ink) } ?? ink
             }
         }

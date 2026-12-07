@@ -117,9 +117,12 @@ extension Worker {
                 return (tag, label)
             }
             let labelWidth = labels.map { $0.1.width }.max() ?? 0
-            var result = geometry.box
+            let left = intent.tagsOnLeft == true
+            var result = Box()
+            result.add(geometry.box, x: left ? labelWidth + em : 0, y: 0)
             for (tag, label) in labels {
-                result.add(label, x: geometry.box.width + em + labelWidth - label.width, y: geometry.rowBaselines[tag.row])
+                let x = left ? labelWidth - label.width : geometry.box.width + em + labelWidth - label.width
+                result.add(label, x: x, y: geometry.rowBaselines[tag.row])
             }
             result.width = geometry.box.width + em + labelWidth
             return result

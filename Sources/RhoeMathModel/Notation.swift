@@ -422,21 +422,23 @@ public struct CompileRequest: Codable, Hashable, Sendable {
     public let mode: MathMode
     public let budgets: EngineBudgets
     public let startingEquationNumber: Int?
+    public let equationTagsOnLeft: Bool?
     public init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                budgets: EngineBudgets = .init(), startingEquationNumber: Int? = nil) throws {
+                budgets: EngineBudgets = .init(), startingEquationNumber: Int? = nil, equationTagsOnLeft: Bool? = nil) throws {
         try sources.validate(budgets: budgets)
         guard startingEquationNumber.map({ $0 > 0 }) ?? true else { throw ContractError.invalid("Starting equation number must be positive") }
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
-        self.startingEquationNumber = startingEquationNumber
+        self.startingEquationNumber = startingEquationNumber; self.equationTagsOnLeft = equationTagsOnLeft
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, startingEquationNumber }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, startingEquationNumber, equationTagsOnLeft }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
                       mode: c.decode(MathMode.self, forKey: .mode),
                       budgets: c.decode(EngineBudgets.self, forKey: .budgets),
-                      startingEquationNumber: c.decodeIfPresent(Int.self, forKey: .startingEquationNumber))
+                      startingEquationNumber: c.decodeIfPresent(Int.self, forKey: .startingEquationNumber),
+                      equationTagsOnLeft: c.decodeIfPresent(Bool.self, forKey: .equationTagsOnLeft))
     }
 }
 

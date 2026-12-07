@@ -44,6 +44,16 @@ extension TableContract {
         let macroDisplay = authenticatedMacro && draft.registry == macroRegistry
             && draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer)
             && draft.sources.primary.profile == W24Contract.sourceProfile
+        if intent.standaloneTag == true {
+            guard macroDisplay, draft.atomContractRevision == FeatureContract.revision, draft.mode == .display, intent.environment == .equationStar,
+                  intent.displayProvenance == nil, intent.authoredEnvironmentName == nil,
+                  intent.ignoredDisplayBreaks.isEmpty, intent.rowTags.count == 1,
+                  intent.rowTags[0].row == 0, case .explicit = intent.rowTags[0].kind else {
+                throw ContractError.invalid("Standalone tag requires its authenticated display owner")
+            }
+            return
+        }
+        guard intent.standaloneTag == nil else { throw ContractError.invalid("Invalid standalone tag marker") }
         guard (selections.contains(draft.registry) || w23 || raw || w24 || macroDisplay), draft.atomContractRevision == FeatureContract.revision,
               draft.mode == .display, let p = intent.displayProvenance else {
             throw ContractError.invalid("Display environment requires exact new selection, original display mode and provenance")

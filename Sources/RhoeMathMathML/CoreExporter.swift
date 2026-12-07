@@ -979,10 +979,11 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                             attributes += " data-rhoe-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
                         }
                         if intent.environment.isDisplayEnvironment {
-                            guard supportsCompatibilityDisplay, notation.draft.mode == .display, intent.displayProvenance != nil else {
+                            guard supportsCompatibilityDisplay, notation.draft.mode == .display, (intent.displayProvenance != nil || intent.standaloneTag == true) else {
                                 throw CoreFailure.unsupported("Authored display table requires its exact logical Core context")
                             }
-                            attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.authoredEnvironmentName ?? intent.environment.rawValue)) + "\""
+                            if intent.standaloneTag == true { attributes += " data-display-tag=\"standalone\"" }
+                            else { attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.authoredEnvironmentName ?? intent.environment.rawValue)) + "\"" }
                             attributes += " data-display-source-mode=\"display\""
                             if let pairs = intent.alignmentPairs { attributes += " data-alignment-pairs=\"" + String(pairs) + "\"" }
                         }
@@ -1006,6 +1007,14 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                                 rowAttributes = " data-row-distance-origin=\"" + (try XMLWriter.escape(origin)) + "\""
                             }
                             content.append(.raw("<mtr" + rowAttributes + ">"))
+                            let label = intent.rowTags.first(where: { $0.row == rowIndex })
+                            if intent.tagsOnLeft == true {
+                                elementCount += 1
+                                guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Equation tag output budget") }
+                                content.append(.raw("<mtd class=\"rhoe-equation-tag\" style=\"text-align:right;padding-right:1em\">"))
+                                if let label { content.append(.node(label.label, .text)) }
+                                content.append(.raw("</mtd>"))
+                            }
                             for (column, cell) in row.enumerated() {
                                 let alignment = intent.columnAlignments[column].rawValue
                                 let ruleAttributes = rulePlan?.attributes(row: rowIndex, column: column) ?? ""
@@ -1026,7 +1035,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                                 if gap != nil { content.append(.raw("</mrow></mpadded>")) }
                                 content.append(.raw("</mtd>"))
                             }
-                            if let label = intent.rowTags.first(where: { $0.row == rowIndex }) {
+                            if intent.tagsOnLeft != true, let label {
                                 elementCount += 1
                                 guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Equation tag output budget") }
                                 content.append(.raw("<mtd class=\"rhoe-equation-tag\" style=\"text-align:right;padding-left:1em\">"))

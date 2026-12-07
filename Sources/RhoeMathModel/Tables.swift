@@ -55,8 +55,10 @@ public struct TableRowSuppression: Codable, Hashable, Sendable {
     public let row: Int
     public let tokenIDs: [UInt32]
     public let origin: NotationOrigin
-    package init(row: Int, tokenIDs: [UInt32], origin: NotationOrigin) {
-        self.row = row; self.tokenIDs = tokenIDs; self.origin = origin
+    /// The reference discards an otherwise empty suppressed trailing row.
+    public let discardedTrailing: Bool?
+    package init(row: Int, tokenIDs: [UInt32], origin: NotationOrigin, discardedTrailing: Bool? = nil) {
+        self.row = row; self.tokenIDs = tokenIDs; self.origin = origin; self.discardedTrailing = discardedTrailing
     }
 }
 
@@ -71,10 +73,12 @@ public struct TableIntent: Codable, Hashable, Sendable {
     public let authoredEnvironmentName: String?
     public let rowTags: [TableRowTag]
     public let rowSuppressions: [TableRowSuppression]
-    public init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = [], authoredEnvironmentName: String? = nil, rowTags: [TableRowTag] = [], rowSuppressions: [TableRowSuppression] = []) {
-        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks; self.authoredEnvironmentName = authoredEnvironmentName; self.rowTags = rowTags; self.rowSuppressions = rowSuppressions
+    public let standaloneTag: Bool?
+    public let tagsOnLeft: Bool?
+    public init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = [], authoredEnvironmentName: String? = nil, rowTags: [TableRowTag] = [], rowSuppressions: [TableRowSuppression] = [], standaloneTag: Bool? = nil, tagsOnLeft: Bool? = nil) {
+        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks; self.authoredEnvironmentName = authoredEnvironmentName; self.rowTags = rowTags; self.rowSuppressions = rowSuppressions; self.standaloneTag = standaloneTag; self.tagsOnLeft = tagsOnLeft
     }
-    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks, authoredEnvironmentName, rowTags, rowSuppressions }
+    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks, authoredEnvironmentName, rowTags, rowSuppressions, standaloneTag, tagsOnLeft }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(environment:try c.decode(TableEnvironment.self,forKey:.environment),
@@ -85,7 +89,9 @@ public struct TableIntent: Codable, Hashable, Sendable {
             ignoredDisplayBreaks:try c.decodeIfPresent([IgnoredDisplayBreak].self,forKey:.ignoredDisplayBreaks) ?? [],
             authoredEnvironmentName:try c.decodeIfPresent(String.self,forKey:.authoredEnvironmentName),
             rowTags:try c.decodeIfPresent([TableRowTag].self,forKey:.rowTags) ?? [],
-            rowSuppressions:try c.decodeIfPresent([TableRowSuppression].self,forKey:.rowSuppressions) ?? [])
+            rowSuppressions:try c.decodeIfPresent([TableRowSuppression].self,forKey:.rowSuppressions) ?? [],
+            standaloneTag:try c.decodeIfPresent(Bool.self,forKey:.standaloneTag),
+            tagsOnLeft:try c.decodeIfPresent(Bool.self,forKey:.tagsOnLeft))
     }
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy:CodingKeys.self)
@@ -96,6 +102,8 @@ public struct TableIntent: Codable, Hashable, Sendable {
         try c.encodeIfPresent(authoredEnvironmentName,forKey:.authoredEnvironmentName)
         if !rowTags.isEmpty { try c.encode(rowTags,forKey:.rowTags) }
         if !rowSuppressions.isEmpty { try c.encode(rowSuppressions,forKey:.rowSuppressions) }
+        try c.encodeIfPresent(standaloneTag,forKey:.standaloneTag)
+        try c.encodeIfPresent(tagsOnLeft,forKey:.tagsOnLeft)
     }
     public var cellStyle: MathStyle { environment.cellStyle }
     public var resetsCellFont: Bool { true }
@@ -163,8 +171,9 @@ public enum TableContract {
             guard case .table(let rows, let intent) = node.kind else { continue }
             try validate(rows: rows, intent: intent, budgets: budgets)
             try validateDisplay(intent, node: node, draft: draft, budgets: budgets, authenticatedMacro: authenticatedMacro, spanWork: &displaySpanWork, expansionWork: &displayExpansionWork)
-            if intent.authoredEnvironmentName != nil || !intent.rowTags.isEmpty || !intent.rowSuppressions.isEmpty {
-                guard authenticatedMacro, intent.environment.isDisplayEnvironment, intent.displayProvenance?.macroBound == true,
+            if intent.authoredEnvironmentName != nil || !intent.rowTags.isEmpty || !intent.rowSuppressions.isEmpty || intent.standaloneTag != nil || intent.tagsOnLeft != nil {
+                guard authenticatedMacro, intent.environment.isDisplayEnvironment, (intent.displayProvenance?.macroBound == true || intent.standaloneTag == true),
+                      (intent.tagsOnLeft == nil || (intent.tagsOnLeft == true && !intent.rowTags.isEmpty)),
                       intent.rowTags.count <= rows.count, Set(intent.rowTags.map(\.row)).count == intent.rowTags.count,
                       intent.rowTags.allSatisfy({ $0.row >= 0 && $0.row < rows.count && byID[$0.label] != nil }) else {
                     throw ContractError.invalid("Display labels require actual authenticated row owners")
@@ -172,7 +181,11 @@ public enum TableContract {
                 for tag in intent.rowTags { try draft.sources.validate(tag.origin) }
                 guard Set(intent.rowSuppressions.map(\.row)).count == intent.rowSuppressions.count else { throw ContractError.invalid("Duplicate row suppression") }
                 for control in intent.rowSuppressions {
-                    guard control.row >= 0, control.row < rows.count, !control.tokenIDs.isEmpty else { throw ContractError.invalid("Invalid row suppression") }
+                    guard control.row >= 0, !control.tokenIDs.isEmpty,
+                          (control.discardedTrailing == nil && control.row < rows.count
+                            || control.discardedTrailing == true && control.row == rows.count && !rows.isEmpty) else {
+                        throw ContractError.invalid("Invalid row suppression")
+                    }
                     try draft.sources.validate(control.origin)
                 }
             }

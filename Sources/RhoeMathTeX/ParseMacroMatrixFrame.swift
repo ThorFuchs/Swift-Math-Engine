@@ -8,6 +8,7 @@ final class MacroEquationContext {
     var parsingTag = false
     var current = Row()
     var rows: [Row] = []
+    var discardedTrailingRow = false
     init(numbered: Bool) { self.numbered = numbered }
     func finishRow() { rows.append(current); current = Row() }
 }
@@ -207,8 +208,14 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             } else { recordedCell = cell }
             row.append(recordedCell)
             if boundary.spelling == "\\end", cellStartedAfterRowBreak, row.count == 1, empty,
-               equationContext?.current.manual == nil, equationContext?.current.suppressions.isEmpty == false {
-                throw try p.macroPilotFailure("A suppression on an otherwise empty trailing row is not yet represented", input: input, code: .unsupportedFeature)
+               let context = equationContext, context.current.manual == nil, !context.current.suppressions.isEmpty {
+                guard Int(cell.rawValue) == p.builder.nodes.count - 1 else { throw ContractError.invalid("Trailing empty cell is not transient") }
+                try p.builder.discardAppendedNodes(from: Int(cell.rawValue))
+                row.removeAll(); context.finishRow(); context.discardedTrailingRow = true
+                try input.leaveScope(); ownsCellScope = false; waiting = false
+                try retain(boundarySpans, p: p, input: input)
+                try finish(m, parser: p, input: input, boundary: boundary, boundarySpans: boundarySpans)
+                return
             }
             try retain(p.builder.nodes[Int(recordedCell.rawValue)].origin.spans, p: p, input: input)
             try input.leaveScope(); ownsCellScope = false; waiting = false
@@ -358,12 +365,12 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         var rowTags: [TableRowTag] = []
         var rowSuppressions: [TableRowSuppression] = []
         if let context = equationContext {
-            guard context.rows.count == rows.count else { throw ContractError.invalid("Equation row state mismatch") }
+            guard context.rows.count == rows.count + (context.discardedTrailingRow ? 1 : 0) else { throw ContractError.invalid("Equation row state mismatch") }
             for (rowIndex, state) in context.rows.enumerated() {
                 if !state.suppressions.isEmpty {
                     let origins = state.suppressions.flatMap { p.macroPilotSpans($0.location) }
                     try retain(origins, p: p, input: input)
-                    rowSuppressions.append(.init(row: rowIndex, tokenIDs: state.suppressions.map(\.id), origin: .init(spans: origins, recipeID: "macro-equation-suppression")))
+                    rowSuppressions.append(.init(row: rowIndex, tokenIDs: state.suppressions.map(\.id), origin: .init(spans: origins, recipeID: "macro-equation-suppression"), discardedTrailing: rowIndex == rows.count ? true : nil))
                 }
                 let kind: TableRowTag.Kind
                 let sourceToken: TextMacroParserCursor.Token
@@ -397,7 +404,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         }
         let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs,
                                  authoring: authoring, displayProvenance: displayProvenance,
-                                 authoredEnvironmentName: authoredName == environment.rawValue ? nil : authoredName, rowTags: rowTags, rowSuppressions: rowSuppressions)
+                                 authoredEnvironmentName: authoredName == environment.rawValue ? nil : authoredName, rowTags: rowTags, rowSuppressions: rowSuppressions,
+                                 tagsOnLeft: p.request.equationTagsOnLeft == true && !rowTags.isEmpty ? true : nil)
         try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
         let node = try p.builder.append(.table(rows: rows, intent: intent),
             origin: .init(spans: spans, recipeID: "matrix"))

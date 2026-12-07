@@ -1233,7 +1233,11 @@ final class CompatibilityParser {
               builder.nodes.filter({ $0.delimiterIntent != nil }).count == delimiterNodes.count + matrixDelimiterNodes.count,
               builder.nodes.filter({ $0.fenceIntent != nil }).count == fenceNodes.count + matrixFenceNodes.count,
               macroFenceStack.isEmpty else { throw ContractError.invalid("Unbound macro fence or delimiter") }
-        guard builder.nodes.filter({ if case .table = $0.kind { true } else { false } }).count == matrixNodes.count,
+        let standaloneNodes = builder.nodes.filter { if case .table(_, let intent) = $0.kind { return intent.standaloneTag == true }; return false }
+        let standaloneBindings = equationBindings.filter { $0.name == "standalone" }
+        guard standaloneNodes.count == standaloneBindings.count,
+              Set(standaloneNodes.map { $0.id }) == Set(standaloneBindings.map { $0.node }),
+              builder.nodes.filter({ if case .table(_, let intent) = $0.kind { intent.standaloneTag != true } else { false } }).count == matrixNodes.count,
               macroMatrixStack.isEmpty, macroEquationContexts.isEmpty, tableNamespaces.isEmpty else { throw ContractError.invalid("Unbound macro matrix") }
         guard matrixNodes.allSatisfy({ node in
                   if case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind { return (intent.authoring?.rowDistances.count ?? 0) == tableDistanceCounts[node, default: 0] }; return false
@@ -1302,15 +1306,17 @@ final class CompatibilityParser {
             guard Int(binding.node.rawValue) < builder.nodes.count,
                   case .table(let rows, let intent) = builder.nodes[Int(binding.node.rawValue)].kind,
                   binding.context.numbered == ["align", "gather", "alignat", "equation"].contains(binding.name),
-                  binding.context.rows.count == rows.count,
-                  (intent.authoredEnvironmentName ?? intent.environment.rawValue) == binding.name,
-                  try input.inspectConsumedToken(id: binding.beginID).spelling == "\\begin" else {
+                  binding.context.rows.count == rows.count + (binding.context.discardedTrailingRow ? 1 : 0),
+                  intent.tagsOnLeft == (request.equationTagsOnLeft == true && !intent.rowTags.isEmpty ? true : nil),
+                  (binding.name == "standalone" ? intent.standaloneTag == true : (intent.authoredEnvironmentName ?? intent.environment.rawValue) == binding.name),
+                  try input.inspectConsumedToken(id: binding.beginID).spelling == (binding.name == "standalone" ? "\\tag" : "\\begin") else {
                 throw ContractError.invalid("Equation owner lost its consumed environment")
             }
             for (row, state) in binding.context.rows.enumerated() {
                 let tag = intent.rowTags.first { $0.row == row }
                 let suppression = intent.rowSuppressions.first { $0.row == row }
-                guard (suppression?.tokenIDs ?? []) == state.suppressions.map(\.id) else { throw ContractError.invalid("Equation suppression lost its row") }
+                guard (suppression?.tokenIDs ?? []) == state.suppressions.map(\.id),
+                      suppression?.discardedTrailing == (row == rows.count ? true : nil) else { throw ContractError.invalid("Equation suppression lost its row") }
                 if let suppression {
                     let tokens = try suppression.tokenIDs.map { try input.inspectConsumedToken(id: $0) }
                     guard tokens.allSatisfy({ ["\\notag", "\\nonumber"].contains($0.spelling) }),

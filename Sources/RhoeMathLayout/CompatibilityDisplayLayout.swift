@@ -23,7 +23,7 @@ extension Worker {
         guard metrics.context.usesCompatibilityDisplayContract,
               metrics.featureSelection?.tier == .stretch,
               request.notation.draft.mode == .display,
-              intent.displayProvenance != nil else {
+              (intent.displayProvenance != nil || intent.standaloneTag == true) else {
             throw unsupported(node, "Display environment requires the exact display context, request mode and original provenance")
         }
         return try CompatibilityDisplayLayout.policy(intent.environment)

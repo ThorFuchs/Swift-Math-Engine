@@ -72,7 +72,9 @@ final class TeXParseMachine {
     }
 
     func run() throws -> NodeID {
-        try push(TeXSequenceFrame(depth: 1))
+        if parser.activeMacroCursor != nil, parser.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, parser.request.mode == .display {
+            try push(TeXMacroDisplayRootFrame())
+        } else { try push(TeXSequenceFrame(depth: 1)) }
         while let frame = frames.popLast() {
             do {
                 let (next, overflow) = transitions.addingReportingOverflow(1)
@@ -88,6 +90,69 @@ final class TeXParseMachine {
             }
         }
         return try takeNode()
+    }
+}
+
+/// A standalone tag is attached to the original root, without fabricating
+/// environment command spans or recompiling the expression.
+final class TeXMacroDisplayRootFrame: TeXParseFrame {
+    private let context = MacroEquationContext(numbered: false)
+    private var phase = 0
+    private var body: NodeID?
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing display macro cursor") }
+        if phase == 0 {
+            phase = 1; p.macroEquationContexts.append(context)
+            try m.descend(self, TeXSequenceFrame(depth: 1)); return
+        }
+        if phase == 1 {
+            body = try m.takeNode()
+            guard let manual = context.current.manual else {
+                if let control = context.current.suppressions.first {
+                    let primary = p.macroPilotSpans(control.location).first(where: { $0.source == p.request.sources.primary.key })
+                    let range = primary.map { $0.start..<$0.end } ?? p.eofOffset..<p.eofOffset
+                    throw TeXFailure(code: .unsupportedFeature, message: "Standalone suppression without a tag is outside the current display contract", range: range)
+                }
+                p.macroEquationContexts.removeLast(); m.finishNode(body!); return
+            }
+            context.finishRow(); context.parsingTag = true
+            try input.enterScope()
+            let origin = try input.openDeferredArgument(manual.argument)
+            if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
+            else { try input.enterScope() }
+            phase = 2
+            try m.descend(self, TeXMacroAuthoredTextFrame(box: manual.command, depth: 2, outerStyle: .init(), origin: origin)); return
+        }
+        let text = try m.takeNode()
+        guard let body, var manual = context.rows[0].manual else { throw ContractError.invalid("Missing standalone tag owner") }
+        manual.node = text; context.rows[0].manual = manual; context.parsingTag = false
+        try input.leaveScope()
+        var children: [NodeID] = [], generated: [NodeID] = []
+        if manual.star == nil { let id = try p.appendEquationAtom("(", from: manual.command, input: input); children.append(id); generated.append(id) }
+        children.append(text)
+        if manual.star == nil { let id = try p.appendEquationAtom(")", from: manual.command, input: input); children.append(id); generated.append(id) }
+        let labelSpans = children.flatMap { p.builder.nodes[Int($0.rawValue)].origin.spans }
+        guard !labelSpans.isEmpty, labelSpans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("Standalone label provenance") }
+        try input.chargeRetainedSpans(labelSpans.count + children.count)
+        let label = try p.builder.append(.row(children), origin: .init(spans: labelSpans, recipeID: "macro-equation-label"),
+            mathStyle: .text, textIntent: .equationTagScope(contributors: labelSpans, effectiveStyle: .init()))
+        let tagSpans = p.macroPilotSpans(manual.command.location) + (manual.star.map { p.macroPilotSpans($0.location) } ?? [])
+        let tag = TableRowTag(row: 0, label: label, kind: .explicit(commandID: manual.command.id, starID: manual.starID),
+                              generatedAtoms: generated, origin: .init(spans: tagSpans, recipeID: "macro-equation-tag"))
+        let controls = context.rows[0].suppressions
+        let controlSpans = controls.flatMap { p.macroPilotSpans($0.location) }
+        let suppressions: [TableRowSuppression] = controls.isEmpty ? [] : [.init(row: 0, tokenIDs: controls.map { $0.id },
+            origin: .init(spans: controlSpans, recipeID: "macro-equation-suppression"))]
+        let origin = p.builder.nodes[Int(body.rawValue)].origin.spans + tagSpans + labelSpans + controlSpans
+        guard !origin.isEmpty, origin.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("Standalone display provenance") }
+        try input.chargeRetainedSpans(origin.count)
+        let intent = TableIntent(environment: .equationStar, columnAlignments: [.center], rowTags: [tag],
+                                 rowSuppressions: suppressions, standaloneTag: true, tagsOnLeft: p.request.equationTagsOnLeft == true ? true : nil)
+        try TableContract.validate(rows: [[body]], intent: intent, budgets: p.request.budgets)
+        let node = try p.builder.append(.table(rows: [[body]], intent: intent), origin: .init(spans: origin, recipeID: "macro-standalone-tag"))
+        p.recordEquationBinding(node: node, beginID: manual.command.id, name: "standalone", context: context)
+        p.macroEquationContexts.removeLast(); m.finishNode(node)
     }
 }
 
@@ -147,10 +212,10 @@ final class TeXSequenceFrame: TeXParseFrame {
                         owner.current.manual = .init(node: nil, command: control, star: star, argument: deferred)
                         continue
                     }
-                    guard !owner.parsingTag else {
-                        throw try p.macroPilotFailure("Equation suppression inside a deferred tag is not supported", input: input, code: .unsupportedFeature)
-                    }
-                    owner.current.suppressions.append(control)
+                    if owner.parsingTag {
+                        guard !owner.rows.isEmpty else { throw ContractError.invalid("Deferred tag has no row") }
+                        owner.rows[owner.rows.count - 1].suppressions.append(control)
+                    } else { owner.current.suppressions.append(control) }
                     continue
                 }
                 if token.spelling.utf8.elementsEqual("\\def".utf8) || token.spelling.utf8.elementsEqual("\\gdef".utf8)

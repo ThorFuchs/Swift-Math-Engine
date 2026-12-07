@@ -272,6 +272,25 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testStandaloneLeftTagRendersNatively() throws {
+        try MainActor.assumeIsolated {
+            var compile = MathCompileOptions(); compile.mode = .display; compile.equationTagSide = .left
+            compile.macroSet = MathMacroSet([.init(source: #"\def\T{\tag*{A}}"#, documentID: "caller.tag")])
+            let expression = try MathEngine().compile(#"\frac{x}{2}+\sqrt y\T"#, options: compile)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.cgImage)
+                var pixels = [UInt8](repeating: 0, count: image.width * image.height * 4)
+                let context = try XCTUnwrap(CGContext(data: &pixels, width: image.width, height: image.height, bitsPerComponent: 8,
+                    bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                XCTAssertGreaterThan(stride(from: 3, to: pixels.count, by: 4).filter { pixels[$0] > 128 }.count, 20)
+            }
+        }
+    }
+
     func testNumberedDisplayAndTagsRenderNatively() throws {
         try MainActor.assumeIsolated {
             var compile = MathCompileOptions(); compile.mode = .display; compile.startingEquationNumber = 7
