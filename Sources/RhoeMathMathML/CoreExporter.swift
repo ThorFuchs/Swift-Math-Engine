@@ -834,6 +834,19 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let accent = node.textIntent?.groupedAccent {
+                            let command = accent.command
+                            guard target == .presentationW23, macroSharedV15,
+                                  let scalar = UnicodeScalar(command.presentationScalar) else {
+                                throw CoreFailure.unsupported("Grouped text accent is outside this MathML policy")
+                            }
+                            elementCount += 2
+                            guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Text accent element budget exhausted") }
+                            tag = "mover"; attributes += " accent=\"true\""
+                            content = [.raw("<mrow>")] + children.map { .node($0, style) }
+                                + [.raw("</mrow>"), .raw("<mo>" + (try XMLWriter.escape(String(scalar))) + "</mo>")]
+                            break
+                        }
                         if let arrow = node.stretchArrowIntent {
                             guard children.count == (arrow.hasLower ? 2 : 1) else { throw CoreFailure.unsupported("Invalid stretch-arrow labels") }
                             tag = arrow.hasLower ? "munderover" : "mover"

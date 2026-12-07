@@ -1,8 +1,8 @@
 import RhoeMathModel
 
 /// Braced text on the live macro cursor. Earlier selections keep their authored
-/// restrictions; v6 selects bounded generated owners, styles and text leaves.
-/// Math nested inside text remains outside this parser slice.
+/// restrictions; newer selections admit generated owners, styled text,
+/// nested mathematical transitions and authenticated accent groups.
 final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     let command: TextMacroParserCursor.Token
     let depth: Int
@@ -10,15 +10,30 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     private var argument: TextMacroParserCursor.ArgumentOrigin?
     private var children: [NodeID] = []
     private var awaitingChild = false
+    private var accentGroup = false
+    private var plainGroup = false
     private var pendingMath: (opening: TextMacroParserCursor.Token, closing: String, delimiter: TextNodeIntent.Delimiter, outerAlphabet: MathAlphabet?)?
     init(command: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent = .init()) {
         self.command = command; self.depth = depth; self.outerStyle = outerStyle
     }
+    init(accent: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent,
+         origin: TextMacroParserCursor.ArgumentOrigin, children: [NodeID] = []) {
+        self.command = accent; self.depth = depth; self.outerStyle = outerStyle
+        self.argument = origin; self.children = children; self.accentGroup = true
+    }
+    init(group: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent,
+         origin: TextMacroParserCursor.ArgumentOrigin) {
+        self.command = group; self.depth = depth; self.outerStyle = outerStyle
+        self.argument = origin; self.plainGroup = true
+    }
+    private var effectiveStyle: TextStyleIntent {
+        TextStyleCommand(rawValue: command.spelling).map { outerStyle.applying($0) } ?? outerStyle
+    }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
+        try p.checkDepth(depth)
         guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing live macro text cursor") }
         if argument == nil {
-            try p.checkDepth(depth)
             if p.compilerRevision != MacroCompilationContract.sharedV6CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV7CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV8CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV9CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV10CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV11CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV12CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV13CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV14CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard case .authored = command.location else { throw ContractError.invalid("Generated text command is outside the authored pilot") }
             }
@@ -70,17 +85,46 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                     try m.descend(self, TeXSequenceFrame(depth: depth + 1, macroTerminator: closing))
                     return
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, expanded.spelling == "{" {
+                    let origin = try input.openScannedArgument()
+                    guard origin.braceTokenIDs.count == 2 else { throw ContractError.invalid("Missing text group braces") }
+                    try input.enterScope(openingTokenID: origin.braceTokenIDs[0])
+                    awaitingChild = true
+                    try m.descend(self, TeXMacroAuthoredTextFrame(group: expanded, depth: depth + 1, outerStyle: effectiveStyle, origin: origin))
+                    return
+                }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                    let accent = TextAccentCommand(rawValue: expanded.spelling) {
                     guard let accentToken = try input.consume(), accentToken.id == expanded.id else { throw ContractError.invalid("Unsupported text accent") }
+                    if let primitive = try input.peekText(), TextStyleCommand(rawValue: primitive.spelling) != nil {
+                        guard let actual = try input.consume(), actual.id == primitive.id else { throw ContractError.invalid("Missing primitive text argument") }
+                        awaitingChild = true
+                        try m.descend(self, TeXMacroTextAccentPrimitiveFrame(accent: accentToken, bodyCommand: actual, depth: depth + 1, style: effectiveStyle))
+                        return
+                    }
                     let origin = try input.openScannedArgument()
                     if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
-                    guard let base = try input.peekText(), let consumed = try input.consume(), consumed.id == base.id,
-                          children.count < p.request.budgets.nodes else { throw ContractError.invalid("Text accent requires one base") }
-                    let node = try p.appendMacroPilotAccent(command: accentToken, base: consumed, accent: accent, input: input)
-                    if try input.peekText() != nil {
-                        throw try p.macroPilotFailure("Text accents with grouped content are not yet supported", input: input, code: .unsupportedFeature)
+                    if origin.braceTokenIDs.count == 2, origin.tokenCount != 1 {
+                        awaitingChild = true
+                        try m.descend(self, TeXMacroAuthoredTextFrame(accent: accentToken, depth: depth + 1, outerStyle: effectiveStyle, origin: origin))
+                        return
                     }
+                    guard let base = try input.peekText() else { throw ContractError.invalid("Text accent requires one base") }
+                    if origin.braceTokenIDs.count == 2,
+                       (TextStyleCommand(rawValue: base.spelling) != nil || TextAccentCommand(rawValue: base.spelling) != nil || base.spelling == "{") {
+                        awaitingChild = true
+                        try m.descend(self, TeXMacroAuthoredTextFrame(accent: accentToken, depth: depth + 1, outerStyle: effectiveStyle, origin: origin))
+                        return
+                    }
+                    guard let consumed = try input.consume(), consumed.id == base.id,
+                          children.count < p.request.budgets.nodes else { throw ContractError.invalid("Text accent requires one base") }
+                    if origin.braceTokenIDs.count == 2, try input.peekText() != nil {
+                        let first = try p.appendMacroPilotTextLeaf(token: consumed, input: input)
+                        awaitingChild = true
+                        try m.descend(self, TeXMacroAuthoredTextFrame(accent: accentToken, depth: depth + 1, outerStyle: effectiveStyle, origin: origin, children: [first]))
+                        return
+                    }
+                    let node = try p.appendMacroPilotAccent(command: accentToken, base: consumed, accent: accent, input: input)
                     guard input.isAtArgumentEnd else { throw ContractError.invalid("Text accent argument boundary is invalid") }
                     try input.closeArgument()
                     if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
@@ -90,11 +134,11 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                 if (p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))),
                    let style = TextStyleCommand(rawValue: expanded.spelling) {
                     guard let actual = try input.consume(), actual.id == expanded.id,
-                          let owner = TextStyleCommand(rawValue: command.spelling), children.count < p.request.budgets.nodes else {
+                          children.count < p.request.budgets.nodes else {
                         throw ContractError.invalid("Missing nested text command")
                     }
                     awaitingChild = true
-                    try m.descend(self, TeXMacroAuthoredTextFrame(command: actual, depth: depth + 1, outerStyle: outerStyle.applying(owner)))
+                    try m.descend(self, TeXMacroAuthoredTextFrame(command: actual, depth: depth + 1, outerStyle: effectiveStyle))
                     return
                 }
                 guard !expanded.spelling.hasPrefix("\\") ||
@@ -131,11 +175,40 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
         }
         guard let origin = argument, input.isAtArgumentEnd else { throw ContractError.invalid("Text argument did not finish at its boundary") }
         try input.closeArgument(); try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
-        m.finishNode(try p.appendMacroPilotTextScope(command: command, origin: origin, children: children, input: input, outerStyle: outerStyle))
+        if plainGroup {
+            m.finishNode(try p.appendMacroPilotTextGroup(origin: origin, children: children, input: input))
+        } else if accentGroup {
+            m.finishNode(try p.appendMacroPilotTextAccentScope(command: command, origin: origin, children: children, input: input, style: outerStyle))
+        } else {
+            m.finishNode(try p.appendMacroPilotTextScope(command: command, origin: origin, children: children, input: input, outerStyle: outerStyle))
+        }
     }
     func unwind(_ m: TeXParseMachine, error: inout any Error) {
         if let pendingMath { m.parser.alphabet = pendingMath.outerAlphabet }
     }
+}
+
+/// An unbraced primitive text-style function supplies one authenticated accent body.
+final class TeXMacroTextAccentPrimitiveFrame: TeXParseFrame {
+    let accent, bodyCommand: TextMacroParserCursor.Token
+    let depth: Int
+    let style: TextStyleIntent
+    private var awaitingBody = false
+    init(accent: TextMacroParserCursor.Token, bodyCommand: TextMacroParserCursor.Token, depth: Int, style: TextStyleIntent) {
+        self.accent = accent; self.bodyCommand = bodyCommand; self.depth = depth; self.style = style
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing macro text cursor") }
+        if !awaitingBody {
+            try p.checkDepth(depth); awaitingBody = true
+            try m.descend(self, TeXMacroAuthoredTextFrame(command: bodyCommand, depth: depth + 1, outerStyle: style))
+            return
+        }
+        let body = try m.takeNode()
+        m.finishNode(try p.appendMacroPilotAccentPrimitive(command: accent, body: body, input: input, style: style))
+    }
+    func unwind(_ m: TeXParseMachine, error: inout any Error) {}
 }
 
 /// A bounded text-construction slice in the existing flat parse machine.

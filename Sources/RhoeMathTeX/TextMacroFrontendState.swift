@@ -470,9 +470,9 @@ final class TextMacroFrontendState {
         try work.charge(.tokens)
         lifecycle.append(.textLeaf(node: node, tokenID: token.id, scope: scopeIDs.last))
     }
-    func recordTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false) throws {
+    func recordTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false, allowAccent: Bool = false, allowGroup: Bool = false) throws {
         guard let spelling = arena[commandID]?.spelling,
-              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil),
+              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil) || (allowAccent && TextAccentCommand(rawValue: spelling) != nil) || (allowGroup && commandID == openingID && spelling == "{"),
               arena[openingID]?.spelling == "{", arena[closingID]?.spelling == "}" else {
             throw ContractError.invalid("Text scope requires its actual command and argument delimiters")
         }

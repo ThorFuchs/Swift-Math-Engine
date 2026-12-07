@@ -18,7 +18,7 @@ public final class OpenTypeStyledTextShaper {
         public let face: FontResource
         public let text: String
         public let glyphs: [Glyph]
-        public let width, ascent, descent: Double
+        public let width, ascent, descent, xHeight: Double
     }
     private let owner: pthread_t
     private let font: CTFont
@@ -101,7 +101,7 @@ public final class OpenTypeStyledTextShaper {
         }
         let units = Array(text.utf16)
         let allowed = accent ? units.count == 2 && ((0x41...0x7a).contains(units[0]) || (allowNBSP && [0x0131,0x0237].contains(units[0]))) && (0x0300...0x036f).contains(units[1])
-            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV8 && SharedTextUnicodeV8.scalars.contains(UInt32($0))) || (sharedV9 && SharedTextUnicodeV9.scalars.contains(UInt32($0))) || (sharedV10 && SharedTextUnicodeV10.scalars.contains(UInt32($0))) || (sharedV11 && SharedTextUnicodeV11.scalars.contains(UInt32($0))) || (sharedV12 && SharedTextUnicodeV12.scalars.contains(UInt32($0))) || (sharedV15 && (((0x0300...0x036f).contains($0) || $0 == 0x20dd) || (SharedTextUnicodeV15.symbolScalars.contains(UInt32($0)) || SharedTextUnicodeV15.kaTeXRecipe(for: UInt32($0)) != nil))) })
+            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV8 && SharedTextUnicodeV8.scalars.contains(UInt32($0))) || (sharedV9 && SharedTextUnicodeV9.scalars.contains(UInt32($0))) || (sharedV10 && SharedTextUnicodeV10.scalars.contains(UInt32($0))) || (sharedV11 && SharedTextUnicodeV11.scalars.contains(UInt32($0))) || (sharedV12 && SharedTextUnicodeV12.scalars.contains(UInt32($0))) || (sharedV15 && (((0x0300...0x036f).contains($0) || $0 == 0x20dd) || (SharedTextUnicodeV15.symbolScalars.contains(UInt32($0)) || SharedTextUnicodeV15.additionalAccentScalars.contains(UInt32($0)) || SharedTextUnicodeV12.accentScalars.contains(UInt32($0)) || SharedTextUnicodeV15.kaTeXRecipe(for: UInt32($0)) != nil))) })
         guard allowed else {
             throw ContractError.invalid("Styled shaping is restricted to finite ASCII runs")
         }
@@ -151,7 +151,7 @@ public final class OpenTypeStyledTextShaper {
         var ascent: CGFloat = 0, descent: CGFloat = 0
         let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
         guard !result.isEmpty, width.isFinite, width >= 0 else { throw ContractError.invalid("Invalid shaped text width") }
-        return .init(face: resource, text: text, glyphs: result, width: width, ascent: Double(ascent), descent: Double(descent))
+        return .init(face: resource, text: text, glyphs: result, width: width, ascent: Double(ascent), descent: Double(descent), xHeight: Double(CTFontGetXHeight(font)))
     }
 
     /// The native handle remains confined to this callback and owner thread.

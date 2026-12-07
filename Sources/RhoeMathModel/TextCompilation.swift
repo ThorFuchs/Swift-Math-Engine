@@ -180,6 +180,29 @@ public enum TextCompilationContract {
                         throw ContractError.invalid("Macro ligature lacks its selected contributors")
                     }
                     for span in contributors { try validateContributor(span) }
+                case .macroTextGroup(_, _, let contributors):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, case .row = node.kind, !contributors.isEmpty,
+                          contributors.count <= budgets.tokens, node.origin.spans == contributors else {
+                        throw ContractError.invalid("Invalid authenticated text group")
+                    }
+                    for span in contributors { try validateContributor(span) }
+                case .macroAccentPrimitive(_, _, let baseCommandID, let openingID, let closingID, let contributors, let effective):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, effective == inherited, case .row(let children) = node.kind, children.count == 1,
+                          let child = nodes[children[0]], case .macroScope(_, let c, let o, let z, _, _) = child.textIntent,
+                          c == baseCommandID, o == openingID, z == closingID, !contributors.isEmpty,
+                          contributors.count <= budgets.tokens, node.origin.spans == contributors else {
+                        throw ContractError.invalid("Invalid authenticated primitive text accent")
+                    }
+                    for span in contributors { try validateContributor(span) }
+                case .macroAccentScope(_, _, _, _, let contributors, let effective):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, effective == inherited, case .row = node.kind,
+                          !contributors.isEmpty, contributors.count <= budgets.tokens, node.origin.spans == contributors else {
+                        throw ContractError.invalid("Invalid authenticated grouped text accent")
+                    }
+                    for span in contributors { try validateContributor(span) }
                 case .macroAccentLeaf(let command, _, _, let contributors, let logical):
                     guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
                           inherited != nil,

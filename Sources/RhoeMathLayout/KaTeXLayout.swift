@@ -360,7 +360,10 @@ struct Worker {
                 var current = inherited
                 if let scope = node.textIntent?.scopeContent { current = scope.effectiveStyle }
                 if node.textIntent?.isMathTransition == true { current = nil }
-                if node.textIntent?.leafContent != nil, let current { textStyles[id] = current }
+                if let current {
+                    if node.textIntent?.leafContent != nil { textStyles[id] = current }
+                    if node.textIntent?.groupedAccent != nil { textStyles[id] = current }
+                }
                 guard node.kind.children.count <= request.notation.budgets.nodes - pending.count else {
                     throw ContractError.limitExceeded("Styled text traversal")
                 }
@@ -454,6 +457,31 @@ struct Worker {
                     let values = try ids.map(child)
                     try preflightCombination(values)
                     box = try fontStyleRow(values, fallback: style)
+                    if let accent = node.textIntent?.groupedAccent {
+                        let command = accent.command
+                        guard request.profile == .rhoeTeXMacroSharedV15, let styledSpaces else {
+                            throw unsupported(node, "Grouped accent requires its authenticated text resources")
+                        }
+                        let face = try textFace(textStyles[id], node: node)
+                        let mark = try styledTextGlyph(command.presentationScalar, face: face, em: em, node: node, resources: styledSpaces)
+                        try preflightCombination([box, mark], additionalOperations: 0)
+                        let body = box
+                        var result = Box()
+                        if command == .circled {
+                            result.width = max(body.width, mark.width)
+                            result.add(body, x: (result.width - body.width) / 2, y: 0)
+                            result.add(mark, x: (result.width - mark.width) / 2 + body.featureSkew, y: -0.2 * em)
+                        } else {
+                            result.width = body.width
+                            let y = sharedTextAccentBaseline(placement: command == .cedilla ? .below : .above,
+                                baseHeight: body.height, baseDepth: body.depth, accentDepth: mark.depth,
+                                xHeight: style.parameters.xHeight * em)
+                            result.add(body, x: 0, y: 0)
+                            result.add(mark, x: (body.width - mark.width) / 2 + body.featureSkew, y: y)
+                        }
+                        result.atom = .ordinary; result.fragments = nil; box = result
+                        break
+                    }
                     // A real text owner is one ordinary math atom. Its
                     // internal letters and math transitions must not leak
                     // as fragments into the enclosing math list.

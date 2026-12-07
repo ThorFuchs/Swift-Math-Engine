@@ -379,7 +379,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
             return SharedTextShapedRun(face: shaped.face, glyphs: shaped.glyphs.map {
                 SharedTextShapedGlyph(id: $0.id, utf16Index: $0.utf16Index, x: $0.x, y: $0.y, advance: $0.advance,
                                       inkX: $0.inkX, inkY: $0.inkY, inkWidth: $0.inkWidth, inkHeight: $0.inkHeight)
-            }, width: shaped.width, ascent: shaped.ascent, descent: shaped.descent)
+            }, width: shaped.width, ascent: shaped.ascent, descent: shaped.descent, xHeight: shaped.xHeight)
         }
         expandedFonts = true
         return result

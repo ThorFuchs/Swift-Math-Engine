@@ -68,6 +68,67 @@ final class TextAlphabetIncrementTests: XCTestCase {
         XCTAssertTrue(dash.origin.spans.contains { $0.source == definition.key })
     }
 
+    func testUnbracedStyledAccentRetainsPrimitiveArgumentIdentity() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let input = try request(#"\text{\'\textbf{ab}x}"#, registry: registry)
+        guard case .compiled(let compilation) = try engine.compileMacro(input) else { return XCTFail("Expected primitive accent") }
+        let owner = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-accent-primitive" })
+        guard case .macroAccentPrimitive(.acute, _, let commandID, let openID, let closeID, _, _) = owner.textIntent,
+              case .row(let children) = owner.kind, let childID = children.first,
+              let child = compilation.inspection.draft.nodes.first(where: { $0.id == childID }),
+              case .macroScope(.bold, let childCommand, let childOpen, let childClose, _, _) = child.textIntent else {
+            return XCTFail("Missing primitive style identity")
+        }
+        XCTAssertEqual(commandID, childCommand); XCTAssertEqual(openID, childOpen); XCTAssertEqual(closeID, childClose)
+        let following = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.textIntent?.leafContent?.logicalText == "x" })
+        XCTAssertFalse(children.contains(following.id), "Following token must stay outside the primitive accent")
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textScope(let id, _, _, _, _) = $0 { id == owner.id } else { false } })
+    }
+
+    func testNestedTextBracesRetainAuthenticatedScope() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let input = try request(#"\text{\'{a{b}}}"#, registry: registry)
+        guard case .compiled(let compilation) = try engine.compileMacro(input) else { return XCTFail("Expected nested text group") }
+        let node = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-group" })
+        guard case .macroTextGroup(_, _, let spans) = node.textIntent else { return XCTFail("Missing text group provenance") }
+        XCTAssertEqual(try spans.map { try input.compile.sources.primary.slice($0) }, ["{", "}"])
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textScope(let id, _, _, _, _) = $0 { id == node.id } else { false } })
+    }
+
+    func testMacroGeneratedGroupedAccentCommandRetainsDefinition() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "accent-command-expression", revision: 1), text: #"\text{\A{ab}}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "accent-command-definition", revision: 2), text: #"\def\A{\textcircled}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected generated accent") }
+        let group = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-accent-scope" })
+        XCTAssertTrue(group.origin.spans.contains { $0.source == primary.key })
+        XCTAssertTrue(group.origin.spans.contains { $0.source == definition.key })
+    }
+
+    func testGroupedAccentRetainsArgumentAndMacroProvenance() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "grouped-expression", revision: 1), text: #"\text{\textcircled{\B}}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "grouped-definition", revision: 2), text: #"\def\B{ab}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected grouped macro accent") }
+        let group = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-accent-scope" })
+        guard case .macroAccentScope(let command, _, _, _, let spans, _) = group.textIntent else { return XCTFail("Missing accent group") }
+        XCTAssertEqual(command, .circled)
+        XCTAssertTrue(spans.contains { $0.source == primary.key })
+        guard case .row(let children) = group.kind else { return XCTFail("Missing body") }
+        XCTAssertEqual(children.count, 2)
+        let leaves = compilation.inspection.draft.nodes.filter { children.contains($0.id) }
+        XCTAssertTrue(leaves.flatMap(\.origin.spans).contains { $0.source == definition.key })
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textScope(let id, _, _, _, _) = $0 { id == group.id } else { false } })
+        guard case .exported(let output) = try engine.exportMacro(compilation) else { return XCTFail("Expected grouped accent MathML") }
+        XCTAssertTrue(output.markup.contains(primary.text))
+    }
+
     func testCircledMacroKeepsInvocationAndDefinitionSources() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let primary = SourceDocument(key: .init(documentID: "circle-expression", revision: 1), text: #"\text{\C}"#, profile: W24Contract.sourceProfile)

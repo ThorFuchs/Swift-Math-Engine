@@ -25,8 +25,9 @@ final class TextUnicodeCompositionTests: XCTestCase {
                 XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
             }
         }
-        XCTAssertThrowsError(try engine.compile("\\text{\\'{}}"))
-        XCTAssertThrowsError(try engine.compile("\\text{\\'{ab}}"))
+        XCTAssertNoThrow(try engine.compile("\\text{\\'{}}"))
+        XCTAssertThrowsError(try engine.compile("\\text{\\'}"))
+        XCTAssertThrowsError(try engine.compile("\\text{\\'{a}"))
         XCTAssertNoThrow(try engine.compile("\\text{ok}"))
     }
     func testCallerMacroCanGenerateAnAccentInNestedMath() throws {
@@ -64,6 +65,31 @@ final class TextUnicodeCompositionTests: XCTestCase {
                 XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"], source)
             }
         }
+    }
+    func testGroupedAndNestedTextAccentsRenderBothProfiles() throws {
+        let engine = MathEngine()
+        for source in [#"\text{\textcircled{ab}}"#, #"\text{\'{ab}}"#,
+                       #"\text{\'{\v{a}}}"#, #"\text{\'{\textbf{ab}}}"#,
+                       #"\text{\'{a{b}}}"#, #"\text{\textcircled{a $x^2$}}"#, #"\text{\'{}}"#,
+                       #"\text{\'\textbf{ab}x}"#, #"\text{\textcircled\textit{ab}}"#] {
+            let expression = try engine.compile(source)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mover"), source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"], source)
+            }
+        }
+    }
+    func testGroupedAccentHonorsDepthBudgetAndRecovers() throws {
+        let engine = MathEngine()
+        let source = #"\text{\'{a{b{c{d}}}}}"#
+        var options = MathCompileOptions(); options.limits.depth = 4
+        XCTAssertThrowsError(try engine.compile(source, options: options)) { error in
+            guard let failure = error as? MathCompilationError else { return XCTFail("Expected typed compilation error") }
+            XCTAssertTrue(failure.diagnostics.contains { $0.code.rawValue == "resourceExhausted" })
+        }
+        XCTAssertNoThrow(try engine.compile(source))
     }
     func testCircledTextReservesSpaceForFollowingGlyph() throws {
         let engine = MathEngine()
@@ -124,10 +150,6 @@ final class TextUnicodeCompositionTests: XCTestCase {
         XCTAssertThrowsError(try engine.svg(degree, options: katex)) { error in
             guard let output = error as? MathOutputError else { return XCTFail("Expected typed output error") }
             XCTAssertTrue(output.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" })
-        }
-        XCTAssertThrowsError(try engine.compile(#"\text{\textcircled{ab}}"#)) { error in
-            guard let failure = error as? MathCompilationError else { return XCTFail("Expected typed compilation error") }
-            XCTAssertTrue(failure.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" })
         }
         XCTAssertThrowsError(try engine.compile("\\text{q\u{34f}}"))
         XCTAssertNoThrow(try engine.compile("\\text{ok}"))

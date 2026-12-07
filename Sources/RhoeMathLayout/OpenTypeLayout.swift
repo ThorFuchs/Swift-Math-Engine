@@ -501,7 +501,8 @@ private struct OpenTypeWorker {
         let style = node.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? inherited
         let size = try metrics.size(for:style.math,nominal:request.nominalSize)
         let first = values.count
-        if let run = mixedRuns[id] {
+        let isTextAccentScope = node.textIntent?.groupedAccent != nil
+        if let run = mixedRuns[id], !isTextAccentScope {
             guard mixedExpanded || size == request.nominalSize else { throw Unsupported(message:"Styled text at a scaled math size is not selected",spans:node.origin.spans) }
             let scale = size.value / request.nominalSize.value
             guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable text scale") }
@@ -700,6 +701,40 @@ private struct OpenTypeWorker {
                 result = try buildFence(node,fence:fence,body:children[0],style:style,size:size)
             } else {
                 var box = try row(children,style:style,size:size)
+                if let accent = node.textIntent?.groupedAccent {
+                    let command = accent.command
+                    guard let run = mixedRuns[node.id], let xHeight = run.accentXHeight,
+                          xHeight.isFinite, xHeight > 0 else { throw ContractError.invalid("Missing authenticated grouped accent") }
+                    let scale = size.value / request.nominalSize.value
+                    guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable grouped accent scale") }
+                    var mark = OpenTypeBox(); mark.width = run.advance * scale
+                    for g in run.glyphs {
+                        guard let owner = g.nodes.first, !g.spans.isEmpty else { throw ContractError.invalid("Unbound grouped accent glyph") }
+                        try charge(1)
+                        mark.glyphs.append(.init(glyph: g.glyph, size: size.value, x: g.x * scale, y: g.y * scale,
+                            node: owner, font: g.font ?? run.face, clusterNodes: captureClusters ? g.nodes : [],
+                            clusterSpans: captureClusters ? g.spans : []))
+                        if g.inkWidth > 0 && g.inkHeight > 0 {
+                            let ink = Ink(minX: (g.x + g.inkX) * scale, minY: (g.y + g.inkY) * scale,
+                                maxX: (g.x + g.inkX + g.inkWidth) * scale, maxY: (g.y + g.inkY + g.inkHeight) * scale)
+                            mark.ink = mark.ink.map { $0.union(ink) } ?? ink
+                        }
+                    }
+                    let body = box
+                    var result = OpenTypeBox(); result.atomClass = .ordinary
+                    if command == .circled {
+                        result.width = max(body.width, mark.width)
+                        let y = (body.top + body.bottom - mark.top - mark.bottom) / 2
+                        try append(body, to: &result, x: (result.width - body.width) / 2)
+                        try append(mark, to: &result, x: (result.width - mark.width) / 2, y: y)
+                    } else {
+                        result.width = body.width
+                        let y = command == .cedilla ? body.bottom : body.top - min(max(0, body.top), xHeight * scale) + max(0, -mark.bottom)
+                        try append(body, to: &result)
+                        try append(mark, to: &result, x: (body.width - mark.width) / 2, y: y)
+                    }
+                    box = result
+                }
                 if common, let override = node.atomClassOverride { box.atomClass = override }
                 if common, node.operatorIntent != nil { box.atomClass = .operator }
                 if everyday, node.atomClassOverride != nil || node.operatorIntent != nil {

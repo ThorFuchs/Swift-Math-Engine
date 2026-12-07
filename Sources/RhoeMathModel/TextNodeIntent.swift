@@ -16,6 +16,14 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     case macroLigatureLeaf(tokenIDs: [UInt32], contributors: [SourceSpan], logicalText: String)
     /// Live macro-aware accent; both consumed tokens retain their real contributors.
     case macroAccentLeaf(command: TextAccentCommand, commandID: UInt32, baseID: UInt32, contributors: [SourceSpan], logicalText: String)
+    /// Authenticated plain text group with actual brace identities.
+    case macroTextGroup(openingID: UInt32, closingID: UInt32, contributors: [SourceSpan])
+    /// Authenticated accent owner with its actual grouped argument and style.
+    case macroAccentScope(command: TextAccentCommand, commandID: UInt32, openingID: UInt32, closingID: UInt32,
+                          contributors: [SourceSpan], effectiveStyle: TextStyleIntent)
+    /// Accent applied to an actual unbraced text-style command and its argument.
+    case macroAccentPrimitive(command: TextAccentCommand, commandID: UInt32, baseCommandID: UInt32,
+                              openingID: UInt32, closingID: UInt32, contributors: [SourceSpan], effectiveStyle: TextStyleIntent)
     /// Text accent retains its actual command, argument and original base node.
     case accent(command: TextAccentCommand, commandSpan: SourceSpan, argumentSpan: SourceSpan)
     /// The owning node has the actual embedded math subtree as its child.
@@ -30,6 +38,13 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
         public let kind: LeafKind
         public let spans: [SourceSpan]
         public let logicalText: String
+    }
+    package var groupedAccent: (command: TextAccentCommand, contributors: [SourceSpan], style: TextStyleIntent)? {
+        switch self {
+        case .macroAccentScope(let command, _, _, _, let spans, let style),
+             .macroAccentPrimitive(let command, _, _, _, _, let spans, let style): (command, spans, style)
+        default: nil
+        }
     }
     public var isMathTransition: Bool {
         switch self { case .mathTransition, .macroMathTransition: true; default: false }

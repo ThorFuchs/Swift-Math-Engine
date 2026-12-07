@@ -21,9 +21,9 @@ package struct SharedTextShapedGlyph: Sendable {
 package struct SharedTextShapedRun: Sendable {
     package let face: FontResource
     package let glyphs: [SharedTextShapedGlyph]
-    package let width, ascent, descent: Double
-    package init(face: FontResource, glyphs: [SharedTextShapedGlyph], width: Double, ascent: Double, descent: Double) {
-        self.face = face; self.glyphs = glyphs; self.width = width; self.ascent = ascent; self.descent = descent
+    package let width, ascent, descent, xHeight: Double
+    package init(face: FontResource, glyphs: [SharedTextShapedGlyph], width: Double, ascent: Double, descent: Double, xHeight: Double) {
+        self.face = face; self.glyphs = glyphs; self.width = width; self.ascent = ascent; self.descent = descent; self.xHeight = xHeight
     }
 }
 
@@ -42,6 +42,32 @@ package enum SharedTextRunPreparer {
         var pending = [request.notation.draft.root], covered = Set<NodeID>(), runs: [PreparedOpenTypeMixedText.Run] = []
         while let id = pending.popLast() {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing shared text source node") }
+            if let accent = node.textIntent?.groupedAccent {
+                let command = accent.command, spans = accent.contributors, style = accent.style
+                guard let face = OpenTypeTextFace.sharedFace(for: style),
+                      let scalar = UnicodeScalar(command.presentationScalar) else { throw ContractError.invalid("Missing grouped accent face") }
+                let xHeight = try shape(face, "x").xHeight
+                guard xHeight.isFinite, xHeight > 0 else { throw ContractError.invalid("Missing selected text x-height") }
+                if command == .circled {
+                    guard let mathSymbol else { throw ContractError.invalid("Missing grouped circle owner") }
+                    let mark = try mathSymbol(node)
+                    guard mark.owner == id, mark.covered == [id], mark.face == mathRequest.resources.fonts.first?.id,
+                          mark.glyphs.count == 1, mark.glyphs[0].nodes == [id], mark.glyphs[0].spans == spans else {
+                        throw ContractError.invalid("Grouped circle lost its source or font identity")
+                    }
+                    runs.append(.init(owner: id, covered: [], face: mark.face, glyphs: mark.glyphs,
+                                      advance: mark.advance, accentXHeight: xHeight))
+                } else {
+                    let mark = try shape(face, String(scalar))
+                    guard mark.face == (try face.resource()), mark.glyphs.count == 1 else { throw ContractError.invalid("Invalid grouped accent glyph") }
+                    let item = mark.glyphs[0]
+                    let glyph = PreparedOpenTypeStyledText.Glyph(glyph: item.id, x: item.x, y: item.y,
+                        inkX: item.inkX, inkY: item.inkY, inkWidth: item.inkWidth, inkHeight: item.inkHeight,
+                        nodes: [id], spans: spans)
+                    runs.append(.init(owner: id, covered: [], face: mark.face.id, glyphs: [glyph],
+                                      advance: mark.width, accentXHeight: xHeight))
+                }
+            }
             if case .row(let children) = node.kind {
                 var offset = 0
                 while offset < children.count {

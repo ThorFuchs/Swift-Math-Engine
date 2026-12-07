@@ -63,8 +63,13 @@ package final class HarfBuzzTextFace {
             cursorX += advance; cursorY += Double(position.y_advance) * scale
         }
         guard cursorX.isFinite, cursorX >= 0 else { throw ContractError.invalid("Invalid HarfBuzz advance") }
+        var xHeight: hb_position_t = 0
+        guard hb_ot_metrics_get_position(font, HB_OT_METRICS_TAG_X_HEIGHT, &xHeight) != 0, xHeight > 0 else {
+            throw SharedTextShapingFailure("Selected text face lacks a verified x-height")
+        }
         return .init(face: resource, glyphs: result, width: cursorX,
-                     ascent: Double(extents.ascender) * scale, descent: -Double(extents.descender) * scale)
+                     ascent: Double(extents.ascender) * scale, descent: -Double(extents.descender) * scale,
+                     xHeight: Double(xHeight) * scale)
     }
 
     package func outline(size: DrawingPoints, glyph: GlyphID) throws -> [PathElement] {

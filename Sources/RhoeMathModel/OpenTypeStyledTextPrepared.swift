@@ -39,9 +39,10 @@ public struct PreparedOpenTypeMixedText: Sendable {
         public let face: FontID
         public let glyphs: [PreparedOpenTypeStyledText.Glyph]
         public let advance: Double
+        package let accentXHeight: Double?
         package init(owner: NodeID, covered: [NodeID], face: FontID,
-                     glyphs: [PreparedOpenTypeStyledText.Glyph], advance: Double) {
-            self.owner = owner; self.covered = covered; self.face = face; self.glyphs = glyphs; self.advance = advance
+                     glyphs: [PreparedOpenTypeStyledText.Glyph], advance: Double, accentXHeight: Double? = nil) {
+            self.owner = owner; self.covered = covered; self.face = face; self.glyphs = glyphs; self.advance = advance; self.accentXHeight = accentXHeight
         }
     }
     public let compilation: AuthenticatedTextCompilation

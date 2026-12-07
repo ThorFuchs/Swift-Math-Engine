@@ -88,6 +88,7 @@ final class TextMacroParserCursor {
         let bracketTokenIDs: [UInt32]
         let bracketLocations: [TextMacroFrontendState.ParserLocation]
         let singleLocation: TextMacroFrontendState.ParserLocation?
+        let tokenCount: Int
     }
 
     /// Scan without expanding and bound subsequent lazy input to this argument.
@@ -104,7 +105,7 @@ final class TextMacroParserCursor {
                                         outerBraces: try state.parserLocations(for: argument.scan.removedOuterBraceIDs),
                                         braceTokenIDs: argument.scan.removedOuterBraceIDs,
                                         bracketTokenIDs: [], bracketLocations: [],
-                                        singleLocation: try state.parserLocations(for: single).first)
+                                        singleLocation: try state.parserLocations(for: single).first, tokenCount: argument.references.count)
             try state.chargeRetainedParserSpans(1) // retained argument-origin record
             try state.pushParserBoundary(onto: &stream)
             try state.push(argument.references, onto: &stream)
@@ -154,7 +155,7 @@ final class TextMacroParserCursor {
                 outerBraces: try state.parserLocations(for: argument.scan.removedOuterBraceIDs),
                 braceTokenIDs: argument.scan.removedOuterBraceIDs,
                 bracketTokenIDs: bracketIDs, bracketLocations: try state.parserLocations(for: bracketIDs),
-                singleLocation: nil)
+                singleLocation: nil, tokenCount: argument.references.count)
             try state.chargeRetainedParserSpans(1)
             try state.pushParserBoundary(onto: &stream)
             try state.push(argument.references, onto: &stream)
@@ -399,9 +400,9 @@ final class TextMacroParserCursor {
         do { try state.recordTextMathTransition(node: node, openingID: openingID, closingID: closingID) }
         catch { failed = true; throw error }
     }
-    func bindTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false) throws {
+    func bindTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false, allowAccent: Bool = false, allowGroup: Bool = false) throws {
         try requireUsable()
-        do { try state.recordTextScope(node: node, commandID: commandID, openingID: openingID, closingID: closingID, allowStyled: allowStyled) }
+        do { try state.recordTextScope(node: node, commandID: commandID, openingID: openingID, closingID: closingID, allowStyled: allowStyled, allowAccent: allowAccent, allowGroup: allowGroup) }
         catch { failed = true; throw error }
     }
     func bindScripts(node: NodeID, lower: UInt32?, upper: UInt32?) throws {

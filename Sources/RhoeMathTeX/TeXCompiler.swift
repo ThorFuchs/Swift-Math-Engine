@@ -948,6 +948,25 @@ final class CompatibilityParser {
                           style.rawValue == command.spelling, c == commandID, o == openingID, z == closingID,
                           contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + macroPilotSpans(closing.location),
                           owner.origin.spans == contributors else { throw ContractError.invalid("Macro text owner lost its token provenance") }
+                case .macroTextGroup(let o, let z, let contributors):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          commandID == openingID, o == openingID, z == closingID,
+                          contributors == macroPilotSpans(opening.location) + macroPilotSpans(closing.location),
+                          owner.origin.spans == contributors else { throw ContractError.invalid("Text group lost its actual braces") }
+                case .macroAccentPrimitive(let accent, let c, let baseCommandID, let o, let z, let contributors, _):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          accent.rawValue == command.spelling, c == commandID, o == openingID, z == closingID,
+                          case .row(let children) = owner.kind, children.count == 1,
+                          Int(children[0].rawValue) < builder.nodes.count,
+                          case .macroScope(_, let childCommand, let childOpen, let childClose, _, _) = builder.nodes[Int(children[0].rawValue)].textIntent,
+                          childCommand == baseCommandID, childOpen == openingID, childClose == closingID,
+                          contributors == macroPilotSpans(command.location) + builder.nodes[Int(children[0].rawValue)].origin.spans,
+                          owner.origin.spans == contributors else { throw ContractError.invalid("Primitive accent lost its argument identity") }
+                case .macroAccentScope(let accent, let c, let o, let z, let contributors, _):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          accent.rawValue == command.spelling, c == commandID, o == openingID, z == closingID,
+                          contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + macroPilotSpans(closing.location),
+                          owner.origin.spans == contributors else { throw ContractError.invalid("Grouped accent lost its token provenance") }
                 default: throw ContractError.invalid("Missing macro text owner")
                 }
                 textScopeCount += 1
@@ -1211,6 +1230,53 @@ final class CompatibilityParser {
             textIntent: .macroAccentLeaf(command: accent, commandID: command.id, baseID: base.id, contributors: spans, logicalText: logical))
         try input.bindTextLeaf(node: node, tokenID: base.id)
         macroTextLeafBindings.append(.init(node: node, tokenID: base.id))
+        return node
+    }
+
+    func appendMacroPilotAccentPrimitive(command: TextMacroParserCursor.Token, body: NodeID,
+                                          input: TextMacroParserCursor, style: TextStyleIntent) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+              let accent = TextAccentCommand(rawValue: command.spelling), Int(body.rawValue) < builder.nodes.count,
+              case .macroScope(_, let baseID, let openingID, let closingID, _, _) = builder.nodes[Int(body.rawValue)].textIntent else {
+            throw ContractError.invalid("Primitive accent needs its actual text-style argument")
+        }
+        let spans = macroPilotSpans(command.location) + builder.nodes[Int(body.rawValue)].origin.spans
+        guard !spans.isEmpty, spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("accent contributors") }
+        try input.chargeRetainedSpans(spans.count + 1)
+        let node = try builder.append(.row([body]), origin: .init(spans: spans, recipeID: "macro-text-accent-primitive"),
+            textIntent: .macroAccentPrimitive(command: accent, commandID: command.id, baseCommandID: baseID,
+                openingID: openingID, closingID: closingID, contributors: spans, effectiveStyle: style))
+        try input.bindTextScope(node: node, commandID: command.id, openingID: openingID, closingID: closingID, allowAccent: true)
+        macroTextScopeBindings.append(.init(node: node, commandID: command.id, openingID: openingID, closingID: closingID))
+        return node
+    }
+
+    func appendMacroPilotTextGroup(origin: TextMacroParserCursor.ArgumentOrigin, children: [NodeID], input: TextMacroParserCursor) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+              origin.braceTokenIDs.count == 2, origin.outerBraces.count == 2 else { throw ContractError.invalid("Text group requires its actual braces") }
+        let spans = macroPilotSpans(origin.outerBraces[0]) + macroPilotSpans(origin.outerBraces[1])
+        guard !spans.isEmpty, spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("text group contributors") }
+        try input.chargeRetainedSpans(spans.count + children.count)
+        let node = try builder.append(.row(children), origin: .init(spans: spans, recipeID: "macro-text-group"),
+            textIntent: .macroTextGroup(openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1], contributors: spans))
+        try input.bindTextScope(node: node, commandID: origin.braceTokenIDs[0], openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1], allowGroup: true)
+        macroTextScopeBindings.append(.init(node: node, commandID: origin.braceTokenIDs[0], openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1]))
+        return node
+    }
+
+    func appendMacroPilotTextAccentScope(command: TextMacroParserCursor.Token, origin: TextMacroParserCursor.ArgumentOrigin,
+                                         children: [NodeID], input: TextMacroParserCursor, style: TextStyleIntent) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+              let accent = TextAccentCommand(rawValue: command.spelling), origin.braceTokenIDs.count == 2,
+              origin.outerBraces.count == 2 else { throw ContractError.invalid("Grouped accent needs its actual argument braces") }
+        let contributors = macroPilotSpans(command.location) + macroPilotSpans(origin.outerBraces[0]) + macroPilotSpans(origin.outerBraces[1])
+        guard !contributors.isEmpty, contributors.count <= request.budgets.tokens else { throw ContractError.limitExceeded("accent contributors") }
+        try input.chargeRetainedSpans(contributors.count + children.count)
+        let node = try builder.append(.row(children), origin: .init(spans: contributors, recipeID: "macro-text-accent-scope"),
+            textIntent: .macroAccentScope(command: accent, commandID: command.id, openingID: origin.braceTokenIDs[0],
+                                          closingID: origin.braceTokenIDs[1], contributors: contributors, effectiveStyle: style))
+        try input.bindTextScope(node: node, commandID: command.id, openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1], allowAccent: true)
+        macroTextScopeBindings.append(.init(node: node, commandID: command.id, openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1]))
         return node
     }
 
