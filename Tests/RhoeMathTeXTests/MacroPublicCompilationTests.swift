@@ -185,6 +185,28 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display, startingEquationNumber: 0))
     }
 
+    func testStandaloneSuppressionRetainsGeneratedControlTrace() throws {
+        let source = #"\def\S{\notag}x\S+1"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key:.init(documentID:"standalone-suppression", revision:1), text:source, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:document), registry:registry.identity, mode:.display)
+        guard case .rejected = try TeXCompiler(registry:registry).compileMacro(.init(compile:compile, selection:.sharedV14)) else { return XCTFail("Historical selection must retain its suppression boundary") }
+        guard case .compiled(let compilation) = try TeXCompiler(registry:registry).compileMacro(.init(compile:compile, selection:.sharedV15)) else { return XCTFail("Expected standalone suppression") }
+        let inspected = compilation.inspection
+        let event = try XCTUnwrap(inspected.trace.events.first { if case .standaloneSuppression = $0 { true } else { false } })
+        guard case .standaloneSuppression(let node, let body, let controls, nil) = event else { return XCTFail("Invalid standalone binding") }
+        XCTAssertEqual(controls.count, 1)
+        let control = try XCTUnwrap(inspected.trace.generated.first { $0.id == controls[0] })
+        XCTAssertEqual(control.spelling, "\\notag")
+        XCTAssertTrue(inspected.trace.expansions.contains { $0.outputIDs.contains(control.id) })
+        let wrapper = try XCTUnwrap(inspected.draft.nodes.first { $0.id == node })
+        guard case .row(let children) = wrapper.kind else { return XCTFail("Expected zero-geometry row") }
+        XCTAssertEqual(children, [body]); XCTAssertEqual(wrapper.origin.recipeID, "macro-standalone-suppression")
+        XCTAssertTrue(wrapper.origin.spans.contains { $0.start == source.utf8.count - 4 })
+        XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
+        XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(inspected)), inspected)
+    }
+
     func testDiscardedTrailingSuppressionRetainsActualToken() throws {
         let source = #"\begin{align}x&=1\\\notag\end{align}"#
         let registry = try RegistrySnapshot.w24EverydaySource()

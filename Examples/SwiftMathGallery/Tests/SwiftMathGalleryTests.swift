@@ -426,6 +426,25 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testStandaloneSuppressionRendersNatively() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions(); compile.mode = .display; compile.startingEquationNumber = 9
+            let plain = try engine.compile(#"\frac{x}{2}+\sqrt y"#, options:compile)
+            let suppressed = try engine.compile(#"\def\S{\notag}\frac{x}{2}\S+\sqrt y"#, options:compile)
+            XCTAssertEqual(suppressed.nextEquationNumber, 9)
+            XCTAssertFalse(try engine.presentationMathML(suppressed).markup.contains("rhoe-equation-tag"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let a = try engine.withLayout(plain, options:options.layout, outputs:[.svg]) { $0[0] }
+                let b = try engine.withLayout(suppressed, options:options.layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(a.width, b[0].width, accuracy:0.0001); XCTAssertEqual(a.height, b[0].height, accuracy:0.0001)
+                let renderer = ImageRenderer(content:MathView(expression:suppressed, options:options))
+                renderer.scale = 2; XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testStandaloneLeftTagRendersNatively() throws {
         try MainActor.assumeIsolated {
             var compile = MathCompileOptions(); compile.mode = .display; compile.equationTagSide = .left

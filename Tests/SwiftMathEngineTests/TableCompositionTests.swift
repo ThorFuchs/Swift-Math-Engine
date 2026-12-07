@@ -387,6 +387,50 @@ final class TableCompositionTests: XCTestCase {
         XCTAssertThrowsError(try engine.compile(#"x\tag{A}"#))
     }
 
+    func testStandaloneSuppressionsPreserveGeometryAndCounter() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display; options.startingEquationNumber = 41
+        let plain = try engine.compile(#"\frac{x}{2}+\sqrt y"#, options: options)
+        let sources = [#"\frac{x}{2}\notag+\sqrt y"#,
+                       #"\nonumber\frac{x}{2}+\sqrt y"#,
+                       #"\def\S{\notag}\frac{x}{2}\S+\sqrt y"#,
+                       #"\frac{x}{2}{\notag}+\sqrt y\nonumber"#]
+        for source in sources {
+            let expression = try engine.compile(source, options: options)
+            XCTAssertEqual(expression.nextEquationNumber, 41, source)
+            XCTAssertEqual(expression.source, source)
+            let mathml = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(mathml.contains("<mfrac"), source); XCTAssertTrue(mathml.contains("<msqrt"), source)
+            XCTAssertFalse(mathml.contains("rhoe-equation-tag"), source)
+            XCTAssertTrue(try engine.mathMLCore(expression).markup.contains("<mfrac"), source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                let baseline = try engine.withLayout(plain, options:layout, outputs:[.svg]) { $0[0] }
+                let output = try engine.withLayout(expression, options:layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(output.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                XCTAssertEqual(output[0].width, baseline.width, accuracy:0.0001, source)
+                XCTAssertEqual(output[0].height, baseline.height, accuracy:0.0001, source)
+                XCTAssertEqual(output[0].baseline, baseline.baseline, accuracy:0.0001, source)
+            }
+        }
+        for source in [#"x\notag\tag{A}"#, #"x\tag{A}\nonumber"#] {
+            let tagged = try engine.compile(source, options:options)
+            XCTAssertEqual(tagged.nextEquationNumber, 41)
+            XCTAssertTrue(try engine.presentationMathML(tagged).markup.contains("rhoe-equation-tag"))
+        }
+        let empty = try engine.compile(#"\notag"#, options:options)
+        XCTAssertEqual(empty.nextEquationNumber, 41)
+        XCTAssertNoThrow(try engine.presentationMathML(empty))
+        let next = try engine.compile(#"\notag\begin{equation}x\end{equation}"#, options:options)
+        XCTAssertEqual(next.nextEquationNumber, 42)
+        XCTAssertThrowsError(try engine.compile(#"x\notag"#))
+        XCTAssertNoThrow(try engine.compile(#"x+1"#, options:options))
+        XCTAssertNoThrow(try engine.compile(#"\color{red}\left(x\right)"#, options:options))
+        XCTAssertThrowsError(try engine.compile(#"\color{red}\let\saved=\current@color x"#, options:options)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
+        }
+    }
+
     func testIntrinsicLeftAndRightEquationTags() throws {
         let engine = MathEngine()
         let source = #"\begin{align}x&=1\tag{A}\\y&=\sqrt2\notag\end{align}"#

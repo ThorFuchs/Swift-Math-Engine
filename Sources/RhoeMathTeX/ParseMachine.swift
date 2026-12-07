@@ -109,12 +109,18 @@ final class TeXMacroDisplayRootFrame: TeXParseFrame {
         if phase == 1 {
             body = try m.takeNode()
             guard let manual = context.current.manual else {
-                if let control = context.current.suppressions.first {
-                    let primary = p.macroPilotSpans(control.location).first(where: { $0.source == p.request.sources.primary.key })
-                    let range = primary.map { $0.start..<$0.end } ?? p.eofOffset..<p.eofOffset
-                    throw TeXFailure(code: .unsupportedFeature, message: "Standalone suppression without a tag is outside the current display contract", range: range)
+                guard let body else { throw ContractError.invalid("Missing standalone display body") }
+                let controls = context.current.suppressions
+                if controls.isEmpty {
+                    p.macroEquationContexts.removeLast(); m.finishNode(body); return
                 }
-                p.macroEquationContexts.removeLast(); m.finishNode(body!); return
+                let controlSpans = controls.flatMap { p.macroPilotSpans($0.location) }
+                let spans = p.builder.nodes[Int(body.rawValue)].origin.spans + controlSpans
+                guard !controlSpans.isEmpty, spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("Standalone suppression provenance") }
+                try input.chargeRetainedSpans(spans.count + controls.count)
+                let node = try p.builder.append(.row([body]), origin: .init(spans: spans, recipeID: "macro-standalone-suppression"))
+                try input.bindStandaloneSuppression(node: node, body: body, controlIDs: controls.map(\.id))
+                p.macroEquationContexts.removeLast(); m.finishNode(node); return
             }
             context.finishRow(); context.parsingTag = true
             try input.enterScope()

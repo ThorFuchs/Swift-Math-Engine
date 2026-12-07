@@ -481,6 +481,7 @@ final class CompatibilityParser {
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>(), tableOptionNodes = Set<NodeID>(), tableRuleNodes = Set<NodeID>(), alignmentPrefixNodes = Set<NodeID>()
+        var standaloneSuppressions = Set<NodeID>()
         var tableNamespaces = Set<UInt32>()
         var tableStretchReads: [UInt32: TableStretch] = [:]
         var limitCounts: [NodeID: Int] = [:], tableDistanceCounts: [NodeID: Int] = [:]
@@ -598,6 +599,19 @@ final class CompatibilityParser {
                 }
                 if builtin { guard ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(token.spelling) else { throw ContractError.invalid("Invalid captured builtin") } }
                 for id in [invocationID, sourceID] + contributors { _ = try input.inspectConsumedToken(id: id) }
+            case .standaloneSuppression(let node, let body, let controlIDs, let scope):
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      request.mode == .display, scope == nil, scopes.isEmpty,
+                      !controlIDs.isEmpty, Set(controlIDs).count == controlIDs.count,
+                      Int(node.rawValue) < builder.nodes.count, Int(body.rawValue) < builder.nodes.count,
+                      case .row(let children) = builder.nodes[Int(node.rawValue)].kind, children == [body],
+                      builder.nodes[Int(node.rawValue)].origin.recipeID == "macro-standalone-suppression",
+                      standaloneSuppressions.insert(node).inserted else { throw ContractError.invalid("Invalid standalone suppression") }
+                let tokens = try controlIDs.map { try input.inspectConsumedToken(id: $0) }
+                guard tokens.allSatisfy({ ["\\notag", "\\nonumber"].contains($0.spelling) }),
+                      builder.nodes[Int(node.rawValue)].origin.spans == builder.nodes[Int(body.rawValue)].origin.spans + tokens.flatMap({ macroPilotSpans($0.location) }) else {
+                    throw ContractError.invalid("Standalone suppression lost its actual source")
+                }
             case .currentColor(let commandID, let argumentIDs, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let actual = try argumentIDs.map { try input.inspectConsumedToken(id: $0) }
@@ -1410,6 +1424,9 @@ final class CompatibilityParser {
               builder.nodes.filter({ $0.delimiterIntent != nil }).count == delimiterNodes.count + matrixDelimiterNodes.count,
               builder.nodes.filter({ $0.fenceIntent != nil }).count == fenceNodes.count + matrixFenceNodes.count,
               macroFenceStack.isEmpty else { throw ContractError.invalid("Unbound macro fence or delimiter") }
+        guard Set(builder.nodes.filter({ $0.origin.recipeID == "macro-standalone-suppression" }).map(\.id)) == standaloneSuppressions else {
+            throw ContractError.invalid("Unbound standalone suppression")
+        }
         let standaloneNodes = builder.nodes.filter { if case .table(_, let intent) = $0.kind { return intent.standaloneTag == true }; return false }
         let standaloneBindings = equationBindings.filter { $0.name == "standalone" }
         guard standaloneNodes.count == standaloneBindings.count,

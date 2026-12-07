@@ -315,6 +315,11 @@ final class TextMacroParserCursor {
             lastConsumed = nil
         } catch { failed = true; throw error }
     }
+    func bindStandaloneSuppression(node: NodeID, body: NodeID, controlIDs: [UInt32]) throws {
+        try requireUsable()
+        do { try state.recordStandaloneSuppression(node: node, body: body, controlIDs: controlIDs) }
+        catch { failed = true; throw error }
+    }
     func bindDirectOperator(node: NodeID, tokenID: UInt32) throws {
         try requireUsable()
         do {

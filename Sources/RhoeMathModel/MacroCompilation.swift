@@ -184,6 +184,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
         case tokenAliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, capturedID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], selectedBuiltin: Bool, scope: UInt32?, global: Bool)
         case tokenAliasExpansion(invocationID: UInt32, outputID: UInt32, sourceID: UInt32, contributors: [UInt32], selectedBuiltin: Bool, scope: UInt32?)
+        case standaloneSuppression(node: NodeID, body: NodeID, controlIDs: [UInt32], scope: UInt32?)
         case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
         case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
         case noExpand(primitiveID: UInt32, targetID: UInt32, scope: UInt32?)

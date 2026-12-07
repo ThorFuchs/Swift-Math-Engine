@@ -31,6 +31,7 @@ final class TextMacroFrontendState {
             case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
             case tokenAliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, capturedID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], selectedBuiltin: Bool, scope: UInt32?, global: Bool)
             case tokenAliasExpansion(invocationID: UInt32, outputID: UInt32, sourceID: UInt32, contributors: [UInt32], selectedBuiltin: Bool, scope: UInt32?)
+            case standaloneSuppression(node: NodeID, body: NodeID, controlIDs: [UInt32], scope: UInt32?)
             case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
             case noExpand(primitiveTokenID: UInt32, targetTokenID: UInt32, scope: UInt32?)
             case builtinChoice(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
@@ -349,6 +350,15 @@ final class TextMacroFrontendState {
         }
         return (opening.id, scan, references)
     }
+    func recordStandaloneSuppression(node: NodeID, body: NodeID, controlIDs: [UInt32]) throws {
+        guard scopeIDs.isEmpty, !controlIDs.isEmpty, Set(controlIDs).count == controlIDs.count,
+              controlIDs.allSatisfy({ id in arena[id].map { ["\\notag", "\\nonumber"].contains($0.spelling) } ?? false }) else {
+            throw ContractError.invalid("Invalid standalone suppression controls")
+        }
+        try work.charge(.tokens, amount: controlIDs.count + 1)
+        lifecycle.append(.standaloneSuppression(node: node, body: body, controlIDs: controlIDs, scope: scopeIDs.last))
+    }
+
     func recordConsumedSymbol(node: NodeID, token: TextMacroTokenReference) throws {
         guard let known = arena[token.id], known == token else {
             throw TextMacroArgumentError.mismatchedArenaToken(token.id)

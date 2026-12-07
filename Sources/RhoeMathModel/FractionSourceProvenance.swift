@@ -15,7 +15,9 @@ public struct MacroFractionSourceProvenance: Codable, Hashable, Sendable {
     public let commandTokenID: UInt32
     public let commandOrigin: NotationOrigin
     public let arguments: [FractionArgumentSource]
-    /// Tokens of the non-expression metadata arguments, in role order.
+    /// Metadata token IDs in role order. Delimiter arguments retain the raw
+    /// scanned tokens; their recursively parsed origins are recorded separately.
+    /// Size and style arguments retain their consumed expanded tokens.
     public let metadataTokenIDs: [[UInt32]]
     /// Actual parsed delimiter-tree origins, including macro contributors.
     public let parsedDelimiterOrigins: [NotationOrigin]?

@@ -12,6 +12,33 @@ final class MacroExtendedFractionTests: XCTestCase {
                                        mode: .inline, budgets: budgets), selection: selection)
     }
 
+    /// Delimiter arguments retain their raw input IDs separately from the
+    /// authenticated temporary math tree produced by live macro expansion.
+    private func assertExpandedLeftDelimiter(_ fraction: NotationNode, draft: NotationDraft, trace: MacroTraceInspection,
+                                             source: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let provenance = try XCTUnwrap(fraction.generalizedFractionIntent?.macroProvenance, file:file, line:line)
+        let invocation = try XCTUnwrap(trace.originals.first { $0.spelling == #"\D"# && provenance.metadataTokenIDs[0].contains($0.id) }, file:file, line:line)
+        let arguments = try XCTUnwrap(trace.transientArguments, file:file, line:line)
+        let argument = try XCTUnwrap(arguments.first { $0.owner == fraction.id && $0.role == .leftDelimiter }, file:file, line:line)
+        let nodes = try XCTUnwrap(trace.transientNodes, file:file, line:line)
+        let byID = Dictionary(uniqueKeysWithValues:nodes.map { ($0.id, $0) })
+        let root = try XCTUnwrap(byID[argument.root], file:file, line:line)
+        XCTAssertEqual(provenance.parsedDelimiterOrigins?.first, root.origin, source, file:file, line:line)
+        var pending = [argument.root], visited = Set<NodeID>()
+        while let id = pending.popLast() {
+            guard visited.insert(id).inserted, let node = byID[id] else { XCTFail("Invalid temporary delimiter tree", file:file, line:line); return }
+            pending.append(contentsOf:node.kind.children)
+        }
+        let visible = Set(trace.events.compactMap { event -> UInt32? in
+            if case .symbol(let node, let tokenID, _) = event, visited.contains(node) { return tokenID }
+            return nil
+        })
+        let expansion = try XCTUnwrap(trace.expansions.first { $0.invocationID == invocation.id }, file:file, line:line)
+        XCTAssertFalse(visible.isDisjoint(with:Set(expansion.outputIDs)), "Expanded symbols must belong to this delimiter tree", file:file, line:line)
+        XCTAssertTrue(visible.isSubset(of:Set(trace.generated.map(\.id))), source, file:file, line:line)
+        XCTAssertTrue(visited.isDisjoint(with:Set(draft.nodes.map(\.id))), "Temporary delimiter nodes must not be visible", file:file, line:line)
+    }
+
     func testExtendedFractionsComposeWithMacrosAndPreserveOrigins() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
@@ -48,9 +75,12 @@ final class MacroExtendedFractionTests: XCTestCase {
                           || trace.generated.contains { $0.id == provenance.commandTokenID && $0.spelling == command.command }, text)
             let tokenIDs = Set(trace.originals.map(\.id) + trace.generated.map(\.id))
             XCTAssertTrue(provenance.metadataTokenIDs.flatMap { $0 }.allSatisfy { tokenIDs.contains($0) }, text)
-            if text.hasPrefix(#"\def\s"#) || text.hasPrefix(#"\def\D"#) {
+            if text.hasPrefix(#"\def\s"#) {
                 let generatedIDs = Set(trace.generated.map(\.id))
                 XCTAssertTrue(provenance.metadataTokenIDs.flatMap { $0 }.contains { generatedIDs.contains($0) }, text)
+            }
+            if text.hasPrefix(#"\def\D"#) {
+                try assertExpandedLeftDelimiter(node, draft:compilation.inspection.draft, trace:trace, source:text)
             }
             if text.hasPrefix(#"\def\f"#) || text.hasPrefix(#"\def\g"#) {
                 XCTAssertTrue(trace.generated.contains { $0.id == provenance.commandTokenID }, text)
@@ -135,7 +165,7 @@ final class MacroExtendedFractionTests: XCTestCase {
             }
             if text.hasPrefix(#"\def"#) {
                 let generated = Set(compilation.inspection.trace.generated.map(\.id))
-                XCTAssertTrue(provenance.metadataTokenIDs[0].contains { generated.contains($0) }, text)
+                try assertExpandedLeftDelimiter(fraction, draft:compilation.inspection.draft, trace:compilation.inspection.trace, source:text)
                 if text.hasPrefix(#"\def\D{{(}}"#) {
                     XCTAssertTrue(compilation.inspection.trace.events.contains {
                         if case .enterScope(_, _, let opening?) = $0 { return generated.contains(opening) }
@@ -157,7 +187,6 @@ final class MacroExtendedFractionTests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
         for text in [#"\genfrac{(\unknown}{)}{}{0}{a}{b}"#, #"\genfrac{(^}{)}{}{0}{a}{b}"#,
-                     #"\genfrac{\sqrt{x}}{)}{}{0}{a}{b}"#,
                      #"\genfrac{{(}{)}{}{0}{a}{b}"#] {
             guard case .rejected = try engine.compileMacro(request(text, registry)) else {
                 XCTFail("Expected rejection for \(text)"); continue
@@ -172,6 +201,26 @@ final class MacroExtendedFractionTests: XCTestCase {
             return XCTFail("Excessively nested delimiter metadata must respect the depth budget")
         }
         XCTAssertTrue(diagnostics.contains { $0.code == .resourceExhausted })
+    }
+
+    func testRadicalDelimiterIsParsedAuthenticatedAndNotRendered() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry:registry, middleSpacing:.classlessMiddle, presentationPolicy:.structuralW26)
+        let input = try request(#"\genfrac{\sqrt{x}}{)}{}{0}{a}{b}z"#, registry)
+        guard case .compiled(let compilation) = try engine.compileMacro(input) else { return XCTFail("Expected parsed radical metadata") }
+        let fraction = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.generalizedFractionIntent?.command == .genfrac })
+        let intent = try XCTUnwrap(fraction.generalizedFractionIntent)
+        XCTAssertNil(intent.leftDelimiterID); XCTAssertEqual(intent.rightDelimiterID, ")")
+        let trace = compilation.inspection.trace
+        let argument = try XCTUnwrap(trace.transientArguments?.first { $0.owner == fraction.id && $0.role == .leftDelimiter })
+        let nodes = try XCTUnwrap(trace.transientNodes)
+        let root = try XCTUnwrap(nodes.first { $0.id == argument.root })
+        XCTAssertEqual(intent.macroProvenance?.parsedDelimiterOrigins?.first, root.origin)
+        let radical = try XCTUnwrap(nodes.first { if case .radical = $0.kind { true } else { false } })
+        XCTAssertTrue(trace.events.contains { if case .structure(let node, _, _) = $0 { return node == radical.id }; return false })
+        XCTAssertFalse(compilation.inspection.draft.nodes.contains { $0.id == radical.id })
+        guard case .exported(let output) = try engine.exportMacro(compilation) else { return XCTFail("Expected MathML") }
+        XCTAssertTrue(output.markup.contains("<mfrac")); XCTAssertFalse(output.markup.contains("<msqrt"))
     }
 
     func testCompositeDelimiterInterpretationMatchesExistingSourceCompiler() throws {

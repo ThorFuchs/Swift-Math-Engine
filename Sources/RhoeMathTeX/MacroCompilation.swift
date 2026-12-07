@@ -119,6 +119,8 @@ extension CompatibilityParser {
                 .tokenAliasAssignment(commandID: command, prefixID: prefix, targetID: target, sourceID: source, capturedID: captured, middleID: middle, syntaxIDs: syntax, selectedBuiltin: builtin, scope: scope, global: global)
             case .tokenAliasExpansion(let invocation, let output, let source, let contributors, let builtin, let scope):
                 .tokenAliasExpansion(invocationID: invocation, outputID: output, sourceID: source, contributors: contributors, selectedBuiltin: builtin, scope: scope)
+            case .standaloneSuppression(let node, let body, let controls, let scope):
+                .standaloneSuppression(node: node, body: body, controlIDs: controls, scope: scope)
             case .currentColor(let command, let arguments, let scope): .currentColor(commandID: command, argumentIDs: arguments, scope: scope)
             case .expansion(let index, let invocation, let scope): .expansion(index: index, invocationID: invocation, scope: scope)
             case .noExpand(let primitive, let target, let scope): .noExpand(primitiveID: primitive, targetID: target, scope: scope)
