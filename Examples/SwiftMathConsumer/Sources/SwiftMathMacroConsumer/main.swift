@@ -18,10 +18,21 @@ guard core.markup.contains("<mfrac"), core.markup.contains("<msqrt"),
       core.markup.contains(source), core.stylesheet.isEmpty else {
     fatalError("Consumer Core output differs")
 }
-#if os(macOS)
-let svg = try engine.svg(compiled)
-guard svg.contains("<svg"), svg.contains("<path"), !svg.contains("<text") else {
-    fatalError("Consumer SVG output differs")
+#if os(macOS) || os(Linux)
+for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+    var layout = MathLayoutOptions()
+    layout.profile = profile
+    let outputs = try engine.withLayout(compiled, options: layout,
+                                        outputs: [.svg, .png(pixelsPerPoint: 2), .pdf]) { $0 }
+    let svg = String(decoding: outputs[0].data, as: UTF8.self)
+    guard outputs.map(\.mediaType) == ["image/svg+xml", "image/png", "application/pdf"],
+          svg.contains("<svg"), svg.contains("<path"), !svg.contains("<text"),
+          outputs[1].data.starts(with: [137, 80, 78, 71, 13, 10, 26, 10]),
+          outputs[2].data.starts(with: Array("%PDF".utf8)),
+          outputs[0].width == outputs[1].width, outputs[0].height == outputs[2].height,
+          outputs[0].fonts == outputs[1].fonts, outputs[0].fonts == outputs[2].fonts else {
+        fatalError("Consumer physical outputs differ")
+    }
 }
 #endif
-print("Caller macro, Core and available SVG consumer passed")
+print("Caller macro, MathML and physical-output consumer passed")

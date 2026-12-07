@@ -1,5 +1,7 @@
 # CT-D10 — RC1 platform scope
 
+> Linux SVG, PNG and PDF are now available through the shared display list; see [SM06.2](../SM06.2/README.md). Earlier platform observations below remain historical.
+
 The official RC1 development and acceptance targets are macOS, iOS/iPadOS and Linux. Each target still requires its own applicable implementation, integration and functional verification; inclusion in the target list is not a claim that the current package is complete or qualified on that platform.
 
 WebAssembly/WASI is deferred beyond the current RC1 development and acceptance scope. It is not a required build, test or release gate, and the engine does not currently claim WASI support. Existing portable interfaces, conditional dependencies and historical observations remain intact. The preceding WASI build successes, runtime failures, runtime identities and private traces are historical evidence, not proof either of fundamental incompatibility or of working compiler support. The earlier diagnostic proposal in the SM07.1 notes is superseded by this decision and is not current work.
