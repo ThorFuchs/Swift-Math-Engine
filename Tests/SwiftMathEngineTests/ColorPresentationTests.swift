@@ -96,11 +96,67 @@ final class ColorPresentationTests: XCTestCase {
         options.macroSet = MathMacroSet([.init(source: #"\def\textcolor#1#2{#2}"#, documentID: "caller.shadow")])
         let shadowed = try engine.compile(#"\textcolor{red}{x}"#, options: options)
         XCTAssertFalse(try engine.presentationMathML(shadowed).markup.contains("mathcolor="))
-        for source in [#"\colorbox{yellow}{hello}"#, #"\fcolorbox{red}{yellow}{hello}"#] {
-            XCTAssertThrowsError(try engine.compile(source)) { error in
-                XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true, source)
+
+    }
+
+    func testColorBoxMathMLAndPhysicalOutput() throws {
+        let engine = MathEngine()
+        for (source, background, border) in [(#"\colorbox{yellow}{A $x$}"#, "#ffff00", nil as String?),
+                                               (#"\fcolorbox{red}{#00ff00}{test}"#, "#00ff00", "#ff0000" as String?),
+                                               (#"\colorbox{yellow}a+x"#, "#ffff00", nil as String?)] {
+            let compiled = try engine.compile(source)
+            let markup = try engine.presentationMathML(compiled).markup
+            XCTAssertTrue(markup.contains("mathbackground=\"" + background + "\""), source)
+            if let border { XCTAssertTrue(markup.contains("solid " + border), source) }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(compiled, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                let svg = String(decoding: outputs[0].data, as: UTF8.self)
+                XCTAssertTrue(svg.contains("<rect"), source)
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                XCTAssertLessThan(try XCTUnwrap(svg.range(of: "<rect")?.lowerBound), try XCTUnwrap(svg.range(of: "data-glyph=")?.lowerBound), source)
             }
         }
+    }
+
+    func testColorBoxFailuresAndRecovery() throws {
+        let engine = MathEngine()
+        for source in [#"\colorbox{#12}{x}"#, #"\fcolorbox{red}{bad!}{x}"#,
+                       #"\fcolorbox{bad!}{yellow}{x}"#, #"\colorbox{yellow}"#] {
+            XCTAssertThrowsError(try engine.compile(source), source)
+        }
+        XCTAssertNoThrow(try engine.compile(#"\colorbox{yellow}{}+x"#))
+        let compiled = try engine.compile(#"\colorbox{yellow}a+x"#)
+        let markup = try engine.presentationMathML(compiled).markup
+        XCTAssertTrue(markup.contains("mathbackground=\"#ffff00\""))
+        XCTAssertTrue(markup.contains(">+</mo>"))
+    }
+
+    func testNestedColorBoxesAndReferencePadding() throws {
+        let engine = MathEngine()
+        let plain = try engine.compile(#"\text{abc}"#)
+        let boxed = try engine.compile(#"\colorbox{yellow}{abc}"#)
+        let framed = try engine.compile(#"\fcolorbox{red}{yellow}{abc}"#)
+        let nested = try engine.compile(#"\textcolor{blue}{\colorbox{yellow}{A \fcolorbox{red}{#00ff0080}{B} C}}"#)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile; options.pointSize = 20
+            let a = try engine.withLayout(plain, options: options, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(boxed, options: options, outputs: [.svg]) { $0[0] }
+            let c = try engine.withLayout(framed, options: options, outputs: [.svg]) { $0[0] }
+            XCTAssertEqual(b.width - a.width, 12, accuracy: 0.001)
+            XCTAssertEqual(c.width, b.width, accuracy: 0.001)
+            XCTAssertEqual(c.height - b.height, 1.6, accuracy: 0.001)
+            let svg = try engine.svg(nested, options: options)
+            XCTAssertTrue(svg.contains("fill=\"rgb(100.0%,100.0%,0%)\""))
+            XCTAssertTrue(svg.contains("fill-opacity=\"0.5019607843137255\""))
+            XCTAssertTrue(svg.contains("fill=\"rgb(0%,0%,100.0%)\""))
+        }
+        var options = MathCompileOptions()
+        options.macroSet = MathMacroSet([.init(source: #"\def\Box#1{\fcolorbox{red}{yellow}{#1}}"#, documentID: "caller.box")])
+        let source = #"\Box{hello}"#
+        let result = try engine.presentationMathML(engine.compile(source, options: options)).markup
+        XCTAssertTrue(result.contains("caller.box")); XCTAssertTrue(result.contains(source))
+        XCTAssertThrowsError(try engine.mathMLCore(engine.compile(source, options: options)))
     }
 
 }

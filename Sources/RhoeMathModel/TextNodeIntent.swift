@@ -8,6 +8,9 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     /// Token identities and real contributors for a macro-cursor text owner.
     case macroScope(command: TextStyleCommand, commandID: UInt32, openingID: UInt32, closingID: UInt32,
                     contributors: [SourceSpan], effectiveStyle: TextStyleIntent)
+    /// The text-mode body of an actual color-box command.
+    case macroBoxScope(command: String, commandID: UInt32, openingID: UInt32, closingID: UInt32,
+                       contributors: [SourceSpan], effectiveStyle: TextStyleIntent)
     /// A text leaf retains its original source separately from logical content.
     case leaf(kind: LeafKind, authoredSpan: SourceSpan, logicalText: String)
     /// A generated token has real contributors, never a fabricated authored span.
@@ -52,6 +55,7 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     public var scopeContent: (command: TextStyleCommand, effectiveStyle: TextStyleIntent)? {
         switch self {
         case .scope(let command, _, _, let style), .macroScope(let command, _, _, _, _, let style): (command, style)
+        case .macroBoxScope(_, _, _, _, _, let style): (.text, style)
         default: nil
         }
     }

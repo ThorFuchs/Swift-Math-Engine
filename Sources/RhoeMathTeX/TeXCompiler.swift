@@ -841,10 +841,17 @@ final class CompatibilityParser {
                 case (_, .row(let children)):
                     if let presentation = owner.presentationIntent {
                         guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-                              ["\\color", "\\textcolor"].contains(token.spelling), presentation.command == token.spelling,
+                              ["\\color", "\\textcolor", "\\colorbox", "\\fcolorbox"].contains(token.spelling), presentation.command == token.spelling,
                               presentation.commandTokenID == commandID, children.count == 1,
                               Int(children[0].rawValue) < builder.nodes.count, colorNodes.insert(node).inserted else {
                             throw ContractError.invalid("Color scope differs from its consumed command or body")
+                        }
+                        let border = try presentation.borderArgumentTokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                        var borderSpellings = border.map(\.spelling)
+                        if borderSpellings.first == "{" && borderSpellings.last == "}" { borderSpellings.removeFirst(); borderSpellings.removeLast() }
+                        guard (presentation.borderSpecification == nil && border.isEmpty) ||
+                              (borderSpellings.joined() == presentation.borderSpecification && presentation.borderSpecification.flatMap(DisplayColor.parse) == presentation.borderColor) else {
+                            throw ContractError.invalid("Color-box border differs from consumed tokens")
                         }
                         let actual = try presentation.argumentTokenIDs.map { try input.inspectConsumedToken(id: $0) }
                         var spellings = actual.map(\.spelling)
@@ -856,7 +863,7 @@ final class CompatibilityParser {
                         let suffix = braces.dropFirst().flatMap { macroPilotSpans($0.location) }
                         guard spellings.joined() == presentation.specification,
                               DisplayColor.parse(presentation.specification) == presentation.color,
-                              owner.origin.spans == macroPilotSpans(token.location) + spans + prefix + builder.nodes[Int(children[0].rawValue)].origin.spans + suffix else {
+                              owner.origin.spans == macroPilotSpans(token.location) + border.flatMap { macroPilotSpans($0.location) } + spans + prefix + builder.nodes[Int(children[0].rawValue)].origin.spans + suffix else {
                             throw ContractError.invalid("Color specification differs from consumed tokens")
                         }
                         break
@@ -953,14 +960,16 @@ final class CompatibilityParser {
                 guard macroAuthoredTextPilotEnabled, scope == scopes.last, textScopeCount < macroTextScopeBindings.count,
                       macroTextScopeBindings[textScopeCount].node == node, macroTextScopeBindings[textScopeCount].commandID == commandID,
                       macroTextScopeBindings[textScopeCount].openingID == openingID, macroTextScopeBindings[textScopeCount].closingID == closingID,
-                      Int(node.rawValue) < builder.nodes.count,
-                      try input.inspectConsumedToken(id: openingID).spelling == "{",
-                      try input.inspectConsumedToken(id: closingID).spelling == "}" else {
+                      Int(node.rawValue) < builder.nodes.count else {
                     throw ContractError.invalid("Macro text scope differs from its actual command or delimiters")
                 }
                 let command = try input.inspectConsumedToken(id: commandID)
                 let opening = try input.inspectConsumedToken(id: openingID)
                 let closing = try input.inspectConsumedToken(id: closingID)
+                guard (opening.spelling == "{" && closing.spelling == "}") ||
+                      (openingID == closingID && ["\\colorbox", "\\fcolorbox"].contains(command.spelling)) else {
+                    throw ContractError.invalid("Macro text scope lacks its actual argument")
+                }
                 let owner = builder.nodes[Int(node.rawValue)]
                 switch owner.textIntent {
                 case .scope:
@@ -970,6 +979,12 @@ final class CompatibilityParser {
                           style.rawValue == command.spelling, c == commandID, o == openingID, z == closingID,
                           contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + macroPilotSpans(closing.location),
                           owner.origin.spans == contributors else { throw ContractError.invalid("Macro text owner lost its token provenance") }
+                case .macroBoxScope(let name, let c, let o, let z, let contributors, _):
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          ["\\colorbox", "\\fcolorbox"].contains(name), name == command.spelling,
+                          c == commandID, o == openingID, z == closingID,
+                          contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + (openingID == closingID ? [] : macroPilotSpans(closing.location)),
+                          owner.origin.spans == contributors else { throw ContractError.invalid("Color-box text scope lost its source") }
                 case .macroTextGroup(let o, let z, let contributors):
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                           commandID == openingID, o == openingID, z == closingID,
@@ -1302,6 +1317,25 @@ final class CompatibilityParser {
                                           closingID: origin.braceTokenIDs[1], contributors: contributors, effectiveStyle: style))
         try input.bindTextScope(node: node, commandID: command.id, openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1], allowAccent: true)
         macroTextScopeBindings.append(.init(node: node, commandID: command.id, openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1]))
+        return node
+    }
+
+    func appendMacroBoxTextScope(command: TextMacroParserCursor.Token, origin: TextMacroParserCursor.ArgumentOrigin,
+                                 children: [NodeID], input: TextMacroParserCursor, style: TextStyleIntent) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+              ["\\colorbox", "\\fcolorbox"].contains(command.spelling),
+              origin.braceTokenIDs.count == 2 || origin.singleTokenID != nil else {
+            throw ContractError.invalid("Color box requires an actual text argument")
+        }
+        let argumentIDs = origin.braceTokenIDs.count == 2 ? origin.braceTokenIDs : [origin.singleTokenID!, origin.singleTokenID!]
+        let locations = origin.braceTokenIDs.count == 2 ? origin.outerBraces : origin.singleLocation.map { [$0] } ?? []
+        let spans = macroPilotSpans(command.location) + locations.flatMap(macroPilotSpans)
+        try input.chargeRetainedSpans(spans.count + children.count)
+        let node = try builder.append(.row(children), origin: .init(spans: spans, recipeID: "macro-color-box-text"), mathStyle: .text,
+            textIntent: .macroBoxScope(command: command.spelling, commandID: command.id, openingID: argumentIDs[0],
+                                       closingID: argumentIDs[1], contributors: spans, effectiveStyle: style))
+        try input.bindTextScope(node: node, commandID: command.id, openingID: argumentIDs[0], closingID: argumentIDs[1], allowBox: true)
+        macroTextScopeBindings.append(.init(node: node, commandID: command.id, openingID: argumentIDs[0], closingID: argumentIDs[1]))
         return node
     }
 

@@ -270,4 +270,30 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testColorBoxesRemainVisibleInBothAppearances() throws {
+        try MainActor.assumeIsolated {
+            let expression = try MathEngine().compile(#"\colorbox{yellow}{A}+\fcolorbox{red}{#00ff00}{B}"#)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                for scheme in [ColorScheme.light, .dark] {
+                    let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, scheme))
+                    renderer.scale = 2
+                    let image = try XCTUnwrap(renderer.cgImage), width = image.width, height = image.height
+                    var pixels = [UInt8](repeating: 0, count: width * height * 4)
+                    let context = try XCTUnwrap(CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8,
+                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                    var yellow = 0, green = 0, red = 0
+                    for i in stride(from: 0, to: pixels.count, by: 4) where pixels[i + 3] > 180 {
+                        let r = pixels[i], g = pixels[i + 1], b = pixels[i + 2]
+                        if r > 180 && g > 180 && b < 80 { yellow += 1 }
+                        if r < 80 && g > 180 && b < 80 { green += 1 }
+                        if r > 180 && g < 80 && b < 80 { red += 1 }
+                    }
+                    XCTAssertGreaterThan(yellow, 0); XCTAssertGreaterThan(green, 0); XCTAssertGreaterThan(red, 0)
+                }
+            }
+        }
+    }
+
 }

@@ -496,7 +496,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         func transparent(_ node: NotationNode) -> Bool {
             guard fontContext, node.atomClassOverride == nil, node.operatorIntent == nil,
                   node.fenceIntent == nil, node.glueIntent == nil, node.spaceIntent == nil,
-                  node.decorationIntent == nil, node.generalizedFractionIntent == nil,
+                  node.decorationIntent == nil, node.generalizedFractionIntent == nil, node.presentationIntent?.isBox != true,
                   !(authenticatedText && node.textIntent != nil) else { return false }
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
@@ -839,6 +839,14 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let box = node.presentationIntent, box.isBox {
+                            guard target == .presentationW23, children.count == 1 else { throw CoreFailure.unsupported("Color box is outside this MathML policy") }
+                            tag = "mpadded"
+                            attributes += " mathbackground=\"" + box.color.cssHex + "\" width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
+                            if let border = box.borderColor { attributes += " style=\"border: 0.04em solid " + border.cssHex + "\"" }
+                            content = [.node(children[0], style)]
+                            break
+                        }
                         if let accent = node.textIntent?.groupedAccent {
                             let command = accent.command
                             guard target == .presentationW23, macroSharedV15,

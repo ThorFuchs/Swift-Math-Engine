@@ -12,10 +12,14 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     private var awaitingChild = false
     private var accentGroup = false
     private var plainGroup = false
+    private var boxScope = false
     private var colors: [(command: TextMacroParserCursor.Token, argument: MacroFractionArgument, color: DisplayColor, start: Int)] = []
     private var pendingMath: (opening: TextMacroParserCursor.Token, closing: String, delimiter: TextNodeIntent.Delimiter, outerAlphabet: MathAlphabet?)?
     init(command: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent = .init()) {
         self.command = command; self.depth = depth; self.outerStyle = outerStyle
+    }
+    init(box: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent) {
+        self.command = box; self.depth = depth; self.outerStyle = outerStyle; self.boxScope = true
     }
     init(accent: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent,
          origin: TextMacroParserCursor.ArgumentOrigin, children: [NodeID] = []) {
@@ -39,15 +43,17 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                 guard case .authored = command.location else { throw ContractError.invalid("Generated text command is outside the authored pilot") }
             }
             let origin = try input.openScannedArgument()
-            guard origin.braceTokenIDs.count == 2, origin.outerBraces.count == 2 else {
-                throw ContractError.invalid("Text pilot requires actual authored braces")
+            guard (origin.braceTokenIDs.count == 2 && origin.outerBraces.count == 2) || (boxScope && origin.singleTokenID != nil) else {
+                throw ContractError.invalid("Text pilot requires an actual argument")
             }
             if p.compilerRevision != MacroCompilationContract.sharedV6CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV7CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV8CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV9CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV10CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV11CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV12CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV13CompilerProducer && (p.compilerRevision != MacroCompilationContract.sharedV14CompilerProducer && p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard case .authored = origin.outerBraces[0], case .authored = origin.outerBraces[1] else {
                     throw ContractError.invalid("Text pilot requires actual authored braces")
                 }
             }
-            try input.enterScope(openingTokenID: origin.braceTokenIDs[0]); argument = origin
+            if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
+            else { try input.enterScope() }
+            argument = origin
         }
         if awaitingChild {
             children.append(try m.takeNode()); awaitingChild = false
@@ -76,6 +82,12 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             let token: TextMacroParserCursor.Token
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, ["\\colorbox", "\\fcolorbox"].contains(expanded.spelling) {
+                    guard let actual = try input.consume() else { throw ContractError.invalid("Missing text color box") }
+                    awaitingChild = true
+                    try m.descend(self, TeXMacroColorBoxFrame(command: actual, depth: depth + 1, outerStyle: effectiveStyle, textMode: true))
+                    return
+                }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, expanded.spelling == "\\textcolor" {
                     guard let actual = try input.consume() else { throw ContractError.invalid("Missing text color command") }
                     awaitingChild = true
@@ -200,8 +212,12 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             try input.bindStructure(node: node, commandID: entry.command.id)
             children.replaceSubrange(entry.start..., with: [node])
         }
-        try input.closeArgument(); try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
-        if plainGroup {
+        try input.closeArgument()
+        if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
+        else { try input.leaveScope() }
+        if boxScope {
+            m.finishNode(try p.appendMacroBoxTextScope(command: command, origin: origin, children: children, input: input, style: outerStyle))
+        } else if plainGroup {
             m.finishNode(try p.appendMacroPilotTextGroup(origin: origin, children: children, input: input))
         } else if accentGroup {
             m.finishNode(try p.appendMacroPilotTextAccentScope(command: command, origin: origin, children: children, input: input, style: outerStyle))

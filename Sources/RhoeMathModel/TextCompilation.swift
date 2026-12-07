@@ -137,6 +137,13 @@ public enum TextCompilationContract {
                     }
                     for span in contributors { try validateContributor(span) }
                     childStyle = effective
+                case .macroBoxScope(let command, _, _, _, let contributors, let effective):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          ["\\colorbox", "\\fcolorbox"].contains(command), case .row = node.kind,
+                          !contributors.isEmpty, contributors.count <= budgets.tokens, node.origin.spans == contributors,
+                          effective == (inherited ?? TextStyleIntent()) else { throw ContractError.invalid("Invalid color-box text scope") }
+                    for span in contributors { try validateContributor(span) }
+                    childStyle = effective; childAlphabet = nil
                 case .leaf(let kind, let authoredSpan, let logical):
                     guard inherited != nil, case .atom(let text, .text, .ordinary, .normal) = node.kind,
                           text.utf8.elementsEqual(logical.utf8) else {

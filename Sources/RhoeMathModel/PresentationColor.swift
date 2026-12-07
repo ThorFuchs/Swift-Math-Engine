@@ -4,13 +4,19 @@ import Foundation
 public struct PresentationIntent: Codable, Hashable, Sendable {
     public let command: String
     public let specification: String
+    public let borderSpecification: String?
+    public let borderColor: DisplayColor?
+    public let borderArgumentTokenIDs: [UInt32]
+    public var isBox: Bool { command == "\\colorbox" || command == "\\fcolorbox" }
     public let color: DisplayColor
     public let commandTokenID: UInt32
     public let argumentTokenIDs: [UInt32]
     public let bodyBraceTokenIDs: [UInt32]
     public init(command: String, specification: String, color: DisplayColor,
-                commandTokenID: UInt32, argumentTokenIDs: [UInt32], bodyBraceTokenIDs: [UInt32] = []) {
+                commandTokenID: UInt32, argumentTokenIDs: [UInt32], bodyBraceTokenIDs: [UInt32] = [],
+                borderSpecification: String? = nil, borderColor: DisplayColor? = nil, borderArgumentTokenIDs: [UInt32] = []) {
         self.command = command; self.specification = specification; self.color = color
+        self.borderSpecification = borderSpecification; self.borderColor = borderColor; self.borderArgumentTokenIDs = borderArgumentTokenIDs
         self.commandTokenID = commandTokenID; self.argumentTokenIDs = argumentTokenIDs; self.bodyBraceTokenIDs = bodyBraceTokenIDs
     }
 }
@@ -206,7 +212,7 @@ package enum PresentationPaint {
         let nodes = Dictionary(uniqueKeysWithValues: notation.draft.nodes.map { ($0.id, $0) })
         var pending: [(NodeID, DisplayColor?)] = [(notation.draft.root, nil)], result: [NodeID: DisplayColor] = [:]
         while let (id, inherited) = pending.popLast(), let node = nodes[id] {
-            let color = node.presentationIntent?.color ?? inherited
+            let color = node.presentationIntent.flatMap { $0.isBox ? nil : $0.color } ?? inherited
             if let color { result[id] = color }
             for child in node.kind.children { pending.append((child, color)) }
         }
@@ -216,14 +222,21 @@ package enum PresentationPaint {
         let colors = resolved(notation)
         guard !colors.isEmpty else { return (original, Array(original.indices)) }
         var operations: [DisplayOperation] = [], indices: [Int] = []
+        var explicit = false, stack: [Bool] = []
         for op in original {
+            switch op {
+            case .pushState: stack.append(explicit)
+            case .popState: explicit = stack.popLast() ?? false
+            case .setFillColor: explicit = true
+            default: break
+            }
             let id: NodeID?
             switch op {
             case .glyphs(let run): id = run.node
             case .fillRule(_, let node), .fillPath(_, let node): id = node
             default: id = nil
             }
-            if let id, let color = colors[id] {
+            if !explicit, let id, let color = colors[id] {
                 guard operations.count <= notation.budgets.drawOperations - 4 else { throw ContractError.limitExceeded("paint operations") }
                 operations.append(.pushState); operations.append(.setFillColor(color))
                 indices.append(operations.count); operations.append(op); operations.append(.popState)

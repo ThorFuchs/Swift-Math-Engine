@@ -188,6 +188,14 @@ private struct OpenTypeAccentScriptBase {
     let anchor: OpenTypeAnchor?
     let operatorItalicCorrection: Double?
 }
+private struct OpenTypePaintedRect {
+    let x, y, width, height: Double
+    let node: NodeID
+    let color: DisplayColor
+}
+private enum OpenTypeDrawIndex {
+    case glyph(Int), rule(Int), polygon(Int), featurePath(Int), paintedRect(Int)
+}
 private struct OpenTypeBox {
     var width = 0.0
     var ink: Ink?
@@ -195,6 +203,13 @@ private struct OpenTypeBox {
     var rules: [OpenTypeRulePlacement] = []
     var polygons: [OpenTypePolygonPlacement] = []
     var featurePaths: [(drawing: FeaturePathDrawing, node: NodeID)] = []
+    var paintedRects: [OpenTypePaintedRect] = []
+    var drawingOrder: [OpenTypeDrawIndex] = []
+    mutating func addGlyph(_ value: OpenTypePlacement) { glyphs.append(value); drawingOrder.append(.glyph(glyphs.count - 1)) }
+    mutating func addRule(_ value: OpenTypeRulePlacement) { rules.append(value); drawingOrder.append(.rule(rules.count - 1)) }
+    mutating func addPolygon(_ value: OpenTypePolygonPlacement) { polygons.append(value); drawingOrder.append(.polygon(polygons.count - 1)) }
+    mutating func addFeaturePath(_ value: (drawing: FeaturePathDrawing, node: NodeID)) { featurePaths.append(value); drawingOrder.append(.featurePath(featurePaths.count - 1)) }
+    mutating func addPaintedRect(_ value: OpenTypePaintedRect) { paintedRects.append(value); drawingOrder.append(.paintedRect(paintedRects.count - 1)) }
     var selections: [OpenTypeDelimiterSelection] = []
     var constructionSelections: [OpenTypeConstructionSelection] = []
     var fixedSelections: [OpenTypeFixedDelimiterSelection] = []
@@ -363,38 +378,48 @@ private struct OpenTypeWorker {
         }
         try charge(box.glyphs.count + box.rules.count)
         var operations: [DisplayOperation] = []
-        for item in box.glyphs {
-            guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
-            let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
-            if !item.clusterNodes.isEmpty {
-                outputClusters.append(.init(operationIndex: operations.count, nodes: item.clusterNodes, spans: item.clusterSpans))
+        let order: [OpenTypeDrawIndex]
+        if box.paintedRects.isEmpty {
+            order = box.glyphs.indices.map(OpenTypeDrawIndex.glyph) + box.rules.indices.map(OpenTypeDrawIndex.rule)
+                + box.polygons.indices.map(OpenTypeDrawIndex.polygon) + box.featurePaths.indices.map(OpenTypeDrawIndex.featurePath)
+        } else {
+            guard box.drawingOrder.count == box.glyphs.count + box.rules.count + box.polygons.count + box.featurePaths.count + box.paintedRects.count else {
+                throw ContractError.invalid("Incomplete ordered color-box drawing")
             }
-            operations.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
+            order = box.drawingOrder
         }
-        for rule in box.rules {
-            guard [rule.x,rule.y,rule.width,rule.height].allSatisfy(\.isFinite), rule.width > 0, rule.height > 0 else {
-                throw ContractError.limitExceeded("Unrepresentable OpenType rule placement")
+        for entry in order {
+            switch entry {
+            case .glyph(let index):
+                let item = box.glyphs[index]
+                guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
+                let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
+                if !item.clusterNodes.isEmpty { outputClusters.append(.init(operationIndex: operations.count, nodes: item.clusterNodes, spans: item.clusterSpans)) }
+                operations.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
+            case .rule(let index):
+                let rule = box.rules[index]
+                guard [rule.x,rule.y,rule.width,rule.height].allSatisfy(\.isFinite), rule.width > 0, rule.height > 0 else { throw ContractError.limitExceeded("Unrepresentable OpenType rule placement") }
+                operations.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)), width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
+            case .polygon(let index):
+                let polygon = box.polygons[index]
+                guard !polygon.vertices.isEmpty, polygon.vertices.count <= 12 else { throw ContractError.limitExceeded("W25 native polygon vertex bound") }
+                try charge(polygon.vertices.count+1)
+                let points = try polygon.vertices.map { try MathPoint(x:DrawingPoints($0.x.value+polygon.x),y:DrawingPoints($0.y.value+polygon.y)) }
+                let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
+                operations.append(.fillPath(elements,node:polygon.node))
+            case .featurePath(let index):
+                let item = box.featurePaths[index], clip = item.drawing.clip
+                try charge(item.drawing.elementCount + 4)
+                operations.append(.pushState)
+                operations.append(.clip(try .init(origin:.init(x:DrawingPoints(clip.minX),y:DrawingPoints(clip.minY)), width:DrawingPoints(clip.maxX-clip.minX),height:DrawingPoints(clip.maxY-clip.minY))))
+                operations.append(.fillPath(try item.drawing.elements(),node:item.node)); operations.append(.popState)
+            case .paintedRect(let index):
+                let rect = box.paintedRects[index]
+                try charge(4)
+                operations.append(.pushState); operations.append(.setFillColor(rect.color))
+                operations.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rect.x),y:DrawingPoints(rect.y)), width:DrawingPoints(rect.width),height:DrawingPoints(rect.height)),node:rect.node))
+                operations.append(.popState)
             }
-            operations.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)),
-                width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
-        }
-        for polygon in box.polygons {
-            guard !polygon.vertices.isEmpty, polygon.vertices.count <= 12 else {
-                throw ContractError.limitExceeded("W25 native polygon vertex bound")
-            }
-            try charge(polygon.vertices.count+1)
-            let points = try polygon.vertices.map { try MathPoint(x:DrawingPoints($0.x.value+polygon.x),y:DrawingPoints($0.y.value+polygon.y)) }
-            let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
-            operations.append(.fillPath(elements,node:polygon.node))
-        }
-        for item in box.featurePaths {
-            let clip = item.drawing.clip
-            try charge(item.drawing.elementCount + 4)
-            operations.append(.pushState)
-            operations.append(.clip(try .init(origin:.init(x:DrawingPoints(clip.minX),y:DrawingPoints(clip.minY)),
-                width:DrawingPoints(clip.maxX-clip.minX),height:DrawingPoints(clip.maxY-clip.minY))))
-            operations.append(.fillPath(try item.drawing.elements(),node:item.node))
-            operations.append(.popState)
         }
         let ink = box.ink ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
         if everyday, box.width < 0 {
@@ -446,7 +471,7 @@ private struct OpenTypeWorker {
         work -= n
     }
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
-        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count + child.featurePaths.count)
+        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count + child.featurePaths.count + child.paintedRects.count)
         if common { try charge(child.constructionSelections.count) }
         if structural {
             try charge(child.fixedSelections.count)
@@ -462,10 +487,21 @@ private struct OpenTypeWorker {
             }
             for selection in child.physicalSelections { box.physicalSelections.append(try selection.translated(x:x,y:y)) }
         }
-        for p in child.glyphs { box.glyphs.append(.init(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)) }
-        for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node)) }
-        for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node)) }
-        for p in child.featurePaths { box.featurePaths.append((p.drawing.translated(x,y),p.node)) }
+        let g = box.glyphs.count, r = box.rules.count, p = box.polygons.count, f = box.featurePaths.count, c = box.paintedRects.count
+        for item in child.glyphs { box.glyphs.append(.init(glyph:item.glyph,size:item.size,x:item.x+x,y:item.y+y,node:item.node,font:item.font,clusterNodes:item.clusterNodes,clusterSpans:item.clusterSpans)) }
+        for item in child.rules { box.rules.append(.init(x:item.x+x,y:item.y+y,width:item.width,height:item.height,node:item.node)) }
+        for item in child.polygons { box.polygons.append(.init(vertices:item.vertices,x:item.x+x,y:item.y+y,node:item.node)) }
+        for item in child.featurePaths { box.featurePaths.append((item.drawing.translated(x,y),item.node)) }
+        for item in child.paintedRects { box.paintedRects.append(.init(x:item.x+x,y:item.y+y,width:item.width,height:item.height,node:item.node,color:item.color)) }
+        for entry in child.drawingOrder {
+            switch entry {
+            case .glyph(let i): box.drawingOrder.append(.glyph(g + i))
+            case .rule(let i): box.drawingOrder.append(.rule(r + i))
+            case .polygon(let i): box.drawingOrder.append(.polygon(p + i))
+            case .featurePath(let i): box.drawingOrder.append(.featurePath(f + i))
+            case .paintedRect(let i): box.drawingOrder.append(.paintedRect(c + i))
+            }
+        }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
         for selection in child.fixedSelections { box.fixedSelections.append(try selection.translated(x:x,y:y)) }
@@ -519,7 +555,7 @@ private struct OpenTypeWorker {
             for g in run.glyphs {
                 guard let owner = g.nodes.first, !g.spans.isEmpty else { throw ContractError.invalid("Unbound mixed cluster") }
                 try charge(1)
-                box.glyphs.append(.init(glyph:g.glyph,size:size.value,x:g.x*scale,y:g.y*scale,node:owner,font:g.font ?? run.face,
+                box.addGlyph(.init(glyph:g.glyph,size:size.value,x:g.x*scale,y:g.y*scale,node:owner,font:g.font ?? run.face,
                     clusterNodes:captureClusters ? g.nodes : [],clusterSpans:captureClusters ? g.spans : []))
                 if g.inkWidth > 0 && g.inkHeight > 0 {
                     let ink = Ink(minX:(g.x+g.inkX)*scale,minY:(g.y+g.inkY)*scale,maxX:(g.x+g.inkX+g.inkWidth)*scale,maxY:(g.y+g.inkY+g.inkHeight)*scale)
@@ -697,7 +733,26 @@ private struct OpenTypeWorker {
             }
             result = box
         case .row:
-            if let arrow = node.stretchArrowIntent {
+            if let presentation = node.presentationIntent, presentation.isBox {
+                guard children.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
+                let body = children[0], em = size.value, pad = 0.3 * em
+                let border = presentation.borderColor == nil ? 0 : 0.04 * em
+                let vertical = pad + border, width = body.width + 2 * pad
+                let bottom = body.bottom - vertical, height = body.top - body.bottom + 2 * vertical
+                guard width > 0, height > 0 else { throw ContractError.invalid("Invalid color-box geometry") }
+                var box = OpenTypeBox(); box.width = width; box.logicalTop = body.top + vertical; box.logicalBottom = bottom
+                box.addPaintedRect(.init(x: 0, y: bottom, width: width, height: height, node: node.id, color: presentation.color))
+                if presentation.color.alpha > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                if let stroke = presentation.borderColor, border > 0 {
+                    box.addPaintedRect(.init(x: 0, y: bottom, width: width, height: border, node: node.id, color: stroke))
+                    box.addPaintedRect(.init(x: 0, y: bottom + height - border, width: width, height: border, node: node.id, color: stroke))
+                    box.addPaintedRect(.init(x: 0, y: bottom + border, width: border, height: height - 2 * border, node: node.id, color: stroke))
+                    box.addPaintedRect(.init(x: width - border, y: bottom + border, width: border, height: height - 2 * border, node: node.id, color: stroke))
+                    if stroke.alpha > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                }
+                try append(body, to: &box, x: pad)
+                box.atomClass = .ordinary; box.fragments = nil; result = box
+            } else if let arrow = node.stretchArrowIntent {
                 result = try labelledArrow(node, arrow: arrow, upper: children[0],
                                            lower: arrow.hasLower ? children[1] : nil, size: size)
             } else if let fence = node.fenceIntent {
@@ -714,7 +769,7 @@ private struct OpenTypeWorker {
                     for g in run.glyphs {
                         guard let owner = g.nodes.first, !g.spans.isEmpty else { throw ContractError.invalid("Unbound grouped accent glyph") }
                         try charge(1)
-                        mark.glyphs.append(.init(glyph: g.glyph, size: size.value, x: g.x * scale, y: g.y * scale,
+                        mark.addGlyph(.init(glyph: g.glyph, size: size.value, x: g.x * scale, y: g.y * scale,
                             node: owner, font: g.font ?? run.face, clusterNodes: captureClusters ? g.nodes : [],
                             clusterSpans: captureClusters ? g.spans : []))
                         if g.inkWidth > 0 && g.inkHeight > 0 {
@@ -820,7 +875,7 @@ private struct OpenTypeWorker {
                 box.ink = box.ink.map { $0.union(ink) } ?? ink
             }
             if !(textLeaf && scalar == 0xa0 && glyph.inkWidth.value == 0 && glyph.inkHeight.value == 0) {
-                box.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
+                box.addGlyph(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
             }
             box.width += try p(glyph.advance)
             if atom.scalars.count == 1 { box.anchor = .init(glyph:glyph.glyph,size:size.value) }
@@ -1001,7 +1056,7 @@ private struct OpenTypeWorker {
             try charge(strokes.count+authoring.horizontalRules.count+authoring.verticalRules.count)
             remainingRules -= strokes.count; remainingTableDecorations -= strokes.count
             for stroke in strokes {
-                result.rules.append(.init(x:stroke.x,y:stroke.y,width:stroke.width,height:stroke.height,node:node.id))
+                result.addRule(.init(x:stroke.x,y:stroke.y,width:stroke.width,height:stroke.height,node:node.id))
                 let ink = Ink(minX:stroke.x,minY:stroke.y,maxX:stroke.x+stroke.width,maxY:stroke.y+stroke.height)
                 result.ink = result.ink.map { $0.union(ink) } ?? ink
             }
@@ -1101,7 +1156,7 @@ private struct OpenTypeWorker {
                     resource:metrics.identity,origin:.init(x:DrawingPoints(x),y:DrawingPoints(baseline))))
             }
             func p(_ value: FontDesignUnits) throws -> Double { try metrics.data.points(value,at:size).value }
-            result.glyphs.append(.init(glyph:g.glyph,size:size.value,x:x,y:baseline,node:node.id))
+            result.addGlyph(.init(glyph:g.glyph,size:size.value,x:x,y:baseline,node:node.id))
             let ink = try Ink(minX:x+p(g.inkX),minY:baseline+p(g.inkY),
                 maxX:x+p(FontDesignUnits(g.inkX.value+g.inkWidth.value)),
                 maxY:baseline+p(FontDesignUnits(g.inkY.value+g.inkHeight.value)))
@@ -1159,7 +1214,7 @@ private struct OpenTypeWorker {
             try charge(1)
             let glyph = physical[index], x = geometry.markX+(try metrics.data.points(part.offset,at:size).value)
             let y = geometry.baseline
-            result.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:x,y:y,node:node.id))
+            result.addGlyph(.init(glyph:glyph.glyph,size:size.value,x:x,y:y,node:node.id))
             let ink = try Ink(minX:x+metrics.data.points(glyph.inkX,at:size).value,
                 minY:y+metrics.data.points(glyph.inkY,at:size).value,
                 maxX:x+metrics.data.points(FontDesignUnits(glyph.inkX.value+glyph.inkWidth.value),at:size).value,
@@ -1185,7 +1240,7 @@ private struct OpenTypeWorker {
         if g.paintsRule {
             guard remainingRules > 0 else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
             remainingRules -= 1
-            result.rules.append(.init(x:0,y:g.ruleBottom,width:g.ruleWidth,height:g.ruleThickness,node:node.id))
+            result.addRule(.init(x:0,y:g.ruleBottom,width:g.ruleWidth,height:g.ruleThickness,node:node.id))
             let ink = Ink(minX:0,minY:g.ruleBottom,maxX:g.ruleWidth,maxY:g.ruleBottom+g.ruleThickness)
             result.ink = result.ink.map { $0.union(ink) } ?? ink
         }
@@ -1210,7 +1265,7 @@ private struct OpenTypeWorker {
             result.accentScriptBase = try .init(owner:node.id,advance:body.width,originX:plan.bodyX,extent:body.extent(),anchor:body.anchor,
                 operatorItalicCorrection:body.operatorItalicCorrection)
         }
-        result.polygons.append(.init(vertices:plan.vertices,x:0,y:0,node:node.id))
+        result.addPolygon(.init(vertices:plan.vertices,x:0,y:0,node:node.id))
         let bottom = plan.vertices.map(\.y.value).min() ?? 0, top = plan.vertices.map(\.y.value).max() ?? 0
         let ink = Ink(minX:0,minY:bottom,maxX:plan.advance,maxY:top)
         result.ink = result.ink.map { $0.union(ink) } ?? ink
@@ -1310,7 +1365,7 @@ private struct OpenTypeWorker {
         if plan.paintsRule {
             guard remainingRules > 0 else { throw ContractError.limitExceeded("O2 aggregate glyph/rule output budget") }
             remainingRules -= 1
-            result.rules.append(.init(x:0,y:plan.ruleBottom,width:plan.advance,height:plan.ruleThickness,node:id))
+            result.addRule(.init(x:0,y:plan.ruleBottom,width:plan.advance,height:plan.ruleThickness,node:id))
             let ruleInk = Ink(minX:0,minY:plan.ruleBottom,maxX:plan.advance,maxY:plan.ruleBottom+plan.ruleThickness)
             result.ink = result.ink.map { $0.union(ruleInk) } ?? ruleInk
         }
@@ -1409,7 +1464,7 @@ private struct OpenTypeWorker {
         var base = OpenTypeBox(); base.width = plan.width; base.atomClass = .relation
         base.logicalBottom = axis-height/2; base.logicalTop = axis+height/2
         for path in plan.paths {
-            base.featurePaths.append((path,node.id))
+            base.addFeaturePath((path,node.id))
             if let ink = try path.conservativeInk() { base.ink = base.ink.map { $0.union(ink) } ?? ink }
         }
         return try limits(base:base,upper:upper,lower:lower,size:size,suppressItalic:true)
@@ -1497,7 +1552,7 @@ private struct OpenTypeWorker {
             let localX = (width-measurement.advance.value)/2
             let baseline = bottom + (try p(part.offset.value-measurement.inkY.value))
             let pointX = x + (try p(localX))
-            box.glyphs.append(.init(glyph:part.glyph,size:size.value,x:pointX,y:baseline,node:node.id))
+            box.addGlyph(.init(glyph:part.glyph,size:size.value,x:pointX,y:baseline,node:node.id))
             if measurement.inkWidth.value > 0, measurement.inkHeight.value > 0 {
                 let ink = try Ink(minX:pointX+p(measurement.inkX.value),minY:baseline+p(measurement.inkY.value),
                     maxX:pointX+p(measurement.inkX.value+measurement.inkWidth.value),
@@ -1536,7 +1591,7 @@ private struct OpenTypeWorker {
         if geometry.paintsRule {
             guard remainingRules > 0 else { throw ContractError.limitExceeded("W23 radical overbar output budget") }
             remainingRules -= 1
-            result.rules.append(.init(x:geometry.bodyX,y:geometry.ruleBottom,width:geometry.ruleWidth,height:geometry.ruleThickness,node:node.id))
+            result.addRule(.init(x:geometry.bodyX,y:geometry.ruleBottom,width:geometry.ruleWidth,height:geometry.ruleThickness,node:node.id))
             let ink = Ink(minX:geometry.bodyX,minY:geometry.ruleBottom,maxX:geometry.bodyX+geometry.ruleWidth,
                 maxY:geometry.ruleBottom+geometry.ruleThickness)
             result.ink = result.ink.map { $0.union(ink) } ?? ink
@@ -1671,7 +1726,7 @@ private struct OpenTypeWorker {
         func p(_ value: FontDesignUnits) throws -> Double { try metrics.data.points(value,at:size).value }
         for item in geometry.placements {
             let g = item.measurement, x = item.x.value, y = item.baseline.value
-            box.glyphs.append(try .init(glyph:g.glyph,size:size.value,x:p(item.x),y:p(item.baseline),node:node.id))
+            box.addGlyph(try .init(glyph:g.glyph,size:size.value,x:p(item.x),y:p(item.baseline),node:node.id))
             if g.inkWidth.value > 0, g.inkHeight.value > 0 {
                 let ink = try Ink(minX:p(FontDesignUnits(x+g.inkX.value)),minY:p(FontDesignUnits(y+g.inkY.value)),
                     maxX:p(FontDesignUnits(x+g.inkX.value+g.inkWidth.value)),
@@ -1841,7 +1896,7 @@ private struct OpenTypeWorker {
             let x = (width-measurement.advance.value)/2
             let baseline = logicalBottom+part.offset.value-measurement.inkY.value
             let pointX = try p(x), pointY = try p(baseline)
-            box.glyphs.append(.init(glyph:part.glyph,size:size.value,x:pointX,y:pointY,node:id))
+            box.addGlyph(.init(glyph:part.glyph,size:size.value,x:pointX,y:pointY,node:id))
             if measurement.inkWidth.value > 0, measurement.inkHeight.value > 0 {
                 let ink = try Ink(minX:p(x+measurement.inkX.value),minY:p(baseline+measurement.inkY.value),
                     maxX:p(x+measurement.inkX.value+measurement.inkWidth.value),

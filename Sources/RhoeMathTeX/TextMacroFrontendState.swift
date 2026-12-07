@@ -433,7 +433,7 @@ final class TextMacroFrontendState {
         let fraction = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst()))
         let admittedFraction = token.spelling.hasPrefix("\\") && fraction != nil
         let admittedFont = FontStyleRegistry.fontCommands.contains { $0.spelling.utf8.elementsEqual(token.spelling.utf8) }
-        guard ["\\frac", "\\sqrt", "\\color", "\\textcolor"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
+        guard ["\\frac", "\\sqrt", "\\color", "\\textcolor", "\\colorbox", "\\fcolorbox"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
             throw ContractError.invalid("Structure command is not an actual selected token")
         }
         try work.charge(.tokens)
@@ -470,10 +470,11 @@ final class TextMacroFrontendState {
         try work.charge(.tokens)
         lifecycle.append(.textLeaf(node: node, tokenID: token.id, scope: scopeIDs.last))
     }
-    func recordTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false, allowAccent: Bool = false, allowGroup: Bool = false) throws {
+    func recordTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false, allowAccent: Bool = false, allowGroup: Bool = false, allowBox: Bool = false) throws {
         guard let spelling = arena[commandID]?.spelling,
-              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil) || (allowAccent && TextAccentCommand(rawValue: spelling) != nil) || (allowGroup && commandID == openingID && spelling == "{"),
-              arena[openingID]?.spelling == "{", arena[closingID]?.spelling == "}" else {
+              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil) || (allowAccent && TextAccentCommand(rawValue: spelling) != nil) || (allowGroup && commandID == openingID && spelling == "{") || (allowBox && ["\\colorbox", "\\fcolorbox"].contains(spelling)),
+              ((arena[openingID]?.spelling == "{" && arena[closingID]?.spelling == "}") ||
+               (allowBox && openingID == closingID && arena[openingID] != nil)) else {
             throw ContractError.invalid("Text scope requires its actual command and argument delimiters")
         }
         try work.charge(.tokens)

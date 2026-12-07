@@ -393,6 +393,7 @@ struct TableLayoutGeometry {
             switch primitive {
             case .glyph(_, _, let size, let x, let y, _): coordinates = [size, x, y]
             case .rule(let x, let y, let w, let h, _): coordinates = [x, y, w, h]
+            case .paintedRule(let x, let y, let w, let h, _, _): coordinates = [x, y, w, h]
             case .radical(_, let em, let width, let x, let top, _): coordinates = [em, width, x, top]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]
             case .featurePath(let path, _): coordinates = [path.scaleX, path.scaleY, path.x, path.top, path.clip.minX, path.clip.minY, path.clip.maxX, path.clip.maxY]

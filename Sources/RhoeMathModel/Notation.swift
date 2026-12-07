@@ -183,10 +183,13 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 throw ContractError.invalid("Text intent requires an authenticated text selection")
             }
             if let intent = node.presentationIntent {
-                guard authenticatedMacro && sharedV15Producer, ["\\color", "\\textcolor"].contains(intent.command),
+                guard authenticatedMacro && sharedV15Producer, ["\\color", "\\textcolor", "\\colorbox", "\\fcolorbox"].contains(intent.command),
                       case .row(let children) = node.kind, children.count == 1,
                       !intent.argumentTokenIDs.isEmpty, intent.argumentTokenIDs.count <= budgets.tokens,
+                      intent.borderArgumentTokenIDs.count <= budgets.tokens,
                       [0, 2].contains(intent.bodyBraceTokenIDs.count),
+                      ((intent.command == "\\fcolorbox" && intent.borderSpecification.flatMap(DisplayColor.parse) == intent.borderColor && intent.borderColor != nil && !intent.borderArgumentTokenIDs.isEmpty)
+                       || (intent.command != "\\fcolorbox" && intent.borderSpecification == nil && intent.borderColor == nil && intent.borderArgumentTokenIDs.isEmpty)),
                       DisplayColor.parse(intent.specification) == intent.color else {
                     throw ContractError.invalid("Presentation scope requires authenticated source and a selected color")
                 }

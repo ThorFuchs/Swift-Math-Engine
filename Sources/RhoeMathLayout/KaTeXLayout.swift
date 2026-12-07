@@ -273,11 +273,12 @@ struct Ink {
 enum Primitive {
     case glyph(KaTeXFace, GlyphID, Double, Double, Double, NodeID)
     case rule(Double, Double, Double, Double, NodeID)
+    case paintedRule(Double, Double, Double, Double, NodeID, DisplayColor)
     case radical(Int, Double, Double, Double, Double, NodeID) // shape, em, width, x, top
     case featurePath(FeaturePathDrawing, NodeID)
     case operatorPath(OperatorPathShape, Double, Double, Double, Double, NodeID) // shape, middle SVG units, em, x, top
 
-    var operationCost: Int { if case .featurePath = self { return 4 }; return 1 }
+    var operationCost: Int { if case .featurePath = self { return 4 }; if case .paintedRule = self { return 4 }; return 1 }
 
     func translated(_ x: Double, _ y: Double) -> Self {
         switch self {
@@ -285,6 +286,7 @@ enum Primitive {
         case .glyph(let face, let glyph, let size, let px, let py, let node):
             .glyph(face, glyph, size, px + x, py + y, node)
         case .rule(let px, let py, let w, let h, let node): .rule(px + x, py + y, w, h, node)
+        case .paintedRule(let px, let py, let w, let h, let node, let color): .paintedRule(px + x, py + y, w, h, node, color)
         case .radical(let shape, let em, let width, let px, let top, let node):
             .radical(shape, em, width, px + x, top + y, node)
         case .operatorPath(let shape, let middle, let em, let px, let top, let node):
@@ -431,6 +433,26 @@ struct Worker {
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):
+                if let presentation = node.presentationIntent, presentation.isBox {
+                    guard ids.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
+                    let body = try child(ids[0])
+                    let pad = 0.3 * em, border = presentation.borderColor == nil ? 0 : 0.04 * em
+                    let vertical = pad + border, width = body.width + 2 * pad
+                    let bottom = -body.depth - vertical, height = body.height + body.depth + 2 * vertical
+                    guard width > 0, height > 0 else { throw ContractError.invalid("Invalid color-box geometry") }
+                    var result = Box(); result.width = width; result.height = body.height + vertical; result.depth = body.depth + vertical
+                    result.primitives.append(.paintedRule(0, bottom, width, height, node.id, presentation.color))
+                    if presentation.color.alpha > 0 { result.ink = .init(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                    if let stroke = presentation.borderColor, border > 0 {
+                        result.primitives += [.paintedRule(0, bottom, width, border, node.id, stroke),
+                            .paintedRule(0, bottom + height - border, width, border, node.id, stroke),
+                            .paintedRule(0, bottom + border, border, height - 2 * border, node.id, stroke),
+                            .paintedRule(width - border, bottom + border, border, height - 2 * border, node.id, stroke)]
+                        if stroke.alpha > 0 { result.ink = .init(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                    }
+                    result.add(body, x: pad, y: 0); result.atom = .ordinary; result.fragments = nil
+                    box = result; break
+                }
                 if let arrow = node.stretchArrowIntent {
                     guard ids.count == (arrow.hasLower ? 2 : 1) else { throw ContractError.invalid("Invalid labelled arrow") }
                     box = try labelledArrow(node, arrow: arrow, upper: child(ids[0]),
@@ -568,6 +590,9 @@ struct Worker {
                     glyphs: [.init(glyph: glyph, position: try point(x, y))], node: node)))
             case .rule(let x, let y, let w, let h, let node):
                 operations.append(.fillRule(try rect(x, y, w, h), node: node))
+            case .paintedRule(let x, let y, let w, let h, let node, let color):
+                operations.append(.pushState); operations.append(.setFillColor(color))
+                operations.append(.fillRule(try rect(x, y, w, h), node: node)); operations.append(.popState)
             case .radical(let shape, let em, let width, let x, let top, let node):
                 operations.append(.fillPath(try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top), node: node))
             case .operatorPath(let shape, let middle, let em, let x, let top, let node):
