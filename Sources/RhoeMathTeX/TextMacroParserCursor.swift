@@ -145,6 +145,13 @@ final class TextMacroParserCursor {
         return try openArgument()
     }
     var hasCachedLookahead: Bool { cached != nil }
+    /// A table may inspect its first already-expanded token before entering its cell scope.
+    /// Preserve the same stream token while dropping only its cached location.
+    func releaseLookaheadForScope() throws {
+        try requireUsable()
+        guard let token = cached, stream.peek() == token.reference else { throw ContractError.invalid("Missing table lookahead") }
+        cached = nil
+    }
     func openOptionalArgument() throws -> ArgumentOrigin {
         try requireUsable()
         do {
@@ -362,6 +369,11 @@ final class TextMacroParserCursor {
     func currentColorForRightDelimiter() throws -> PresentationIntent? {
         try requireUsable()
         do { return try state.currentColorForRightDelimiter() }
+        catch { failed = true; throw error }
+    }
+    func bindTableOptions(node: NodeID, tokenIDs: [UInt32]) throws {
+        try requireUsable()
+        do { try state.recordTableOptions(node: node, tokenIDs: tokenIDs) }
         catch { failed = true; throw error }
     }
     func bindStructure(node: NodeID, commandID: UInt32) throws {

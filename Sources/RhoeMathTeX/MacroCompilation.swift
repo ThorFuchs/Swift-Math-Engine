@@ -128,6 +128,7 @@ extension CompatibilityParser {
             case .matrix(let node, let begin, let end, let beginName, let endName, let separators, let scope): .matrix(node: node, beginID: begin, endID: end, beginNameIDs: beginName, endNameIDs: endName, separatorIDs: separators, scope: scope)
             case .matrixFence(let node, let table, let scope): .matrixFence(node: node, table: table, scope: scope)
             case .arrayPreamble(let node, let tokens, let scope): .arrayPreamble(node: node, tokenIDs: tokens, scope: scope)
+            case .tableOptions(let node, let tokens, let scope): .tableOptions(node: node, tokenIDs: tokens, scope: scope)
             case .scripts(let node, let lower, let upper, let scope): .scripts(node: node, lowerMarkerID: lower, upperMarkerID: upper, scope: scope)
             case .structure(let node, let command, let scope): .structure(node: node, commandID: command, scope: scope)
             case .decoration(let node, let command, let scope): .decoration(node: node, commandID: command, scope: scope)

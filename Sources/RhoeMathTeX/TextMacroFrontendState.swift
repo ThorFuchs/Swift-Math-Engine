@@ -47,6 +47,7 @@ final class TextMacroFrontendState {
             case matrix(node: NodeID, beginID: UInt32, endID: UInt32, beginNameIDs: [UInt32], endNameIDs: [UInt32], separatorIDs: [UInt32], scope: UInt32?)
             case matrixFence(node: NodeID, table: NodeID, scope: UInt32?)
             case arrayPreamble(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
+            case tableOptions(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
             case scripts(node: NodeID, lowerMarkerID: UInt32?, upperMarkerID: UInt32?, scope: UInt32?)
             case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
             case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
@@ -443,6 +444,11 @@ final class TextMacroFrontendState {
         }
         try work.charge(.tokens, amount: tokenIDs.count + 1)
         lifecycle.append(.arrayPreamble(node: node, tokenIDs: tokenIDs, scope: scopeIDs.last))
+    }
+    func recordTableOptions(node: NodeID, tokenIDs: [UInt32]) throws {
+        guard tokenIDs.allSatisfy({ arena[$0] != nil }) else { throw ContractError.invalid("Table options require actual tokens") }
+        try work.charge(.tokens, amount: tokenIDs.count + 1)
+        lifecycle.append(.tableOptions(node: node, tokenIDs: tokenIDs, scope: scopeIDs.last))
     }
     func recordScripts(node: NodeID, lower: UInt32?, upper: UInt32?) throws {
         guard lower != nil || upper != nil else { throw ContractError.invalid("Script node needs an actual marker") }

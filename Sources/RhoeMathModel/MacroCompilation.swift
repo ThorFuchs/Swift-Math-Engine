@@ -199,6 +199,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case matrix(node: NodeID, beginID: UInt32, endID: UInt32, beginNameIDs: [UInt32], endNameIDs: [UInt32], separatorIDs: [UInt32], scope: UInt32?)
         case matrixFence(node: NodeID, table: NodeID, scope: UInt32?)
         case arrayPreamble(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
+        case tableOptions(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
         case scripts(node: NodeID, lowerMarkerID: UInt32?, upperMarkerID: UInt32?, scope: UInt32?)
         case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
         case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
