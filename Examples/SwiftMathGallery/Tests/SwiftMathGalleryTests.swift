@@ -308,6 +308,24 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testRecursiveFractionMetadataAndGroupedAccentOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions()
+            compile.macroSet = MathMacroSet([.init(source:#"\def\D#1{\sqrt{#1}}"#, documentID:"ios.metadata")])
+            let expression = try engine.compile(#"\genfrac{\D{x}}{}{0pt}{}{a}{b}+\text{\textcircled{ab}}"#, options:compile)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("ios.metadata")); XCTAssertFalse(markup.contains("<msqrt"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options:options.layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content:MathView(expression:expression, options:options))
+                renderer.scale = 2; XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testActuarialAngleOnSimulator() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

@@ -17,8 +17,11 @@ public struct MacroFractionSourceProvenance: Codable, Hashable, Sendable {
     public let arguments: [FractionArgumentSource]
     /// Tokens of the non-expression metadata arguments, in role order.
     public let metadataTokenIDs: [[UInt32]]
-    public init(commandTokenID: UInt32, commandOrigin: NotationOrigin, arguments: [FractionArgumentSource], metadataTokenIDs: [[UInt32]] = []) {
+    /// Actual parsed delimiter-tree origins, including macro contributors.
+    public let parsedDelimiterOrigins: [NotationOrigin]?
+    public init(commandTokenID: UInt32, commandOrigin: NotationOrigin, arguments: [FractionArgumentSource], metadataTokenIDs: [[UInt32]] = [], parsedDelimiterOrigins: [NotationOrigin]? = nil) {
         self.commandTokenID = commandTokenID; self.commandOrigin = commandOrigin; self.arguments = arguments; self.metadataTokenIDs = metadataTokenIDs
+        self.parsedDelimiterOrigins = parsedDelimiterOrigins
     }
 }
 public struct FractionSourceProvenance: Codable, Hashable, Sendable {
@@ -64,7 +67,10 @@ extension FeatureContract {
                   macro.metadataTokenIDs.reduce(0, { $0 + $1.count }) <= budgets.tokens else {
                 throw ContractError.invalid("Macro fraction argument roles differ from the command")
             }
-            for origin in [macro.commandOrigin] + macro.arguments.map(\.origin) {
+            guard macro.parsedDelimiterOrigins == nil || (fraction.command == .genfrac && macro.parsedDelimiterOrigins?.count == 2) else {
+                throw ContractError.invalid("Parsed delimiter origins require two generalized-fraction arguments")
+            }
+            for origin in [macro.commandOrigin] + macro.arguments.map(\.origin) + (macro.parsedDelimiterOrigins ?? []) {
                 guard origin.spans.count <= budgets.tokens - spanWork,
                       origin.expansions.count <= budgets.expansionSteps - expansionWork else {
                     throw ContractError.limitExceeded("Macro fraction provenance aggregate work")

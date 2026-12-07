@@ -181,6 +181,7 @@ struct FontRecipeKey: Hashable {
 struct MacroPilotSymbolBinding {
     let node: NodeID
     let tokenID: UInt32
+    let spelling: String
 }
 struct MacroPilotDotsBinding {
     let node: NodeID
@@ -250,6 +251,16 @@ final class CompatibilityParser {
     private var macroTextLeafBindings: [MacroPilotTextLeafBinding] = []
     private var macroTextScopeBindings: [MacroPilotTextScopeBinding] = []
     private var macroFractionMetadata: [NodeID: [UInt32]] = [:]
+    private(set) var macroTransientNodes = Set<NodeID>()
+    private(set) var macroFractionDelimiterRoots: [NodeID: [NodeID]] = [:]
+    func recordTransientMathNodes(from start: Int) throws {
+        guard start >= 0, start <= builder.nodes.count else { throw ContractError.invalid("Invalid transient argument checkpoint") }
+        for node in builder.nodes[start...] { macroTransientNodes.insert(node.id) }
+    }
+    func recordFractionDelimiterRoots(owner: NodeID, roots: [NodeID]) throws {
+        guard roots.count == 2, macroFractionDelimiterRoots.updateValue(roots, forKey: owner) == nil,
+              roots.allSatisfy({ macroTransientNodes.contains($0) }) else { throw ContractError.invalid("Invalid fraction metadata ownership") }
+    }
     var activeMacroCursor: TextMacroParserCursor? { macroPilotStarted ? ownedMacroCursor : nil }
     let tokens: [TeXToken]
     /// Read-only compatibility view for existing parser inspection/tests.
@@ -378,16 +389,63 @@ final class CompatibilityParser {
         try validateMacroPilotBindings(input: input)
         let trace = try input.completedTrace()
         try validateMacroLifecycle(trace.lifecycle, trace: trace, input: input)
-        let draft = try builder.draft(root: root, compilerRevision: MacroPilotContract.inspectionProducer,
-                                      atomContractRevision: atomContractRevision)
+        // Validate every temporary tree as real authenticated notation before
+        // excluding it from the rendered root. Nested metadata roots are
+        // validated independently and retain their actual node identities.
+        var covered = Set<NodeID>()
+        for roots in macroFractionDelimiterRoots.values {
+            for temporaryRoot in roots {
+                var pending = [temporaryRoot], tree = Set<NodeID>()
+                while let id = pending.popLast() {
+                    guard macroTransientNodes.contains(id), Int(id.rawValue) < builder.nodes.count,
+                          tree.insert(id).inserted else { throw ContractError.invalid("Invalid temporary argument tree") }
+                    try input.chargeRetainedSpans(1)
+                    pending += builder.nodes[Int(id.rawValue)].kind.children
+                }
+                covered.formUnion(tree)
+                let temporaryDraft = NotationDraft(sources: request.sources, registry: request.registry, mode: request.mode,
+                    producer: .compatibilityCompiler(revision: compilerRevision), root: temporaryRoot,
+                    nodes: tree.sorted { $0.rawValue < $1.rawValue }.map { builder.nodes[Int($0.rawValue)] }, atomContractRevision: atomContractRevision)
+                _ = try ValidatedNotationDocument(temporaryDraft, budgets: request.budgets, authenticatedText: true, authenticatedMacro: true)
+            }
+        }
+        guard covered == macroTransientNodes else { throw ContractError.invalid("Unowned temporary argument nodes") }
+        let full = try builder.draft(root: root, compilerRevision: MacroPilotContract.inspectionProducer,
+                                     atomContractRevision: atomContractRevision)
+        guard !macroTransientNodes.contains(root), full.nodes.filter({ !macroTransientNodes.contains($0.id) }).allSatisfy({ node in
+            node.kind.children.allSatisfy { !macroTransientNodes.contains($0) }
+        }) else { throw ContractError.invalid("Transient metadata escaped into rendered notation") }
+        let draft = NotationDraft(sources: full.sources, registry: full.registry, mode: full.mode, producer: full.producer,
+            root: root, nodes: full.nodes.filter { !macroTransientNodes.contains($0.id) }, atomContractRevision: full.atomContractRevision)
         return .init(draft: draft, trace: trace, symbolBindings: macroSymbolBindings)
     }
 
-    func recordMacroPilotSymbol(_ node: NodeID, tokenID: UInt32, input: TextMacroParserCursor) throws {
+    /// Classify the live parsed math argument; the result is checked again
+    /// during the completed lifecycle audit. A non-atom is not a delimiter.
+    func macroFractionDelimiter(_ root: NodeID, cls: AtomClass, input: TextMacroParserCursor) throws -> String? {
+        guard Int(root.rawValue) < builder.nodes.count else { return nil }
+        // TeXSequenceFrame already normalizes a one-item scanned argument;
+        // an authored inner group remains a group and is not a delimiter atom.
+        let node = builder.nodes[Int(root.rawValue)]
+        guard case .atom(_, _, let atomClass, _) = node.kind, atomClass == cls,
+              node.delimiterIntent == nil else { return nil }
+        // Charge the actual finite search; requests that do not use fraction
+        // metadata retain their previous token budget accounting.
+        try input.chargeRetainedSpans(macroSymbolBindings.count)
+        guard let binding = macroSymbolBindings.first(where: { $0.node == node.id }),
+              let symbol = registry.symbol(for: binding.spelling), symbol.atomClass == cls else { return nil }
+        let selected = Set(registry.manifest.operatorDelimiter?.delimiterIDs ?? [])
+        guard let result = OperatorDelimiterContract.delimiters.first(where: { selected.contains($0.id) && $0.input == binding.spelling }) else {
+            throw ContractError.invalid("Generalized fraction delimiter is outside the selected delimiter inventory")
+        }
+        return result.id
+    }
+
+    func recordMacroPilotSymbol(_ node: NodeID, tokenID: UInt32, spelling: String, input: TextMacroParserCursor) throws {
         guard activeMacroCursor === input else { return } // direct seam inspection is not a parse
         try input.chargeRetainedSpans(1)
         try input.bindConsumedSymbol(node: node, tokenID: tokenID)
-        macroSymbolBindings.append(.init(node: node, tokenID: tokenID))
+        macroSymbolBindings.append(.init(node: node, tokenID: tokenID, spelling: spelling))
     }
 
     /// Structural check of the actual single-parser trace. This does not
@@ -1031,6 +1089,7 @@ final class CompatibilityParser {
                     let metadataIDs = macroFractionMetadata[node] ?? []
                     var metadataSpans: [SourceSpan] = []
                     for id in metadataIDs { metadataSpans += macroPilotSpans(try input.inspectConsumedToken(id: id).location) }
+                    let parsedSpans = owner.generalizedFractionIntent?.macroProvenance?.parsedDelimiterOrigins?.flatMap(\.spans) ?? []
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                           let intent = owner.generalizedFractionIntent,
                           intent.command.isPrimary || intent.command == .cfrac || intent.command == .genfrac || infix.contains(intent.command),
@@ -1039,7 +1098,7 @@ final class CompatibilityParser {
                           Int(numerator.rawValue) < builder.nodes.count, Int(denominator.rawValue) < builder.nodes.count,
                           owner.origin.spans == (infix.contains(intent.command)
                             ? numeratorSpans + macroPilotSpans(token.location) + metadataSpans + denominatorSpans
-                            : macroPilotSpans(token.location) + metadataSpans + numeratorSpans + denominatorSpans),
+                            : macroPilotSpans(token.location) + metadataSpans + parsedSpans + numeratorSpans + denominatorSpans),
                           structureNodes.insert(node).inserted else {
                         throw ContractError.invalid("Macro fraction does not match its consumed command")
                     }
@@ -1056,6 +1115,14 @@ final class CompatibilityParser {
                             for id in ids { actual += macroPilotSpans(try input.inspectConsumedToken(id: id).location) }
                             guard argument.origin.spans == actual else {
                                 throw ContractError.invalid("Macro fraction metadata differs from its token origins")
+                            }
+                        }
+                        if intent.command == .genfrac {
+                            guard let roots = macroFractionDelimiterRoots[node], roots.count == 2,
+                                  provenance.parsedDelimiterOrigins == roots.map({ builder.nodes[Int($0.rawValue)].origin }),
+                                  try macroFractionDelimiter(roots[0], cls: .open, input: input) == intent.leftDelimiterID,
+                                  try macroFractionDelimiter(roots[1], cls: .close, input: input) == intent.rightDelimiterID else {
+                                throw ContractError.invalid("Fraction delimiter classification differs from its parsed arguments")
                             }
                         }
                         if case .explicit = intent.thickness {
@@ -1332,7 +1399,7 @@ final class CompatibilityParser {
                   Int(binding.node.rawValue) < builder.nodes.count else { throw ContractError.invalid("Duplicate macro symbol binding") }
             let token = try input.inspectConsumedToken(id: binding.tokenID)
             let node = builder.nodes[Int(binding.node.rawValue)]
-            guard case .atom = node.kind, let symbol = symbols[Array(token.spelling.utf8)], symbol.limits == nil,
+            guard token.spelling.utf8.elementsEqual(binding.spelling.utf8), case .atom = node.kind, let symbol = symbols[Array(token.spelling.utf8)], symbol.limits == nil,
                   symbol.builtinAlias == nil, node.origin.recipeID == "symbol:" + symbol.id,
                   node.origin.spans == macroPilotSpans(token.location) else {
                 throw ContractError.invalid("Macro symbol binding differs from the actual consumed token")
@@ -1840,7 +1907,9 @@ final class CompatibilityParser {
                                          intent: GeneralizedFractionIntent, metadata: [MacroFractionArgument],
                                          input: TextMacroParserCursor) throws -> NodeID {
         let ids = metadata.flatMap(\.ids)
-        let spans = macroPilotSpans(command.location) + metadata.flatMap(\.spans) + builder.nodes[Int(numerator.rawValue)].origin.spans + builder.nodes[Int(denominator.rawValue)].origin.spans
+        let spans = macroPilotSpans(command.location) + metadata.flatMap(\.spans)
+            + (intent.macroProvenance?.parsedDelimiterOrigins?.flatMap(\.spans) ?? [])
+            + builder.nodes[Int(numerator.rawValue)].origin.spans + builder.nodes[Int(denominator.rawValue)].origin.spans
         guard metadata.count == 4, !ids.isEmpty, ids.count <= request.budgets.tokens, spans.count <= request.budgets.tokens else {
             throw ContractError.limitExceeded("macro generalized fraction provenance")
         }

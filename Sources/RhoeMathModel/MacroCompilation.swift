@@ -214,7 +214,18 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case textScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, scope: UInt32?)
     }
     public let originals: [Original]; public let generated: [Generated]; public let definitions: [Definition]; public let expansions: [Expansion]; public let events: [Event]
-    package init(originals: [Original], generated: [Generated], definitions: [Definition], expansions: [Expansion], events: [Event]) { self.originals = originals; self.generated = generated; self.definitions = definitions; self.expansions = expansions; self.events = events }
+    public struct TransientArgument: Codable, Hashable, Sendable {
+        public let owner: NodeID
+        public let root: NodeID
+        public let role: FractionArgumentRole
+        package init(owner: NodeID, root: NodeID, role: FractionArgumentRole) { self.owner = owner; self.root = root; self.role = role }
+    }
+    /// Roots and owners bind the inspected temporary trees to their fraction.
+    public let transientArguments: [TransientArgument]?
+    /// Nodes parsed solely for non-rendered arguments, retained so lifecycle
+    /// event node identities remain inspectable after normal validation.
+    public let transientNodes: [NotationNode]?
+    package init(originals: [Original], generated: [Generated], definitions: [Definition], expansions: [Expansion], events: [Event], transientNodes: [NotationNode]? = nil, transientArguments: [TransientArgument]? = nil) { self.originals = originals; self.generated = generated; self.definitions = definitions; self.expansions = expansions; self.events = events; self.transientNodes = transientNodes; self.transientArguments = transientArguments }
 }
 public struct MacroCompilationInspection: Codable, Hashable, Sendable {
     public let request: MacroCompileRequest; public let draft: NotationDraft; public let trace: MacroTraceInspection

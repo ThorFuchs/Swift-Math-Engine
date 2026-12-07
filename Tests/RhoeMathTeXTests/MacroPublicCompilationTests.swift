@@ -35,6 +35,34 @@ final class MacroPublicCompilationTests: XCTestCase {
             return XCTFail("Fresh shared request did not recover")
         }
     }
+    func testFractionMetadataTreesKeepLiveTraceAndSourceIdentity() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key:.init(documentID:"metadata.main", revision:3),
+            text:#"\genfrac{\D{x}}{}{0pt}{}{a}{b}"#, profile:W24Contract.sourceProfile)
+        let definition = SourceDocument(key:.init(documentID:"metadata.definition", revision:2),
+            text:#"\def\D#1{\sqrt{#1}}"#, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:primary, definitions:[definition]), registry:registry.identity, mode:.inline)
+        let request = try MacroCompileRequest(compile:compile, selection:.sharedV15)
+        guard case .compiled(let value) = try TeXCompiler(registry:registry).compileMacro(request) else { return XCTFail("Expected actual recursive compilation") }
+        let result = value.inspection
+        let transient = try XCTUnwrap(result.trace.transientNodes)
+        let arguments = try XCTUnwrap(result.trace.transientArguments)
+        XCTAssertEqual(arguments.map(\.role), [.leftDelimiter, .rightDelimiter])
+        let removed = Set(transient.map(\.id)), visible = Set(result.draft.nodes.map(\.id))
+        XCTAssertTrue(removed.isDisjoint(with:visible))
+        XCTAssertTrue(arguments.allSatisfy { removed.contains($0.root) && visible.contains($0.owner) })
+        XCTAssertTrue(transient.contains { if case .radical = $0.kind { true } else { false } })
+        XCTAssertTrue(result.trace.events.contains { event in
+            if case .structure(let node, _, _) = event { return removed.contains(node) }; return false
+        })
+        let fraction = try XCTUnwrap(result.draft.nodes.first { $0.generalizedFractionIntent?.command == .genfrac })
+        let origins = try XCTUnwrap(fraction.generalizedFractionIntent?.macroProvenance?.parsedDelimiterOrigins)
+        XCTAssertEqual(origins.count, 2)
+        XCTAssertTrue(origins[0].spans.contains { $0.source.documentID == "metadata.definition" })
+        XCTAssertTrue(origins[0].spans.contains { $0.source.documentID == "metadata.main" })
+        XCTAssertTrue(fraction.origin.spans.contains { $0.source.documentID == "metadata.definition" })
+    }
+
     private func request(_ source: String, revision: UInt64 = 1) throws -> MacroCompileRequest {
         let document = SourceDocument(key: .init(documentID: "public-macro", revision: revision), text: source, profile: W24Contract.sourceProfile)
         let compile = try CompileRequest(sources: .init(primary: document), registry: RegistrySnapshot.w24EverydaySource().identity, mode: .inline)

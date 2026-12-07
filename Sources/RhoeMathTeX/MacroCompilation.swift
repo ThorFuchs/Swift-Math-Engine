@@ -143,6 +143,14 @@ extension CompatibilityParser {
             case .textScope(let node, let command, let opening, let closing, let scope): .textScope(node: node, commandID: command, openingID: opening, closingID: closing, scope: scope)
             }
         }
-        return .init(originals: originals, generated: generated, definitions: definitions, expansions: expansions, events: events)
+        let transient = builder.nodes.filter { macroTransientNodes.contains($0.id) }
+        let arguments = macroFractionDelimiterRoots.keys.sorted { $0.rawValue < $1.rawValue }.flatMap { owner in
+            zip(macroFractionDelimiterRoots[owner] ?? [], [FractionArgumentRole.leftDelimiter, .rightDelimiter]).map {
+                MacroTraceInspection.TransientArgument(owner: owner, root: $0.0, role: $0.1)
+            }
+        }
+        try input.chargeRetainedSpans(transient.count + arguments.count)
+        return .init(originals: originals, generated: generated, definitions: definitions, expansions: expansions, events: events,
+                     transientNodes: transient.isEmpty ? nil : transient, transientArguments: arguments.isEmpty ? nil : arguments)
     }
 }

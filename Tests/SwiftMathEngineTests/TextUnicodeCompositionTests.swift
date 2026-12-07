@@ -107,6 +107,38 @@ final class TextUnicodeCompositionTests: XCTestCase {
         XCTAssertNoThrow(try engine.compile(#"\text{\'{a}}"#))
     }
 
+    func testCircledCallerMacroWithNestedFontScopes() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions()
+        options.macroSet = MathMacroSet([.init(source:#"\def\A{\textbf{\textit{ab}}}"#, documentID:"accent.font.definition")])
+        let source = #"\text{\textcircled{\A} z}"#
+        let expression = try engine.compile(source, options:options)
+        XCTAssertEqual(expression.source, source)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("<mover")); XCTAssertTrue(markup.contains("accent.font.definition"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let outputs = try engine.withLayout(expression, options:layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+        for nested in [#"\text{\textcircled{{\textbf{ab}}}}"#, #"\text{\textcircled{\textcircled{ab}}}"#] {
+            let compiled = try engine.compile(nested)
+            XCTAssertTrue(try engine.presentationMathML(compiled).markup.contains("<mover"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                XCTAssertFalse(try engine.svg(compiled, options:layout).isEmpty)
+            }
+        }
+        let missingFace = try engine.compile(#"\text{\textcircled{\texttt{\textbf{ab}}}}"#)
+        var unsupportedLayout = MathLayoutOptions(); unsupportedLayout.profile = .openTypeMath
+        XCTAssertThrowsError(try engine.svg(missingFace, options:unsupportedLayout)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+        // The reference does not admit a text accent itself as an unbraced primitive argument.
+        XCTAssertThrowsError(try engine.compile(#"\text{\'\v{a}}"#))
+        XCTAssertNoThrow(try engine.compile(#"\text{\'{\v{a}}}"#))
+    }
+
     func testGroupedAccentHonorsDepthBudgetAndRecovers() throws {
         let engine = MathEngine()
         let source = #"\text{\'{a{b{c{d}}}}}"#

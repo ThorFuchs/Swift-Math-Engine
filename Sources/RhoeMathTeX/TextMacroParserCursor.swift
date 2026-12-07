@@ -21,6 +21,9 @@ final class TextMacroParserCursor {
     private var groupedDelimiterOpening: UInt32?
     private var groupedDelimiterToken: UInt32?
     private var argumentOrigins: [ArgumentOrigin] = []
+    private var captureScannedArgument = false
+    private var capturedArgumentIDs: [UInt32]?
+    private var capturedArgumentLocations: [TextMacroFrontendState.ParserLocation]?
     private var failed = false
 
     init(state: TextMacroFrontendState, builtinControls: Bool = false) throws {
@@ -100,6 +103,13 @@ final class TextMacroParserCursor {
             guard cached == nil else { throw ContractError.invalid("Macro argument scan after expanded lookahead") }
             lastConsumed = nil
             let argument = try state.scanParserArgument(from: &stream)
+            if captureScannedArgument {
+                let braces = argument.scan.removedOuterBraceIDs
+                let ids = (braces.count == 2 ? [braces[0]] : []) + argument.scan.argumentIDs + (braces.count == 2 ? [braces[1]] : [])
+                try state.chargeRetainedParserSpans(ids.count)
+                capturedArgumentIDs = ids
+                capturedArgumentLocations = try state.parserLocations(for: ids)
+            }
             try state.chargeRetainedParserSpans(argument.scan.removedOuterBraceIDs.count)
             let single = argument.scan.removedOuterBraceIDs.isEmpty ? Array(argument.scan.argumentIDs.prefix(1)) : []
             let origin = ArgumentOrigin(skippedSpaces: try state.parserLocations(for: argument.scan.skippedSpaceIDs),
@@ -181,6 +191,17 @@ final class TextMacroParserCursor {
             cached = nil
         }
         return try openArgument()
+    }
+    /// Capture the exact raw tokens of one argument while its original live
+    /// stream is opened. Expansion remains owned by the normal parser.
+    func openTrackedMathArgument() throws -> (ArgumentOrigin, [UInt32], [TextMacroFrontendState.ParserLocation]) {
+        guard !captureScannedArgument else { throw ContractError.invalid("Nested argument capture") }
+        captureScannedArgument = true; capturedArgumentIDs = nil; capturedArgumentLocations = nil
+        defer { captureScannedArgument = false; capturedArgumentIDs = nil; capturedArgumentLocations = nil }
+        let origin = try openScannedArgument()
+        guard let ids = capturedArgumentIDs, let locations = capturedArgumentLocations,
+              !ids.isEmpty, ids.count == locations.count else { throw ContractError.invalid("Missing scanned math argument") }
+        return (origin, ids, locations)
     }
     var hasCachedLookahead: Bool { cached != nil }
     /// A table may inspect its first already-expanded token before entering its cell scope.

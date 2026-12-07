@@ -99,7 +99,7 @@ extension CompatibilityParser {
         try validateIntrinsicSymbol(symbol, spelling: token.spelling, range: range)
         let origin = NotationOrigin(spans: spans, recipeID: "symbol:" + symbol.id)
         let node = try lowerSymbol(symbol, origin: origin, diagnosticRange: range)
-        try recordMacroPilotSymbol(node, tokenID: token.id, input: macroCursor)
+        try recordMacroPilotSymbol(node, tokenID: token.id, spelling: token.spelling, input: macroCursor)
         return node
     }
 
