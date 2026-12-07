@@ -21,6 +21,9 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     init(box: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent) {
         self.command = box; self.depth = depth; self.outerStyle = outerStyle; self.boxScope = true
     }
+    init(box: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent, origin: TextMacroParserCursor.ArgumentOrigin) {
+        self.command = box; self.depth = depth; self.outerStyle = outerStyle; self.boxScope = true; self.argument = origin
+    }
     init(accent: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent,
          origin: TextMacroParserCursor.ArgumentOrigin, children: [NodeID] = []) {
         self.command = accent; self.depth = depth; self.outerStyle = outerStyle

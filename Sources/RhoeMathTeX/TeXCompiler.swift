@@ -216,6 +216,33 @@ final class CompatibilityParser {
     private(set) var macroLimitControlsEnabled = false
     private(set) var macroExpandedStructuralEnabled = false
     var macroMatrixStack: [Int] = []
+    var macroEquationContexts: [MacroEquationContext] = []
+    var nextEquationNumber: Int?
+    private var generatedEquationAtoms: [(NodeID, String, UInt32)] = []
+    private var equationBindings: [(node: NodeID, beginID: UInt32, name: String, context: MacroEquationContext)] = []
+    func recordEquationBinding(node: NodeID, beginID: UInt32, name: String, context: MacroEquationContext) {
+        equationBindings.append((node, beginID, name, context))
+    }
+    func appendEquationAtom(_ character: String, from token: TextMacroParserCursor.Token, input: TextMacroParserCursor) throws -> NodeID {
+        guard character.utf8.count == 1, character.utf8.allSatisfy({ (48...57).contains($0) || $0 == 40 || $0 == 41 }) else {
+            throw ContractError.invalid("Invalid equation-label glyph")
+        }
+        let spans = macroPilotSpans(token.location)
+        guard !spans.isEmpty else { throw ContractError.invalid("Missing equation-label source") }
+        try input.chargeRetainedSpans(spans.count + 1)
+        let node = try builder.append(.atom(text: character, role: .text, atomClass: .ordinary, variant: .normal),
+            origin: .init(spans: spans, recipeID: "macro-equation-label-glyph"),
+            textIntent: .equationTagLeaf(contributors: spans, logicalText: character))
+        generatedEquationAtoms.append((node, character, token.id))
+        return node
+    }
+    func reserveEquationNumber() throws -> Int {
+        let value = nextEquationNumber ?? request.startingEquationNumber ?? 1
+        let (next, overflow) = value.addingReportingOverflow(1)
+        guard !overflow else { throw ContractError.limitExceeded("Equation-number counter") }
+        nextEquationNumber = next
+        return value
+    }
     private(set) var macroCenteredDotsPilotEnabled = false
     private(set) var macroAuthoredTextPilotEnabled = false
     private var macroSymbolBindings: [MacroPilotSymbolBinding] = []
@@ -787,13 +814,14 @@ final class CompatibilityParser {
                       Int(node.rawValue) < builder.nodes.count,
                       try input.inspectConsumedToken(id: beginID).spelling == "\\begin",
                       try input.inspectConsumedToken(id: endID).spelling == "\\end",
-                      let environment = registry.tableEnvironment(named: beginName), endName == beginName,
+                      let environment = registry.tableEnvironment(named: beginName) ?? (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer ? ["align": TableEnvironment.alignStar, "gather": .gatherStar, "alignat": .alignatStar, "equation": .equationStar][beginName] : nil), endName == beginName,
                       beginName == "matrix" || (macroExpandedStructuralEnabled && (TeXMacroMatrixFrame.historical.contains(environment)
                         || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && TeXMacroMatrixFrame.currentOnly.contains(environment)))),
                       separators.allSatisfy({ $0 == "&" || $0 == "\\\\" || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && $0 == "\\cr") }),
                       (compilerRevision != MacroCompilationContract.sharedV15CompilerProducer || tableNamespaces.remove(beginID) != nil),
                       case .table(let rows, let intent) = builder.nodes[Int(node.rawValue)].kind,
                       intent.environment == environment,
+                      (intent.authoredEnvironmentName == nil ? environment.rawValue == beginName : intent.authoredEnvironmentName == beginName),
                       (separators.count == max(0, rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count - 1)
                        || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && ["\\\\", "\\cr"].contains(separators.last ?? "")
                            && separators.count == rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count)) else {
@@ -1123,7 +1151,7 @@ final class CompatibilityParser {
                 let opening = try input.inspectConsumedToken(id: openingID)
                 let closing = try input.inspectConsumedToken(id: closingID)
                 guard (opening.spelling == "{" && closing.spelling == "}") ||
-                      (openingID == closingID && ["\\colorbox", "\\fcolorbox"].contains(command.spelling)) else {
+                      (openingID == closingID && ["\\colorbox", "\\fcolorbox", "\\tag"].contains(command.spelling)) else {
                     throw ContractError.invalid("Macro text scope lacks its actual argument")
                 }
                 let owner = builder.nodes[Int(node.rawValue)]
@@ -1137,7 +1165,7 @@ final class CompatibilityParser {
                           owner.origin.spans == contributors else { throw ContractError.invalid("Macro text owner lost its token provenance") }
                 case .macroBoxScope(let name, let c, let o, let z, let contributors, _):
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-                          ["\\colorbox", "\\fcolorbox"].contains(name), name == command.spelling,
+                          ["\\colorbox", "\\fcolorbox", "\\tag"].contains(name), name == command.spelling,
                           c == commandID, o == openingID, z == closingID,
                           contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + (openingID == closingID ? [] : macroPilotSpans(closing.location)),
                           owner.origin.spans == contributors else { throw ContractError.invalid("Color-box text scope lost its source") }
@@ -1206,7 +1234,7 @@ final class CompatibilityParser {
               builder.nodes.filter({ $0.fenceIntent != nil }).count == fenceNodes.count + matrixFenceNodes.count,
               macroFenceStack.isEmpty else { throw ContractError.invalid("Unbound macro fence or delimiter") }
         guard builder.nodes.filter({ if case .table = $0.kind { true } else { false } }).count == matrixNodes.count,
-              macroMatrixStack.isEmpty, tableNamespaces.isEmpty else { throw ContractError.invalid("Unbound macro matrix") }
+              macroMatrixStack.isEmpty, macroEquationContexts.isEmpty, tableNamespaces.isEmpty else { throw ContractError.invalid("Unbound macro matrix") }
         guard matrixNodes.allSatisfy({ node in
                   if case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind { return (intent.authoring?.rowDistances.count ?? 0) == tableDistanceCounts[node, default: 0] }; return false
               }) else { throw ContractError.invalid("Unbound table row distance") }
@@ -1220,7 +1248,11 @@ final class CompatibilityParser {
         }
         guard dotsCount == macroDotsBindings.count else { throw ContractError.invalid("Unbound macro dots node") }
         guard textLeafCount == macroTextLeafBindings.count, textScopeCount == macroTextScopeBindings.count,
-              builder.nodes.filter({ $0.textIntent != nil }).count == textLeafCount + textScopeCount + textMathCount else {
+              builder.nodes.filter({ $0.textIntent != nil }).count == textLeafCount + textScopeCount + textMathCount
+                + generatedEquationAtoms.count + equationBindings.reduce(0, { count, binding in
+                    if case .table(_, let intent) = builder.nodes[Int(binding.node.rawValue)].kind { return count + intent.rowTags.count }
+                    return count
+                }) else {
             throw ContractError.invalid("Unbound macro text node")
         }
         guard scopes.isEmpty, scopeOpeners.isEmpty, groupedScopeClosers.isEmpty, definitionCount == trace.definitions.count,
@@ -1258,6 +1290,82 @@ final class CompatibilityParser {
                   symbol.builtinAlias == nil, node.origin.recipeID == "symbol:" + symbol.id,
                   node.origin.spans == macroPilotSpans(token.location) else {
                 throw ContractError.invalid("Macro symbol binding differs from the actual consumed token")
+            }
+        }
+        var expectedNumber = request.startingEquationNumber ?? 1
+        var expectedGenerated: [NodeID] = []
+        var generatedNames: [NodeID: String] = [:]
+        for (node, spelling, _) in generatedEquationAtoms {
+            guard generatedNames.updateValue(spelling, forKey: node) == nil else { throw ContractError.invalid("Duplicate generated equation glyph") }
+        }
+        for binding in equationBindings {
+            guard Int(binding.node.rawValue) < builder.nodes.count,
+                  case .table(let rows, let intent) = builder.nodes[Int(binding.node.rawValue)].kind,
+                  binding.context.numbered == ["align", "gather", "alignat", "equation"].contains(binding.name),
+                  binding.context.rows.count == rows.count,
+                  (intent.authoredEnvironmentName ?? intent.environment.rawValue) == binding.name,
+                  try input.inspectConsumedToken(id: binding.beginID).spelling == "\\begin" else {
+                throw ContractError.invalid("Equation owner lost its consumed environment")
+            }
+            for (row, state) in binding.context.rows.enumerated() {
+                let tag = intent.rowTags.first { $0.row == row }
+                let suppression = intent.rowSuppressions.first { $0.row == row }
+                guard (suppression?.tokenIDs ?? []) == state.suppressions.map(\.id) else { throw ContractError.invalid("Equation suppression lost its row") }
+                if let suppression {
+                    let tokens = try suppression.tokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                    guard tokens.allSatisfy({ ["\\notag", "\\nonumber"].contains($0.spelling) }),
+                          suppression.origin.spans == tokens.flatMap({ macroPilotSpans($0.location) }),
+                          suppression.origin.spans.allSatisfy({ builder.nodes[Int(binding.node.rawValue)].origin.spans.contains($0) }) else {
+                        throw ContractError.invalid("Equation suppression lost its source")
+                    }
+                }
+                if let manual = state.manual {
+                    guard let tag, tag.kind == .explicit(commandID: manual.command.id, starID: manual.starID),
+                          tag.origin.spans == macroPilotSpans(manual.command.location) + (manual.star.map { macroPilotSpans($0.location) } ?? []),
+                          Int(tag.label.rawValue) < builder.nodes.count,
+                          case .row(let parts) = builder.nodes[Int(tag.label.rawValue)].kind,
+                          case .equationTagScope(let contributors, _) = builder.nodes[Int(tag.label.rawValue)].textIntent,
+                          contributors == builder.nodes[Int(tag.label.rawValue)].origin.spans,
+                          let body = manual.node, Int(body.rawValue) < builder.nodes.count,
+                          case .macroBoxScope(let ownerName, let ownerID, _, _, _, _) = builder.nodes[Int(body.rawValue)].textIntent,
+                          ownerName == "\\tag", ownerID == manual.command.id,
+                          tag.generatedAtoms.count == (manual.starID == nil ? 2 : 0),
+                          parts == (manual.starID == nil ? [tag.generatedAtoms[0], body, tag.generatedAtoms[1]] : [body]),
+                          try input.inspectConsumedToken(id: manual.command.id).spelling == "\\tag" else {
+                        throw ContractError.invalid("Explicit equation tag differs from actual tokens")
+                    }
+                    if let star = manual.starID, try input.inspectConsumedToken(id: star).spelling != "*" { throw ContractError.invalid("Invalid equation tag star") }
+                } else if binding.context.numbered && state.suppressions.isEmpty {
+                    guard let tag, tag.kind == .automatic(expectedNumber),
+                          tag.origin.spans == macroPilotSpans(try input.inspectConsumedToken(id: binding.beginID).location),
+                          Int(tag.label.rawValue) < builder.nodes.count, case .row(let parts) = builder.nodes[Int(tag.label.rawValue)].kind,
+                          case .equationTagScope(let contributors, _) = builder.nodes[Int(tag.label.rawValue)].textIntent,
+                          contributors == builder.nodes[Int(tag.label.rawValue)].origin.spans,
+                          parts == tag.generatedAtoms else { throw ContractError.invalid("Automatic equation number differs from its request") }
+                    let (next, overflow) = expectedNumber.addingReportingOverflow(1)
+                    guard !overflow else { throw ContractError.limitExceeded("Equation-number counter") }; expectedNumber = next
+                } else if tag != nil { throw ContractError.invalid("Unexpected equation tag") }
+                if let tag {
+                    let expectedText: String
+                    switch tag.kind { case .automatic(let n): expectedText = "(" + String(n) + ")"; case .explicit(_, let star): expectedText = star == nil ? "()" : "" }
+                    let actualText = tag.generatedAtoms.compactMap { generatedNames[$0] }.joined()
+                    guard actualText == expectedText else { throw ContractError.invalid("Equation label glyphs differ from their source") }
+                    expectedGenerated += tag.generatedAtoms
+                }
+            }
+        }
+        guard expectedGenerated == generatedEquationAtoms.map({ $0.0 }) else { throw ContractError.invalid("Unowned generated equation labels") }
+        for (id, spelling, tokenID) in generatedEquationAtoms {
+            let token = try input.inspectConsumedToken(id: tokenID)
+            guard boundNodes.insert(id).inserted, Int(id.rawValue) < builder.nodes.count,
+                  ["\\begin", "\\tag"].contains(token.spelling),
+                  case .atom(let text, .text, .ordinary, .normal) = builder.nodes[Int(id.rawValue)].kind,
+                  text == spelling,
+                  case .equationTagLeaf(let spans, let logical) = builder.nodes[Int(id.rawValue)].textIntent,
+                  logical == spelling, spans == macroPilotSpans(token.location),
+                  builder.nodes[Int(id.rawValue)].origin.recipeID == "macro-equation-label-glyph",
+                  builder.nodes[Int(id.rawValue)].origin.spans == spans else {
+                throw ContractError.invalid("Equation-label glyph lost its source binding")
             }
         }
         for binding in macroDotsBindings {
@@ -1487,7 +1595,7 @@ final class CompatibilityParser {
     func appendMacroBoxTextScope(command: TextMacroParserCursor.Token, origin: TextMacroParserCursor.ArgumentOrigin,
                                  children: [NodeID], input: TextMacroParserCursor, style: TextStyleIntent) throws -> NodeID {
         guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-              ["\\colorbox", "\\fcolorbox"].contains(command.spelling),
+              ["\\colorbox", "\\fcolorbox", "\\tag"].contains(command.spelling),
               origin.braceTokenIDs.count == 2 || origin.singleTokenID != nil else {
             throw ContractError.invalid("Color box requires an actual text argument")
         }

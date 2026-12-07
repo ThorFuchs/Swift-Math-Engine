@@ -44,6 +44,8 @@ public struct MathCompileOptions: Sendable {
     public var revision: UInt64 = 0
     public var macros: MathMacroPolicy = .source
     public var macroSet = MathMacroSet([])
+    /// First automatic equation number for this compilation; nil selects 1.
+    public var startingEquationNumber: Int? = nil
     public var limits = MathResourceLimits()
     public init() {}
 }
@@ -96,6 +98,20 @@ public struct CompiledMath: Sendable {
     package let registry: RegistrySnapshot
     public let source: String
     public let options: MathCompileOptions
+
+    /// The starting value for the next separately compiled expression.
+    public var nextEquationNumber: Int {
+        let document: ValidatedNotationDocument
+        switch storage {
+        case .macro(let value): document = value.notation
+        case .plain(let value): document = value
+        }
+        let numbers = document.draft.nodes.flatMap { node -> [Int] in
+            guard case .table(_, let intent) = node.kind else { return [] }
+            return intent.rowTags.compactMap { if case .automatic(let n) = $0.kind { return n }; return nil }
+        }
+        return numbers.max().map { $0 + 1 } ?? options.startingEquationNumber ?? 1
+    }
 }
 
 /// Structural operations do not load physical fonts or platform rendering frameworks.
@@ -112,8 +128,12 @@ public struct MathEngine: Sendable {
             let definitions = options.macroSet.definitions.map { definition in
                 SourceDocument(key: .init(documentID: definition.documentID, revision: definition.revision), text: definition.source, profile: W24Contract.sourceProfile)
             }
+            guard options.startingEquationNumber.map({ $0 > 0 }) ?? true else {
+                throw MathCompilationError([.init(code: "invalidEquationNumber", severity: "error", message: "The starting equation number must be positive", ranges: [])])
+            }
             let request = try CompileRequest(sources: .init(primary: document, definitions: definitions), registry: registry.identity,
-                mode: options.mode == .inline ? .inline : .display, budgets: options.limits.internalValue)
+                mode: options.mode == .inline ? .inline : .display, budgets: options.limits.internalValue,
+                startingEquationNumber: options.startingEquationNumber)
             let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
             switch options.macros {
             case .source:

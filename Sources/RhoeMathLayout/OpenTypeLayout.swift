@@ -667,7 +667,10 @@ private struct OpenTypeWorker {
                 guard row.count <= TableContract.maximumCells-count else { throw ContractError.limitExceeded("W25 table cell budget") }
                 count += row.count
             }
+            guard intent.rowTags.count <= TableContract.maximumCells - count else { throw ContractError.limitExceeded("Equation label budget") }
+            count += intent.rowTags.count
             pending.append(.finish(node,style,size,first,count))
+            for tag in intent.rowTags.reversed() { pending.append(.enter(tag.label,.init(math:.text,cramped:false),depth+1,nil)) }
             let cellStyle = OpenTypeStyle(math:intent.cellStyle,cramped:false)
             for row in rows.reversed() { for cell in row.reversed() {
                 pending.append(.enter(cell,cellStyle,depth+1,nil))
@@ -1025,7 +1028,7 @@ private struct OpenTypeWorker {
             }
             cells.append(line)
         }
-        guard next == children.count else { throw ContractError.invalid("Extra table geometry outside original children") }
+        guard next + intent.rowTags.count == children.count else { throw ContractError.invalid("Extra table geometry outside original children") }
         let axis = try metrics.data.points(metrics.data.length(.axisHeight),at:ownerSize).value
         let plan: OpenTypeTableGeometry.Plan
         if structuralV2 {
@@ -1047,6 +1050,15 @@ private struct OpenTypeWorker {
             try append(children[index],to:&result,x:placement.x+padding,y:placement.baseline)
         }
         result.logicalBottom = plan.logicalBottom; result.logicalTop = plan.logicalTop
+        if !intent.rowTags.isEmpty {
+            let maxWidth = children.dropFirst(next).map(\.width).max() ?? 0
+            let start = result.width + ownerSize.value
+            for (index, tag) in intent.rowTags.enumerated() {
+                let label = children[next + index]
+                try append(label, to: &result, x: start + maxWidth - label.width, y: plan.rowBaselines[tag.row])
+            }
+            result.width = start + maxWidth
+        }
         if structuralV2, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
             let strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,

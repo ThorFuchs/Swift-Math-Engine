@@ -15,6 +15,9 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     case leaf(kind: LeafKind, authoredSpan: SourceSpan, logicalText: String)
     /// A generated token has real contributors, never a fabricated authored span.
     case generatedLeaf(kind: LeafKind, tokenID: UInt32, contributors: [SourceSpan], logicalText: String)
+    /// Generated equation labels are bound to their actual display or tag command.
+    case equationTagScope(contributors: [SourceSpan], effectiveStyle: TextStyleIntent)
+    case equationTagLeaf(contributors: [SourceSpan], logicalText: String)
     /// A text ligature retains each actually consumed token and its contributors.
     case macroLigatureLeaf(tokenIDs: [UInt32], contributors: [SourceSpan], logicalText: String)
     /// Live macro-aware accent; both consumed tokens retain their real contributors.
@@ -55,7 +58,7 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     public var scopeContent: (command: TextStyleCommand, effectiveStyle: TextStyleIntent)? {
         switch self {
         case .scope(let command, _, _, let style), .macroScope(let command, _, _, _, _, let style): (command, style)
-        case .macroBoxScope(_, _, _, _, _, let style): (.text, style)
+        case .macroBoxScope(_, _, _, _, _, let style), .equationTagScope(_, let style): (.text, style)
         default: nil
         }
     }
@@ -63,7 +66,7 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
         switch self {
         case .leaf(let kind, let span, let text): .init(kind: kind, spans: [span], logicalText: text)
         case .generatedLeaf(let kind, _, let spans, let text): .init(kind: kind, spans: spans, logicalText: text)
-        case .macroLigatureLeaf(_, let spans, let text): .init(kind: .ordinary, spans: spans, logicalText: text)
+        case .macroLigatureLeaf(_, let spans, let text), .equationTagLeaf(let spans, let text): .init(kind: .ordinary, spans: spans, logicalText: text)
         case .macroAccentLeaf(_, _, _, let spans, let text): .init(kind: .ordinary, spans: spans, logicalText: text)
         default: nil
         }

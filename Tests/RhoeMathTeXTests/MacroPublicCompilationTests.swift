@@ -64,6 +64,45 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
     }
 
+    func testEquationStartPreservesLegacyRequestEncoding() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "equation-start", revision: 1), text: "x", profile: W24Contract.sourceProfile)
+        let legacy = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display)
+        let legacyData = try JSONEncoder().encode(legacy)
+        XCTAssertFalse(String(decoding: legacyData, as: UTF8.self).contains("startingEquationNumber"))
+        XCTAssertEqual(try JSONDecoder().decode(CompileRequest.self, from: legacyData), legacy)
+        let configured = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display, startingEquationNumber: 7)
+        XCTAssertEqual(try JSONDecoder().decode(CompileRequest.self, from: JSONEncoder().encode(configured)), configured)
+        XCTAssertThrowsError(try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display, startingEquationNumber: 0))
+    }
+
+    func testEquationTagsRetainMacroAndSuppressionSources() throws {
+        let source = #"\def\T{\tag*{Q}}\begin{align}x&=1\T\\y&=2\notag\\z&=3\end{align}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "equation-source", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display, startingEquationNumber: 7)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected actual equation-tag compilation")
+        }
+        let inspected = compilation.inspection
+        let tables = inspected.draft.nodes.compactMap { node -> TableIntent? in
+            if case .table(_, let intent) = node.kind, intent.authoredEnvironmentName == "align" { return intent }
+            return nil
+        }
+        let table = try XCTUnwrap(tables.first)
+        XCTAssertEqual(table.rowTags.count, 2)
+        guard case .explicit(let command, let star?) = table.rowTags[0].kind else { return XCTFail("Expected starred manual tag") }
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == command && $0.spelling == #"\tag"# })
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == star && $0.spelling == "*" })
+        XCTAssertEqual(table.rowTags[1].kind, .automatic(7))
+        XCTAssertEqual(table.rowSuppressions.count, 1)
+        XCTAssertEqual(table.rowSuppressions[0].row, 1)
+        XCTAssertTrue(inspected.trace.originals.contains { $0.id == table.rowSuppressions[0].tokenIDs[0] && $0.spelling == #"\notag"# })
+        XCTAssertFalse(table.rowTags[0].origin.spans.isEmpty)
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testPublicMacroCompilationRetainsActualTraceAndRejectsDecodedAuthority() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let input = try request("\\def\\f#1{#1+#1}\\f{x}")

@@ -24,7 +24,7 @@ public enum NotationKind: Codable, Hashable, Sendable {
         switch self {
         case .atom, .largeOperator: []
         case .row(let children): children
-        case .table(let rows, _): rows.flatMap { $0 }
+        case .table(let rows, let intent): rows.flatMap { $0 } + intent.rowTags.map(\.label)
         case .group(let body): [body]
         case .fraction(let numerator, let denominator, _, _): [numerator, denominator]
         case .radical(let radicand, let index): [radicand] + (index.map { [$0] } ?? [])
@@ -421,18 +421,22 @@ public struct CompileRequest: Codable, Hashable, Sendable {
     public let registry: RegistryIdentity
     public let mode: MathMode
     public let budgets: EngineBudgets
+    public let startingEquationNumber: Int?
     public init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                budgets: EngineBudgets = .init()) throws {
+                budgets: EngineBudgets = .init(), startingEquationNumber: Int? = nil) throws {
         try sources.validate(budgets: budgets)
+        guard startingEquationNumber.map({ $0 > 0 }) ?? true else { throw ContractError.invalid("Starting equation number must be positive") }
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
+        self.startingEquationNumber = startingEquationNumber
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, startingEquationNumber }
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
                       mode: c.decode(MathMode.self, forKey: .mode),
-                      budgets: c.decode(EngineBudgets.self, forKey: .budgets))
+                      budgets: c.decode(EngineBudgets.self, forKey: .budgets),
+                      startingEquationNumber: c.decodeIfPresent(Int.self, forKey: .startingEquationNumber))
     }
 }
 

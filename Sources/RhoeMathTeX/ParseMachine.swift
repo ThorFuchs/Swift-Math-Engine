@@ -133,6 +133,26 @@ final class TeXSequenceFrame: TeXParseFrame {
                     }
                     break
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   ["\\tag", "\\notag", "\\nonumber"].contains(token.spelling) {
+                    guard let owner = p.macroEquationContexts.last, let control = try input.consume() else {
+                        throw try p.macroPilotFailure("Equation tag requires a display environment", input: input, code: .unsupportedFeature)
+                    }
+                    if control.spelling == "\\tag" {
+                        guard owner.current.manual == nil && !owner.parsingTag else { throw try p.macroPilotFailure("Multiple equation tags on one row", input: input, code: .invalidSyntax) }
+                        while let next = try input.peekRaw(), next.spelling == " " { try input.consumeRawSpace() }
+                        let star: TextMacroParserCursor.Token?
+                        if let next = try input.peekRaw(), next.spelling == "*" { star = try input.consume() } else { star = nil }
+                        let deferred = try input.scanDeferredArgument()
+                        owner.current.manual = .init(node: nil, command: control, star: star, argument: deferred)
+                        continue
+                    }
+                    guard !owner.parsingTag else {
+                        throw try p.macroPilotFailure("Equation suppression inside a deferred tag is not supported", input: input, code: .unsupportedFeature)
+                    }
+                    owner.current.suppressions.append(control)
+                    continue
+                }
                 if token.spelling.utf8.elementsEqual("\\def".utf8) || token.spelling.utf8.elementsEqual("\\gdef".utf8)
                     || (p.macroDefinitionsEnabled && ["\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(token.spelling)) {
                     try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled); continue

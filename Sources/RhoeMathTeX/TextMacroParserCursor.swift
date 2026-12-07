@@ -115,6 +115,44 @@ final class TextMacroParserCursor {
         } catch { failed = true; throw error }
     }
 
+    /// Captures original argument tokens without expanding them; a row tag is
+    /// evaluated only after its cell group has closed, as in the pinned parser.
+    final class DeferredArgument {
+        fileprivate let origin: ArgumentOrigin
+        fileprivate let references: [TextMacroTokenReference]
+        fileprivate var opened = false
+        fileprivate init(origin: ArgumentOrigin, references: [TextMacroTokenReference]) {
+            self.origin = origin; self.references = references
+        }
+    }
+    func scanDeferredArgument() throws -> DeferredArgument {
+        try requireUsable()
+        do {
+            guard cached == nil else { throw ContractError.invalid("Deferred scan after lookahead") }
+            lastConsumed = nil
+            let argument = try state.scanParserArgument(from: &stream)
+            try state.chargeRetainedParserSpans(argument.scan.removedOuterBraceIDs.count + 1)
+            let single = argument.scan.removedOuterBraceIDs.isEmpty ? Array(argument.scan.argumentIDs.prefix(1)) : []
+            let origin = ArgumentOrigin(skippedSpaces: try state.parserLocations(for: argument.scan.skippedSpaceIDs),
+                outerBraces: try state.parserLocations(for: argument.scan.removedOuterBraceIDs),
+                braceTokenIDs: argument.scan.removedOuterBraceIDs, bracketTokenIDs: [], bracketLocations: [],
+                singleLocation: try state.parserLocations(for: single).first, singleTokenID: single.first,
+                tokenCount: argument.references.count)
+            return DeferredArgument(origin: origin, references: argument.references)
+        } catch { failed = true; throw error }
+    }
+    func openDeferredArgument(_ deferred: DeferredArgument) throws -> ArgumentOrigin {
+        try requireUsable()
+        do {
+            guard cached == nil, !deferred.opened else { throw ContractError.invalid("Invalid deferred argument ownership") }
+            deferred.opened = true
+            try state.pushParserBoundary(onto: &stream)
+            try state.push(deferred.references, onto: &stream)
+            argumentOrigins.append(deferred.origin)
+            return deferred.origin
+        } catch { failed = true; throw error }
+    }
+
     /// Inspect the raw stream without expanding a macro argument first.
     func peekRaw() throws -> Token? {
         try requireUsable()

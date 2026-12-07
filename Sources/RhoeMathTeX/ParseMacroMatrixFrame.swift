@@ -1,6 +1,17 @@
 // Cursor-backed, rectangular matrix prototype. No public selection is enabled.
 import RhoeMathModel
 
+final class MacroEquationContext {
+    struct Manual { var node: NodeID?; let command: TextMacroParserCursor.Token; let star: TextMacroParserCursor.Token?; let argument: TextMacroParserCursor.DeferredArgument; var starID: UInt32? { star?.id } }
+    struct Row { var manual: Manual?; var suppressions: [TextMacroParserCursor.Token] = [] }
+    let numbered: Bool
+    var parsingTag = false
+    var current = Row()
+    var rows: [Row] = []
+    init(numbered: Bool) { self.numbered = numbered }
+    func finishRow() { rows.append(current); current = Row() }
+}
+
 final class TeXMacroMatrixFrame: TeXParseFrame {
     static let historical: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .dcases, .rcases, .drcases, .array, .darray]
     static let currentOnly: Set<TableEnvironment> = [.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar, .VmatrixStar, .aligned, .gathered, .alignedat, .subarray, .alignStar, .gatherStar, .alignatStar, .equationStar, .split]
@@ -23,6 +34,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var ownsMatrix = false
     private var ownsCellScope = false
     private var ownsTableScope = false
+    private var awaitingEquationTag = false
+    private var deferredEnd: (TextMacroParserCursor.Token, [SourceSpan])?
     private var beginNames: [UInt32] = []
     private var beginNameSpan: SourceSpan?
     private var separators: [UInt32] = []
@@ -31,6 +44,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var rowAnchors: [SourceSpan] = []
     private var row: [NodeID] = []
     private var environment: TableEnvironment?
+    private var authoredName: String?
+    private var equationContext: MacroEquationContext?
     private var preamble: [TableColumnAlignment] = []
     private var preambleIDs: [UInt32] = []
     private var optionIDs: [UInt32] = []
@@ -41,6 +56,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var horizontalRules: [TableRule] = []
     private var horizontalRuleIDs: [UInt32] = []
     private var afterRowBreak = false
+    private var cellStartedAfterRowBreak = false
     private var rowDistances: [TableRowDistance] = []
     private var rowDistanceIDs: [[UInt32]] = []
 
@@ -58,7 +74,9 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             }
             try input.chargeRetainedSpans(spans.count)
             let name = try environmentName(p, input: input)
-            guard let environment = p.registry.tableEnvironment(named: name.text),
+            let aliases: [String: TableEnvironment] = ["align": .alignStar, "gather": .gatherStar, "alignat": .alignatStar, "equation": .equationStar]
+            let alias = p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer ? aliases[name.text] : nil
+            guard let environment = p.registry.tableEnvironment(named: name.text) ?? alias,
                   environment == .matrix || (p.macroExpandedStructuralEnabled && (Self.historical.contains(environment)
                     || (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && Self.currentOnly.contains(environment)))) else {
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
@@ -69,7 +87,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             if environment.isDisplayEnvironment && p.request.mode != .display {
                 throw try p.macroPilotFailure("Display environment requires display mode", input: input, code: .invalidSyntax)
             }
-            self.environment = environment
+            self.environment = environment; self.authoredName = name.text
             beginNames = name.ids; beginNameSpan = name.tokens.first.flatMap { p.macroPilotSpans($0.location).last }
             try retain(name.spans, p: p, input: input)
             if environment.isArray {
@@ -138,7 +156,25 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 try input.enterScope(); ownsTableScope = true
                 try input.installTableNamespace(beginID: command.id)
             }
+            if environment.isDisplayEnvironment && environment != .split {
+                let context = MacroEquationContext(numbered: alias != nil)
+                equationContext = context; p.macroEquationContexts.append(context)
+            }
             p.macroMatrixStack.append(input.argumentDepth); ownsMatrix = true; initialized = true
+        }
+        if awaitingEquationTag {
+            let body = try m.takeNode()
+            guard let context = equationContext, !context.rows.isEmpty, var manual = context.rows[context.rows.count - 1].manual else {
+                throw ContractError.invalid("Missing deferred equation tag owner")
+            }
+            manual.node = body; context.rows[context.rows.count - 1].manual = manual
+            context.parsingTag = false; awaitingEquationTag = false
+            try input.leaveScope()
+            if let ending = deferredEnd {
+                deferredEnd = nil
+                try finish(m, parser: p, input: input, boundary: ending.0, boundarySpans: ending.1)
+                return
+            }
         }
         if waiting {
             let cell = try m.takeNode()
@@ -170,6 +206,10 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 recordedCell = try p.builder.append(.row([ordinary, cell]), origin: .init(spans: original.spans, recipeID: "table-aligned-cell"))
             } else { recordedCell = cell }
             row.append(recordedCell)
+            if boundary.spelling == "\\end", cellStartedAfterRowBreak, row.count == 1, empty,
+               equationContext?.current.manual == nil, equationContext?.current.suppressions.isEmpty == false {
+                throw try p.macroPilotFailure("A suppression on an otherwise empty trailing row is not yet represented", input: input, code: .unsupportedFeature)
+            }
             try retain(p.builder.nodes[Int(recordedCell.rawValue)].origin.spans, p: p, input: input)
             try input.leaveScope(); ownsCellScope = false; waiting = false
             try retain(boundarySpans, p: p, input: input)
@@ -178,6 +218,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             } else {
                 guard rows.count < TableContract.maximumRows else { throw ContractError.limitExceeded("matrix rows") }
                 rows.append(row); rowAnchors.append(anchor); row = []
+                equationContext?.finishRow()
                 if boundary.spelling == "\\\\" || boundary.spelling == "\\cr" {
                     separators.append(boundary.id); afterRowBreak = true
                     if boundary.spelling == "\\\\", p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
@@ -213,7 +254,16 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                     }
                 }
                 else {
+                    if let manual = equationContext?.rows.last?.manual {
+                        deferredEnd = (boundary, boundarySpans)
+                        try beginDeferredTag(manual, machine: m, input: input)
+                        return
+                    }
                     try finish(m, parser: p, input: input, boundary: boundary, boundarySpans: boundarySpans)
+                    return
+                }
+                if let manual = equationContext?.rows.last?.manual {
+                    try beginDeferredTag(manual, machine: m, input: input)
                     return
                 }
             }
@@ -232,7 +282,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                     origin: .init(spans: ruleSpans, recipeID: "W14.authoring.horizontal-rule.v1")))
                 horizontalRuleIDs.append(rule.id); try retain(ruleSpans, p: p, input: input)
             }
-            let dropsImplicitEmptyRow = afterRowBreak || (rows.isEmpty && environment?.isAlignment != true && environment != .gathered && environment?.isDisplayEnvironment != true)
+            let dropsImplicitEmptyRow = (afterRowBreak && equationContext?.current.manual == nil && equationContext?.numbered != true) || (rows.isEmpty && environment?.isAlignment != true && environment != .gathered && environment?.isDisplayEnvironment != true)
             if dropsImplicitEmptyRow, let next = try input.peek(), next.spelling == "\\end", let ending = try input.consume() {
                 let endingSpans = p.macroPilotSpans(ending.location)
                 try retain(endingSpans, p: p, input: input)
@@ -241,16 +291,27 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             }
             if input.hasCachedLookahead { try input.releaseLookaheadForScope() }
         }
+        if row.isEmpty { cellStartedAfterRowBreak = afterRowBreak }
         afterRowBreak = false
         try input.enterScope(); ownsCellScope = true; waiting = true
         try m.descend(self, TeXSequenceFrame(depth: depth + 1))
+    }
+
+    private func beginDeferredTag(_ manual: MacroEquationContext.Manual, machine: TeXParseMachine, input: TextMacroParserCursor) throws {
+        if input.hasCachedLookahead { try input.releaseLookaheadForScope() }
+        try input.enterScope()
+        let origin = try input.openDeferredArgument(manual.argument)
+        if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
+        else { try input.enterScope() }
+        equationContext?.parsingTag = true; awaitingEquationTag = true
+        try machine.descend(self, TeXMacroAuthoredTextFrame(box: manual.command, depth: depth + 1, outerStyle: .init(), origin: origin))
     }
 
     private func finish(_ m: TeXParseMachine, parser p: CompatibilityParser, input: TextMacroParserCursor,
                         boundary: TextMacroParserCursor.Token, boundarySpans: [SourceSpan]) throws {
         let endName = try environmentName(p, input: input)
         let observedWidth = rows.map(\.count).max() ?? 0
-        guard let environment, endName.text == environment.rawValue, (observedWidth > 0 || rows.isEmpty),
+        guard let environment, endName.text == authoredName, (observedWidth > 0 || rows.isEmpty),
               (p.macroExpandedStructuralEnabled || rows.allSatisfy({ $0.count == observedWidth })) else {
             throw ContractError.invalid("Matrix name or rectangular cell count differs")
         }
@@ -294,10 +355,53 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             displayProvenance = .init(beginCommand: begin, beginName: beginName, endCommand: end, endName: endNameSpan,
                                       alignmentPairArgument: pairOrigin, macroBound: true)
         } else { displayProvenance = nil }
-        let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs, authoring: authoring, displayProvenance: displayProvenance)
+        var rowTags: [TableRowTag] = []
+        var rowSuppressions: [TableRowSuppression] = []
+        if let context = equationContext {
+            guard context.rows.count == rows.count else { throw ContractError.invalid("Equation row state mismatch") }
+            for (rowIndex, state) in context.rows.enumerated() {
+                if !state.suppressions.isEmpty {
+                    let origins = state.suppressions.flatMap { p.macroPilotSpans($0.location) }
+                    try retain(origins, p: p, input: input)
+                    rowSuppressions.append(.init(row: rowIndex, tokenIDs: state.suppressions.map(\.id), origin: .init(spans: origins, recipeID: "macro-equation-suppression")))
+                }
+                let kind: TableRowTag.Kind
+                let sourceToken: TextMacroParserCursor.Token
+                var children: [NodeID] = [], generated: [NodeID] = []
+                if let manual = state.manual {
+                    kind = .explicit(commandID: manual.command.id, starID: manual.starID)
+                    sourceToken = manual.command
+                    if manual.starID == nil { let id = try p.appendEquationAtom("(", from: sourceToken, input: input); children.append(id); generated.append(id) }
+                    guard let body = manual.node else { throw ContractError.invalid("Deferred tag has no parsed text") }
+                    children.append(body)
+                    if manual.starID == nil { let id = try p.appendEquationAtom(")", from: sourceToken, input: input); children.append(id); generated.append(id) }
+                } else if context.numbered && state.suppressions.isEmpty {
+                    let number = try p.reserveEquationNumber()
+                    kind = .automatic(number); sourceToken = command
+                    for character in "(" + String(number) + ")" {
+                        let id = try p.appendEquationAtom(String(character), from: sourceToken, input: input)
+                        children.append(id); generated.append(id)
+                    }
+                } else { continue }
+                let labelSpans = children.flatMap { p.builder.nodes[Int($0.rawValue)].origin.spans }
+                guard !labelSpans.isEmpty, labelSpans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("Equation label provenance") }
+                try input.chargeRetainedSpans(labelSpans.count + children.count)
+                let label = try p.builder.append(.row(children), origin: .init(spans: labelSpans, recipeID: "macro-equation-label"),
+                    mathStyle: .text, textIntent: .equationTagScope(contributors: labelSpans, effectiveStyle: .init()))
+                let starSpans = state.manual?.star.map { p.macroPilotSpans($0.location) } ?? []
+                let origin = NotationOrigin(spans: p.macroPilotSpans(sourceToken.location) + starSpans, recipeID: "macro-equation-tag")
+                rowTags.append(.init(row: rowIndex, label: label, kind: kind, generatedAtoms: generated, origin: origin))
+                try retain(origin.spans, p: p, input: input)
+                try retain(p.builder.nodes[Int(label.rawValue)].origin.spans, p: p, input: input)
+            }
+        }
+        let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs,
+                                 authoring: authoring, displayProvenance: displayProvenance,
+                                 authoredEnvironmentName: authoredName == environment.rawValue ? nil : authoredName, rowTags: rowTags, rowSuppressions: rowSuppressions)
         try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
         let node = try p.builder.append(.table(rows: rows, intent: intent),
             origin: .init(spans: spans, recipeID: "matrix"))
+        if let context = equationContext { p.recordEquationBinding(node: node, beginID: command.id, name: authoredName ?? "", context: context) }
         try input.bindMatrix(node: node, beginID: command.id, endID: boundary.id,
             beginNameIDs: beginNames, endNameIDs: endName.ids, separatorIDs: separators)
         if environment.isArray { try input.bindArrayPreamble(node: node, tokenIDs: preambleIDs) }
@@ -363,6 +467,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         try input.chargeRetainedSpans(next.count); spans.append(contentsOf: next)
     }
     private func restore(_ p: CompatibilityParser) {
+        if equationContext != nil { p.macroEquationContexts.removeLast(); equationContext = nil }
         if ownsMatrix { p.macroMatrixStack.removeLast(); ownsMatrix = false }
     }
     func unwind(_ m: TeXParseMachine, error: inout any Error) {

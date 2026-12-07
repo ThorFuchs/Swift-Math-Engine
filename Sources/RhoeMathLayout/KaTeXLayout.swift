@@ -401,7 +401,7 @@ struct Worker {
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
                 case .row(let children) where node.stretchArrowIntent != nil:
                     next = child == children.first ? style.sup : style.sub
-                case .table(_, let intent): next = .explicit(intent.cellStyle)
+                case .table(_, let intent): next = .explicit(intent.rowTags.contains(where: { $0.label == child }) ? .text : intent.cellStyle)
                 case .group where metrics.context.usesFeatureContract && node.decorationIntent != nil:
                     let kind = node.decorationIntent!.kind
                     next = kind.recipe == .brace ? .explicit(.display)

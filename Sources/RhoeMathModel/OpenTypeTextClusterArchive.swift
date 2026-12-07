@@ -76,7 +76,7 @@ public struct OpenTypeTextClusterArchive: Codable, Hashable, Sendable {
         for (index, operation) in layout.displayList.operations.enumerated() {
             guard case .glyphs(let run) = operation, let id = run.node, let node = nodes[id] else { continue }
             switch node.textIntent {
-            case .leaf, .generatedLeaf, .accent:
+            case .leaf, .generatedLeaf, .equationTagLeaf, .accent:
                 guard indices.contains(index) else { throw ContractError.invalid("Missing text-cluster mapping") }
             default: break
             }

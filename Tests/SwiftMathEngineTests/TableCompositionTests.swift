@@ -246,8 +246,7 @@ final class TableCompositionTests: XCTestCase {
                        #"\begin{split}x&y&z\end{split}"#,
                        #"\begin{equation*}x\\y\end{equation*}"#,
                        #"\begin{align*}x\end{gather*}"#,
-                       #"\begin{align}x&=y\end{align}"#,
-                       #"\begin{align*}x&=y\tag{1}\end{align*}"#] {
+                       #"\begin{align*}x&=y\label{eq:x}\end{align*}"#] {
             XCTAssertThrowsError(try engine.compile(source, options: options), source)
         }
         XCTAssertThrowsError(try engine.compile(#"\begin{align*}x&=y\end{align*}"#))
@@ -256,6 +255,138 @@ final class TableCompositionTests: XCTestCase {
         XCTAssertThrowsError(try engine.mathMLCore(recovered)) { error in
             XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
         }
+    }
+
+    func testNumberedAlignmentAndExplicitTags() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        options.startingEquationNumber = 7
+        options.macroSet = MathMacroSet([.init(source: #"\def\mytag{\tag{A}}"#, documentID: "caller.tag")])
+        let source = #"\begin{align}x&=1\\y&=2\mytag\\z&=3\notag\\w&=4\end{align}"#
+        let expression = try engine.compile(source, options: options)
+        XCTAssertEqual(expression.source, source)
+        XCTAssertEqual(expression.nextEquationNumber, 9)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("caller.tag"))
+        XCTAssertTrue(markup.contains("data-display-environment=\"align\""))
+        XCTAssertTrue(markup.contains(">7<"))
+        XCTAssertTrue(markup.contains(">8<"))
+        XCTAssertTrue(markup.contains(">A<"))
+        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let rendered = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            XCTAssertEqual(rendered.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+    }
+
+    func testEquationNumberingScopeAndExplicitTagVariants() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display; options.startingEquationNumber = 13
+        let sources = [#"\begin{equation}x=1\end{equation}"#,
+                       #"\begin{gather}x\\y\nonumber\\z\end{gather}"#,
+                       #"\begin{alignat}{1}x&=1\end{alignat}"#,
+                       #"\begin{align*}x&=\frac12\tag*{A}\\y&=\sqrt2\tag{B}\end{align*}"#,
+                       #"\begin{equation}\begin{split}x&=1\\y&=2\end{split}\tag{P}\end{equation}"#,
+                       #"\begin{equation*}x\tag{Eq $y^2$}\end{equation*}"#,
+                       #"\begin{equation*}x\tag{}\end{equation*}"#,
+                       #"\begin{equation*}x\tag*{}\end{equation*}"#]
+        for source in sources {
+            let expression = try engine.compile(source, options: options)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("rhoe-equation-tag"), source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                XCTAssertTrue(try engine.svg(expression, options: layout).contains("<svg"), source)
+            }
+        }
+        let explicit = try engine.compile(sources[3], options: options)
+        XCTAssertEqual(explicit.nextEquationNumber, 13)
+        let markup = try engine.presentationMathML(explicit).markup
+        XCTAssertTrue(markup.contains(">A<")); XCTAssertTrue(markup.contains(">B<"))
+        let tagCells = markup.components(separatedBy: "class=\"rhoe-equation-tag\"").dropFirst().map { $0.components(separatedBy: "</mtd>")[0] }
+        XCTAssertEqual(tagCells.count, 2)
+        XCTAssertFalse(tagCells[0].contains(">(</mtext>"))
+        XCTAssertTrue(tagCells[1].contains(">(</mtext>")); XCTAssertTrue(tagCells[1].contains(">)</mtext>"))
+        let override = try engine.compile(#"\begin{align}x&=1\notag\tag * {C}\\y&=2\end{align}"#, options: options)
+        XCTAssertEqual(override.nextEquationNumber, 14)
+        let overrideMarkup = try engine.presentationMathML(override).markup
+        XCTAssertTrue(overrideMarkup.contains(">C<")); XCTAssertTrue(overrideMarkup.contains(">1<")); XCTAssertTrue(overrideMarkup.contains(">3<"))
+        let numbered = try engine.compile(sources[1], options: options)
+        XCTAssertEqual(numbered.nextEquationNumber, 15)
+        var next = options; next.startingEquationNumber = numbered.nextEquationNumber
+        XCTAssertEqual(try engine.compile(sources[0], options: next).nextEquationNumber, 16)
+    }
+
+    func testTagExpandsAfterCellScopeCloses() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        let source = #"\def\T{A}\begin{equation*}\def\T{B}\tag{\T}x\end{equation*}"#
+        let markup = try engine.presentationMathML(engine.compile(source, options: options)).markup
+        XCTAssertTrue(markup.contains(">A<"))
+        XCTAssertFalse(markup.contains(">B<"))
+        let global = #"\def\T{A}\begin{equation*}\tag{\T}\gdef\T{B}x\end{equation*}"#
+        let globalMarkup = try engine.presentationMathML(engine.compile(global, options: options)).markup
+        XCTAssertTrue(globalMarkup.contains(">B<"))
+    }
+
+    func testEquationLabelsRespectLayoutAndMacroShadowing() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        let plain = try engine.compile(#"\begin{equation*}x\end{equation*}"#, options: options)
+        let tagged = try engine.compile(#"\begin{equation*}x\tag{A}\end{equation*}"#, options: options)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let a = try engine.withLayout(plain, options: layout, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(tagged, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(b.width, a.width)
+            XCTAssertNotEqual(a.data, b.data)
+        }
+        let shadowed = #"\def\tag#1{#1}\def\notag{q}\begin{align}x&=\tag{Q}\notag\end{align}"#
+        let result = try engine.compile(shadowed, options: options)
+        XCTAssertEqual(result.nextEquationNumber, 2)
+        let markup = try engine.presentationMathML(result).markup
+        XCTAssertTrue(markup.contains(">Q<")); XCTAssertTrue(markup.contains(">q<")); XCTAssertTrue(markup.contains(">1<"))
+        let nested = #"\begin{equation}\begin{split}x&=1\\y&=2\end{split}\end{equation}"#
+        XCTAssertEqual(try engine.compile(nested, options: options).nextEquationNumber, 2)
+        let siblings = #"\begin{equation}x\end{equation}+\begin{equation}y\end{equation}"#
+        XCTAssertEqual(try engine.compile(siblings, options: options).nextEquationNumber, 3)
+        let innerTag = #"\begin{equation}\begin{matrix}x\tag{M}\end{matrix}\end{equation}"#
+        let inner = try engine.compile(innerTag, options: options)
+        XCTAssertEqual(inner.nextEquationNumber, 1)
+        XCTAssertTrue(try engine.presentationMathML(inner).markup.contains(">M<"))
+    }
+
+    func testEquationTagErrorsAndRecovery() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        for source in [#"\begin{align}x&=1\tag{a}\tag{b}\end{align}"#,
+                       #"\begin{equation}x\tag{a\end{equation}"#,
+                       #"\begin{alignat}{1}x&=y&z\end{alignat}"#,
+                       #"\begin{equation}x\\y\end{equation}"#] {
+            XCTAssertThrowsError(try engine.compile(source, options: options), source)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\tag{a}"#, options: options))
+        XCTAssertThrowsError(try engine.compile(#"\begin{equation*}x\tag{$y\notag$}\end{equation*}"#, options: options))
+        XCTAssertThrowsError(try engine.compile(#"\begin{align}x&=1\\\notag\end{align}"#, options: options)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
+        }
+        var invalid = options; invalid.startingEquationNumber = 0
+        XCTAssertThrowsError(try engine.compile("x", options: invalid)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "invalidEquationNumber" } == true)
+        }
+        var overflow = options; overflow.startingEquationNumber = .max
+        XCTAssertThrowsError(try engine.compile(#"\begin{equation}x\end{equation}"#, options: overflow)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "resourceExhausted" } == true)
+        }
+        var limited = options; limited.limits.expansionSteps = 8
+        let recursive = #"\def\R{\R}\begin{equation*}x\tag{\R}\end{equation*}"#
+        XCTAssertThrowsError(try engine.compile(recursive, options: limited)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "resourceExhausted" } == true)
+        }
+        XCTAssertNoThrow(try engine.compile(#"\begin{equation}x\end{equation}"#, options: options))
     }
 
     func testTableAuthoringInvalidInputAndBudgets() throws {

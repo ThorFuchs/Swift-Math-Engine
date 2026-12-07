@@ -139,11 +139,28 @@ public enum TextCompilationContract {
                     childStyle = effective
                 case .macroBoxScope(let command, _, _, _, let contributors, let effective):
                     guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
-                          ["\\colorbox", "\\fcolorbox"].contains(command), case .row = node.kind,
+                          ["\\colorbox", "\\fcolorbox", "\\tag"].contains(command), case .row = node.kind,
                           !contributors.isEmpty, contributors.count <= budgets.tokens, node.origin.spans == contributors,
                           effective == (inherited ?? TextStyleIntent()) else { throw ContractError.invalid("Invalid color-box text scope") }
                     for span in contributors { try validateContributor(span) }
                     childStyle = effective; childAlphabet = nil
+                case .equationTagScope(let contributors, let effective):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          case .row = node.kind, !contributors.isEmpty, contributors.count <= budgets.tokens,
+                          node.origin.spans == contributors, effective == (inherited ?? TextStyleIntent()) else {
+                        throw ContractError.invalid("Invalid authenticated equation-label scope")
+                    }
+                    for span in contributors { try validateContributor(span) }
+                    childStyle = effective; childAlphabet = nil
+                case .equationTagLeaf(let contributors, let logical):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, case .atom(let text, .text, .ordinary, .normal) = node.kind,
+                          text == logical, logical.utf8.count == 1,
+                          logical.utf8.allSatisfy({ (48...57).contains($0) || $0 == 40 || $0 == 41 }),
+                          !contributors.isEmpty, contributors.count <= budgets.tokens, node.origin.spans == contributors else {
+                        throw ContractError.invalid("Invalid authenticated equation-label glyph")
+                    }
+                    for span in contributors { try validateContributor(span) }
                 case .leaf(let kind, let authoredSpan, let logical):
                     guard inherited != nil, case .atom(let text, .text, .ordinary, .normal) = node.kind,
                           text.utf8.elementsEqual(logical.utf8) else {

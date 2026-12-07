@@ -982,7 +982,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                             guard supportsCompatibilityDisplay, notation.draft.mode == .display, intent.displayProvenance != nil else {
                                 throw CoreFailure.unsupported("Authored display table requires its exact logical Core context")
                             }
-                            attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.environment.rawValue)) + "\""
+                            attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.authoredEnvironmentName ?? intent.environment.rawValue)) + "\""
                             attributes += " data-display-source-mode=\"display\""
                             if let pairs = intent.alignmentPairs { attributes += " data-alignment-pairs=\"" + String(pairs) + "\"" }
                         }
@@ -1024,6 +1024,13 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                                 content.append(.node(cell, cellStyle))
                                 content.append(.raw("</mstyle>"))
                                 if gap != nil { content.append(.raw("</mrow></mpadded>")) }
+                                content.append(.raw("</mtd>"))
+                            }
+                            if let label = intent.rowTags.first(where: { $0.row == rowIndex }) {
+                                elementCount += 1
+                                guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Equation tag output budget") }
+                                content.append(.raw("<mtd class=\"rhoe-equation-tag\" style=\"text-align:right;padding-left:1em\">"))
+                                content.append(.node(label.label, .text))
                                 content.append(.raw("</mtd>"))
                             }
                             content.append(.raw("</mtr>"))

@@ -111,7 +111,18 @@ extension Worker {
                 maximumCells: min(TableContract.maximumCells, request.notation.budgets.nodes),
                 maximumOperations: request.notation.budgets.drawOperations)
             if stretchAuthoring { try decorationBudget.charge(geometry.decorationOperations) }
-            return geometry.box
+            guard !intent.rowTags.isEmpty else { return geometry.box }
+            let labels = try intent.rowTags.map { tag -> (TableRowTag, Box) in
+                guard let label = boxes[tag.label] else { throw ContractError.invalid("Missing equation label") }
+                return (tag, label)
+            }
+            let labelWidth = labels.map { $0.1.width }.max() ?? 0
+            var result = geometry.box
+            for (tag, label) in labels {
+                result.add(label, x: geometry.box.width + em + labelWidth - label.width, y: geometry.rowBaselines[tag.row])
+            }
+            result.width = geometry.box.width + em + labelWidth
+            return result
         } catch TableLayoutGeometry.Unavailable.zeroRuleExtent {
             let spans = (intent.authoring?.horizontalRules ?? []).flatMap { $0.origin.spans }
                 + (intent.authoring?.verticalRules ?? []).flatMap { $0.origin.spans }
