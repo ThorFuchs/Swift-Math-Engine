@@ -48,8 +48,9 @@ package enum FreeTypeSVGRenderer {
                                  pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
                                  outputs: [Output], maxPixels: Int) throws -> [Result] {
         try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
-        guard !compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) else {
-            throw ContractError.invalid("Unsupported shared OpenType text layout")
+        if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            return try openTypeText(compilation: compilation, pointSize: pointSize, padding: padding,
+                                    color: color, outputs: outputs, maxPixels: maxPixels)
         }
         let projection = try OpenTypeSemanticProjector().projectMacro(compilation)
         let owner = try FreeTypeOpenTypeOwner(profile: compilation.request.selection.openTypeProfile)
@@ -68,6 +69,26 @@ package enum FreeTypeSVGRenderer {
             }
             try owner.finish()
             return results
+        }, close: { try owner.close() })
+    }
+
+    private static func openTypeText(compilation: AuthenticatedMacroCompilation, pointSize: Double, padding: Double,
+                                     color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int) throws -> [Result] {
+        let projection = try SharedOpenTypeTextProjector().project(compilation)
+        let size = try DrawingPoints(pointSize)
+        let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size)
+        return try withOwner({
+            let key = compilation.request.compile.sources.primary.key
+            let prepared = try owner.prepare(projection, size: size, token: RequestToken(id: key.documentID, generation: key.revision))
+            let layout = try OpenTypeSharedTextLayout(metrics: owner.math.metrics, requestGate: owner.math.gate)
+            let result = try layout.layout(prepared, projection: projection)
+            let list = result.displayList
+            guard list.resources == owner.closure else { throw ContractError.invalid("Combined display list/provider mismatch") }
+            let values = try render(list, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels) { resource, size, glyph in
+                try owner.outline(resource: resource, size: size, glyph: glyph)
+            }
+            try owner.finish()
+            return values
         }, close: { try owner.close() })
     }
 

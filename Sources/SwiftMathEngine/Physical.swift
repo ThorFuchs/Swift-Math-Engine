@@ -1,4 +1,6 @@
 import Foundation
+import RhoeMathNotation
+import RhoeMathModel
 #if canImport(RhoeMathHeadless)
 import RhoeMathHeadless
 #elseif canImport(SwiftMathFreeType)
@@ -65,9 +67,6 @@ extension MathEngine {
         guard case .macro(let compilation) = expression.storage else {
             throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
         }
-        if options.profile == .openTypeMath && compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            throw MathOutputError(.unsupported, "OpenType text layout is not yet available on Linux")
-        }
         guard (1...67_108_864).contains(options.maxPixels) else {
             throw MathOutputError(.failed, "Invalid pixel limit")
         }
@@ -95,7 +94,11 @@ extension MathEngine {
                     fonts: value.fonts.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
             }
         } catch let error as MathOutputError { throw error }
-        catch { throw MathOutputError(.failed, String(describing: error)) }
+        catch let error as OpenTypeProjectionFailure {
+            throw MathOutputError(error.code == .unsupportedFeature ? .unsupported : .failed, error.message)
+        } catch let error as SharedTextShapingFailure {
+            throw MathOutputError(.unsupported, error.message)
+        } catch { throw MathOutputError(.failed, String(describing: error)) }
         if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) {
             throw MathOutputError(.failed, "Request cancelled")
         }
@@ -144,7 +147,9 @@ extension MathEngine {
             maxPixels: options.maxPixels,
             budgets: expression.options.limits.internalValue)
         do { return try HeadlessEngine(openTypeResources: resources).renderSharedCompilation(compilation, request: request, outputs: requested) }
-        catch let failure as HeadlessFailure { throw MathOutputError(.failed, failure.message, diagnostics: failure.diagnostics.map(MathDiagnostic.init)) }
+        catch let failure as HeadlessFailure {
+            throw MathOutputError(failure.code == .unsupportedFeature ? .unsupported : .failed, failure.message, diagnostics: failure.diagnostics.map(MathDiagnostic.init))
+        }
         catch { throw MathOutputError(.failed, String(describing: error)) }
     }
     #endif

@@ -115,8 +115,9 @@ public struct HeadlessFailure: Error, Sendable {
     public let stage: HeadlessStage
     public let message: String
     public let diagnostics: [Diagnostic]
-    init(_ stage: HeadlessStage, _ message: String, diagnostics: [Diagnostic] = []) {
-        self.stage = stage; self.message = message; self.diagnostics = diagnostics
+    public let code: Diagnostic.Code?
+    init(_ stage: HeadlessStage, _ message: String, diagnostics: [Diagnostic] = [], code: Diagnostic.Code? = nil) {
+        self.stage = stage; self.message = message; self.diagnostics = diagnostics; self.code = code
     }
 }
 

@@ -30,14 +30,6 @@ final class TextAlphabetProductTests: XCTestCase {
         #if os(macOS) || os(Linux)
         for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
             var layout = MathLayoutOptions(); layout.profile = profile
-            #if os(Linux)
-            if profile == .openTypeMath {
-                XCTAssertThrowsError(try engine.withLayout(expression, options: layout, outputs: [.svg]) { $0 }) { error in
-                    XCTAssertEqual((error as? MathOutputError)?.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
-                }
-                continue
-            }
-            #endif
             let rendered = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
             XCTAssertEqual(rendered.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
             XCTAssertTrue(String(decoding: rendered[0].data, as: UTF8.self).contains("<path"))
@@ -55,14 +47,6 @@ final class TextAlphabetProductTests: XCTestCase {
         #if os(macOS) || os(Linux)
         for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
             var layout = MathLayoutOptions(); layout.profile = profile
-            #if os(Linux)
-            if profile == .openTypeMath {
-                XCTAssertThrowsError(try engine.withLayout(expression, options: layout, outputs: [.svg]) { $0 }) { error in
-                    XCTAssertEqual((error as? MathOutputError)?.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
-                }
-                continue
-            }
-            #endif
             let outputs = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
             XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
             XCTAssertTrue(String(decoding: outputs[0].data, as: UTF8.self).contains("<path"))
@@ -95,9 +79,6 @@ final class TextAlphabetProductTests: XCTestCase {
         for name in names {
             let expression = try engine.compile("\\text{a\\" + name + " b}")
             for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
-                #if os(Linux)
-                if profile == .openTypeMath { continue }
-                #endif
                 var options = MathLayoutOptions(); options.profile = profile
                 do {
                     let rendered = try engine.withLayout(expression, options: options, outputs: [.svg]) { $0[0] }
@@ -136,9 +117,6 @@ final class TextAlphabetProductTests: XCTestCase {
         for (inherited, explicit) in cases {
             let first = try engine.compile(inherited), second = try engine.compile(explicit)
             for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
-                #if os(Linux)
-                if profile == .openTypeMath { continue }
-                #endif
                 var options = MathLayoutOptions(); options.profile = profile
                 let a = try engine.withLayout(first, options: options, outputs: [.svg]) { $0[0] }
                 let b = try engine.withLayout(second, options: options, outputs: [.svg]) { $0[0] }
@@ -178,7 +156,7 @@ final class TextAlphabetProductTests: XCTestCase {
                     let lacksStyledDigits = ["mathit", "mathsfit", "mathfrak", "frak"].contains(font)
                     if profile == .openTypeMath && lacksStyledDigits {
                         XCTAssertThrowsError(try engine.svg(expression, options: options), "A missing selected OpenType digit representation must not be substituted") { error in
-                            XCTAssertTrue((error as? MathOutputError)?.message.contains("unsupportedFeature") == true, "\(font): \(error)")
+                            XCTAssertEqual((error as? MathOutputError)?.kind.rawValue, MathOutputError.Kind.unsupported.rawValue, "\(font): \(error)")
                         }
                     } else {
                         XCTAssertFalse(try engine.svg(expression, options: options).isEmpty, "\(font) / \(profile)")

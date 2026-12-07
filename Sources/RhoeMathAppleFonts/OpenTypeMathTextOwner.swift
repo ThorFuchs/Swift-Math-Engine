@@ -350,73 +350,24 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
             throw ContractError.invalid("Shared shaping requires its current authenticated source and owner")
         }
         try math.requestGate.validate(mathRequest, token: token)
-        let nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
-        let atoms = Dictionary(uniqueKeysWithValues: projection.atoms.map { ($0.nodeID, $0) })
-        var pending = [request.notation.draft.root], covered = Set<NodeID>(), runs: [PreparedOpenTypeMixedText.Run] = []
-        while let id = pending.popLast() {
-            guard let node = nodes[id] else { throw ContractError.invalid("Missing shared text source node") }
-            if case .row(let children) = node.kind {
-                var offset = 0
-                while offset < children.count {
-                    let first = children[offset]
-                    guard let leaf = nodes[first], let content = leaf.textIntent?.leafContent,
-                          content.kind == .ordinary || content.kind == .space, atoms[first]?.textStyle != nil else { offset += 1; continue }
-                    var group: [(NodeID, [SourceSpan], String)] = [(first, content.spans, content.logicalText)]; offset += 1
-                    while offset < children.count, let next = nodes[children[offset]],
-                          let nextContent = next.textIntent?.leafContent,
-                          nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle {
-                        group.append((next.id, nextContent.spans, nextContent.logicalText)); offset += 1
-                    }
-                    guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 }),
-                          group.allSatisfy({ covered.insert($0.0).inserted }) else { throw ContractError.invalid("Invalid shared text run") }
-                    guard let style = atoms[first]?.textStyle,
-                          let face = OpenTypeTextFace.sharedFace(for: style) else {
-                        throw ContractError.invalid("Unselected shared text family")
-                    }
-                    guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
-                    let shaped = try (projection.compilation.request.selection == .sharedV12 || (projection.compilation.request.selection == .sharedV13 || (projection.compilation.request.selection == .sharedV14 || projection.compilation.request.selection == .sharedV15)))
-                        ? shaper.shapeSharedV12Text(group.map(\.2).joined())
-                        : projection.compilation.request.selection == .sharedV11
-                        ? shaper.shapeSharedV11Text(group.map(\.2).joined())
-                        : projection.compilation.request.selection == .sharedV10
-                        ? shaper.shapeSharedV10Text(group.map(\.2).joined())
-                        : projection.compilation.request.selection == .sharedV9
-                        ? shaper.shapeSharedV9Text(group.map(\.2).joined())
-                        : projection.compilation.request.selection == .sharedV8
-                            ? shaper.shapeSharedV8Text(group.map(\.2).joined())
-                        : (projection.compilation.request.selection == .sharedV6 || projection.compilation.request.selection == .sharedV7)
-                            ? shaper.shapeExpandedText(group.map(\.2).joined()) : shaper.shapeTextRun(group.map(\.2).joined())
-                    let starts = Array(Set(shaped.glyphs.map(\.utf16Index))).sorted()
-                    guard starts.first == 0 else { throw ContractError.invalid("Missing shared initial text cluster") }
-                    let glyphs = try shaped.glyphs.map { item -> PreparedOpenTypeStyledText.Glyph in
-                        guard let i = starts.firstIndex(of: item.utf16Index) else { throw ContractError.invalid("Missing shared text cluster") }
-                        let end = i + 1 < starts.count ? starts[i + 1] : group.count
-                        guard item.utf16Index < end, end <= group.count else { throw ContractError.invalid("Invalid shared cluster bounds") }
-                        let cluster = group[item.utf16Index..<end]
-                        var retained = 0
-                        for entry in cluster {
-                            guard retained <= request.notation.budgets.drawOperations,
-                                  entry.1.count <= request.notation.budgets.drawOperations - retained else {
-                                throw ContractError.limitExceeded("shared text cluster contributors")
-                            }
-                            retained += entry.1.count
-                        }
-                        return .init(glyph: item.id, x: item.x, y: item.y, inkX: item.inkX, inkY: item.inkY,
-                            inkWidth: item.inkWidth, inkHeight: item.inkHeight, nodes: cluster.map(\.0), spans: cluster.flatMap(\.1))
-                    }
-                    runs.append(.init(owner: first, covered: group.map(\.0), face: shaped.face.id, glyphs: glyphs, advance: shaped.width))
-                }
-            }
-            guard node.kind.children.count <= request.notation.budgets.nodes - pending.count else { throw ContractError.limitExceeded("shared text traversal") }
-            pending.append(contentsOf: node.kind.children.reversed())
-        }
-        let expected = Set(projection.atoms.filter { $0.textStyle != nil }.map(\.nodeID))
-        guard covered == expected, !runs.isEmpty, runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
-            throw ContractError.invalid("Incomplete shared text source preparation")
+        let result = try SharedTextRunPreparer.prepare(projection, mathRequest: mathRequest, request: request,
+                                                       token: token, owner: math.metrics.ownerIdentity) { face, text in
+            guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
+            let selection = projection.compilation.request.selection
+            let shaped = try (selection == .sharedV12 || selection == .sharedV13 || selection == .sharedV14 || selection == .sharedV15)
+                ? shaper.shapeSharedV12Text(text)
+                : selection == .sharedV11 ? shaper.shapeSharedV11Text(text)
+                : selection == .sharedV10 ? shaper.shapeSharedV10Text(text)
+                : selection == .sharedV9 ? shaper.shapeSharedV9Text(text)
+                : selection == .sharedV8 ? shaper.shapeSharedV8Text(text)
+                : (selection == .sharedV6 || selection == .sharedV7) ? shaper.shapeExpandedText(text) : shaper.shapeTextRun(text)
+            return SharedTextShapedRun(face: shaped.face, glyphs: shaped.glyphs.map {
+                SharedTextShapedGlyph(id: $0.id, utf16Index: $0.utf16Index, x: $0.x, y: $0.y, advance: $0.advance,
+                                      inkX: $0.inkX, inkY: $0.inkY, inkWidth: $0.inkWidth, inkHeight: $0.inkHeight)
+            }, width: shaped.width, ascent: shaped.ascent, descent: shaped.descent)
         }
         expandedFonts = true
-        return .init(compilation: projection.compilation, mathRequest: mathRequest, request: request,
-                     token: token, owner: math.metrics.ownerIdentity, runs: runs)
+        return result
     }
 
     public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,

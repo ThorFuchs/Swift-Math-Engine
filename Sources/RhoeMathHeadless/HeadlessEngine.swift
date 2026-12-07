@@ -33,7 +33,7 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
         do { try close() } catch {
             let detail = "Resource cleanup failed: \(error)"
             if let failure = original as? HeadlessFailure {
-                throw HeadlessFailure(failure.stage, "\(failure.message); \(detail)", diagnostics: failure.diagnostics)
+                throw HeadlessFailure(failure.stage, "\(failure.message); \(detail)", diagnostics: failure.diagnostics, code: failure.code)
             }
             throw HeadlessFailure(.resources, "Operation failed: \(original); \(detail)")
         }
@@ -559,6 +559,8 @@ public struct HeadlessEngine: Sendable {
     private func cancelled() throws { if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) { throw HeadlessFailure(.cancelled, "Request cancelled") } }
     private func stage<T>(_ stage: HeadlessStage, _ body: () throws -> T) throws -> T {
         do { return try body() } catch let failure as HeadlessFailure { throw failure }
+        catch let failure as OpenTypeProjectionFailure { throw HeadlessFailure(stage, failure.message, code: failure.code) }
+        catch let failure as SharedTextShapingFailure { throw HeadlessFailure(stage, failure.message, code: .unsupportedFeature) }
         catch { throw HeadlessFailure(stage, String(describing: error)) }
     }
 }

@@ -1,7 +1,7 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
-var facadeDependencies: [Target.Dependency] = ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog"]
+var facadeDependencies: [Target.Dependency] = ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]
 #if os(macOS)
 facadeDependencies.append(.target(name: "RhoeMathHeadless", condition: .when(platforms: [.macOS, .iOS])))
 #endif
@@ -167,8 +167,9 @@ package.targets += [
 #if os(Linux)
 package.targets += [
     .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
+    .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype6-dev"])]),
-    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
     .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "RhoeMathModel", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "RhoeMathContractFixtures", "SwiftMathEngine"])
 ]
 #endif

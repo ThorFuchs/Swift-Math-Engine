@@ -18,7 +18,7 @@ public final class OpenTypeStyledTextShaper {
         public let face: FontResource
         public let text: String
         public let glyphs: [Glyph]
-        public let width: Double
+        public let width, ascent, descent: Double
     }
     private let owner: pthread_t
     private let font: CTFont
@@ -113,10 +113,11 @@ public final class OpenTypeStyledTextShaper {
                 throw ContractError.invalid("Core Text omitted the selected font")
             }
             let actual = rawFont as! CTFont
-            guard CTFontCopyPostScriptName(actual) as String == resource.postScriptName,
-                  CTFontGetSize(actual) == CTFontGetSize(font), CFEqual(actual, font),
-                  !CTRunGetStatus(run).contains(.rightToLeft) else {
-                throw ContractError.invalid("Core Text substituted an unselected face or direction")
+            guard CTFontGetSize(actual) == CTFontGetSize(font), !CTRunGetStatus(run).contains(.rightToLeft) else {
+                throw ContractError.invalid("Core Text returned an unselected size or direction")
+            }
+            guard CTFontCopyPostScriptName(actual) as String == resource.postScriptName, CFEqual(actual, font) else {
+                throw SharedTextShapingFailure("Selected text face cannot represent the requested glyphs")
             }
             let count = CTRunGetGlyphCount(run)
             guard count > 0, result.count + count <= 1024 else { throw ContractError.limitExceeded("Shaped glyph budget") }
@@ -129,7 +130,8 @@ public final class OpenTypeStyledTextShaper {
             CTRunGetAdvances(run, CFRange(location: 0, length: 0), &advances)
             CTRunGetStringIndices(run, CFRange(location: 0, length: 0), &indices)
             for i in 0..<count {
-                guard glyphs[i] != 0, indices[i] >= 0, indices[i] < units.count,
+                guard glyphs[i] != 0 else { throw SharedTextShapingFailure("Selected text face has no glyph for this input") }
+                guard indices[i] >= 0, indices[i] < units.count,
                       positions[i].x.isFinite, positions[i].y.isFinite, advances[i].width.isFinite else {
                     throw ContractError.invalid("Missing glyph or invalid shaped position")
                 }
@@ -142,9 +144,10 @@ public final class OpenTypeStyledTextShaper {
                                     inkX: Double(ink.minX), inkY: Double(ink.minY), inkWidth: Double(ink.width), inkHeight: Double(ink.height)))
             }
         }
-        let width = CTLineGetTypographicBounds(line, nil, nil, nil)
+        var ascent: CGFloat = 0, descent: CGFloat = 0
+        let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
         guard !result.isEmpty, width.isFinite, width >= 0 else { throw ContractError.invalid("Invalid shaped text width") }
-        return .init(face: resource, text: text, glyphs: result, width: width)
+        return .init(face: resource, text: text, glyphs: result, width: width, ascent: Double(ascent), descent: Double(descent))
     }
 
     /// The native handle remains confined to this callback and owner thread.
