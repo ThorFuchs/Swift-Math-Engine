@@ -204,6 +204,10 @@ private struct OpenTypeBox {
     var isClasslessMiddle = false
     var accentScriptBase: OpenTypeAccentScriptBase?
     var operatorItalicCorrection: Double?
+    // Selected KaTeX text-family digits retain their reference adjacency correction.
+    var digitCorrectionFamily: KaTeXFontFace?
+    var digitFollowingFamily: KaTeXFontFace?
+    var digitItalicCorrection = 0.0
     var spacingStyle: MathStyle?
     var logicalTop: Double?
     var logicalBottom: Double?
@@ -502,6 +506,11 @@ private struct OpenTypeWorker {
             let scale = size.value / request.nominalSize.value
             guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable text scale") }
             var box = OpenTypeBox(); box.width = run.advance * scale; box.atomClass = .ordinary
+            if let recipe = node.fontRecipe, StyledDigitContract.admits(recipe),
+               recipe.physicalFace == .mainItalic, recipe.correction == .textFamilyAdjacency {
+                box.digitCorrectionFamily = recipe.physicalFace; box.digitFollowingFamily = recipe.physicalFace
+                box.digitItalicCorrection = try KaTeXMetrics.fontStyleCharacter(recipe).italic * size.value
+            }
             box.spacingStyle = style.math; box.spacingSize = size
             for g in run.glyphs {
                 guard let owner = g.nodes.first, !g.spans.isEmpty else { throw ContractError.invalid("Unbound mixed cluster") }
@@ -778,6 +787,11 @@ private struct OpenTypeWorker {
             box.width += try p(glyph.advance)
             if atom.scalars.count == 1 { box.anchor = .init(glyph:glyph.glyph,size:size.value) }
         }
+        if case .openTypeSharedMathTextStyledDigits = request.resources.resolution,
+           let recipe = nodes[id]?.fontRecipe, recipe.physicalFace == .mainItalic,
+           recipe.correction == .textFamilyAdjacency, atom.atomClass == .ordinary {
+            box.digitFollowingFamily = recipe.physicalFace
+        }
         return box
     }
 
@@ -796,6 +810,14 @@ private struct OpenTypeWorker {
             }
             guard fragments.allSatisfy({ $0.fragments == nil }) else {
                 throw ContractError.invalid("W24 row requires flat atomic fragments")
+            }
+            if fragments.count > 1 {
+                for i in 0..<(fragments.count - 1) {
+                    if let family = fragments[i].digitCorrectionFamily, family == fragments[i + 1].digitFollowingFamily {
+                        fragments[i].width -= fragments[i].digitItalicCorrection
+                        fragments[i].digitItalicCorrection = 0
+                    }
+                }
             }
             let plan = try OpenTypeExplicitRowSpacing.plan(fragments.map {
                 .init(atomClass:($0.isExplicitGlue || $0.isClasslessMiddle) ? nil:$0.atomClass,
@@ -1938,9 +1960,16 @@ public struct OpenTypeSharedTextLayout {
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
               prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
               projection.compilation.notation == request.notation, request.profile == metrics.profile,
-              request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed,
-              case .openTypeSharedMathText(let identity) = request.resources.resolution, identity == metrics.identity else {
+              request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed else {
             throw ContractError.invalid("Shared text source, owner or resource mismatch")
+        }
+        let digitNodes = Set(request.notation.draft.nodes.filter { $0.fontRecipe.map(StyledDigitContract.admits) == true }.map(\.id))
+        switch request.resources.resolution {
+        case .openTypeSharedMathText(let identity) where identity == metrics.identity && digitNodes.isEmpty: break
+        case .openTypeSharedMathTextStyledDigits(let identity) where identity == metrics.identity && !digitNodes.isEmpty:
+            let provided = Set(prepared.runs.filter { digitNodes.contains($0.owner) }.map(\.owner))
+            guard provided == digitNodes else { throw ContractError.invalid("Styled digit preparation is incomplete") }
+        default: throw ContractError.invalid("Shared text resource selection mismatch")
         }
         let checked = try SharedOpenTypeTextProjector().project(prepared.compilation)
         guard checked.atoms == projection.atoms, checked.delimiters == projection.delimiters else { throw ContractError.invalid("Shared text projection differs from its source") }

@@ -129,7 +129,7 @@ let package = Package(
         .testTarget(name: "RhoeMathNotationTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
         .testTarget(name: "RhoeMathFoundationContractTests", dependencies: ["RhoeMath", "RhoeMathContractFixtures", "RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathContractTests"),
         .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/RhoeMathOpenTypeSharedTests"),
-        .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathMathML"]),
+        .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathMathML", "RhoeMathNotation"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "RhoeMathModel", "RhoeMathNotation", "RhoeMathCatalog"])
     ],
     swiftLanguageModes: [.v6]
@@ -170,6 +170,6 @@ package.targets += [
     .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype6-dev"])]),
     .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
-    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "RhoeMathModel", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "RhoeMathContractFixtures", "SwiftMathEngine"])
+    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "RhoeMathModel", "RhoeMathFontData", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "RhoeMathContractFixtures", "SwiftMathEngine"])
 ]
 #endif

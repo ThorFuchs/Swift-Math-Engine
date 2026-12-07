@@ -325,7 +325,7 @@ public struct HeadlessEngine: Sendable {
 
     private func macroOpenTypeMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                                _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
-        if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
+        if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil || $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
             return try sharedOpenTypeTextMany(compilation, request, registry, producer, outputs: outputs)
         }
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
@@ -361,9 +361,13 @@ public struct HeadlessEngine: Sendable {
         var faces: [OpenTypeTextFace: Data] = [:]
         for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
         let owner = try stage(.resources) {
-            try OpenTypeMathTextOwner(sharedMathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize),
-                physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData(),
-                sharedProfile: compilation.request.selection.openTypeProfile)
+            let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
+            let digitFonts = try needsDigits ? kaTeXOwner(registry) : nil
+            do {
+                return try OpenTypeMathTextOwner(sharedMathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize),
+                    physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData(),
+                    sharedProfile: compilation.request.selection.openTypeProfile, digitFonts: digitFonts)
+            } catch { try? digitFonts?.close(); throw error }
         }
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)

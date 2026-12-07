@@ -39,9 +39,9 @@ The current OpenType shared-text owner has four pinned STIX Two Text Roman
 faces. Sans-serif and monospace text require additional supported font and
 shaping contracts. On Linux, the shared OpenType text path uses HarfBuzz with the same four
 verified STIX faces and the existing FreeType outline provider. The
-KaTeX-compatible profile supplies its existing text faces on Linux. For OpenType math, styled digits under `\mathit`,
-`\mathsfit`, `\mathfrak` and `\frak` currently fail rather than changing the
-selected glyph identity. The public API reports those projections as typed unsupported output errors.
+KaTeX-compatible profile supplies its existing text faces on Linux. For OpenType math, styled digits under `\mathit`, `\mathsfit`,
+`\mathfrak` and `\frak` use the exact bundled faces documented in
+[SM05.2.2](../SM05.2.2/README.md); unrelated mappings continue to refuse.
 
 No new font resources or rendering backends were added. General text shaping,
 font fallback, the full reference text-symbol and accent inventory, and broad

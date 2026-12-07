@@ -30,9 +30,8 @@ Linux uses the system HarfBuzz library, resolved with `pkg-config`. Ubuntu's
 additional component notices, which distributors should review alongside
 FreeType and Cairo. No library or font binaries are added to this repository.
 
-The bundled math face has no italic, italic-sans or fraktur digit alphabet
-corresponding to the selected KaTeX physical faces. Those digit projections
-continue to refuse rather than use an unrelated font. Public output reports
-them as typed unsupported errors. Combining marks and the complete text-symbol
+The bundled math face has no italic, italic-sans or fraktur digit alphabet.
+[SM05.2.2](../SM05.2.2/README.md) connects those authenticated digit recipes
+to the exact bundled KaTeX faces. Combining marks and the complete text-symbol
 and accent inventory remain constrained by the existing authenticated parser
 and projection policies; the shaping backend alone does not grant them.

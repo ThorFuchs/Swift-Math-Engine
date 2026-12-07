@@ -48,8 +48,8 @@ package enum FreeTypeSVGRenderer {
                                  pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
                                  outputs: [Output], maxPixels: Int) throws -> [Result] {
         try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
-        if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            return try openTypeText(compilation: compilation, pointSize: pointSize, padding: padding,
+        if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil || $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
+            return try openTypeText(compilation: compilation, registry: registry, pointSize: pointSize, padding: padding,
                                     color: color, outputs: outputs, maxPixels: maxPixels)
         }
         let projection = try OpenTypeSemanticProjector().projectMacro(compilation)
@@ -72,11 +72,12 @@ package enum FreeTypeSVGRenderer {
         }, close: { try owner.close() })
     }
 
-    private static func openTypeText(compilation: AuthenticatedMacroCompilation, pointSize: Double, padding: Double,
+    private static func openTypeText(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot, pointSize: Double, padding: Double,
                                      color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int) throws -> [Result] {
         let projection = try SharedOpenTypeTextProjector().project(compilation)
         let size = try DrawingPoints(pointSize)
-        let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size)
+        let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
+        let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size, registry: registry, needsDigits: needsDigits)
         return try withOwner({
             let key = compilation.request.compile.sources.primary.key
             let prepared = try owner.prepare(projection, size: size, token: RequestToken(id: key.documentID, generation: key.revision))

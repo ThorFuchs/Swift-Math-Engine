@@ -1,6 +1,7 @@
 import Foundation
 import RhoeMathModel
 import RhoeMathFontData
+import RhoeMathCatalog
 import RhoeMathNotation
 import RhoeMathOpenTypeResources
 
@@ -9,18 +10,24 @@ package final class FreeTypeOpenTypeTextOwner {
     package let math: FreeTypeOpenTypeOwner
     package let closure: FontClosure
     private let faces: [OpenTypeTextFace: HarfBuzzTextFace]
+    private let digitFonts: FreeTypeKaTeXOwner?
     private var active = false
 
-    package init(profile: LayoutProfile, size: DrawingPoints) throws {
+    package init(profile: LayoutProfile, size: DrawingPoints, registry: RegistrySnapshot, needsDigits: Bool) throws {
         let math = try FreeTypeOpenTypeOwner(profile: profile)
         do {
             var faces: [OpenTypeTextFace: HarfBuzzTextFace] = [:]
             for face in OpenTypeTextFace.allCases {
                 faces[face] = try HarfBuzzTextFace(bytes: OpenTypeMathResources.stixTextData(face), face: face, size: size)
             }
-            let closure = try FontClosure(resolution: .openTypeSharedMathText(math.metrics.identity),
-                                          fonts: [math.metrics.identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }, stage: .observed)
-            self.math = math; self.faces = faces; self.closure = closure
+            let digitFonts = try needsDigits ? FreeTypeKaTeXOwner(registry: registry) : nil
+            let digits = try needsDigits ? StyledDigitContract.resources() : []
+            if let digitFonts, !digits.allSatisfy({ digitFonts.closure.fonts.contains($0) }) {
+                try? digitFonts.close(); throw ContractError.invalid("Styled-digit provider identity mismatch")
+            }
+            let closure = try FontClosure(resolution: needsDigits ? .openTypeSharedMathTextStyledDigits(math.metrics.identity) : .openTypeSharedMathText(math.metrics.identity),
+                                          fonts: [math.metrics.identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + digits, stage: .observed)
+            self.math = math; self.faces = faces; self.closure = closure; self.digitFonts = digitFonts
         } catch { try? math.close(); throw error }
     }
 
@@ -32,7 +39,10 @@ package final class FreeTypeOpenTypeTextOwner {
         let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
                                         nominalSize: size, resources: closure, overflow: .unbounded)
         return try SharedTextRunPreparer.prepare(projection, mathRequest: mathRequest, request: request,
-                                                 token: token, owner: math.metrics.ownerIdentity) { face, text in
+                                                 token: token, owner: math.metrics.ownerIdentity, styledDigit: { node, recipe in
+            guard let digitFonts = self.digitFonts else { throw ContractError.invalid("Missing styled-digit font owner") }
+            return try StyledDigitPreparation.prepare(node: node, recipe: recipe, metrics: digitFonts.metrics, size: size)
+        }) { face, text in
             guard let shaper = faces[face] else { throw ContractError.invalid("Missing selected text face") }
             return try shaper.shape(text)
         }
@@ -43,6 +53,9 @@ package final class FreeTypeOpenTypeTextOwner {
         let request = try math.gate.activeRequest()
         let allowed = try [MathStyle.text, .script, .scriptScript].map { try math.metrics.size(for: $0, nominal: request.nominalSize) }
         guard allowed.contains(size) else { throw ContractError.invalid("Text font size outside active style envelope") }
+        if let digitFonts, try StyledDigitContract.resources().contains(resource) {
+            return try digitFonts.face(for: resource.id).observe(glyph: glyph, pointSize: size).path
+        }
         for (face, owner) in faces where try face.resource() == resource { return try owner.outline(size: size, glyph: glyph) }
         throw ContractError.invalid("Unknown combined font identity")
     }
@@ -50,6 +63,7 @@ package final class FreeTypeOpenTypeTextOwner {
     package func close() throws {
         var first: (any Error)?
         for owner in faces.values { do { try owner.close() } catch { if first == nil { first = error } } }
+        do { try digitFonts?.close() } catch { if first == nil { first = error } }
         do { try math.close() } catch { if first == nil { first = error } }
         active = false
         if let first { throw first }

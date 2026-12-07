@@ -115,6 +115,8 @@ public enum ResourceResolution: Codable, Hashable, Sendable {
     case openTypeMathText(OpenTypeMathResourceIdentity)
     /// Explicit W26 math and pinned STIX text faces for shared authenticated source.
     case openTypeSharedMathText(OpenTypeMathResourceIdentity)
+    /// W26 math and STIX text with the three exact selected KaTeX digit faces.
+    case openTypeSharedMathTextStyledDigits(OpenTypeMathResourceIdentity)
     case typographyAdapter(TypographySelection)
     /// Production compatibility resources, separate from the semantic typography alias catalogue.
     case katexCompatibility(commit: String, inventorySHA256: SHA256Digest)
@@ -145,6 +147,12 @@ public struct FontClosure: Codable, Hashable, Sendable {
             guard identity == (try OpenTypeW26DotlessContract.resources),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
+            }
+        case .openTypeSharedMathTextStyledDigits(let identity):
+            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + StyledDigitContract.resources()
+            guard identity == (try OpenTypeW26DotlessContract.resources),
+                  fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
+                throw ContractError.invalid("Unselected shared math/text/styled-digit closure")
             }
         case .typographyAdapter: break
         case .katexCompatibility(let commit, _):

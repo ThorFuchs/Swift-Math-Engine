@@ -38,6 +38,14 @@ public struct SharedOpenTypeTextProjector: Sendable {
         var atoms: [TextOpenTypeStyledProjection.Atom] = []
         var delimiters: [OpenTypeSemanticDelimiter] = []
         for node in doc.draft.nodes {
+            if selection == .sharedV15, let recipe = node.fontRecipe {
+                guard W24Contract.admitsSelectedFontRecipe(recipe) else {
+                    throw OpenTypeProjectionFailure(code: .resourceMismatch, nodeID: node.id, message: "Unselected font recipe")
+                }
+                if !StyledDigitContract.admits(recipe) {
+                    try OpenTypeSemanticProjector().requireCommonEncodedFontStyle(recipe, node: node)
+                }
+            }
             if structural, let intent = node.delimiterIntent {
                 guard remaining > 0, let definition = intent.definition,
                       definition.logicalText.unicodeScalars.count <= 1 else {

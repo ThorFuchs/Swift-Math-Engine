@@ -12,6 +12,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     public let closure: FontClosure
     private let thread: pthread_t
     private let shapers: [OpenTypeTextFace: OpenTypeStyledTextShaper]
+    private let digitFonts: KaTeXFontProvider?
     private let size: DrawingPoints
     private var active: LayoutRequest?
     private var activeMath: LayoutRequest?
@@ -27,14 +28,15 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     /// Explicit combined owner for the shared macro source and pinned W26 roles.
     public convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
-                            sharedProfile: LayoutProfile = .openTypeMacroSharedV1) throws {
+                            sharedProfile: LayoutProfile = .openTypeMacroSharedV1,
+                            digitFonts: KaTeXFontProvider? = nil) throws {
         guard sharedProfile == .openTypeMacroSharedV1 || sharedProfile == .openTypeMacroSharedV3 || sharedProfile == .openTypeMacroSharedV4 || sharedProfile == .openTypeMacroSharedV5 || sharedProfile == .openTypeMacroSharedV6 || sharedProfile == .openTypeMacroSharedV7 || sharedProfile == .openTypeMacroSharedV8 || (sharedProfile == .openTypeMacroSharedV9 || (sharedProfile == .openTypeMacroSharedV10 || (sharedProfile == .openTypeMacroSharedV11 || (sharedProfile == .openTypeMacroSharedV12 || (sharedProfile == .openTypeMacroSharedV13 || (sharedProfile == .openTypeMacroSharedV14 || sharedProfile == .openTypeMacroSharedV15)))))) else { throw ContractError.invalid("Unselected shared math/text profile") }
         try self.init(mathData: sharedMathData, textData: textData, nominalSize: nominalSize,
-                      profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
+                      profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData, digitFonts: digitFonts)
     }
 
     private init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
-                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?) throws {
+                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?, digitFonts: KaTeXFontProvider? = nil) throws {
         guard Set(textData.keys) == Set(OpenTypeTextFace.allCases), nominalSize.value > 0 else {
             throw ContractError.invalid("Combined owner requires four exact text faces and a positive size")
         }
@@ -46,9 +48,16 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
             for face in OpenTypeTextFace.allCases {
                 selected[face] = try OpenTypeStyledTextShaper(data: textData[face]!, face: face, pointSize: nominalSize.value)
             }
-            closure = try FontClosure(resolution: (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity),
-                fonts: [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }, stage: .observed)
-            math = mathOwner; shapers = selected; size = nominalSize; thread = pthread_self()
+            let originalResolution: ResourceResolution = (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity)
+            let digits = try digitFonts == nil ? [] : StyledDigitContract.resources()
+            if let digitFonts {
+                guard profile == .openTypeMacroSharedV15, digits.allSatisfy({ digitFonts.closure.fonts.contains($0) }) else {
+                    throw ContractError.invalid("Styled-digit provider identity mismatch")
+                }
+            }
+            closure = try FontClosure(resolution: digitFonts == nil ? originalResolution : .openTypeSharedMathTextStyledDigits(identity),
+                fonts: [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + digits, stage: .observed)
+            math = mathOwner; shapers = selected; size = nominalSize; thread = pthread_self(); self.digitFonts = digitFonts
         } catch { try? mathOwner.close(); throw error }
     }
 
@@ -351,7 +360,11 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }
         try math.requestGate.validate(mathRequest, token: token)
         let result = try SharedTextRunPreparer.prepare(projection, mathRequest: mathRequest, request: request,
-                                                       token: token, owner: math.metrics.ownerIdentity) { face, text in
+                                                       token: token, owner: math.metrics.ownerIdentity,
+                                                       styledDigit: { node, recipe in
+            guard let digitFonts = self.digitFonts else { throw ContractError.invalid("Missing styled-digit font owner") }
+            return try StyledDigitPreparation.prepare(node: node, recipe: recipe, metrics: digitFonts.metrics, size: self.size)
+        }) { face, text in
             guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
             let selection = projection.compilation.request.selection
             let shaped = try (selection == .sharedV12 || selection == .sharedV13 || selection == .sharedV14 || selection == .sharedV15)
@@ -377,6 +390,11 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }
         try math.requestGate.validate(current)
         if id == math.metrics.identity.font.id { return try math.withVerifiedFont(id, pointSize: pointSize, body: body) }
+        if let digitFonts, try StyledDigitContract.resources().contains(where: { $0.id == id }) {
+            let allowed = try [MathStyle.text, .script, .scriptScript].map { try math.metrics.size(for: $0, nominal: size) }
+            guard allowed.contains(pointSize) else { throw ContractError.invalid("Unselected scaled digit font") }
+            return try digitFonts.withVerifiedFont(id, pointSize: pointSize, body: body)
+        }
         for (face, owner) in shapers where try face.resource().id == id {
             if pointSize == size { return try owner.withVerifiedFont(pointSize: pointSize, body: body) }
             let allowed = try [MathStyle.script, .scriptScript].map { try math.metrics.size(for: $0, nominal: size) }
@@ -390,7 +408,11 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active == nil else {
             throw ContractError.invalid("Invalid combined owner close")
         }
-        for shaper in shapers.values { try shaper.close() }
-        try math.close(); closed = true
+        var first: (any Error)?
+        for shaper in shapers.values { do { try shaper.close() } catch { if first == nil { first = error } } }
+        do { try digitFonts?.close() } catch { if first == nil { first = error } }
+        do { try math.close() } catch { if first == nil { first = error } }
+        closed = true
+        if let first { throw first }
     }
 }

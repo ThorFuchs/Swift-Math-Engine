@@ -31,6 +31,7 @@ package struct SharedTextShapedRun: Sendable {
 package enum SharedTextRunPreparer {
     package static func prepare(_ projection: SharedOpenTypeTextProjection, mathRequest: LayoutRequest,
                                 request: LayoutRequest, token: RequestToken, owner: UUID,
+                                styledDigit: ((NotationNode, FontAtomRecipe) throws -> PreparedOpenTypeMixedText.Run)? = nil,
                                 shape: (OpenTypeTextFace, String) throws -> SharedTextShapedRun) throws -> PreparedOpenTypeSharedText {
         guard projection.compilation.notation == request.notation, mathRequest.notation == request.notation else {
             throw ContractError.invalid("Shared shaping requires the current authenticated source")
@@ -85,7 +86,20 @@ package enum SharedTextRunPreparer {
             pending.append(contentsOf: node.kind.children.reversed())
         }
         let expected = Set(projection.atoms.filter { $0.textStyle != nil }.map(\.nodeID))
-        guard covered == expected, !runs.isEmpty, runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
+        guard covered == expected else { throw ContractError.invalid("Incomplete shared text coverage") }
+        for node in request.notation.draft.nodes {
+            guard let recipe = node.fontRecipe, StyledDigitContract.admits(recipe) else { continue }
+            guard let styledDigit else { throw ContractError.invalid("Missing exact styled-digit owner") }
+            let run = try styledDigit(node, recipe)
+            let selectedFace = try StyledDigitContract.resources().first { $0.postScriptName == "KaTeX_" + recipe.physicalFace.rawValue }
+            guard let selectedFace, run.owner == node.id, run.covered == [node.id], run.face == selectedFace.id,
+                  run.glyphs.count == 1, run.glyphs[0].nodes == [node.id], run.glyphs[0].spans == node.origin.spans,
+                  request.resources.fonts.contains(selectedFace), covered.insert(node.id).inserted else {
+                throw ContractError.invalid("Styled digit lost its exact font or original source")
+            }
+            runs.append(run)
+        }
+        guard !runs.isEmpty, runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
             throw ContractError.invalid("Incomplete shared text source preparation")
         }
         return .init(compilation: projection.compilation, mathRequest: mathRequest, request: request, token: token, owner: owner, runs: runs)

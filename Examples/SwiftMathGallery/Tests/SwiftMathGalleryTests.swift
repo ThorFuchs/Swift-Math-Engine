@@ -149,4 +149,20 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testStyledDigitsUsePinnedFacesInBothProfiles() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let expression = try engine.compile(#"\mathit{012}+\mathsfit{345}+\mathfrak{6789}"#)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                let svg = String(decoding: outputs[0].data, as: UTF8.self)
+                for face in ["Main-Italic", "SansSerif-Italic", "Fraktur-Regular"] { XCTAssertTrue(svg.contains("katex-0.19.0/" + face), face) }
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
 }

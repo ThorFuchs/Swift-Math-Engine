@@ -153,14 +153,7 @@ final class TextAlphabetProductTests: XCTestCase {
                 XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<msub"), font)
                 for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
                     var options = MathLayoutOptions(); options.profile = profile
-                    let lacksStyledDigits = ["mathit", "mathsfit", "mathfrak", "frak"].contains(font)
-                    if profile == .openTypeMath && lacksStyledDigits {
-                        XCTAssertThrowsError(try engine.svg(expression, options: options), "A missing selected OpenType digit representation must not be substituted") { error in
-                            XCTAssertEqual((error as? MathOutputError)?.kind.rawValue, MathOutputError.Kind.unsupported.rawValue, "\(font): \(error)")
-                        }
-                    } else {
-                        XCTAssertFalse(try engine.svg(expression, options: options).isEmpty, "\(font) / \(profile)")
-                    }
+                    XCTAssertFalse(try engine.svg(expression, options: options).isEmpty, "\(font) / \(profile)")
                 }
             } catch { XCTFail("\(font): \(error)") }
         }
