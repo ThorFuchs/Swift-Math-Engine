@@ -6,7 +6,13 @@ public enum KaTeXFontAssets {
     public static let revision = "W01.katex-fonts.v1"
     public static let commit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
     public static var rootURL: URL {
+        #if os(Linux)
+        // Foundation treats the copied directory as the resourceURL on Linux.
+        // The SwiftPM .copy rule places it directly under the bundle root.
+        Bundle.module.bundleURL.appendingPathComponent("Resources", isDirectory: true)
+        #else
         Bundle.module.resourceURL!.appendingPathComponent("Resources", isDirectory: true)
+        #endif
     }
     public static var inventoryURL: URL { rootURL.appendingPathComponent("font-inventory.json") }
     public static func fontURL(fileName: String) -> URL? {

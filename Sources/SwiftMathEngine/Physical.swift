@@ -1,6 +1,8 @@
 import Foundation
 #if canImport(RhoeMathHeadless)
 import RhoeMathHeadless
+#elseif canImport(SwiftMathFreeType)
+import SwiftMathFreeType
 #endif
 
 public enum MathLayoutProfile: Sendable { case kaTeXCompatible, openTypeMath }
@@ -57,6 +59,39 @@ extension MathEngine {
                          fonts: value.fontResources.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
         }
         return try body(snapshots)
+        #elseif canImport(SwiftMathFreeType)
+        guard !outputs.isEmpty, outputs.count <= 8 else { throw MathOutputError(.failed, "One to eight outputs are required") }
+        guard outputs.allSatisfy({ if case .svg = $0 { return true }; return false }) else {
+            throw MathOutputError(.unavailable, "Only SVG physical output is available on Linux")
+        }
+        guard options.fontProvider == nil else { throw MathOutputError(.unsupported, "Custom fonts are not supported on Linux") }
+        guard case .macro(let compilation) = expression.storage else {
+            throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
+        }
+        if options.profile == .openTypeMath && compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            throw MathOutputError(.unsupported, "OpenType text layout is not yet available on Linux")
+        }
+        guard (1...67_108_864).contains(options.maxPixels) else {
+            throw MathOutputError(.failed, "Invalid pixel limit")
+        }
+        if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) {
+            throw MathOutputError(.failed, "Request cancelled")
+        }
+        let snapshot: MathRenderedOutput
+        do {
+            let color = (options.foreground.red, options.foreground.green, options.foreground.blue, options.foreground.alpha)
+            let value = try options.profile == .kaTeXCompatible
+                ? FreeTypeSVGRenderer.kaTeX(compilation: compilation, registry: expression.registry, pointSize: options.pointSize, padding: options.padding, color: color)
+                : FreeTypeSVGRenderer.openType(compilation: compilation, registry: expression.registry, pointSize: options.pointSize, padding: options.padding, color: color)
+            snapshot = MathRenderedOutput(data: value.data, mediaType: "image/svg+xml", width: value.width,
+                height: value.height, baseline: value.baseline,
+                fonts: value.fonts.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
+        } catch let error as MathOutputError { throw error }
+        catch { throw MathOutputError(.failed, String(describing: error)) }
+        if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) {
+            throw MathOutputError(.failed, "Request cancelled")
+        }
+        return try body(outputs.map { _ in snapshot })
         #else
         throw MathOutputError(.unavailable, "Physical rendering is unavailable on this platform")
         #endif

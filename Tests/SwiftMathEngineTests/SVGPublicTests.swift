@@ -5,7 +5,7 @@ import FoundationXML
 import XCTest
 import SwiftMathEngine
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 private final class SVGRootInspector: NSObject, XMLParserDelegate {
     var root: [String: String]?
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes: [String: String]) {
@@ -13,6 +13,7 @@ private final class SVGRootInspector: NSObject, XMLParserDelegate {
     }
 }
 final class SVGPublicTests: XCTestCase {
+    #if os(macOS)
     func testSharedLayoutExportsStandaloneSVGAlongsidePDFAndPNG() throws {
         let engine = MathEngine()
         let expression = try engine.compile(#"\frac{x}{\sqrt{2}}+y^2"#)
@@ -46,6 +47,8 @@ final class SVGPublicTests: XCTestCase {
         }
     }
 
+    #endif
+
     func testMathematicalShapesAndColorOnBothProfiles() throws {
         let engine = MathEngine()
         let inputs = ["x+1", #"\frac{1}{\frac{x}{y}}"#, #"\sqrt{x}"#, #"x_i^2"#,
@@ -64,10 +67,46 @@ final class SVGPublicTests: XCTestCase {
         XCTAssertThrowsError(try engine.svg(engine.compile("x"), options: invalid))
         let empty = try engine.svg(engine.compile(""))
         XCTAssertTrue(empty.contains("<svg")); XCTAssertFalse(empty.contains("<path"))
+        #if os(macOS)
         let whitespace = try engine.svg(engine.compile(#"\text{ }"#))
         XCTAssertTrue(XMLParser(data: Data(whitespace.utf8)).parse())
+        #else
+        XCTAssertThrowsError(try engine.svg(engine.compile(#"\text{ }"#)))
+        #endif
         var noPadding = MathLayoutOptions(); noPadding.padding = 0
         XCTAssertThrowsError(try engine.svg(engine.compile(""), options: noPadding))
+    }
+
+    func testSVGViewportIdentityAndScopedCallback() throws {
+        enum CallbackFailure: Error { case expected }
+        let engine = MathEngine()
+        let expression = try engine.compile(#"\frac{x}{\sqrt{2}}"#)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let artifacts = try engine.withLayout(expression, options: options, outputs: [.svg, .svg]) { $0 }
+            XCTAssertEqual(artifacts[0].data, artifacts[1].data)
+            XCTAssertEqual(artifacts[0].fonts, artifacts[1].fonts)
+            XCTAssertFalse(artifacts[0].fonts.isEmpty)
+            let parser = XMLParser(data: artifacts[0].data), inspector = SVGRootInspector()
+            parser.delegate = inspector
+            XCTAssertTrue(parser.parse())
+            let root = try XCTUnwrap(inspector.root)
+            XCTAssertEqual(Double(try XCTUnwrap(root["width"])), artifacts[0].width)
+            XCTAssertEqual(Double(try XCTUnwrap(root["height"])), artifacts[0].height)
+            XCTAssertEqual(Double(try XCTUnwrap(root["data-baseline-y"])), artifacts[0].baseline)
+            XCTAssertEqual(root["viewBox"], "0 0 \(artifacts[0].width) \(artifacts[0].height)")
+            XCTAssertThrowsError(try engine.withLayout(expression, options: options, outputs: [.svg]) { _ in
+                throw CallbackFailure.expected
+            }) { XCTAssertTrue($0 is CallbackFailure) }
+        }
+        #if os(Linux)
+        XCTAssertThrowsError(try engine.pdf(expression)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unavailable)
+        }
+        XCTAssertThrowsError(try engine.png(expression)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unavailable)
+        }
+        #endif
     }
 
     func testCallerMacroAndMalformedInput() throws {

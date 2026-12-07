@@ -5,6 +5,9 @@ var facadeDependencies: [Target.Dependency] = ["SwiftMathStructural", "RhoeMathM
 #if os(macOS)
 facadeDependencies.append(.target(name: "RhoeMathHeadless", condition: .when(platforms: [.macOS, .iOS])))
 #endif
+#if os(Linux)
+facadeDependencies.append("SwiftMathFreeType")
+#endif
 
 var layoutTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathLayout", "RhoeMathFixtureKit", "RhoeMathContractFixtures"]
 var sharedTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]
@@ -158,5 +161,13 @@ package.targets += [
     .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"]),
     .target(name: "RhoeMathSwiftUI", dependencies: ["RhoeMathModel", "RhoeMathQuartz"]),
     .testTarget(name: "RhoeMathSwiftUITests", dependencies: ["RhoeMathModel", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures", "RhoeMathQuartz", "RhoeMathSwiftUI"])
+]
+#endif
+
+#if os(Linux)
+package.targets += [
+    .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype6-dev"])]),
+    .target(name: "SwiftMathFreeType", dependencies: ["CFreeType", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
+    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "RhoeMathModel", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "SwiftMathEngine"])
 ]
 #endif

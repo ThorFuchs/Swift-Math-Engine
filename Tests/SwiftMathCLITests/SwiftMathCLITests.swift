@@ -4,7 +4,10 @@ import XCTest
 #if os(macOS) || os(Linux)
 final class SwiftMathCLITests: XCTestCase {
     private func runCLI(_ arguments: [String], input: String = "") throws -> (Int32, String, String) {
-        let executable = Bundle(for: Self.self).bundleURL.deletingLastPathComponent().appendingPathComponent("swift-math")
+        let bundle = Bundle(for: Self.self).bundleURL
+        let candidates = [bundle.appendingPathComponent("swift-math"),
+                          bundle.deletingLastPathComponent().appendingPathComponent("swift-math")]
+        let executable = try XCTUnwrap(candidates.first(where: { FileManager.default.isExecutableFile(atPath: $0.path) }))
         let process = Process()
         process.executableURL = executable
         process.arguments = arguments
@@ -42,7 +45,7 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(standard.0, 0); XCTAssertTrue(standard.1.contains("<math")); XCTAssertTrue(standard.2.contains("stylesheet"))
     }
 
-    #if os(macOS)
+    #if os(macOS) || os(Linux)
     func testSVGFromStdinAndFile() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

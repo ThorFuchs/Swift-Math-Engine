@@ -18,27 +18,11 @@ public struct FormulaViewport: Sendable {
     public var scaledMathAxis: Double { metrics.mathAxis.value * scale }
 
     public init(metrics: FormulaMetrics, scale: Double = 1, padding: Double = 0) throws {
-        guard scale.isFinite, scale > 0, padding.isFinite, padding >= 0 else {
-            throw ContractError.invalid("Invalid drawing scale or padding")
-        }
-        let ink = metrics.inkBounds
-        let minX = min(0, ink.origin.x.value)
-        let maxX = max(metrics.advance.value, ink.origin.x.value + ink.width.value)
-        let minY = min(-metrics.descent.value, ink.origin.y.value)
-        let maxY = max(metrics.ascent.value, ink.origin.y.value + ink.height.value)
-        let width = (maxX - minX) * scale + 2 * padding
-        let height = (maxY - minY) * scale + 2 * padding
-        let x = padding - minX * scale
-        let y = padding + maxY * scale
-        guard [minX, maxX, minY, maxY, width, height, x, y, metrics.advance.value * scale,
-               metrics.ascent.value * scale, metrics.descent.value * scale, metrics.mathAxis.value * scale]
-            .allSatisfy(\.isFinite) else {
-            throw ContractError.invalid("Drawing viewport overflow")
-        }
+        let frame = try FormulaViewportGeometry(metrics: metrics, scale: scale, padding: padding)
         self.metrics = metrics; self.scale = scale; self.padding = padding
-        mathBounds = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        size = CGSize(width: width, height: height)
-        baseline = CGPoint(x: x, y: y)
+        mathBounds = CGRect(x: frame.minX, y: frame.minY, width: frame.maxX - frame.minX, height: frame.maxY - frame.minY)
+        size = CGSize(width: frame.width, height: frame.height)
+        baseline = CGPoint(x: frame.baselineX, y: frame.baselineY)
     }
 
     /// Exactly one Y inversion for a downward-Y destination; PDF uses upward Y.
