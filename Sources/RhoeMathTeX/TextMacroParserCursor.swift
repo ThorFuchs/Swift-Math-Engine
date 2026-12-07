@@ -371,6 +371,21 @@ final class TextMacroParserCursor {
         do { return try state.currentColorForRightDelimiter() }
         catch { failed = true; throw error }
     }
+    func installTableNamespace(beginID: UInt32) throws {
+        try requireUsable()
+        do { try state.installTableNamespace(beginID: beginID) }
+        catch { failed = true; throw error }
+    }
+    func bindTableDistance(node: NodeID, row: Int, tokenIDs: [UInt32]) throws {
+        try requireUsable()
+        do { try state.recordTableDistance(node: node, row: row, tokenIDs: tokenIDs) }
+        catch { failed = true; throw error }
+    }
+    func bindTableRules(node: NodeID, tokenIDs: [UInt32], boundaries: [Int]) throws {
+        try requireUsable()
+        do { try state.recordTableRules(node: node, tokenIDs: tokenIDs, boundaries: boundaries) }
+        catch { failed = true; throw error }
+    }
     func bindTableOptions(node: NodeID, tokenIDs: [UInt32]) throws {
         try requireUsable()
         do { try state.recordTableOptions(node: node, tokenIDs: tokenIDs) }

@@ -6,7 +6,7 @@ import RhoeMathModel
 // equality: a token's actual authored identity must not be silently normalized.
 struct TextMacroNamespace {
     enum Primitive: Equatable {
-        case relax
+        case relax, tableRowBreak
     }
     enum Meaning: Equatable {
         case authored(UInt32) // A definition can have an empty replacement.

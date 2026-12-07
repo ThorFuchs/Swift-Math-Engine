@@ -272,6 +272,33 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testComposedTablesRenderNatively() throws {
+        try MainActor.assumeIsolated {
+            for source in [#"\begin{pmatrix*}[r]\frac{x}{2}&y\\a&\sqrt{b}\end{pmatrix*}"#,
+                           #"\textcolor{red}{\begin{array}{|l:r|}\hline a&b\\[2pt]\hdashline c&d\\\hline\end{array}}"#,
+                           #"\begin{aligned}x&-y\\a&=b\end{aligned}"#] {
+                let expression = try MathEngine().compile(source)
+                for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                    var options = MathViewOptions(); options.layout.profile = profile
+                    let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                    renderer.scale = 2
+                    let image = try XCTUnwrap(renderer.cgImage)
+                    XCTAssertGreaterThan(image.width, 0); XCTAssertGreaterThan(image.height, 0)
+                    var pixels = [UInt8](repeating: 0, count: image.width * image.height * 4)
+                    let context = try XCTUnwrap(CGContext(data: &pixels, width: image.width, height: image.height, bitsPerComponent: 8,
+                        bytesPerRow: image.width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                    context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                    let opaque = stride(from: 3, to: pixels.count, by: 4).filter { pixels[$0] > 128 }.count
+                    XCTAssertGreaterThan(opaque, 20)
+                    if source.contains("textcolor") {
+                        let red = stride(from: 0, to: pixels.count, by: 4).filter { pixels[$0] > 150 && pixels[$0 + 1] < 80 && pixels[$0 + 2] < 80 && pixels[$0 + 3] > 180 }.count
+                        XCTAssertGreaterThan(red, 0)
+                    }
+                }
+            }
+        }
+    }
+
     func testDisplayAndRightCasesRenderNatively() throws {
         try MainActor.assumeIsolated {
             for environment in ["dcases", "rcases", "drcases"] {

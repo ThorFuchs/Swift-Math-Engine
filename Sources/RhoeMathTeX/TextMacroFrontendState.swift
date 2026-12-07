@@ -48,6 +48,9 @@ final class TextMacroFrontendState {
             case matrixFence(node: NodeID, table: NodeID, scope: UInt32?)
             case arrayPreamble(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
             case tableOptions(node: NodeID, tokenIDs: [UInt32], scope: UInt32?)
+            case tableRules(node: NodeID, tokenIDs: [UInt32], boundaries: [Int], scope: UInt32?)
+            case tableDistance(node: NodeID, row: Int, tokenIDs: [UInt32], scope: UInt32?)
+            case tableNamespace(beginID: UInt32, scope: UInt32?)
             case scripts(node: NodeID, lowerMarkerID: UInt32?, upperMarkerID: UInt32?, scope: UInt32?)
             case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
             case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
@@ -449,6 +452,28 @@ final class TextMacroFrontendState {
         guard tokenIDs.allSatisfy({ arena[$0] != nil }) else { throw ContractError.invalid("Table options require actual tokens") }
         try work.charge(.tokens, amount: tokenIDs.count + 1)
         lifecycle.append(.tableOptions(node: node, tokenIDs: tokenIDs, scope: scopeIDs.last))
+    }
+    func recordTableRules(node: NodeID, tokenIDs: [UInt32], boundaries: [Int]) throws {
+        guard !tokenIDs.isEmpty, tokenIDs.count == boundaries.count,
+              tokenIDs.allSatisfy({ id in arena[id].map { ["\\hline", "\\hdashline"].contains($0.spelling) } ?? false }) else {
+            throw ContractError.invalid("Table rules require actual tokens")
+        }
+        try work.charge(.tokens, amount: tokenIDs.count * 2 + 1)
+        lifecycle.append(.tableRules(node: node, tokenIDs: tokenIDs, boundaries: boundaries, scope: scopeIDs.last))
+    }
+    func installTableNamespace(beginID: UInt32) throws {
+        guard arena[beginID]?.spelling == "\\begin", !scopeIDs.isEmpty else { throw ContractError.invalid("Table namespace needs an actual begin token and scope") }
+        try work.charge(.tokens)
+        try namespace.assign("\\cr", meaning: .primitive(.tableRowBreak), global: false, work: &work)
+        lifecycle.append(.tableNamespace(beginID: beginID, scope: scopeIDs.last))
+    }
+    func recordTableDistance(node: NodeID, row: Int, tokenIDs: [UInt32]) throws {
+        guard tokenIDs.count >= 3, arena[tokenIDs[0]]?.spelling == "\\\\", arena[tokenIDs[1]]?.spelling == "[",
+              arena[tokenIDs[tokenIDs.count - 1]]?.spelling == "]", tokenIDs.allSatisfy({ arena[$0] != nil }) else {
+            throw ContractError.invalid("Table row distance requires actual break and bracket tokens")
+        }
+        try work.charge(.tokens, amount: tokenIDs.count + 1)
+        lifecycle.append(.tableDistance(node: node, row: row, tokenIDs: tokenIDs, scope: scopeIDs.last))
     }
     func recordScripts(node: NodeID, lower: UInt32?, upper: UInt32?) throws {
         guard lower != nil || upper != nil else { throw ContractError.invalid("Script node needs an actual marker") }

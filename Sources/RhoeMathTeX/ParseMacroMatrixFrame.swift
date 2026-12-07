@@ -2,7 +2,8 @@
 import RhoeMathModel
 
 final class TeXMacroMatrixFrame: TeXParseFrame {
-    static let supported: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .dcases, .rcases, .drcases, .array, .darray, .matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar, .VmatrixStar, .aligned, .gathered, .alignedat]
+    static let historical: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .dcases, .rcases, .drcases, .array, .darray]
+    static let currentOnly: Set<TableEnvironment> = [.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar, .VmatrixStar, .aligned, .gathered, .alignedat, .subarray]
     static func delimiters(for environment: TableEnvironment) -> (String, String)? {
         switch environment {
         case .pmatrix, .pmatrixStar: ("(", ")")
@@ -21,6 +22,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var waiting = false
     private var ownsMatrix = false
     private var ownsCellScope = false
+    private var ownsTableScope = false
     private var beginNames: [UInt32] = []
     private var separators: [UInt32] = []
     private var spans: [SourceSpan] = []
@@ -33,6 +35,12 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var optionIDs: [UInt32] = []
     private var starAlignment: TableColumnAlignment = .center
     private var alignmentPairs: Int?
+    private var verticalRules: [TableRule] = []
+    private var horizontalRules: [TableRule] = []
+    private var horizontalRuleIDs: [UInt32] = []
+    private var afterRowBreak = false
+    private var rowDistances: [TableRowDistance] = []
+    private var rowDistanceIDs: [[UInt32]] = []
 
     init(command: TextMacroParserCursor.Token, depth: Int) { self.command = command; self.depth = depth }
 
@@ -49,19 +57,34 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             try input.chargeRetainedSpans(spans.count)
             let name = try environmentName(p, input: input)
             guard let environment = p.registry.tableEnvironment(named: name.text),
-                  environment == .matrix || (p.macroExpandedStructuralEnabled && Self.supported.contains(environment)) else {
+                  environment == .matrix || (p.macroExpandedStructuralEnabled && (Self.historical.contains(environment)
+                    || (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && Self.currentOnly.contains(environment)))) else {
                 throw ContractError.invalid("Matrix environment is outside the selected source")
             }
             self.environment = environment
             beginNames = name.ids; try retain(name.spans, p: p, input: input)
             if environment.isArray {
-                let argument = try environmentName(p, input: input, maximum: TableContract.maximumColumns)
-                let characters = argument.text.map(String.init)
-                guard characters.allSatisfy({ ["l", "c", "r", " "].contains($0) }) else {
-                    throw ContractError.invalid("Only l/c/r array columns are selected")
-                }
-                preamble = characters.compactMap { value in
-                    switch value { case "l": .left; case "c": .center; case "r": .right; default: nil }
+                let argument = try environmentName(p, input: input, maximum: p.request.budgets.tokens,
+                    requireBraces: p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer)
+                for token in argument.tokens {
+                    switch token.spelling {
+                    case "l": preamble.append(.left)
+                    case "c": preamble.append(.center)
+                    case "r": preamble.append(.right)
+                    case " ": break
+                    case "|", ":":
+                        guard p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer else { throw ContractError.invalid("Array rules are outside this source profile") }
+                        guard verticalRules.count < min(AuthoringContract.maximumRuleRecords, p.request.budgets.tokens),
+                              verticalRules.reversed().prefix(while: { $0.boundary == preamble.count }).count < AuthoringContract.maximumRulesPerBoundary else {
+                            throw ContractError.limitExceeded("Array preamble rules")
+                        }
+                        let spans = p.macroPilotSpans(token.location)
+                        try input.chargeRetainedSpans(spans.count + 1)
+                        verticalRules.append(.init(boundary: preamble.count, style: token.spelling == "|" ? .solid : .dashed,
+                            origin: .init(spans: spans, recipeID: "W14.authoring.vertical-rule.v1")))
+                    default: throw try p.macroPilotFailure("Invalid array preamble", input: input, code: .invalidSyntax)
+                    }
+                    guard preamble.count <= TableContract.maximumColumns else { throw ContractError.limitExceeded("Array columns") }
                 }
                 guard !preamble.isEmpty else { throw ContractError.invalid("Array preamble is empty") }
                 preambleIDs = argument.ids; try retain(argument.spans, p: p, input: input)
@@ -79,13 +102,31 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                     guard let closing = try input.consume(), closing.spelling == "]" else { throw try p.macroPilotFailure("Missing matrix alignment closing bracket", input: input, code: .invalidSyntax) }
                     optionIDs.append(closing.id); try retain(p.macroPilotSpans(closing.location), p: p, input: input)
                 } else if input.hasCachedLookahead { try input.releaseLookaheadForScope() }
+            } else if environment == .subarray {
+                let argument = try p.scanMacroFractionArgument(input)
+                let selected = argument.text.filter { $0 != " " }
+                guard ["l", "c"].contains(selected) else {
+                    throw try p.macroPilotFailure("Subarray alignment must be l or c", input: input, code: .invalidSyntax)
+                }
+                starAlignment = selected == "l" ? .left : .center
+                optionIDs = argument.ids; try retain(argument.spans, p: p, input: input)
             } else if environment == .alignedat {
                 let argument = try p.scanMacroFractionArgument(input)
-                guard !argument.text.isEmpty, argument.text.utf8.allSatisfy({ (48...57).contains($0) }),
-                      let count = Int(argument.text), count > 0, count <= TableContract.maximumColumns / 2 else {
-                    throw try p.macroPilotFailure("Alignedat requires a bounded positive pair count", input: input, code: .invalidSyntax)
+                let digits = argument.text.filter { $0 != " " }
+                guard !digits.isEmpty, digits.utf8.allSatisfy({ (48...57).contains($0) }) else {
+                    throw try p.macroPilotFailure("Alignedat requires a positive decimal pair count", input: input, code: .invalidSyntax)
                 }
+                guard let count = Int(digits), count <= TableContract.maximumColumns / 2 else { throw ContractError.limitExceeded("Alignedat pair count") }
+                guard count > 0 else { throw try p.macroPilotFailure("Alignedat requires a positive pair count", input: input, code: .invalidSyntax) }
                 alignmentPairs = count; optionIDs = argument.ids; try retain(argument.spans, p: p, input: input)
+            }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               !environment.isCases, !environment.isSmall, try input.hasAuthoredDefinition("\\arraystretch") {
+                throw try p.macroPilotFailure("Custom arraystretch is outside the current table layout contract", input: input, code: .unsupportedFeature)
+            }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
+                try input.enterScope(); ownsTableScope = true
+                try input.installTableNamespace(beginID: command.id)
             }
             p.macroMatrixStack.append(input.argumentDepth); ownsMatrix = true; initialized = true
         }
@@ -97,7 +138,8 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             guard row.count < TableContract.maximumColumns, row.count < p.request.budgets.nodes else {
                 throw ContractError.limitExceeded("matrix columns")
             }
-            guard let next = try input.peek(), ["&", "\\\\", "\\end"].contains(next.spelling),
+            guard let next = try input.peek(), (["&", "\\\\", "\\end"].contains(next.spelling)
+                    || (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && next.spelling == "\\cr")),
                   let boundary = try input.consume() else {
                 throw try p.macroPilotFailure("Missing matrix separator or end", input: input, code: .invalidSyntax)
             }
@@ -126,83 +168,168 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             } else {
                 guard rows.count < TableContract.maximumRows else { throw ContractError.limitExceeded("matrix rows") }
                 rows.append(row); rowAnchors.append(anchor); row = []
-                if boundary.spelling == "\\\\" { separators.append(boundary.id) }
-                else {
-                    let endName = try environmentName(p, input: input)
-                    guard let environment, endName.text == environment.rawValue, let observedWidth = rows.map(\.count).max(), observedWidth > 0,
-                          (p.macroExpandedStructuralEnabled || rows.allSatisfy({ $0.count == observedWidth })) else {
-                        throw ContractError.invalid("Matrix name or rectangular cell count differs")
-                    }
-                    if let alignmentPairs, observedWidth > alignmentPairs * 2 { throw ContractError.invalid("Alignedat has too many columns") }
-                    let width = max(observedWidth, (alignmentPairs ?? 0) * 2)
-                    guard rows.count <= min(TableContract.maximumCells, p.request.budgets.nodes) / width else {
-                        throw ContractError.limitExceeded("matrix cells")
-                    }
-                    if p.macroExpandedStructuralEnabled {
-                        for index in rows.indices {
-                            while rows[index].count < width {
-                                try input.chargeRetainedSpans(1)
-                                rows[index].append(try p.builder.append(.row([]), origin: .init(spans: [rowAnchors[index]], recipeID: TableContract.paddingRecipeID)))
-                            }
+                if boundary.spelling == "\\\\" || boundary.spelling == "\\cr" {
+                    separators.append(boundary.id); afterRowBreak = true
+                    if boundary.spelling == "\\\\", p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                       let raw = try input.peekRaw(), raw.spelling != " ", let next = try input.peek(), next.spelling == "[" {
+                        guard let opening = try input.consume() else { throw ContractError.invalid("Missing row-distance opening") }
+                        var ids = [boundary.id, opening.id], value = ""
+                        var spans = p.macroPilotSpans(boundary.location) + p.macroPilotSpans(opening.location)
+                        guard spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("Row-distance provenance") }
+                        while let token = try input.peek(), token.spelling != "]" {
+                            guard ids.count < p.request.budgets.tokens, let actual = try input.consume(),
+                                  actual.spelling.utf8.count <= p.request.budgets.tokens - value.utf8.count else { throw ContractError.limitExceeded("Row-distance tokens") }
+                            let nextSpans = p.macroPilotSpans(actual.location)
+                            guard nextSpans.count <= p.request.budgets.tokens - spans.count else { throw ContractError.limitExceeded("Row-distance provenance") }
+                            value += actual.spelling; ids.append(actual.id); spans.append(contentsOf: nextSpans)
                         }
+                        guard ids.count < p.request.budgets.tokens else { throw ContractError.limitExceeded("Row-distance tokens") }
+                        guard let closing = try input.consume(), closing.spelling == "]" else {
+                            throw try p.macroPilotFailure("Unterminated row distance", input: input, code: .invalidSyntax)
+                        }
+                        let closingSpans = p.macroPilotSpans(closing.location)
+                        guard closingSpans.count <= p.request.budgets.tokens - spans.count else { throw ContractError.limitExceeded("Row-distance provenance") }
+                        ids.append(closing.id); spans.append(contentsOf: closingSpans)
+                        guard let first = spans.first else { throw ContractError.invalid("Row distance has no source") }
+                        let parsed = try FeatureSizeSyntax.parse(value, range: first.start..<first.end)
+                        guard let unit = TableLengthUnit(rawValue: parsed.value.unit.rawValue) else {
+                            throw try p.macroPilotFailure("Row-distance unit is outside the pt/em/ex selection", input: input, code: .unsupportedFeature)
+                        }
+                        guard abs(parsed.value.value) <= AuthoringContract.maximumLengthMagnitude else { throw ContractError.limitExceeded("Row-distance magnitude") }
+                        try input.chargeRetainedSpans(spans.count + ids.count)
+                        rowDistances.append(.init(row: rows.count - 1, length: .init(value: parsed.value.value, unit: unit),
+                            origin: .init(spans: spans, recipeID: "W14.authoring.row-distance.v1")))
+                        rowDistanceIDs.append(ids); try retain(Array(spans.dropFirst(p.macroPilotSpans(boundary.location).count)), p: p, input: input)
                     }
-                    try retain(endName.spans, p: p, input: input)
-                    guard !environment.isArray || width <= preamble.count else { throw ContractError.invalid("Array has more cells than its preamble") }
-                    let alignments: [TableColumnAlignment]
-                    if environment.isArray { alignments = Array(preamble.prefix(width)) }
-                    else if environment.isAlignment { alignments = (0..<width).map { $0.isMultiple(of: 2) ? .right : .left } }
-                    else { alignments = Array(repeating: environment.isCases ? .left : environment.isStarred ? starAlignment : .center, count: width) }
-                    let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs)
-                    try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
-                    let node = try p.builder.append(.table(rows: rows, intent: intent),
-                        origin: .init(spans: spans, recipeID: "matrix"))
-                    try input.bindMatrix(node: node, beginID: command.id, endID: boundary.id,
-                        beginNameIDs: beginNames, endNameIDs: endName.ids, separatorIDs: separators)
-                    if environment.isArray { try input.bindArrayPreamble(node: node, tokenIDs: preambleIDs) }
-                    if environment.isStarred || environment == .alignedat { try input.bindTableOptions(node: node, tokenIDs: optionIDs) }
-                    guard let names = Self.delimiters(for: environment) else { restore(p); m.finishNode(node); return }
-                    guard let leftDef = p.registry.delimiterDefinition(for: names.0),
-                          let rightDef = p.registry.delimiterDefinition(for: names.1),
-                          let begin = p.macroPilotSpans(command.location).last,
-                          let end = boundarySpans.last else { throw ContractError.invalid("Matrix fence resources or source anchors missing") }
-                    let leftAnchor = SourceSpan(source: begin.source, start: begin.start, end: begin.start)
-                    let rightAnchor = SourceSpan(source: end.source, start: end.end, end: end.end)
-                    try input.chargeRetainedSpans(3)
-                    let owner = try p.builder.reserve(origin: .init(spans: [leftAnchor]))
-                    func endpoint(_ definition: DelimiterDefinition, side: DelimiterSide, cls: AtomClass, anchor: SourceSpan) throws -> NodeID {
-                        try p.builder.append(.atom(text: definition.logicalText.isEmpty ? "." : definition.logicalText,
-                            role: .symbol, atomClass: cls, variant: .normal),
-                            origin: .init(spans: [anchor], recipeID: TableContract.fenceRecipeID),
-                            delimiterIntent: .init(definitionID: definition.id, side: side, atomClass: cls,
-                                size: .automatic(fence: owner, participatesInSizing: true)))
-                    }
-                    let left = try endpoint(leftDef, side: .left, cls: .open, anchor: leftAnchor)
-                    let right = try endpoint(rightDef, side: .right, cls: .close, anchor: rightAnchor)
-                    try p.builder.replace(.init(id: owner, kind: .row([left, node, right]),
-                        origin: .init(spans: spans, recipeID: TableContract.fenceRecipeID),
-                        fenceIntent: .init(left: left, body: node, right: right)))
-                    try input.bindMatrixFence(node: owner, table: node)
-                    restore(p); m.finishNode(owner); return
+                }
+                else {
+                    try finish(m, parser: p, input: input, boundary: boundary, boundarySpans: boundarySpans)
+                    return
                 }
             }
         }
+        if row.isEmpty && p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
+            while let next = try input.peek() {
+                if next.spelling == " " { _ = try input.consume(); continue }
+                guard ["\\hline", "\\hdashline"].contains(next.spelling) else { break }
+                guard let rule = try input.consume(), horizontalRules.count < min(AuthoringContract.maximumRuleRecords, p.request.budgets.tokens),
+                      horizontalRules.reversed().prefix(while: { $0.boundary == rows.count }).count < AuthoringContract.maximumRulesPerBoundary else {
+                    throw ContractError.limitExceeded("Table horizontal rules")
+                }
+                let ruleSpans = p.macroPilotSpans(rule.location)
+                try input.chargeRetainedSpans(ruleSpans.count + 1)
+                horizontalRules.append(.init(boundary: rows.count, style: rule.spelling == "\\hline" ? .solid : .dashed,
+                    origin: .init(spans: ruleSpans, recipeID: "W14.authoring.horizontal-rule.v1")))
+                horizontalRuleIDs.append(rule.id); try retain(ruleSpans, p: p, input: input)
+            }
+            let dropsImplicitEmptyRow = afterRowBreak || (rows.isEmpty && environment?.isAlignment != true && environment != .gathered)
+            if dropsImplicitEmptyRow, let next = try input.peek(), next.spelling == "\\end", let ending = try input.consume() {
+                let endingSpans = p.macroPilotSpans(ending.location)
+                try retain(endingSpans, p: p, input: input)
+                try finish(m, parser: p, input: input, boundary: ending, boundarySpans: endingSpans)
+                return
+            }
+            if input.hasCachedLookahead { try input.releaseLookaheadForScope() }
+        }
+        afterRowBreak = false
         try input.enterScope(); ownsCellScope = true; waiting = true
         try m.descend(self, TeXSequenceFrame(depth: depth + 1))
     }
 
-    private func environmentName(_ p: CompatibilityParser, input: TextMacroParserCursor, maximum: Int = 16) throws -> (text: String, ids: [UInt32], spans: [SourceSpan]) {
+    private func finish(_ m: TeXParseMachine, parser p: CompatibilityParser, input: TextMacroParserCursor,
+                        boundary: TextMacroParserCursor.Token, boundarySpans: [SourceSpan]) throws {
+        let endName = try environmentName(p, input: input)
+        let observedWidth = rows.map(\.count).max() ?? 0
+        guard let environment, endName.text == environment.rawValue, (observedWidth > 0 || rows.isEmpty),
+              (p.macroExpandedStructuralEnabled || rows.allSatisfy({ $0.count == observedWidth })) else {
+            throw ContractError.invalid("Matrix name or rectangular cell count differs")
+        }
+        if let alignmentPairs, observedWidth > alignmentPairs * 2 { throw ContractError.invalid("Alignedat has too many columns") }
+        // KaTeX retains every preamble column and trailing separator even when
+        // an authored row supplies fewer cells. Historical profiles keep their
+        // original effective-width rule.
+        let declaredWidth = p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && environment.isArray && !rows.isEmpty ? preamble.count : 0
+        let width = max(observedWidth, (alignmentPairs ?? 0) * 2, declaredWidth)
+        guard width == 0 ? rows.isEmpty : rows.count <= min(TableContract.maximumCells, p.request.budgets.nodes) / width else {
+            throw ContractError.limitExceeded("matrix cells")
+        }
+        if p.macroExpandedStructuralEnabled {
+            for index in rows.indices {
+                while rows[index].count < width {
+                    try input.chargeRetainedSpans(1)
+                    rows[index].append(try p.builder.append(.row([]), origin: .init(spans: [rowAnchors[index]], recipeID: TableContract.paddingRecipeID)))
+                }
+            }
+        }
+        try retain(endName.spans, p: p, input: input)
+        guard !environment.isArray || width <= preamble.count else { throw ContractError.invalid("Array has more cells than its preamble") }
+        guard verticalRules.allSatisfy({ $0.boundary <= width }) else { throw try p.macroPilotFailure("A preamble rule lies beyond the effective columns", input: input, code: .unsupportedFeature) }
+        let alignments: [TableColumnAlignment]
+        if environment.isArray { alignments = Array(preamble.prefix(width)) }
+        else if environment.isAlignment { alignments = (0..<width).map { $0.isMultiple(of: 2) ? .right : .left } }
+        else { alignments = Array(repeating: environment.isCases ? .left : (environment.isStarred || environment == .subarray) ? starAlignment : .center, count: width) }
+        let authoring = verticalRules.isEmpty && horizontalRules.isEmpty && rowDistances.isEmpty ? nil : TableAuthoringIntent(rowDistances: rowDistances, horizontalRules: horizontalRules, verticalRules: verticalRules)
+        let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs, authoring: authoring)
+        try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
+        let node = try p.builder.append(.table(rows: rows, intent: intent),
+            origin: .init(spans: spans, recipeID: "matrix"))
+        try input.bindMatrix(node: node, beginID: command.id, endID: boundary.id,
+            beginNameIDs: beginNames, endNameIDs: endName.ids, separatorIDs: separators)
+        if environment.isArray { try input.bindArrayPreamble(node: node, tokenIDs: preambleIDs) }
+        if !horizontalRules.isEmpty { try input.bindTableRules(node: node, tokenIDs: horizontalRuleIDs, boundaries: horizontalRules.map(\.boundary)) }
+        for (distance, ids) in zip(rowDistances, rowDistanceIDs) { try input.bindTableDistance(node: node, row: distance.row, tokenIDs: ids) }
+        if environment.isStarred || environment == .alignedat || environment == .subarray { try input.bindTableOptions(node: node, tokenIDs: optionIDs) }
+        guard let names = Self.delimiters(for: environment) else {
+            if ownsTableScope { try input.leaveScope(); ownsTableScope = false }
+            restore(p); m.finishNode(node); return
+        }
+        guard let leftDef = p.registry.delimiterDefinition(for: names.0),
+              let rightDef = p.registry.delimiterDefinition(for: names.1),
+              let begin = p.macroPilotSpans(command.location).last,
+              let end = boundarySpans.last else { throw ContractError.invalid("Matrix fence resources or source anchors missing") }
+        let leftAnchor = SourceSpan(source: begin.source, start: begin.start, end: begin.start)
+        let rightAnchor = SourceSpan(source: end.source, start: end.end, end: end.end)
+        try input.chargeRetainedSpans(3)
+        let owner = try p.builder.reserve(origin: .init(spans: [leftAnchor]))
+        func endpoint(_ definition: DelimiterDefinition, side: DelimiterSide, cls: AtomClass, anchor: SourceSpan) throws -> NodeID {
+            try p.builder.append(.atom(text: definition.logicalText.isEmpty ? "." : definition.logicalText,
+                role: .symbol, atomClass: cls, variant: .normal),
+                origin: .init(spans: [anchor], recipeID: TableContract.fenceRecipeID),
+                delimiterIntent: .init(definitionID: definition.id, side: side, atomClass: cls,
+                    size: .automatic(fence: owner, participatesInSizing: true)))
+        }
+        let left = try endpoint(leftDef, side: .left, cls: .open, anchor: leftAnchor)
+        let right = try endpoint(rightDef, side: .right, cls: .close, anchor: rightAnchor)
+        try p.builder.replace(.init(id: owner, kind: .row([left, node, right]),
+            origin: .init(spans: spans, recipeID: TableContract.fenceRecipeID),
+            fenceIntent: .init(left: left, body: node, right: right)))
+        try input.bindMatrixFence(node: owner, table: node)
+        if ownsTableScope { try input.leaveScope(); ownsTableScope = false }
+        restore(p); m.finishNode(owner); return
+    }
+
+    private func environmentName(_ p: CompatibilityParser, input: TextMacroParserCursor, maximum: Int = 16,
+                                 requireBraces: Bool = true) throws -> (text: String, ids: [UInt32], spans: [SourceSpan], tokens: [TextMacroParserCursor.Token]) {
         let origin = try input.openScannedArgument()
-        guard origin.braceTokenIDs.count == 2 else { throw ContractError.invalid("Matrix name requires actual braces") }
-        try input.enterScope(openingTokenID: origin.braceTokenIDs[0])
-        var text = "", ids: [UInt32] = []
+        guard !requireBraces || origin.braceTokenIDs.count == 2 else { throw ContractError.invalid("Matrix name requires actual braces") }
+        if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
+        else { try input.enterScope() }
+        var text = "", ids: [UInt32] = [], tokens: [TextMacroParserCursor.Token] = []
         var spans = origin.outerBraces.flatMap(p.macroPilotSpans)
         while let next = try input.peek() {
             guard ids.count < maximum, let token = try input.consume() else { throw ContractError.limitExceeded("matrix name or preamble") }
-            text += next.spelling; ids.append(token.id); spans.append(contentsOf: p.macroPilotSpans(token.location))
+            let nextSpans = p.macroPilotSpans(token.location)
+            guard next.spelling.utf8.count <= p.request.budgets.tokens - text.utf8.count,
+                  spans.count <= p.request.budgets.tokens, nextSpans.count <= p.request.budgets.tokens - spans.count else {
+                throw ContractError.limitExceeded("Matrix name or preamble provenance")
+            }
+            text += next.spelling; ids.append(token.id); tokens.append(token); spans.append(contentsOf: nextSpans)
         }
         guard input.isAtArgumentEnd else { throw ContractError.invalid("Matrix name did not end at its argument boundary") }
-        try input.closeArgument(); try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
-        return (text, ids, spans)
+        try input.closeArgument()
+        if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
+        else { try input.leaveScope() }
+        return (text, ids, spans, tokens)
     }
     private func retain(_ next: [SourceSpan], p: CompatibilityParser, input: TextMacroParserCursor) throws {
         guard spans.count <= p.request.budgets.tokens, next.count <= p.request.budgets.tokens - spans.count else {

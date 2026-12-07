@@ -395,8 +395,9 @@ final class CompatibilityParser {
         var stackedNodes = Set<NodeID>(), arrowNodes = Set<NodeID>(), textMathNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
-        var arrayPreambleNodes = Set<NodeID>(), tableOptionNodes = Set<NodeID>(), alignmentPrefixNodes = Set<NodeID>()
-        var limitCounts: [NodeID: Int] = [:]
+        var arrayPreambleNodes = Set<NodeID>(), tableOptionNodes = Set<NodeID>(), tableRuleNodes = Set<NodeID>(), alignmentPrefixNodes = Set<NodeID>()
+        var tableNamespaces = Set<UInt32>()
+        var limitCounts: [NodeID: Int] = [:], tableDistanceCounts: [NodeID: Int] = [:]
         for event in events {
             try input.chargeRetainedSpans(1) // bounded validation work
             switch event {
@@ -774,6 +775,10 @@ final class CompatibilityParser {
                       intent.left == left, intent.right == right else {
                     throw ContractError.invalid("Macro fence differs from its actual delimiter ownership")
                 }
+            case .tableNamespace(let beginID, let scope):
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, scope == scopes.last,
+                      scope != nil, try input.inspectConsumedToken(id: beginID).spelling == "\\begin",
+                      tableNamespaces.insert(beginID).inserted else { throw ContractError.invalid("Invalid table namespace") }
             case .matrix(let node, let beginID, let endID, let beginNameIDs, let endNameIDs, let separatorIDs, let scope):
                 let beginName = try beginNameIDs.map { try input.inspectConsumedToken(id: $0).spelling }.joined()
                 let endName = try endNameIDs.map { try input.inspectConsumedToken(id: $0).spelling }.joined()
@@ -783,11 +788,15 @@ final class CompatibilityParser {
                       try input.inspectConsumedToken(id: beginID).spelling == "\\begin",
                       try input.inspectConsumedToken(id: endID).spelling == "\\end",
                       let environment = registry.tableEnvironment(named: beginName), endName == beginName,
-                      beginName == "matrix" || (macroExpandedStructuralEnabled && TeXMacroMatrixFrame.supported.contains(environment)),
-                      separators.allSatisfy({ $0 == "&" || $0 == "\\\\" }),
+                      beginName == "matrix" || (macroExpandedStructuralEnabled && (TeXMacroMatrixFrame.historical.contains(environment)
+                        || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && TeXMacroMatrixFrame.currentOnly.contains(environment)))),
+                      separators.allSatisfy({ $0 == "&" || $0 == "\\\\" || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && $0 == "\\cr") }),
+                      (compilerRevision != MacroCompilationContract.sharedV15CompilerProducer || tableNamespaces.remove(beginID) != nil),
                       case .table(let rows, let intent) = builder.nodes[Int(node.rawValue)].kind,
                       intent.environment == environment,
-                      separators.count == rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count - 1 else {
+                      (separators.count == max(0, rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count - 1)
+                       || (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && ["\\\\", "\\cr"].contains(separators.last ?? "")
+                           && separators.count == rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count)) else {
                     throw ContractError.invalid("Macro matrix differs from its consumed structure or scope")
                 }
                 if environment.isAlignment {
@@ -828,18 +837,54 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Matrix fence differs from its selected environment")
                 }
             case .arrayPreamble(let node, let tokenIDs, let scope):
-                let spellings = try tokenIDs.map { try input.inspectConsumedToken(id: $0).spelling }
-                let alignments: [TableColumnAlignment] = spellings.compactMap { spelling in
-                    switch spelling { case "l": .left; case "c": .center; case "r": .right; default: nil }
+                let actual = try tokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                var alignments: [TableColumnAlignment] = [], rules: [TableRule] = []
+                for token in actual {
+                    switch token.spelling {
+                    case "l": alignments.append(.left)
+                    case "c": alignments.append(.center)
+                    case "r": alignments.append(.right)
+                    case " ": break
+                    case "|", ":": rules.append(.init(boundary: alignments.count, style: token.spelling == "|" ? .solid : .dashed,
+                        origin: .init(spans: macroPilotSpans(token.location), recipeID: "W14.authoring.vertical-rule.v1")))
+                    default: throw ContractError.invalid("Array preamble contains an unselected token")
+                    }
                 }
                 guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(node),
                       arrayPreambleNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count,
                       case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind, intent.environment.isArray,
-                      spellings.allSatisfy({ ["l", "c", "r", " "].contains($0) }),
                       intent.columnAlignments == Array(alignments.prefix(intent.columnAlignments.count)),
-                      alignments.count >= intent.columnAlignments.count else {
-                    throw ContractError.invalid("Array alignment differs from its actual preamble")
+                      alignments.count >= intent.columnAlignments.count, (intent.authoring?.verticalRules ?? []) == rules else {
+                    throw ContractError.invalid("Array alignment or rules differ from its actual preamble")
                 }
+            case .tableDistance(let node, let row, let tokenIDs, let scope):
+                let actual = try tokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(node),
+                      Int(node.rawValue) < builder.nodes.count, actual.count >= 3,
+                      actual[0].spelling == "\\\\", actual[1].spelling == "[", actual.last?.spelling == "]",
+                      case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind,
+                      let distances = intent.authoring?.rowDistances else { throw ContractError.invalid("Table distance has no actual table or tokens") }
+                let index = tableDistanceCounts[node, default: 0], text = actual.dropFirst(2).dropLast().map(\.spelling).joined()
+                let parsed = try FeatureSizeSyntax.parse(text, range: 0..<0)
+                guard index < distances.count, let unit = TableLengthUnit(rawValue: parsed.value.unit.rawValue),
+                      distances[index].row == row, distances[index].length == TableLength(value: parsed.value.value, unit: unit),
+                      distances[index].origin == NotationOrigin(spans: actual.flatMap { macroPilotSpans($0.location) }, recipeID: "W14.authoring.row-distance.v1") else {
+                    throw ContractError.invalid("Table distance differs from its actual tokens")
+                }
+                tableDistanceCounts[node] = index + 1
+            case .tableRules(let node, let tokenIDs, let boundaries, let scope):
+                let actual = try tokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(node),
+                      tableRuleNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count,
+                      tokenIDs.count == boundaries.count, case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind else {
+                    throw ContractError.invalid("Table rules have no actual table")
+                }
+                let rules = zip(actual, boundaries).map { token, boundary in
+                    TableRule(boundary: boundary, style: token.spelling == "\\hline" ? .solid : .dashed,
+                        origin: .init(spans: macroPilotSpans(token.location), recipeID: "W14.authoring.horizontal-rule.v1"))
+                }
+                guard actual.allSatisfy({ ["\\hline", "\\hdashline"].contains($0.spelling) }),
+                      intent.authoring?.horizontalRules == rules else { throw ContractError.invalid("Horizontal rules differ from actual tokens") }
             case .tableOptions(let node, let tokenIDs, let scope):
                 let spellings = try tokenIDs.map { try input.inspectConsumedToken(id: $0).spelling }
                 guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(node),
@@ -858,10 +903,18 @@ final class CompatibilityParser {
                         selected = compact[1] == "l" ? .left : compact[1] == "r" ? .right : .center
                     }
                     guard intent.columnAlignments.allSatisfy({ $0 == selected }) else { throw ContractError.invalid("Starred matrix lost its selected alignment") }
+                } else if intent.environment == .subarray {
+                    var content = spellings
+                    if content.first == "{" && content.last == "}" { content.removeFirst(); content.removeLast() }
+                    let selected = content.filter { $0 != " " }.joined()
+                    guard ["l", "c"].contains(selected),
+                          intent.columnAlignments.allSatisfy({ $0 == (selected == "l" ? .left : .center) }) else {
+                        throw ContractError.invalid("Subarray alignment differs from its source")
+                    }
                 } else if intent.environment == .alignedat {
                     var digits = spellings
                     if digits.first == "{" && digits.last == "}" { digits.removeFirst(); digits.removeLast() }
-                    let text = digits.joined()
+                    let text = digits.filter { $0 != " " }.joined()
                     guard !text.isEmpty, text.utf8.allSatisfy({ (48...57).contains($0) }),
                           let count = Int(text), count > 0, count <= TableContract.maximumColumns / 2,
                           intent.alignmentPairs == count, intent.columnAlignments.count == count * 2 else {
@@ -1137,8 +1190,12 @@ final class CompatibilityParser {
               builder.nodes.filter({ $0.fenceIntent != nil }).count == fenceNodes.count + matrixFenceNodes.count,
               macroFenceStack.isEmpty else { throw ContractError.invalid("Unbound macro fence or delimiter") }
         guard builder.nodes.filter({ if case .table = $0.kind { true } else { false } }).count == matrixNodes.count,
-              macroMatrixStack.isEmpty else { throw ContractError.invalid("Unbound macro matrix") }
-        guard builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return intent.environment.isStarred || intent.environment == .alignedat }; return false }).count == tableOptionNodes.count,
+              macroMatrixStack.isEmpty, tableNamespaces.isEmpty else { throw ContractError.invalid("Unbound macro matrix") }
+        guard matrixNodes.allSatisfy({ node in
+                  if case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind { return (intent.authoring?.rowDistances.count ?? 0) == tableDistanceCounts[node, default: 0] }; return false
+              }) else { throw ContractError.invalid("Unbound table row distance") }
+        guard builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return intent.environment.isStarred || intent.environment == .alignedat || intent.environment == .subarray }; return false }).count == tableOptionNodes.count,
+              builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return !(intent.authoring?.horizontalRules ?? []).isEmpty }; return false }).count == tableRuleNodes.count,
               builder.nodes.filter({ $0.origin.recipeID == TableContract.alignmentPrefixRecipeID }).count == alignmentPrefixNodes.count else {
             throw ContractError.invalid("Unbound table options or alignment prefixes")
         }

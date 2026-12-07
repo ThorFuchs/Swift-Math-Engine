@@ -126,7 +126,8 @@ final class TeXSequenceFrame: TeXParseFrame {
                     break
                 }
                 if p.macroMatrixPilotEnabled, let matrixDepth = p.macroMatrixStack.last,
-                   ["&", "\\\\", "\\end"].contains(token.spelling) {
+                   (["&", "\\\\", "\\end"].contains(token.spelling)
+                    || (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && token.spelling == "\\cr")) {
                     guard input.argumentDepth == matrixDepth else {
                         throw try p.macroPilotFailure("Matrix separator crosses an argument boundary", input: input, code: .invalidSyntax)
                     }
