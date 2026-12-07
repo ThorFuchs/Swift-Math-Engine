@@ -202,6 +202,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
         case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
         case centeredDots(node: NodeID, invocationID: UInt32, futureID: UInt32?, scope: UInt32?)
+        case textMathTransition(node: NodeID, openingID: UInt32, closingID: UInt32, scope: UInt32?)
         case textLeaf(node: NodeID, tokenID: UInt32, scope: UInt32?)
         case textScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, scope: UInt32?)
     }

@@ -120,7 +120,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         var pending = [request.notation.draft.root], leaves: [(NodeID, SourceSpan, String, TextStyleIntent)] = []
         while let id = pending.popLast() {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing shaped text node") }
-            if case .mathTransition = node.textIntent { throw ContractError.invalid("Mixed math shaping is not selected") }
+            if node.textIntent?.isMathTransition == true { throw ContractError.invalid("Mixed math shaping is not selected") }
             if case .accent = node.textIntent { throw ContractError.invalid("Text accent shaping is not selected") }
             if case .leaf(let kind, let span, let text) = node.textIntent {
                 guard let atom = atoms[id], let style = atom.textStyle,
@@ -178,7 +178,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing accent owner node") }
             var style = inherited
             if case .scope(_, _, _, let effective) = node.textIntent { style = effective }
-            if case .mathTransition = node.textIntent { throw ContractError.invalid("Mixed accent math is unselected") }
+            if node.textIntent?.isMathTransition == true { throw ContractError.invalid("Mixed accent math is unselected") }
             if case .accent(let command, let commandSpan, let argumentSpan) = node.textIntent {
                 guard selected == nil, case .group(let baseID) = node.kind, let base = nodes[baseID],
                       case .leaf(.ordinary, let baseSpan, let text) = base.textIntent,
@@ -369,11 +369,10 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                     }
                     guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 }),
                           group.allSatisfy({ covered.insert($0.0).inserted }) else { throw ContractError.invalid("Invalid shared text run") }
-                    guard let style = atoms[first]?.textStyle, (style.family == nil || style.family == .roman), style.inheritedMathFont == nil else {
+                    guard let style = atoms[first]?.textStyle,
+                          let face = OpenTypeTextFace.sharedFace(for: style) else {
                         throw ContractError.invalid("Unselected shared text family")
                     }
-                    let face: OpenTypeTextFace = style.weight == .bold ? (style.shape == .italic ? .boldItalic : .bold)
-                        : (style.shape == .italic ? .italic : .regular)
                     guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
                     let shaped = try (projection.compilation.request.selection == .sharedV12 || (projection.compilation.request.selection == .sharedV13 || (projection.compilation.request.selection == .sharedV14 || projection.compilation.request.selection == .sharedV15)))
                         ? shaper.shapeSharedV12Text(group.map(\.2).joined())

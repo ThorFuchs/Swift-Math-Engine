@@ -94,13 +94,16 @@ final class TeXParseMachine {
 final class TeXSequenceFrame: TeXParseFrame {
     let depth: Int
     let breakOnInfix: Bool
+    let macroTerminator: String?
     private var start: Int?
     private var children: [NodeID] = []
     private var infix: FeatureInfixScan?
     private var macroInfix: (token: TextMacroParserCursor.Token, command: FeatureFractionCommand, pivot: Int, size: (MacroFractionArgument, FeatureLength)?)?
     private var awaitingAtom = false
 
-    init(depth: Int, breakOnInfix: Bool = false) { self.depth = depth; self.breakOnInfix = breakOnInfix }
+    init(depth: Int, breakOnInfix: Bool = false, macroTerminator: String? = nil) {
+        self.depth = depth; self.breakOnInfix = breakOnInfix; self.macroTerminator = macroTerminator
+    }
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
@@ -114,6 +117,7 @@ final class TeXSequenceFrame: TeXParseFrame {
         }
         if let input = p.activeMacroCursor {
             while let token = try input.peek() {
+                if token.spelling == macroTerminator { break }
                 if token.spelling.utf8.elementsEqual(" ".utf8) { _ = try input.consume(); continue }
                 if p.macroFencePilotEnabled, token.spelling == "\\right", let fence = p.macroFenceStack.last {
                     guard input.argumentDepth == fence.argumentDepth else {
@@ -151,6 +155,9 @@ final class TeXSequenceFrame: TeXParseFrame {
                 awaitingAtom = true
                 try m.descend(self, TeXAtomFrame(depth: depth))
                 return
+            }
+            if let macroTerminator, try input.peek()?.spelling != macroTerminator {
+                throw try p.macroPilotFailure("Missing closing text math delimiter", input: input, code: .invalidSyntax)
             }
             if let infix = macroInfix {
                 m.finishNode(try p.appendMacroPilotInfix(command: infix.token, fraction: infix.command,

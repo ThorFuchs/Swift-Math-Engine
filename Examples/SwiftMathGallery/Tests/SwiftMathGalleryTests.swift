@@ -125,4 +125,28 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testNestedTextMathAndAlphabetsRenderOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions()
+            compile.macroSet = MathMacroSet([.init(source: #"\def\M{$\frac{x^2}{2}$}"#, documentID: "caller.text-math")])
+            let source = #"\mathbf{\text{München \M}}+\mathbb{R}"#
+            let expression = try engine.compile(source, options: compile)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("<mfrac"))
+            XCTAssertTrue(markup.contains("<msup"))
+            XCTAssertTrue(markup.contains(source))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.cgImage)
+                XCTAssertEqual(Double(image.width) / 2, outputs[0].width, accuracy: 1)
+                XCTAssertEqual(Double(image.height) / 2, outputs[0].height, accuracy: 1)
+            }
+        }
+    }
+
 }

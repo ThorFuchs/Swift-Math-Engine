@@ -305,6 +305,7 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             if let node = nodes[id] {
                 let alphabet = node.fontScope ?? inheritedAlphabet
                 if fonts, case .atom = node.kind, let alphabet,
+                   !(authenticatedMacro && sharedV15Producer && node.textIntent?.leafContent != nil),
                    !(operators && (node.operatorNameAtom != nil || node.delimiterIntent != nil
                     || (node.negatedRelationIntent != nil && draft.registry == (try? W24Contract.sourceRegistry)))) {
                     guard let recipe = node.fontRecipe,
@@ -313,7 +314,9 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     }
                 }
                 let cellAlphabet: MathAlphabet?
-                if case .table = node.kind { cellAlphabet = nil } else { cellAlphabet = alphabet }
+                if case .table = node.kind { cellAlphabet = nil }
+                else if node.textIntent?.isMathTransition == true { cellAlphabet = nil }
+                else { cellAlphabet = alphabet }
                 for child in node.kind.children { stack.append((child, depth + 1, cellAlphabet)) }
             }
         }

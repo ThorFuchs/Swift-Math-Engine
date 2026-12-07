@@ -131,6 +131,7 @@ extension CompatibilityParser {
             case .structure(let node, let command, let scope): .structure(node: node, commandID: command, scope: scope)
             case .decoration(let node, let command, let scope): .decoration(node: node, commandID: command, scope: scope)
             case .centeredDots(let node, let invocation, let future, let scope): .centeredDots(node: node, invocationID: invocation, futureID: future, scope: scope)
+            case .textMathTransition(let node, let opening, let closing, let scope): .textMathTransition(node: node, openingID: opening, closingID: closing, scope: scope)
             case .textLeaf(let node, let token, let scope): .textLeaf(node: node, tokenID: token, scope: scope)
             case .textScope(let node, let command, let opening, let closing, let scope): .textScope(node: node, commandID: command, openingID: opening, closingID: closing, scope: scope)
             }

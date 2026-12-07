@@ -16,6 +16,8 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     case accent(command: TextAccentCommand, commandSpan: SourceSpan, argumentSpan: SourceSpan)
     /// The owning node has the actual embedded math subtree as its child.
     case mathTransition(delimiter: Delimiter, opening: SourceSpan, closing: SourceSpan)
+    /// A live macro transition retains real delimiter token IDs and their contributors.
+    case macroMathTransition(delimiter: Delimiter, openingID: UInt32, closingID: UInt32, contributors: [SourceSpan])
 
     public enum LeafKind: String, Codable, Hashable, Sendable { case ordinary, space, ligature }
     public enum Delimiter: String, Codable, Hashable, Sendable { case dollar, parentheses }
@@ -24,6 +26,9 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
         public let kind: LeafKind
         public let spans: [SourceSpan]
         public let logicalText: String
+    }
+    public var isMathTransition: Bool {
+        switch self { case .mathTransition, .macroMathTransition: true; default: false }
     }
     public var scopeContent: (command: TextStyleCommand, effectiveStyle: TextStyleIntent)? {
         switch self {

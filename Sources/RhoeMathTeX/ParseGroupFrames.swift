@@ -197,7 +197,8 @@ final class TeXGroupFrame: TeXParseFrame {
                 guard functionContext.permits(allowedInArgument: argumentTextEnabled), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Text pilot requires a non-primitive authored command", input: input)
                 }
-                try m.push(TeXMacroAuthoredTextFrame(command: command, depth: depth))
+                let inherited = p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer ? p.alphabet : nil
+                try m.push(TeXMacroAuthoredTextFrame(command: command, depth: depth, outerStyle: .init(inheritedMathFont: inherited)))
                 return
             }
             if let next = try input.peek(), next.spelling == "\\cdots", p.macroCenteredDotsPilotEnabled {

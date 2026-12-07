@@ -4,6 +4,15 @@
 public enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable {
     case regular, bold, italic, boldItalic
 
+    /// Maps only styles represented by the admitted four STIX text faces.
+    package static func sharedFace(for style: TextStyleIntent) -> Self? {
+        if let inherited = style.inheritedMathFont {
+            switch inherited { case .roman: return .regular; case .bold: return .bold; case .textItalic: return .italic; default: return nil }
+        }
+        guard style.family == nil || style.family == .roman else { return nil }
+        return style.weight == .bold ? (style.shape == .italic ? .boldItalic : .bold) : (style.shape == .italic ? .italic : .regular)
+    }
+
     public var fileName: String {
         switch self {
         case .regular: "STIXTwoText-Regular.otf"

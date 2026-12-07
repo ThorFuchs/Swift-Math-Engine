@@ -10,6 +10,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     private var argument: TextMacroParserCursor.ArgumentOrigin?
     private var children: [NodeID] = []
     private var awaitingChild = false
+    private var pendingMath: (opening: TextMacroParserCursor.Token, closing: String, delimiter: TextNodeIntent.Delimiter, outerAlphabet: MathAlphabet?)?
     init(command: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent = .init()) {
         self.command = command; self.depth = depth; self.outerStyle = outerStyle
     }
@@ -35,6 +36,23 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
         if awaitingChild {
             children.append(try m.takeNode()); awaitingChild = false
         }
+        if let pending = pendingMath {
+            let body = try m.takeNode()
+            p.alphabet = pending.outerAlphabet
+            guard let closing = try input.consume(), closing.spelling == pending.closing else {
+                throw try p.macroPilotFailure("Mismatched text math delimiter", input: input, code: .invalidSyntax)
+            }
+            let spans = p.macroPilotSpans(pending.opening.location) + p.builder.nodes[Int(body.rawValue)].origin.spans + p.macroPilotSpans(closing.location)
+            guard !spans.isEmpty, spans.count <= p.request.budgets.tokens, children.count < p.request.budgets.nodes else {
+                throw ContractError.limitExceeded("text math provenance")
+            }
+            try input.chargeRetainedSpans(spans.count)
+            let node = try p.builder.append(.row([body]), origin: .init(spans: spans, recipeID: "macro-text-math-transition"),
+                mathStyle: .text, textIntent: .macroMathTransition(delimiter: pending.delimiter, openingID: pending.opening.id,
+                                                                  closingID: closing.id, contributors: spans))
+            try input.bindTextMathTransition(node: node, openingID: pending.opening.id, closingID: closing.id)
+            children.append(node); pendingMath = nil
+        }
         while let raw = try input.peekRaw() {
             // The selected cursor's old builtin policy is math-only. Refuse
             // controls before expansion here; expanding TextOrMath in text
@@ -42,6 +60,16 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             let token: TextMacroParserCursor.Token
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   expanded.spelling == "$" || expanded.spelling == "\\(" {
+                    guard let opening = try input.consume(), opening.id == expanded.id else { throw ContractError.invalid("Missing text math opening") }
+                    let delimiter: TextNodeIntent.Delimiter = opening.spelling == "$" ? .dollar : .parentheses
+                    let closing = delimiter == .dollar ? "$" : "\\)"
+                    pendingMath = (opening, closing, delimiter, p.alphabet)
+                    p.alphabet = nil
+                    try m.descend(self, TeXSequenceFrame(depth: depth + 1, macroTerminator: closing))
+                    return
+                }
                 if (p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))),
                    let style = TextStyleCommand(rawValue: expanded.spelling) {
                     guard let actual = try input.consume(), actual.id == expanded.id,
@@ -52,7 +80,8 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                     try m.descend(self, TeXMacroAuthoredTextFrame(command: actual, depth: depth + 1, outerStyle: outerStyle.applying(owner)))
                     return
                 }
-                guard !expanded.spelling.hasPrefix("\\") else {
+                guard !expanded.spelling.hasPrefix("\\") ||
+                        (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && TextControlLiteral.resolve(expanded.spelling) != nil) else {
                     throw ContractError.invalid("Text control is outside the selected user-macro slice")
                 }
                 token = expanded
@@ -72,6 +101,9 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
         guard let origin = argument, input.isAtArgumentEnd else { throw ContractError.invalid("Text argument did not finish at its boundary") }
         try input.closeArgument(); try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
         m.finishNode(try p.appendMacroPilotTextScope(command: command, origin: origin, children: children, input: input, outerStyle: outerStyle))
+    }
+    func unwind(_ m: TeXParseMachine, error: inout any Error) {
+        if let pendingMath { m.parser.alphabet = pendingMath.outerAlphabet }
     }
 }
 

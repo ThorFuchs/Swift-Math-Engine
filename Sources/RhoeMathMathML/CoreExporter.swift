@@ -455,9 +455,9 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                 guard let node = nodes[id] else { return .failed([diagnostic(.invalidNotation, "Missing styled text node")]) }
                 var current = inherited
                 if let scope = node.textIntent?.scopeContent { current = scope.effectiveStyle }
-                if case .mathTransition = node.textIntent { current = nil }
+                if node.textIntent?.isMathTransition == true { current = nil }
                 if node.textIntent?.leafContent != nil, let current {
-                    guard current.inheritedMathFont == nil else {
+                    if let inherited = current.inheritedMathFont, ![MathAlphabet.roman, .bold, .textItalic, .sans, .sansItalic, .typewriter].contains(inherited) {
                         return .unsupported([diagnostic(.unsupportedFeature, "Inherited math font has no selected text style policy", node: node)])
                     }
                     textLeafStyles[id] = current
@@ -800,9 +800,9 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         case (.text, .ordinary, .normal):
                             tag = "mtext"
                             if let selected = textLeafStyles[node.id] {
-                                let family = selected.family == .sans ? "sans-serif" : selected.family == .monospace ? "monospace" : "serif"
-                                let weight = selected.weight == .bold ? "bold" : "normal"
-                                let shape = selected.shape == .italic ? "italic" : "normal"
+                                let family = selected.family == .sans || selected.inheritedMathFont == .sans || selected.inheritedMathFont == .sansItalic ? "sans-serif" : selected.family == .monospace || selected.inheritedMathFont == .typewriter ? "monospace" : "serif"
+                                let weight = selected.weight == .bold || selected.inheritedMathFont == .bold ? "bold" : "normal"
+                                let shape = selected.shape == .italic || selected.inheritedMathFont == .textItalic || selected.inheritedMathFont == .sansItalic ? "italic" : "normal"
                                 attributes += " style=\"font-family:" + family + ";font-weight:" + weight + ";font-style:" + shape + "\""
                             }
                         case (.symbol, .ordinary, .normal) where symbolContext: tag = "mo"

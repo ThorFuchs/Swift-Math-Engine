@@ -40,7 +40,7 @@ public struct TextOpenTypeStyledProjector: Sendable {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing styled projection node") }
             var style = inherited
             if case .scope(_, _, _, let effective) = node.textIntent { style = effective }
-            if case .mathTransition = node.textIntent { style = nil }
+            if node.textIntent?.isMathTransition == true { style = nil }
             if case .leaf = node.textIntent, let style {
                 guard (style.family == nil || style.family == .roman), style.inheritedMathFont == nil else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id,

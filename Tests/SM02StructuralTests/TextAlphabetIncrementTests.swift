@@ -1,0 +1,116 @@
+import XCTest
+import RhoeMathModel
+import RhoeMathCatalog
+import SwiftMathStructural
+
+final class TextAlphabetIncrementTests: XCTestCase {
+    private func request(_ text: String, registry: RegistrySnapshot, selection: MacroSelection = .sharedV15) throws -> MacroCompileRequest {
+        let source = SourceDocument(key: .init(documentID: "text-alphabet", revision: 1), text: text, profile: W24Contract.sourceProfile)
+        return try .init(compile: .init(sources: .init(primary: source), registry: registry.identity, mode: .inline, budgets: .init()), selection: selection)
+    }
+
+    func testEscapedPunctuationAndExplicitSpacesHaveTextProvenance() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let cases: [(String,String)] = [(#"\%"#, "%"), (#"\$"#, "$"), (#"\{"#, "{"), (#"\}"#, "}"),
+                                        (#"\_"#, "_"), ("\\#", "#"), (#"\&"#, "&"),
+                                        (#"\ "#, "\u{00a0}"), (#"\space"#, "\u{00a0}"), (#"\nobreakspace"#, "\u{00a0}")]
+        for (spelling, expected) in cases {
+            let source = #"\text{a"# + spelling + (spelling.hasSuffix("space") ? " " : "") + #"b}z"#
+            let input = try request(source, registry: registry)
+            guard case .compiled(let compilation) = try engine.compileMacro(input) else { XCTFail("Expected text control: \(spelling)"); continue }
+            let leaf = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.textIntent?.leafContent?.logicalText == expected }, spelling)
+            XCTAssertEqual(try input.compile.sources.primary.slice(try XCTUnwrap(leaf.origin.spans.first)), spelling)
+            XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textLeaf(let id, _, _) = $0 { id == leaf.id } else { false } }, spelling)
+            guard case .exported(let output) = try engine.exportMacro(compilation) else { XCTFail(spelling); continue }
+            XCTAssertTrue(output.markup.contains(source.replacingOccurrences(of: "&", with: "&amp;")), spelling)
+        }
+    }
+
+    func testGeneratedTextControlsAndRecovery() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let source = #"\def\P{\%}\textbf{a\P b}"#
+        guard case .compiled(let compilation) = try engine.compileMacro(request(source, registry: registry)) else { return XCTFail("Expected generated escaped percent") }
+        let leaf = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.textIntent?.leafContent?.logicalText == "%" })
+        guard case .generatedLeaf = leaf.textIntent else { return XCTFail("Expected generated contributor identity") }
+        XCTAssertThrowsError(try ValidatedNotationDocument(compilation.inspection.draft))
+        guard case .rejected = try engine.compileMacro(request(#"\text{a\unknown}"#, registry: registry)) else { return XCTFail("Expected unknown control refusal") }
+        guard case .compiled = try engine.compileMacro(request(#"\text{ok}"#, registry: registry)) else { return XCTFail("Expected recovery") }
+    }
+    func testNamedTextSymbolAliasesMatchPinnedTextRegistry() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let cases: [(String,String)] = [(#"\textdollar"#, "$"), (#"\textunderscore"#, "_"),
+            (#"\textbraceleft"#, "{"), (#"\textbraceright"#, "}"), (#"\textless"#, "<"),
+            (#"\textgreater"#, ">"), (#"\textbar"#, "|"), (#"\textasciitilde"#, "~"),
+            (#"\textbackslash"#, "\\"), (#"\textasciicircum"#, "^"), (#"\lbrack"#, "["), (#"\rbrack"#, "]")]
+        for (command, expected) in cases {
+            let input = try request(#"\text{"# + command + " }", registry: registry)
+            guard case .compiled(let compilation) = try engine.compileMacro(input) else { XCTFail(command); continue }
+            let leaf = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.textIntent?.leafContent?.logicalText == expected }, command)
+            XCTAssertEqual(try input.compile.sources.primary.slice(try XCTUnwrap(leaf.origin.spans.first)), command)
+            guard case .exported = try engine.exportMacro(compilation) else { XCTFail(command); continue }
+        }
+    }
+
+    func testNestedMathInTextRetainsTransitionsAndComposition() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        for source in [#"\text{mass $x^2$ kg}"#, #"\text{a \(\frac{1}{2}\) b}"#,
+                       #"\def\M{$x^2$}\text{value \M end}"#, #"\text{a $\textbf{x}$ b}"#] {
+            let input = try request(source, registry: registry)
+            guard case .compiled(let compilation) = try engine.compileMacro(input) else { XCTFail(source); continue }
+            let transition = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-math-transition" }, source)
+            XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textMathTransition(let id, _, _, _) = $0 { id == transition.id } else { false } }, source)
+            for span in transition.origin.spans { try input.compile.sources.primary.validate(span) }
+            guard case .exported(let output) = try engine.exportMacro(compilation) else { XCTFail(source); continue }
+            XCTAssertTrue(output.markup.contains(source), source)
+            XCTAssertThrowsError(try ValidatedNotationDocument(compilation.inspection.draft))
+        }
+        for source in [#"\text{a $x}"#, #"\text{a \(x}"#, #"\text{a $x} y$"#] {
+            guard case .rejected = try engine.compileMacro(request(source, registry: registry)) else { XCTFail(source); continue }
+        }
+        guard case .compiled = try engine.compileMacro(request(#"\text{a $x$ b}"#, registry: registry)) else { return XCTFail("Expected recovery") }
+    }
+
+    func testCallerDefinedMathTransitionRetainsBothSources() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "caller-expression", revision: 1), text: #"\text{a \M b}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "caller-definition", revision: 2), text: #"\def\M{$x^2$}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected caller-defined text math") }
+        let node = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-math-transition" })
+        XCTAssertTrue(node.origin.spans.contains { $0.source == primary.key })
+        XCTAssertTrue(node.origin.spans.contains { $0.source == definition.key })
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textMathTransition(let id, _, _, _) = $0 { id == node.id } else { false } })
+    }
+
+    func testOlderSelectionDoesNotAdmitNewTextControlsOrTransitions() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        for source in [#"\text{\%}"#, #"\text{\textless}"#, #"\text{a $x$ b}"#] {
+            guard case .rejected = try engine.compileMacro(request(source, registry: registry, selection: .sharedV14)) else { return XCTFail(source) }
+        }
+    }
+
+    func testMathFontInheritanceAndTextMathResetAreScoped() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let source = #"\mathbf{\text{a $x$ b}}y"#
+        let input = try request(source, registry: registry)
+        guard case .compiled(let compilation) = try engine.compileMacro(input) else { return XCTFail(source) }
+        let scopes = compilation.inspection.draft.nodes.compactMap { $0.textIntent?.scopeContent }
+        XCTAssertTrue(scopes.contains { $0.command == .text && $0.effectiveStyle.inheritedMathFont == .bold })
+        let x = try XCTUnwrap(compilation.inspection.draft.nodes.first { if case .atom(let text, .identifier, _, _) = $0.kind { text == "x" } else { false } })
+        XCTAssertNil(x.fontRecipe, "Math nested inside text resets its enclosing font")
+        let y = try XCTUnwrap(compilation.inspection.draft.nodes.first { if case .atom(let text, .identifier, _, _) = $0.kind { text == "y" } else { false } })
+        XCTAssertNil(y.fontRecipe, "Font scope must end before the following atom")
+        guard case .exported(let output) = try engine.exportMacro(compilation) else { return XCTFail("Expected presentation MathML") }
+        XCTAssertTrue(output.markup.contains("font-weight:bold"))
+        guard case .compiled(let reset) = try engine.compileMacro(request(#"\mathbf{\textit{abc}}"#, registry: registry)) else { return XCTFail("Explicit text style must clear the math font") }
+        XCTAssertTrue(reset.inspection.draft.nodes.compactMap { $0.textIntent?.scopeContent }.contains { $0.command == .italic && $0.effectiveStyle.inheritedMathFont == nil })
+    }
+
+}

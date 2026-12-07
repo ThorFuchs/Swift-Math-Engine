@@ -394,6 +394,11 @@ final class TextMacroParserCursor {
             try state.recordTextLeaf(node: node, token: token); lastConsumed = nil
         } catch { failed = true; throw error }
     }
+    func bindTextMathTransition(node: NodeID, openingID: UInt32, closingID: UInt32) throws {
+        try requireUsable()
+        do { try state.recordTextMathTransition(node: node, openingID: openingID, closingID: closingID) }
+        catch { failed = true; throw error }
+    }
     func bindTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false) throws {
         try requireUsable()
         do { try state.recordTextScope(node: node, commandID: commandID, openingID: openingID, closingID: closingID, allowStyled: allowStyled) }

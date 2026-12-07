@@ -21,13 +21,15 @@ public struct SharedOpenTypeTextProjector: Sendable {
             var style = inherited
             if let scope = node.textIntent?.scopeContent {
                 let effective = scope.effectiveStyle
-                guard effective.inheritedMathFont == nil,
+                let selectedSharedStyle = selection == .sharedV15 && OpenTypeTextFace.sharedFace(for: effective) != nil
+                guard selectedSharedStyle || (effective.inheritedMathFont == nil &&
                       ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))) ? (effective.family == nil || effective.family == .roman)
-                       : (scope.command == .text && effective.family == nil && effective.weight == nil && effective.shape == nil)) else {
+                       : (scope.command == .text && effective.family == nil && effective.weight == nil && effective.shape == nil))) else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id, message: "Only plain authored text is selected")
                 }
                 style = effective
             }
+            if node.textIntent?.isMathTransition == true { style = nil }
             if node.textIntent?.leafContent != nil { guard let style else { throw ContractError.invalid("Unowned shared text leaf") }; styles[id] = style }
             guard node.kind.children.count <= doc.budgets.nodes - pending.count else { throw ContractError.limitExceeded("shared text projection") }
             for child in node.kind.children.reversed() { pending.append((child, style)) }

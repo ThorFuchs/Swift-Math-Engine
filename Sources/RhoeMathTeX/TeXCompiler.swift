@@ -386,10 +386,10 @@ final class CompatibilityParser {
         var scopeClosers: [UInt32: String] = [:]
         var scopeOpeners: [UInt32: UInt32] = [:], groupedScopeClosers: [UInt32: UInt32] = [:]
         var nextScope: UInt32 = 0
-        var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0
+        var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0, textMathCount = 0
         var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
         var namedOperatorOrigins: [NodeID: [SourceSpan]] = [:]
-        var stackedNodes = Set<NodeID>(), arrowNodes = Set<NodeID>()
+        var stackedNodes = Set<NodeID>(), arrowNodes = Set<NodeID>(), textMathNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>()
@@ -871,6 +871,19 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Macro dots event omitted required pinned spacing")
                 }
                 dotsCount += 1
+            case .textMathTransition(let node, let openingID, let closingID, let scope):
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, scope == scopes.last,
+                      textMathNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count else { throw ContractError.invalid("Invalid text math event") }
+                let opening = try input.inspectConsumedToken(id: openingID), closing = try input.inspectConsumedToken(id: closingID)
+                let owner = builder.nodes[Int(node.rawValue)]
+                guard case .macroMathTransition(let delimiter, let open, let close, let contributors) = owner.textIntent,
+                      open == openingID, close == closingID, case .row(let children) = owner.kind, children.count == 1,
+                      Int(children[0].rawValue) < builder.nodes.count, owner.mathStyle == .text,
+                      owner.origin.recipeID == "macro-text-math-transition", opening.spelling == (delimiter == .dollar ? "$" : "\\("),
+                      closing.spelling == (delimiter == .dollar ? "$" : "\\)"),
+                      contributors == macroPilotSpans(opening.location) + builder.nodes[Int(children[0].rawValue)].origin.spans + macroPilotSpans(closing.location),
+                      owner.origin.spans == contributors else { throw ContractError.invalid("Text math transition lost its actual delimiters") }
+                textMathCount += 1
             case .textLeaf(let node, let tokenID, let scope):
                 guard macroAuthoredTextPilotEnabled, scope == scopes.last, textLeafCount < macroTextLeafBindings.count,
                       macroTextLeafBindings[textLeafCount].node == node, macroTextLeafBindings[textLeafCount].tokenID == tokenID,
@@ -885,7 +898,10 @@ final class CompatibilityParser {
                     guard (compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))),
                           case .generated = token.location, recordedID == tokenID,
                           contributors == macroPilotSpans(token.location), leaf.origin.spans == contributors,
-                          (kind == .space ? token.spelling == " " && logical == "\u{00a0}" : kind == .ordinary && logical == token.spelling) else {
+                          ((kind == .space && token.spelling == " " && logical == "\u{00a0}") ||
+                           (kind == .ordinary && logical == token.spelling) ||
+                           (compilerRevision == MacroCompilationContract.sharedV15CompilerProducer &&
+                            TextControlLiteral.resolve(token.spelling).map { $0.kind == kind && $0.logical == logical } == true)) else {
                         throw ContractError.invalid("Generated text leaf differs from its consumed token and contributors")
                     }
                 default: throw ContractError.invalid("Macro text binding does not name a text leaf")
@@ -961,7 +977,7 @@ final class CompatibilityParser {
         }
         guard dotsCount == macroDotsBindings.count else { throw ContractError.invalid("Unbound macro dots node") }
         guard textLeafCount == macroTextLeafBindings.count, textScopeCount == macroTextScopeBindings.count,
-              builder.nodes.filter({ $0.textIntent != nil }).count == textLeafCount + textScopeCount else {
+              builder.nodes.filter({ $0.textIntent != nil }).count == textLeafCount + textScopeCount + textMathCount else {
             throw ContractError.invalid("Unbound macro text node")
         }
         guard scopes.isEmpty, scopeOpeners.isEmpty, groupedScopeClosers.isEmpty, definitionCount == trace.definitions.count,
@@ -1086,7 +1102,10 @@ final class CompatibilityParser {
         guard macroAuthoredTextPilotEnabled else { throw ContractError.invalid("Text is not selected") }
         let text: String, kind: TextNodeIntent.LeafKind
         if token.spelling == " " { text = "\u{00a0}"; kind = .space }
-        else {
+        else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                let literal = TextControlLiteral.resolve(token.spelling) {
+            text = literal.logical; kind = literal.kind
+        } else {
             let scalars = token.spelling.unicodeScalars
             guard scalars.count == 1, scalars.allSatisfy({ (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value) || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value) || ((compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && $0.value == 0x00a3) || (compilerRevision == MacroCompilationContract.sharedV7CompilerProducer && SharedTextUnicodeV7.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV8CompilerProducer && SharedTextUnicodeV8.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer && SharedTextUnicodeV9.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer && SharedTextUnicodeV10.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer && SharedTextUnicodeV11.scalars.contains($0.value)) || ((compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))) && SharedTextUnicodeV12.scalars.contains($0.value)) }) else {
                 throw ContractError.invalid("Text token is outside the authored ASCII pilot")

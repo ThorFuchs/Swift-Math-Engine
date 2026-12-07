@@ -50,6 +50,7 @@ final class TextMacroFrontendState {
             case structure(node: NodeID, commandID: UInt32, scope: UInt32?)
             case decoration(node: NodeID, commandID: UInt32, scope: UInt32?)
             case centeredDots(node: NodeID, invocationID: UInt32, futureID: UInt32?, scope: UInt32?)
+            case textMathTransition(node: NodeID, openingID: UInt32, closingID: UInt32, scope: UInt32?)
             case textLeaf(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case textScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, scope: UInt32?)
         }
@@ -455,6 +456,14 @@ final class TextMacroFrontendState {
     func chargePinnedDefinitionBytes(_ bytes: Int) throws { try work.charge(.sourceBytes, amount: bytes) }
     func chargePinnedMacroExpansion() throws {
         try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
+    }
+    func recordTextMathTransition(node: NodeID, openingID: UInt32, closingID: UInt32) throws {
+        guard let opening = arena[openingID]?.spelling, let closing = arena[closingID]?.spelling,
+              (opening == "$" && closing == "$") || (opening == "\\(" && closing == "\\)") else {
+            throw ContractError.invalid("Text math transition requires its actual delimiters")
+        }
+        try work.charge(.tokens)
+        lifecycle.append(.textMathTransition(node: node, openingID: openingID, closingID: closingID, scope: scopeIDs.last))
     }
     func recordTextLeaf(node: NodeID, token: TextMacroTokenReference) throws {
         guard arena[token.id] == token else { throw ContractError.invalid("Text leaf requires its actual arena token") }

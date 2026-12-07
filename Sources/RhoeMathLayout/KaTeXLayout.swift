@@ -359,7 +359,7 @@ struct Worker {
                 guard let node = nodes[id] else { throw ContractError.invalid("Missing text style node") }
                 var current = inherited
                 if let scope = node.textIntent?.scopeContent { current = scope.effectiveStyle }
-                if case .mathTransition = node.textIntent { current = nil }
+                if node.textIntent?.isMathTransition == true { current = nil }
                 if node.textIntent?.leafContent != nil, let current { textStyles[id] = current }
                 guard node.kind.children.count <= request.notation.budgets.nodes - pending.count else {
                     throw ContractError.limitExceeded("Styled text traversal")
@@ -1160,7 +1160,18 @@ struct Worker {
     }
 
     private func textFace(_ style: TextStyleIntent?, node: NotationNode) throws -> KaTeXFace {
-        guard let style, style.inheritedMathFont == nil else { throw unsupported(node, "Missing selected text style") }
+        guard let style else { throw unsupported(node, "Missing selected text style") }
+        if let inherited = style.inheritedMathFont {
+            switch inherited {
+            case .roman: return .main
+            case .bold: return .mainBold
+            case .textItalic: return .mainItalic
+            case .sans: return .sansSerif
+            case .sansItalic: return .sansSerifItalic
+            case .typewriter: return .typewriter
+            default: throw unsupported(node, "Inherited mathematical font has no prepared text face")
+            }
+        }
         let bold = style.weight == .bold, italic = style.shape == .italic
         switch style.family {
         case nil, .roman:

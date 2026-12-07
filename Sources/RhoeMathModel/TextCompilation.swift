@@ -110,17 +110,19 @@ public enum TextCompilationContract {
         }
         var nodes: [NodeID: NotationNode] = [:]
         for node in draft.nodes { nodes[node.id] = node }
-        var work: [(NodeID, TextStyleIntent?, Int)] = [(draft.root, nil, 1)]
-        while let (id, inherited, depth) = work.popLast() {
+        var work: [(NodeID, TextStyleIntent?, MathAlphabet?, Int)] = [(draft.root, nil, nil, 1)]
+        while let (id, inherited, inheritedAlphabet, depth) = work.popLast() {
             guard depth <= budgets.depth, let node = nodes[id] else { throw ContractError.limitExceeded("text ownership depth") }
             var childStyle = inherited
+            var childAlphabet = node.fontScope ?? inheritedAlphabet
+            if case .table = node.kind { childAlphabet = nil }
             if let intent = node.textIntent {
                 switch intent {
                 case .scope(let command, let commandSpan, let argumentSpan, let effective):
                     guard case .row = node.kind,
                           (try source.slice(commandSpan)).utf8.elementsEqual(command.rawValue.utf8),
                           commandSpan.end <= argumentSpan.start,
-                          effective == (inherited ?? .init()).applying(command) else {
+                          effective == (inherited ?? .init(inheritedMathFont: childAlphabet)).applying(command) else {
                         throw ContractError.invalid("Text scope command, owner or inherited style mismatch")
                     }
                     try source.validate(argumentSpan)
@@ -130,7 +132,7 @@ public enum TextCompilationContract {
                           (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer) || (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer))),
                           case .row = node.kind, !contributors.isEmpty,
                           contributors.count <= budgets.tokens, node.origin.spans == contributors,
-                          effective == (inherited ?? .init()).applying(command) else {
+                          effective == (inherited ?? .init(inheritedMathFont: childAlphabet)).applying(command) else {
                         throw ContractError.invalid("Macro text scope has invalid contributors or inherited style")
                     }
                     for span in contributors { try validateContributor(span) }
@@ -149,7 +151,9 @@ public enum TextCompilationContract {
                         }
                     case .ordinary:
                         let escaped = ["\\%", "\\$", "\\{", "\\}", "\\_", "\\#", "\\&"]
-                        guard actual.utf8.elementsEqual(logical.utf8) || (escaped.contains(actual) && String(actual.dropFirst()).utf8.elementsEqual(logical.utf8)) else {
+                        guard actual.utf8.elementsEqual(logical.utf8) || (escaped.contains(actual) && String(actual.dropFirst()).utf8.elementsEqual(logical.utf8)) ||
+                              (sharedMacro && expectedProducer == MacroCompilationContract.sharedV15CompilerProducer &&
+                               TextControlLiteral.resolve(actual).map { $0.kind == .ordinary && $0.logical == logical } == true) else {
                             throw ContractError.invalid("Text leaf does not match its authored spelling")
                         }
                     case .ligature: throw ContractError.invalid("Text ligatures are not selected in this construction slice")
@@ -178,17 +182,24 @@ public enum TextCompilationContract {
                         throw ContractError.invalid("Text accent lost its source command, base or owner")
                     }
                     try source.validate(argumentSpan)
+                case .macroMathTransition(_, _, _, let contributors):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, case .row(let children) = node.kind, children.count == 1,
+                          node.mathStyle == .text, !contributors.isEmpty, contributors.count <= budgets.tokens,
+                          node.origin.spans == contributors else { throw ContractError.invalid("Invalid authenticated text math transition") }
+                    for span in contributors { try validateContributor(span) }
+                    childStyle = nil; childAlphabet = nil
                 case .mathTransition(let delimiter, let opening, let closing):
                     guard inherited != nil, case .row(let children) = node.kind, children.count == 1,
                           node.mathStyle == .text else { throw ContractError.invalid("Text math transition has no actual math child") }
                     let expected = delimiter == .dollar ? ("$", "$") : ("\\(", "\\)")
                     guard try source.slice(opening) == expected.0, try source.slice(closing) == expected.1,
                           opening.end <= closing.start else { throw ContractError.invalid("Text math delimiters do not match the source") }
-                    childStyle = nil
+                    childStyle = nil; childAlphabet = nil
                 }
             }
             guard node.kind.children.count <= budgets.nodes - work.count else { throw ContractError.limitExceeded("text validation work") }
-            for child in node.kind.children.reversed() { work.append((child, childStyle, depth + 1)) }
+            for child in node.kind.children.reversed() { work.append((child, childStyle, childAlphabet, depth + 1)) }
         }
     }
 }
