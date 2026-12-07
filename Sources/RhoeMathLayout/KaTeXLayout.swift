@@ -438,6 +438,18 @@ struct Worker {
                 if let enclosure = node.presentationIntent?.enclosure {
                     guard ids.count == 1 else { throw ContractError.invalid("Invalid enclosure body") }
                     let body = try child(ids[0])
+                    if enclosure == .phase {
+                        let phase = try EnclosureGeometry.phase(width: body.width, height: body.height, depth: body.depth,
+                            em: em, nominal: nominal, xHeight: KaTeXParameters(style: .text).xHeight * nominal)
+                        try preflightCombination([body], additionalOperations: 1)
+                        var result = Box(); result.add(body, x: phase.offset, y: 0)
+                        result.primitives.append(.polygon(try EnclosureGeometry.points(phase.mark), 0, 0, node.id))
+                        result.ink = result.ink.map { $0.union(phase.mark.ink) } ?? phase.mark.ink
+                        result.width = body.width + phase.offset; result.height = max(body.height, phase.mark.ink.maxY)
+                        result.depth = max(body.depth, -phase.mark.ink.minY)
+                        result.atom = .ordinary; result.fragments = nil; result.italic = 0
+                        box = result; break
+                    }
                     let marks = try EnclosureGeometry.marks(enclosure, width: body.width, height: body.height, depth: body.depth,
                         em: em, xHeight: style.parameters.xHeight * em,
                         character: EnclosureGeometry.isCharacter(ids[0], nodes: nodes))

@@ -81,6 +81,35 @@ enum EnclosureGeometry {
         return result
     }
 
+    /// Pinned steinmetz phase path: a fixed-width diagonal and a clipped
+    /// horizontal rule. The body is shifted by the reference's reserved pad.
+    static func phase(width: Double, height: Double, depth: Double, em: Double, nominal: Double, xHeight: Double) throws -> (offset: Double, mark: Mark) {
+        guard [width, height, depth, em, nominal, xHeight].allSatisfy(\.isFinite), width >= 0,
+              height >= 0, depth >= 0, em > 0, nominal > 0, xHeight > 0 else {
+            throw ContractError.limitExceeded("Invalid phase geometry")
+        }
+        let weight = 0.06 * nominal, clearance = 0.35 * xHeight
+        let angleHeight = height + depth + weight + clearance
+        let offset = angleHeight / 2 + weight, right = offset + width
+        let bottom = -depth - weight - clearance
+        let top = bottom + angleHeight
+        let points: [Point] = [.init(x: right, y: bottom), .init(x: 0, y: bottom),
+            .init(x: angleHeight / 2, y: top), .init(x: angleHeight / 2 + 0.065 * em, y: top - 0.045 * em),
+            .init(x: 0.145 * em, y: bottom + 0.08 * em), .init(x: right, y: bottom + 0.08 * em)]
+        // KaTeX clips the 400em path to the decorated body's actual width.
+        var clipped: [Point] = [], previous = points[points.count - 1]
+        for current in points {
+            let a = previous.x <= right, b = current.x <= right
+            if a != b {
+                let t = (right - previous.x) / (current.x - previous.x)
+                clipped.append(.init(x: right, y: previous.y + t * (current.y - previous.y)))
+            }
+            if b { clipped.append(current) }
+            previous = current
+        }
+        return (offset, try mark(clipped))
+    }
+
     private static func mark(_ points: [Point]) throws -> Mark {
         guard !points.isEmpty, points.count <= 12, points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }),
               let minX = points.map(\.x).min(), let maxX = points.map(\.x).max(),

@@ -175,6 +175,7 @@ final class TextUnicodeCompositionTests: XCTestCase {
         var katex = MathLayoutOptions(); katex.profile = .kaTeXCompatible
         XCTAssertThrowsError(try engine.svg(degree, options: katex)) { error in
             guard let output = error as? MathOutputError else { return XCTFail("Expected typed output error") }
+            XCTAssertEqual(output.kind, .unsupported)
             XCTAssertTrue(output.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" })
         }
         XCTAssertThrowsError(try engine.compile("\\text{q\u{34f}}"))

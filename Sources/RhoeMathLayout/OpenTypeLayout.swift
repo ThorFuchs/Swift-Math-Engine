@@ -740,12 +740,26 @@ private struct OpenTypeWorker {
                 guard children.count == 1, case .row(let ids) = node.kind, ids.count == 1 else { throw ContractError.invalid("Invalid enclosure body") }
                 let body = children[0]
                 let xHeight: Double
-                if enclosure == .sout {
+                if enclosure == .sout || enclosure == .phase {
                     guard let units = metrics.data.typographicXHeight(), units.value > 0 else {
-                        throw Unsupported(message:"Strikeout requires an authenticated font x-height",spans:node.origin.spans)
+                        throw Unsupported(message:"Enclosure requires an authenticated font x-height",spans:node.origin.spans)
                     }
                     xHeight = try metrics.data.points(units, at: size).value
                 } else { xHeight = 0.431 * size.value }
+                if enclosure == .phase {
+                    let phase = try EnclosureGeometry.phase(width: body.width, height: max(0, body.top), depth: max(0, -body.bottom),
+                        em: size.value, nominal: request.nominalSize.value,
+                        xHeight: xHeight * request.nominalSize.value / size.value)
+                    let elements = phase.mark.vertices.count + 1
+                    guard elements <= remainingRules else { throw ContractError.limitExceeded("Phase path element budget") }
+                    remainingRules -= elements; try charge(elements)
+                    var box = OpenTypeBox(); box.width = body.width + phase.offset
+                    try append(body, to: &box, x: phase.offset)
+                    box.addPolygon(.init(vertices:try EnclosureGeometry.points(phase.mark),x:0,y:0,node:node.id))
+                    box.ink = box.ink.map { $0.union(phase.mark.ink) } ?? phase.mark.ink
+                    box.logicalTop = max(body.top, phase.mark.ink.maxY); box.logicalBottom = min(body.bottom, phase.mark.ink.minY)
+                    box.atomClass = .ordinary; box.fragments = nil; result = box; break
+                }
                 let marks = try EnclosureGeometry.marks(enclosure, width: body.width, height: max(0, body.top), depth: max(0, -body.bottom),
                     em: size.value, xHeight: xHeight, character: EnclosureGeometry.isCharacter(ids[0], nodes: nodes))
                 let elements = marks.reduce(0) { $0 + $1.vertices.count + 1 }
@@ -1232,6 +1246,14 @@ private struct OpenTypeWorker {
         } catch OpenTypeStretchFailure.nonGrowing {
             throw Unsupported(message:"W26 decoration assembly is non-growing",spans:node.origin.spans)
         } catch OpenTypeStretchFailure.invalidConstruction(let reason) {
+            // Preserve the historical W26 refusal. The current source profile
+            // explicitly admits the same pinned vector path used by labelled
+            // arrows when this one STIX assembly cannot meet its overlap rule.
+            if request.profile == .openTypeMacroSharedV15,
+               [.overrightarrow, .underrightarrow, .overleftrightarrow, .underleftrightarrow].contains(intent.kind),
+               reason == "active joint below minimum overlap" {
+                return try compatibilityVectorDecoration(node, intent:intent, body:body, size:size)
+            }
             throw Unsupported(message:"W26 original horizontal construction: "+reason,spans:node.origin.spans)
         }
         try charge(plan.workEntries)
@@ -1271,6 +1293,30 @@ private struct OpenTypeWorker {
         result.constructionSelections.append(try .init(kind:.horizontalDecoration,nodeID:node.id,sourceOrigin:node.origin,
             logicalScalar:scalar,style:style.math,cramped:style.cramped,pointSize:size,plan:plan,displayOperator:nil,
             placements:placements,origin:.init(x:.zero,y:.zero)))
+        return result
+    }
+
+    private mutating func compatibilityVectorDecoration(_ node: NotationNode, intent: DecorationIntent,
+                                                       body: OpenTypeBox, size: DrawingPoints) throws -> OpenTypeBox {
+        let plan = try CompatibilityStretchGeometry.plan(intent, width:body.width,
+            height:max(0, body.top), depth:max(0, -body.bottom), em:size.value)
+        try featurePathBudget.charge(plan.paths, limit:request.notation.budgets.drawOperations, enforcePartLimit:true)
+        let elements = plan.paths.reduce(0) { $0 + $1.elementCount }
+        guard plan.paths.count <= remainingStretchParts, plan.paths.count <= remainingRules,
+              elements <= remainingStretchWork else { throw ContractError.limitExceeded("Aggregate vector decoration budget") }
+        remainingStretchParts -= plan.paths.count; remainingRules -= plan.paths.count; remainingStretchWork -= elements
+        try charge(elements)
+        var result = OpenTypeBox(); result.width = plan.width
+        try append(body, to:&result, x:(plan.width - body.width) / 2)
+        result.logicalTop = plan.height; result.logicalBottom = -plan.depth
+        for path in plan.paths {
+            result.addFeaturePath((path,node.id))
+            if let ink = try path.conservativeInk() { result.ink = result.ink.map { $0.union(ink) } ?? ink }
+        }
+        if intent.kind.placement == .above, intent.nucleus == .character {
+            result.accentScriptBase = try .init(owner:node.id,advance:body.width,originX:(plan.width-body.width)/2,
+                extent:body.extent(),anchor:body.anchor,operatorItalicCorrection:body.operatorItalicCorrection)
+        }
         return result
     }
 

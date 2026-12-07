@@ -31,4 +31,16 @@ final class EnclosureGeometryTests: XCTestCase {
         XCTAssertEqual(try EnclosureGeometry.logicalHeight(.cancel, bodyHeight: 1, xHeight: 8.62, nominal: 20, rule: 0.04), 1)
         XCTAssertThrowsError(try EnclosureGeometry.marks(.cancel, width: .infinity, height: 1, depth: 0, em: 20, xHeight: 8, character: true))
     }
+    func testPhaseGeometryReservesBodyOffsetAndIncludesInk() throws {
+        let phase = try EnclosureGeometry.phase(width:10, height:8, depth:2, em:20, nominal:20, xHeight:8.62)
+        XCTAssertEqual(phase.offset, (8 + 2 + 1.2 + 0.35 * 8.62) / 2 + 1.2, accuracy:1e-12)
+        XCTAssertEqual(phase.mark.ink.minX, 0, accuracy:1e-12)
+        XCTAssertEqual(phase.mark.ink.maxX, phase.offset + 10, accuracy:1e-12)
+        XCTAssertEqual(phase.mark.ink.minY, -2 - 1.2 - 0.35 * 8.62, accuracy:1e-12)
+        XCTAssertEqual(phase.mark.ink.maxY, 8, accuracy:1e-12)
+        let empty = try EnclosureGeometry.phase(width:0, height:0, depth:0, em:10, nominal:20, xHeight:8.62)
+        XCTAssertLessThanOrEqual(empty.mark.ink.maxX, empty.offset)
+        XCTAssertThrowsError(try EnclosureGeometry.phase(width:.infinity, height:1, depth:0, em:20, nominal:20, xHeight:8))
+    }
+
 }

@@ -23,6 +23,8 @@ final class EnclosureCompositionTests: XCTestCase {
             (#"\bcancel{\frac{x}{y}}"#, "downdiagonalstrike"),
             (#"\xcancel{\sqrt{x}+\begin{matrix}a&b\\c&d\end{matrix}}"#, "updiagonalstrike downdiagonalstrike"),
             (#"\sout{x+y}"#, "horizontalstrike"),
+            (#"\phase{\frac{x}{\sqrt{y}}}"#, "phasorangle"),
+            (#"x^{\phase{a}}"#, "phasorangle"),
             (#"\text{a \sout{hello $x^2$} z}"#, "horizontalstrike")
         ]
         for (source, notation) in cases {
@@ -120,4 +122,24 @@ final class EnclosureCompositionTests: XCTestCase {
         let shadowed = try engine.compile(#"\def\cancel#1{#1}\cancel{x}"#)
         XCTAssertFalse(try engine.presentationMathML(shadowed).markup.contains("updiagonalstrike"))
     }
+    func testPhaseMacroPaintAndMalformedRecovery() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions()
+        options.macroSet = MathMacroSet([.init(source:#"\def\phasor#1{\phase{#1}}"#, documentID:"phase.definition")])
+        let source = #"\textcolor{red}{\phasor{\sqrt{x}+1}}+y"#
+        let expression = try engine.compile(source, options:options)
+        XCTAssertEqual(expression.source, source)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("phasorangle")); XCTAssertTrue(markup.contains("phase.definition"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let svg = try engine.svg(expression, options:layout)
+            let observer = EnclosurePaintObserver(), parser = XMLParser(data:Data(svg.utf8))
+            parser.delegate = observer; XCTAssertTrue(parser.parse())
+            XCTAssertTrue(observer.marks.contains("rgb(100.0%,0%,0%)"))
+        }
+        XCTAssertThrowsError(try engine.compile(#"\phase{"#))
+        XCTAssertNoThrow(try engine.compile(#"\phase{x}"#))
+    }
+
 }

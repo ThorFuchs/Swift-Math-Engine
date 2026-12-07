@@ -479,7 +479,12 @@ public struct HeadlessEngine: Sendable {
     }
     private func requireLayout(_ value: NativeOutcome) throws -> LayoutResult {
         switch value { case .laidOut(let v): v
-        case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw HeadlessFailure(.layout, "Layout did not complete", diagnostics: d)
+        case .unsupported(let d):
+            // An unsupported outcome can also report an identity mismatch;
+            // retain that distinction for the public diagnostic boundary.
+            let code = d.first(where: { $0.code == .resourceMismatch || $0.code == .resourceExhausted })?.code ?? .unsupportedFeature
+            throw HeadlessFailure(.layout, "Layout does not support this input", diagnostics: d, code: code)
+        case .unavailable(let d), .rejected(let d), .failed(let d): throw HeadlessFailure(.layout, "Layout did not complete", diagnostics: d)
         case .notImplemented: throw HeadlessFailure(.layout, "Layout is not implemented for this input") }
     }
     private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String) throws -> HeadlessResult {

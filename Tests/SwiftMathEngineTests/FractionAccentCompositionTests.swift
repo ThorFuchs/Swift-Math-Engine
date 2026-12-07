@@ -41,13 +41,26 @@ final class FractionAccentCompositionTests: XCTestCase {
             XCTAssertTrue(markup.contains("<mover") || markup.contains("<munder"), source)
             for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
                 var options = MathLayoutOptions(); options.profile = profile
-                if source == #"\overrightarrow{x+y}"# && profile == .openTypeMath {
-                    XCTAssertThrowsError(try engine.svg(expression, options: options)) { error in
-                        let diagnostics = (error as? MathOutputError)?.diagnostics ?? []
-                        XCTAssertTrue(diagnostics.contains { $0.code.rawValue == "unsupportedFeature" && $0.message.contains("active joint below minimum overlap") })
-                    }
-                } else { XCTAssertFalse(try engine.svg(expression, options: options).isEmpty, source) }
+                XCTAssertFalse(try engine.svg(expression, options: options).isEmpty, source)
             }
         }
     }
+    func testWideArrowCompositionUsesSharedVectorOnBothProfiles() throws {
+        let engine = MathEngine()
+        var compile = MathCompileOptions()
+        compile.macroSet = MathMacroSet([.init(source: #"\def\vecarg#1{\overrightarrow{#1}}"#, documentID: "caller.arrow")])
+        for source in [#"\vecarg{x}"#, #"\vecarg{\frac{x+1}{\sqrt{y}}}^{2}"#,
+                       #"\underrightarrow{x+y}"#, #"\overleftrightarrow{x+y}"#, #"\underleftrightarrow{x+y}"#] {
+            let expression = try engine.compile(source, options:compile)
+            XCTAssertEqual(expression.source, source)
+            let mathML = try engine.presentationMathML(expression).markup
+            if source.contains("vecarg") { XCTAssertTrue(mathML.contains("caller.arrow")) }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(expression, options:options, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            }
+        }
+    }
+
 }
