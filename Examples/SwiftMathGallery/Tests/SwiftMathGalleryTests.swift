@@ -272,6 +272,21 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testMacroDisplayAlignmentRendersNatively() throws {
+        try MainActor.assumeIsolated {
+            var compile = MathCompileOptions(); compile.mode = .display
+            compile.macroSet = MathMacroSet([.init(source: #"\def\E{align*}"#, documentID: "caller.environment")])
+            let expression = try MathEngine().compile(#"\begin{\E}\frac{x}{2}&=\sqrt{y}\\a&=b\end{\E}"#, options: compile)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                let image = try XCTUnwrap(renderer.cgImage)
+                XCTAssertGreaterThan(image.width, 0); XCTAssertGreaterThan(image.height, 0)
+            }
+        }
+    }
+
     func testComposedTablesRenderNatively() throws {
         try MainActor.assumeIsolated {
             for source in [#"\begin{pmatrix*}[r]\frac{x}{2}&y\\a&\sqrt{b}\end{pmatrix*}"#,

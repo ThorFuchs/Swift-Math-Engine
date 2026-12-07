@@ -1,14 +1,21 @@
 import Foundation
 
-/// Original command spans and complete braced literal names, not normalized aliases.
+/// Literal sources retain full braced names; macro-bound sources retain actual token contributors.
 public struct DisplayEnvironmentProvenance: Codable, Hashable, Sendable {
     public let beginCommand, beginName, endCommand, endName: SourceSpan
     public let alignmentPairArgument: NotationOrigin?
+    /// A live macro compilation binds these source contributors to consumed tokens.
+    public let macroBound: Bool?
     public init(beginCommand: SourceSpan, beginName: SourceSpan, endCommand: SourceSpan, endName: SourceSpan,
                 alignmentPairArgument: NotationOrigin? = nil) {
         self.beginCommand = beginCommand; self.beginName = beginName
         self.endCommand = endCommand; self.endName = endName
-        self.alignmentPairArgument = alignmentPairArgument
+        self.alignmentPairArgument = alignmentPairArgument; self.macroBound = nil
+    }
+    package init(beginCommand: SourceSpan, beginName: SourceSpan, endCommand: SourceSpan, endName: SourceSpan,
+                 alignmentPairArgument: NotationOrigin?, macroBound: Bool) {
+        self.beginCommand = beginCommand; self.beginName = beginName; self.endCommand = endCommand; self.endName = endName
+        self.alignmentPairArgument = alignmentPairArgument; self.macroBound = macroBound
     }
 }
 extension TableContract {
@@ -18,7 +25,7 @@ extension TableContract {
     public static var displaySourceRegistryV2: RegistryIdentity {
         get throws { try .init(revision:"E18.features-display-dotless.v2",digest:SHA256Digest("e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a")) }
     }
-    static func validateDisplay(_ intent: TableIntent, node: NotationNode, draft: NotationDraft, budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
+    static func validateDisplay(_ intent: TableIntent, node: NotationNode, draft: NotationDraft, budgets: EngineBudgets, authenticatedMacro: Bool, spanWork: inout Int, expansionWork: inout Int) throws {
         guard intent.environment.isDisplayEnvironment else {
             guard intent.displayProvenance == nil, intent.ignoredDisplayBreaks.isEmpty else { throw ContractError.invalid("Legacy table prohibits new display metadata") }
             return
@@ -33,7 +40,11 @@ extension TableContract {
         let w24 = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        guard (selections.contains(draft.registry) || w23 || raw || w24), draft.atomContractRevision == FeatureContract.revision,
+        let macroRegistry = try W24Contract.sourceRegistry
+        let macroDisplay = authenticatedMacro && draft.registry == macroRegistry
+            && draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer)
+            && draft.sources.primary.profile == W24Contract.sourceProfile
+        guard (selections.contains(draft.registry) || w23 || raw || w24 || macroDisplay), draft.atomContractRevision == FeatureContract.revision,
               draft.mode == .display, let p = intent.displayProvenance else {
             throw ContractError.invalid("Display environment requires exact new selection, original display mode and provenance")
         }
@@ -45,6 +56,22 @@ extension TableContract {
             throw ContractError.limitExceeded("Display provenance aggregate work")
         }
         spanWork += extraSpans; expansionWork += extraExpansions
+        if p.macroBound == true {
+            guard macroDisplay, intent.ignoredDisplayBreaks.isEmpty,
+                  spans.allSatisfy({ node.origin.spans.contains($0) }) else {
+                throw ContractError.invalid("Macro display needs authenticated token contributors")
+            }
+            try draft.sources.validate(.init(spans: spans))
+            if intent.environment == .alignatStar {
+                guard let a = p.alignmentPairArgument, !a.spans.isEmpty,
+                      a.spans.allSatisfy({ node.origin.spans.contains($0) }) else {
+                    throw ContractError.invalid("Macro alignat needs its actual argument contributors")
+                }
+                try draft.sources.validate(a)
+            } else if p.alignmentPairArgument != nil { throw ContractError.invalid("Unexpected alignment pair provenance") }
+            return
+        }
+        guard p.macroBound == nil else { throw ContractError.invalid("Invalid display provenance marker") }
         for span in spans { try source.validate(span) }
         guard try source.slice(p.beginCommand) == "\\begin", try source.slice(p.endCommand) == "\\end",
               try source.slice(p.beginName) == "{" + intent.environment.rawValue + "}",

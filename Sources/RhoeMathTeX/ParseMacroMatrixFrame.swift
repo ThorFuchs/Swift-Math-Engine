@@ -3,7 +3,7 @@ import RhoeMathModel
 
 final class TeXMacroMatrixFrame: TeXParseFrame {
     static let historical: Set<TableEnvironment> = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix, .smallmatrix, .cases, .dcases, .rcases, .drcases, .array, .darray]
-    static let currentOnly: Set<TableEnvironment> = [.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar, .VmatrixStar, .aligned, .gathered, .alignedat, .subarray]
+    static let currentOnly: Set<TableEnvironment> = [.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar, .VmatrixStar, .aligned, .gathered, .alignedat, .subarray, .alignStar, .gatherStar, .alignatStar, .equationStar, .split]
     static func delimiters(for environment: TableEnvironment) -> (String, String)? {
         switch environment {
         case .pmatrix, .pmatrixStar: ("(", ")")
@@ -24,6 +24,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var ownsCellScope = false
     private var ownsTableScope = false
     private var beginNames: [UInt32] = []
+    private var beginNameSpan: SourceSpan?
     private var separators: [UInt32] = []
     private var spans: [SourceSpan] = []
     private var rows: [[NodeID]] = []
@@ -35,6 +36,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
     private var optionIDs: [UInt32] = []
     private var starAlignment: TableColumnAlignment = .center
     private var alignmentPairs: Int?
+    private var pairOrigin: NotationOrigin?
     private var verticalRules: [TableRule] = []
     private var horizontalRules: [TableRule] = []
     private var horizontalRuleIDs: [UInt32] = []
@@ -59,10 +61,17 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             guard let environment = p.registry.tableEnvironment(named: name.text),
                   environment == .matrix || (p.macroExpandedStructuralEnabled && (Self.historical.contains(environment)
                     || (p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer && Self.currentOnly.contains(environment)))) else {
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer {
+                    throw try p.macroPilotFailure("Environment is outside the selected source: " + name.text, input: input, code: .unsupportedFeature)
+                }
                 throw ContractError.invalid("Matrix environment is outside the selected source")
             }
+            if environment.isDisplayEnvironment && p.request.mode != .display {
+                throw try p.macroPilotFailure("Display environment requires display mode", input: input, code: .invalidSyntax)
+            }
             self.environment = environment
-            beginNames = name.ids; try retain(name.spans, p: p, input: input)
+            beginNames = name.ids; beginNameSpan = name.tokens.first.flatMap { p.macroPilotSpans($0.location).last }
+            try retain(name.spans, p: p, input: input)
             if environment.isArray {
                 let argument = try environmentName(p, input: input, maximum: p.request.budgets.tokens,
                     requireBraces: p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer)
@@ -110,7 +119,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 }
                 starAlignment = selected == "l" ? .left : .center
                 optionIDs = argument.ids; try retain(argument.spans, p: p, input: input)
-            } else if environment == .alignedat {
+            } else if environment == .alignedat || environment == .alignatStar {
                 let argument = try p.scanMacroFractionArgument(input)
                 let digits = argument.text.filter { $0 != " " }
                 guard !digits.isEmpty, digits.utf8.allSatisfy({ (48...57).contains($0) }) else {
@@ -119,6 +128,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 guard let count = Int(digits), count <= TableContract.maximumColumns / 2 else { throw ContractError.limitExceeded("Alignedat pair count") }
                 guard count > 0 else { throw try p.macroPilotFailure("Alignedat requires a positive pair count", input: input, code: .invalidSyntax) }
                 alignmentPairs = count; optionIDs = argument.ids; try retain(argument.spans, p: p, input: input)
+                if environment == .alignatStar { pairOrigin = .init(spans: argument.spans) }
             }
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                !environment.isCases, !environment.isSmall, try input.hasAuthoredDefinition("\\arraystretch") {
@@ -222,7 +232,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                     origin: .init(spans: ruleSpans, recipeID: "W14.authoring.horizontal-rule.v1")))
                 horizontalRuleIDs.append(rule.id); try retain(ruleSpans, p: p, input: input)
             }
-            let dropsImplicitEmptyRow = afterRowBreak || (rows.isEmpty && environment?.isAlignment != true && environment != .gathered)
+            let dropsImplicitEmptyRow = afterRowBreak || (rows.isEmpty && environment?.isAlignment != true && environment != .gathered && environment?.isDisplayEnvironment != true)
             if dropsImplicitEmptyRow, let next = try input.peek(), next.spelling == "\\end", let ending = try input.consume() {
                 let endingSpans = p.macroPilotSpans(ending.location)
                 try retain(endingSpans, p: p, input: input)
@@ -243,6 +253,12 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         guard let environment, endName.text == environment.rawValue, (observedWidth > 0 || rows.isEmpty),
               (p.macroExpandedStructuralEnabled || rows.allSatisfy({ $0.count == observedWidth })) else {
             throw ContractError.invalid("Matrix name or rectangular cell count differs")
+        }
+        if environment == .equationStar && (rows.count > 1 || observedWidth > 1) {
+            throw try p.macroPilotFailure("Equation permits one row and one column", input: input, code: .invalidSyntax)
+        }
+        if environment == .split && observedWidth > 2 {
+            throw try p.macroPilotFailure("Split permits at most two columns", input: input, code: .invalidSyntax)
         }
         if let alignmentPairs, observedWidth > alignmentPairs * 2 { throw ContractError.invalid("Alignedat has too many columns") }
         // KaTeX retains every preamble column and trailing separator even when
@@ -269,7 +285,16 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         else if environment.isAlignment { alignments = (0..<width).map { $0.isMultiple(of: 2) ? .right : .left } }
         else { alignments = Array(repeating: environment.isCases ? .left : (environment.isStarred || environment == .subarray) ? starAlignment : .center, count: width) }
         let authoring = verticalRules.isEmpty && horizontalRules.isEmpty && rowDistances.isEmpty ? nil : TableAuthoringIntent(rowDistances: rowDistances, horizontalRules: horizontalRules, verticalRules: verticalRules)
-        let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs, authoring: authoring)
+        let displayProvenance: DisplayEnvironmentProvenance?
+        if environment.isDisplayEnvironment {
+            guard let begin = p.macroPilotSpans(command.location).last,
+                  let beginName = beginNameSpan,
+                  let endNameSpan = endName.tokens.first.flatMap({ p.macroPilotSpans($0.location).last }),
+                  let end = boundarySpans.last else { throw ContractError.invalid("Display token contributors are missing") }
+            displayProvenance = .init(beginCommand: begin, beginName: beginName, endCommand: end, endName: endNameSpan,
+                                      alignmentPairArgument: pairOrigin, macroBound: true)
+        } else { displayProvenance = nil }
+        let intent = TableIntent(environment: environment, columnAlignments: alignments, alignmentPairs: alignmentPairs, authoring: authoring, displayProvenance: displayProvenance)
         try TableContract.validate(rows: rows, intent: intent, budgets: p.request.budgets)
         let node = try p.builder.append(.table(rows: rows, intent: intent),
             origin: .init(spans: spans, recipeID: "matrix"))
@@ -278,7 +303,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
         if environment.isArray { try input.bindArrayPreamble(node: node, tokenIDs: preambleIDs) }
         if !horizontalRules.isEmpty { try input.bindTableRules(node: node, tokenIDs: horizontalRuleIDs, boundaries: horizontalRules.map(\.boundary)) }
         for (distance, ids) in zip(rowDistances, rowDistanceIDs) { try input.bindTableDistance(node: node, row: distance.row, tokenIDs: ids) }
-        if environment.isStarred || environment == .alignedat || environment == .subarray { try input.bindTableOptions(node: node, tokenIDs: optionIDs) }
+        if environment.isStarred || environment == .alignedat || environment == .alignatStar || environment == .subarray { try input.bindTableOptions(node: node, tokenIDs: optionIDs) }
         guard let names = Self.delimiters(for: environment) else {
             if ownsTableScope { try input.leaveScope(); ownsTableScope = false }
             restore(p); m.finishNode(node); return

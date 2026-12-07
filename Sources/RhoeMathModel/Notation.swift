@@ -344,7 +344,7 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             }
         }
         if operators { try OperatorDelimiterContract.validate(draft, budgets: budgets) }
-        if tables { try TableContract.validate(draft, budgets: budgets) }
+        if tables { try TableContract.validate(draft, budgets: budgets, authenticatedMacro: authenticatedMacro) }
         try AuthoringContract.validate(draft, budgets: budgets)
         try FeatureContract.validate(draft, budgets: budgets)
         try RawDataContract.validate(draft, budgets: budgets)

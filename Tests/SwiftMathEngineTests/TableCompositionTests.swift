@@ -190,6 +190,74 @@ final class TableCompositionTests: XCTestCase {
         }
     }
 
+    func testMacroAwareDisplayEnvironmentsAndProvenance() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        options.macroSet = MathMacroSet([
+            .init(source: #"\def\Env{align*}"#, documentID: "caller.environment"),
+            .init(source: #"\def\PairCount{2}"#, documentID: "caller.count"),
+            .init(source: #"\def\Cell#1{\frac{#1}{2}}"#, documentID: "caller.cell"),
+            .init(source: #"\def\Display{\begin{gather*}\sqrt{x}\\\Cell{y}\end{gather*}}"#, documentID: "caller.display")
+        ])
+        let sources = [
+            #"\begin{\Env}x&=\Cell{y}\\a&=\sqrt{b}\end{\Env}"#,
+            #"\begin{alignat*}{\PairCount}a&=b&c&=d\end{alignat*}"#,
+            #"\begin{equation*}\begin{split}x&=\frac{1}{2}\\y&=\sqrt{z}\end{split}\end{equation*}"#,
+            #"\begin{align*}\begin{pmatrix}a&b\\c&d\end{pmatrix}&=\Cell{x}\end{align*}"#,
+            #"\Display"#
+        ]
+        for source in sources {
+            let compiled = try engine.compile(source, options: options)
+            XCTAssertEqual(compiled.source, source)
+            let markup = try engine.presentationMathML(compiled).markup
+            XCTAssertTrue(markup.contains("<mtable"), source)
+            if source.contains(#"\Env"#) { XCTAssertTrue(markup.contains("caller.environment")) }
+            if source == #"\Display"# { XCTAssertTrue(markup.contains("caller.display")) }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                let output = try engine.withLayout(compiled, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(output.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"], source)
+            }
+        }
+    }
+
+    func testDisplayRowSpacingAndScopedColor() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        let plain = try engine.compile(#"\begin{align*}\textcolor{red}{x}&=y\\a&=\sqrt{b}\end{align*}"#, options: options)
+        let spaced = try engine.compile(#"\begin{align*}\textcolor{red}{x}&=y\\[2pt]a&=\sqrt{b}\end{align*}"#, options: options)
+        let markup = try engine.presentationMathML(spaced).markup
+        XCTAssertTrue(markup.contains("data-row-distance-origin"))
+        XCTAssertTrue(markup.contains("mathcolor"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let a = try engine.withLayout(plain, options: layout, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(spaced, options: layout, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(b.height, a.height)
+            XCTAssertTrue(String(decoding: b.data, as: UTF8.self).contains("rgb(100.0%,0%,0%)"))
+        }
+    }
+
+    func testDisplayEnvironmentRefusalsAndRecovery() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions(); options.mode = .display
+        for source in [#"\begin{alignat*}{0}x&=y\end{alignat*}"#,
+                       #"\begin{alignat*}{1}x&y&z\end{alignat*}"#,
+                       #"\begin{split}x&y&z\end{split}"#,
+                       #"\begin{equation*}x\\y\end{equation*}"#,
+                       #"\begin{align*}x\end{gather*}"#,
+                       #"\begin{align}x&=y\end{align}"#,
+                       #"\begin{align*}x&=y\tag{1}\end{align*}"#] {
+            XCTAssertThrowsError(try engine.compile(source, options: options), source)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\begin{align*}x&=y\end{align*}"#))
+        let recovered = try engine.compile(#"\begin{align*}x&=y\end{align*}"#, options: options)
+        XCTAssertNoThrow(try engine.presentationMathML(recovered))
+        XCTAssertThrowsError(try engine.mathMLCore(recovered)) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+    }
+
     func testTableAuthoringInvalidInputAndBudgets() throws {
         let engine = MathEngine()
         XCTAssertThrowsError(try engine.compile(#"\def\arraystretch{2}\begin{matrix}x\end{matrix}"#)) { error in

@@ -121,13 +121,13 @@ public enum TableContract {
         } else if intent.alignmentPairs != nil { throw ContractError.invalid("Only alignedat has an explicit pair count") }
     }
 
-    static func validate(_ draft: NotationDraft, budgets: EngineBudgets) throws {
+    static func validate(_ draft: NotationDraft, budgets: EngineBudgets, authenticatedMacro: Bool = false) throws {
         let byID = Dictionary(uniqueKeysWithValues: draft.nodes.map { ($0.id, $0) })
         var displaySpanWork = 0, displayExpansionWork = 0
         for node in draft.nodes {
             guard case .table(let rows, let intent) = node.kind else { continue }
             try validate(rows: rows, intent: intent, budgets: budgets)
-            try validateDisplay(intent, node: node, draft: draft, budgets: budgets, spanWork: &displaySpanWork, expansionWork: &displayExpansionWork)
+            try validateDisplay(intent, node: node, draft: draft, budgets: budgets, authenticatedMacro: authenticatedMacro, spanWork: &displaySpanWork, expansionWork: &displayExpansionWork)
             guard node.fontScope == nil, node.fontRecipe == nil, node.operatorIntent == nil,
                   node.delimiterIntent == nil, node.fenceIntent == nil, node.operatorNameAtom == nil,
                   node.glueIntent == nil, node.spaceIntent == nil, node.atomClassOverride == nil else {

@@ -799,6 +799,20 @@ final class CompatibilityParser {
                            && separators.count == rows.flatMap({ $0 }).filter({ builder.nodes[Int($0.rawValue)].origin.recipeID != TableContract.paddingRecipeID }).count)) else {
                     throw ContractError.invalid("Macro matrix differs from its consumed structure or scope")
                 }
+                if environment.isDisplayEnvironment {
+                    let begin = try input.inspectConsumedToken(id: beginID)
+                    let end = try input.inspectConsumedToken(id: endID)
+                    guard let bname = beginNameIDs.first, let ename = endNameIDs.first,
+                          let actual = intent.displayProvenance, actual.macroBound == true,
+                          actual.beginCommand == macroPilotSpans(begin.location).last,
+                          actual.endCommand == macroPilotSpans(end.location).last,
+                          actual.beginName == macroPilotSpans(try input.inspectConsumedToken(id: bname).location).last,
+                          actual.endName == macroPilotSpans(try input.inspectConsumedToken(id: ename).location).last,
+                          (beginNameIDs + endNameIDs).allSatisfy({ id in
+                              guard let token = try? input.inspectConsumedToken(id: id) else { return false }
+                              return macroPilotSpans(token.location).allSatisfy { builder.nodes[Int(node.rawValue)].origin.spans.contains($0) }
+                          }) else { throw ContractError.invalid("Display provenance differs from consumed tokens") }
+                }
                 if environment.isAlignment {
                     for row in rows {
                         for (column, cell) in row.enumerated() where !column.isMultiple(of: 2) {
@@ -911,13 +925,15 @@ final class CompatibilityParser {
                           intent.columnAlignments.allSatisfy({ $0 == (selected == "l" ? .left : .center) }) else {
                         throw ContractError.invalid("Subarray alignment differs from its source")
                     }
-                } else if intent.environment == .alignedat {
+                } else if intent.environment == .alignedat || intent.environment == .alignatStar {
                     var digits = spellings
                     if digits.first == "{" && digits.last == "}" { digits.removeFirst(); digits.removeLast() }
                     let text = digits.filter { $0 != " " }.joined()
+                    let optionSpans = try tokenIDs.flatMap { try macroPilotSpans(input.inspectConsumedToken(id: $0).location) }
                     guard !text.isEmpty, text.utf8.allSatisfy({ (48...57).contains($0) }),
                           let count = Int(text), count > 0, count <= TableContract.maximumColumns / 2,
-                          intent.alignmentPairs == count, intent.columnAlignments.count == count * 2 else {
+                          intent.alignmentPairs == count, intent.columnAlignments.count == count * 2,
+                          (intent.environment != .alignatStar || intent.displayProvenance?.alignmentPairArgument?.spans == optionSpans) else {
                         throw ContractError.invalid("Alignedat pair count differs from its source")
                     }
                 } else { throw ContractError.invalid("Unexpected table options") }
@@ -1194,7 +1210,7 @@ final class CompatibilityParser {
         guard matrixNodes.allSatisfy({ node in
                   if case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind { return (intent.authoring?.rowDistances.count ?? 0) == tableDistanceCounts[node, default: 0] }; return false
               }) else { throw ContractError.invalid("Unbound table row distance") }
-        guard builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return intent.environment.isStarred || intent.environment == .alignedat || intent.environment == .subarray }; return false }).count == tableOptionNodes.count,
+        guard builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return intent.environment.isStarred || intent.environment == .alignedat || intent.environment == .alignatStar || intent.environment == .subarray }; return false }).count == tableOptionNodes.count,
               builder.nodes.filter({ if case .table(_, let intent) = $0.kind { return !(intent.authoring?.horizontalRules ?? []).isEmpty }; return false }).count == tableRuleNodes.count,
               builder.nodes.filter({ $0.origin.recipeID == TableContract.alignmentPrefixRecipeID }).count == alignmentPrefixNodes.count else {
             throw ContractError.invalid("Unbound table options or alignment prefixes")

@@ -40,6 +40,30 @@ final class MacroPublicCompilationTests: XCTestCase {
         let compile = try CompileRequest(sources: .init(primary: document), registry: RegistrySnapshot.w24EverydaySource().identity, mode: .inline)
         return try MacroCompileRequest(compile: compile, selection: .symbolsV1)
     }
+    func testMacroDisplayTraceRetainsTokenAuthority() throws {
+        let source = #"\def\Env{align*}\begin{\Env}x&=y\end{\Env}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "display-trace", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .display)
+        let request = try MacroCompileRequest(compile: compile, selection: .sharedV15)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(request) else { return XCTFail("Expected macro-aware display compilation") }
+        let inspected = compilation.inspection
+        let tables = inspected.draft.nodes.compactMap { node -> (NotationNode, TableIntent)? in
+            if case .table(_, let intent) = node.kind, intent.environment == .alignStar { return (node, intent) }
+            return nil
+        }
+        let (table, intent) = try XCTUnwrap(tables.first)
+        XCTAssertEqual(tables.count, 1)
+        let provenance = try XCTUnwrap(intent.displayProvenance)
+        XCTAssertEqual(provenance.macroBound, true)
+        XCTAssertTrue(table.origin.spans.contains(provenance.beginName))
+        XCTAssertTrue(table.origin.spans.contains(provenance.endName))
+        XCTAssertTrue(inspected.trace.events.contains { if case .matrix(let node, _, _, _, _, _, _) = $0 { return node == table.id }; return false })
+        XCTAssertEqual(inspected.trace.expansions.count, 2)
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testPublicMacroCompilationRetainsActualTraceAndRejectsDecodedAuthority() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let input = try request("\\def\\f#1{#1+#1}\\f{x}")
