@@ -6,4 +6,6 @@ The macro-aware compiler accepts `\cancel`, `\bcancel`, `\xcancel` and `\sout`. 
 
 Grouped text accents now handle an argument whose single caller-macro token expands to an initial nested math transition or selected text presentation command. Original command, argument and expansion identities remain authenticated.
 
-This increment does not claim complete fraction, accent or decoration coverage. The pinned STIX horizontal construction for `\overrightarrow{x+y}` has an active connector below the minimum overlap and remains an explicit OpenType refusal; the KaTeX-compatible profile renders it. Other reference enclosures, including phase marks, remain separate work. The reference's optional strict-mode warning for `\sout` in math mode is not surfaced by this increment.
+This increment does not claim complete fraction, accent or decoration coverage. The pinned STIX horizontal construction for `\overrightarrow{x+y}` has an active connector below the minimum overlap and remains an OpenType refusal; the KaTeX-compatible profile renders it. On the tested Apple facade this arrives as output kind `failed` with an `unsupportedFeature` diagnostic, so the public error-kind mapping remains a limitation. Other reference enclosures, including phase marks, remain separate work. The reference's optional strict-mode warning for `\sout` in math mode is not surfaced by this increment.
+
+A composite `\genfrac` delimiter containing a known mathematical function still requires the full metadata argument parser and receives an `unsupportedFeature` diagnostic.

@@ -152,6 +152,12 @@ final class TeXMacroGeneralFractionFrame: TeXParseFrame {
             for token in tokens where token != "{" && token != "}" {
                 guard let symbol = parser.registry.symbol(for: token), symbol.limits == nil,
                       symbol.builtinAlias == nil else {
+                    // A known reference function needs the full mathematical
+                    // metadata parser; it is not malformed notation.
+                    if KaTeX0191DefinedControls.contains(token),
+                       let source = argument.spans.first(where: { $0.source == parser.request.sources.primary.key }) {
+                        throw TeXFailure(code: .unsupportedFeature, message: "Composite delimiter requires mathematical argument parsing", range: source.start..<source.end)
+                    }
                     throw ContractError.invalid("Composite delimiter contains an unselected math atom")
                 }
                 guard let anchor = argument.spans.first else { throw ContractError.invalid("Composite delimiter has no source") }

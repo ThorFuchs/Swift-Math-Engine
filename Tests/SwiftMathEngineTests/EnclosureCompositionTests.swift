@@ -42,6 +42,20 @@ final class EnclosureCompositionTests: XCTestCase {
         }
     }
 
+    func testTextStrikeoutInheritsScopedForeground() throws {
+        let engine = MathEngine()
+        let expression = try engine.compile(#"\text{A \textcolor{red}{\sout{old}} B}"#)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("mathcolor=\"#ff0000\""))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            options.foreground = MathColor(red: 0, green: 0, blue: 1)
+            let observer = EnclosurePaintObserver()
+            let parser = XMLParser(data: Data(try engine.svg(expression, options: options).utf8))
+            parser.delegate = observer; XCTAssertTrue(parser.parse())
+            XCTAssertEqual(observer.marks.filter { $0 == "rgb(100.0%,0%,0%)" }.count, 1)
+        }
+    }
+
     func testCancellationPreservesFollowingGlyphPlacement() throws {
         let engine = MathEngine()
         let plain = try engine.compile("x+y")
@@ -61,6 +75,13 @@ final class EnclosureCompositionTests: XCTestCase {
             if a.count == 3 && b.count == 3 {
                 XCTAssertEqual(a[2].0 - a[0].0, b[2].0 - b[0].0, accuracy: 1e-9)
                 XCTAssertEqual(a[2].1 - a[0].1, b[2].1 - b[0].1, accuracy: 1e-9)
+            }
+            // Enclosures are ordinary atoms even when their content is binary.
+            let ordinary = try positions(engine.svg(engine.compile("a{+}b"), options: options))
+            let cancelled = try positions(engine.svg(engine.compile(#"a\cancel{+}b"#), options: options))
+            XCTAssertEqual(ordinary.count, 3); XCTAssertEqual(cancelled.count, 3)
+            if ordinary.count == 3 && cancelled.count == 3 {
+                XCTAssertEqual(ordinary[2].0 - ordinary[0].0, cancelled[2].0 - cancelled[0].0, accuracy: 1e-9)
             }
         }
         var display = MathCompileOptions(); display.mode = .display
