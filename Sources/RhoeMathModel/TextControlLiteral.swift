@@ -1,6 +1,18 @@
 /// Text-mode literal controls from the pinned KaTeX 0.19.1 symbol registry.
 /// Resolve only after caller macros have had their normal opportunity to expand.
 package enum TextControlLiteral {
+    /// Text-mode ligatures from the pinned registry, after expansion.
+    package static func ligature(_ spelling: String) -> String? {
+        switch spelling {
+        case "--": "–"
+        case "---": "—"
+        case "`": "‘"
+        case "``": "“"
+        case "'": "’"
+        case "''": "”"
+        default: nil
+        }
+    }
     package static func resolve(_ spelling: String) -> (kind: TextNodeIntent.LeafKind, logical: String)? {
         switch spelling {
         case "\\%", "\\$", "\\{", "\\}", "\\_", "\\#", "\\&":
@@ -17,6 +29,13 @@ package enum TextControlLiteral {
         case "\\textasciicircum": return (.ordinary, "^")
         case "\\lbrack": return (.ordinary, "[")
         case "\\rbrack": return (.ordinary, "]")
+        case "·": return (.ordinary, "⋅")
+        case "\\yen": return (.ordinary, "¥")
+        case "\\circledR": return (.ordinary, "®")
+        case "\\checkmark": return (.ordinary, "✓")
+        case "\\maltese": return (.ordinary, "✠")
+        case "\\textbardbl": return (.ordinary, "∥")
+        case "\\varvdots": return (.ordinary, "⋮")
         case "\\S": return (.ordinary, "§")
         case "\\P": return (.ordinary, "¶")
         case "\\dag", "\\textdagger": return (.ordinary, "†")

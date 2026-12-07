@@ -12,6 +12,8 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     case leaf(kind: LeafKind, authoredSpan: SourceSpan, logicalText: String)
     /// A generated token has real contributors, never a fabricated authored span.
     case generatedLeaf(kind: LeafKind, tokenID: UInt32, contributors: [SourceSpan], logicalText: String)
+    /// A text ligature retains each actually consumed token and its contributors.
+    case macroLigatureLeaf(tokenIDs: [UInt32], contributors: [SourceSpan], logicalText: String)
     /// Live macro-aware accent; both consumed tokens retain their real contributors.
     case macroAccentLeaf(command: TextAccentCommand, commandID: UInt32, baseID: UInt32, contributors: [SourceSpan], logicalText: String)
     /// Text accent retains its actual command, argument and original base node.
@@ -42,6 +44,7 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
         switch self {
         case .leaf(let kind, let span, let text): .init(kind: kind, spans: [span], logicalText: text)
         case .generatedLeaf(let kind, _, let spans, let text): .init(kind: kind, spans: spans, logicalText: text)
+        case .macroLigatureLeaf(_, let spans, let text): .init(kind: .ordinary, spans: spans, logicalText: text)
         case .macroAccentLeaf(_, _, _, let spans, let text): .init(kind: .ordinary, spans: spans, logicalText: text)
         default: nil
         }

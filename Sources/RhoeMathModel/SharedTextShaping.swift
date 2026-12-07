@@ -32,6 +32,7 @@ package enum SharedTextRunPreparer {
     package static func prepare(_ projection: SharedOpenTypeTextProjection, mathRequest: LayoutRequest,
                                 request: LayoutRequest, token: RequestToken, owner: UUID,
                                 styledDigit: ((NotationNode, FontAtomRecipe) throws -> PreparedOpenTypeMixedText.Run)? = nil,
+                                mathSymbol: ((NotationNode) throws -> PreparedOpenTypeMixedText.Run)? = nil,
                                 shape: (OpenTypeTextFace, String) throws -> SharedTextShapedRun) throws -> PreparedOpenTypeSharedText {
         guard projection.compilation.notation == request.notation, mathRequest.notation == request.notation else {
             throw ContractError.invalid("Shared shaping requires the current authenticated source")
@@ -47,13 +48,29 @@ package enum SharedTextRunPreparer {
                     let first = children[offset]
                     guard let leaf = nodes[first], let content = leaf.textIntent?.leafContent,
                           content.kind == .ordinary || content.kind == .space, atoms[first]?.textStyle != nil else { offset += 1; continue }
+                    if projection.compilation.request.selection == .sharedV15,
+                       let scalar = content.logicalText.unicodeScalars.first?.value,
+                       content.logicalText.unicodeScalars.count == 1, SharedTextUnicodeV15.openTypeMathSymbols.contains(scalar) {
+                        guard let mathSymbol, covered.insert(first).inserted else { throw ContractError.invalid("Missing exact mathematical text symbol owner") }
+                        let run = try mathSymbol(leaf)
+                        guard run.owner == first, run.covered == [first], run.face == mathRequest.resources.fonts.first?.id,
+                              run.glyphs.count == 1, run.glyphs[0].nodes == [first], run.glyphs[0].spans == content.spans else {
+                            throw ContractError.invalid("Mathematical text symbol lost its source or font identity")
+                        }
+                        runs.append(run); offset += 1; continue
+                    }
+                    let fullAccent = SharedTextUnicodeV15.accentCommand(for: content.logicalText) == .circled
                     var group: [(NodeID, [SourceSpan], String)] = [(first, content.spans, content.logicalText)]; offset += 1
-                    while offset < children.count, let next = nodes[children[offset]], let nextContent = next.textIntent?.leafContent,
-                          nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle {
+                    while !fullAccent, offset < children.count, let next = nodes[children[offset]], let nextContent = next.textIntent?.leafContent,
+                          (nextContent.kind == .ordinary || nextContent.kind == .space),
+                          SharedTextUnicodeV15.accentCommand(for: nextContent.logicalText) != .circled,
+                          !(projection.compilation.request.selection == .sharedV15 && nextContent.logicalText.unicodeScalars.count == 1 &&
+                            nextContent.logicalText.unicodeScalars.first.map { SharedTextUnicodeV15.openTypeMathSymbols.contains($0.value) } == true),
+                          atoms[next.id]?.textStyle == atoms[first]?.textStyle {
                         group.append((next.id, nextContent.spans, nextContent.logicalText)); offset += 1
                     }
                     guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 ||
-                          (projection.compilation.request.selection == .sharedV15 && SharedTextUnicodeV15.precomposedScalar($0.2) != nil) }),
+                          (projection.compilation.request.selection == .sharedV15 && SharedTextUnicodeV15.accentCommand(for: $0.2) != nil) }),
                           group.allSatisfy({ covered.insert($0.0).inserted }), let style = atoms[first]?.textStyle,
                           let face = OpenTypeTextFace.sharedFace(for: style) else { throw ContractError.invalid("Invalid or unselected shared text run") }
                     let shaped = try shape(face, group.map(\.2).joined())
@@ -66,6 +83,8 @@ package enum SharedTextRunPreparer {
                     guard let total = offsets.last, total <= 1024 else { throw ContractError.limitExceeded("shared text UTF-16 budget") }
                     let starts = Array(Set(shaped.glyphs.map(\.utf16Index))).sorted()
                     guard starts.first == 0 else { throw ContractError.invalid("Missing shared initial text cluster") }
+                    let left = fullAccent ? min(0, shaped.glyphs.map { $0.x + $0.inkX }.min() ?? 0) : 0
+                    let right = fullAccent ? max(shaped.width, shaped.glyphs.map { $0.x + $0.inkX + $0.inkWidth }.max() ?? shaped.width) : shaped.width
                     let glyphs = try shaped.glyphs.map { item -> PreparedOpenTypeStyledText.Glyph in
                         guard let i = starts.firstIndex(of: item.utf16Index) else { throw ContractError.invalid("Missing shared text cluster") }
                         let end = i + 1 < starts.count ? starts[i + 1] : total
@@ -82,10 +101,10 @@ package enum SharedTextRunPreparer {
                                   entry.1.count <= request.notation.budgets.drawOperations - retained else { throw ContractError.limitExceeded("shared text cluster contributors") }
                             retained += entry.1.count
                         }
-                        return .init(glyph: item.id, x: item.x, y: item.y, inkX: item.inkX, inkY: item.inkY,
+                        return .init(glyph: item.id, x: item.x - left, y: item.y, inkX: item.inkX, inkY: item.inkY,
                                      inkWidth: item.inkWidth, inkHeight: item.inkHeight, nodes: cluster.map(\.0), spans: cluster.flatMap(\.1))
                     }
-                    runs.append(.init(owner: first, covered: group.map(\.0), face: shaped.face.id, glyphs: glyphs, advance: shaped.width))
+                    runs.append(.init(owner: first, covered: group.map(\.0), face: shaped.face.id, glyphs: glyphs, advance: right - left))
                 }
             }
             guard node.kind.children.count <= request.notation.budgets.nodes - pending.count else { throw ContractError.limitExceeded("shared text traversal") }

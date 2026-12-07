@@ -53,7 +53,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             try input.bindTextMathTransition(node: node, openingID: pending.opening.id, closingID: closing.id)
             children.append(node); pendingMath = nil
         }
-        while let raw = try input.peekRaw() {
+        while let raw = try (input.hasCachedLookahead ? input.peekText() : input.peekRaw()) {
             // The selected cursor's old builtin policy is math-only. Refuse
             // controls before expansion here; expanding TextOrMath in text
             // mode with that policy would silently select the wrong branch.
@@ -72,14 +72,16 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                 }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                    let accent = TextAccentCommand(rawValue: expanded.spelling) {
-                    guard let accentToken = try input.consume(), accentToken.id == expanded.id,
-                          accent.combiningScalar != nil else { throw ContractError.invalid("Unsupported text accent") }
+                    guard let accentToken = try input.consume(), accentToken.id == expanded.id else { throw ContractError.invalid("Unsupported text accent") }
                     let origin = try input.openScannedArgument()
                     if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
                     guard let base = try input.peekText(), let consumed = try input.consume(), consumed.id == base.id,
                           children.count < p.request.budgets.nodes else { throw ContractError.invalid("Text accent requires one base") }
                     let node = try p.appendMacroPilotAccent(command: accentToken, base: consumed, accent: accent, input: input)
-                    guard try input.peekText() == nil, input.isAtArgumentEnd else { throw ContractError.invalid("Text accent requires one base") }
+                    if try input.peekText() != nil {
+                        throw try p.macroPilotFailure("Text accents with grouped content are not yet supported", input: input, code: .unsupportedFeature)
+                    }
+                    guard input.isAtArgumentEnd else { throw ContractError.invalid("Text accent argument boundary is invalid") }
                     try input.closeArgument()
                     if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
                     children.append(node)
@@ -111,6 +113,20 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             }
             guard let actual = try input.consume(), actual.id == token.id else { throw ContractError.invalid("Text cursor changed after lookahead") }
             guard children.count < p.request.budgets.nodes else { throw ContractError.limitExceeded("text nodes") }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               ["-", "`", "'"].contains(actual.spelling) {
+                var tokens = [actual]
+                if let next = try input.peekText(), next.spelling == actual.spelling,
+                   let consumed = try input.consume() {
+                    tokens.append(consumed)
+                    if actual.spelling == "-", let third = try input.peekText(), third.spelling == "-",
+                       let consumedThird = try input.consume() { tokens.append(consumedThird) }
+                }
+                if TextControlLiteral.ligature(tokens.map(\.spelling).joined()) != nil {
+                    children.append(try p.appendMacroPilotLigature(tokens: tokens, input: input))
+                    continue
+                }
+            }
             children.append(try p.appendMacroPilotTextLeaf(token: actual, input: input))
         }
         guard let origin = argument, input.isAtArgumentEnd else { throw ContractError.invalid("Text argument did not finish at its boundary") }

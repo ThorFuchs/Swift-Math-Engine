@@ -54,15 +54,82 @@ final class TextUnicodeCompositionTests: XCTestCase {
         XCTAssertTrue(openType.contains("data-font-id=\"stix-two-text/2.13b171/regular\""))
         XCTAssertTrue(openType.contains("data-glyph=\"330\""))
     }
+    func testUnmappedAccentAndCircleRenderInBothProfiles() throws {
+        let engine = MathEngine()
+        for source in [#"\text{\'{q}}"#, #"\text{\v{b}}"#, #"\text{\textcircled{A}}"#, #"\text{\textcircled{1}}"#, #"\text{\textcircled{\ae}}"#, #"\text{\'{\i}}"#, "\\text{q\u{301}}"] {
+            let expression = try engine.compile(source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"], source)
+            }
+        }
+    }
+    func testCircledTextReservesSpaceForFollowingGlyph() throws {
+        let engine = MathEngine()
+        let circle = try engine.compile(#"\text{\textcircled{A}}"#)
+        let followed = try engine.compile(#"\text{\textcircled{A}X}"#)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let a = try engine.withLayout(circle, options: options, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(followed, options: options, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(b.width, a.width + 4, "Following glyph must not overlap the circle")
+        }
+    }
+    func testPinnedAdditionalSymbolsUseBothProfiles() throws {
+        let engine = MathEngine()
+        for command in ["yen", "circledR", "checkmark", "maltese", "textbardbl", "varvdots", "degree", "textdegree"] {
+            let expression = try engine.compile("\\text{\\" + command + " }")
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let svg = try engine.svg(expression, options: options)
+                XCTAssertTrue(svg.contains("data-glyph=\""), command)
+                if ["yen", "circledR", "checkmark", "maltese"].contains(command) && profile == .kaTeXCompatible {
+                    XCTAssertTrue(svg.contains("katex-0.19.0/AMS-Regular"), command)
+                }
+                if ["checkmark", "maltese", "textbardbl", "varvdots"].contains(command) && profile == .openTypeMath {
+                    XCTAssertTrue(svg.contains("stix-two-math/2.13b171/regular"), command)
+                }
+            }
+        }
+    }
+    func testLiteralTextLigaturesAndFollowingBoundaries() throws {
+        let engine = MathEngine()
+        for source in [#"\text{a--b---c ``d'' `e' z}"#, #"\text{a-b}"#] {
+            let expression = try engine.compile(source)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                XCTAssertFalse(try engine.svg(expression, options: options).isEmpty)
+            }
+        }
+        XCTAssertNoThrow(try engine.compile(#"\text{a-\textbf{x}}"#))
+    }
+    func testLiteralMiddleDotAndEthUseSelectedResources() throws {
+        let engine = MathEngine()
+        let dot = try engine.compile("\\text{·}")
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            XCTAssertFalse(try engine.svg(dot, options: options).isEmpty)
+        }
+        let eth = try engine.compile("\\text{ð}")
+        var openType = MathLayoutOptions(); openType.profile = .openTypeMath
+        XCTAssertFalse(try engine.svg(eth, options: openType).isEmpty)
+        var katex = MathLayoutOptions(); katex.profile = .kaTeXCompatible
+        XCTAssertThrowsError(try engine.svg(eth, options: katex))
+    }
     func testUnavailableMappingsRefuseAndDoNotPoisonNextRequest() throws {
         let engine = MathEngine()
-        let degree = try engine.compile("\\text{\\textdegree}")
+        let degree = try engine.compile("\\textsf{\\textcircled{A}}")
         var katex = MathLayoutOptions(); katex.profile = .kaTeXCompatible
         XCTAssertThrowsError(try engine.svg(degree, options: katex)) { error in
             guard let output = error as? MathOutputError else { return XCTFail("Expected typed output error") }
             XCTAssertTrue(output.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" })
         }
-        XCTAssertThrowsError(try engine.compile("\\text{q\u{301}}"))
+        XCTAssertThrowsError(try engine.compile(#"\text{\textcircled{ab}}"#)) { error in
+            guard let failure = error as? MathCompilationError else { return XCTFail("Expected typed compilation error") }
+            XCTAssertTrue(failure.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" })
+        }
+        XCTAssertThrowsError(try engine.compile("\\text{q\u{34f}}"))
         XCTAssertNoThrow(try engine.compile("\\text{ok}"))
     }
     func testCombiningTextPreservesSourceAndRenders() throws {

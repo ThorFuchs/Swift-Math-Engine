@@ -1012,6 +1012,37 @@ struct Worker {
                         }
                         box = Box(); box.width = selected.advanceEm * em; box.atom = .ordinary
                     case .ordinary:
+                        if request.profile == .rhoeTeXMacroSharedV15,
+                           let command = SharedTextUnicodeV15.accentCommand(for: text),
+                           SharedTextUnicodeV15.precomposedScalar(text) == nil {
+                            guard let styledSpaces, let first = text.unicodeScalars.first else {
+                                throw unsupported(node, "Text accent requires a prepared face")
+                            }
+                            if command == .circled {
+                                guard [.main, .mainBold].contains(face) else {
+                                    throw unsupported(node, "Selected text face lacks the pinned circle glyph")
+                                }
+                                let base = try styledTextGlyph(first.value, face: face, em: em, node: node, resources: styledSpaces)
+                                let circle = try styledTextGlyph(0x25ef, face: face, em: em, node: node, resources: styledSpaces)
+                                try preflightCombination([base, circle], additionalOperations: 0)
+                                var result = Box(); result.width = max(base.width, circle.width)
+                                result.add(base, x: (result.width - base.width) / 2, y: 0)
+                                result.add(circle, x: (result.width - circle.width) / 2, y: -0.2 * em)
+                                box = result; break
+                            }
+                            guard let recipe = SharedTextUnicodeV15.kaTeXAccentRecipe(for: text) else {
+                                throw unsupported(node, "No exact accent recipe")
+                            }
+                            let base = try styledTextGlyph(recipe.base, face: face, em: em, node: node, resources: styledSpaces)
+                            let mark = try styledTextGlyph(recipe.accent, face: face, em: em, node: node, resources: styledSpaces)
+                            try preflightCombination([base, mark], additionalOperations: 0)
+                            let x = (base.width - mark.width) / 2 + base.featureSkew
+                            let y = sharedTextAccentBaseline(placement: recipe.placement, baseHeight: base.height,
+                                baseDepth: base.depth, accentDepth: mark.depth, xHeight: style.parameters.xHeight * em)
+                            var result = Box(); result.width = base.width
+                            result.add(base, x: 0, y: 0); result.add(mark, x: x, y: y)
+                            box = result; break
+                        }
                         let value: UInt32?
                         if text.unicodeScalars.count == 1 { value = text.unicodeScalars.first?.value }
                         else if request.profile == .rhoeTeXMacroSharedV15 { value = SharedTextUnicodeV15.precomposedScalar(text) }
@@ -1074,7 +1105,8 @@ struct Worker {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }
                         if let styledSpaces {
-                            box = try styledTextGlyph(scalar.value, face: face, em: em, node: node, resources: styledSpaces)
+                            let selectedFace: KaTeXFace = request.profile == .rhoeTeXMacroSharedV15 && SharedTextUnicodeV15.amsSymbols.contains(scalar.value) ? .ams : face
+                            box = try styledTextGlyph(scalar.value, face: selectedFace, em: em, node: node, resources: styledSpaces)
                         } else {
                             box = try glyph(scalar.value, face: face, em: em, atom: .ordinary, node: node)
                         }
@@ -1143,8 +1175,10 @@ struct Worker {
 
     private func styledTextGlyph(_ scalar: UInt32, face: KaTeXFace, em: Double, node: NotationNode,
                                  resources: PreparedStyledTextSpaces) throws -> Box {
-        let physicalAdvance = resources.sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
-        let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
+        let dotlessAdvance = resources.sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
+        // The text profile measures the exact glyph advance separately from the pinned TeX metric.
+        let physicalAdvance: Double? = request.profile == .rhoeTeXMacroSharedV15 && face == .main && scalar == 0x00b0 ? 0.5 : dotlessAdvance
+        let metricScalar: UInt32 = dotlessAdvance == nil ? scalar : 77
         guard let raw = KaTeXMetrics.character(metricScalar, face: face),
               let measured = resources.glyph(scalar, for: face.fontID), measured.compatibilityMetricScalar == metricScalar,
               abs((physicalAdvance ?? raw.advance) - measured.advanceEm) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else {

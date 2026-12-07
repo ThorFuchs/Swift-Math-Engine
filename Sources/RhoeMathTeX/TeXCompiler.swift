@@ -904,13 +904,22 @@ final class CompatibilityParser {
                             TextControlLiteral.resolve(token.spelling).map { $0.kind == kind && $0.logical == logical } == true)) else {
                         throw ContractError.invalid("Generated text leaf differs from its consumed token and contributors")
                     }
+                case .macroLigatureLeaf(let ids, let contributors, let logical):
+                    let tokens = try ids.map { try input.inspectConsumedToken(id: $0) }
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          ids.last == tokenID, Set(ids).count == ids.count,
+                          TextControlLiteral.ligature(tokens.map(\.spelling).joined()) == logical,
+                          contributors == tokens.flatMap({ macroPilotSpans($0.location) }),
+                          leaf.origin.spans == contributors else {
+                        throw ContractError.invalid("Text ligature differs from its consumed tokens")
+                    }
                 case .macroAccentLeaf(let accent, let commandID, let baseID, let contributors, let logical):
                     let command = try input.inspectConsumedToken(id: commandID)
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                           command.spelling == accent.rawValue, baseID == tokenID,
-                          let mark = accent.combiningScalar, let scalar = UnicodeScalar(mark),
-                          logical.utf8.elementsEqual((token.spelling + String(scalar)).utf8),
-                          SharedTextUnicodeV15.precomposedScalar(logical) != nil,
+                          let scalar = UnicodeScalar(accent.logicalCombiningScalar),
+                          logical.utf8.elementsEqual(((TextControlLiteral.resolve(token.spelling)?.logical ?? token.spelling) + String(scalar)).utf8),
+                          SharedTextUnicodeV15.accentCommand(for: logical) == accent,
                           contributors == macroPilotSpans(command.location) + macroPilotSpans(token.location),
                           leaf.origin.spans == contributors else {
                         throw ContractError.invalid("Macro text accent differs from consumed tokens")
@@ -1056,6 +1065,15 @@ final class CompatibilityParser {
                       contributors == macroPilotSpans(token.location), node.origin.spans == contributors else {
                     throw ContractError.invalid("Macro text leaf lost its actual generated origin")
                 }
+            case (_, .macroLigatureLeaf(let ids, let contributors, let logical)):
+                let tokens = try ids.map { try input.inspectConsumedToken(id: $0) }
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      ids.last == binding.tokenID, Set(ids).count == ids.count,
+                      ids.dropLast().allSatisfy({ boundTokens.insert($0).inserted }),
+                      TextControlLiteral.ligature(tokens.map(\.spelling).joined()) == logical,
+                      contributors == tokens.flatMap({ macroPilotSpans($0.location) }), node.origin.spans == contributors else {
+                    throw ContractError.invalid("Text ligature lost its consumed token origins")
+                }
             case (_, .macroAccentLeaf(let accent, let commandID, let baseID, let contributors, _)):
                 let command = try input.inspectConsumedToken(id: commandID)
                 guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
@@ -1126,7 +1144,7 @@ final class CompatibilityParser {
                 let literal = TextControlLiteral.resolve(token.spelling) {
             text = literal.logical; kind = literal.kind
         } else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-                  SharedTextUnicodeV15.precomposedScalar(token.spelling) != nil {
+                  SharedTextUnicodeV15.accentCommand(for: token.spelling) != nil {
             text = token.spelling; kind = .ordinary
         } else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                   token.spelling.unicodeScalars.count == 1,
@@ -1158,15 +1176,32 @@ final class CompatibilityParser {
         return node
     }
 
+    func appendMacroPilotLigature(tokens: [TextMacroParserCursor.Token], input: TextMacroParserCursor) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, let last = tokens.last,
+              let logical = TextControlLiteral.ligature(tokens.map(\.spelling).joined()) else {
+            throw ContractError.invalid("Invalid text ligature")
+        }
+        let spans = tokens.flatMap { macroPilotSpans($0.location) }
+        guard !spans.isEmpty, spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("text ligature contributors") }
+        try input.chargeRetainedSpans(spans.count + 1)
+        let node = try builder.append(.atom(text: logical, role: .text, atomClass: .ordinary, variant: .normal),
+            origin: .init(spans: spans, recipeID: "macro-text-ligature"),
+            textIntent: .macroLigatureLeaf(tokenIDs: tokens.map(\.id), contributors: spans, logicalText: logical))
+        try input.bindTextLeaf(node: node, tokenID: last.id)
+        macroTextLeafBindings.append(.init(node: node, tokenID: last.id))
+        return node
+    }
+
     func appendMacroPilotAccent(command: TextMacroParserCursor.Token, base: TextMacroParserCursor.Token,
                                 accent: TextAccentCommand, input: TextMacroParserCursor) throws -> NodeID {
         guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-              let mark = accent.combiningScalar, let scalar = UnicodeScalar(mark) else {
+              let scalar = UnicodeScalar(accent.logicalCombiningScalar) else {
             throw ContractError.invalid("Unsupported text accent")
         }
-        let logical = base.spelling + String(scalar)
-        guard SharedTextUnicodeV15.precomposedScalar(logical) != nil else {
-            throw ContractError.invalid("Text accent has no admitted font mapping")
+        let baseText = TextControlLiteral.resolve(base.spelling)?.logical ?? base.spelling
+        let logical = baseText + String(scalar)
+        guard SharedTextUnicodeV15.accentCommand(for: logical) == accent else {
+            throw ContractError.invalid("Text accent requires one selected base")
         }
         let spans = macroPilotSpans(command.location) + macroPilotSpans(base.location)
         guard !spans.isEmpty, spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("text accent contributors") }

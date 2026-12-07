@@ -196,7 +196,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             throw ContractError.invalid("Styled text needs the exact W24 font owner")
         }
         let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic,
-                                       .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
+                                       .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter] + (sharedV15Symbols ? [.ams] : [])
         var spaces: [FontID: PreparedTextSpace] = [:]
         var allGlyphs: [FontID: [UInt32: PreparedStyledTextGlyph]] = [:]
         for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
@@ -213,8 +213,11 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                     // these two Latin glyphs have no direct metrics. The
                     // physical glyph and its advance remain independently
                     // checked against the pinned Main-Italic font.
-                    let physicalAdvance = sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
-                    let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
+                    let dotlessAdvance = sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
+                    // The pinned Main-Regular degree glyph has 0.5em physical advance;
+                    // KaTeX's separately retained raw metric is 0.75em.
+                    let physicalAdvance: Double? = sharedV15Symbols && face == .main && scalar == 0x00b0 ? 0.5 : dotlessAdvance
+                    let metricScalar: UInt32 = dotlessAdvance == nil ? scalar : 77
                     guard let raw = KaTeXMetrics.character(metricScalar, face: face) else { continue }
                     var character = UniChar(scalar), glyph = CGGlyph(0)
                     guard CTFontGetGlyphsForCharacters(font, &character, &glyph, 1), glyph != 0 else { continue }

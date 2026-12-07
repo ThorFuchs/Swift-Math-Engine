@@ -168,17 +168,26 @@ public enum TextCompilationContract {
                     for span in contributors { try validateContributor(span) }
                     guard (kind == .space && logical == "\u{00a0}") ||
                           (kind == .ordinary && (logical.unicodeScalars.count == 1 ||
-                           (expectedProducer == MacroCompilationContract.sharedV15CompilerProducer && SharedTextUnicodeV15.precomposedScalar(logical) != nil))) else {
+                           (expectedProducer == MacroCompilationContract.sharedV15CompilerProducer && SharedTextUnicodeV15.accentCommand(for: logical) != nil))) else {
                         throw ContractError.invalid("Generated text leaf is outside the selected text slice")
                     }
+                case .macroLigatureLeaf(let ids, let contributors, let logical):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, (1...3).contains(ids.count), Set(ids).count == ids.count,
+                          case .atom(let text, .text, .ordinary, .normal) = node.kind,
+                          text.utf8.elementsEqual(logical.utf8), ["–", "—", "‘", "’", "“", "”"].contains(logical),
+                          !contributors.isEmpty, contributors.count <= budgets.tokens, node.origin.spans == contributors else {
+                        throw ContractError.invalid("Macro ligature lacks its selected contributors")
+                    }
+                    for span in contributors { try validateContributor(span) }
                 case .macroAccentLeaf(let command, _, _, let contributors, let logical):
                     guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
-                          inherited != nil, command.combiningScalar != nil,
+                          inherited != nil,
                           case .atom(let text, .text, .ordinary, .normal) = node.kind,
                           text.utf8.elementsEqual(logical.utf8), !contributors.isEmpty,
                           contributors.count <= budgets.tokens, node.origin.spans == contributors,
-                          SharedTextUnicodeV15.precomposedScalar(logical) != nil,
-                          logical.unicodeScalars.last?.value == command.combiningScalar else {
+                          SharedTextUnicodeV15.accentCommand(for: logical) != nil,
+                          logical.unicodeScalars.last?.value == command.logicalCombiningScalar else {
                         throw ContractError.invalid("Macro text accent lacks its selected contributors")
                     }
                     for span in contributors { try validateContributor(span) }

@@ -42,6 +42,8 @@ package final class FreeTypeOpenTypeTextOwner {
                                                  token: token, owner: math.metrics.ownerIdentity, styledDigit: { node, recipe in
             guard let digitFonts = self.digitFonts else { throw ContractError.invalid("Missing styled-digit font owner") }
             return try StyledDigitPreparation.prepare(node: node, recipe: recipe, metrics: digitFonts.metrics, size: size)
+        }, mathSymbol: { node in
+            try SharedTextMathSymbol.prepare(node, metrics: self.math.metrics, size: size)
         }) { face, text in
             guard let shaper = faces[face] else { throw ContractError.invalid("Missing selected text face") }
             return try shaper.shape(text)

@@ -54,6 +54,36 @@ final class TextAlphabetIncrementTests: XCTestCase {
         }
     }
 
+    func testTextLigaturesRetainExpandedTokenContributors() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "ligature-expression", revision: 1), text: #"\text{a-\D b ``c'' `d' z}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "ligature-definition", revision: 2), text: #"\def\D{-}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected text ligatures") }
+        let nodes = compilation.inspection.draft.nodes.filter { $0.origin.recipeID == "macro-text-ligature" }
+        XCTAssertEqual(nodes.compactMap { $0.textIntent?.leafContent?.logicalText }, ["–", "“", "”", "‘", "’"])
+        let dash = try XCTUnwrap(nodes.first)
+        XCTAssertTrue(dash.origin.spans.contains { $0.source == primary.key })
+        XCTAssertTrue(dash.origin.spans.contains { $0.source == definition.key })
+    }
+
+    func testCircledMacroKeepsInvocationAndDefinitionSources() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "circle-expression", revision: 1), text: #"\text{\C}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "circle-definition", revision: 2), text: #"\def\C{\textcircled{A}}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected circled macro") }
+        let node = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-accent" })
+        guard case .macroAccentLeaf(let command, _, _, let spans, let logical) = node.textIntent else { return XCTFail("Missing accent identity") }
+        XCTAssertEqual(command, .circled)
+        XCTAssertEqual(Array(logical.utf8), Array("A\u{20dd}".utf8))
+        XCTAssertTrue(spans.contains { $0.source == primary.key })
+        XCTAssertTrue(spans.contains { $0.source == definition.key })
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textLeaf(let id, _, _) = $0 { id == node.id } else { false } })
+    }
+
     func testCombiningTextLeafRetainsOriginalUTF8Span() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)

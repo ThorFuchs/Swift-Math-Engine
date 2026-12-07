@@ -35,6 +35,9 @@ public enum TextAccentCommand: String, CaseIterable, Codable, Hashable, Sendable
         }
     }
 
+    /// Logical combining mark for authenticated text, including an enclosing circle.
+    package var logicalCombiningScalar: UInt32 { combiningScalar ?? 0x20dd }
+
     /// Pinned text-mode logical accent glyph; this does not select a font or
     /// assert a physical glyph, geometry, shaping, or browser result.
     public var presentationScalar: UInt32 {

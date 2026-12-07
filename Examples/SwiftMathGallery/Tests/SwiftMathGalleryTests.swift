@@ -184,4 +184,21 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testCircledAndExtendedTextSymbolsOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            var compile = MathCompileOptions()
+            compile.macroSet = MathMacroSet([.init(source: #"\def\C{\textcircled{A}}"#, documentID: "caller.circle")])
+            let expression = try engine.compile(#"\text{\C \'{q} \yen \checkmark}"#, options: compile)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
 }

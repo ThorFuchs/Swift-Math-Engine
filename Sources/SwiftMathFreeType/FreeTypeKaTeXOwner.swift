@@ -80,7 +80,7 @@ package final class FreeTypeKaTeXOwner {
     /// Prepare the same explicitly selected shared-text inventory used by the existing layout.
     package func prepareSharedTextSpaces() throws -> PreparedStyledTextSpaces {
         let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic,
-                                       .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
+                                       .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter, .ams]
         var spaces: [FontID: PreparedTextSpace] = [:]
         var allGlyphs: [FontID: [UInt32: PreparedStyledTextGlyph]] = [:]
         for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
@@ -102,8 +102,9 @@ package final class FreeTypeKaTeXOwner {
                 + SharedTextUnicodeV15.symbolScalars.union(SharedTextUnicodeV15.additionalAccentScalars).subtracting([0x00a3, 0x0131, 0x0237]).sorted()
             var records: [UInt32: PreparedStyledTextGlyph] = [:]
             for scalar in scalars {
-                let physicalAdvance = face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
-                let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
+                let dotlessAdvance = face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
+                let physicalAdvance: Double? = face == .main && scalar == 0x00b0 ? 0.5 : dotlessAdvance
+                let metricScalar: UInt32 = dotlessAdvance == nil ? scalar : 77
                 guard let raw = KaTeXMetrics.character(metricScalar, face: face),
                       let glyph = try? font.glyph(for: scalar) else { continue }
                 let observation = try font.observe(glyph: glyph, pointSize: DrawingPoints(1000))

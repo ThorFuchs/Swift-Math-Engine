@@ -364,6 +364,8 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                                                        styledDigit: { node, recipe in
             guard let digitFonts = self.digitFonts else { throw ContractError.invalid("Missing styled-digit font owner") }
             return try StyledDigitPreparation.prepare(node: node, recipe: recipe, metrics: digitFonts.metrics, size: self.size)
+        }, mathSymbol: { node in
+            try SharedTextMathSymbol.prepare(node, metrics: self.math.metrics, size: self.size)
         }) { face, text in
             guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
             let selection = projection.compilation.request.selection
