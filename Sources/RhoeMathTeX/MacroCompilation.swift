@@ -77,6 +77,7 @@ extension CompatibilityParser {
         let generated = t.generated.map { token -> MacroTraceInspection.Generated in
             let origin: MacroTraceInspection.GeneratedOrigin
             switch token.origin {
+            case .capturedToken(let invocation, let source, let contributors): origin = .capturedToken(invocationID: invocation, sourceID: source, contributors: contributors)
             case .template(let id): origin = .template(tokenID: id)
             case .escapedHash(let first, let second): origin = .escapedHash(firstID: first, secondID: second)
             case .argument(let id, let marker, let number, let parameter): origin = .argument(tokenID: id, markerID: marker, numberID: number, parameter: parameter)
@@ -92,17 +93,18 @@ extension CompatibilityParser {
                 arityTokenIDs: d.declaredArity == nil ? nil : d.arityTokenIDs,
                 unexpandedBody: d.unexpandedBody.map(argument))
         }
+        let macroGenerated = generated.filter { if case .capturedToken = $0.origin { false } else { true } }
         var index = 0
         var expansions: [MacroTraceInspection.Expansion] = []
         for event in t.events {
             let end = index + event.output.count
-            guard end <= generated.count else { throw ContractError.invalid("Missing macro expansion products") }
+            guard end <= macroGenerated.count else { throw ContractError.invalid("Missing macro expansion products") }
             try input.chargeRetainedSpans(event.arguments.count + event.output.count)
             expansions.append(.init(invocationID: event.invocationID, definitionID: event.definitionID,
-                prefixIDs: event.prefixDelimiterIDs, arguments: event.arguments.map(argument), outputIDs: generated[index..<end].map(\.id)))
+                prefixIDs: event.prefixDelimiterIDs, arguments: event.arguments.map(argument), outputIDs: macroGenerated[index..<end].map(\.id)))
             index = end
         }
-        guard index == generated.count else { throw ContractError.invalid("Unowned macro expansion products") }
+        guard index == macroGenerated.count else { throw ContractError.invalid("Unowned macro expansion products") }
         let events = t.lifecycle.map { event -> MacroTraceInspection.Event in
             switch event {
             case .enterScope(let id, let parent, let opening): .enterScope(id: id, parent: parent, openingID: opening)
@@ -113,6 +115,10 @@ extension CompatibilityParser {
                     declaration: argument(declaration), arityTokenIDs: arity, body: argument(body), scope: scope)
             case .aliasAssignment(let command, let prefix, let target, let source, let middle, let syntax, let definition, let scope, let global):
                 .aliasAssignment(commandID: command, prefixID: prefix, targetID: target, sourceID: source, middleID: middle, syntaxIDs: syntax, definitionID: definition, scope: scope, global: global)
+            case .tokenAliasAssignment(let command, let prefix, let target, let source, let captured, let middle, let syntax, let builtin, let scope, let global):
+                .tokenAliasAssignment(commandID: command, prefixID: prefix, targetID: target, sourceID: source, capturedID: captured, middleID: middle, syntaxIDs: syntax, selectedBuiltin: builtin, scope: scope, global: global)
+            case .tokenAliasExpansion(let invocation, let output, let source, let contributors, let builtin, let scope):
+                .tokenAliasExpansion(invocationID: invocation, outputID: output, sourceID: source, contributors: contributors, selectedBuiltin: builtin, scope: scope)
             case .currentColor(let command, let arguments, let scope): .currentColor(commandID: command, argumentIDs: arguments, scope: scope)
             case .expansion(let index, let invocation, let scope): .expansion(index: index, invocationID: invocation, scope: scope)
             case .noExpand(let primitive, let target, let scope): .noExpand(primitiveID: primitive, targetID: target, scope: scope)

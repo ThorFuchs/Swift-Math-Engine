@@ -29,6 +29,8 @@ final class TextMacroFrontendState {
             case definition(id: UInt32, primitiveTokenID: UInt32, scope: UInt32?, global: Bool)
             case ignoredProvide(primitiveTokenID: UInt32, nameID: UInt32, declaration: TextMacroScannedArgument, arityTokenIDs: [UInt32], body: TextMacroScannedArgument, scope: UInt32?)
             case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
+            case tokenAliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, capturedID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], selectedBuiltin: Bool, scope: UInt32?, global: Bool)
+            case tokenAliasExpansion(invocationID: UInt32, outputID: UInt32, sourceID: UInt32, contributors: [UInt32], selectedBuiltin: Bool, scope: UInt32?)
             case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
             case noExpand(primitiveTokenID: UInt32, targetTokenID: UInt32, scope: UInt32?)
             case builtinChoice(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
@@ -107,6 +109,9 @@ final class TextMacroFrontendState {
     private(set) var generatedEventIndices: [UInt32: Int] = [:]
     private(set) var expansionEvents: [TextMacroExpansionResult] = []
     private var aliasExpansionContributors: [Int: [UInt32]] = [:]
+    // These are request-owned emitted tokens, not namespace lookups. A selected
+    // builtin retains its captured expansion; all others bypass later lookup.
+    private var capturedTokenModes: [UInt32: Bool] = [:]
     private var auxiliaryReferences: [TextMacroTokenReference] = []
     private var auxiliarySpans: [SourceSpan] = []
     private var totalOriginalCount: Int { originalTokens.count + auxiliaryReferences.count }
@@ -605,7 +610,8 @@ final class TextMacroFrontendState {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
-            if builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)) {
+            if capturedTokenModes[token.id] == false { return token }
+            if capturedTokenModes[token.id] == true || (builtinControls && (isSelectedBuiltin(token.spelling) || isExpandableAlias(token.spelling))) {
                 guard try expandSelectedOnce(in: &stream, textMode: textMode) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
@@ -735,21 +741,57 @@ final class TextMacroFrontendState {
             guard let s = try pop(from: &input) else { throw ContractError.invalid("Missing alias meaning") }
             source = s
         }
-        let definitionID: UInt32
-        let inherited: [UInt32]
+        let base = [prefix?.id, command.id, target.id, middle?.id, source.id].compactMap { $0 } + syntax
         switch namespace.lookup(source.spelling) {
-        case .authored(let id): definitionID = id; inherited = []
-        case .alias(let id, let ids): definitionID = id; inherited = ids
-        default:
+        case .authored(let id), .alias(let id, _):
+            let inherited: [UInt32]
+            if case .alias(_, let ids) = namespace.lookup(source.spelling) { inherited = ids } else { inherited = [] }
+            let contributors = base + inherited
+            try work.charge(.tokens, amount: contributors.count + 1)
+            try namespace.assign(target.spelling, meaning: .alias(definitionID: id, contributors: contributors), global: prefix != nil, work: &work)
+            lifecycle.append(.aliasAssignment(commandID: command.id, prefixID: prefix?.id, targetID: target.id, sourceID: source.id,
+                                              middleID: middle?.id, syntaxIDs: syntax, definitionID: id, scope: scopeIDs.last, global: prefix != nil))
+        case .currentColor:
             let span = try authoredContributions(for: source.id).first ?? sourceSpan(for: command.id)
-            throw CallerDefinitionFailure(code: .unsupportedFeature, message: "Alias to a non-authored meaning is not supported", span: span)
+            throw CallerDefinitionFailure(code: .unsupportedFeature, message: "Current-color string alias is not supported", span: span)
+        default:
+            let capturedID: UInt32
+            let builtin: Bool
+            let inherited: [UInt32]
+            if case .tokenAlias(let id, let selected, let ids) = namespace.lookup(source.spelling) {
+                capturedID = id; builtin = selected; inherited = ids
+            } else {
+                capturedID = source.id; inherited = []
+                builtin = namespace.lookup(source.spelling) == nil && isSelectedBuiltin(source.spelling)
+            }
+            let contributors = base + inherited
+            try work.charge(.tokens, amount: contributors.count + 1)
+            try namespace.assign(target.spelling, meaning: .tokenAlias(sourceID: capturedID, selectedBuiltin: builtin, contributors: contributors), global: prefix != nil, work: &work)
+            lifecycle.append(.tokenAliasAssignment(commandID: command.id, prefixID: prefix?.id, targetID: target.id, sourceID: source.id, capturedID: capturedID, middleID: middle?.id, syntaxIDs: syntax, selectedBuiltin: builtin, scope: scopeIDs.last, global: prefix != nil))
         }
-        let contributors = [prefix?.id, command.id, target.id, middle?.id, source.id].compactMap { $0 } + syntax + inherited
-        try work.charge(.tokens, amount: contributors.count + 1)
-        try namespace.assign(target.spelling, meaning: .alias(definitionID: definitionID, contributors: contributors), global: prefix != nil, work: &work)
-        lifecycle.append(.aliasAssignment(commandID: command.id, prefixID: prefix?.id, targetID: target.id, sourceID: source.id,
-                                          middleID: middle?.id, syntaxIDs: syntax, definitionID: definitionID, scope: scopeIDs.last, global: prefix != nil))
         if let middle { try push([middle, source], onto: &input) }
+    }
+
+    /// Deliver the captured token as a distinct generated token, with the
+    /// actual assignment and invocation as its authenticated contributors.
+    private func expandTokenAlias(invocation: TextMacroTokenReference, input: inout TextMacroTokenStream) throws {
+        guard case .tokenAlias(let sourceID, let builtin, let contributors) = namespace.lookup(invocation.spelling),
+              let source = arena[sourceID], nextTokenID < UInt32.max else { throw ContractError.invalid("Invalid captured token meaning") }
+        // A captured builtin macro is the original macro meaning, not a
+        // wrapper expansion. Its builtin implementation charges its own step.
+        if !builtin && !KaTeX0191BuiltinMacros.contains(source.spelling) {
+            try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
+        }
+        try work.charge(.tokens, amount: contributors.count + 5)
+        let id = nextTokenID; nextTokenID += 1
+        let token = TextMacroTokenReference(id: id, spelling: source.spelling, arenaIdentity: arenaIdentity)
+        let index = lifecycle.count
+        arena[id] = token
+        generatedOrigins[id] = .capturedToken(invocationID: invocation.id, sourceID: sourceID, contributors: contributors)
+        generatedEventIndices[id] = index
+        capturedTokenModes[id] = builtin
+        lifecycle.append(.tokenAliasExpansion(invocationID: invocation.id, outputID: id, sourceID: sourceID, contributors: contributors, selectedBuiltin: builtin, scope: scopeIDs.last))
+        try input.push([token], work: &work)
     }
 
     /// Caller is positioned on an original authored invocation. Generated
@@ -822,6 +864,15 @@ final class TextMacroFrontendState {
             nextTokenID += 1
             let reference = TextMacroTokenReference(id: id, spelling: item.spelling, arenaIdentity: arenaIdentity)
             arena[id] = reference
+            // KaTeX keeps noexpand on copied argument/template tokens. Carry
+            // that captured meaning through later authored macro expansions.
+            let copiedID: UInt32?
+            switch item.origin {
+            case .template(let id): copiedID = id
+            case .argument(let id, _, _, _): copiedID = id
+            default: copiedID = nil
+            }
+            if let copiedID, capturedTokenModes[copiedID] == false { capturedTokenModes[id] = false }
             generatedOrigins[id] = item.origin
             generatedEventIndices[id] = eventIndex
             generated.append(reference)
@@ -839,7 +890,15 @@ final class TextMacroFrontendState {
         try stream.push(input, work: &work)
         var output: [TextMacroTokenReference] = []
         while let next = stream.peek() {
-            if builtinControls && isSelectedBuiltin(next.spelling) && !isAuthored(next.spelling) {
+            // expandTokens (used by edef/xdef) keeps an unexpandable alias
+            // token itself, so a later reassignment remains visible.
+            if capturedTokenModes[next.id] == false ||
+                (capturedTokenModes[next.id] == nil && isUnexpandableTokenAlias(next.spelling)) {
+                guard let token = try stream.pop(work: &work), arena[token.id] == token else { throw ContractError.invalid("Missing unexpandable token") }
+                try work.charge(.tokens); if selectedControls { try work.charge(.referenceMaxExpand) }
+                output.append(token); continue
+            }
+            if capturedTokenModes[next.id] != false && (capturedTokenModes[next.id] == true || (builtinControls && (isSelectedBuiltin(next.spelling) && !isAuthored(next.spelling) || isTokenAlias(next.spelling)))) {
                 guard try expandSelectedOnce(in: &stream, textMode: textMode) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
@@ -847,7 +906,7 @@ final class TextMacroFrontendState {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
-            if isAuthored(token.spelling) {
+            if capturedTokenModes[token.id] != false && isAuthored(token.spelling) {
                 let expansion = try expand(invocation: token, input: &stream)
                 try stream.push(expansion.tokens, work: &work)
             } else if selectedControls && token.spelling == "\\noexpand" {
@@ -885,6 +944,14 @@ final class TextMacroFrontendState {
         default: return false
         }
     }
+    private func isTokenAlias(_ spelling: String) -> Bool {
+        if case .tokenAlias = namespace.lookup(spelling) { return true }; return false
+    }
+    private func isUnexpandableTokenAlias(_ spelling: String) -> Bool {
+        guard case .tokenAlias(let sourceID, let builtin, _) = namespace.lookup(spelling), let source = arena[sourceID] else { return false }
+        return !builtin && !KaTeX0191BuiltinMacros.contains(source.spelling) && !KaTeX0191NonPrimitiveFunctions.contains(source.spelling)
+    }
+    private func isExpandableAlias(_ spelling: String) -> Bool { isAuthored(spelling) || isTokenAlias(spelling) }
     func hasAuthoredDefinition(_ spelling: String) -> Bool { isAuthored(spelling) }
     private func isSelectedBuiltin(_ spelling: String) -> Bool {
         ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(spelling)
@@ -897,7 +964,12 @@ final class TextMacroFrontendState {
         var frames: [Deferred] = [], expanded = false
         while let head = stream.peek() {
             guard let known = arena[head.id], known == head else { throw TextMacroArgumentError.mismatchedArenaToken(head.id) }
-            if isAuthored(head.spelling) {
+            if capturedTokenModes[head.id] == false { break }
+            if capturedTokenModes[head.id] == nil && isTokenAlias(head.spelling) {
+                guard let invocation = try stream.pop(work: &work) else { throw ContractError.invalid("Missing token alias invocation") }
+                try expandTokenAlias(invocation: invocation, input: &stream); expanded = true; break
+            }
+            if capturedTokenModes[head.id] == nil && isAuthored(head.spelling) {
                 guard let invocation = try stream.pop(work: &work) else { throw ContractError.invalid("Missing authored invocation") }
                 let result = try expand(invocation: invocation, input: &stream)
                 try stream.push(result.tokens, work: &work); expanded = true; break
@@ -967,9 +1039,15 @@ final class TextMacroFrontendState {
             throw TextMacroArgumentError.mismatchedArenaToken(token.id)
         }
         if Int(token.id) < totalOriginalCount { return .authored(try sourceSpan(for: token.id)) }
-        guard let origin = generatedOrigins[token.id], let eventIndex = generatedEventIndices[token.id],
-              expansionEvents.indices.contains(eventIndex), expansionEvents[eventIndex].invocationID < token.id else {
+        guard let origin = generatedOrigins[token.id], let eventIndex = generatedEventIndices[token.id] else {
             throw ContractError.invalid("Missing or invalid generated parser location")
+        }
+        switch origin {
+        case .capturedToken(let invocation, _, _):
+            guard lifecycle.indices.contains(eventIndex), invocation < token.id,
+                  case .tokenAliasExpansion(let actual, let output, _, _, _, _) = lifecycle[eventIndex], actual == invocation, output == token.id else { throw ContractError.invalid("Invalid captured parser location") }
+        default:
+            guard expansionEvents.indices.contains(eventIndex), expansionEvents[eventIndex].invocationID < token.id else { throw ContractError.invalid("Invalid expansion parser location") }
         }
         return .generated(id: token.id, eventIndex: eventIndex, origin: origin,
                           contributors: try authoredContributions(for: token.id))
@@ -996,10 +1074,15 @@ final class TextMacroFrontendState {
         }
         var generated: [TokenTrace.Generated] = []
         for id in generatedOrigins.keys.sorted() {
-            guard let token = arena[id], let origin = generatedOrigins[id],
-                  let eventIndex = generatedEventIndices[id], expansionEvents.indices.contains(eventIndex),
-                  expansionEvents[eventIndex].invocationID < id else {
+            guard let token = arena[id], let origin = generatedOrigins[id], let eventIndex = generatedEventIndices[id] else {
                 throw ContractError.invalid("Invalid generated macro trace link")
+            }
+            switch origin {
+            case .capturedToken(let invocation, _, _):
+                guard lifecycle.indices.contains(eventIndex), invocation < id,
+                      case .tokenAliasExpansion(let actual, let output, _, _, _, _) = lifecycle[eventIndex], actual == invocation, output == id else { throw ContractError.invalid("Invalid captured trace link") }
+            default:
+                guard expansionEvents.indices.contains(eventIndex), expansionEvents[eventIndex].invocationID < id else { throw ContractError.invalid("Invalid expansion trace link") }
             }
             generated.append(.init(id: id, spelling: token.spelling, origin: origin, eventIndex: eventIndex))
         }
@@ -1023,19 +1106,25 @@ final class TextMacroFrontendState {
                 result.append(try sourceSpan(for: id))
                 continue
             }
-            guard let origin = generatedOrigins[id], let eventIndex = generatedEventIndices[id],
-                  expansionEvents.indices.contains(eventIndex) else {
+            guard let origin = generatedOrigins[id], let eventIndex = generatedEventIndices[id] else {
                 throw ContractError.invalid("Missing generated macro provenance")
             }
-            let event = expansionEvents[eventIndex]
-            let links: [UInt32]
+            let allLinks: [UInt32]
             switch origin {
-            case .template(let template): links = [event.invocationID, template]
-            case .escapedHash(let first, let second): links = [event.invocationID, first, second]
-            case .argument(let argument, let marker, let number, _):
-                links = [event.invocationID, marker, number, argument]
+            case .capturedToken(let invocation, let source, let contributors):
+                allLinks = [invocation, source] + contributors
+            default:
+                guard expansionEvents.indices.contains(eventIndex) else { throw ContractError.invalid("Missing expansion provenance") }
+                let event = expansionEvents[eventIndex]
+                let links: [UInt32]
+                switch origin {
+                case .template(let template): links = [event.invocationID, template]
+                case .escapedHash(let first, let second): links = [event.invocationID, first, second]
+                case .argument(let argument, let marker, let number, _): links = [event.invocationID, marker, number, argument]
+                case .capturedToken: throw ContractError.invalid("Invalid captured provenance")
+                }
+                allLinks = links + (aliasExpansionContributors[eventIndex] ?? [])
             }
-            let allLinks = links + (aliasExpansionContributors[eventIndex] ?? [])
             guard allLinks.allSatisfy({ $0 < id && arena[$0] != nil }) else {
                 throw ContractError.invalid("Cyclic or unknown macro provenance")
             }

@@ -154,6 +154,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         package init(id: UInt32, spelling: String, span: SourceSpan) { self.id = id; self.spelling = spelling; self.span = span }
     }
     public enum GeneratedOrigin: Codable, Hashable, Sendable {
+        case capturedToken(invocationID: UInt32, sourceID: UInt32, contributors: [UInt32])
         case template(tokenID: UInt32)
         case escapedHash(firstID: UInt32, secondID: UInt32)
         case argument(tokenID: UInt32, markerID: UInt32, numberID: UInt32, parameter: Int)
@@ -181,6 +182,8 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case definition(id: UInt32, primitiveID: UInt32, scope: UInt32?, global: Bool)
         case ignoredProvide(primitiveID: UInt32, nameID: UInt32, declaration: Argument, arityTokenIDs: [UInt32], body: Argument, scope: UInt32?)
         case aliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], definitionID: UInt32, scope: UInt32?, global: Bool)
+        case tokenAliasAssignment(commandID: UInt32, prefixID: UInt32?, targetID: UInt32, sourceID: UInt32, capturedID: UInt32, middleID: UInt32?, syntaxIDs: [UInt32], selectedBuiltin: Bool, scope: UInt32?, global: Bool)
+        case tokenAliasExpansion(invocationID: UInt32, outputID: UInt32, sourceID: UInt32, contributors: [UInt32], selectedBuiltin: Bool, scope: UInt32?)
         case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
         case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
         case noExpand(primitiveID: UInt32, targetID: UInt32, scope: UInt32?)

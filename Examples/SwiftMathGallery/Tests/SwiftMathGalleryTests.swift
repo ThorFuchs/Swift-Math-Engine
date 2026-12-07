@@ -313,6 +313,8 @@ final class SwiftMathGalleryTests: XCTestCase {
             let engine = MathEngine()
             let source = #"\def\A#1{\frac{#1}{\sqrt{2}}}\let\B=\A\def\A#1{#1}\B{x}+\text{$\B{y}$}"#
             let expression = try engine.compile(source)
+            let captured = try engine.compile(#"\let\F=\frac\def\frac#1#2{#1}\F{x}{\sqrt{2}}"#)
+            XCTAssertTrue(try engine.presentationMathML(captured).markup.contains("<mfrac"))
             XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mfrac"))
             for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
                 var options = MathViewOptions(); options.layout.profile = profile
@@ -320,6 +322,8 @@ final class SwiftMathGalleryTests: XCTestCase {
                 XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
                 let renderer = ImageRenderer(content:MathView(expression:expression, options:options))
                 renderer.scale = 2; XCTAssertNotNil(renderer.cgImage)
+                let capturedRenderer = ImageRenderer(content:MathView(expression:captured, options:options))
+                capturedRenderer.scale = 2; XCTAssertNotNil(capturedRenderer.cgImage)
             }
         }
     }

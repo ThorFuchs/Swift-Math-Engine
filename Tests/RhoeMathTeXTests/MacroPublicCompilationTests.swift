@@ -56,6 +56,30 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(value.inspection)), value.inspection)
     }
 
+    func testCapturedTokenAliasAuthenticatesAssignmentAndInvocation() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let source = #"\let\F=\frac\def\frac#1#2{#1}\F{x}{y}"#
+        let document = SourceDocument(key:.init(documentID:"alias.token", revision:1), text:source, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:document), registry:registry.identity, mode:.inline)
+        guard case .compiled(let value) = try TeXCompiler(registry:registry).compileMacro(.init(compile:compile, selection:.sharedV15)) else { return XCTFail("Expected captured primitive") }
+        let trace = value.inspection.trace
+        let assignment = try XCTUnwrap(trace.events.first { if case .tokenAliasAssignment = $0 { true } else { false } })
+        guard case .tokenAliasAssignment(_, _, let target, let rhs, let captured, _, _, false, _, false) = assignment else { return XCTFail("Missing token assignment") }
+        XCTAssertEqual(rhs, captured)
+        func spelling(_ id: UInt32) -> String? { trace.originals.first { $0.id == id }?.spelling }
+        XCTAssertEqual(spelling(target), "\\F"); XCTAssertEqual(spelling(rhs), "\\frac")
+        let expansion = try XCTUnwrap(trace.events.first { if case .tokenAliasExpansion = $0 { true } else { false } })
+        guard case .tokenAliasExpansion(let invocation, let output, let original, let contributors, false, _) = expansion else { return XCTFail("Missing captured emission") }
+        XCTAssertEqual(spelling(invocation), "\\F"); XCTAssertEqual(original, rhs)
+        XCTAssertTrue(contributors.contains(rhs)); XCTAssertTrue(contributors.contains(target))
+        let generated = try XCTUnwrap(trace.generated.first { $0.id == output })
+        XCTAssertEqual(generated.spelling, "\\frac")
+        guard case .capturedToken(let actual, let sourceID, let ids) = generated.origin else { return XCTFail("Missing captured origin") }
+        XCTAssertEqual(actual, invocation); XCTAssertEqual(sourceID, rhs); XCTAssertEqual(ids, contributors)
+        XCTAssertTrue(value.inspection.draft.nodes.contains { $0.origin.spans.contains { $0.source == document.key && $0.start == 0 } })
+        XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(value.inspection)), value.inspection)
+    }
+
     func testFractionMetadataTreesKeepLiveTraceAndSourceIdentity() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let primary = SourceDocument(key:.init(documentID:"metadata.main", revision:3),

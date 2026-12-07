@@ -5,6 +5,7 @@ import RhoeMathModel
 /// they point back to the same immutable authored token.
 struct TextMacroExpansionToken: Equatable {
     enum Origin: Equatable {
+        case capturedToken(invocationID: UInt32, sourceID: UInt32, contributors: [UInt32])
         case template(tokenID: UInt32)
         case escapedHash(firstID: UInt32, secondID: UInt32)
         case argument(tokenID: UInt32, markerID: UInt32, numberID: UInt32, parameter: Int)

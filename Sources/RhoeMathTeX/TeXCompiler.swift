@@ -484,7 +484,14 @@ final class CompatibilityParser {
         var tableNamespaces = Set<UInt32>()
         var tableStretchReads: [UInt32: TableStretch] = [:]
         var limitCounts: [NodeID: Int] = [:], tableDistanceCounts: [NodeID: Int] = [:]
-        for event in events {
+        var capturedTokens: [UInt32: TextMacroFrontendState.TokenTrace.Generated] = [:]
+        for generated in trace.generated {
+            if case .capturedToken = generated.origin {
+                try input.chargeRetainedSpans(1)
+                guard capturedTokens.updateValue(generated, forKey: generated.id) == nil else { throw ContractError.invalid("Duplicate captured token") }
+            }
+        }
+        for (eventIndex, event) in events.enumerated() {
             try input.chargeRetainedSpans(1) // bounded validation work
             switch event {
             case .enterScope(let id, let parent, let opening):
@@ -571,6 +578,26 @@ final class CompatibilityParser {
                     currentColor = .nonString
                     if global { for index in colorScopes.indices { colorScopes[index] = .nonString } }
                 }
+            case .tokenAliasAssignment(let commandID, let prefixID, let targetID, let sourceID, let capturedID, let middleID, let syntaxIDs, _, let scope, let global):
+                let command = try input.inspectConsumedToken(id: commandID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, scope == scopes.last,
+                      ["\\let", "\\futurelet"].contains(command.spelling),
+                      (command.spelling == "\\futurelet") == (middleID != nil), global == (prefixID != nil) else { throw ContractError.invalid("Invalid token alias assignment lifecycle") }
+                if let prefixID { guard try input.inspectConsumedToken(id: prefixID).spelling == "\\global" else { throw ContractError.invalid("Invalid token alias prefix") } }
+                for id in [targetID, sourceID, capturedID] + syntaxIDs + (middleID.map { [$0] } ?? []) { _ = try input.inspectConsumedToken(id: id) }
+                if try input.inspectConsumedToken(id: targetID).spelling == "\\current@color" {
+                    currentColor = .nonString
+                    if global { for index in colorScopes.indices { colorScopes[index] = .nonString } }
+                }
+            case .tokenAliasExpansion(let invocationID, let outputID, let sourceID, let contributors, let builtin, let scope):
+                guard scope == scopes.last, let token = capturedTokens.removeValue(forKey: outputID), token.eventIndex == eventIndex,
+                      case .capturedToken(let invocation, let source, let ids) = token.origin,
+                      invocation == invocationID, source == sourceID, ids == contributors,
+                      token.spelling == (try input.inspectConsumedToken(id: sourceID)).spelling, outputID > invocationID else {
+                    throw ContractError.invalid("Invalid captured token expansion")
+                }
+                if builtin { guard ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(token.spelling) else { throw ContractError.invalid("Invalid captured builtin") } }
+                for id in [invocationID, sourceID] + contributors { _ = try input.inspectConsumedToken(id: id) }
             case .currentColor(let commandID, let argumentIDs, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let actual = try argumentIDs.map { try input.inspectConsumedToken(id: $0) }
@@ -1413,12 +1440,13 @@ final class CompatibilityParser {
               expansionCount == trace.events.count, symbolCount == macroSymbolBindings.count else {
             throw ContractError.invalid("Incomplete macro lifecycle")
         }
+        let macroGenerated = trace.generated.filter { if case .capturedToken = $0.origin { false } else { true } }
         var generatedIndex = 0
         for (index, expansion) in trace.events.enumerated() {
             for output in expansion.output {
                 try input.chargeRetainedSpans(1)
-                guard generatedIndex < trace.generated.count else { throw ContractError.invalid("Missing generated macro token") }
-                let generated = trace.generated[generatedIndex]
+                guard generatedIndex < macroGenerated.count else { throw ContractError.invalid("Missing generated macro token") }
+                let generated = macroGenerated[generatedIndex]
                 guard generated.eventIndex == index, generated.origin == output.origin,
                       generated.spelling.utf8.elementsEqual(output.spelling.utf8), generated.id > expansion.invocationID else {
                     throw ContractError.invalid("Generated token differs from its actual expansion")
@@ -1426,7 +1454,8 @@ final class CompatibilityParser {
                 generatedIndex += 1
             }
         }
-        guard generatedIndex == trace.generated.count else { throw ContractError.invalid("Unowned generated macro token") }
+        guard generatedIndex == macroGenerated.count else { throw ContractError.invalid("Unowned generated macro token") }
+        guard capturedTokens.isEmpty else { throw ContractError.invalid("Unowned captured token") }
     }
 
     private func validateMacroPilotBindings(input: TextMacroParserCursor) throws {

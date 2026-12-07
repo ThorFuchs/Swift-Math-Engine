@@ -52,6 +52,59 @@ final class TextModeMacroCompositionTests: XCTestCase {
         XCTAssertNoThrow(try engine.compile("x+1"))
     }
 
+    func testCapturedTokenAndBuiltinMeanings() throws {
+        let engine = MathEngine()
+        let examples: [(String,String)] = [
+            (#"\let\A=x\A+1"#, "x+1"),
+            (#"\let\A=+x\A y"#, "x+y"),
+            (#"\let\A=x\let\B=\A\B"#, "x"),
+            (#"\let\D=\def\D\A{x}\A"#, "x"),
+            (#"\let\A=x\edef\B{\A}\let\A=y\B"#, "y"),
+            (#"\let\A=\unknown\edef\B{\A}\def\A{x}\B"#, "x"),
+            (#"\let\A=\alpha\A"#, "α"),
+            (#"\let\F=\frac\def\frac#1#2{#1}\F{a}{b}"#, "ab"),
+            (#"\let\T=\TextOrMath\def\TextOrMath#1#2{wrong}\T{a}{b}+\text{\T{yes}{no}}"#, "b+yes"),
+            (#"\let\A=\unknown x"#, "x"),
+            (#"\def\D{x}\def\F{\D}\let\G=\F\def\D{y}\G"#, "y"),
+            (#"\let\A=x{\let\A=y\A}\A"#, "yx"),
+            (#"{\global\let\A=x}\A"#, "x"),
+            (#"\def\D{y}\futurelet\A\D x+\A"#, "yx+x")
+        ]
+        for (source, expected) in examples {
+            let markup = try engine.presentationMathML(engine.compile(source)).markup
+            XCTAssertEqual(try visible(markup).filter { !$0.isWhitespace }, expected, source)
+        }
+        let fraction = try engine.compile(#"\let\F=\frac\def\frac#1#2{#1}\F{x}{y}"#)
+        XCTAssertTrue(try engine.presentationMathML(fraction).markup.contains("<mfrac"))
+        XCTAssertTrue(try engine.mathMLCore(fraction).markup.contains("<mfrac"))
+        let capturedInEdef = try engine.compile(#"\let\F=\frac\edef\G{\F}\def\frac#1#2{#1}\G{x}{y}"#)
+        XCTAssertTrue(try engine.presentationMathML(capturedInEdef).markup.contains("<mfrac"))
+        let futurePrimitive = try engine.compile(#"\def\M#1{#1}\futurelet\F\M\frac{a}{b}+\F{x}{y}"#)
+        XCTAssertEqual(try engine.presentationMathML(futurePrimitive).markup.components(separatedBy:"<mfrac").count - 1, 2)
+        XCTAssertThrowsError(try engine.compile(#"\let\A=\unknown\def\unknown{x}\A"#))
+        var limited = MathCompileOptions(); limited.limits.expansionSteps = 1
+        let builtin = try engine.compile(#"\let\T=\TextOrMath\T{a}{b}"#, options:limited)
+        XCTAssertEqual(try visible(engine.presentationMathML(builtin).markup), "b")
+        XCTAssertThrowsError(try engine.compile(#"\let\A=x\A\A"#, options:limited)) { error in
+            XCTAssertEqual((error as? MathCompilationError)?.diagnostics.first?.code.rawValue, "resourceExhausted")
+        }
+        XCTAssertThrowsError(try engine.compile(#"\let\A="#))
+        XCTAssertNoThrow(try engine.compile("x+1"))
+    }
+
+    func testCapturedPrimitiveCompositionAcrossPhysicalRoutes() throws {
+        let engine = MathEngine()
+        let source = #"\let\F=\frac\def\frac#1#2{#1}\let\P=+\textcolor{blue}{\begin{matrix}\F{x}{\sqrt{2}}&\sum_{i=1}^{n}i\\\text{ok}&y\P 1\end{matrix}}"#
+        let expression = try engine.compile(source)
+        let markup = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(markup.contains("<mfrac")); XCTAssertTrue(markup.contains("<msqrt"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let outputs = try engine.withLayout(expression, options:options, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+        }
+    }
+
     func testAuthoredAliasCompositionAcrossPhysicalRoutes() throws {
         let engine = MathEngine()
         let source = #"\def\A#1{\frac{#1}{\sqrt{2}}}\let\B=\A\def\A#1{#1}\textcolor{blue}{\begin{matrix}\B{x}&\sum_{i=1}^{n}i\\\text{$\B{z}$}&y\end{matrix}}"#
