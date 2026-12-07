@@ -245,6 +245,11 @@ final class TextMacroParserCursor {
             lastConsumed = nil
         } catch { failed = true; throw error }
     }
+    func bindStretchArrow(node: NodeID, commandID: UInt32) throws {
+        try requireUsable()
+        do { try state.recordStretchArrow(node: node, commandID: commandID) }
+        catch { failed = true; throw error }
+    }
     func bindStackedAttachment(node: NodeID, commandID: UInt32) throws {
         try requireUsable()
         do { try state.recordStackedAttachment(node: node, commandID: commandID) }

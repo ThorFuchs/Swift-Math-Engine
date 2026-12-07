@@ -834,6 +834,21 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let arrow = node.stretchArrowIntent {
+                            guard children.count == (arrow.hasLower ? 2 : 1) else { throw CoreFailure.unsupported("Invalid stretch-arrow labels") }
+                            tag = arrow.hasLower ? "munderover" : "mover"
+                            // The pinned builder tests charAt(0) on the backslash-prefixed label.
+                            let carrier = "<mo stretchy=\"true\" minsize=\"3.0em\">"
+                                + (try XMLWriter.escape(arrow.command.scalar)) + "</mo>"
+                            elementCount += arrow.hasLower ? 3 : 2
+                            guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Stretch-arrow element budget exhausted") }
+                            content = [.raw(carrier)]
+                            if arrow.hasLower {
+                                content += [.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), .node(children[1], Self.scriptStyle(style)), .raw("</mpadded>")]
+                            }
+                            content += [.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), .node(children[0], Self.scriptStyle(style)), .raw("</mpadded>")]
+                            break
+                        }
                         if let space = node.spaceIntent {
                             guard authoringContext, let width = CoreAuthoringSpace.width(space, style: style) else {
                                 throw CoreFailure.unsupported("Explicit spacing is not selected")

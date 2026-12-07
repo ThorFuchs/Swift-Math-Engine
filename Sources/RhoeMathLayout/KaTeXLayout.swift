@@ -394,6 +394,8 @@ struct Worker {
                 // Pinned sqrt.ts: cramped radicand; degree always uncramped SCRIPTSCRIPT.
                 case .radical(let radicand, _): next = child == radicand ? style.cramp : .init(level: 3, cramped: false)
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
+                case .row(let children) where node.stretchArrowIntent != nil:
+                    next = child == children.first ? style.sup : style.sub
                 case .table(_, let intent): next = .explicit(intent.cellStyle)
                 case .group where metrics.context.usesFeatureContract && node.decorationIntent != nil:
                     let kind = node.decorationIntent!.kind
@@ -426,6 +428,13 @@ struct Worker {
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):
+                if let arrow = node.stretchArrowIntent {
+                    guard ids.count == (arrow.hasLower ? 2 : 1) else { throw ContractError.invalid("Invalid labelled arrow") }
+                    box = try labelledArrow(node, arrow: arrow, upper: child(ids[0]),
+                                            lower: arrow.hasLower ? child(ids[1]) : nil,
+                                            style: style, work: &featureBudget)
+                    break
+                }
                 if let space = node.spaceIntent {
                     box = try authoringSpace(space, node: node, style: style)
                     break

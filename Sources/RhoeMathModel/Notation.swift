@@ -56,6 +56,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
     public let negatedRelationIntent: NegatedRelationIntent?
     public let textIntent: TextNodeIntent?
     public let stackedAttachmentIntent: StackedAttachmentIntent?
+    public let stretchArrowIntent: StretchArrowIntent?
     public init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
                 fontScope: MathAlphabet? = nil, mathStyle: MathStyle? = nil,
                 atomClassOverride: AtomClass? = nil, fontRecipe: FontAtomRecipe? = nil,
@@ -64,7 +65,8 @@ public struct NotationNode: Codable, Hashable, Sendable {
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 rawDataAnnotation: RawDataAnnotation? = nil, negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil, stackedAttachmentIntent: StackedAttachmentIntent? = nil) {
+                textIntent: TextNodeIntent? = nil, stackedAttachmentIntent: StackedAttachmentIntent? = nil,
+                stretchArrowIntent: StretchArrowIntent? = nil) {
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -74,6 +76,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
         self.decorationIntent = decorationIntent; self.generalizedFractionIntent = generalizedFractionIntent
         self.rawDataAnnotation = rawDataAnnotation; self.negatedRelationIntent = negatedRelationIntent
         self.textIntent = textIntent; self.stackedAttachmentIntent = stackedAttachmentIntent
+        self.stretchArrowIntent = stretchArrowIntent
     }
 }
 
@@ -219,8 +222,16 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             }
             if let override = node.atomClassOverride {
                 let stacked = authenticatedMacro && sharedV15Producer && node.fontScope == nil && node.origin.recipeID == "macro-stacked-class"
-                guard (node.fontScope == .boldSymbol || stacked), [.ordinary, .binary, .relation].contains(override) else {
+                let arrow = authenticatedMacro && sharedV15Producer && node.stretchArrowIntent != nil && node.origin.recipeID == "macro-stretch-arrow"
+                guard (node.fontScope == .boldSymbol || stacked || arrow), [.ordinary, .binary, .relation].contains(override) else {
                     throw ContractError.invalid("Unadmitted outer atom-class override")
+                }
+            }
+            if let arrow = node.stretchArrowIntent {
+                guard authenticatedMacro && sharedV15Producer, node.atomClassOverride == .relation,
+                      node.origin.recipeID == "macro-stretch-arrow", case .row(let children) = node.kind,
+                      children.count == (arrow.hasLower ? 2 : 1), node.stackedAttachmentIntent == nil else {
+                    throw ContractError.invalid("Invalid labelled stretch arrow")
                 }
             }
             if let intent = node.stackedAttachmentIntent {

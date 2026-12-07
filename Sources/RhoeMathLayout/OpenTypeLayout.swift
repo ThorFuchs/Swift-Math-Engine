@@ -194,6 +194,7 @@ private struct OpenTypeBox {
     var glyphs: [OpenTypePlacement] = []
     var rules: [OpenTypeRulePlacement] = []
     var polygons: [OpenTypePolygonPlacement] = []
+    var featurePaths: [(drawing: FeaturePathDrawing, node: NodeID)] = []
     var selections: [OpenTypeDelimiterSelection] = []
     var constructionSelections: [OpenTypeConstructionSelection] = []
     var fixedSelections: [OpenTypeFixedDelimiterSelection] = []
@@ -271,6 +272,7 @@ private struct OpenTypeWorker {
     private var remainingRules: Int
     private var remainingStretchWork = OpenTypeStretchLimits.maximumWork
     private var remainingStretchParts = OpenTypeStretchLimits.maximumParts
+    private var featurePathBudget = FeatureWorkBudget()
     private var remainingTableDecorations = AuthoringContract.maximumRequestDecorationOperations
     private let collectAccounting: Bool
     private let outputLimit, reservedProjectionScalars: Int
@@ -381,6 +383,15 @@ private struct OpenTypeWorker {
             let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
             operations.append(.fillPath(elements,node:polygon.node))
         }
+        for item in box.featurePaths {
+            let clip = item.drawing.clip
+            try charge(item.drawing.elementCount + 4)
+            operations.append(.pushState)
+            operations.append(.clip(try .init(origin:.init(x:DrawingPoints(clip.minX),y:DrawingPoints(clip.minY)),
+                width:DrawingPoints(clip.maxX-clip.minX),height:DrawingPoints(clip.maxY-clip.minY))))
+            operations.append(.fillPath(try item.drawing.elements(),node:item.node))
+            operations.append(.popState)
+        }
         let ink = box.ink ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
         if everyday, box.width < 0 {
             throw Unsupported(message:(structural ? "W25" : "W24") + " negative whole-formula advance is outside the public metric contract",
@@ -428,7 +439,7 @@ private struct OpenTypeWorker {
         work -= n
     }
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
-        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count)
+        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count + child.featurePaths.count)
         if common { try charge(child.constructionSelections.count) }
         if structural {
             try charge(child.fixedSelections.count)
@@ -447,6 +458,7 @@ private struct OpenTypeWorker {
         for p in child.glyphs { box.glyphs.append(.init(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)) }
         for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node)) }
         for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node)) }
+        for p in child.featurePaths { box.featurePaths.append((p.drawing.translated(x,y),p.node)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
         for selection in child.fixedSelections { box.fixedSelections.append(try selection.translated(x:x,y:y)) }
@@ -563,7 +575,12 @@ private struct OpenTypeWorker {
             else { eligible = nil }
             pending.append(.enter(child,childStyle,depth+1,eligible))
         case .row(let children):
-            if let fence = node.fenceIntent {
+            if let arrow = node.stretchArrowIntent {
+                guard children.count == (arrow.hasLower ? 2 : 1) else { throw ContractError.invalid("Invalid labelled arrow") }
+                pending.append(.finish(node,style,size,first,children.count))
+                if arrow.hasLower { pending.append(.enter(children[1],style.lower,depth+1,nil)) }
+                pending.append(.enter(children[0],style.upper,depth+1,nil))
+            } else if let fence = node.fenceIntent {
                 guard request.profile == .openTypeO3 || common, children == [fence.left,fence.body,fence.right] else {
                     throw Unsupported(message:"Fence requires exact original O3 children",spans:node.origin.spans)
                 }
@@ -667,7 +684,10 @@ private struct OpenTypeWorker {
             }
             result = box
         case .row:
-            if let fence = node.fenceIntent {
+            if let arrow = node.stretchArrowIntent {
+                result = try labelledArrow(node, arrow: arrow, upper: children[0],
+                                           lower: arrow.hasLower ? children[1] : nil, size: size)
+            } else if let fence = node.fenceIntent {
                 result = try buildFence(node,fence:fence,body:children[0],style:style,size:size)
             } else {
                 var box = try row(children,style:style,size:size)
@@ -1311,6 +1331,26 @@ private struct OpenTypeWorker {
 
     private func structural(_ box: OpenTypeBox) throws -> OpenTypeStructuralExtent {
         try .init(advance:box.width,bottom:box.bottom,top:box.top)
+    }
+
+    /// Labelled arrows use the reference's portable vector arrow path, not a
+    /// font glyph. Labels and limit placement retain this profile's MATH metrics.
+    private mutating func labelledArrow(_ node: NotationNode, arrow: StretchArrowIntent, upper: OpenTypeBox,
+                                        lower: OpenTypeBox?, size: DrawingPoints) throws -> OpenTypeBox {
+        let target = max(1.469 * size.value, upper.width + 0.6 * size.value, (lower?.width ?? 0) + 0.6 * size.value)
+        let kind: DecorationKind = arrow.command == .right ? .overrightarrow : .overleftarrow
+        let axis = try metrics.data.points(metrics.data.length(.axisHeight),at:size).value
+        let height = 0.522 * size.value
+        let plan = try CompatibilityStretchGeometry.plan(.init(kind:kind,nucleus:.composite),width:target,
+            height:axis-height/2,depth:0,em:size.value)
+        try featurePathBudget.charge(plan.paths,limit:request.notation.budgets.drawOperations,enforcePartLimit:true)
+        var base = OpenTypeBox(); base.width = plan.width; base.atomClass = .relation
+        base.logicalBottom = axis-height/2; base.logicalTop = axis+height/2
+        for path in plan.paths {
+            base.featurePaths.append((path,node.id))
+            if let ink = try path.conservativeInk() { base.ink = base.ink.map { $0.union(ink) } ?? ink }
+        }
+        return try limits(base:base,upper:upper,lower:lower,size:size,suppressItalic:true)
     }
 
     private mutating func braceLabel(base: OpenTypeBox, label: OpenTypeBox,

@@ -74,4 +74,16 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testLabelledArrowsUseBothPhysicalProfiles() throws {
+        let engine = MathEngine()
+        let expression = try engine.compile(#"\def\A#1{\xrightarrow{#1}}\frac{\A{x}}{2}"#)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("stretchy=\"true\""))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let outputs = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            XCTAssertGreaterThanOrEqual(String(decoding: outputs[0].data, as: UTF8.self).components(separatedBy: "<path").count - 1, 3)
+        }
+    }
+
 }

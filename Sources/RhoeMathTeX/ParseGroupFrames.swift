@@ -111,6 +111,14 @@ final class TeXGroupFrame: TeXParseFrame {
                 m.finishNode(node); return
             }
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), let arrow = StretchArrowCommand(rawValue: next.spelling) {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Stretch arrow requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroStretchArrowFrame(command: command, arrow: arrow, depth: depth))
+                return
+            }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                let next = try input.peek(), let attachment = StackedAttachmentCommand(rawValue: next.spelling) {
                 guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Stacked attachment requires a non-primitive argument", input: input, code: .invalidSyntax)
@@ -307,8 +315,43 @@ final class TeXGroupFrame: TeXParseFrame {
     }
 }
 
-/// A font owner is parsed on the same live macro cursor and restores its
-/// enclosing alphabet even when a nested argument fails.
+/// Optional lower label and required upper label share the ordinary macro cursor.
+final class TeXMacroStretchArrowFrame: TeXParseFrame {
+    let command: TextMacroParserCursor.Token
+    let arrow: StretchArrowCommand
+    let depth: Int
+    private var phase = 0
+    private var lower: NodeID?
+    init(command: TextMacroParserCursor.Token, arrow: StretchArrowCommand, depth: Int) {
+        self.command = command; self.arrow = arrow; self.depth = depth
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing stretch-arrow cursor") }
+        if phase == 0 {
+            while let next = try input.peekRaw(), next.spelling == " " { try input.consumeRawSpace() }
+            if try input.peekRaw()?.spelling == "[" {
+                phase = 1; try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1)); return
+            }
+            phase = 2; try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        if phase == 1 {
+            lower = try m.takeNode(); phase = 2
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        let upper = try m.takeNode()
+        let spans = p.macroPilotSpans(command.location) + (lower.map { p.builder.nodes[Int($0.rawValue)].origin.spans } ?? [])
+            + p.builder.nodes[Int(upper.rawValue)].origin.spans
+        guard !spans.isEmpty, spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("stretch-arrow provenance") }
+        try input.chargeRetainedSpans(spans.count)
+        let node = try p.builder.append(.row([upper] + (lower.map { [$0] } ?? [])),
+            origin: .init(spans: spans, recipeID: "macro-stretch-arrow"), atomClassOverride: .relation,
+            stretchArrowIntent: .init(command: arrow, hasLower: lower != nil))
+        try input.bindStretchArrow(node: node, commandID: command.id)
+        m.finishNode(node)
+    }
+}
+
 /// Reuses the normal script and class machinery for the three source functions.
 final class TeXMacroStackedAttachmentFrame: TeXParseFrame {
     let command: TextMacroParserCursor.Token

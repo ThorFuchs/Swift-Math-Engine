@@ -29,7 +29,7 @@ final class OperatorFamilyPublicTests: XCTestCase {
 
     func testUnsupportedAttachmentsAndReferenceLimitControlRemainTyped() throws {
         let engine = MathEngine()
-        for source in [#"\sum\displaylimits_i"#, #"A\xrightarrow{f}B"#] {
+        for source in [#"\sum\displaylimits_i"#] {
             XCTAssertThrowsError(try engine.compile(source), source) { error in
                 guard let error = error as? MathCompilationError else { return XCTFail("Expected typed refusal") }
                 XCTAssertFalse(error.diagnostics.isEmpty)
@@ -82,6 +82,40 @@ final class OperatorFamilyPublicTests: XCTestCase {
             XCTAssertGreaterThan(b.width, a.width)
         }
         #endif
+    }
+
+    func testLabelledArrowsRenderInBothProfiles() throws {
+        let engine = MathEngine()
+        for source in [#"\xrightarrow{f}"#, #"A\xleftarrow[g]{a+b+c+d}B"#] {
+            let expression = try engine.compile(source)
+            let output = try engine.presentationMathML(expression)
+            XCTAssertTrue(output.markup.contains("stretchy=\"true\""))
+            #if os(macOS) || os(Linux)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let rendered = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(rendered.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let svg = String(decoding: rendered[0].data, as: UTF8.self)
+                XCTAssertGreaterThanOrEqual(svg.components(separatedBy: "<path").count - 1, 2, "Arrow geometry must be present in addition to the label")
+                XCTAssertGreaterThanOrEqual(rendered[0].width, 1.469 * options.pointSize)
+                XCTAssertGreaterThan(rendered[0].width, 0)
+                XCTAssertGreaterThan(rendered[0].height, 0)
+            }
+            #endif
+        }
+        let short = try engine.compile(#"\xrightarrow{x}"#)
+        let long = try engine.compile(#"\xrightarrow{x+y+z+w+u+v}"#)
+        #if os(macOS) || os(Linux)
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let a = try engine.withLayout(short, options: options, outputs: [.svg]) { $0[0] }
+            let b = try engine.withLayout(long, options: options, outputs: [.svg]) { $0[0] }
+            XCTAssertGreaterThan(b.width, a.width)
+        }
+        #endif
+        XCTAssertThrowsError(try engine.mathMLCore(short))
+        XCTAssertThrowsError(try engine.compile(#"A\xrightarrow"#))
+        XCTAssertNoThrow(try engine.compile(#"A\xrightarrow{f}B"#))
     }
 
 }

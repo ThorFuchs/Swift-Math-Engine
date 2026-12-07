@@ -389,7 +389,7 @@ final class CompatibilityParser {
         var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0
         var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
         var namedOperatorOrigins: [NodeID: [SourceSpan]] = [:]
-        var stackedNodes = Set<NodeID>()
+        var stackedNodes = Set<NodeID>(), arrowNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>()
@@ -498,6 +498,24 @@ final class CompatibilityParser {
                       case .largeOperator(let symbolID, let text, _) = builder.nodes[Int(node.rawValue)].kind,
                       symbolID == definition.id, text == definition.logicalText else {
                     throw ContractError.invalid("Macro operator differs from its actual command or scope")
+                }
+            case .stretchArrow(let node, let commandID, let scope):
+                let command = try input.inspectConsumedToken(id: commandID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, arrowNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count,
+                      let kind = StretchArrowCommand(rawValue: command.spelling),
+                      let intent = builder.nodes[Int(node.rawValue)].stretchArrowIntent, intent.command == kind,
+                      builder.nodes[Int(node.rawValue)].atomClassOverride == .relation,
+                      case .row(let children) = builder.nodes[Int(node.rawValue)].kind,
+                      children.count == (intent.hasLower ? 2 : 1),
+                      children.allSatisfy({ Int($0.rawValue) < builder.nodes.count }) else {
+                    throw ContractError.invalid("Stretch arrow differs from its actual command or labels")
+                }
+                let spans = macroPilotSpans(command.location)
+                    + (intent.hasLower ? builder.nodes[Int(children[1].rawValue)].origin.spans : [])
+                    + builder.nodes[Int(children[0].rawValue)].origin.spans
+                guard builder.nodes[Int(node.rawValue)].origin.spans == spans else {
+                    throw ContractError.invalid("Stretch arrow lost its source argument identities")
                 }
             case .stackedAttachment(let wrapper, let commandID, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
@@ -898,6 +916,9 @@ final class CompatibilityParser {
                 }
                 textScopeCount += 1
             }
+        }
+        guard builder.nodes.filter({ $0.stretchArrowIntent != nil }).count == arrowNodes.count else {
+            throw ContractError.invalid("Unbound macro stretch arrow")
         }
         guard builder.nodes.filter({ $0.stackedAttachmentIntent != nil }).count == stackedNodes.count else {
             throw ContractError.invalid("Unbound macro stacked attachment")

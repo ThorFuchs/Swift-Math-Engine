@@ -36,6 +36,7 @@ final class TextMacroFrontendState {
             case namedOperator(node: NodeID, commandID: UInt32, starID: UInt32?, scope: UInt32?)
             case compoundOperator(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case stackedAttachment(node: NodeID, commandID: UInt32, scope: UInt32?)
+            case stretchArrow(node: NodeID, commandID: UInt32, scope: UInt32?)
             case directSpace(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case directRelation(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case limitControl(node: NodeID, tokenID: UInt32, scope: UInt32?)
@@ -327,6 +328,13 @@ final class TextMacroFrontendState {
         }
         try work.charge(.tokens)
         lifecycle.append(.compoundOperator(node: node, tokenID: token.id, scope: scopeIDs.last))
+    }
+    func recordStretchArrow(node: NodeID, commandID: UInt32) throws {
+        guard let token = arena[commandID], StretchArrowCommand(rawValue: token.spelling) != nil else {
+            throw ContractError.invalid("Stretch arrow needs its actual command")
+        }
+        try work.charge(.tokens)
+        lifecycle.append(.stretchArrow(node: node, commandID: commandID, scope: scopeIDs.last))
     }
     func recordStackedAttachment(node: NodeID, commandID: UInt32) throws {
         guard let token = arena[commandID], StackedAttachmentCommand(rawValue: token.spelling) != nil else {
