@@ -1,0 +1,450 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		405064B14F826924E9C4D163 /* SwiftMathEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E58411D971950EE2FA36DED6 /* SwiftMathEngine */; };
+		614D259F85C7D2C38A4D70E2 /* SwiftMathGalleryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFE922565D9383E5407488 /* SwiftMathGalleryApp.swift */; };
+		9B8D4FB8F077BA53A41E521A /* SwiftMathGalleryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCBFE5473E6FC724E58BE0C /* SwiftMathGalleryTests.swift */; };
+		DEA46680FCC8FF1B41B3B8BE /* SwiftMathEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 62A9F9204E315CF37F336C27 /* SwiftMathEngine */; };
+		FBD862FEC0C573FDD6755576 /* SwiftMathUI in Frameworks */ = {isa = PBXBuildFile; productRef = E4B8DC7A8F8B46ECF06E6E88 /* SwiftMathUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A31DAE15148E7AD41D0D9874 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D8BF033D29CCF782F7F4CA63 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 80E94109E08688684ADFF95C;
+			remoteInfo = SwiftMathGallery;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0CCBFE5473E6FC724E58BE0C /* SwiftMathGalleryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftMathGalleryTests.swift; sourceTree = "<group>"; };
+		207FAB6A248E1587927F6FEE /* SwiftMathGallery.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SwiftMathGallery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C41678EEF814B0436E1B168 /* Swift-Math-Engine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Swift-Math-Engine"; path = ../..; sourceTree = SOURCE_ROOT; };
+		78B2AC3678EBF4C4EB7505A9 /* SwiftMathGalleryTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SwiftMathGalleryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DDEFE922565D9383E5407488 /* SwiftMathGalleryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftMathGalleryApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		14D9F4C64E0084F2B91FBAEB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				405064B14F826924E9C4D163 /* SwiftMathEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E03C628F622D2328110E439 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEA46680FCC8FF1B41B3B8BE /* SwiftMathEngine in Frameworks */,
+				FBD862FEC0C573FDD6755576 /* SwiftMathUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6C3C7A376B479E3D81B5FE3B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				207FAB6A248E1587927F6FEE /* SwiftMathGallery.app */,
+				78B2AC3678EBF4C4EB7505A9 /* SwiftMathGalleryTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8FE73D14547D0B4DF6C19387 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				0CCBFE5473E6FC724E58BE0C /* SwiftMathGalleryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		B655D842DFC27AFEA78D2A7F /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				4C41678EEF814B0436E1B168 /* Swift-Math-Engine */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C1D309A06DC96F63E6989329 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				DDEFE922565D9383E5407488 /* SwiftMathGalleryApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E1D2B2F5F3797BF1F6C83A1E = {
+			isa = PBXGroup;
+			children = (
+				B655D842DFC27AFEA78D2A7F /* Packages */,
+				C1D309A06DC96F63E6989329 /* Sources */,
+				8FE73D14547D0B4DF6C19387 /* Tests */,
+				6C3C7A376B479E3D81B5FE3B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		80E94109E08688684ADFF95C /* SwiftMathGallery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 545B80BAA3C4282D8EE1B3DF /* Build configuration list for PBXNativeTarget "SwiftMathGallery" */;
+			buildPhases = (
+				B92600526DF3865687276814 /* Sources */,
+				9E03C628F622D2328110E439 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SwiftMathGallery;
+			packageProductDependencies = (
+				62A9F9204E315CF37F336C27 /* SwiftMathEngine */,
+				E4B8DC7A8F8B46ECF06E6E88 /* SwiftMathUI */,
+			);
+			productName = SwiftMathGallery;
+			productReference = 207FAB6A248E1587927F6FEE /* SwiftMathGallery.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BD3513CE605CC658CC470E2E /* SwiftMathGalleryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 955B351561D8398525EBB84A /* Build configuration list for PBXNativeTarget "SwiftMathGalleryTests" */;
+			buildPhases = (
+				92E96B4D42ABFA2B0AB722B4 /* Sources */,
+				14D9F4C64E0084F2B91FBAEB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1C164C81F06C14960F122BDB /* PBXTargetDependency */,
+			);
+			name = SwiftMathGalleryTests;
+			packageProductDependencies = (
+				E58411D971950EE2FA36DED6 /* SwiftMathEngine */,
+			);
+			productName = SwiftMathGalleryTests;
+			productReference = 78B2AC3678EBF4C4EB7505A9 /* SwiftMathGalleryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D8BF033D29CCF782F7F4CA63 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = F1A177CD6C382479A3844610 /* Build configuration list for PBXProject "SwiftMathGallery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E1D2B2F5F3797BF1F6C83A1E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6D42F4C399974A333A34B55C /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6C3C7A376B479E3D81B5FE3B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				80E94109E08688684ADFF95C /* SwiftMathGallery */,
+				BD3513CE605CC658CC470E2E /* SwiftMathGalleryTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		92E96B4D42ABFA2B0AB722B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B8D4FB8F077BA53A41E521A /* SwiftMathGalleryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B92600526DF3865687276814 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				614D259F85C7D2C38A4D70E2 /* SwiftMathGalleryApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1C164C81F06C14960F122BDB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 80E94109E08688684ADFF95C /* SwiftMathGallery */;
+			targetProxy = A31DAE15148E7AD41D0D9874 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		81C05B369815135757373511 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftmathengine.gallery;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E3A6D5165684A0A8060F8E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftmathengine.gallery;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BBEAA3B94D8928BA0EC43545 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C22181DEE4C18FCF6613BCFE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E02093B677A941E24E59FDD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftmathengine.gallery.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftMathGallery.app/SwiftMathGallery";
+			};
+			name = Debug;
+		};
+		EC4BE6CB168C15E9FB3ADCDE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swiftmathengine.gallery.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftMathGallery.app/SwiftMathGallery";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		545B80BAA3C4282D8EE1B3DF /* Build configuration list for PBXNativeTarget "SwiftMathGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E3A6D5165684A0A8060F8E2 /* Debug */,
+				81C05B369815135757373511 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		955B351561D8398525EBB84A /* Build configuration list for PBXNativeTarget "SwiftMathGalleryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E02093B677A941E24E59FDD2 /* Debug */,
+				EC4BE6CB168C15E9FB3ADCDE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F1A177CD6C382479A3844610 /* Build configuration list for PBXProject "SwiftMathGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBEAA3B94D8928BA0EC43545 /* Debug */,
+				C22181DEE4C18FCF6613BCFE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6D42F4C399974A333A34B55C /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		62A9F9204E315CF37F336C27 /* SwiftMathEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftMathEngine;
+		};
+		E4B8DC7A8F8B46ECF06E6E88 /* SwiftMathUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftMathUI;
+		};
+		E58411D971950EE2FA36DED6 /* SwiftMathEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftMathEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D8BF033D29CCF782F7F4CA63 /* Project object */;
+}

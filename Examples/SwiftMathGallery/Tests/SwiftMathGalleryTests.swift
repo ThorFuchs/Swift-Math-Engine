@@ -1,0 +1,49 @@
+import Foundation
+import XCTest
+import SwiftMathEngine
+
+final class SwiftMathGalleryTests: XCTestCase {
+    func testCallerMacroAndPhysicalExportsForBothProfiles() throws {
+        let engine = MathEngine()
+        var compile = MathCompileOptions()
+        compile.macroSet = MathMacroSet([.init(source: #"\def\half#1{\frac{#1}{2}}"#, documentID: "test.half")])
+        let source = #"\sqrt{\half{x}}"#
+        let expression = try engine.compile(source, options: compile)
+        let mathML = try engine.presentationMathML(expression)
+        XCTAssertTrue(mathML.markup.contains("<mfrac"))
+        XCTAssertTrue(mathML.markup.contains("<msqrt"))
+        XCTAssertTrue(mathML.markup.contains(source))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let outputs = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 2), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            XCTAssertTrue(String(decoding: outputs[0].data, as: UTF8.self).contains("<path"))
+            XCTAssertEqual(Array(outputs[1].data.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
+            XCTAssertTrue(outputs[2].data.starts(with: Array("%PDF".utf8)))
+            XCTAssertGreaterThan(outputs[0].width, 0)
+            XCTAssertGreaterThan(outputs[0].height, 0)
+            XCTAssertFalse(outputs[0].fonts.isEmpty)
+            XCTAssertEqual(outputs[0].fonts, outputs[1].fonts)
+            XCTAssertEqual(outputs[0].fonts, outputs[2].fonts)
+            XCTAssertEqual(outputs[0].baseline, outputs[1].baseline)
+        }
+        XCTAssertEqual(try engine.presentationMathML(expression).markup, mathML.markup)
+    }
+
+    func testGalleryExpressionsAndRecovery() throws {
+        let engine = MathEngine()
+        for source in [#"\frac{x^2+1}{y_1}"#, #"\sum_{i=1}^{n}\left(x_i+1\right)"#, #"\begin{matrix}a&b\\c&d\end{matrix}"#] {
+            var options = MathCompileOptions(); options.mode = .display
+            let expression = try engine.compile(source, options: options)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var layout = MathLayoutOptions(); layout.profile = profile
+                XCTAssertNoThrow(try engine.pdf(expression, options: layout), "\(source) / \(profile)")
+            }
+        }
+        XCTAssertThrowsError(try engine.compile("x^")) { error in
+            guard let error = error as? MathCompilationError else { return XCTFail("Expected typed compilation diagnostics") }
+            XCTAssertFalse(error.diagnostics.isEmpty)
+        }
+        XCTAssertNoThrow(try engine.compile("x+1"))
+    }
+}

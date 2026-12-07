@@ -1,0 +1,48 @@
+name: SwiftMathGallery
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  SwiftMathEngine:
+    path: ../..
+targets:
+  SwiftMathGallery:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: SwiftMathEngine
+        product: SwiftMathEngine
+      - package: SwiftMathEngine
+        product: SwiftMathUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftmathengine.gallery
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+  SwiftMathGalleryTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: SwiftMathGallery
+      - package: SwiftMathEngine
+        product: SwiftMathEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.swiftmathengine.gallery.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+schemes:
+  SwiftMathGallery:
+    build:
+      targets:
+        SwiftMathGallery: all
+        SwiftMathGalleryTests: [test]
+    test:
+      targets:
+        - SwiftMathGalleryTests

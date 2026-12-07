@@ -5,6 +5,15 @@ import RhoeMathFontData
 import RhoeMathKaTeXResources
 
 final class KaTeXFontDataTests: XCTestCase {
+    func testBundledFontInventoryAndExactFileLookup() throws {
+        XCTAssertTrue(FileManager.default.fileExists(atPath: KaTeXFontAssets.inventoryURL.path))
+        let inventory = try Data(contentsOf: KaTeXFontAssets.inventoryURL)
+        XCTAssertFalse(inventory.isEmpty)
+        XCTAssertNotNil(KaTeXFontAssets.fontURL(fileName: "KaTeX_Main-Regular.ttf"))
+        XCTAssertNil(KaTeXFontAssets.fontURL(fileName: "../KaTeX_Main-Regular.ttf"))
+        XCTAssertNil(KaTeXFontAssets.fontURL(fileName: "KaTeX_missing.ttf"))
+    }
+
     func testPinnedNumericInputsAndStyleParameters() throws {
         let digit = try XCTUnwrap(KaTeXMetrics.character(49, face: .main))
         XCTAssertEqual(digit.advance, 0.5)
