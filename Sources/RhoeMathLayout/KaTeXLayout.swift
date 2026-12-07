@@ -436,14 +436,22 @@ struct Worker {
                 if let presentation = node.presentationIntent, presentation.isBox {
                     guard ids.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
                     let body = try child(ids[0])
-                    let pad = 0.3 * em, border = presentation.borderColor == nil ? 0 : 0.04 * em
+                    let pad = 0.3 * em, border = presentation.usesForegroundBorder || presentation.borderColor != nil ? 0.04 * em : 0
                     let vertical = pad + border, width = body.width + 2 * pad
                     let bottom = -body.depth - vertical, height = body.height + body.depth + 2 * vertical
                     guard width > 0, height > 0 else { throw ContractError.invalid("Invalid color-box geometry") }
                     var result = Box(); result.width = width; result.height = body.height + vertical; result.depth = body.depth + vertical
-                    result.primitives.append(.paintedRule(0, bottom, width, height, node.id, presentation.color))
-                    if presentation.color.alpha > 0 { result.ink = .init(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
-                    if let stroke = presentation.borderColor, border > 0 {
+                    if !presentation.usesForegroundBorder {
+                        result.primitives.append(.paintedRule(0, bottom, width, height, node.id, presentation.color))
+                        if presentation.color.alpha > 0 { result.ink = .init(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                    }
+                    if presentation.usesForegroundBorder {
+                        result.primitives += [.rule(0, bottom, width, border, node.id),
+                            .rule(0, bottom + height - border, width, border, node.id),
+                            .rule(0, bottom + border, border, height - 2 * border, node.id),
+                            .rule(width - border, bottom + border, border, height - 2 * border, node.id)]
+                        result.ink = .init(minX: 0, minY: bottom, maxX: width, maxY: bottom + height)
+                    } else if let stroke = presentation.borderColor, border > 0 {
                         result.primitives += [.paintedRule(0, bottom, width, border, node.id, stroke),
                             .paintedRule(0, bottom + height - border, width, border, node.id, stroke),
                             .paintedRule(0, bottom + border, border, height - 2 * border, node.id, stroke),

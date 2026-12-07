@@ -7,7 +7,8 @@ public struct PresentationIntent: Codable, Hashable, Sendable {
     public let borderSpecification: String?
     public let borderColor: DisplayColor?
     public let borderArgumentTokenIDs: [UInt32]
-    public var isBox: Bool { command == "\\colorbox" || command == "\\fcolorbox" }
+    public var isBox: Bool { command == "\\colorbox" || command == "\\fcolorbox" || command == "\\fbox" }
+    public var usesForegroundBorder: Bool { command == "\\fbox" }
     public let color: DisplayColor
     public let commandTokenID: UInt32
     public let argumentTokenIDs: [UInt32]

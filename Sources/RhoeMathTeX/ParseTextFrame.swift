@@ -85,7 +85,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             let token: TextMacroParserCursor.Token
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
-                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, ["\\colorbox", "\\fcolorbox"].contains(expanded.spelling) {
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, ["\\colorbox", "\\fcolorbox", "\\fbox"].contains(expanded.spelling) {
                     guard let actual = try input.consume() else { throw ContractError.invalid("Missing text color box") }
                     awaitingChild = true
                     try m.descend(self, TeXMacroColorBoxFrame(command: actual, depth: depth + 1, outerStyle: effectiveStyle, textMode: true))

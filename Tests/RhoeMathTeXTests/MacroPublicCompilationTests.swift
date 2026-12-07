@@ -96,6 +96,23 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(inspected.draft))
     }
 
+    func testMacroFboxRetainsItsRealCommand() throws {
+        let source = #"\def\B#1{\fbox{#1}}\B{A}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key: .init(documentID: "fbox-trace", revision: 1), text: source, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: .inline)
+        guard case .compiled(let compilation) = try TeXCompiler(registry: registry).compileMacro(.init(compile: compile, selection: .sharedV15)) else {
+            return XCTFail("Expected macro-generated fbox")
+        }
+        let inspected = compilation.inspection
+        let box = try XCTUnwrap(inspected.draft.nodes.first { $0.presentationIntent?.usesForegroundBorder == true })
+        let command = try XCTUnwrap(box.presentationIntent?.commandTokenID)
+        XCTAssertTrue(inspected.trace.generated.contains { $0.id == command && $0.spelling == #"\fbox"# })
+        XCTAssertTrue(inspected.trace.events.contains { if case .structure(let node, let token, _) = $0 { return node == box.id && token == command }; return false })
+        let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
+        XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
+    }
+
     func testArrayStretchTraceRetainsDefinitionAndExpandedTokens() throws {
         let source = #"\def\S{1.5}\def\arraystretch{\S}\begin{matrix}a\\b\end{matrix}"#
         let registry = try RegistrySnapshot.w24EverydaySource()

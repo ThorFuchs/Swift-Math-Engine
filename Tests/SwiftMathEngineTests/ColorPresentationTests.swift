@@ -15,6 +15,17 @@ private final class GlyphPaintObserver: NSObject, XMLParserDelegate {
     func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) { _ = stack.popLast() }
 }
 
+private final class RulePaintObserver: NSObject, XMLParserDelegate {
+    private var stack: [String?] = []
+    private(set) var colors: [String?] = []
+    func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String]) {
+        let color = attributes["fill"] ?? stack.last ?? nil
+        stack.append(color)
+        if name == "rect" { colors.append(color) }
+    }
+    func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) { _ = stack.popLast() }
+}
+
 final class ColorPresentationTests: XCTestCase {
     func testMathForegroundScopesPreserveSpacingAndPaintBothProfiles() throws {
         let engine = MathEngine()
@@ -186,6 +197,41 @@ final class ColorPresentationTests: XCTestCase {
         let shadowed = try engine.compile(#"\textcolor{red}{x}"#, options: options)
         XCTAssertFalse(try engine.presentationMathML(shadowed).markup.contains("mathcolor="))
 
+    }
+
+    func testForegroundBoxUsesSharedTextAndPhysicalLayout() throws {
+        let engine = MathEngine()
+        var compile = MathCompileOptions()
+        compile.macroSet = MathMacroSet([.init(source: #"\def\B#1{\fbox{#1}}"#, documentID: "caller.fbox")])
+        let examples = [#"\fbox{A $x^2$}"#, #"\text{a \fbox{b $x$} z}"#,
+                        #"\textcolor{red}{\B{A $\frac{x}{2}$}}"#, #"\fbox{}"#]
+        for source in examples {
+            let expression = try engine.compile(source, options: compile)
+            let markup = try engine.presentationMathML(expression).markup
+            XCTAssertTrue(markup.contains("<menclose") && markup.contains("notation=\"box\""), source)
+            if source.contains(#"\B"#) { XCTAssertTrue(markup.contains("caller.fbox")) }
+            XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
+                XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+            }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                options.foreground = MathColor(red: 0, green: 0, blue: 1)
+                let output = try engine.withLayout(expression, options: options, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                XCTAssertEqual(output.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let svg = String(decoding: output[0].data, as: UTF8.self)
+                XCTAssertTrue(svg.contains("<rect"), source)
+                let observer = RulePaintObserver(), parser = XMLParser(data: Data(svg.utf8))
+                parser.delegate = observer
+                XCTAssertTrue(parser.parse(), source)
+                XCTAssertGreaterThanOrEqual(observer.colors.count, 4, source)
+                let expected = source.contains(#"\B"#) ? "rgb(100.0%,0%,0%)" : "rgb(0%,0%,100.0%)"
+                XCTAssertTrue(observer.colors.allSatisfy { $0 == expected }, source)
+            }
+        }
+        let shadowed = try engine.compile(#"\def\fbox#1{#1}\fbox{x}"#)
+        XCTAssertFalse(try engine.presentationMathML(shadowed).markup.contains("<menclose"))
+        XCTAssertThrowsError(try engine.compile(#"\fbox{"#))
+        XCTAssertNoThrow(try engine.compile(#"\fbox{ok}"#))
     }
 
     func testColorBoxMathMLAndPhysicalOutput() throws {

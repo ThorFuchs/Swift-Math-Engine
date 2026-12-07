@@ -739,14 +739,22 @@ private struct OpenTypeWorker {
             if let presentation = node.presentationIntent, presentation.isBox {
                 guard children.count == 1 else { throw ContractError.invalid("Invalid color-box body") }
                 let body = children[0], em = size.value, pad = 0.3 * em
-                let border = presentation.borderColor == nil ? 0 : 0.04 * em
+                let border = presentation.usesForegroundBorder || presentation.borderColor != nil ? 0.04 * em : 0
                 let vertical = pad + border, width = body.width + 2 * pad
                 let bottom = body.bottom - vertical, height = body.top - body.bottom + 2 * vertical
                 guard width > 0, height > 0 else { throw ContractError.invalid("Invalid color-box geometry") }
                 var box = OpenTypeBox(); box.width = width; box.logicalTop = body.top + vertical; box.logicalBottom = bottom
-                box.addPaintedRect(.init(x: 0, y: bottom, width: width, height: height, node: node.id, color: presentation.color))
-                if presentation.color.alpha > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
-                if let stroke = presentation.borderColor, border > 0 {
+                if !presentation.usesForegroundBorder {
+                    box.addPaintedRect(.init(x: 0, y: bottom, width: width, height: height, node: node.id, color: presentation.color))
+                    if presentation.color.alpha > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: bottom + height) }
+                }
+                if presentation.usesForegroundBorder {
+                    box.addRule(.init(x: 0, y: bottom, width: width, height: border, node: node.id))
+                    box.addRule(.init(x: 0, y: bottom + height - border, width: width, height: border, node: node.id))
+                    box.addRule(.init(x: 0, y: bottom + border, width: border, height: height - 2 * border, node: node.id))
+                    box.addRule(.init(x: width - border, y: bottom + border, width: border, height: height - 2 * border, node: node.id))
+                    box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: bottom + height)
+                } else if let stroke = presentation.borderColor, border > 0 {
                     box.addPaintedRect(.init(x: 0, y: bottom, width: width, height: border, node: node.id, color: stroke))
                     box.addPaintedRect(.init(x: 0, y: bottom + height - border, width: width, height: border, node: node.id, color: stroke))
                     box.addPaintedRect(.init(x: 0, y: bottom + border, width: border, height: height - 2 * border, node: node.id, color: stroke))

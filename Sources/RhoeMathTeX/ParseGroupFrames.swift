@@ -24,7 +24,7 @@ final class TeXGroupFrame: TeXParseFrame {
         try p.checkDepth(depth)
         if let input = p.activeMacroCursor {
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-               let next = try input.peek(), ["\\colorbox", "\\fcolorbox"].contains(next.spelling) {
+               let next = try input.peek(), ["\\colorbox", "\\fcolorbox", "\\fbox"].contains(next.spelling) {
                 guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Color box requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }

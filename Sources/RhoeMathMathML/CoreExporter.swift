@@ -843,9 +843,13 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                     case .row(let children):
                         if let box = node.presentationIntent, box.isBox {
                             guard target == .presentationW23, children.count == 1 else { throw CoreFailure.unsupported("Color box is outside this MathML policy") }
-                            tag = "mpadded"
-                            attributes += " mathbackground=\"" + box.color.cssHex + "\" width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
-                            if let border = box.borderColor { attributes += " style=\"border: 0.04em solid " + border.cssHex + "\"" }
+                            if box.usesForegroundBorder {
+                                tag = "menclose"; attributes += " notation=\"box\""
+                            } else {
+                                tag = "mpadded"
+                                attributes += " mathbackground=\"" + box.color.cssHex + "\" width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
+                                if let border = box.borderColor { attributes += " style=\"border: 0.04em solid " + border.cssHex + "\"" }
+                            }
                             content = [.node(children[0], style)]
                             break
                         }
