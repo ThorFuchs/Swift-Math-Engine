@@ -37,15 +37,16 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
 
     private init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                  profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?, digitFonts: KaTeXFontProvider? = nil) throws {
-        guard Set(textData.keys) == Set(OpenTypeTextFace.allCases), nominalSize.value > 0 else {
-            throw ContractError.invalid("Combined owner requires four exact text faces and a positive size")
+        let extended = profile == .openTypeMacroSharedV15 && Set(textData.keys) == Set(OpenTypeTextFace.sharedFaces)
+        guard (Set(textData.keys) == Set(OpenTypeTextFace.stixFaces) || extended), nominalSize.value > 0 else {
+            throw ContractError.invalid("Combined owner requires an exact admitted text-face set and a positive size")
         }
         let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? OpenTypeW26DotlessContract.resources : .stixW24()
         let mathOwner = try OpenTypeFontProvider(data: mathData, identity: identity, profile: profile,
                                                 physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
         do {
             var selected: [OpenTypeTextFace: OpenTypeStyledTextShaper] = [:]
-            for face in OpenTypeTextFace.allCases {
+            for face in (extended ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces) {
                 selected[face] = try OpenTypeStyledTextShaper(data: textData[face]!, face: face, pointSize: nominalSize.value)
             }
             let originalResolution: ResourceResolution = (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity)
@@ -55,8 +56,10 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                     throw ContractError.invalid("Styled-digit provider identity mismatch")
                 }
             }
-            closure = try FontClosure(resolution: digitFonts == nil ? originalResolution : .openTypeSharedMathTextStyledDigits(identity),
-                fonts: [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + digits, stage: .observed)
+            let resolution: ResourceResolution = extended ? .openTypeSharedTextFamilies(identity, styledDigits: digitFonts != nil) : (digitFonts == nil ? originalResolution : .openTypeSharedMathTextStyledDigits(identity))
+            let faces = try (extended ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces).map { try $0.resource() }
+            let resources = Array(Set([identity.font] + faces + digits))
+            closure = try FontClosure(resolution: resolution, fonts: resources, stage: .observed)
             math = mathOwner; shapers = selected; size = nominalSize; thread = pthread_self(); self.digitFonts = digitFonts
         } catch { try? mathOwner.close(); throw error }
     }

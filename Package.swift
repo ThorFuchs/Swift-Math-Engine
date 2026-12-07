@@ -116,7 +116,7 @@ let package = Package(
         .target(name: "SwiftMathStructural", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
         .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel", "SwiftMathDigest"]),
         .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
-        .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
+        .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel", "SwiftMathDigest", "RhoeMathKaTeXResources"], resources: [.process("Resources")]),
         .target(name: "RhoeMathLayout", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNotation"]),
         .target(name: "RhoeMathFixtureKit", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "RhoeMathContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathFixtureKit", "SwiftMathDigest"]),

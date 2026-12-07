@@ -17,16 +17,16 @@ package final class FreeTypeOpenTypeTextOwner {
         let math = try FreeTypeOpenTypeOwner(profile: profile)
         do {
             var faces: [OpenTypeTextFace: HarfBuzzTextFace] = [:]
-            for face in OpenTypeTextFace.allCases {
-                faces[face] = try HarfBuzzTextFace(bytes: OpenTypeMathResources.stixTextData(face), face: face, size: size)
+            for face in OpenTypeTextFace.sharedFaces {
+                faces[face] = try HarfBuzzTextFace(bytes: OpenTypeMathResources.textData(face), face: face, size: size)
             }
             let digitFonts = try needsDigits ? FreeTypeKaTeXOwner(registry: registry) : nil
             let digits = try needsDigits ? StyledDigitContract.resources() : []
             if let digitFonts, !digits.allSatisfy({ digitFonts.closure.fonts.contains($0) }) {
                 try? digitFonts.close(); throw ContractError.invalid("Styled-digit provider identity mismatch")
             }
-            let closure = try FontClosure(resolution: needsDigits ? .openTypeSharedMathTextStyledDigits(math.metrics.identity) : .openTypeSharedMathText(math.metrics.identity),
-                                          fonts: [math.metrics.identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + digits, stage: .observed)
+            let fonts = try Array(Set([math.metrics.identity.font] + OpenTypeTextFace.sharedFaces.map { try $0.resource() } + digits))
+            let closure = try FontClosure(resolution: .openTypeSharedTextFamilies(math.metrics.identity, styledDigits: needsDigits), fonts: fonts, stage: .observed)
             self.math = math; self.faces = faces; self.closure = closure; self.digitFonts = digitFonts
         } catch { try? math.close(); throw error }
     }

@@ -220,4 +220,21 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testSansAndMonospaceTextOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let expression = try engine.compile(#"\frac{\textsf{abc}}{\texttt{code}}"#)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options: options.layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+                let svg = String(decoding: outputs[0].data, as: UTF8.self)
+                XCTAssertTrue(svg.contains("katex-0.19.0/SansSerif-Regular"))
+                XCTAssertTrue(svg.contains("katex-0.19.0/Typewriter-Regular"))
+                let renderer = ImageRenderer(content: MathView(expression: expression, options: options))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
 }

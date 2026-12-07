@@ -117,6 +117,8 @@ public enum ResourceResolution: Codable, Hashable, Sendable {
     case openTypeSharedMathText(OpenTypeMathResourceIdentity)
     /// W26 math and STIX text with the three exact selected KaTeX digit faces.
     case openTypeSharedMathTextStyledDigits(OpenTypeMathResourceIdentity)
+    /// V15 shared text with explicit pinned KaTeX sans/typewriter faces.
+    case openTypeSharedTextFamilies(OpenTypeMathResourceIdentity, styledDigits: Bool)
     case typographyAdapter(TypographySelection)
     /// Production compatibility resources, separate from the semantic typography alias catalogue.
     case katexCompatibility(commit: String, inventorySHA256: SHA256Digest)
@@ -137,23 +139,27 @@ public struct FontClosure: Codable, Hashable, Sendable {
                 throw ContractError.invalid("Mixed or substituted OpenType font closure")
             }
         case .openTypeMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
+            let expected = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() }
             guard identity == (try OpenTypeMathResourceIdentity.stixW24()),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected STIX math/text closure")
             }
         case .openTypeSharedMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
+            let expected = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() }
             guard identity == (try OpenTypeW26DotlessContract.resources),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
             }
         case .openTypeSharedMathTextStyledDigits(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + StyledDigitContract.resources()
+            let expected = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() } + StyledDigitContract.resources()
             guard identity == (try OpenTypeW26DotlessContract.resources),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared math/text/styled-digit closure")
             }
+        case .openTypeSharedTextFamilies(let identity, let styledDigits):
+            let expected = try [identity.font] + OpenTypeTextFace.sharedFaces.map { try $0.resource() } + (styledDigits ? StyledDigitContract.resources() : [])
+            guard identity == (try OpenTypeW26DotlessContract.resources), Set(fonts) == Set(expected),
+                  fonts.count == Set(expected).count else { throw ContractError.invalid("Unselected shared text-family closure") }
         case .typographyAdapter: break
         case .katexCompatibility(let commit, _):
             guard commit == EngineContract.katexCommit else {

@@ -39,7 +39,7 @@ final class AlphabetDigitProjectionTests: XCTestCase {
         let changed = try JSONDecoder().decode(FontAtomRecipe.self, from: JSONSerialization.data(withJSONObject: object))
         XCTAssertFalse(StyledDigitContract.admits(changed))
         let identity = try OpenTypeW26DotlessContract.resources
-        let fonts = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() } + StyledDigitContract.resources()
+        let fonts = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() } + StyledDigitContract.resources()
         XCTAssertNoThrow(try FontClosure(resolution: .openTypeSharedMathTextStyledDigits(identity), fonts: fonts, stage: .observed))
         XCTAssertThrowsError(try FontClosure(resolution: .openTypeSharedMathTextStyledDigits(identity), fonts: Array(fonts.dropLast()), stage: .observed))
     }

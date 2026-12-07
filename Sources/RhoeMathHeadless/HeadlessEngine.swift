@@ -359,7 +359,7 @@ public struct HeadlessEngine: Sendable {
         let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
         let math = try openTypeMathData(structural: true)
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
+        for face in (compilation.request.selection == .sharedV15 ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces) { faces[face] = try openTypeTextData(face) }
         let owner = try stage(.resources) {
             let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
             let digitFonts = try needsDigits ? kaTeXOwner(registry) : nil
@@ -406,7 +406,7 @@ public struct HeadlessEngine: Sendable {
         }
         let math = try openTypeMathData()
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
+        for face in OpenTypeTextFace.stixFaces { faces[face] = try openTypeTextData(face) }
         let owner = try stage(.resources) { try OpenTypeMathTextOwner(mathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize)) }
         return try withHeadlessResource({
         let result = try stage(.layout) {
@@ -453,11 +453,14 @@ public struct HeadlessEngine: Sendable {
     private func openTypeTextData(_ face: OpenTypeTextFace) throws -> Data {
         try stage(.resources) {
             switch openTypeResources {
-            case .packaged: return try OpenTypeMathResources.stixTextData(face)
+            case .packaged: return try OpenTypeMathResources.textData(face)
             case .supplied(let supplied):
+                // Additional text families remain the explicitly pinned package faces.
+                if !OpenTypeTextFace.stixFaces.contains(face) { return try OpenTypeMathResources.textData(face) }
                 let role: HeadlessTextFace
                 switch face { case .regular: role = .regular; case .italic: role = .italic
-                case .bold: role = .bold; case .boldItalic: role = .boldItalic }
+                case .bold: role = .bold; case .boldItalic: role = .boldItalic
+                default: throw HeadlessFailure(.resources, "Unselected supplied text face") }
                 guard let data = supplied.textFaces[role] else { throw HeadlessFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
                 return data
             }

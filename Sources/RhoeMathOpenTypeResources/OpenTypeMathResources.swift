@@ -1,6 +1,7 @@
 import Foundation
 import SwiftMathDigest
 import RhoeMathModel
+import RhoeMathKaTeXResources
 
 /// E-installed original production bytes and notices. No resolver/fallback or
 /// native font handles; C performs actual SFNT/MATH/Apple preparation admission.
@@ -87,7 +88,18 @@ public enum OpenTypeMathResources {
     /// Explicit, independently hashed STIX text-face input. This does not
     /// change the existing math-only resource closure or its default.
     public static func stixTextData(_ face: OpenTypeTextFace) throws -> Data {
+        guard OpenTypeTextFace.stixFaces.contains(face) else { throw ContractError.invalid("Not a STIX text face") }
+        return try textData(face)
+    }
+    /// Resolve one exact bundled STIX or KaTeX shared-text face.
+    public static func textData(_ face: OpenTypeTextFace) throws -> Data {
         let resource = try face.resource()
+        if face.fileName.hasSuffix(".ttf") {
+            guard let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else { throw ContractError.invalid("Missing pinned text face") }
+            let data = try Data(contentsOf: url)
+            guard Digest.hex(Digest.sha256(data)) == resource.binarySHA256.hex else { throw ContractError.invalid("Changed pinned text face") }
+            return data
+        }
         let name = String(face.fileName.dropLast(4))
         return try bytes(name, extension: "otf", sha256: resource.binarySHA256.hex)
     }

@@ -5,8 +5,8 @@ import Darwin
 import RhoeMathModel
 import RhoeMathNativeContracts
 
-/// A finite Core Text shaping experiment using exactly one verified STIX text
-/// face. Its records are observations, not a native-layout admission.
+/// Shapes using exactly one verified pinned text face. Its records are
+/// observations, not a native-layout admission.
 public final class OpenTypeStyledTextShaper {
     public struct Glyph: Sendable {
         public let id: GlyphID
@@ -31,12 +31,12 @@ public final class OpenTypeStyledTextShaper {
         let hash = Digest.hex(Digest.sha256(data))
         guard hash == expected.binarySHA256.hex, pointSize.isFinite, pointSize > 0, pointSize <= 4096,
               let provider = CGDataProvider(data: data as CFData),
-              let graphics = CGFont(provider) else { throw ContractError.invalid("Unverified STIX text face") }
+              let graphics = CGFont(provider) else { throw ContractError.invalid("Unverified text face") }
         let actual = CTFontCreateWithGraphicsFont(graphics, pointSize, nil, nil)
         guard CTFontCopyPostScriptName(actual) as String == expected.postScriptName,
               UInt32(CTFontGetGlyphCount(actual)) == expected.glyphCount,
               UInt16(CTFontGetUnitsPerEm(actual)) == expected.unitsPerEm else {
-            throw ContractError.invalid("STIX text physical identity mismatch")
+            throw ContractError.invalid("Text face physical identity mismatch")
         }
         self.owner = pthread_self(); self.font = actual; self.resource = expected
     }
@@ -97,7 +97,7 @@ public final class OpenTypeStyledTextShaper {
 
     private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV8: Bool = false, sharedV9: Bool = false, sharedV10: Bool = false, sharedV11: Bool = false, sharedV12: Bool = false, sharedV15: Bool = false) throws -> Run {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else {
-            throw ContractError.invalid("Closed or cross-thread STIX shaper")
+            throw ContractError.invalid("Closed or cross-thread text shaper")
         }
         let units = Array(text.utf16)
         let allowed = accent ? units.count == 2 && ((0x41...0x7a).contains(units[0]) || (allowNBSP && [0x0131,0x0237].contains(units[0]))) && (0x0300...0x036f).contains(units[1])
@@ -184,7 +184,7 @@ public final class OpenTypeStyledTextShaper {
     }
 
     public func close() throws {
-        guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else { throw ContractError.invalid("Invalid STIX shaper close") }
+        guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else { throw ContractError.invalid("Invalid text shaper close") }
         closed = true
     }
 }

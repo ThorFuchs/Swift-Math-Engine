@@ -5,7 +5,7 @@ import RhoeMathAppleFonts
 import RhoeMathOpenTypeResources
 
 @Test func explicitSTIXStyledFacesShapeAndRejectChangedBytes() throws {
-    for face in OpenTypeTextFace.allCases {
+    for face in OpenTypeTextFace.stixFaces {
         let bytes = try OpenTypeMathResources.stixTextData(face)
         let owner = try OpenTypeStyledTextShaper(data: bytes, face: face, pointSize: 20)
         let shaped = try owner.shape("office AV")
@@ -31,4 +31,16 @@ import RhoeMathOpenTypeResources
     #expect(j.text.unicodeScalars.first?.value == 0x0237)
     #expect(!i.glyphs.isEmpty && !j.glyphs.isEmpty)
     #expect(throws: (any Error).self) { try owner.shapeAccent(base: 105, command: .acute) }
+}
+
+@Test func pinnedSansAndTypewriterFacesUseExactGlyphs() throws {
+    for (face, glyph) in [(OpenTypeTextFace.sansRegular, UInt16(64)), (.sansBold, 64), (.sansItalic, 64), (.monospaceRegular, 68)] {
+        let owner = try OpenTypeStyledTextShaper(data: OpenTypeMathResources.textData(face), face: face, pointSize: 20)
+        defer { try? owner.close() }
+        let run = try owner.shape("abc")
+        #expect(run.face == (try face.resource()))
+        #expect(run.glyphs.first?.id.rawValue == glyph)
+        #expect(run.xHeight > 0)
+        #expect(throws: (any Error).self) { try owner.shapeSharedV15Text("ü") }
+    }
 }

@@ -822,8 +822,12 @@ private struct OpenTypeWorker {
             box.width += try p(glyph.advance)
             if atom.scalars.count == 1 { box.anchor = .init(glyph:glyph.glyph,size:size.value) }
         }
-        if case .openTypeSharedMathTextStyledDigits = request.resources.resolution,
-           let recipe = nodes[id]?.fontRecipe, recipe.physicalFace == .mainItalic,
+        let hasStyledDigitFonts: Bool
+        switch request.resources.resolution {
+        case .openTypeSharedMathTextStyledDigits, .openTypeSharedTextFamilies(_, styledDigits: true): hasStyledDigitFonts = true
+        default: hasStyledDigitFonts = false
+        }
+        if hasStyledDigitFonts, let recipe = nodes[id]?.fontRecipe, recipe.physicalFace == .mainItalic,
            recipe.correction == .textFamilyAdjacency, atom.atomClass == .ordinary {
             box.digitFollowingFamily = recipe.physicalFace
         }
@@ -2004,6 +2008,11 @@ public struct OpenTypeSharedTextLayout {
         case .openTypeSharedMathTextStyledDigits(let identity) where identity == metrics.identity && !digitNodes.isEmpty:
             let provided = Set(prepared.runs.filter { digitNodes.contains($0.owner) }.map(\.owner))
             guard provided == digitNodes else { throw ContractError.invalid("Styled digit preparation is incomplete") }
+        case .openTypeSharedTextFamilies(let identity, let styledDigits) where identity == metrics.identity && styledDigits == !digitNodes.isEmpty:
+            if styledDigits {
+                let provided = Set(prepared.runs.filter { digitNodes.contains($0.owner) }.map(\.owner))
+                guard provided == digitNodes else { throw ContractError.invalid("Styled digit preparation is incomplete") }
+            }
         default: throw ContractError.invalid("Shared text resource selection mismatch")
         }
         let checked = try SharedOpenTypeTextProjector().project(prepared.compilation)

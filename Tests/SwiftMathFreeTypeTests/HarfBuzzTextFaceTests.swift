@@ -5,7 +5,7 @@ import RhoeMathOpenTypeResources
 
 final class HarfBuzzTextFaceTests: XCTestCase {
     func testPinnedFacesShapeAndPreserveClusters() throws {
-        for face in OpenTypeTextFace.allCases {
+        for face in OpenTypeTextFace.stixFaces {
             let data = try OpenTypeMathResources.stixTextData(face)
             let owner = try HarfBuzzTextFace(bytes: data, face: face, size: DrawingPoints(20))
             defer { try? owner.close() }
@@ -24,6 +24,19 @@ final class HarfBuzzTextFaceTests: XCTestCase {
             XCTAssertThrowsError(try owner.shape(String(UnicodeScalar(0x10ffff)!))) { error in
                 XCTAssertTrue(error is SharedTextShapingFailure)
             }
+        }
+    }
+
+    func testPinnedSansAndTypewriterFacesShapeWithoutFallback() throws {
+        for (face, glyph) in [(OpenTypeTextFace.sansRegular, UInt16(64)), (.sansBold, 64), (.sansItalic, 64), (.monospaceRegular, 68)] {
+            let data = try OpenTypeMathResources.textData(face)
+            let owner = try HarfBuzzTextFace(bytes: data, face: face, size: DrawingPoints(20))
+            defer { try? owner.close() }
+            let run = try owner.shape("abc")
+            XCTAssertEqual(run.face, try face.resource())
+            XCTAssertEqual(run.glyphs.first?.id.rawValue, glyph)
+            XCTAssertGreaterThan(run.xHeight, 0)
+            XCTAssertThrowsError(try owner.shape("ü")) { XCTAssertTrue($0 is SharedTextShapingFailure) }
         }
     }
 

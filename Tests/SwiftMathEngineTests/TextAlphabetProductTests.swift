@@ -134,10 +134,12 @@ final class TextAlphabetProductTests: XCTestCase {
         #if os(macOS) || os(Linux)
         for (inherited, explicit) in cases {
             let first = try engine.compile(inherited), second = try engine.compile(explicit)
-            var options = MathLayoutOptions(); options.profile = .kaTeXCompatible
-            let a = try engine.withLayout(first, options: options, outputs: [.svg]) { $0[0] }
-            let b = try engine.withLayout(second, options: options, outputs: [.svg]) { $0[0] }
-            XCTAssertEqual(a.width, b.width, accuracy: 0.00001, inherited)
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let a = try engine.withLayout(first, options: options, outputs: [.svg]) { $0[0] }
+                let b = try engine.withLayout(second, options: options, outputs: [.svg]) { $0[0] }
+                XCTAssertEqual(a.width, b.width, accuracy: 0.00001, inherited)
+            }
         }
         #endif
     }
