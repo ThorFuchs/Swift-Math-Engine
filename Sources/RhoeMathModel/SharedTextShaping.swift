@@ -52,7 +52,8 @@ package enum SharedTextRunPreparer {
                           nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle {
                         group.append((next.id, nextContent.spans, nextContent.logicalText)); offset += 1
                     }
-                    guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 }),
+                    guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 ||
+                          (projection.compilation.request.selection == .sharedV15 && SharedTextUnicodeV15.precomposedScalar($0.2) != nil) }),
                           group.allSatisfy({ covered.insert($0.0).inserted }), let style = atoms[first]?.textStyle,
                           let face = OpenTypeTextFace.sharedFace(for: style) else { throw ContractError.invalid("Invalid or unselected shared text run") }
                     let shaped = try shape(face, group.map(\.2).joined())
@@ -60,16 +61,21 @@ package enum SharedTextRunPreparer {
                           shaped.ascent.isFinite, shaped.descent.isFinite, shaped.ascent >= 0, shaped.descent >= 0 else {
                         throw ContractError.invalid("Shaper returned invalid face or metrics")
                     }
+                    var offsets = [0]
+                    for entry in group { offsets.append(offsets[offsets.count - 1] + entry.2.utf16.count) }
+                    guard let total = offsets.last, total <= 1024 else { throw ContractError.limitExceeded("shared text UTF-16 budget") }
                     let starts = Array(Set(shaped.glyphs.map(\.utf16Index))).sorted()
                     guard starts.first == 0 else { throw ContractError.invalid("Missing shared initial text cluster") }
                     let glyphs = try shaped.glyphs.map { item -> PreparedOpenTypeStyledText.Glyph in
                         guard let i = starts.firstIndex(of: item.utf16Index) else { throw ContractError.invalid("Missing shared text cluster") }
-                        let end = i + 1 < starts.count ? starts[i + 1] : group.count
-                        guard item.utf16Index >= 0, item.utf16Index < end, end <= group.count,
+                        let end = i + 1 < starts.count ? starts[i + 1] : total
+                        guard item.utf16Index >= 0, item.utf16Index < end, end <= total,
                               [item.x, item.y, item.advance, item.inkX, item.inkY, item.inkWidth, item.inkHeight].allSatisfy(\.isFinite) else {
                             throw ContractError.invalid("Invalid shared cluster bounds or geometry")
                         }
-                        let cluster = group[item.utf16Index..<end]
+                        let indexes = group.indices.filter { offsets[$0] < end && offsets[$0 + 1] > item.utf16Index }
+                        guard !indexes.isEmpty else { throw ContractError.invalid("Cluster has no source contributor") }
+                        let cluster = indexes.map { group[$0] }
                         var retained = 0
                         for entry in cluster {
                             guard retained <= request.notation.budgets.drawOperations,

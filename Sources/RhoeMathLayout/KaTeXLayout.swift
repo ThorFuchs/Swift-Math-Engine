@@ -1012,12 +1012,16 @@ struct Worker {
                         }
                         box = Box(); box.width = selected.advanceEm * em; box.atom = .ordinary
                     case .ordinary:
-                        guard text.unicodeScalars.count == 1, let scalar = text.unicodeScalars.first else {
-                            throw unsupported(node, "Text token needs one selected Unicode scalar")
+                        let value: UInt32?
+                        if text.unicodeScalars.count == 1 { value = text.unicodeScalars.first?.value }
+                        else if request.profile == .rhoeTeXMacroSharedV15 { value = SharedTextUnicodeV15.precomposedScalar(text) }
+                        else { value = nil }
+                        guard let value, let scalar = UnicodeScalar(value) else {
+                            throw unsupported(node, "Text token needs one selected Unicode scalar or admitted composition")
                         }
                         if (request.profile == .rhoeTeXMacroSharedV8 || (request.profile == .rhoeTeXMacroSharedV9 || (request.profile == .rhoeTeXMacroSharedV10 || (request.profile == .rhoeTeXMacroSharedV11 || (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15))))))),
                            let decomposed = (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)))
-                               ? SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) })
+                               ? (request.profile == .rhoeTeXMacroSharedV15 ? SharedTextUnicodeV15.kaTeXRecipe(for: scalar.value) : SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value)).map({ (base: $0.base, accent: $0.accent) })
                                : request.profile == .rhoeTeXMacroSharedV11
                                ? SharedTextUnicodeV11.kaTeXRecipe(for: scalar.value)
                                : request.profile == .rhoeTeXMacroSharedV10
@@ -1065,6 +1069,7 @@ struct Worker {
                             box = result; break
                         }
                         guard (33...126).contains(scalar.value) || (unicodeText && scalar.value == 0x00a3)
+                                || (request.profile == .rhoeTeXMacroSharedV15 && SharedTextUnicodeV15.symbolScalars.contains(scalar.value))
                                 || ((request.profile == .rhoeTeXMacroSharedV11 || (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)))) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }

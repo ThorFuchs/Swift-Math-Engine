@@ -187,7 +187,11 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true)
     }
 
-    private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV8Accents: Bool = false, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false) throws -> PreparedStyledTextSpaces {
+    public func prepareSharedV15TextSpaces() throws -> PreparedStyledTextSpaces {
+        try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true, sharedV15Symbols: true)
+    }
+
+    private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV8Accents: Bool = false, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false, sharedV15Symbols: Bool = false) throws -> PreparedStyledTextSpaces {
         guard context == .w24EverydaySource else {
             throw ContractError.invalid("Styled text needs the exact W24 font owner")
         }
@@ -203,6 +207,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                     + (sharedV9Accents ? SharedTextUnicodeV9.accentScalars.sorted() : sharedV8Accents ? SharedTextUnicodeV8.accentScalars.sorted() : [])
                     + (sharedV11Dotless ? SharedTextUnicodeV11.dotlessScalars.sorted() : [])
                     + (sharedV12Accents ? SharedTextUnicodeV12.addedAccentScalars.sorted() : [])
+                    + (sharedV15Symbols ? SharedTextUnicodeV15.symbolScalars.union(SharedTextUnicodeV15.additionalAccentScalars).subtracting([0x00a3, 0x0131, 0x0237]).sorted() : [])
                 for scalar in scalars {
                     // KaTeX's pinned text-mode lookup uses Main-Italic M when
                     // these two Latin glyphs have no direct metrics. The
@@ -221,7 +226,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                           !ink.isNull, !ink.isInfinite else { continue }
                     records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: glyph),
                         advanceEm: observed, inkX: Double(ink.minX / 1000), inkY: Double(ink.minY / 1000),
-                        inkWidth: Double(ink.width / 1000), inkHeight: Double(ink.height / 1000), sharedV8Accent: sharedV8Accents, sharedV9Accent: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents, compatibilityMetricScalar: metricScalar)
+                        inkWidth: Double(ink.width / 1000), inkHeight: Double(ink.height / 1000), sharedV8Accent: sharedV8Accents, sharedV9Accent: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents, sharedV15Symbols: sharedV15Symbols, compatibilityMetricScalar: metricScalar)
                 }
             }
             allGlyphs[face.fontID] = records

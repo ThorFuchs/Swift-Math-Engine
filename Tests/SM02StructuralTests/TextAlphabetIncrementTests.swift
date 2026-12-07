@@ -54,6 +54,36 @@ final class TextAlphabetIncrementTests: XCTestCase {
         }
     }
 
+    func testCombiningTextLeafRetainsOriginalUTF8Span() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let source = "\\text{a\u{301}}"
+        let input = try request(source, registry: registry)
+        guard case .compiled(let compilation) = try engine.compileMacro(input) else { return XCTFail("Expected decomposed text") }
+        let node = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.textIntent?.leafContent?.logicalText.utf8.elementsEqual("a\u{301}".utf8) == true })
+        let span = try XCTUnwrap(node.origin.spans.first)
+        XCTAssertEqual(Array(try input.compile.sources.primary.slice(span).utf8), Array("a\u{301}".utf8))
+        XCTAssertEqual(span.end - span.start, 3)
+    }
+
+    func testTextAccentRetainsConsumedCommandAndMacroContributors() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let primary = SourceDocument(key: .init(documentID: "accent-expression", revision: 1), text: #"\text{\'{\E}}"#, profile: W24Contract.sourceProfile)
+        let definition = SourceDocument(key: .init(documentID: "accent-definition", revision: 2), text: #"\def\E{e}"#, profile: W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources: .init(primary: primary, definitions: [definition]), registry: registry.identity, mode: .inline, budgets: .init())
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let compilation) = try engine.compileMacro(.init(compile: compile, selection: .sharedV15)) else { return XCTFail("Expected macro accent") }
+        let node = try XCTUnwrap(compilation.inspection.draft.nodes.first { $0.origin.recipeID == "macro-text-accent" })
+        guard case .macroAccentLeaf(let command, _, _, let spans, let logical) = node.textIntent else { return XCTFail("Missing accent identity") }
+        XCTAssertEqual(command, .acute)
+        XCTAssertEqual(Array(logical.utf8), Array("e\u{301}".utf8))
+        XCTAssertTrue(spans.contains { $0.source == primary.key })
+        XCTAssertTrue(spans.contains { $0.source == definition.key })
+        XCTAssertTrue(compilation.inspection.trace.events.contains { if case .textLeaf(let id, _, _) = $0 { id == node.id } else { false } })
+        guard case .exported(let output) = try engine.exportMacro(compilation) else { return XCTFail("Expected MathML") }
+        XCTAssertTrue(output.markup.contains(primary.text.replacingOccurrences(of: "'", with: "&apos;")))
+    }
+
     func testNestedMathInTextRetainsTransitionsAndComposition() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)

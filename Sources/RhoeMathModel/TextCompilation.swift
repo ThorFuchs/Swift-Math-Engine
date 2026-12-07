@@ -167,9 +167,21 @@ public enum TextCompilationContract {
                     }
                     for span in contributors { try validateContributor(span) }
                     guard (kind == .space && logical == "\u{00a0}") ||
-                          (kind == .ordinary && logical.unicodeScalars.count == 1) else {
+                          (kind == .ordinary && (logical.unicodeScalars.count == 1 ||
+                           (expectedProducer == MacroCompilationContract.sharedV15CompilerProducer && SharedTextUnicodeV15.precomposedScalar(logical) != nil))) else {
                         throw ContractError.invalid("Generated text leaf is outside the selected text slice")
                     }
+                case .macroAccentLeaf(let command, _, _, let contributors, let logical):
+                    guard sharedMacro, expectedProducer == MacroCompilationContract.sharedV15CompilerProducer,
+                          inherited != nil, command.combiningScalar != nil,
+                          case .atom(let text, .text, .ordinary, .normal) = node.kind,
+                          text.utf8.elementsEqual(logical.utf8), !contributors.isEmpty,
+                          contributors.count <= budgets.tokens, node.origin.spans == contributors,
+                          SharedTextUnicodeV15.precomposedScalar(logical) != nil,
+                          logical.unicodeScalars.last?.value == command.combiningScalar else {
+                        throw ContractError.invalid("Macro text accent lacks its selected contributors")
+                    }
+                    for span in contributors { try validateContributor(span) }
                 case .accent(let command, let commandSpan, let argumentSpan):
                     guard (source.profile == .katex0191TextV3 || source.profile == .katex0191TextV4), inherited != nil,
                           case .group(let baseID) = node.kind, let base = nodes[baseID],

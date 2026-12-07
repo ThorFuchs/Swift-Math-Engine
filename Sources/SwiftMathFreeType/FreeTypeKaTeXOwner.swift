@@ -99,6 +99,7 @@ package final class FreeTypeKaTeXOwner {
             let scalars = Array(UInt32(33)...UInt32(126)) + [UInt32(0x00a3)]
                 + SharedTextUnicodeV9.accentScalars.sorted() + SharedTextUnicodeV11.dotlessScalars.sorted()
                 + SharedTextUnicodeV12.addedAccentScalars.sorted()
+                + SharedTextUnicodeV15.symbolScalars.union(SharedTextUnicodeV15.additionalAccentScalars).subtracting([0x00a3, 0x0131, 0x0237]).sorted()
             var records: [UInt32: PreparedStyledTextGlyph] = [:]
             for scalar in scalars {
                 let physicalAdvance = face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
@@ -111,7 +112,7 @@ package final class FreeTypeKaTeXOwner {
                 records[scalar] = try PreparedStyledTextGlyph(font: face.fontID, scalar: scalar, glyph: glyph,
                     advanceEm: advance, inkX: observation.inkX / em, inkY: observation.inkY / em,
                     inkWidth: observation.inkWidth / em, inkHeight: observation.inkHeight / em,
-                    sharedV8Accent: false, sharedV9Accent: true, sharedV11Dotless: true, sharedV12Accents: true,
+                    sharedV8Accent: false, sharedV9Accent: true, sharedV11Dotless: true, sharedV12Accents: true, sharedV15Symbols: true,
                     compatibilityMetricScalar: metricScalar)
             }
             allGlyphs[face.fontID] = records

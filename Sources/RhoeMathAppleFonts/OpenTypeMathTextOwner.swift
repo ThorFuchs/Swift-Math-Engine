@@ -367,8 +367,8 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }) { face, text in
             guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
             let selection = projection.compilation.request.selection
-            let shaped = try (selection == .sharedV12 || selection == .sharedV13 || selection == .sharedV14 || selection == .sharedV15)
-                ? shaper.shapeSharedV12Text(text)
+            let shaped = try selection == .sharedV15 ? shaper.shapeSharedV15Text(text)
+                : (selection == .sharedV12 || selection == .sharedV13 || selection == .sharedV14) ? shaper.shapeSharedV12Text(text)
                 : selection == .sharedV11 ? shaper.shapeSharedV11Text(text)
                 : selection == .sharedV10 ? shaper.shapeSharedV10Text(text)
                 : selection == .sharedV9 ? shaper.shapeSharedV9Text(text)

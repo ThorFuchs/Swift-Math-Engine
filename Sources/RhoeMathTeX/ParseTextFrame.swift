@@ -70,6 +70,21 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                     try m.descend(self, TeXSequenceFrame(depth: depth + 1, macroTerminator: closing))
                     return
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   let accent = TextAccentCommand(rawValue: expanded.spelling) {
+                    guard let accentToken = try input.consume(), accentToken.id == expanded.id,
+                          accent.combiningScalar != nil else { throw ContractError.invalid("Unsupported text accent") }
+                    let origin = try input.openScannedArgument()
+                    if origin.braceTokenIDs.count == 2 { try input.enterScope(openingTokenID: origin.braceTokenIDs[0]) }
+                    guard let base = try input.peekText(), let consumed = try input.consume(), consumed.id == base.id,
+                          children.count < p.request.budgets.nodes else { throw ContractError.invalid("Text accent requires one base") }
+                    let node = try p.appendMacroPilotAccent(command: accentToken, base: consumed, accent: accent, input: input)
+                    guard try input.peekText() == nil, input.isAtArgumentEnd else { throw ContractError.invalid("Text accent requires one base") }
+                    try input.closeArgument()
+                    if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
+                    children.append(node)
+                    continue
+                }
                 if (p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))),
                    let style = TextStyleCommand(rawValue: expanded.spelling) {
                     guard let actual = try input.consume(), actual.id == expanded.id,

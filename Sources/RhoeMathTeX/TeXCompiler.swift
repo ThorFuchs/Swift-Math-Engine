@@ -904,6 +904,17 @@ final class CompatibilityParser {
                             TextControlLiteral.resolve(token.spelling).map { $0.kind == kind && $0.logical == logical } == true)) else {
                         throw ContractError.invalid("Generated text leaf differs from its consumed token and contributors")
                     }
+                case .macroAccentLeaf(let accent, let commandID, let baseID, let contributors, let logical):
+                    let command = try input.inspectConsumedToken(id: commandID)
+                    guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          command.spelling == accent.rawValue, baseID == tokenID,
+                          let mark = accent.combiningScalar, let scalar = UnicodeScalar(mark),
+                          logical.utf8.elementsEqual((token.spelling + String(scalar)).utf8),
+                          SharedTextUnicodeV15.precomposedScalar(logical) != nil,
+                          contributors == macroPilotSpans(command.location) + macroPilotSpans(token.location),
+                          leaf.origin.spans == contributors else {
+                        throw ContractError.invalid("Macro text accent differs from consumed tokens")
+                    }
                 default: throw ContractError.invalid("Macro text binding does not name a text leaf")
                 }
                 textLeafCount += 1
@@ -1045,6 +1056,15 @@ final class CompatibilityParser {
                       contributors == macroPilotSpans(token.location), node.origin.spans == contributors else {
                     throw ContractError.invalid("Macro text leaf lost its actual generated origin")
                 }
+            case (_, .macroAccentLeaf(let accent, let commandID, let baseID, let contributors, _)):
+                let command = try input.inspectConsumedToken(id: commandID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      boundTokens.insert(commandID).inserted, baseID == binding.tokenID,
+                      command.spelling == accent.rawValue,
+                      contributors == macroPilotSpans(command.location) + macroPilotSpans(token.location),
+                      node.origin.spans == contributors else {
+                    throw ContractError.invalid("Macro text accent lost its consumed token origins")
+                }
             default:
                 throw ContractError.invalid("Macro text leaf origin does not match its consumed token")
             }
@@ -1105,6 +1125,13 @@ final class CompatibilityParser {
         else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                 let literal = TextControlLiteral.resolve(token.spelling) {
             text = literal.logical; kind = literal.kind
+        } else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                  SharedTextUnicodeV15.precomposedScalar(token.spelling) != nil {
+            text = token.spelling; kind = .ordinary
+        } else if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                  token.spelling.unicodeScalars.count == 1,
+                  token.spelling.unicodeScalars.first.map({ SharedTextUnicodeV15.symbolScalars.contains($0.value) || SharedTextUnicodeV15.kaTeXRecipe(for: $0.value) != nil }) == true {
+            text = token.spelling; kind = .ordinary
         } else {
             let scalars = token.spelling.unicodeScalars
             guard scalars.count == 1, scalars.allSatisfy({ (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value) || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value) || ((compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && $0.value == 0x00a3) || (compilerRevision == MacroCompilationContract.sharedV7CompilerProducer && SharedTextUnicodeV7.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV8CompilerProducer && SharedTextUnicodeV8.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer && SharedTextUnicodeV9.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer && SharedTextUnicodeV10.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer && SharedTextUnicodeV11.scalars.contains($0.value)) || ((compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))) && SharedTextUnicodeV12.scalars.contains($0.value)) }) else {
@@ -1128,6 +1155,27 @@ final class CompatibilityParser {
             origin: .init(spans: spans, recipeID: "text-leaf"), textIntent: intent)
         try input.bindTextLeaf(node: node, tokenID: token.id)
         macroTextLeafBindings.append(.init(node: node, tokenID: token.id))
+        return node
+    }
+
+    func appendMacroPilotAccent(command: TextMacroParserCursor.Token, base: TextMacroParserCursor.Token,
+                                accent: TextAccentCommand, input: TextMacroParserCursor) throws -> NodeID {
+        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+              let mark = accent.combiningScalar, let scalar = UnicodeScalar(mark) else {
+            throw ContractError.invalid("Unsupported text accent")
+        }
+        let logical = base.spelling + String(scalar)
+        guard SharedTextUnicodeV15.precomposedScalar(logical) != nil else {
+            throw ContractError.invalid("Text accent has no admitted font mapping")
+        }
+        let spans = macroPilotSpans(command.location) + macroPilotSpans(base.location)
+        guard !spans.isEmpty, spans.count <= request.budgets.tokens else { throw ContractError.limitExceeded("text accent contributors") }
+        try input.chargeRetainedSpans(spans.count + 1)
+        let node = try builder.append(.atom(text: logical, role: .text, atomClass: .ordinary, variant: .normal),
+            origin: .init(spans: spans, recipeID: "macro-text-accent"),
+            textIntent: .macroAccentLeaf(command: accent, commandID: command.id, baseID: base.id, contributors: spans, logicalText: logical))
+        try input.bindTextLeaf(node: node, tokenID: base.id)
+        macroTextLeafBindings.append(.init(node: node, tokenID: base.id))
         return node
     }
 
