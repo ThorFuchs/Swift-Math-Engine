@@ -94,6 +94,20 @@ extension MathEngine {
                     fonts: value.fonts.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
             }
         } catch let error as MathOutputError { throw error }
+        catch let error as FreeTypeSVGRenderer.LayoutFailure {
+            switch error.outcome {
+            case .unavailable(let diagnostics):
+                throw MathOutputError(.unavailable, "Layout is unavailable", diagnostics: diagnostics.map(MathDiagnostic.init))
+            case .unsupported(let diagnostics):
+                throw MathOutputError(.unsupported, "Layout does not support this expression", diagnostics: diagnostics.map(MathDiagnostic.init))
+            case .rejected(let diagnostics), .failed(let diagnostics):
+                throw MathOutputError(.failed, "Layout did not complete", diagnostics: diagnostics.map(MathDiagnostic.init))
+            case .notImplemented:
+                throw MathOutputError(.unavailable, "Layout is not implemented")
+            case .laidOut:
+                throw MathOutputError(.failed, "Unexpected completed layout failure")
+            }
+        }
         catch let error as OpenTypeProjectionFailure {
             throw MathOutputError(error.code == .unsupportedFeature ? .unsupported : .failed, error.message)
         } catch let error as SharedTextShapingFailure {

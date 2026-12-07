@@ -8,6 +8,7 @@ import SwiftMathSVG
 /// Resolves an authenticated compilation through the existing layout and display list.
 package enum FreeTypeSVGRenderer {
     package enum Output { case svg, pdf, png(pixelsPerPoint: Double) }
+    package struct LayoutFailure: Error { package let outcome: NativeOutcome }
     package struct Result {
         package let data: Data
         package let mediaType: String
@@ -29,7 +30,7 @@ package enum FreeTypeSVGRenderer {
             let spaces = try owner.prepareSharedTextSpaces()
             let outcome = try KaTeXLayout(metrics: owner.metrics).layoutSharedMacro(
                 compilation, spaces: spaces, nominalSize: DrawingPoints(pointSize))
-            guard case .laidOut(let layout) = outcome else { throw ContractError.invalid("KaTeX layout did not complete: \(outcome)") }
+            guard case .laidOut(let layout) = outcome else { throw LayoutFailure(outcome: outcome) }
             let list = layout.displayList
             guard list.resources == owner.closure else { throw ContractError.invalid("Display list/provider closure mismatch") }
             return try render(list, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels) { resource, size, glyph in
