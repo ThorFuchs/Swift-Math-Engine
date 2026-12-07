@@ -162,13 +162,12 @@ final class TextAlphabetProductTests: XCTestCase {
         #endif
     }
 
-    func testCorePolicyExplicitlyRejectsNestedTextMath() throws {
+    func testCorePolicyExportsNestedTextMath() throws {
         let engine = MathEngine()
         let expression = try engine.compile(#"\text{mass $x^2$}"#)
-        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
-            guard let error = error as? MathOutputError else { return XCTFail("Expected typed output refusal") }
-            XCTAssertEqual(error.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
-        }
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<mtext")); XCTAssertTrue(core.markup.contains("<msup"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
         XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<msup"))
     }
 

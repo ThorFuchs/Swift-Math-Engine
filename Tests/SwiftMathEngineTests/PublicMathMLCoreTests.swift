@@ -48,7 +48,7 @@ final class PublicMathMLCoreTests: XCTestCase {
 
     func testExplicitRefusalsAndInvalidInput() throws {
         let engine = MathEngine()
-        for source in [#"\mathbf{x}"#, #"\text{hello}"#, #"\genfrac{(}{)}{0pt}{1}{x}{y}"#, #"\left(x\right)"#] {
+        for source in [#"\fbox{hello}"#, #"\begin{array}{c|c}a&b\end{array}"#] {
             let compiled = try engine.compile(source)
             XCTAssertThrowsError(try engine.mathMLCore(compiled), source) { error in
                 guard let failure = error as? MathOutputError else { return XCTFail("Expected typed refusal") }

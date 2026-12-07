@@ -127,9 +127,9 @@ final class TextModeMacroCompositionTests: XCTestCase {
         let content = try visible(markup)
         XCTAssertTrue(content.contains("yes")); XCTAssertFalse(content.contains("no"))
         XCTAssertTrue(markup.contains("<mfrac")); XCTAssertTrue(markup.contains("<msqrt"))
-        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
-        }
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<mtext")); XCTAssertTrue(core.markup.contains("<mover"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
         for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
             var options = MathLayoutOptions(); options.profile = profile
             let outputs = try engine.withLayout(expression, options:options, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }

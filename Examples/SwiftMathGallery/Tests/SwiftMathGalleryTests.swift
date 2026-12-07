@@ -445,6 +445,17 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testCoreSuccessorFromRetainedCompilation() throws {
+        let engine = MathEngine()
+        let source = #"\begin{pmatrix}\mathbf{x}&\frac{1}{2}\\\sum_{i}^{n}&\text{mass $y$}\end{pmatrix}"#
+        let expression = try engine.compile(source)
+        let core = try engine.mathMLCore(expression)
+        XCTAssertTrue(core.markup.contains("<mtable")); XCTAssertTrue(core.markup.contains("<mtext"))
+        XCTAssertTrue(core.markup.contains("𝐱")); XCTAssertTrue(core.markup.contains("<mfrac"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mtable"))
+    }
+
     func testWidthAwareEquationRendersNatively() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

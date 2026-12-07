@@ -66,14 +66,11 @@ final class OperatorFamilyPublicTests: XCTestCase {
         }
     }
 
-    func testStackedLabelWidthAndCoreRefusal() throws {
+    func testStackedLabelWidthAndCoreExport() throws {
         let engine = MathEngine()
         let short = try engine.compile(#"\overset{a}{=}"#)
         let long = try engine.compile(#"\overset{a+b+c+d}{=}"#)
-        XCTAssertThrowsError(try engine.mathMLCore(short)) { error in
-            guard let error = error as? MathOutputError else { return XCTFail("Expected typed Core refusal") }
-            XCTAssertEqual(error.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
-        }
+        XCTAssertTrue(try engine.mathMLCore(short).markup.contains("<mover"))
         #if os(macOS) || os(Linux)
         for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
             var options = MathLayoutOptions(); options.profile = profile
@@ -113,7 +110,7 @@ final class OperatorFamilyPublicTests: XCTestCase {
             XCTAssertGreaterThan(b.width, a.width)
         }
         #endif
-        XCTAssertThrowsError(try engine.mathMLCore(short))
+        XCTAssertTrue(try engine.mathMLCore(short).markup.contains("<mover"))
         XCTAssertThrowsError(try engine.compile(#"A\xrightarrow"#))
         XCTAssertNoThrow(try engine.compile(#"A\xrightarrow{f}B"#))
     }
@@ -158,7 +155,7 @@ final class OperatorFamilyPublicTests: XCTestCase {
         XCTAssertThrowsError(try engine.compile(#"\sum\displaylimits_i"#))
     }
 
-    func testLimitOverridesAndCoreArrowRefusalsRemainExplicit() throws {
+    func testLimitOverridesAndCoreArrowExports() throws {
         let engine = MathEngine()
         for (mode, source, tag) in [(MathMode.inline, #"\sum\limits_i^n"#, "<munderover"),
                                     (MathMode.display, #"\sum\nolimits_i^n"#, "<msubsup")] {
@@ -168,10 +165,9 @@ final class OperatorFamilyPublicTests: XCTestCase {
         }
         for source in [#"\xRightarrow{f}"#, #"\xmapsto[g]{f}"#] {
             let compiled = try engine.compile(source)
-            XCTAssertThrowsError(try engine.mathMLCore(compiled)) { error in
-                guard let error = error as? MathOutputError else { return XCTFail("Expected typed refusal") }
-                XCTAssertEqual(error.kind.rawValue, MathOutputError.Kind.unsupported.rawValue)
-            }
+            let core = try engine.mathMLCore(compiled)
+            XCTAssertTrue(core.markup.contains(source.contains("[g]") ? "<munderover" : "<mover"))
+            XCTAssertTrue(core.stylesheet.isEmpty)
         }
     }
 

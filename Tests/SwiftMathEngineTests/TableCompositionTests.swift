@@ -73,9 +73,9 @@ final class TableCompositionTests: XCTestCase {
             XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "resourceExhausted" } == true)
         }
         let retained = try engine.compile(#"\begin{aligned}x&=y\end{aligned}"#)
-        XCTAssertThrowsError(try engine.mathMLCore(retained)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
-        }
+        let core = try engine.mathMLCore(retained)
+        XCTAssertTrue(core.markup.contains("<mtable")); XCTAssertTrue(core.markup.contains("text-align:right"))
+        XCTAssertTrue(core.stylesheet.isEmpty)
         XCTAssertNoThrow(try engine.presentationMathML(retained))
     }
     func testArrayRulesDistancesAndTrailingBreaks() throws {

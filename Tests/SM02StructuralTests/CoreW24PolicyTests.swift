@@ -37,4 +37,22 @@ final class CoreW24PolicyTests: XCTestCase {
         }
         XCTAssertTrue(oldErrors.contains { $0.code == .resourceMismatch && $0.message.contains("W24 Core") })
     }
+
+    func testCoreSuccessorKeepsHistoricalRefusalAndIdentity() throws {
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let source = SourceDocument(key: .init(documentID: "current-macro", revision: 1), text: #"\sum_{i}^{n}"#, profile: W24Contract.sourceProfile)
+        let request = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .display)
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        guard case .compiled(let current) = try engine.compileMacro(.init(compile: request, selection: .sharedV15)) else { return XCTFail("Compilation failed") }
+        let old = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .coreW24)
+        guard case .unsupported = try old.exportMacro(current, target: .candidate2025) else { return XCTFail("Historic policy must still refuse the operator") }
+        let successor = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .core2025V2)
+        XCTAssertEqual(successor.producerRevision(for: .candidate2025), CoreExporter.core2025V2Revision)
+        XCTAssertNotEqual(CoreExporter.coreW24Revision, CoreExporter.core2025V2Revision)
+        guard case .exported(let output) = try successor.exportMacro(current, target: .candidate2025) else { return XCTFail("Successor must export the admitted operator") }
+        XCTAssertTrue(output.markup.contains("<munderover")); XCTAssertTrue(output.css.isEmpty)
+        let wrong = CoreExporter(registry: try .firstSlice(), middleSpacing: .classlessMiddle, presentationPolicy: .core2025V2)
+        guard case .unsupported(let errors) = try wrong.exportMacro(current, target: .candidate2025) else { return XCTFail("Foreign registry must be rejected") }
+        XCTAssertTrue(errors.contains { $0.code == .resourceMismatch })
+    }
 }

@@ -190,7 +190,7 @@ public struct MathEngine: Sendable {
     private func export(_ expression: CompiledMath, target: CoreTarget) throws -> MathMLResult {
         do {
             let engine = StructuralEngine(registry: expression.registry, middleSpacing: .classlessMiddle,
-                                          presentationPolicy: target == .candidate2025 ? .coreW24 : .structuralW26)
+                                          presentationPolicy: target == .candidate2025 ? .core2025V2 : .structuralW26)
             let result: CoreExportOutcome
             switch expression.storage {
             case .macro(let value): result = try engine.exportMacro(value, target: target)
