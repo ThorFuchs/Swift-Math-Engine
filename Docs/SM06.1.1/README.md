@@ -15,3 +15,5 @@ Linux currently supports SVG through the public API and `swift-math render --for
 On Linux x86_64 in a GitHub Codespace, Swift 6.4.2 and Ubuntu FreeType `2.13.2+dfsg-1ubuntu0.2` passed 32 focused tests: five font-provider tests, three public SVG tests, four CLI tests and 20 structural regressions. The SVG tests exercise both profiles, caller macros, fractions, roots, scripts, operators, delimiters, accents, dimensions and refusal behavior. Separate CLI executions produced standalone SVG files for both profiles. This is development evidence, not release qualification or Linux ARM64 coverage.
 
 A broader optional run also attempted two historical incremental-digest tests; both stopped in setup because the original restored fixtures were absent. Their assertions did not run. On macOS, 31 selected public API, SVG, CLI and SwiftUI tests passed. The FreeType provider was additionally compared locally with CoreText for the pinned KaTeX glyph and representative formula geometry; this does not establish pixel identity.
+
+The subsequent ARM64 development checks are recorded in [SM06.1.2](../SM06.1.2/README.md).
