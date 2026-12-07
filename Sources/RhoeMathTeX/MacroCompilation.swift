@@ -115,6 +115,8 @@ extension CompatibilityParser {
             case .symbol(let node, let token, let scope): .symbol(node: node, tokenID: token, scope: scope)
             case .directOperator(let node, let token, let scope): .directOperator(node: node, tokenID: token, scope: scope)
             case .namedOperator(let node, let command, let star, let scope): .namedOperator(node: node, commandID: command, starID: star, scope: scope)
+            case .compoundOperator(let node, let token, let scope): .compoundOperator(node: node, tokenID: token, scope: scope)
+            case .stackedAttachment(let node, let command, let scope): .stackedAttachment(node: node, commandID: command, scope: scope)
             case .directSpace(let node, let token, let scope): .directSpace(node: node, tokenID: token, scope: scope)
             case .directRelation(let node, let token, let scope): .directRelation(node: node, tokenID: token, scope: scope)
             case .limitControl(let node, let token, let scope): .limitControl(node: node, tokenID: token, scope: scope)

@@ -55,6 +55,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
     public let rawDataAnnotation: RawDataAnnotation?
     public let negatedRelationIntent: NegatedRelationIntent?
     public let textIntent: TextNodeIntent?
+    public let stackedAttachmentIntent: StackedAttachmentIntent?
     public init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
                 fontScope: MathAlphabet? = nil, mathStyle: MathStyle? = nil,
                 atomClassOverride: AtomClass? = nil, fontRecipe: FontAtomRecipe? = nil,
@@ -63,7 +64,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 rawDataAnnotation: RawDataAnnotation? = nil, negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil) {
+                textIntent: TextNodeIntent? = nil, stackedAttachmentIntent: StackedAttachmentIntent? = nil) {
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -72,7 +73,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
         self.operatorNameAtom = operatorNameAtom; self.glueIntent = glueIntent; self.spaceIntent = spaceIntent
         self.decorationIntent = decorationIntent; self.generalizedFractionIntent = generalizedFractionIntent
         self.rawDataAnnotation = rawDataAnnotation; self.negatedRelationIntent = negatedRelationIntent
-        self.textIntent = textIntent
+        self.textIntent = textIntent; self.stackedAttachmentIntent = stackedAttachmentIntent
     }
 }
 
@@ -217,8 +218,19 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 }
             }
             if let override = node.atomClassOverride {
-                guard node.fontScope == .boldSymbol, [.ordinary, .binary, .relation].contains(override) else {
-                    throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
+                let stacked = authenticatedMacro && sharedV15Producer && node.fontScope == nil && node.origin.recipeID == "macro-stacked-class"
+                guard (node.fontScope == .boldSymbol || stacked), [.ordinary, .binary, .relation].contains(override) else {
+                    throw ContractError.invalid("Unadmitted outer atom-class override")
+                }
+            }
+            if let intent = node.stackedAttachmentIntent {
+                guard authenticatedMacro && sharedV15Producer,
+                      [.ordinary, .binary, .relation].contains(intent.atomClass),
+                      case .scripts(_, let lower, let upper, .limits) = node.kind,
+                      (intent.command == .underset ? (lower != nil && upper == nil) : (lower == nil && upper != nil)),
+                      (intent.command != .stackrel || intent.atomClass == .relation),
+                      node.origin.recipeID == "macro-stacked:" + intent.command.rawValue else {
+                    throw ContractError.invalid("Invalid stacked attachment")
                 }
             }
             if let recipe = node.fontRecipe {
@@ -295,6 +307,13 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             }
         }
         guard visited.count == nodes.count else { throw ContractError.invalid("Unreachable notation nodes") }
+        for node in draft.nodes where node.origin.recipeID == "macro-stacked-class" {
+            guard authenticatedMacro && sharedV15Producer, case .row(let children) = node.kind, children.count == 1,
+                  let child = nodes[children[0]], let attachment = child.stackedAttachmentIntent,
+                  node.atomClassOverride == attachment.atomClass, node.origin.spans == child.origin.spans else {
+                throw ContractError.invalid("Stacked attachment class wrapper differs from its child")
+            }
+        }
         if operators { try OperatorDelimiterContract.validate(draft, budgets: budgets) }
         if tables { try TableContract.validate(draft, budgets: budgets) }
         try AuthoringContract.validate(draft, budgets: budgets)

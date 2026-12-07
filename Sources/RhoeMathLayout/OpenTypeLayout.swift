@@ -702,7 +702,21 @@ private struct OpenTypeWorker {
                let side = try braceBasePlacement(base), let label = side == .above ? above : below {
                 result = try braceLabel(base:children[0],label:label,placement:side,size:size)
             } else if common, try usesLimits(base:base,placement:placement,style:style.math) {
-                result = try limits(base:children[0],upper:above,lower:below,size:size)
+                var limitBase = children[0]
+                if node.stackedAttachmentIntent?.command == .stackrel,
+                   FeatureContract.nucleus(of: base, nodes: nodes) == .character {
+                    let axis = try metrics.data.points(metrics.data.length(.axisHeight),at:size).value
+                    let shift = axis - (limitBase.top + limitBase.bottom) / 2
+                    var shifted = OpenTypeBox(); shifted.width = limitBase.width; shifted.atomClass = limitBase.atomClass
+                    try append(limitBase,to:&shifted,y:shift)
+                    if let anchor = limitBase.anchor {
+                        shifted.anchor = .init(glyph:anchor.glyph,size:anchor.size,baseline:anchor.baseline + shift)
+                    }
+                    shifted.operatorItalicCorrection = limitBase.operatorItalicCorrection
+                    limitBase = shifted
+                }
+                result = try limits(base:limitBase,upper:above,lower:below,size:size,
+                    suppressItalic: node.stackedAttachmentIntent.map { $0.command != .stackrel } ?? false)
             } else { result = try scripts(base:children[0],upper:above,lower:below,style:style,size:size,sourceBase:base) }
         default:
             throw ContractError.invalid("O1 traversal reduction kind")
@@ -1311,9 +1325,10 @@ private struct OpenTypeWorker {
     }
 
     private mutating func limits(base: OpenTypeBox, upper: OpenTypeBox?, lower: OpenTypeBox?,
-                                 size: DrawingPoints) throws -> OpenTypeBox {
+                                 size: DrawingPoints, suppressItalic: Bool = false) throws -> OpenTypeBox {
         let correction: Double
-        if let value = base.operatorItalicCorrection { correction = value }
+        if suppressItalic { correction = 0 }
+        else if let value = base.operatorItalicCorrection { correction = value }
         else if let anchor = base.anchor, let value = try metrics.data.italicCorrection(of:anchor.glyph) {
             correction = try metrics.data.points(value,at:DrawingPoints(anchor.size)).value
         } else { correction = 0 }

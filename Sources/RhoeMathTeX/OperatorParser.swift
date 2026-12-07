@@ -93,6 +93,54 @@ extension CompatibilityParser {
         }
     }
 
+    func appendMacroCompoundOperator(_ definition: OperatorDefinition, token: TextMacroParserCursor.Token,
+                                     input: TextMacroParserCursor) throws -> NodeID {
+        let builtin = try OperatorBuiltinDefinition(macroName: definition.input)
+        let prefix = "\\DOTSB\\operatorname*{"
+        guard let replacement = definition.expansion, replacement == builtin.replacement.text,
+              (definition.id == "\\plim" || (replacement.hasPrefix(prefix) && replacement.hasSuffix("}"))) else {
+            throw ContractError.invalid("Compound operator differs from its pinned replacement")
+        }
+        if !pinnedDefinitions.contains(builtin.macroName) {
+            let bytes = builtin.replacement.text.utf8.count
+            guard bytes <= remainingDefinitionBytes else { throw ContractError.limitExceeded("operator definition bytes") }
+            try input.chargePinnedDefinitionBytes(bytes)
+            remainingDefinitionBytes -= bytes; pinnedDefinitions.insert(builtin.macroName)
+        }
+        for _ in 0..<(1 + builtin.helpers.count) { try input.chargePinnedMacroExpansion() }
+        let spans = macroPilotSpans(token.location)
+        let documents = [request.sources.primary] + request.sources.definitions
+        guard let invocation = spans.first(where: { span in
+            guard let source = documents.first(where: { $0.key == span.source }),
+                  let text = try? source.slice(span) else { return false }
+            return text == token.spelling
+        }) else { throw ContractError.invalid("Compound operator lacks its authored contributor") }
+        try input.chargeRetainedSpans(spans.count + 1)
+        let origin = NotationOrigin(spans: spans, expansions: [.init(macroName: token.spelling,
+            invocation: invocation, definition: nil, operatorDefinition: builtin)], recipeID: "finite-operator:" + definition.id)
+        let owner = try builder.reserve(origin: origin)
+        if definition.id == "\\plim" {
+            guard registry.operatorDefinition(for: "\\operatorname") != nil else {
+                throw ContractError.invalid("Compound operator name is absent from registry")
+            }
+            let inner = try builder.reserve(origin: origin)
+            let body = try compoundNameBody(definition.logicalText, owner: inner, origin: origin)
+            try input.chargeRetainedSpans(body.count + 1)
+            try builder.replace(.init(id: inner, kind: .row(body), origin: origin, fontScope: .roman,
+                operatorIntent: .init(definitionID: "\\operatorname")))
+            try builder.replace(.init(id: owner, kind: .row([inner]), origin: origin,
+                operatorIntent: .init(definitionID: definition.id, controls: [.init(kind: .limits, span: invocation, definitionID: definition.id)])))
+        } else {
+            let text = String(replacement.dropFirst(prefix.count).dropLast())
+            let body = try compoundNameBody(text, owner: owner, origin: origin)
+            try input.chargeRetainedSpans(body.count)
+            try builder.replace(.init(id: owner, kind: .row(body), origin: origin, fontScope: .roman,
+                operatorIntent: .init(definitionID: definition.id)))
+        }
+        try input.bindCompoundOperator(node: owner, tokenID: token.id)
+        return owner
+    }
+
     func compoundOperator(_ definition: OperatorDefinition, token: TeXToken) throws -> NodeID {
         let builtin = try OperatorBuiltinDefinition(macroName: definition.input)
         try chargeOperatorWork(steps: 1 + builtin.helpers.count, definition: builtin)

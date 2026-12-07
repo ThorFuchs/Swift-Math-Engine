@@ -133,7 +133,7 @@ extension Worker {
         return nil
     }
 
-    private func shiftedOperator(_ value: Box, style: Style) -> Box {
+    func shiftedOperator(_ value: Box, style: Style) -> Box {
         let y = style.parameters.axis * nominal * style.multiplier - (value.height - value.depth) / 2
         var result = Box(); result.width = value.width; result.atom = .operator; result.italic = value.italic
         result.add(value, x: 0, y: y)
@@ -154,19 +154,20 @@ extension Worker {
         return nil
     }
 
-    func operatorLimits(base: Box, lower: Box?, upper: Box?, style: Style) -> Box {
+    func operatorLimits(base: Box, lower: Box?, upper: Box?, style: Style, suppressItalic: Bool = false) -> Box {
         let em = nominal * style.multiplier
+        let italic = suppressItalic ? 0 : base.italic
         let width = max(base.width, lower?.width ?? 0, upper?.width ?? 0)
         var box = Box(); box.width = width; box.atom = .operator
         box.add(base, x: (width - base.width) / 2, y: 0)
         if let upper {
             let gap = max(0.111 * em, 0.2 * em - upper.depth)
-            box.add(upper, x: (width - upper.width + base.italic) / 2, y: base.height + gap + upper.depth)
+            box.add(upper, x: (width - upper.width + italic) / 2, y: base.height + gap + upper.depth)
             box.height += style.parameters.bigOp5 * em
         }
         if let lower {
             let gap = max(0.166 * em, style.parameters.bigOp4 * em - lower.height)
-            box.add(lower, x: (width - lower.width - base.italic) / 2, y: -base.depth - gap - lower.height)
+            box.add(lower, x: (width - lower.width - italic) / 2, y: -base.depth - gap - lower.height)
             box.depth += style.parameters.bigOp5 * em
         }
         return box

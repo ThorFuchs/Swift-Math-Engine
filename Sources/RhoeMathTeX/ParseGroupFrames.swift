@@ -110,6 +110,31 @@ final class TeXGroupFrame: TeXParseFrame {
                 p.remainingDefinitionBytes -= bytes; p.relationDefinitionKeys.formUnion(fresh)
                 m.finishNode(node); return
             }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), let attachment = StackedAttachmentCommand(rawValue: next.spelling) {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Stacked attachment requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroStackedAttachmentFrame(command: command, attachment: attachment, depth: depth))
+                return
+            }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), let definition = p.registry.operatorDefinition(for: next.spelling),
+               (definition.kind == .operatorNameBody || definition.id == "\\plim"), definition.expansion != nil {
+                guard functionContext.permits(allowedInArgument: definition.allowedInPrimitiveArgument) else {
+                    throw try p.macroPilotFailure("Compound operator requires braces in a primitive argument", input: input, code: .invalidSyntax)
+                }
+                var helpers = ["\\DOTSB", "\\operatorname", "\\@ifstar", "\\@ifnextchar", "\\@firstoftwo", "\\@secondoftwo", "\\operatornamewithlimits", "\\operatorname@"]
+                helpers += definition.id == "\\plim" ? ["\\mathop", "\\limits"] : ["\\,"]
+                for helper in helpers {
+                    if try input.hasAuthoredDefinition(helper) {
+                        throw try p.macroPilotFailure("Redefined operator helper requires dynamic expansion", input: input)
+                    }
+                }
+                guard let token = try input.consume() else { throw ContractError.invalid("Missing compound operator token") }
+                m.finishNode(try p.appendMacroCompoundOperator(definition, token: token, input: input))
+                return
+            }
             if let next = try input.peek(), p.macroOperatorPilotEnabled,
                let definition = p.registry.operatorDefinition(for: next.spelling), definition.expansion == nil,
                definition.kind == .symbol || definition.kind == .builtInName {
@@ -129,7 +154,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
-               let next = try input.peek(), next.spelling == "\\operatorname" {
+               let next = try input.peek(), ["\\operatorname", "\\operatornamewithlimits"].contains(next.spelling) {
                 guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
                     throw try p.macroPilotFailure("Named operator requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
@@ -284,6 +309,41 @@ final class TeXGroupFrame: TeXParseFrame {
 
 /// A font owner is parsed on the same live macro cursor and restores its
 /// enclosing alphabet even when a nested argument fails.
+/// Reuses the normal script and class machinery for the three source functions.
+final class TeXMacroStackedAttachmentFrame: TeXParseFrame {
+    let command: TextMacroParserCursor.Token
+    let attachment: StackedAttachmentCommand
+    let depth: Int
+    private var phase = 0
+    private var label: NodeID?
+    init(command: TextMacroParserCursor.Token, attachment: StackedAttachmentCommand, depth: Int) {
+        self.command = command; self.attachment = attachment; self.depth = depth
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing attachment cursor") }
+        if phase == 0 { phase = 1; try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return }
+        if phase == 1 { label = try m.takeNode(); phase = 2; try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return }
+        guard let label else { throw ContractError.invalid("Missing attachment label") }
+        let base = try m.takeNode()
+        let baseNode = p.builder.nodes[Int(base.rawValue)]
+        let classNode: NodeID
+        if case .group(let child) = baseNode.kind { classNode = child } else { classNode = base }
+        let atomClass: AtomClass = attachment == .stackrel ? .relation : p.binrelClass(classNode)
+        let spans = p.macroPilotSpans(command.location) + p.builder.nodes[Int(label.rawValue)].origin.spans + baseNode.origin.spans
+        guard !spans.isEmpty, spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("stacked attachment provenance") }
+        try input.chargeRetainedSpans(spans.count)
+        try input.chargeRetainedSpans(spans.count)
+        let intent = StackedAttachmentIntent(command: attachment, atomClass: atomClass)
+        let script = try p.builder.append(.scripts(base: base, lower: attachment == .underset ? label : nil,
+            upper: attachment == .underset ? nil : label, placement: .limits),
+            origin: .init(spans: spans, recipeID: "macro-stacked:" + attachment.rawValue), stackedAttachmentIntent: intent)
+        let wrapper = try p.builder.append(.row([script]), origin: .init(spans: spans, recipeID: "macro-stacked-class"), atomClassOverride: atomClass)
+        try input.bindStackedAttachment(node: wrapper, commandID: command.id)
+        m.finishNode(wrapper)
+    }
+}
+
 final class TeXMacroNamedOperatorFrame: TeXParseFrame {
     let command: TextMacroParserCursor.Token
     let depth: Int
@@ -300,23 +360,25 @@ final class TeXMacroNamedOperatorFrame: TeXParseFrame {
         let p = m.parser
         guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing named-operator cursor") }
         if !waiting {
-            // This finite builtin may not ignore caller overrides of its helpers.
-            for helper in ["\\@ifstar", "\\@ifnextchar", "\\@firstoftwo", "\\@secondoftwo", "\\operatornamewithlimits", "\\operatorname@"] {
-                if try input.hasAuthoredDefinition(helper) {
-                    throw try p.macroPilotFailure("Redefined operator-name helper requires dynamic expansion", input: input)
+            if command.spelling == "\\operatorname" {
+                // The builtin may not ignore caller overrides of its helpers.
+                for helper in ["\\@ifstar", "\\@ifnextchar", "\\@firstoftwo", "\\@secondoftwo", "\\operatornamewithlimits", "\\operatorname@"] {
+                    if try input.hasAuthoredDefinition(helper) {
+                        throw try p.macroPilotFailure("Redefined operator-name helper requires dynamic expansion", input: input)
+                    }
                 }
+                let builtin = try OperatorBuiltinDefinition(macroName: "\\operatorname")
+                if !p.pinnedDefinitions.contains(builtin.macroName) {
+                    let bytes = builtin.replacement.text.utf8.count
+                    guard bytes <= p.remainingDefinitionBytes else { throw ContractError.limitExceeded("operator definition bytes") }
+                    try input.chargePinnedDefinitionBytes(bytes)
+                    p.remainingDefinitionBytes -= bytes
+                    p.pinnedDefinitions.insert(builtin.macroName)
+                }
+                for _ in 0..<(1 + builtin.helpers.count) { try input.chargePinnedMacroExpansion() }
+                while let next = try input.peek(), next.spelling == " " { _ = try input.consume() }
+                if let next = try input.peek(), next.spelling == "*" { star = try input.consume() }
             }
-            let builtin = try OperatorBuiltinDefinition(macroName: "\\operatorname")
-            if !p.pinnedDefinitions.contains(builtin.macroName) {
-                let bytes = builtin.replacement.text.utf8.count
-                guard bytes <= p.remainingDefinitionBytes else { throw ContractError.limitExceeded("operator definition bytes") }
-                try input.chargePinnedDefinitionBytes(bytes)
-                p.remainingDefinitionBytes -= bytes
-                p.pinnedDefinitions.insert(builtin.macroName)
-            }
-            for _ in 0..<(1 + builtin.helpers.count) { try input.chargePinnedMacroExpansion() }
-            while let next = try input.peek(), next.spelling == " " { _ = try input.consume() }
-            if let next = try input.peek(), next.spelling == "*" { star = try input.consume() }
             let spans = p.macroPilotSpans(command.location)
             guard !spans.isEmpty else { throw ContractError.invalid("Named operator lacks command provenance") }
             owner = try p.builder.reserve(origin: .init(spans: spans))
@@ -333,19 +395,22 @@ final class TeXMacroNamedOperatorFrame: TeXParseFrame {
         let spans = p.macroPilotSpans(command.location) + (star.map { p.macroPilotSpans($0.location) } ?? []) + bodyNode.origin.spans
         guard spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("operator-name provenance") }
         try input.chargeRetainedSpans(spans.count)
-        let id = star == nil ? "\\operatorname" : "\\operatorname*"
+        let id = command.spelling == "\\operatornamewithlimits" ? command.spelling : (star == nil ? "\\operatorname" : "\\operatorname*")
         guard p.registry.operatorDefinition(for: id) != nil else { throw ContractError.invalid("Named operator is absent from registry") }
-        let builtin = try OperatorBuiltinDefinition(macroName: "\\operatorname")
-        let documents = [p.request.sources.primary] + p.request.sources.definitions
-        guard let invocation = p.macroPilotSpans(command.location).first(where: { span in
-            guard let source = documents.first(where: { $0.key == span.source }),
-                  let text = try? source.slice(span) else { return false }
-            return text == "\\operatorname"
-        }) else { throw ContractError.invalid("Named operator has no authored command contributor") }
-        let expansion = ExpansionOrigin(macroName: "\\operatorname", invocation: invocation,
-            definition: nil, operatorDefinition: builtin)
+        var expansions: [ExpansionOrigin] = []
+        if command.spelling == "\\operatorname" {
+            let builtin = try OperatorBuiltinDefinition(macroName: command.spelling)
+            let documents = [p.request.sources.primary] + p.request.sources.definitions
+            guard let invocation = p.macroPilotSpans(command.location).first(where: { span in
+                guard let source = documents.first(where: { $0.key == span.source }),
+                      let text = try? source.slice(span) else { return false }
+                return text == command.spelling
+            }) else { throw ContractError.invalid("Named operator has no authored command contributor") }
+            expansions = [.init(macroName: command.spelling, invocation: invocation,
+                                definition: nil, operatorDefinition: builtin)]
+        }
         try p.builder.replace(.init(id: owner, kind: .row([body]),
-            origin: .init(spans: spans, expansions: [expansion], recipeID: "operator:" + id), fontScope: .roman,
+            origin: .init(spans: spans, expansions: expansions, recipeID: "operator:" + id), fontScope: .roman,
             operatorIntent: .init(definitionID: id)))
         try input.bindNamedOperator(node: owner, commandID: command.id, starID: star?.id)
         restore(p); m.finishNode(owner)

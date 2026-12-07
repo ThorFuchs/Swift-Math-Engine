@@ -235,6 +235,21 @@ final class TextMacroParserCursor {
             lastConsumed = nil
         } catch { failed = true; throw error }
     }
+    func bindCompoundOperator(node: NodeID, tokenID: UInt32) throws {
+        try requireUsable()
+        do {
+            guard let token = lastConsumed, token.id == tokenID else {
+                throw ContractError.invalid("Compound operator is not the consumed token")
+            }
+            try state.recordCompoundOperator(node: node, token: token)
+            lastConsumed = nil
+        } catch { failed = true; throw error }
+    }
+    func bindStackedAttachment(node: NodeID, commandID: UInt32) throws {
+        try requireUsable()
+        do { try state.recordStackedAttachment(node: node, commandID: commandID) }
+        catch { failed = true; throw error }
+    }
     func bindNamedOperator(node: NodeID, commandID: UInt32, starID: UInt32?) throws {
         try requireUsable()
         do { try state.recordNamedOperator(node: node, commandID: commandID, starID: starID) }

@@ -389,6 +389,7 @@ final class CompatibilityParser {
         var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0
         var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
         var namedOperatorOrigins: [NodeID: [SourceSpan]] = [:]
+        var stackedNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>()
@@ -498,24 +499,130 @@ final class CompatibilityParser {
                       symbolID == definition.id, text == definition.logicalText else {
                     throw ContractError.invalid("Macro operator differs from its actual command or scope")
                 }
+            case .stackedAttachment(let wrapper, let commandID, let scope):
+                let command = try input.inspectConsumedToken(id: commandID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, Int(wrapper.rawValue) < builder.nodes.count,
+                      let kind = StackedAttachmentCommand(rawValue: command.spelling),
+                      case .row(let children) = builder.nodes[Int(wrapper.rawValue)].kind, children.count == 1,
+                      Int(children[0].rawValue) < builder.nodes.count,
+                      stackedNodes.insert(children[0]).inserted, scriptNodes.insert(children[0]).inserted else {
+                    throw ContractError.invalid("Stacked attachment differs from its consumed command")
+                }
+                let script = builder.nodes[Int(children[0].rawValue)]
+                guard case .scripts(let base, let lower, let upper, .limits) = script.kind,
+                      let label = kind == .underset ? lower : upper,
+                      (kind == .underset ? upper == nil : lower == nil),
+                      Int(base.rawValue) < builder.nodes.count, Int(label.rawValue) < builder.nodes.count,
+                      let intent = script.stackedAttachmentIntent, intent.command == kind,
+                      builder.nodes[Int(wrapper.rawValue)].atomClassOverride == intent.atomClass,
+                      script.origin.spans == macroPilotSpans(command.location) + builder.nodes[Int(label.rawValue)].origin.spans + builder.nodes[Int(base.rawValue)].origin.spans,
+                      builder.nodes[Int(wrapper.rawValue)].origin.spans == script.origin.spans else {
+                    throw ContractError.invalid("Stacked attachment lost its real arguments")
+                }
+                let baseNode = builder.nodes[Int(base.rawValue)]
+                let classNode: NodeID
+                if case .group(let child) = baseNode.kind { classNode = child } else { classNode = base }
+                guard intent.atomClass == (kind == .stackrel ? .relation : binrelClass(classNode)) else {
+                    throw ContractError.invalid("Stacked attachment class differs from its base")
+                }
+            case .compoundOperator(let node, let tokenID, let scope):
+                let token = try input.inspectConsumedToken(id: tokenID)
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, operatorNodes.insert(node).inserted,
+                      Int(node.rawValue) < builder.nodes.count,
+                      let definition = registry.operatorDefinition(for: token.spelling),
+                      (definition.kind == .operatorNameBody || definition.id == "\\plim"),
+                      let replacement = definition.expansion,
+                      replacement == (try OperatorBuiltinDefinition(macroName: token.spelling)).replacement.text,
+                      (definition.id == "\\plim" || (replacement.hasPrefix("\\DOTSB\\operatorname*{") && replacement.hasSuffix("}"))),
+                      builder.nodes[Int(node.rawValue)].operatorIntent?.definitionID == definition.id,
+                      (definition.id == "\\plim" || builder.nodes[Int(node.rawValue)].fontScope == .roman),
+                      builder.nodes[Int(node.rawValue)].origin.recipeID == "finite-operator:" + definition.id,
+                      builder.nodes[Int(node.rawValue)].origin.expansions.count == 1,
+                      let expansion = builder.nodes[Int(node.rawValue)].origin.expansions.first,
+                      expansion.operatorDefinition == (try OperatorBuiltinDefinition(macroName: token.spelling)),
+                      macroPilotSpans(token.location).contains(expansion.invocation),
+                      case .row(let children) = builder.nodes[Int(node.rawValue)].kind else {
+                    throw ContractError.invalid("Compound operator differs from its consumed builtin")
+                }
+                let prefix = "\\DOTSB\\operatorname*{"
+                var nameOwner = node
+                var nameChildren = children
+                let name: String
+                if definition.id == "\\plim" {
+                    guard children.count == 1, Int(children[0].rawValue) < builder.nodes.count,
+                          operatorNodes.insert(children[0]).inserted else {
+                        throw ContractError.invalid("Compound operator lost its inner name")
+                    }
+                    let inner = builder.nodes[Int(children[0].rawValue)]
+                    guard inner.operatorIntent?.definitionID == "\\operatorname", inner.operatorIntent?.controls.isEmpty == true,
+                          inner.fontScope == .roman, inner.origin.spans == macroPilotSpans(token.location),
+                          inner.origin.expansions == [expansion], inner.origin.recipeID == "finite-operator:" + definition.id,
+                          case .row(let nested) = inner.kind,
+                          let first = builder.nodes[Int(node.rawValue)].operatorIntent?.controls.first,
+                          first.kind == .limits, first.definitionID == definition.id, first.span == expansion.invocation else {
+                        throw ContractError.invalid("Compound operator lost its implicit name or limit")
+                    }
+                    nameOwner = children[0]; nameChildren = nested; name = definition.logicalText
+                    limitCounts[node] = 1
+                } else {
+                    name = String(replacement.dropFirst(prefix.count).dropLast())
+                }
+                let words = name.components(separatedBy: "\\,")
+                var expected: [String] = []
+                for (index, word) in words.enumerated() {
+                    if index > 0 { expected.append("\\,") }
+                    expected.append(contentsOf: word.unicodeScalars.map(String.init))
+                }
+                guard nameChildren.count == expected.count else { throw ContractError.invalid("Compound operator name length differs") }
+                let spans = macroPilotSpans(token.location)
+                for (childID, spelling) in zip(nameChildren, expected) {
+                    guard Int(childID.rawValue) < builder.nodes.count else { throw ContractError.invalid("Missing compound name child") }
+                    let child = builder.nodes[Int(childID.rawValue)]
+                    guard child.origin.spans == spans, child.origin.expansions == [expansion],
+                          child.origin.recipeID == "finite-operator:" + definition.id else {
+                        throw ContractError.invalid("Compound name lost builtin provenance")
+                    }
+                    if spelling == "\\," {
+                        guard case .row(let members) = child.kind, members.isEmpty, child.glueIntent == .thin else {
+                            throw ContractError.invalid("Compound operator lost its pinned space")
+                        }
+                    } else {
+                        guard case .atom(let text, let role, let atomClass, let variant) = child.kind,
+                              text == spelling, role == .text, atomClass == .ordinary, variant == .normal,
+                              let glyph = registry.operatorNameGlyph(sourceText: spelling, normalizedText: spelling, face: .mainRegular),
+                              child.operatorNameAtom == .init(sourceText: spelling, normalizedText: spelling, owner: nameOwner, glyphRecipeID: glyph.id) else {
+                            throw ContractError.invalid("Compound operator name differs from the pinned replacement")
+                        }
+                    }
+                }
+                namedOperatorOrigins[node] = spans
             case .namedOperator(let node, let commandID, let starID, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let star = try starID.map { try input.inspectConsumedToken(id: $0) }
                 guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                       scope == scopes.last, operatorNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
-                      command.spelling == "\\operatorname", star == nil || star?.spelling == "*",
+                      ["\\operatorname", "\\operatornamewithlimits"].contains(command.spelling),
+                      star == nil || (command.spelling == "\\operatorname" && star?.spelling == "*"),
                       let intent = builder.nodes[Int(node.rawValue)].operatorIntent,
-                      intent.definitionID == (star == nil ? "\\operatorname" : "\\operatorname*"),
+                      intent.definitionID == (command.spelling == "\\operatornamewithlimits" ? command.spelling : (star == nil ? "\\operatorname" : "\\operatorname*")),
                       case .row(let children) = builder.nodes[Int(node.rawValue)].kind, children.count == 1,
                       Int(children[0].rawValue) < builder.nodes.count,
                       builder.nodes[Int(node.rawValue)].fontScope == .roman,
-                      builder.nodes[Int(node.rawValue)].origin.recipeID == "operator:" + intent.definitionID,
-                      builder.nodes[Int(node.rawValue)].origin.expansions.count == 1,
-                      let expansion = builder.nodes[Int(node.rawValue)].origin.expansions.first,
-                      expansion.operatorDefinition == (try OperatorBuiltinDefinition(macroName: "\\operatorname")),
-                      macroPilotSpans(command.location).contains(expansion.invocation) else {
+                      builder.nodes[Int(node.rawValue)].origin.recipeID == "operator:" + intent.definitionID else {
                     throw ContractError.invalid("Named operator differs from its actual command, star or body")
+                }
+                let expansions = builder.nodes[Int(node.rawValue)].origin.expansions
+                if command.spelling == "\\operatorname" {
+                    guard expansions.count == 1, let expansion = expansions.first,
+                          expansion.operatorDefinition == (try OperatorBuiltinDefinition(macroName: command.spelling)),
+                          macroPilotSpans(command.location).contains(expansion.invocation) else {
+                        throw ContractError.invalid("Named operator lost its builtin expansion")
+                    }
+                } else if !expansions.isEmpty {
+                    throw ContractError.invalid("Direct named operator has an invented builtin expansion")
                 }
                 let expected = macroPilotSpans(command.location) + (star.map { macroPilotSpans($0.location) } ?? [])
                     + builder.nodes[Int(children[0].rawValue)].origin.spans
@@ -792,6 +899,9 @@ final class CompatibilityParser {
                 textScopeCount += 1
             }
         }
+        guard builder.nodes.filter({ $0.stackedAttachmentIntent != nil }).count == stackedNodes.count else {
+            throw ContractError.invalid("Unbound macro stacked attachment")
+        }
         guard builder.nodes.filter({ if case .scripts = $0.kind { true } else { false } }).count == scriptNodes.count else {
             throw ContractError.invalid("Unbound macro script node")
         }
@@ -907,6 +1017,13 @@ final class CompatibilityParser {
                 // Fence atoms have their own command-and-delimiter lifecycle
                 // binding, verified separately against both actual tokens.
                 if macroFencePilotEnabled && node.delimiterIntent != nil { continue }
+                // Compound builtin name leaves are validated against their exact
+                // replacement and owner in the ordered compoundOperator event.
+                if compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   let name = node.operatorNameAtom, Int(name.owner.rawValue) < builder.nodes.count,
+                   let owner = builder.nodes[Int(name.owner.rawValue)].operatorIntent?.definition,
+                   owner.kind == .operatorNameBody,
+                   (owner.expansion != nil || (owner.id == "\\operatorname" && node.origin.expansions.first?.operatorDefinition?.macroName == "\\plim")) { continue }
                 if (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer) && node.negatedRelationIntent != nil { continue }
                 throw ContractError.invalid("Macro symbol has no consumed-token binding")
             }

@@ -61,4 +61,17 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testStackedAttachmentsUseBothPhysicalProfiles() throws {
+        let engine = MathEngine()
+        let source = #"\def\S#1#2{\overset{#1}{#2}}\frac{\S{a}{=}}{x}"#
+        let expression = try engine.compile(source)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<mover"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let outputs = try engine.withLayout(expression, options: layout, outputs: [.svg, .png(pixelsPerPoint: 1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            XCTAssertFalse(outputs[0].fonts.isEmpty)
+        }
+    }
+
 }

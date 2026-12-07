@@ -839,7 +839,9 @@ struct Worker {
                     break
                 }
                 let useLimits: Bool
-                if metrics.context.usesOperatorDelimiterContract, let intent = typedOperator(baseNode, nodes: nodes) {
+                if node.stackedAttachmentIntent != nil {
+                    useLimits = true
+                } else if metrics.context.usesOperatorDelimiterContract, let intent = typedOperator(baseNode, nodes: nodes) {
                     guard metrics.operatorSelection?.operatorIDs.contains(intent.definitionID) == true else {
                         throw unsupported(baseNode, "Unselected finite operator intent")
                     }
@@ -850,10 +852,17 @@ struct Worker {
                     guard placement == .side else { throw unsupported(node, "Limits require a supported large operator") }
                     useLimits = false
                 }
-                box = useLimits ? (metrics.context.usesOperatorDelimiterContract
-                    ? operatorLimits(base: base, lower: lo, upper: hi, style: style)
-                    : limits(base: base, lower: lo, upper: hi, style: style)) :
-                    scripts(base: base, lower: lo, upper: hi, style: style, character: metrics.context.usesFeatureContract ? FeatureContract.nucleus(of: baseID, nodes: nodes) == .character || base.featureScriptAnchor != nil : isCharacter(baseID, nodes: nodes))
+                if let attachment = node.stackedAttachmentIntent {
+                    let shifted = attachment.command == .stackrel && FeatureContract.nucleus(of: baseID, nodes: nodes) == .character
+                        ? shiftedOperator(base, style: style) : base
+                    box = operatorLimits(base: shifted, lower: lo, upper: hi, style: style,
+                                         suppressItalic: attachment.command != .stackrel)
+                } else {
+                    box = useLimits ? (metrics.context.usesOperatorDelimiterContract
+                        ? operatorLimits(base: base, lower: lo, upper: hi, style: style)
+                        : limits(base: base, lower: lo, upper: hi, style: style)) :
+                        scripts(base: base, lower: lo, upper: hi, style: style, character: metrics.context.usesFeatureContract ? FeatureContract.nucleus(of: baseID, nodes: nodes) == .character || base.featureScriptAnchor != nil : isCharacter(baseID, nodes: nodes))
+                }
         default: throw ContractError.invalid("Unexpected separated layout node")
         }
         return box
