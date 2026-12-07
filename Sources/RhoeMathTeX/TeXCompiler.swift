@@ -544,6 +544,20 @@ final class CompatibilityParser {
                     if global { for index in colorScopes.indices { colorScopes[index] = .nonString } }
                 }
                 definitionCount += 1
+            case .ignoredProvide(let primitiveID, let nameID, let declaration, let arityIDs, let body, let scope):
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, try input.inspectConsumedToken(id: primitiveID).spelling == "\\providecommand",
+                      declaration.argumentIDs == [nameID] else {
+                    throw ContractError.invalid("Ignored command lost its actual declaration")
+                }
+                for argument in [declaration, body] {
+                    for ids in [argument.skippedSpaceIDs, argument.argumentIDs, argument.removedOuterBraceIDs, argument.delimiterIDs] {
+                        try input.chargeRetainedSpans(ids.count)
+                        for id in ids { _ = try input.inspectConsumedToken(id: id) }
+                    }
+                }
+                try input.chargeRetainedSpans(arityIDs.count)
+                for id in arityIDs { _ = try input.inspectConsumedToken(id: id) }
             case .currentColor(let commandID, let argumentIDs, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let actual = try argumentIDs.map { try input.inspectConsumedToken(id: $0) }
@@ -577,6 +591,20 @@ final class CompatibilityParser {
                 guard macroBuiltinControlsEnabled, scope == scopes.last,
                       ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo"].contains(invocation.spelling), selected == expected else {
                     throw ContractError.invalid("Invalid selected builtin event")
+                }
+                for argument in [first, second] {
+                    for ids in [argument.skippedSpaceIDs, argument.argumentIDs, argument.removedOuterBraceIDs, argument.delimiterIDs] {
+                        try input.chargeRetainedSpans(ids.count)
+                        for id in ids { _ = try input.inspectConsumedToken(id: id) }
+                    }
+                }
+            case .builtinChoiceText(let invocationID, let first, let second, let selected, let scope):
+                let invocation = try input.inspectConsumedToken(id: invocationID)
+                let expected = invocation.spelling == "\\@secondoftwo" ? 2 : 1
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      macroBuiltinControlsEnabled, scope == scopes.last,
+                      ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo"].contains(invocation.spelling), selected == expected else {
+                    throw ContractError.invalid("Invalid text-mode builtin selection")
                 }
                 for argument in [first, second] {
                     for ids in [argument.skippedSpaceIDs, argument.argumentIDs, argument.removedOuterBraceIDs, argument.delimiterIDs] {
@@ -1976,7 +2004,8 @@ final class CompatibilityParser {
         guard ownedMacroCursor == nil, cursor == 0, limit == tokens.count else {
             throw ContractError.invalid("Macro input requires an unconsumed parser tape and one cursor")
         }
-        let result = try TextMacroParserCursor(state: makeMacroState(), builtinControls: builtinControls)
+        let result = try TextMacroParserCursor(state: makeMacroState(), builtinControls: builtinControls,
+            textBuiltinControls: builtinControls && compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)
         ownedMacroCursor = result
         return result
     }

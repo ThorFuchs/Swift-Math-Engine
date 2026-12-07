@@ -27,9 +27,11 @@ final class TextMacroFrontendState {
             case enterScope(id: UInt32, parent: UInt32?, openingTokenID: UInt32?)
             case leaveScope(id: UInt32, closingTokenID: UInt32?)
             case definition(id: UInt32, primitiveTokenID: UInt32, scope: UInt32?, global: Bool)
+            case ignoredProvide(primitiveTokenID: UInt32, nameID: UInt32, declaration: TextMacroScannedArgument, arityTokenIDs: [UInt32], body: TextMacroScannedArgument, scope: UInt32?)
             case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
             case noExpand(primitiveTokenID: UInt32, targetTokenID: UInt32, scope: UInt32?)
             case builtinChoice(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
+            case builtinChoiceText(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
             case expandAfter(invocationID: UInt32, deferredID: UInt32, targetID: UInt32, scope: UInt32?)
             case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
             case symbol(node: NodeID, tokenID: UInt32, scope: UInt32?)
@@ -596,13 +598,13 @@ final class TextMacroFrontendState {
     /// Expand only the head requested by a parser. Definitions, groups and
     /// unexpandable tokens are returned to the parser for execution at their
     /// real position; looking ahead must not execute a later assignment.
-    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false) throws -> TextMacroTokenReference? {
+    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false, textMode: Bool = false) throws -> TextMacroTokenReference? {
         while let token = stream.peek() {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
             if builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)) {
-                guard try expandSelectedOnce(in: &stream) else { throw ContractError.invalid("Selected expansion did not advance") }
+                guard try expandSelectedOnce(in: &stream, textMode: textMode) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
             guard case .authored = namespace.lookup(token.spelling) else { return token }
@@ -625,7 +627,7 @@ final class TextMacroFrontendState {
         try define(command: command, input: &reader)
     }
 
-    func define<Input: TextMacroScanInput>(command: TextMacroTokenReference, input: inout Input, expandedControls: Bool = false, builtinControls: Bool = false) throws {
+    func define<Input: TextMacroScanInput>(command: TextMacroTokenReference, input: inout Input, expandedControls: Bool = false, builtinControls: Bool = false, textMode: Bool = false, recordIgnored: Bool = false) throws {
         guard let known = arena[command.id], known == command else {
             throw TextMacroArgumentError.mismatchedArenaToken(command.id)
         }
@@ -650,7 +652,15 @@ final class TextMacroFrontendState {
             let exists = namespace.lookup(name.spelling) != nil || KaTeX0191DefinedControls.contains(name.spelling)
             if command.spelling == "\\newcommand", exists { throw ContractError.invalid("Command already defined") }
             if command.spelling == "\\renewcommand", !exists { throw ContractError.invalid("Command is not defined") }
-            if command.spelling == "\\providecommand", exists { return }
+            if command.spelling == "\\providecommand", exists {
+                if recordIgnored {
+                    guard let declaration = definition.declarationName else { throw ContractError.invalid("Missing provide-command declaration") }
+                    try work.charge(.tokens)
+                    lifecycle.append(.ignoredProvide(primitiveTokenID: command.id, nameID: definition.nameID,
+                        declaration: declaration, arityTokenIDs: definition.arityTokenIDs, body: definition.body, scope: scopeIDs.last))
+                }
+                return
+            }
         }
         if expanded {
             guard expandedControls || definition.terminalInsertedBraceID == nil else {
@@ -668,7 +678,7 @@ final class TextMacroFrontendState {
                 try work.charge(.tokens)
                 references.append(token)
             }
-            var result = try expandKnownStream(references, rejectUnexpandedControls: true, selectedControls: expandedControls, builtinControls: builtinControls)
+            var result = try expandKnownStream(references, rejectUnexpandedControls: true, selectedControls: expandedControls, builtinControls: builtinControls, textMode: textMode)
             if expandedControls, let inserted = definition.terminalInsertedBraceID {
                 guard result.last?.id == inserted else { throw ContractError.invalid("Expanded definition lost its inserted brace") }
                 result.removeLast()
@@ -762,13 +772,13 @@ final class TextMacroFrontendState {
     /// Expand known authored macro tokens from a bounded stack of immutable
     /// chunks. It does not execute definition primitives or build notation;
     /// the real parser must drive those boundaries at its own scope points.
-    func expandKnownStream(_ input: [TextMacroTokenReference], rejectUnexpandedControls: Bool = false, selectedControls: Bool = false, builtinControls: Bool = false) throws -> [TextMacroTokenReference] {
+    func expandKnownStream(_ input: [TextMacroTokenReference], rejectUnexpandedControls: Bool = false, selectedControls: Bool = false, builtinControls: Bool = false, textMode: Bool = false) throws -> [TextMacroTokenReference] {
         var stream = TextMacroTokenStream()
         try stream.push(input, work: &work)
         var output: [TextMacroTokenReference] = []
         while let next = stream.peek() {
             if builtinControls && isSelectedBuiltin(next.spelling) && !isAuthored(next.spelling) {
-                guard try expandSelectedOnce(in: &stream) else { throw ContractError.invalid("Selected expansion did not advance") }
+                guard try expandSelectedOnce(in: &stream, textMode: textMode) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
             guard let token = try stream.pop(work: &work) else { throw ContractError.invalid("Missing macro token") }
@@ -817,7 +827,7 @@ final class TextMacroFrontendState {
 
     /// Expand exactly one head. Nested expandafter operations use bounded
     /// explicit frames; the deferred tokens and arguments remain real arena IDs.
-    private func expandSelectedOnce(in stream: inout TextMacroTokenStream) throws -> Bool {
+    private func expandSelectedOnce(in stream: inout TextMacroTokenStream, textMode: Bool = false) throws -> Bool {
         struct Deferred { let invocation: UInt32; let token: TextMacroTokenReference; let target: UInt32 }
         var frames: [Deferred] = [], expanded = false
         while let head = stream.peek() {
@@ -841,7 +851,7 @@ final class TextMacroFrontendState {
                 try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
                 let first = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
                 let second = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
-                let selected = head.spelling == "\\@firstoftwo" ? 1 : 2
+                let selected = head.spelling == "\\@firstoftwo" || (head.spelling == "\\TextOrMath" && textMode) ? 1 : 2
                 let ids = selected == 1 ? first.argumentIDs : second.argumentIDs
                 for argument in [first, second] {
                     for count in [argument.skippedSpaceIDs.count, argument.argumentIDs.count, argument.removedOuterBraceIDs.count, argument.delimiterIDs.count] { try work.charge(.tokens, amount: count) }
@@ -850,7 +860,11 @@ final class TextMacroFrontendState {
                 let references = try ids.map { id -> TextMacroTokenReference in
                     guard let token = arena[id] else { throw ContractError.invalid("Missing builtin argument token") }; return token
                 }
-                lifecycle.append(.builtinChoice(invocationID: invocation.id, first: first, second: second, selected: selected, scope: scopeIDs.last))
+                if textMode {
+                    lifecycle.append(.builtinChoiceText(invocationID: invocation.id, first: first, second: second, selected: selected, scope: scopeIDs.last))
+                } else {
+                    lifecycle.append(.builtinChoice(invocationID: invocation.id, first: first, second: second, selected: selected, scope: scopeIDs.last))
+                }
                 try stream.push(references, work: &work); expanded = true; break
             }
             if !frames.isEmpty {

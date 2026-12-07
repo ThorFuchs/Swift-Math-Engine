@@ -79,12 +79,16 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             children.append(node); pendingMath = nil
         }
         while let raw = try (input.hasCachedLookahead ? input.peekText() : input.peekRaw()) {
-            // The selected cursor's old builtin policy is math-only. Refuse
-            // controls before expansion here; expanding TextOrMath in text
-            // mode with that policy would silently select the wrong branch.
+            // The current selection expands the shared builtins with text
+            // semantics; older selections retain their original boundary.
             let token: TextMacroParserCursor.Token
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                   ["\\def", "\\gdef", "\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(expanded.spelling) {
+                    try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled, textMode: true)
+                    continue
+                }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, expanded.spelling == "\\sout" {
                     guard let actual = try input.consume() else { throw ContractError.invalid("Missing strikeout command") }
                     awaitingChild = true

@@ -308,6 +308,22 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testTextMathMacroCompositionOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let source = #"\def\M#1{\TextOrMath{\textbf{#1}}{\sqrt{#1}}}\text{\M{ab} $\M{x}$}+\frac{1}{2}"#
+            let expression = try engine.compile(source)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("<msqrt"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options:options.layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content:MathView(expression:expression, options:options))
+                renderer.scale = 2; XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testRecursiveFractionMetadataAndGroupedAccentOnSimulator() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

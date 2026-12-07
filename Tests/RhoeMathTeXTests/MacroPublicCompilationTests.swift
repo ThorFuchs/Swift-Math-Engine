@@ -63,6 +63,42 @@ final class MacroPublicCompilationTests: XCTestCase {
         XCTAssertTrue(fraction.origin.spans.contains { $0.source.documentID == "metadata.definition" })
     }
 
+    func testTextModeBuiltinTraceAndHistoricalBoundary() throws {
+        let source = #"\text{\TextOrMath{A}{B} $\TextOrMath{C}{x}$}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key:.init(documentID:"text-mode-choice", revision:1), text:source, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:document), registry:registry.identity, mode:.inline)
+        let compiler = TeXCompiler(registry:registry)
+        guard case .rejected = try compiler.compileMacro(.init(compile:compile, selection:.sharedV14)) else { return XCTFail("Earlier text builtin boundary changed") }
+        guard case .compiled(let value) = try compiler.compileMacro(.init(compile:compile, selection:.sharedV15)) else { return XCTFail("Expected text-mode choice") }
+        let trace = value.inspection.trace
+        XCTAssertTrue(trace.events.contains { if case .builtinChoiceText(_, _, _, 1, _) = $0 { true } else { false } })
+        let textChoice = try XCTUnwrap(trace.events.first { if case .builtinChoiceText = $0 { true } else { false } })
+        guard case .builtinChoiceText(let invocation, let first, let second, _, _) = textChoice else { return XCTFail("Missing text choice") }
+        func spelling(_ id: UInt32) -> String? { trace.originals.first { $0.id == id }?.spelling }
+        XCTAssertEqual(spelling(invocation), "\\TextOrMath")
+        XCTAssertEqual(first.tokenIDs.compactMap(spelling).joined(), "A")
+        XCTAssertEqual(second.tokenIDs.compactMap(spelling).joined(), "B")
+        XCTAssertTrue(trace.events.contains { if case .builtinChoice(_, _, _, 2, _) = $0 { true } else { false } })
+        XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(value.inspection)), value.inspection)
+    }
+
+    func testIgnoredTextProvideKeepsItsConsumedDeclaration() throws {
+        let source = #"\def\A{q}\text{\providecommand{\A}[1]{bad#1}\A}"#
+        let registry = try RegistrySnapshot.w24EverydaySource()
+        let document = SourceDocument(key:.init(documentID:"ignored-provide", revision:1), text:source, profile:W24Contract.sourceProfile)
+        let compile = try CompileRequest(sources:.init(primary:document), registry:registry.identity, mode:.inline)
+        guard case .compiled(let value) = try TeXCompiler(registry:registry).compileMacro(.init(compile:compile, selection:.sharedV15)) else { return XCTFail("Expected no-op provide-command") }
+        let trace = value.inspection.trace
+        let event = try XCTUnwrap(trace.events.first { if case .ignoredProvide = $0 { true } else { false } })
+        guard case .ignoredProvide(let primitive, let name, let declaration, let arity, let body, _) = event else { return XCTFail("Missing declaration") }
+        func spelling(_ id: UInt32) -> String? { trace.originals.first { $0.id == id }?.spelling }
+        XCTAssertEqual(spelling(primitive), "\\providecommand"); XCTAssertEqual(spelling(name), "\\A")
+        XCTAssertEqual(declaration.tokenIDs, [name]); XCTAssertTrue(arity.contains { spelling($0) == "1" })
+        XCTAssertTrue(body.tokenIDs.contains { spelling($0) == "#" })
+        XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from:JSONEncoder().encode(value.inspection)), value.inspection)
+    }
+
     private func request(_ source: String, revision: UInt64 = 1) throws -> MacroCompileRequest {
         let document = SourceDocument(key: .init(documentID: "public-macro", revision: revision), text: source, profile: W24Contract.sourceProfile)
         let compile = try CompileRequest(sources: .init(primary: document), registry: RegistrySnapshot.w24EverydaySource().identity, mode: .inline)

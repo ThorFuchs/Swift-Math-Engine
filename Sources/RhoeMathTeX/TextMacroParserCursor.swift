@@ -14,6 +14,7 @@ final class TextMacroParserCursor {
     private let state: TextMacroFrontendState
     var failedExpansionSpans: [SourceSpan] { state.failedExpansionSpans }
     private let builtinControls: Bool
+    private let textBuiltinControls: Bool
     private var stream = TextMacroTokenStream()
     private var cached: Token?
     private var lastConsumed: TextMacroTokenReference?
@@ -26,8 +27,8 @@ final class TextMacroParserCursor {
     private var capturedArgumentLocations: [TextMacroFrontendState.ParserLocation]?
     private var failed = false
 
-    init(state: TextMacroFrontendState, builtinControls: Bool = false) throws {
-        self.state = state; self.builtinControls = builtinControls
+    init(state: TextMacroFrontendState, builtinControls: Bool = false, textBuiltinControls: Bool = false) throws {
+        self.state = state; self.builtinControls = builtinControls; self.textBuiltinControls = textBuiltinControls
         try state.push(state.references, onto: &stream)
     }
 
@@ -43,13 +44,13 @@ final class TextMacroParserCursor {
             return token
         } catch { failed = true; throw error }
     }
-    /// Text mode expands request-local user macros only. Math-only builtins
-    /// are not selected here; an unselected control remains visible to reject.
+    /// The current selection also expands shared builtins with text-mode
+    /// semantics; earlier selections retain their original text boundary.
     func peekText() throws -> Token? {
         try requireUsable()
         if let cached { return cached }
         do {
-            guard let reference = try state.expandedHead(in: &stream, builtinControls: false) else { return nil }
+            guard let reference = try state.expandedHead(in: &stream, builtinControls: textBuiltinControls, textMode: textBuiltinControls) else { return nil }
             let token = Token(reference: reference, location: try state.parserLocation(for: reference))
             cached = token
             return token
@@ -72,14 +73,14 @@ final class TextMacroParserCursor {
 
     /// The parser calls this only when the actual current token is a definition
     /// primitive. Definitions in future input must not run during lookahead.
-    func executeDefinition(expandedControls: Bool = false) throws {
+    func executeDefinition(expandedControls: Bool = false, textMode: Bool = false) throws {
         try requireUsable()
         do {
             guard let current = try peek(), ["\\def", "\\gdef", "\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(current.spelling) else {
                 throw ContractError.invalid("Macro parser cursor expected a definition primitive")
             }
             guard let consumed = try consume() else { throw ContractError.invalid("Missing definition primitive") }
-            try state.define(command: consumed.reference, input: &stream, expandedControls: expandedControls, builtinControls: builtinControls)
+            try state.define(command: consumed.reference, input: &stream, expandedControls: expandedControls, builtinControls: builtinControls, textMode: textMode, recordIgnored: textBuiltinControls)
             lastConsumed = nil
         } catch { failed = true; throw error }
     }
