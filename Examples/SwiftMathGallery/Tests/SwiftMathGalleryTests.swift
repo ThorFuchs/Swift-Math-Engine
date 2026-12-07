@@ -46,4 +46,19 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
         XCTAssertNoThrow(try engine.compile("x+1"))
     }
+    func testMacroNamedOperatorUsesBothPhysicalProfiles() throws {
+        let engine = MathEngine()
+        var options = MathCompileOptions()
+        options.macroSet = MathMacroSet([.init(source: #"\def\N#1{\operatorname*{#1}\limits}"#, documentID: "caller.named")])
+        let source = #"\frac{\N{rank}_{i}}{2}"#
+        let expression = try engine.compile(source, options: options)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains(source))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var layout = MathLayoutOptions(); layout.profile = profile
+            let rendered = try engine.withLayout(expression, options: layout, outputs: [.svg, .pdf, .png(pixelsPerPoint: 1)]) { $0 }
+            XCTAssertEqual(rendered.map(\.mediaType), ["image/svg+xml", "application/pdf", "image/png"])
+            XCTAssertFalse(rendered[0].fonts.isEmpty)
+        }
+    }
+
 }

@@ -388,6 +388,7 @@ final class CompatibilityParser {
         var nextScope: UInt32 = 0
         var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0
         var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
+        var namedOperatorOrigins: [NodeID: [SourceSpan]] = [:]
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
         var matrixFenceNodes = Set<NodeID>(), matrixDelimiterNodes = Set<NodeID>()
         var arrayPreambleNodes = Set<NodeID>()
@@ -497,6 +498,31 @@ final class CompatibilityParser {
                       symbolID == definition.id, text == definition.logicalText else {
                     throw ContractError.invalid("Macro operator differs from its actual command or scope")
                 }
+            case .namedOperator(let node, let commandID, let starID, let scope):
+                let command = try input.inspectConsumedToken(id: commandID)
+                let star = try starID.map { try input.inspectConsumedToken(id: $0) }
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, operatorNodes.insert(node).inserted,
+                      Int(node.rawValue) < builder.nodes.count,
+                      command.spelling == "\\operatorname", star == nil || star?.spelling == "*",
+                      let intent = builder.nodes[Int(node.rawValue)].operatorIntent,
+                      intent.definitionID == (star == nil ? "\\operatorname" : "\\operatorname*"),
+                      case .row(let children) = builder.nodes[Int(node.rawValue)].kind, children.count == 1,
+                      Int(children[0].rawValue) < builder.nodes.count,
+                      builder.nodes[Int(node.rawValue)].fontScope == .roman,
+                      builder.nodes[Int(node.rawValue)].origin.recipeID == "operator:" + intent.definitionID,
+                      builder.nodes[Int(node.rawValue)].origin.expansions.count == 1,
+                      let expansion = builder.nodes[Int(node.rawValue)].origin.expansions.first,
+                      expansion.operatorDefinition == (try OperatorBuiltinDefinition(macroName: "\\operatorname")),
+                      macroPilotSpans(command.location).contains(expansion.invocation) else {
+                    throw ContractError.invalid("Named operator differs from its actual command, star or body")
+                }
+                let expected = macroPilotSpans(command.location) + (star.map { macroPilotSpans($0.location) } ?? [])
+                    + builder.nodes[Int(children[0].rawValue)].origin.spans
+                guard builder.nodes[Int(node.rawValue)].origin.spans.starts(with: expected) else {
+                    throw ContractError.invalid("Named operator lost its command or argument provenance")
+                }
+                namedOperatorOrigins[node] = expected
             case .directSpace(let node, let tokenID, let scope):
                 let token = try input.inspectConsumedToken(id: tokenID)
                 guard (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)),
@@ -541,6 +567,7 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Limit control differs from the actual consumed token")
                 }
                 limitCounts[node] = index + 1
+                if namedOperatorOrigins[node] != nil { namedOperatorOrigins[node]! += macroPilotSpans(token.location) }
             case .delimiter(let node, let commandID, let delimiterID, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let delimiter = try input.inspectConsumedToken(id: delimiterID)
@@ -785,6 +812,9 @@ final class CompatibilityParser {
         }
         guard builder.nodes.filter({ $0.negatedRelationIntent != nil }).count == relationNodes.count else {
             throw ContractError.invalid("Macro relation has no authenticated token binding")
+        }
+        guard namedOperatorOrigins.allSatisfy({ node, spans in builder.nodes[Int(node.rawValue)].origin.spans == spans }) else {
+            throw ContractError.invalid("Named operator limit-control provenance differs from its actual tokens")
         }
         guard operatorNodes.allSatisfy({ id in builder.nodes[Int(id.rawValue)].operatorIntent?.controls.count == limitCounts[id, default: 0] }) else {
             throw ContractError.invalid("Unbound macro limit control")

@@ -33,6 +33,7 @@ final class TextMacroFrontendState {
             case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
             case symbol(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case directOperator(node: NodeID, tokenID: UInt32, scope: UInt32?)
+            case namedOperator(node: NodeID, commandID: UInt32, starID: UInt32?, scope: UInt32?)
             case directSpace(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case directRelation(node: NodeID, tokenID: UInt32, scope: UInt32?)
             case limitControl(node: NodeID, tokenID: UInt32, scope: UInt32?)
@@ -316,6 +317,14 @@ final class TextMacroFrontendState {
         }
         try work.charge(.tokens)
         lifecycle.append(.directOperator(node: node, tokenID: token.id, scope: scopeIDs.last))
+    }
+    func recordNamedOperator(node: NodeID, commandID: UInt32, starID: UInt32?) throws {
+        guard arena[commandID]?.spelling == "\\operatorname",
+              starID.map({ arena[$0]?.spelling == "*" }) ?? true else {
+            throw ContractError.invalid("Named operator requires actual command and star tokens")
+        }
+        try work.charge(.tokens)
+        lifecycle.append(.namedOperator(node: node, commandID: commandID, starID: starID, scope: scopeIDs.last))
     }
     func recordDirectSpace(node: NodeID, token: TextMacroTokenReference) throws {
         guard let known = arena[token.id], known == token else {

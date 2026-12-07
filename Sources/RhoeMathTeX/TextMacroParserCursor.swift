@@ -235,6 +235,11 @@ final class TextMacroParserCursor {
             lastConsumed = nil
         } catch { failed = true; throw error }
     }
+    func bindNamedOperator(node: NodeID, commandID: UInt32, starID: UInt32?) throws {
+        try requireUsable()
+        do { try state.recordNamedOperator(node: node, commandID: commandID, starID: starID) }
+        catch { failed = true; throw error }
+    }
     func bindDirectSpace(node: NodeID, tokenID: UInt32) throws {
         try requireUsable()
         do {

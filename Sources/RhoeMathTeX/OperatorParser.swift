@@ -14,7 +14,12 @@ extension CompatibilityParser {
             throw ContractError.invalid("Limit controls require an actual direct operator")
         }
         let contributors = macroPilotSpans(token.location)
-        guard let span = try contributors.last(where: { try request.sources.primary.slice($0) == token.spelling }),
+        let documents = [request.sources.primary] + request.sources.definitions
+        guard let span = contributors.last(where: { span in
+                  guard let source = documents.first(where: { $0.key == span.source }),
+                        let text = try? source.slice(span) else { return false }
+                  return text == token.spelling
+              }),
               intent.controls.last.map({ $0.span.source == span.source && $0.span.end <= span.start }) ?? true,
               contributors.count <= request.budgets.tokens - node.origin.spans.count,
               intent.controls.count < request.budgets.tokens else {

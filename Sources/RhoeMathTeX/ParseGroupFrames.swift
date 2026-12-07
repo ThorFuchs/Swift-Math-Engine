@@ -129,6 +129,14 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), next.spelling == "\\operatorname" {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Named operator requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroNamedOperatorFrame(command: command, depth: depth))
+                return
+            }
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                let next = try input.peek(), let font = p.registry.fontCommand(for: next.spelling) {
                 guard functionContext.permits(allowedInArgument: font.allowedInPrimitiveArgument),
                       let command = try input.consume() else {
@@ -276,6 +284,80 @@ final class TeXGroupFrame: TeXParseFrame {
 
 /// A font owner is parsed on the same live macro cursor and restores its
 /// enclosing alphabet even when a nested argument fails.
+final class TeXMacroNamedOperatorFrame: TeXParseFrame {
+    let command: TextMacroParserCursor.Token
+    let depth: Int
+    private var waiting = false
+    private var star: TextMacroParserCursor.Token?
+    private var owner: NodeID?
+    private var outer: MathAlphabet?
+    private var ownsAlphabet = false
+    private var ownsNameBody = false
+
+    init(command: TextMacroParserCursor.Token, depth: Int) { self.command = command; self.depth = depth }
+
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing named-operator cursor") }
+        if !waiting {
+            // This finite builtin may not ignore caller overrides of its helpers.
+            for helper in ["\\@ifstar", "\\@ifnextchar", "\\@firstoftwo", "\\@secondoftwo", "\\operatornamewithlimits", "\\operatorname@"] {
+                if try input.hasAuthoredDefinition(helper) {
+                    throw try p.macroPilotFailure("Redefined operator-name helper requires dynamic expansion", input: input)
+                }
+            }
+            let builtin = try OperatorBuiltinDefinition(macroName: "\\operatorname")
+            if !p.pinnedDefinitions.contains(builtin.macroName) {
+                let bytes = builtin.replacement.text.utf8.count
+                guard bytes <= p.remainingDefinitionBytes else { throw ContractError.limitExceeded("operator definition bytes") }
+                try input.chargePinnedDefinitionBytes(bytes)
+                p.remainingDefinitionBytes -= bytes
+                p.pinnedDefinitions.insert(builtin.macroName)
+            }
+            for _ in 0..<(1 + builtin.helpers.count) { try input.chargePinnedMacroExpansion() }
+            while let next = try input.peek(), next.spelling == " " { _ = try input.consume() }
+            if let next = try input.peek(), next.spelling == "*" { star = try input.consume() }
+            let spans = p.macroPilotSpans(command.location)
+            guard !spans.isEmpty else { throw ContractError.invalid("Named operator lacks command provenance") }
+            owner = try p.builder.reserve(origin: .init(spans: spans))
+            outer = p.alphabet; p.alphabet = .roman; ownsAlphabet = true
+            p.operatorNameBodyDepth += 1; ownsNameBody = true; waiting = true
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+            return
+        }
+        guard let owner else { throw ContractError.invalid("Missing named operator owner") }
+        let body = try m.takeNode()
+        let bodyNode = p.builder.nodes[Int(body.rawValue)]
+        if case .group(let child) = bodyNode.kind { try p.normalizeNameLeaves(child, owner: owner) }
+        else { try p.normalizeNameLeaves(body, owner: owner) }
+        let spans = p.macroPilotSpans(command.location) + (star.map { p.macroPilotSpans($0.location) } ?? []) + bodyNode.origin.spans
+        guard spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("operator-name provenance") }
+        try input.chargeRetainedSpans(spans.count)
+        let id = star == nil ? "\\operatorname" : "\\operatorname*"
+        guard p.registry.operatorDefinition(for: id) != nil else { throw ContractError.invalid("Named operator is absent from registry") }
+        let builtin = try OperatorBuiltinDefinition(macroName: "\\operatorname")
+        let documents = [p.request.sources.primary] + p.request.sources.definitions
+        guard let invocation = p.macroPilotSpans(command.location).first(where: { span in
+            guard let source = documents.first(where: { $0.key == span.source }),
+                  let text = try? source.slice(span) else { return false }
+            return text == "\\operatorname"
+        }) else { throw ContractError.invalid("Named operator has no authored command contributor") }
+        let expansion = ExpansionOrigin(macroName: "\\operatorname", invocation: invocation,
+            definition: nil, operatorDefinition: builtin)
+        try p.builder.replace(.init(id: owner, kind: .row([body]),
+            origin: .init(spans: spans, expansions: [expansion], recipeID: "operator:" + id), fontScope: .roman,
+            operatorIntent: .init(definitionID: id)))
+        try input.bindNamedOperator(node: owner, commandID: command.id, starID: star?.id)
+        restore(p); m.finishNode(owner)
+    }
+
+    private func restore(_ p: CompatibilityParser) {
+        if ownsAlphabet { p.alphabet = outer; ownsAlphabet = false }
+        if ownsNameBody { p.operatorNameBodyDepth -= 1; ownsNameBody = false }
+    }
+    func unwind(_ m: TeXParseMachine, error: inout any Error) { restore(m.parser) }
+}
+
 final class TeXMacroFontFrame: TeXParseFrame {
     let command: TextMacroParserCursor.Token
     let font: FontCommandDeclaration

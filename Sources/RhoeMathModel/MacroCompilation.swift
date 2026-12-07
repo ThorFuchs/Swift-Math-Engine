@@ -185,6 +185,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case expandAfter(invocationID: UInt32, deferredID: UInt32, targetID: UInt32, scope: UInt32?)
         case symbol(node: NodeID, tokenID: UInt32, scope: UInt32?)
         case directOperator(node: NodeID, tokenID: UInt32, scope: UInt32?)
+        case namedOperator(node: NodeID, commandID: UInt32, starID: UInt32?, scope: UInt32?)
         case directSpace(node: NodeID, tokenID: UInt32, scope: UInt32?)
         case directRelation(node: NodeID, tokenID: UInt32, scope: UInt32?)
         case limitControl(node: NodeID, tokenID: UInt32, scope: UInt32?)
