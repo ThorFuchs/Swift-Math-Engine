@@ -99,14 +99,6 @@ final class SVGPublicTests: XCTestCase {
                 throw CallbackFailure.expected
             }) { XCTAssertTrue($0 is CallbackFailure) }
         }
-        #if os(Linux)
-        XCTAssertThrowsError(try engine.pdf(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unavailable)
-        }
-        XCTAssertThrowsError(try engine.png(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unavailable)
-        }
-        #endif
     }
 
     func testCallerMacroAndMalformedInput() throws {

@@ -17,3 +17,5 @@ On Linux x86_64 in a GitHub Codespace, Swift 6.4.2 and Ubuntu FreeType `2.13.2+d
 A broader optional run also attempted two historical incremental-digest tests; both stopped in setup because the original restored fixtures were absent. Their assertions did not run. On macOS, 31 selected public API, SVG, CLI and SwiftUI tests passed. The FreeType provider was additionally compared locally with CoreText for the pinned KaTeX glyph and representative formula geometry; this does not establish pixel identity.
 
 The subsequent ARM64 development checks are recorded in [SM06.1.2](../SM06.1.2/README.md).
+
+The subsequent Linux PNG and PDF implementation is described in [SM06.2](../SM06.2/README.md).

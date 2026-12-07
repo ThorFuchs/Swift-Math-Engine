@@ -3,7 +3,7 @@ import XCTest
 
 #if os(macOS) || os(Linux)
 final class SwiftMathCLITests: XCTestCase {
-    private func runCLI(_ arguments: [String], input: String = "") throws -> (Int32, String, String) {
+    private func runBinaryCLI(_ arguments: [String], input: String = "") throws -> (Int32, Data, String) {
         let bundle = Bundle(for: Self.self).bundleURL
         let candidates = [bundle.appendingPathComponent("swift-math"),
                           bundle.deletingLastPathComponent().appendingPathComponent("swift-math")]
@@ -19,7 +19,12 @@ final class SwiftMathCLITests: XCTestCase {
         let out = stdout.fileHandleForReading.readDataToEndOfFile()
         let err = stderr.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        return (process.terminationStatus, String(decoding: out, as: UTF8.self), String(decoding: err, as: UTF8.self))
+        return (process.terminationStatus, out, String(decoding: err, as: UTF8.self))
+    }
+
+    private func runCLI(_ arguments: [String], input: String = "") throws -> (Int32, String, String) {
+        let result = try runBinaryCLI(arguments, input: input)
+        return (result.0, String(decoding: result.1, as: UTF8.self), result.2)
     }
 
     func testVersionAndStdinChecks() throws {
@@ -67,6 +72,39 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(wrongOption.0, 2)
     }
     #endif
+
+    func testPNGAndPDFFilesForBothProfiles() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for profile in ["katex", "opentype"] {
+            for format in ["png", "pdf"] {
+                let output = root.appendingPathComponent("\(profile).\(format)")
+                let result = try runCLI(["render", "-", "--format", format, "--profile", profile, "-o", output.path], input: #"\frac{x}{2}"#)
+                XCTAssertEqual(result.0, 0, result.2)
+                XCTAssertEqual(result.1, "")
+                XCTAssertEqual(result.2, "")
+                let bytes = try Data(contentsOf: output)
+                if format == "png" { XCTAssertEqual(Array(bytes.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10]) }
+                else { XCTAssertTrue(bytes.starts(with: Array("%PDF".utf8))) }
+            }
+        }
+    }
+
+    func testPhysicalBinaryStdoutAndMalformedInput() throws {
+        let png = try runBinaryCLI(["render", "-", "--format", "png"], input: "x+1")
+        XCTAssertEqual(png.0, 0, png.2)
+        XCTAssertEqual(Array(png.1.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
+        XCTAssertEqual(png.2, "")
+        let pdf = try runBinaryCLI(["render", "-", "--format", "pdf"], input: "x+1")
+        XCTAssertEqual(pdf.0, 0, pdf.2)
+        XCTAssertTrue(pdf.1.starts(with: Array("%PDF".utf8)))
+        XCTAssertEqual(pdf.2, "")
+        let malformed = try runBinaryCLI(["render", "-", "--format", "png"], input: "x^")
+        XCTAssertEqual(malformed.0, 2)
+        XCTAssertTrue(malformed.1.isEmpty)
+        XCTAssertTrue(malformed.2.contains("invalidSyntax"))
+    }
 
     func testStableFailureCodes() throws {
         let unsupported = try runCLI(["render", "--format", "unknown"])

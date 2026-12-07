@@ -61,9 +61,6 @@ extension MathEngine {
         return try body(snapshots)
         #elseif canImport(SwiftMathFreeType)
         guard !outputs.isEmpty, outputs.count <= 8 else { throw MathOutputError(.failed, "One to eight outputs are required") }
-        guard outputs.allSatisfy({ if case .svg = $0 { return true }; return false }) else {
-            throw MathOutputError(.unavailable, "Only SVG physical output is available on Linux")
-        }
         guard options.fontProvider == nil else { throw MathOutputError(.unsupported, "Custom fonts are not supported on Linux") }
         guard case .macro(let compilation) = expression.storage else {
             throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
@@ -77,21 +74,32 @@ extension MathEngine {
         if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) {
             throw MathOutputError(.failed, "Request cancelled")
         }
-        let snapshot: MathRenderedOutput
+        let snapshots: [MathRenderedOutput]
         do {
             let color = (options.foreground.red, options.foreground.green, options.foreground.blue, options.foreground.alpha)
-            let value = try options.profile == .kaTeXCompatible
-                ? FreeTypeSVGRenderer.kaTeX(compilation: compilation, registry: expression.registry, pointSize: options.pointSize, padding: options.padding, color: color)
-                : FreeTypeSVGRenderer.openType(compilation: compilation, registry: expression.registry, pointSize: options.pointSize, padding: options.padding, color: color)
-            snapshot = MathRenderedOutput(data: value.data, mediaType: "image/svg+xml", width: value.width,
-                height: value.height, baseline: value.baseline,
-                fonts: value.fonts.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
+            let requested: [FreeTypeSVGRenderer.Output] = outputs.map {
+                switch $0 {
+                case .svg: .svg
+                case .pdf: .pdf
+                case .png(let scale): .png(pixelsPerPoint: scale)
+                }
+            }
+            let values = try options.profile == .kaTeXCompatible
+                ? FreeTypeSVGRenderer.kaTeX(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
+                                            padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels)
+                : FreeTypeSVGRenderer.openType(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
+                                               padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels)
+            snapshots = values.map { value in
+                MathRenderedOutput(data: value.data, mediaType: value.mediaType, width: value.width,
+                    height: value.height, baseline: value.baseline,
+                    fonts: value.fonts.map { .init(id: $0.id.rawValue, sha256: $0.binarySHA256.hex, faceIndex: $0.faceIndex, postScriptName: $0.postScriptName) })
+            }
         } catch let error as MathOutputError { throw error }
         catch { throw MathOutputError(.failed, String(describing: error)) }
         if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) {
             throw MathOutputError(.failed, "Request cancelled")
         }
-        return try body(outputs.map { _ in snapshot })
+        return try body(snapshots)
         #else
         throw MathOutputError(.unavailable, "Physical rendering is unavailable on this platform")
         #endif

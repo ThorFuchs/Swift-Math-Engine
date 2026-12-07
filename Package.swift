@@ -166,8 +166,9 @@ package.targets += [
 
 #if os(Linux)
 package.targets += [
+    .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype6-dev"])]),
-    .target(name: "SwiftMathFreeType", dependencies: ["CFreeType", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
-    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "RhoeMathModel", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "SwiftMathEngine"])
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "RhoeMathModel", "RhoeMathFontData", "RhoeMathCatalog", "RhoeMathKaTeXResources", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathOpenTypeResources", "SwiftMathSVG", "SwiftMathDigest"]),
+    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "RhoeMathModel", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", "RhoeMathCatalog", "RhoeMathContractFixtures", "SwiftMathEngine"])
 ]
 #endif

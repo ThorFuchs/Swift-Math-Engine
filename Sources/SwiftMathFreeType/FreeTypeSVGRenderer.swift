@@ -5,23 +5,25 @@ import RhoeMathLayout
 import RhoeMathNotation
 import SwiftMathSVG
 
-/// Resolves an authenticated compilation through the existing layout and SVG serializer.
+/// Resolves an authenticated compilation through the existing layout and display list.
 package enum FreeTypeSVGRenderer {
+    package enum Output { case svg, pdf, png(pixelsPerPoint: Double) }
     package struct Result {
         package let data: Data
+        package let mediaType: String
         package let width, height, baseline: Double
         package let fonts: [FontResource]
     }
 
     package static func kaTeX(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
                               pointSize: Double, padding: Double, color: (Double, Double, Double, Double)) throws -> Result {
-        guard compilation.request.selection == .sharedV15,
-              compilation.request.compile.registry == registry.identity,
-              pointSize.isFinite, (1...512).contains(pointSize),
-              padding.isFinite, (0...1024).contains(padding),
-              [color.0, color.1, color.2, color.3].allSatisfy({ $0.isFinite && (0...1).contains($0) }) else {
-            throw ContractError.invalid("Invalid shared layout request")
-        }
+        try kaTeX(compilation: compilation, registry: registry, pointSize: pointSize, padding: padding,
+                  color: color, outputs: [.svg], maxPixels: 16_777_216)[0]
+    }
+    package static func kaTeX(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
+                              pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
+                              outputs: [Output], maxPixels: Int) throws -> [Result] {
+        try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
         let owner = try FreeTypeKaTeXOwner(registry: registry)
         return try withOwner({
             let spaces = try owner.prepareSharedTextSpaces()
@@ -30,20 +32,24 @@ package enum FreeTypeSVGRenderer {
             guard case .laidOut(let layout) = outcome else { throw ContractError.invalid("KaTeX layout did not complete: \(outcome)") }
             let list = layout.displayList
             guard list.resources == owner.closure else { throw ContractError.invalid("Display list/provider closure mismatch") }
-            let result = try render(list, padding: padding, color: color) { resource, size, glyph in
-                guard owner.closure.fonts.contains(resource) else { throw ContractError.invalid("SVG font identity mismatch") }
+            return try render(list, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels) { resource, size, glyph in
+                guard owner.closure.fonts.contains(resource) else { throw ContractError.invalid("Font identity mismatch") }
                 return try owner.face(for: resource.id).observe(glyph: glyph, pointSize: size).path
             }
-            return result
         }, close: { try owner.close() })
     }
+
     package static func openType(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
                                  pointSize: Double, padding: Double, color: (Double, Double, Double, Double)) throws -> Result {
-        guard compilation.request.selection == .sharedV15, compilation.request.compile.registry == registry.identity,
-              pointSize.isFinite, (1...512).contains(pointSize), padding.isFinite, (0...1024).contains(padding),
-              [color.0, color.1, color.2, color.3].allSatisfy({ $0.isFinite && (0...1).contains($0) }),
-              !compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) else {
-            throw ContractError.invalid("Invalid or unsupported shared OpenType layout request")
+        try openType(compilation: compilation, registry: registry, pointSize: pointSize, padding: padding,
+                     color: color, outputs: [.svg], maxPixels: 16_777_216)[0]
+    }
+    package static func openType(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
+                                 pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
+                                 outputs: [Output], maxPixels: Int) throws -> [Result] {
+        try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
+        guard !compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) else {
+            throw ContractError.invalid("Unsupported shared OpenType text layout")
         }
         let projection = try OpenTypeSemanticProjector().projectMacro(compilation)
         let owner = try FreeTypeOpenTypeOwner(profile: compilation.request.selection.openTypeProfile)
@@ -57,12 +63,28 @@ package enum FreeTypeSVGRenderer {
             guard case .laidOut(let result) = outcome else { throw ContractError.invalid("OpenType layout did not complete: \(outcome)") }
             let list = result.displayList
             guard list.resources == owner.closure else { throw ContractError.invalid("Display list/provider closure mismatch") }
-            let output = try render(list, padding: padding, color: color) { resource, size, glyph in
+            let results = try render(list, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels) { resource, size, glyph in
                 try owner.outline(resource: resource, size: size, glyph: glyph)
             }
             try owner.finish()
-            return output
+            return results
         }, close: { try owner.close() })
+    }
+
+    private static func validate(_ compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
+                                 pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
+                                 outputs: [Output], maxPixels: Int) throws {
+        guard compilation.request.selection == .sharedV15, compilation.request.compile.registry == registry.identity,
+              pointSize.isFinite, (1...512).contains(pointSize), padding.isFinite, (0...1024).contains(padding),
+              [color.0, color.1, color.2, color.3].allSatisfy({ $0.isFinite && (0...1).contains($0) }),
+              !outputs.isEmpty, outputs.count <= 8, (1...67_108_864).contains(maxPixels) else {
+            throw ContractError.invalid("Invalid shared layout request")
+        }
+        for output in outputs {
+            if case .png(let scale) = output, !scale.isFinite || scale <= 0 || scale > 8 {
+                throw ContractError.invalid("PNG pixels-per-point must be finite and in (0, 8]")
+            }
+        }
     }
 
     private static func withOwner<T>(_ work: () throws -> T, close: () throws -> Void) throws -> T {
@@ -79,17 +101,34 @@ package enum FreeTypeSVGRenderer {
     }
 
     private static func render(_ list: DisplayList, padding: Double, color: (Double, Double, Double, Double),
-                               outline: (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]) throws -> Result {
+                               outputs: [Output], maxPixels: Int,
+                               outline: (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]) throws -> [Result] {
         let frame = try FormulaViewportGeometry(metrics: list.metrics, padding: padding)
         guard frame.width > 0, frame.height > 0, frame.width <= 65_536, frame.height <= 65_536 else {
             throw ContractError.invalid("Invalid output frame")
         }
-        let viewport = SVGRenderer.Viewport(width: frame.width, height: frame.height,
-            baselineX: frame.baselineX, baselineY: frame.baselineY)
-        let foreground = SVGRenderer.Color(red: color.0, green: color.1, blue: color.2, alpha: color.3)
-        let background = SVGRenderer.Color(red: 0, green: 0, blue: 0, alpha: 0)
-        let data = try SVGRenderer.render(list, viewport: viewport, foreground: foreground, background: background, outline: outline)
-        return Result(data: data, width: frame.width, height: frame.height, baseline: frame.baselineY, fonts: list.resources.fonts)
+        return try outputs.map { output in
+            let data: Data
+            let mediaType: String
+            switch output {
+            case .svg:
+                let viewport = SVGRenderer.Viewport(width: frame.width, height: frame.height,
+                    baselineX: frame.baselineX, baselineY: frame.baselineY)
+                let foreground = SVGRenderer.Color(red: color.0, green: color.1, blue: color.2, alpha: color.3)
+                let background = SVGRenderer.Color(red: 0, green: 0, blue: 0, alpha: 0)
+                data = try SVGRenderer.render(list, viewport: viewport, foreground: foreground, background: background, outline: outline)
+                mediaType = "image/svg+xml"
+            case .pdf:
+                data = try CairoDisplayListRenderer.render(list, frame: frame, color: color, format: .pdf,
+                                                           maxPixels: maxPixels, outline: outline)
+                mediaType = "application/pdf"
+            case .png(let scale):
+                data = try CairoDisplayListRenderer.render(list, frame: frame, color: color, format: .png(pixelsPerPoint: scale),
+                                                           maxPixels: maxPixels, outline: outline)
+                mediaType = "image/png"
+            }
+            return Result(data: data, mediaType: mediaType, width: frame.width, height: frame.height,
+                          baseline: frame.baselineY, fonts: list.resources.fonts)
+        }
     }
-
 }

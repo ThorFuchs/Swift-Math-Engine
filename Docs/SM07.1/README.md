@@ -2,6 +2,8 @@
 
 > **Current RC1 scope:** macOS, iOS/iPadOS and Linux. WASI is deferred under [CT-D10](../CT-D10/README.md); the WASI observations below are retained as historical evidence.
 
+> **Current Linux physical output:** SVG, PNG and PDF are available through the shared display list; see [SM06.2](../SM06.2/README.md). Historical notes below describe their original implementation stages.
+
 This is an isolated development increment based on the SM05.1 compositional branch; it is not release admission or a claim of full KaTeX compatibility.
 
 ```swift
