@@ -574,6 +574,7 @@ struct Worker {
                 operations.append(.fillPath(try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top), node: node))
             }
         }
+        operations = try PresentationPaint.apply(operations, notation: request.notation).operations
         let ink = root.ink ?? .init(minX: 0, minY: 0, maxX: 0, maxY: 0)
         let publicInk: MathRect
         if metrics.context.usesEmptyFractionPolicy {

@@ -12,6 +12,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
     private var awaitingChild = false
     private var accentGroup = false
     private var plainGroup = false
+    private var colors: [(command: TextMacroParserCursor.Token, argument: MacroFractionArgument, color: DisplayColor, start: Int)] = []
     private var pendingMath: (opening: TextMacroParserCursor.Token, closing: String, delimiter: TextNodeIntent.Delimiter, outerAlphabet: MathAlphabet?)?
     init(command: TextMacroParserCursor.Token, depth: Int, outerStyle: TextStyleIntent = .init()) {
         self.command = command; self.depth = depth; self.outerStyle = outerStyle
@@ -75,6 +76,20 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             let token: TextMacroParserCursor.Token
             if p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)))))) {
                 guard let expanded = try input.peekText() else { break }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, expanded.spelling == "\\textcolor" {
+                    guard let actual = try input.consume() else { throw ContractError.invalid("Missing text color command") }
+                    awaitingChild = true
+                    try m.descend(self, TeXMacroColorFrame(command: actual, depth: depth + 1, declaration: false, terminator: nil, textStyle: effectiveStyle))
+                    return
+                }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, expanded.spelling == "\\color" {
+                    guard let actual = try input.consume() else { throw ContractError.invalid("Missing text color declaration") }
+                    let arg = try p.scanMacroFractionArgument(input, textMode: true)
+                    guard let color = DisplayColor.parse(arg.text) else { throw try p.macroPilotFailure("Invalid or unsupported color specification", input: input,
+                    code: DisplayColor.isValidSyntax(arg.text) ? .unsupportedFeature : .invalidSyntax) }
+                    colors.append((actual, arg, color, children.count))
+                    continue
+                }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                    expanded.spelling == "$" || expanded.spelling == "\\(" {
                     guard let opening = try input.consume(), opening.id == expanded.id else { throw ContractError.invalid("Missing text math opening") }
@@ -174,6 +189,17 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             children.append(try p.appendMacroPilotTextLeaf(token: actual, input: input))
         }
         guard let origin = argument, input.isAtArgumentEnd else { throw ContractError.invalid("Text argument did not finish at its boundary") }
+        for entry in colors.reversed() {
+            let body = try p.appendMacroPilotRow(Array(children[entry.start...]), input: input)
+            let spans = p.macroPilotSpans(entry.command.location) + entry.argument.spans + p.builder.nodes[Int(body.rawValue)].origin.spans
+            guard spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("text color provenance") }
+            try input.chargeRetainedSpans(spans.count)
+            let intent = PresentationIntent(command: entry.command.spelling, specification: entry.argument.text, color: entry.color,
+                                            commandTokenID: entry.command.id, argumentTokenIDs: entry.argument.ids)
+            let node = try p.builder.append(.row([body]), origin: .init(spans: spans, recipeID: "macro-color"), presentationIntent: intent)
+            try input.bindStructure(node: node, commandID: entry.command.id)
+            children.replaceSubrange(entry.start..., with: [node])
+        }
         try input.closeArgument(); try input.leaveScope(closingTokenID: origin.braceTokenIDs[1])
         if plainGroup {
             m.finishNode(try p.appendMacroPilotTextGroup(origin: origin, children: children, input: input))

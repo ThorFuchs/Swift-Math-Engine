@@ -69,6 +69,10 @@ package enum SVGRenderer {
             case .popState:
                 guard groups.count > 1, let count = groups.popLast() else { throw ContractError.invalid("Unbalanced SVG state") }
                 for _ in 0..<count { try append("</g>") }
+            case .setFillColor(let color):
+                let rgb = "rgb(\(number(Double(color.red) / 255 * 100))%,\(number(Double(color.green) / 255 * 100))%,\(number(Double(color.blue) / 255 * 100))%)"
+                try append("<g fill=\"\(rgb)\" fill-opacity=\"\(number(Double(color.alpha) / 255))\">")
+                groups[groups.count - 1] += 1
             case .transform(let t):
                 try append("<g transform=\"matrix(\(number(t.a)) \(number(t.b)) \(number(t.c)) \(number(t.d)) \(number(t.translation.x.value)) \(number(t.translation.y.value)))\">")
                 groups[groups.count - 1] += 1

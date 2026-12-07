@@ -150,7 +150,8 @@ package enum SharedTextRunPreparer {
             }
             runs.append(run)
         }
-        guard !runs.isEmpty, runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
+        guard (!runs.isEmpty || (projection.compilation.request.selection == .sharedV15 && expected.isEmpty)),
+              runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
             throw ContractError.invalid("Incomplete shared text source preparation")
         }
         return .init(compilation: projection.compilation, mathRequest: mathRequest, request: request, token: token, owner: owner, runs: runs)

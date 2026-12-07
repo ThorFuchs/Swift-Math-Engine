@@ -17,7 +17,8 @@ public struct MathDisplayListView: View {
     public var body: some View {
         let data = artifact.data
         let viewport = artifact.viewport
-        Canvas(rendersAsynchronously: false) { graphics, _ in
+        let hasSourcePaint = artifact.receipt.displayList.operations.contains { if case .setFillColor = $0 { true } else { false } }
+        let canvas = Canvas(rendersAsynchronously: false) { graphics, _ in
             graphics.withCGContext { context in
                 guard let provider = CGDataProvider(data: data as CFData),
                       let document = CGPDFDocument(provider), let page = document.page(at: 1) else { return }
@@ -29,11 +30,11 @@ public struct MathDisplayListView: View {
                 context.restoreGState()
             }
         }
+        Group {
+            if hasSourcePaint { canvas }
+            else { canvas.brightness(1).colorMultiply(.primary) }
+        }
         .frame(width: viewport.size.width, height: viewport.size.height)
-        // Promote RGB to white while retaining vector alpha, then apply native
-        // primary paint (including its appearance-dependent color and opacity).
-        .brightness(1)
-        .colorMultiply(.primary)
         .alignmentGuide(.firstTextBaseline) { _ in viewport.baseline.y }
         .alignmentGuide(.lastTextBaseline) { _ in viewport.baseline.y }
         .accessibilityElement(children: .ignore)

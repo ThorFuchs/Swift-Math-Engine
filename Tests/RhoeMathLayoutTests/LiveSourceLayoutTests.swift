@@ -106,7 +106,7 @@ final class LiveSourceLayoutTests: XCTestCase {
                 glyphs: run.glyphs, node: try run.node.map(id)))
             case .fillRule(let rect, let node): return .fillRule(rect, node: try node.map(id))
             case .fillPath(let path, let node): return .fillPath(path, node: try node.map(id))
-            case .pushState, .popState, .transform, .clip: return operation
+            case .pushState, .popState, .setFillColor, .transform, .clip: return operation
             }
         }
     }

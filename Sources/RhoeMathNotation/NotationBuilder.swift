@@ -31,7 +31,8 @@ public struct NotationBuilder {
                                 negatedRelationIntent: NegatedRelationIntent? = nil,
                                 textIntent: TextNodeIntent? = nil,
                                 stackedAttachmentIntent: StackedAttachmentIntent? = nil,
-                                stretchArrowIntent: StretchArrowIntent? = nil) throws -> NodeID {
+                                stretchArrowIntent: StretchArrowIntent? = nil,
+                                presentationIntent: PresentationIntent? = nil) throws -> NodeID {
         guard allocatedNodeWork < request.budgets.nodes, UInt64(nodes.count) < UInt64(UInt32.max) else {
             throw ContractError.limitExceeded("nodes")
         }
@@ -44,7 +45,7 @@ public struct NotationBuilder {
                            decorationIntent: decorationIntent, generalizedFractionIntent: generalizedFractionIntent,
                            rawDataAnnotation: rawDataAnnotation, negatedRelationIntent: negatedRelationIntent,
                            textIntent: textIntent, stackedAttachmentIntent: stackedAttachmentIntent,
-                           stretchArrowIntent: stretchArrowIntent))
+                           stretchArrowIntent: stretchArrowIntent, presentationIntent: presentationIntent))
         allocatedNodeWork += 1
         return id
     }

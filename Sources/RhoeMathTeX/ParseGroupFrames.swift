@@ -23,6 +23,14 @@ final class TeXGroupFrame: TeXParseFrame {
         let p = m.parser
         try p.checkDepth(depth)
         if let input = p.activeMacroCursor {
+            if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+               let next = try input.peek(), next.spelling == "\\textcolor" {
+                guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Text color requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroColorFrame(command: command, depth: depth, declaration: false, terminator: nil))
+                return
+            }
             if let next = try input.peek(), p.macroExpandedStructuralEnabled,
                let fixed = p.registry.fixedDelimiterCommand(for: next.spelling) {
                 guard functionContext.permits(allowedInArgument: false), let command = try input.consume() else {

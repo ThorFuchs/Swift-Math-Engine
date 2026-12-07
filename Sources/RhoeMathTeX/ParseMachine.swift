@@ -136,10 +136,17 @@ final class TeXSequenceFrame: TeXParseFrame {
                     || (p.macroDefinitionsEnabled && ["\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(token.spelling)) {
                     try input.executeDefinition(expandedControls: p.macroExpandedDefinitionsEnabled); continue
                 }
+                if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer, token.spelling == "\\color" {
+                    guard let command = try input.consume() else { throw ContractError.invalid("Missing color command") }
+                    awaitingAtom = true
+                    try m.descend(self, TeXMacroColorFrame(command: command, depth: depth, declaration: true, terminator: macroTerminator))
+                    return
+                }
                 if p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                    token.spelling.hasPrefix("\\"),
                    let command = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst())),
                    [.over, .choose, .atop, .brace, .brack, .above].contains(command) {
+                    if breakOnInfix { break }
                     guard macroInfix == nil, p.featureSelection?.admits(command) == true,
                           let consumed = try input.consume() else {
                         throw try p.macroPilotFailure("Only one selected infix fraction is allowed per group", input: input, code: .invalidSyntax)
@@ -157,7 +164,14 @@ final class TeXSequenceFrame: TeXParseFrame {
                 return
             }
             if let macroTerminator, try input.peek()?.spelling != macroTerminator {
-                throw try p.macroPilotFailure("Missing closing text math delimiter", input: input, code: .invalidSyntax)
+                let next = try input.peek()?.spelling
+                let infix = next.flatMap { value -> FeatureFractionCommand? in
+                    guard value.hasPrefix("\\") else { return nil }
+                    return FeatureFractionCommand(rawValue: String(value.dropFirst()))
+                }
+                guard breakOnInfix, let infix, [.over, .choose, .atop, .brace, .brack, .above].contains(infix) else {
+                    throw try p.macroPilotFailure("Missing closing text math delimiter", input: input, code: .invalidSyntax)
+                }
             }
             if let infix = macroInfix {
                 m.finishNode(try p.appendMacroPilotInfix(command: infix.token, fraction: infix.command,

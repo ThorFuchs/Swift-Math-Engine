@@ -26,6 +26,35 @@ final class CairoDisplayListTests: XCTestCase {
         XCTAssertEqual(Array(png.prefix(8)), [137, 80, 78, 71, 13, 10, 26, 10])
     }
 
+    func testExplicitPaintRestoresDefaultForeground() throws {
+        let base = try ContractFixtures.radicalBaselineDisplayList()
+        let metrics = try FormulaMetrics(advance: DrawingPoints(40), ascent: DrawingPoints(40), descent: .zero,
+                                         mathAxis: .zero, inkBounds: rect(0, 0, 0, 0))
+        let list = try DisplayList(profile: base.profile, resources: base.resources, metrics: metrics,
+            producer: .manualContractFixture(id: "cairo-color"), operations: [
+                .fillRule(rect(0, 0, 10, 10), node: nil),
+                .pushState, .setFillColor(.init(red: 255, green: 0, blue: 0)),
+                .fillRule(rect(15, 0, 10, 10), node: nil), .popState,
+                .fillRule(rect(30, 0, 10, 10), node: nil)
+            ])
+        let frame = try FormulaViewportGeometry(metrics: metrics)
+        let png = try CairoDisplayListRenderer.render(list, frame: frame, color: (0, 0, 1, 1),
+                                                       format: .png(pixelsPerPoint: 1), maxPixels: 1600) { _, _, _ in [] }
+        let reader = PNGInput(png), pointer = Unmanaged.passRetained(reader).toOpaque()
+        defer { Unmanaged<PNGInput>.fromOpaque(pointer).release() }
+        let surface = try XCTUnwrap(cairo_image_surface_create_from_png_stream(readPNG, pointer))
+        defer { cairo_surface_destroy(surface) }
+        cairo_surface_flush(surface)
+        let pixels = try XCTUnwrap(cairo_image_surface_get_data(surface))
+        let stride = Int(cairo_image_surface_get_stride(surface))
+        func pixel(_ x: Int) -> UInt32 {
+            pixels.advanced(by: 35 * stride + x * 4).withMemoryRebound(to: UInt32.self, capacity: 1) { $0.pointee }
+        }
+        XCTAssertEqual(pixel(5) & 0x00ffffff, 0x000000ff)
+        XCTAssertEqual(pixel(20) & 0x00ffffff, 0x00ff0000)
+        XCTAssertEqual(pixel(35) & 0x00ffffff, 0x000000ff)
+    }
+
     func testTransformClipAndRestoredState() throws {
         let base = try ContractFixtures.radicalBaselineDisplayList()
         let metrics = try FormulaMetrics(advance: DrawingPoints(40), ascent: DrawingPoints(40), descent: .zero,

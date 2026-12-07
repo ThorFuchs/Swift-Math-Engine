@@ -1,0 +1,7 @@
+# Scoped foreground colors — development increment
+
+The shared macro-aware compiler accepts `\color` declarations and `\textcolor` in mathematical and text contexts. It resolves standard CSS named colors, `transparent`, `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`, and six hexadecimal digits without `#`. Unknown valid names are explicitly unsupported; malformed specifications are rejected. Live macro token identities and source contributors are retained.
+
+Presentation MathML uses resolved `mathcolor` attributes. Both physical layouts add scoped paint to the shared display list, preserving default foreground and mathematical geometry. SVG, Quartz and Cairo replay that paint. For source-colored SwiftUI expressions, the view preserves PDF colors and uses a separately rendered default foreground for light and dark appearances when the default foreground is black; explicitly configured nonblack foregrounds remain fixed.
+
+This increment is **not the complete SM05.3 scope**. The box commands `\colorbox` and `\fcolorbox` remain unsupported. Color declarations that reach `\right` remain explicitly unsupported until the reference's `\current@color` namespace behavior is represented. MathML Core currently refuses source colors under its existing policy. `currentColor` and unknown browser-defined color names are not selected. Color-box background/border geometry and its paint ordering are subsequent work.

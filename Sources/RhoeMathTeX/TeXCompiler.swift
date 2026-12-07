@@ -387,7 +387,7 @@ final class CompatibilityParser {
         var scopeOpeners: [UInt32: UInt32] = [:], groupedScopeClosers: [UInt32: UInt32] = [:]
         var nextScope: UInt32 = 0
         var definitionCount = 0, expansionCount = 0, symbolCount = 0, dotsCount = 0, textLeafCount = 0, textScopeCount = 0, textMathCount = 0
-        var scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
+        var colorNodes = Set<NodeID>(), scriptNodes = Set<NodeID>(), structureNodes = Set<NodeID>(), fontNodes = Set<NodeID>(), decorationNodes = Set<NodeID>(), dotsNodes = Set<NodeID>(), operatorNodes = Set<NodeID>(), delimiterNodes = Set<NodeID>(), fenceNodes = Set<NodeID>(), matrixNodes = Set<NodeID>()
         var namedOperatorOrigins: [NodeID: [SourceSpan]] = [:]
         var stackedNodes = Set<NodeID>(), arrowNodes = Set<NodeID>(), textMathNodes = Set<NodeID>()
         var spaceNodes = Set<NodeID>(), relationNodes = Set<NodeID>()
@@ -839,6 +839,28 @@ final class CompatibilityParser {
                         }
                     }
                 case (_, .row(let children)):
+                    if let presentation = owner.presentationIntent {
+                        guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                              ["\\color", "\\textcolor"].contains(token.spelling), presentation.command == token.spelling,
+                              presentation.commandTokenID == commandID, children.count == 1,
+                              Int(children[0].rawValue) < builder.nodes.count, colorNodes.insert(node).inserted else {
+                            throw ContractError.invalid("Color scope differs from its consumed command or body")
+                        }
+                        let actual = try presentation.argumentTokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                        var spellings = actual.map(\.spelling)
+                        if spellings.first == "{" && spellings.last == "}" { spellings.removeFirst(); spellings.removeLast() }
+                        let spans = actual.flatMap { macroPilotSpans($0.location) }
+                        let braces = try presentation.bodyBraceTokenIDs.map { try input.inspectConsumedToken(id: $0) }
+                        guard braces.isEmpty || braces.map(\.spelling) == ["{", "}"] else { throw ContractError.invalid("Color body lost its actual braces") }
+                        let prefix = braces.prefix(1).flatMap { macroPilotSpans($0.location) }
+                        let suffix = braces.dropFirst().flatMap { macroPilotSpans($0.location) }
+                        guard spellings.joined() == presentation.specification,
+                              DisplayColor.parse(presentation.specification) == presentation.color,
+                              owner.origin.spans == macroPilotSpans(token.location) + spans + prefix + builder.nodes[Int(children[0].rawValue)].origin.spans + suffix else {
+                            throw ContractError.invalid("Color specification differs from consumed tokens")
+                        }
+                        break
+                    }
                     guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
                           let font = registry.fontCommand(for: token.spelling), children.count == 1,
                           owner.fontScope == font.alphabet, owner.origin.recipeID == "macro-font:" + font.spelling,
@@ -971,6 +993,9 @@ final class CompatibilityParser {
                 }
                 textScopeCount += 1
             }
+        }
+        guard builder.nodes.filter({ $0.presentationIntent != nil }).count == colorNodes.count else {
+            throw ContractError.invalid("Unbound macro color scope")
         }
         guard builder.nodes.filter({ $0.stretchArrowIntent != nil }).count == arrowNodes.count else {
             throw ContractError.invalid("Unbound macro stretch arrow")

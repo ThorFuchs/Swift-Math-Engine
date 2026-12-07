@@ -94,6 +94,9 @@ package enum CairoDisplayListRenderer {
             switch operation {
             case .pushState: cairo_save(context)
             case .popState: cairo_restore(context)
+            case .setFillColor(let color):
+                cairo_set_source_rgba(context, Double(color.red) / 255, Double(color.green) / 255,
+                                      Double(color.blue) / 255, Double(color.alpha) / 255)
             case .transform(let transform):
                 var matrix = cairo_matrix_t(xx: transform.a, yx: transform.b, xy: transform.c, yy: transform.d,
                                             x0: transform.translation.x.value, y0: transform.translation.y.value)

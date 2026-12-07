@@ -250,6 +250,9 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
         }
+        if target != .presentationW23, let owner = notation.draft.nodes.first(where: { $0.presentationIntent != nil }) {
+            return .unsupported([diagnostic(.unsupportedFeature, "Color is not selected by this MathML Core policy", node: owner)])
+        }
         if target != .presentationW23, notation.draft.sources.primary.profile == RawDataContract.sourceProfile,
            let owner = notation.draft.nodes.first(where: { $0.rawDataAnnotation != nil }), let record = owner.rawDataAnnotation {
             return .unsupported([diagnostic(.unsupportedFeature, "Raw data metadata requires the explicit Presentation target; historical Core targets do not drop it",
@@ -446,6 +449,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
             }
         }
         let nodes = Dictionary(uniqueKeysWithValues: notation.draft.nodes.map { ($0.id, $0) })
+        let presentationColors = PresentationPaint.resolved(notation)
         // Only actual text leaves receive text styling. A math transition resets
         // the text scope, so CSS never leaks into its mathematical subtree.
         var textLeafStyles: [NodeID: TextStyleIntent] = [:]
@@ -627,6 +631,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
                     }
                     let origin = String(decoding: try InspectionEncoding.encode(node.origin), as: UTF8.self)
                     var attributes = " data-node=\"\(id.rawValue)\" data-origin=\"" + (try XMLWriter.escape(origin)) + "\""
+                    if let color = presentationColors[id] { attributes += " mathcolor=\"" + color.cssHex + "\"" }
                     if fontContext {
                         if let alphabet = node.fontScope { attributes += " data-font-scope=\"" + alphabet.rawValue + "\"" }
                         if let override = node.atomClassOverride {

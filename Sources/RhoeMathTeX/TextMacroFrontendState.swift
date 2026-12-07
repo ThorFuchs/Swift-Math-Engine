@@ -433,7 +433,7 @@ final class TextMacroFrontendState {
         let fraction = FeatureFractionCommand(rawValue: String(token.spelling.dropFirst()))
         let admittedFraction = token.spelling.hasPrefix("\\") && fraction != nil
         let admittedFont = FontStyleRegistry.fontCommands.contains { $0.spelling.utf8.elementsEqual(token.spelling.utf8) }
-        guard ["\\frac", "\\sqrt"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
+        guard ["\\frac", "\\sqrt", "\\color", "\\textcolor"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) || admittedFraction || admittedFont else {
             throw ContractError.invalid("Structure command is not an actual selected token")
         }
         try work.charge(.tokens)

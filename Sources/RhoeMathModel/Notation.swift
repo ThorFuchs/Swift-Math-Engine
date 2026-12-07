@@ -57,6 +57,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
     public let textIntent: TextNodeIntent?
     public let stackedAttachmentIntent: StackedAttachmentIntent?
     public let stretchArrowIntent: StretchArrowIntent?
+    public let presentationIntent: PresentationIntent?
     public init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
                 fontScope: MathAlphabet? = nil, mathStyle: MathStyle? = nil,
                 atomClassOverride: AtomClass? = nil, fontRecipe: FontAtomRecipe? = nil,
@@ -66,7 +67,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 rawDataAnnotation: RawDataAnnotation? = nil, negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, stackedAttachmentIntent: StackedAttachmentIntent? = nil,
-                stretchArrowIntent: StretchArrowIntent? = nil) {
+                stretchArrowIntent: StretchArrowIntent? = nil, presentationIntent: PresentationIntent? = nil) {
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -76,7 +77,7 @@ public struct NotationNode: Codable, Hashable, Sendable {
         self.decorationIntent = decorationIntent; self.generalizedFractionIntent = generalizedFractionIntent
         self.rawDataAnnotation = rawDataAnnotation; self.negatedRelationIntent = negatedRelationIntent
         self.textIntent = textIntent; self.stackedAttachmentIntent = stackedAttachmentIntent
-        self.stretchArrowIntent = stretchArrowIntent
+        self.stretchArrowIntent = stretchArrowIntent; self.presentationIntent = presentationIntent
     }
 }
 
@@ -180,6 +181,15 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // separate path before any backend can consume it.
             guard authenticatedText || node.textIntent == nil else {
                 throw ContractError.invalid("Text intent requires an authenticated text selection")
+            }
+            if let intent = node.presentationIntent {
+                guard authenticatedMacro && sharedV15Producer, ["\\color", "\\textcolor"].contains(intent.command),
+                      case .row(let children) = node.kind, children.count == 1,
+                      !intent.argumentTokenIDs.isEmpty, intent.argumentTokenIDs.count <= budgets.tokens,
+                      [0, 2].contains(intent.bodyBraceTokenIDs.count),
+                      DisplayColor.parse(intent.specification) == intent.color else {
+                    throw ContractError.invalid("Presentation scope requires authenticated source and a selected color")
+                }
             }
             try W24Contract.validateRelation(node,in:draft,authenticatedMacro:authenticatedMacro)
             guard node.origin.spans.count <= budgets.tokens,

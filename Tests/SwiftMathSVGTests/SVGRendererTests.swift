@@ -45,6 +45,22 @@ final class SVGRendererTests: XCTestCase {
         XCTAssertTrue(String(decoding: scaled, as: UTF8.self).contains("matrix(2.0 0 0 -2.0 15.0 53.0)"))
     }
 
+    func testExplicitPaintIsScopedAndRestoresCallerForeground() throws {
+        let base = try ContractFixtures.radicalBaselineDisplayList()
+        let list = try DisplayList(profile: base.profile, resources: base.resources, metrics: base.metrics,
+            producer: .manualContractFixture(id: "svg-paint"), operations: [
+                .fillRule(rect(0, 0, 1, 1), node: nil),
+                .pushState, .setFillColor(.init(red: 0, green: 128, blue: 255, alpha: 128)),
+                .fillRule(rect(1, 0, 1, 1), node: nil), .popState,
+                .fillRule(rect(2, 0, 1, 1), node: nil)
+            ])
+        let data = try SVGRenderer.render(list, viewport: viewport, foreground: red, background: clear) { _, _, _ in [] }
+        let svg = String(decoding: data, as: UTF8.self)
+        XCTAssertTrue(XMLParser(data: data).parse())
+        XCTAssertTrue(svg.contains("fill=\"rgb(0%,50.19607843137255%,100.0%)\" fill-opacity=\"0.5019607843137255\""))
+        XCTAssertTrue(svg.contains("</g></g><rect x=\"2.0\""))
+    }
+
     func testEmptyGeometryAndDegenerateViewport() throws {
         let base = try ContractFixtures.radicalBaselineDisplayList()
         let zero = try MathRect(origin: point(0, 0), width: .zero, height: .zero)

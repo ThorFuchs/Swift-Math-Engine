@@ -237,4 +237,37 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testSourceColorsSurviveLightAndDarkAppearance() throws {
+        try MainActor.assumeIsolated {
+            let expression = try MathEngine().compile(#"x+\textcolor{red}{y}"#)
+            func count(_ image: CGImage) -> (red: Int, dark: Int, light: Int) {
+                let width = image.width, height = image.height
+                var pixels = [UInt8](repeating: 0, count: width * height * 4)
+                guard let context = CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8,
+                                              bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return (0, 0, 0) }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+                var red = 0, dark = 0, light = 0
+                for i in stride(from: 0, to: pixels.count, by: 4) where pixels[i + 3] > 180 {
+                    let r = pixels[i], g = pixels[i + 1], b = pixels[i + 2]
+                    if r > 150 && g < 80 && b < 80 { red += 1 }
+                    if r < 50 && g < 50 && b < 50 { dark += 1 }
+                    if r > 200 && g > 200 && b > 200 { light += 1 }
+                }
+                return (red, dark, light)
+            }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let light = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .light))
+                light.scale = 2
+                let lightCounts = count(try XCTUnwrap(light.cgImage))
+                let dark = ImageRenderer(content: MathView(expression: expression, options: options).environment(\.colorScheme, .dark))
+                dark.scale = 2
+                let darkCounts = count(try XCTUnwrap(dark.cgImage))
+                XCTAssertGreaterThan(lightCounts.red, 0); XCTAssertGreaterThan(lightCounts.dark, 0)
+                XCTAssertGreaterThan(darkCounts.red, 0); XCTAssertGreaterThan(darkCounts.light, 0)
+            }
+        }
+    }
+
 }
