@@ -50,6 +50,8 @@ public struct MathCompileOptions: Sendable {
     /// First automatic equation number for this compilation; nil selects 1.
     public var startingEquationNumber: Int? = nil
     public var equationTagSide: MathEquationTagSide = .right
+    /// Report KaTeX's nonfatal math-mode `\sout` strictness warning.
+    public var warnMathModeSout = false
     public var limits = MathResourceLimits()
     public init() {}
 }
@@ -102,6 +104,29 @@ public struct CompiledMath: Sendable {
     package let registry: RegistrySnapshot
     public let source: String
     public let options: MathCompileOptions
+
+    /// Optional nonfatal source diagnostics for the completed compilation.
+    public var diagnostics: [MathDiagnostic] {
+        guard options.warnMathModeSout else { return [] }
+        let document: ValidatedNotationDocument
+        switch storage {
+        case .macro(let value): document = value.notation
+        case .plain(let value): document = value
+        }
+        let nodes = Dictionary(uniqueKeysWithValues: document.draft.nodes.map { ($0.id, $0) })
+        return document.draft.nodes.compactMap { node in
+            guard node.presentationIntent?.enclosure == .sout,
+                  case .row(let children) = node.kind, children.count == 1,
+                  let body = nodes[children[0]] else { return nil }
+            // Text-mode strikeout is represented by its own authenticated text box.
+            if case .macroBoxScope(let command, _, _, _, _, _) = body.textIntent, command == "\\sout" { return nil }
+            let commandCount = max(0, node.origin.spans.count - body.origin.spans.count)
+            let ranges = node.origin.spans.prefix(commandCount).map {
+                MathSourceRange(documentID: $0.source.documentID, revision: $0.source.revision, start: $0.start, end: $0.end)
+            }
+            return MathDiagnostic(code: "mathVsSout", severity: "warning", message: "LaTeX's \\sout works only in text mode", ranges: ranges)
+        }
+    }
 
     /// The starting value for the next separately compiled expression.
     public var nextEquationNumber: Int {

@@ -110,6 +110,22 @@ enum EnclosureGeometry {
         return (offset, try mark(clipped))
     }
 
+    /// The reference's actuarial-angle hbox has one-mu side padding,
+    /// a three-rule clearance above, and a minimum quarter-em depth.
+    static func angl(width: Double, height: Double, depth: Double, em: Double, rule: Double) throws -> (offset: Double, width: Double, top: Double, bottom: Double, marks: [Mark]) {
+        guard [width, height, depth, em, rule].allSatisfy(\.isFinite), width >= 0,
+              height >= 0, depth >= 0, em > 0, rule > 0 else { throw ContractError.limitExceeded("Invalid actuarial angle geometry") }
+        let pad = 0.03889 * em, totalWidth = width + 2 * pad
+        let top = height + 4 * rule, bottom = -max(depth, 0.25 * em)
+        // One closed contour avoids applying translucent foreground twice at
+        // the corner where the two rules meet.
+        let inner = max(0, totalWidth-rule)
+        let outline = try mark([.init(x: 0, y: top-rule), .init(x: inner, y: top-rule),
+                                .init(x: inner, y: bottom), .init(x: totalWidth, y: bottom),
+                                .init(x: totalWidth, y: top), .init(x: 0, y: top)])
+        return (pad, totalWidth, top, bottom, [outline])
+    }
+
     private static func mark(_ points: [Point]) throws -> Mark {
         guard !points.isEmpty, points.count <= 12, points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }),
               let minX = points.map(\.x).min(), let maxX = points.map(\.x).max(),

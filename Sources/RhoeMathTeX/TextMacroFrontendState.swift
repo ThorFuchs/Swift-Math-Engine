@@ -563,7 +563,7 @@ final class TextMacroFrontendState {
     }
     func recordTextScope(node: NodeID, commandID: UInt32, openingID: UInt32, closingID: UInt32, allowStyled: Bool = false, allowAccent: Bool = false, allowGroup: Bool = false, allowBox: Bool = false) throws {
         guard let spelling = arena[commandID]?.spelling,
-              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil) || (allowAccent && TextAccentCommand(rawValue: spelling) != nil) || (allowGroup && commandID == openingID && spelling == "{") || (allowBox && ["\\colorbox", "\\fcolorbox", "\\fbox", "\\sout", "\\tag"].contains(spelling)),
+              spelling == "\\text" || (allowStyled && TextStyleCommand(rawValue: spelling) != nil) || (allowAccent && TextAccentCommand(rawValue: spelling) != nil) || (allowGroup && commandID == openingID && spelling == "{") || (allowBox && ["\\colorbox", "\\fcolorbox", "\\fbox", "\\sout", "\\tag", "\\angl"].contains(spelling)),
               ((arena[openingID]?.spelling == "{" && arena[closingID]?.spelling == "}") ||
                (allowBox && openingID == closingID && arena[openingID] != nil)) else {
             throw ContractError.invalid("Text scope requires its actual command and argument delimiters")

@@ -43,4 +43,15 @@ final class EnclosureGeometryTests: XCTestCase {
         XCTAssertThrowsError(try EnclosureGeometry.phase(width:.infinity, height:1, depth:0, em:20, nominal:20, xHeight:8))
     }
 
+    func testActuarialAngleRuleAndPadding() throws {
+        let plan = try EnclosureGeometry.angl(width:10,height:8,depth:2,em:20,rule:0.8)
+        XCTAssertEqual(plan.offset, 0.7778, accuracy:1e-12)
+        XCTAssertEqual(plan.width, 11.5556, accuracy:1e-12)
+        XCTAssertEqual(plan.top, 11.2, accuracy:1e-12)
+        XCTAssertEqual(plan.bottom, -5, accuracy:1e-12)
+        XCTAssertEqual(plan.marks.count, 1)
+        XCTAssertEqual(plan.marks[0].vertices.count, 6)
+        XCTAssertThrowsError(try EnclosureGeometry.angl(width:1,height:1,depth:0,em:20,rule:0))
+    }
+
 }

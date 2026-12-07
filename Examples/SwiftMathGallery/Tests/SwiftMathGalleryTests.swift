@@ -308,6 +308,22 @@ final class SwiftMathGalleryTests: XCTestCase {
         }
     }
 
+    func testActuarialAngleOnSimulator() throws {
+        try MainActor.assumeIsolated {
+            let engine = MathEngine()
+            let expression = try engine.compile(#"\textcolor{red}{\angl{rate $x^2$}}+\frac{1}{2}"#)
+            XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("actuarial"))
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathViewOptions(); options.layout.profile = profile
+                let outputs = try engine.withLayout(expression, options:options.layout, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+                XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+                let renderer = ImageRenderer(content:MathView(expression:expression, options:options))
+                renderer.scale = 2
+                XCTAssertNotNil(renderer.cgImage)
+            }
+        }
+    }
+
     func testPhaseAndWideArrowOnSimulator() throws {
         try MainActor.assumeIsolated {
             let engine = MathEngine()

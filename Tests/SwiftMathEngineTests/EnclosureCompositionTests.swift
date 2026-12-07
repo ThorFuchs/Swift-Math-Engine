@@ -24,6 +24,7 @@ final class EnclosureCompositionTests: XCTestCase {
             (#"\xcancel{\sqrt{x}+\begin{matrix}a&b\\c&d\end{matrix}}"#, "updiagonalstrike downdiagonalstrike"),
             (#"\sout{x+y}"#, "horizontalstrike"),
             (#"\phase{\frac{x}{\sqrt{y}}}"#, "phasorangle"),
+            (#"\angl{a $x^2$}"#, "actuarial"),
             (#"x^{\phase{a}}"#, "phasorangle"),
             (#"\text{a \sout{hello $x^2$} z}"#, "horizontalstrike")
         ]
@@ -140,6 +141,43 @@ final class EnclosureCompositionTests: XCTestCase {
         }
         XCTAssertThrowsError(try engine.compile(#"\phase{"#))
         XCTAssertNoThrow(try engine.compile(#"\phase{x}"#))
+    }
+
+    func testActuarialAnglePreservesMacroAndTextScope() throws {
+        let engine = MathEngine()
+        var compile = MathCompileOptions()
+        compile.macroSet = MathMacroSet([.init(source:#"\def\A#1{\angl{#1}}"#, documentID:"angle.definition")])
+        let source = #"\textcolor{red}{\A{rate $x^2$}}+y"#
+        let expression = try engine.compile(source, options:compile)
+        XCTAssertEqual(expression.source, source)
+        let mathML = try engine.presentationMathML(expression).markup
+        XCTAssertTrue(mathML.contains("actuarial")); XCTAssertTrue(mathML.contains("angle.definition"))
+        for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+            var options = MathLayoutOptions(); options.profile = profile
+            let outputs = try engine.withLayout(expression, options:options, outputs:[.svg, .png(pixelsPerPoint:1), .pdf]) { $0 }
+            XCTAssertEqual(outputs.map(\.mediaType), ["image/svg+xml", "image/png", "application/pdf"])
+            let observer = EnclosurePaintObserver(), parser = XMLParser(data:outputs[0].data)
+            parser.delegate = observer; XCTAssertTrue(parser.parse())
+            XCTAssertGreaterThanOrEqual(observer.marks.filter { $0 == "rgb(100.0%,0%,0%)" }.count, 1)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\angl{"#))
+        XCTAssertThrowsError(try engine.compile(#"\text{\angl{x}}"#))
+        XCTAssertNoThrow(try engine.compile(#"\angl{x}+y"#))
+    }
+
+    func testOptionalMathModeStrikeoutWarning() throws {
+        let engine = MathEngine()
+        let defaultValue = try engine.compile(#"\sout{x}"#)
+        XCTAssertTrue(defaultValue.diagnostics.isEmpty)
+        var options = MathCompileOptions(); options.warnMathModeSout = true
+        options.macroSet = MathMacroSet([.init(source:#"\def\S#1{\sout{#1}}"#, documentID:"strike.definition")])
+        let expression = try engine.compile(#"\S{x}+\text{\sout{abc}}"#, options:options)
+        XCTAssertEqual(expression.diagnostics.count, 1)
+        XCTAssertEqual(expression.diagnostics.first?.code.rawValue, "mathVsSout")
+        XCTAssertEqual(expression.diagnostics.first?.severity, .warning)
+        XCTAssertTrue(expression.diagnostics.first?.ranges.contains { $0.documentID == "strike.definition" } == true)
+        XCTAssertTrue(expression.diagnostics.first?.ranges.contains { $0.documentID == "math" } == true)
+        XCTAssertTrue(try engine.presentationMathML(expression).markup.contains("horizontalstrike"))
     }
 
 }

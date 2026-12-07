@@ -15,8 +15,8 @@ final class TeXMacroEnclosureFrame: TeXParseFrame {
         guard let input = parser.activeMacroCursor else { throw ContractError.invalid("Missing enclosure cursor") }
         if !waiting {
             waiting = true
-            if let textStyle {
-                try machine.descend(self, TeXMacroAuthoredTextFrame(box: command, depth: depth + 1, outerStyle: textStyle))
+            if textStyle != nil || command.spelling == "\\angl" {
+                try machine.descend(self, TeXMacroAuthoredTextFrame(box: command, depth: depth + 1, outerStyle: textStyle ?? .init()))
             } else {
                 // A reference math argument is a primitive group: eligible
                 // unbraced functions consume their own arguments, while the

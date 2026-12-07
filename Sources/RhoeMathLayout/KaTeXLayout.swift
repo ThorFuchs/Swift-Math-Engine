@@ -438,6 +438,19 @@ struct Worker {
                 if let enclosure = node.presentationIntent?.enclosure {
                     guard ids.count == 1 else { throw ContractError.invalid("Invalid enclosure body") }
                     let body = try child(ids[0])
+                    if enclosure == .angl {
+                        let geometry = try EnclosureGeometry.angl(width: body.width, height: body.height, depth: body.depth,
+                            em: em, rule: style.parameters.rule * em)
+                        try preflightCombination([body], additionalOperations: geometry.marks.count)
+                        var result = Box(); result.add(body, x: geometry.offset, y: 0)
+                        for mark in geometry.marks {
+                            result.primitives.append(.polygon(try EnclosureGeometry.points(mark), 0, 0, node.id))
+                            result.ink = result.ink.map { $0.union(mark.ink) } ?? mark.ink
+                        }
+                        result.width = geometry.width; result.height = geometry.top; result.depth = -geometry.bottom
+                        result.atom = .ordinary; result.fragments = nil; result.italic = 0
+                        box = result; break
+                    }
                     if enclosure == .phase {
                         let phase = try EnclosureGeometry.phase(width: body.width, height: body.height, depth: body.depth,
                             em: em, nominal: nominal, xHeight: KaTeXParameters(style: .text).xHeight * nominal)

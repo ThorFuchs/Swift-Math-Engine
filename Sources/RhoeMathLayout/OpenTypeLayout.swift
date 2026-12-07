@@ -746,6 +746,21 @@ private struct OpenTypeWorker {
                     }
                     xHeight = try metrics.data.points(units, at: size).value
                 } else { xHeight = 0.431 * size.value }
+                if enclosure == .angl {
+                    let rule = try metrics.data.points(metrics.data.length(.fractionRuleThickness), at: size).value
+                    let geometry = try EnclosureGeometry.angl(width: body.width, height: max(0, body.top), depth: max(0, -body.bottom), em: size.value, rule: rule)
+                    let elements = geometry.marks.reduce(0) { $0 + $1.vertices.count + 1 }
+                    guard elements <= remainingRules else { throw ContractError.limitExceeded("Actuarial angle path budget") }
+                    remainingRules -= elements; try charge(elements)
+                    var box = OpenTypeBox(); box.width = geometry.width
+                    try append(body, to: &box, x: geometry.offset)
+                    for mark in geometry.marks {
+                        box.addPolygon(.init(vertices:try EnclosureGeometry.points(mark),x:0,y:0,node:node.id))
+                        box.ink = box.ink.map { $0.union(mark.ink) } ?? mark.ink
+                    }
+                    box.logicalTop = geometry.top; box.logicalBottom = geometry.bottom
+                    box.atomClass = .ordinary; box.fragments = nil; result = box; break
+                }
                 if enclosure == .phase {
                     let phase = try EnclosureGeometry.phase(width: body.width, height: max(0, body.top), depth: max(0, -body.bottom),
                         em: size.value, nominal: request.nominalSize.value,

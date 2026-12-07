@@ -2,7 +2,7 @@ import Foundation
 
 /// Source-selected marks with shared logical and physical enclosure behavior.
 public enum EnclosureKind: String, Codable, Hashable, Sendable {
-    case cancel = "\\cancel", bcancel = "\\bcancel", xcancel = "\\xcancel", sout = "\\sout", phase = "\\phase"
+    case cancel = "\\cancel", bcancel = "\\bcancel", xcancel = "\\xcancel", sout = "\\sout", phase = "\\phase", angl = "\\angl"
     public var mathMLNotation: String {
         switch self {
         case .cancel: "updiagonalstrike"
@@ -10,6 +10,7 @@ public enum EnclosureKind: String, Codable, Hashable, Sendable {
         case .xcancel: "updiagonalstrike downdiagonalstrike"
         case .sout: "horizontalstrike"
         case .phase: "phasorangle"
+        case .angl: "actuarial"
         }
     }
 }
