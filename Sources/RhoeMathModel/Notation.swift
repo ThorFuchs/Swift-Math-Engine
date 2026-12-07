@@ -183,8 +183,10 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 throw ContractError.invalid("Text intent requires an authenticated text selection")
             }
             if let intent = node.presentationIntent {
+                let isColorRow: Bool = { if case .row(let children) = node.kind { return children.count == 1 }; return false }()
+                let isRightDelimiter: Bool = { if case .atom = node.kind { return node.delimiterIntent?.side == .right && intent.command == "\\color" }; return false }()
                 guard authenticatedMacro && sharedV15Producer, ["\\color", "\\textcolor", "\\colorbox", "\\fcolorbox"].contains(intent.command),
-                      case .row(let children) = node.kind, children.count == 1,
+                      isColorRow || isRightDelimiter,
                       !intent.argumentTokenIDs.isEmpty, intent.argumentTokenIDs.count <= budgets.tokens,
                       intent.borderArgumentTokenIDs.count <= budgets.tokens,
                       [0, 2].contains(intent.bodyBraceTokenIDs.count),

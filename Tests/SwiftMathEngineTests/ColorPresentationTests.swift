@@ -1,5 +1,19 @@
 import XCTest
 import SwiftMathEngine
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
+
+private final class GlyphPaintObserver: NSObject, XMLParserDelegate {
+    private var stack: [String?] = []
+    private(set) var colors: [String?] = []
+    func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String]) {
+        let color = attributes["fill"] ?? stack.last ?? nil
+        stack.append(color)
+        if attributes["data-glyph"] != nil { colors.append(color) }
+    }
+    func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) { _ = stack.popLast() }
+}
 
 final class ColorPresentationTests: XCTestCase {
     func testMathForegroundScopesPreserveSpacingAndPaintBothProfiles() throws {
@@ -42,17 +56,92 @@ final class ColorPresentationTests: XCTestCase {
         for source in [#"\textcolor{#12}{x}"#, #"\textcolor{red}"#, #"\textcolor{bad!}{x}"#, "\\textcolor{K}{x}"] {
             XCTAssertThrowsError(try engine.compile(source), source)
         }
-        XCTAssertThrowsError(try engine.compile(#"\left(x\color{red}y\right)"#)) { error in
-            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
-        }
         XCTAssertThrowsError(try engine.compile(#"\textcolor{notacolor}{x}"#)) { error in
             XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
         }
-        XCTAssertThrowsError(try engine.mathMLCore(expression)) { error in
-            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
-        }
+        let core = try engine.mathMLCore(expression).markup
+        XCTAssertTrue(core.contains("mathcolor=\"#ff0000\""))
+        XCTAssertTrue(core.contains("mathcolor=\"#00ff0080\""))
         XCTAssertNoThrow(try engine.compile("x+1"))
     }
+    func testCurrentColorScopesRightDelimitersAndRestoresGroups() throws {
+        let engine = MathEngine()
+        let cases: [(String, [String?])] = [
+            (#"\left(x\color{red}y\right)+z"#, ["#ff0000"]),
+            (#"\left(x\color{red}y\right)+\left(a\right)"#, ["#ff0000", "#ff0000"]),
+            (#"\left(x{\color{red}y}\right)"#, [nil]),
+            (#"{\color{red}\left(x\color{blue}y\right)}+\left(a\right)"#, ["#0000ff", nil]),
+            (#"\color{red}\left(x{\color{blue}y}\right)"#, ["#ff0000"]),
+            (#"\textcolor{red}{\left(x\right)}"#, ["#ff0000"]),
+        ]
+        let regex = try NSRegularExpression(pattern: #"<mo\b[^>]*>\)</mo>"#)
+        for (source, expected) in cases {
+            let compiled = try engine.compile(source)
+            let markup = try engine.presentationMathML(compiled).markup
+            let ns = markup as NSString
+            let matches = regex.matches(in: markup, range: NSRange(location: 0, length: ns.length))
+            XCTAssertEqual(matches.count, expected.count, source)
+            for (match, color) in zip(matches, expected) {
+                let element = ns.substring(with: match.range)
+                if let color { XCTAssertTrue(element.contains("mathcolor=\"" + color + "\""), source) }
+                else { XCTAssertFalse(element.contains("mathcolor="), source) }
+            }
+            for profile in [MathLayoutProfile.kaTeXCompatible, .openTypeMath] {
+                var options = MathLayoutOptions(); options.profile = profile
+                let svg = try engine.svg(compiled, options: options)
+                XCTAssertTrue(svg.contains("<svg"), source)
+                if source == #"\left(x\color{red}y\right)+z"# {
+                    let observer = GlyphPaintObserver(), parser = XMLParser(data: Data(svg.utf8))
+                    parser.delegate = observer
+                    XCTAssertTrue(parser.parse(), source)
+                    XCTAssertEqual(observer.colors.count, 6, source)
+                    if observer.colors.count == 6 {
+                        XCTAssertEqual(observer.colors[2], "rgb(100.0%,0%,0%)", source)
+                        XCTAssertEqual(observer.colors[3], "rgb(100.0%,0%,0%)", source)
+                        XCTAssertEqual(observer.colors[4], "rgb(0%,0%,0%)", source)
+                    }
+                }
+            }
+        }
+        var options = MathCompileOptions()
+        options.macroSet = MathMacroSet([.init(source: #"\def\RightRed{\color{red}}"#, documentID: "caller.right")])
+        let source = #"\left(x\RightRed y\right)"#
+        let markup = try engine.presentationMathML(engine.compile(source, options: options)).markup
+        XCTAssertTrue(markup.contains("caller.right")); XCTAssertTrue(markup.contains("mathcolor=\"#ff0000\""))
+    }
+
+    func testCurrentColorNamespaceRefusalsBudgetsAndRecovery() throws {
+        let engine = MathEngine()
+        let restored = #"\color{red}\left(x{\def\current@color{blue}y}\right)"#
+        XCTAssertNoThrow(try engine.presentationMathML(engine.compile(restored)))
+        for source in [#"\color{red}\left(x\def\current@color{blue}y\right)"#,
+                       #"{\color{red}\gdef\current@color{blue}}\left(x\right)"#] {
+            XCTAssertThrowsError(try engine.compile(source), source)
+        }
+        var recursive = MathCompileOptions()
+        recursive.macroSet = MathMacroSet([.init(source: #"\def\Color{\color{red}\Color}"#, documentID: "recursive.color")])
+        recursive.limits.expansionSteps = 2
+        XCTAssertThrowsError(try engine.compile(#"\left(x\Color\right)"#, options: recursive)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "resourceExhausted" } == true)
+        }
+        XCTAssertThrowsError(try engine.compile(#"\textcolor{currentColor}{x}"#)) { error in
+            XCTAssertTrue((error as? MathCompilationError)?.diagnostics.contains { $0.code.rawValue == "unsupportedFeature" } == true)
+        }
+        XCTAssertNoThrow(try engine.compile(#"\left(x\color{red}y\right)"#))
+    }
+
+    func testCoreForegroundKeepsSpacingAndTypedBoxRefusals() throws {
+        let engine = MathEngine()
+        for source in [#"a\textcolor{red}{+}b"#, #"\textcolor{blue}{\frac{x}{\sqrt{y}}}"#, #"\color{#abc} x+1"#] {
+            let core = try engine.mathMLCore(engine.compile(source)).markup
+            XCTAssertTrue(core.contains("mathcolor="), source)
+            XCTAssertFalse(core.contains("mathbackground="), source)
+        }
+        XCTAssertThrowsError(try engine.mathMLCore(engine.compile(#"\colorbox{yellow}{A}"#))) { error in
+            XCTAssertEqual((error as? MathOutputError)?.kind, .unsupported)
+        }
+    }
+
     func testTextModeColorAndNestedMath() throws {
         let engine = MathEngine()
         let sources = [#"\text{a \textcolor{red}{bold} z}"#,

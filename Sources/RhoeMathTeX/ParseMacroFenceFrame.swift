@@ -133,11 +133,12 @@ final class TeXMacroFenceFrame: TeXParseFrame {
         let spans = p.macroPilotSpans(command.location) + p.macroPilotSpans(token.location)
         guard !spans.isEmpty, spans.count <= p.request.budgets.tokens else { throw ContractError.limitExceeded("macro delimiter provenance") }
         try input.chargeRetainedSpans(spans.count)
+        let color = side == .right ? try input.currentColorForRightDelimiter() : nil
         let node = try p.builder.append(.atom(text: definition.logicalText.isEmpty ? "." : definition.logicalText,
             role: .symbol, atomClass: atomClass, variant: .normal),
             origin: .init(spans: spans, recipeID: "delimiter:" + definition.id),
             delimiterIntent: .init(definitionID: definition.id, side: side, atomClass: atomClass,
-                size: .automatic(fence: owner, participatesInSizing: participates)))
+                size: .automatic(fence: owner, participatesInSizing: participates)), presentationIntent: color)
         try input.bindDelimiter(node: node, tokenID: token.id)
         return node
     }

@@ -354,6 +354,16 @@ final class TextMacroParserCursor {
         do { try state.recordArrayPreamble(node: node, tokenIDs: tokenIDs) }
         catch { failed = true; throw error }
     }
+    func setCurrentColor(commandID: UInt32, argumentIDs: [UInt32], specification: String, color: DisplayColor) throws {
+        try requireUsable()
+        do { try state.setCurrentColor(commandID: commandID, argumentIDs: argumentIDs, specification: specification, color: color) }
+        catch { failed = true; throw error }
+    }
+    func currentColorForRightDelimiter() throws -> PresentationIntent? {
+        try requireUsable()
+        do { return try state.currentColorForRightDelimiter() }
+        catch { failed = true; throw error }
+    }
     func bindStructure(node: NodeID, commandID: UInt32) throws {
         try requireUsable()
         do { try state.recordStructure(node: node, commandID: commandID) }

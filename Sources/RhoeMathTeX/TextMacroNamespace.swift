@@ -12,6 +12,7 @@ struct TextMacroNamespace {
         case authored(UInt32) // A definition can have an empty replacement.
         case primitive(Primitive)
         case frozenToken(UInt32)
+        case currentColor(UInt32)
     }
     private enum Previous {
         case undefined

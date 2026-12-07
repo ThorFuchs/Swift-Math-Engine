@@ -27,6 +27,7 @@ final class TeXMacroColorFrame: TeXParseFrame {
             }
             argument = arg; color = selected
             if declaration {
+                try input.setCurrentColor(commandID: command.id, argumentIDs: arg.ids, specification: arg.text, color: selected)
                 try machine.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: true, macroTerminator: terminator))
             } else if let textStyle {
                 guard let next = try input.peekText() else { throw try parser.macroPilotFailure("Missing text color body", input: input, code: .invalidSyntax) }
@@ -53,9 +54,6 @@ final class TeXMacroColorFrame: TeXParseFrame {
         }
         let body: NodeID
         if let immediateBody { body = immediateBody } else { body = try machine.takeNode() }
-        if declaration, try input.peek()?.spelling == "\\right" {
-            throw try parser.macroPilotFailure("A color declaration reaching a right delimiter is not yet selected", input: input, code: .unsupportedFeature)
-        }
         guard let argument, let color else { throw ContractError.invalid("Missing scanned color") }
         let braces = bodyFrame?.origin?.braceTokenIDs ?? []
         let prefix = bodyFrame?.origin?.outerBraces.prefix(1).flatMap(parser.macroPilotSpans) ?? []

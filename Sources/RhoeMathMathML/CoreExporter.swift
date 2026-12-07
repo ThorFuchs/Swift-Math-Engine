@@ -250,7 +250,9 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
         }
-        if target != .presentationW23, let owner = notation.draft.nodes.first(where: { $0.presentationIntent != nil }) {
+        if target != .presentationW23, let owner = notation.draft.nodes.first(where: { $0.presentationIntent != nil }),
+           !(target == .candidate2025 && presentationPolicy == .coreW24 && authenticatedMacro && macroSharedV15
+             && !notation.draft.nodes.contains(where: { $0.presentationIntent?.isBox == true })) {
             return .unsupported([diagnostic(.unsupportedFeature, "Color is not selected by this MathML Core policy", node: owner)])
         }
         if target != .presentationW23, notation.draft.sources.primary.profile == RawDataContract.sourceProfile,

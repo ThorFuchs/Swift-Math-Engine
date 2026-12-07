@@ -108,6 +108,7 @@ extension CompatibilityParser {
             case .enterScope(let id, let parent, let opening): .enterScope(id: id, parent: parent, openingID: opening)
             case .leaveScope(let id, let closing): .leaveScope(id: id, closingID: closing)
             case .definition(let id, let primitive, let scope, let global): .definition(id: id, primitiveID: primitive, scope: scope, global: global)
+            case .currentColor(let command, let arguments, let scope): .currentColor(commandID: command, argumentIDs: arguments, scope: scope)
             case .expansion(let index, let invocation, let scope): .expansion(index: index, invocationID: invocation, scope: scope)
             case .noExpand(let primitive, let target, let scope): .noExpand(primitiveID: primitive, targetID: target, scope: scope)
             case .builtinChoice(let invocation, let first, let second, let selected, let scope): .builtinChoice(invocationID: invocation, first: argument(first), second: argument(second), selected: selected, scope: scope)

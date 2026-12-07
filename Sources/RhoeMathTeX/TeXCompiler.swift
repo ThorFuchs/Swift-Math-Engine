@@ -382,6 +382,9 @@ final class CompatibilityParser {
                                                  input: TextMacroParserCursor) throws {
         try input.verifyCompletedTrace(trace)
         guard events == trace.lifecycle else { throw ContractError.invalid("Macro events differ from the actual request trace") }
+        enum CurrentColorAudit { case color(RhoeMathModel.PresentationIntent), nonString }
+        var currentColor: CurrentColorAudit?
+        var colorScopes: [CurrentColorAudit?] = []
         var scopes: [UInt32] = []
         var scopeClosers: [UInt32: String] = [:]
         var scopeOpeners: [UInt32: UInt32] = [:], groupedScopeClosers: [UInt32: UInt32] = [:]
@@ -417,6 +420,7 @@ final class CompatibilityParser {
                 }
                 try input.chargeRetainedSpans(macroExtendedStructuresEnabled ? 2 : 1)
                 if macroExtendedStructuresEnabled { scopeClosers[id] = closer }
+                colorScopes.append(currentColor)
                 scopes.append(id); nextScope += 1
             case .leaveScope(let id, let closing):
                 guard scopes.last == id else { throw ContractError.invalid("Invalid macro scope exit") }
@@ -436,6 +440,8 @@ final class CompatibilityParser {
                     guard token.spelling.utf8.elementsEqual(closer.utf8) else { throw ContractError.invalid("Invalid scope closing token") }
                 }
                 scopes.removeLast()
+                guard !colorScopes.isEmpty else { throw ContractError.invalid("Missing current-color scope") }
+                currentColor = colorScopes.removeLast()
             case .definition(let id, let primitiveID, let scope, let global):
                 guard Int(id) == definitionCount, definitionCount < trace.definitions.count,
                       scope == scopes.last, trace.definitions[definitionCount].primitiveTokenID == primitiveID else {
@@ -445,8 +451,25 @@ final class CompatibilityParser {
                 let expected = global ? ["\\gdef"] + (macroDefinitionsEnabled ? ["\\xdef"] : [])
                     : ["\\def"] + (macroDefinitionsEnabled ? ["\\edef", "\\newcommand", "\\renewcommand", "\\providecommand"] : [])
                 guard expected.contains(where: { primitive.spelling.utf8.elementsEqual($0.utf8) }) else { throw ContractError.invalid("Invalid definition primitive") }
-                _ = try input.inspectConsumedToken(id: trace.definitions[definitionCount].scanned.nameID)
+                let definitionName = try input.inspectConsumedToken(id: trace.definitions[definitionCount].scanned.nameID)
+                if definitionName.spelling == "\\current@color" {
+                    currentColor = .nonString
+                    if global { for index in colorScopes.indices { colorScopes[index] = .nonString } }
+                }
                 definitionCount += 1
+            case .currentColor(let commandID, let argumentIDs, let scope):
+                let command = try input.inspectConsumedToken(id: commandID)
+                let actual = try argumentIDs.map { try input.inspectConsumedToken(id: $0) }
+                var spellings = actual.map(\.spelling)
+                if spellings.first == "{" && spellings.last == "}" { spellings.removeFirst(); spellings.removeLast() }
+                let specification = spellings.joined()
+                guard compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                      scope == scopes.last, command.spelling == "\\color", !actual.isEmpty,
+                      let color = DisplayColor.parse(specification) else {
+                    throw ContractError.invalid("Current-color assignment differs from its actual source")
+                }
+                currentColor = .color(.init(command: "\\color", specification: specification, color: color,
+                                            commandTokenID: commandID, argumentTokenIDs: argumentIDs))
             case .expansion(let index, let invocationID, let scope):
                 guard index == expansionCount, index < trace.events.count, scope == scopes.last,
                       trace.events[index].invocationID == invocationID,
@@ -706,6 +729,21 @@ final class CompatibilityParser {
                           if case .fixed(let spelling, _) = intent.size { return spelling }; return ""
                       }()) else {
                     throw ContractError.invalid("Macro delimiter differs from its actual tokens or scope")
+                }
+                let presentation = builder.nodes[Int(node.rawValue)].presentationIntent
+                if intent.side == .right {
+                    switch currentColor {
+                    case .color(let expected):
+                        guard presentation == expected, colorNodes.insert(node).inserted else {
+                            throw ContractError.invalid("Right delimiter differs from the active current-color binding")
+                        }
+                    case nil:
+                        guard presentation == nil else { throw ContractError.invalid("Right delimiter invented a current color") }
+                    case .nonString:
+                        throw ContractError.invalid("Right delimiter used a non-string current-color binding")
+                    }
+                } else if presentation != nil {
+                    throw ContractError.invalid("Only a right delimiter may carry a current-color binding")
                 }
             case .groupedDelimiter(let node, let commandID, let openingID, let delimiterID, let closingID, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)

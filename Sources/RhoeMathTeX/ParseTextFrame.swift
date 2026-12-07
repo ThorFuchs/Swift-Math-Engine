@@ -99,6 +99,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
                     let arg = try p.scanMacroFractionArgument(input, textMode: true)
                     guard let color = DisplayColor.parse(arg.text) else { throw try p.macroPilotFailure("Invalid or unsupported color specification", input: input,
                     code: DisplayColor.isValidSyntax(arg.text) ? .unsupportedFeature : .invalidSyntax) }
+                    try input.setCurrentColor(commandID: actual.id, argumentIDs: arg.ids, specification: arg.text, color: color)
                     colors.append((actual, arg, color, children.count))
                     continue
                 }

@@ -27,6 +27,7 @@ final class TextMacroFrontendState {
             case enterScope(id: UInt32, parent: UInt32?, openingTokenID: UInt32?)
             case leaveScope(id: UInt32, closingTokenID: UInt32?)
             case definition(id: UInt32, primitiveTokenID: UInt32, scope: UInt32?, global: Bool)
+            case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
             case noExpand(primitiveTokenID: UInt32, targetTokenID: UInt32, scope: UInt32?)
             case builtinChoice(invocationID: UInt32, first: TextMacroScannedArgument, second: TextMacroScannedArgument, selected: Int, scope: UInt32?)
             case expandAfter(invocationID: UInt32, deferredID: UInt32, targetID: UInt32, scope: UInt32?)
@@ -109,6 +110,31 @@ final class TextMacroFrontendState {
         let definition: TextMacroScannedDefinition
     }
     private var definitions: [InstalledDefinition] = []
+    private var currentColorBindings: [PresentationIntent] = []
+
+    func setCurrentColor(commandID: UInt32, argumentIDs: [UInt32], specification: String, color: DisplayColor) throws {
+        guard arena[commandID]?.spelling == "\\color", !argumentIDs.isEmpty,
+              argumentIDs.allSatisfy({ arena[$0] != nil }), DisplayColor.parse(specification) == color,
+              currentColorBindings.count < Int(UInt32.max) else {
+            throw ContractError.invalid("Invalid current-color assignment")
+        }
+        try work.charge(.tokens, amount: argumentIDs.count + 2)
+        let id = UInt32(currentColorBindings.count)
+        try namespace.assign("\\current@color", meaning: .currentColor(id), global: false, work: &work)
+        currentColorBindings.append(.init(command: "\\color", specification: specification, color: color,
+                                           commandTokenID: commandID, argumentTokenIDs: argumentIDs))
+        lifecycle.append(.currentColor(commandID: commandID, argumentIDs: argumentIDs, scope: scopeIDs.last))
+    }
+
+    func currentColorForRightDelimiter() throws -> PresentationIntent? {
+        switch namespace.lookup("\\current@color") {
+        case nil: return nil
+        case .currentColor(let id):
+            guard Int(id) < currentColorBindings.count else { throw ContractError.invalid("Invalid current-color binding") }
+            return currentColorBindings[Int(id)]
+        default: throw ContractError.invalid("\\current@color is not a color string")
+        }
+    }
     private(set) var failedExpansionSpans: [SourceSpan] = []
 
     convenience init(source: SourceDocument, budgets: EngineBudgets) throws {

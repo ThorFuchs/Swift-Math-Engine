@@ -179,6 +179,7 @@ public struct MacroTraceInspection: Codable, Hashable, Sendable {
         case enterScope(id: UInt32, parent: UInt32?, openingID: UInt32?)
         case leaveScope(id: UInt32, closingID: UInt32?)
         case definition(id: UInt32, primitiveID: UInt32, scope: UInt32?, global: Bool)
+        case currentColor(commandID: UInt32, argumentIDs: [UInt32], scope: UInt32?)
         case expansion(index: Int, invocationID: UInt32, scope: UInt32?)
         case noExpand(primitiveID: UInt32, targetID: UInt32, scope: UInt32?)
         case builtinChoice(invocationID: UInt32, first: Argument, second: Argument, selected: Int, scope: UInt32?)
