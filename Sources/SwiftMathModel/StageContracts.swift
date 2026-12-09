@@ -1,35 +1,35 @@
 import Foundation
 
-public enum CompilationAvailability: Codable, Hashable, Sendable {
+package enum CompilationAvailability: Codable, Hashable, Sendable {
     case unavailable([Diagnostic])
     case completed(CompileOutcome)
 }
 
-public struct ResourcePreparationRequest: Codable, Hashable, Sendable {
-    public let profile: LayoutProfile
-    public let resources: FontClosure
-    public init(profile: LayoutProfile, resources: FontClosure) {
+package struct ResourcePreparationRequest: Codable, Hashable, Sendable {
+    package let profile: LayoutProfile
+    package let resources: FontClosure
+    package init(profile: LayoutProfile, resources: FontClosure) {
         self.profile = profile; self.resources = resources
     }
 }
 
 /// Portable preparation receipt. C retains its actual metric tables/native handles;
 /// this receipt alone is not a font-table or layout implementation.
-public struct PreparedMathResources: Codable, Hashable, Sendable {
-    public let request: ResourcePreparationRequest
-    public let providerRevision: String
-    public init(request: ResourcePreparationRequest, providerRevision: String) throws {
+package struct PreparedMathResources: Codable, Hashable, Sendable {
+    package let request: ResourcePreparationRequest
+    package let providerRevision: String
+    package init(request: ResourcePreparationRequest, providerRevision: String) throws {
         guard !providerRevision.isEmpty else { throw ContractError.invalid("Empty preparation provider revision") }
         self.request = request; self.providerRevision = providerRevision
     }
     private enum CodingKeys: String, CodingKey { case request, providerRevision }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(request: c.decode(ResourcePreparationRequest.self, forKey: .request),
                       providerRevision: c.decode(String.self, forKey: .providerRevision))
     }
 }
-public enum ResourcePreparationOutcome: Codable, Hashable, Sendable {
+package enum ResourcePreparationOutcome: Codable, Hashable, Sendable {
     case unavailable([Diagnostic])
     case prepared(PreparedMathResources)
     case unsupported([Diagnostic])
@@ -37,15 +37,15 @@ public enum ResourcePreparationOutcome: Codable, Hashable, Sendable {
 }
 
 // Synchronous narrow injection seams. No Sendable/actor claim for a native provider owner.
-public protocol CompatibilityCompiling {
+package protocol CompatibilityCompiling {
     func compile(_ request: CompileRequest) throws -> CompileOutcome
 }
-public protocol MathResourcePreparing {
+package protocol MathResourcePreparing {
     func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome
 }
-public protocol MathLayingOut {
+package protocol MathLayingOut {
     func layout(_ request: LayoutRequest) throws -> NativeOutcome
 }
-public protocol CoreExporting {
+package protocol CoreExporting {
     func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome
 }

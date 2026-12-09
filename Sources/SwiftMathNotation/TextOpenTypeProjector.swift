@@ -2,10 +2,10 @@ import SwiftMathModel
 
 /// Source-bound, finite text projection. It retains the compiler-issued tree;
 /// it neither parses source again nor chooses a glyph or physical font.
-public struct TextOpenTypeProjector: Sendable {
-    public init() {}
+package struct TextOpenTypeProjector: Sendable {
+    package init() {}
 
-    public func project(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeProjection {
+    package func project(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeProjection {
         guard compilation.request.selection != .inlineTextV3 && compilation.request.selection != .inlineTextV4 else {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature, message: "Text accents require their own OpenType projection")
         }

@@ -1,9 +1,9 @@
 import Foundation
 
-public enum EngineContract {
-    public static let revision = "W01.ENGINE.v1"
-    public static let schemaVersion = 1
-    public static let katexCommit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
+package enum EngineContract {
+    package static let revision = "W01.ENGINE.v1"
+    package static let schemaVersion = 1
+    package static let katexCommit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
 }
 
 public enum ContractError: Error, Equatable, Sendable {
@@ -12,25 +12,25 @@ public enum ContractError: Error, Equatable, Sendable {
 }
 
 /// A checked digest supplied by an asset/registry admission step, not a hash of a Swift object.
-public struct SHA256Digest: Hashable, Sendable, Codable {
-    public let hex: String
-    public init(_ hex: String) throws {
+package struct SHA256Digest: Hashable, Sendable, Codable {
+    package let hex: String
+    package init(_ hex: String) throws {
         guard hex.utf8.count == 64,
               hex.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
             throw ContractError.invalid("SHA-256 must contain 64 lowercase hexadecimal digits")
         }
         self.hex = hex
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         try self.init(decoder.singleValueContainer().decode(String.self))
     }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         try container.encode(hex)
     }
 }
 
-public enum SourceProfile: String, Codable, Hashable, Sendable {
+package enum SourceProfile: String, Codable, Hashable, Sendable {
     case katex019 = "KaTeXCompatibility.v0_19_0"
     /// Additive W23 selector. Declaring it does not admit a compiler or RC1 parity.
     case katex0191 = "KaTeXCompatibility.v0_19_1"
@@ -43,7 +43,7 @@ public enum SourceProfile: String, Codable, Hashable, Sendable {
     case katex0191RawDataLiteralV1 = "KaTeXCompatibility.v0_19_1.htmlDataLiteral.v1"
 }
 
-public enum LayoutProfile: String, Codable, Hashable, Sendable {
+package enum LayoutProfile: String, Codable, Hashable, Sendable {
     /// Additive structural selection; backend implementation/admission is separate.
     case openTypeW25 = "OpenTypeMath.W25.v1"
     /// Additive signed-table/rule context; implementation and native admission are separate.
@@ -140,23 +140,23 @@ public enum LayoutProfile: String, Codable, Hashable, Sendable {
 }
 
 public enum MathMode: String, Codable, Hashable, Sendable { case inline, display }
-public enum MathStyle: String, Codable, Hashable, Sendable { case display, text, script, scriptScript }
+package enum MathStyle: String, Codable, Hashable, Sendable { case display, text, script, scriptScript }
 public enum Backend: String, Codable, Hashable, Sendable { case source, notation, resources, layout, quartz, core }
-public enum CapabilityState: String, Codable, Hashable, Sendable {
+package enum CapabilityState: String, Codable, Hashable, Sendable {
     case notImplemented, supported, unsupported, unverified, requiresCSS
 }
 
-public struct RegistryIdentity: Codable, Hashable, Sendable {
-    public let revision: String
-    public let digest: SHA256Digest
-    public init(revision: String, digest: SHA256Digest) {
+package struct RegistryIdentity: Codable, Hashable, Sendable {
+    package let revision: String
+    package let digest: SHA256Digest
+    package init(revision: String, digest: SHA256Digest) {
         self.revision = revision; self.digest = digest
     }
 }
 
-public struct NodeID: RawRepresentable, Codable, Hashable, Sendable {
-    public let rawValue: UInt32
-    public init(rawValue: UInt32) { self.rawValue = rawValue }
+package struct NodeID: RawRepresentable, Codable, Hashable, Sendable {
+    package let rawValue: UInt32
+    package init(rawValue: UInt32) { self.rawValue = rawValue }
 }
 
 public struct EngineBudgets: Codable, Hashable, Sendable {
@@ -187,20 +187,20 @@ public struct Diagnostic: Codable, Hashable, Sendable {
     public let code: Code
     public let severity: Severity
     public let backend: Backend
-    public let sourceProfile: SourceProfile
+    package let sourceProfile: SourceProfile
     public let featureID: String?
     public let spans: [SourceSpan]
     public let message: String
-    public init(code: Code, severity: Severity, backend: Backend, sourceProfile: SourceProfile,
+    package init(code: Code, severity: Severity, backend: Backend, sourceProfile: SourceProfile,
                 featureID: String? = nil, spans: [SourceSpan] = [], message: String) {
         self.code = code; self.severity = severity; self.backend = backend; self.sourceProfile = sourceProfile
         self.featureID = featureID; self.spans = spans; self.message = message
     }
 }
 
-public enum InspectionEncoding {
+package enum InspectionEncoding {
     /// Stable object-key ordering within schema 1. Not a cross-version canonical hashing format.
-    public static func encode<T: Encodable>(_ value: T) throws -> Data {
+    package static func encode<T: Encodable>(_ value: T) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(value)

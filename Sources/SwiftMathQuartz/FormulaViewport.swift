@@ -1,5 +1,5 @@
 import CoreGraphics
-import SwiftMathModel
+@_exported import SwiftMathModel
 
 /// Presentation bounds only. Mathematical placement and metrics remain layout-owned.
 /// Includes advance/ascent/descent and negative ink overhang without equating them.
@@ -17,7 +17,7 @@ public struct FormulaViewport: Sendable {
     public var scaledDescent: Double { metrics.descent.value * scale }
     public var scaledMathAxis: Double { metrics.mathAxis.value * scale }
 
-    public init(metrics: FormulaMetrics, scale: Double = 1, padding: Double = 0) throws {
+    package init(metrics: FormulaMetrics, scale: Double = 1, padding: Double = 0) throws {
         guard scale.isFinite, scale > 0, padding.isFinite, padding >= 0 else {
             throw ContractError.invalid("Invalid drawing scale or padding")
         }

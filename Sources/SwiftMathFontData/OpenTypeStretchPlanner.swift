@@ -1,70 +1,70 @@
 import SwiftMathModel
 
-public enum OpenTypeStretchFailure: Error, Equatable, Sendable {
+package enum OpenTypeStretchFailure: Error, Equatable, Sendable {
     case invalidTarget, unsupportedDirection, invalidConstruction(String)
     case insufficientConstruction, extenderless, nonGrowing, unrepresentable
     case budget(String)
 }
 
 /// Callers can lower ceilings, never enlarge the finite production envelope.
-public struct OpenTypeStretchLimits: Sendable {
-    public static let maximumVariants = 4096
-    public static let maximumParts = 1024
-    public static let maximumRepeats = 512
-    public static let maximumWork = 100_000
-    public static let maximumTarget = 1_000_000.0
-    public static let standard = Self(standard: ())
+package struct OpenTypeStretchLimits: Sendable {
+    package static let maximumVariants = 4096
+    package static let maximumParts = 1024
+    package static let maximumRepeats = 512
+    package static let maximumWork = 100_000
+    package static let maximumTarget = 1_000_000.0
+    package static let standard = Self(standard: ())
     /// parts bounds emitted instances; the raw source sequence has its separate
     /// fixed maximumParts ceiling even when the request has little output left.
-    public let parts, repeats, work: Int
+    package let parts, repeats, work: Int
     private init(standard: ()) {
         parts = Self.maximumParts; repeats = Self.maximumRepeats; work = Self.maximumWork
     }
-    public init(parts: Int = maximumParts, repeats: Int = maximumRepeats, work: Int = maximumWork) throws {
+    package init(parts: Int = maximumParts, repeats: Int = maximumRepeats, work: Int = maximumWork) throws {
         guard (1...Self.maximumParts).contains(parts), (0...Self.maximumRepeats).contains(repeats),
               (1...Self.maximumWork).contains(work) else { throw OpenTypeStretchFailure.budget("configuration") }
         self.parts = parts; self.repeats = repeats; self.work = work
     }
 }
 
-public struct OpenTypePlannedGlyph: Encodable, Sendable {
-    public let glyph: GlyphID
-    public let sourcePartIndex: Int?
-    public let copyIndex: Int
+package struct OpenTypePlannedGlyph: Encodable, Sendable {
+    package let glyph: GlyphID
+    package let sourcePartIndex: Int?
+    package let copyIndex: Int
     /// Offset of the part's start in the growth direction; not its ink origin.
-    public let offset, fullAdvance: FontDesignUnits
+    package let offset, fullAdvance: FontDesignUnits
 }
 
 /// Encodable for inspection, deliberately not Decodable or publicly constructible.
-public struct OpenTypeStretchPlan: Encodable, Sendable {
-    public enum Kind: String, Encodable, Sendable { case variant, assembly }
-    public let policy: String
-    public let constructionKey: OpenTypeConstructionKey
-    public let target, extent, minimumExtent, maximumExtent: FontDesignUnits
-    public let kind: Kind
-    public let variantIndex: Int?
-    public let repeatCountPerExtender: Int
-    public let glyphs: [OpenTypePlannedGlyph]
-    public let overlaps: [FontDesignUnits]
-    public let maximumUniformOverlap: FontDesignUnits?
-    public let italicCorrection: FontDesignUnits?
-    public let workEntries: Int
+package struct OpenTypeStretchPlan: Encodable, Sendable {
+    package enum Kind: String, Encodable, Sendable { case variant, assembly }
+    package let policy: String
+    package let constructionKey: OpenTypeConstructionKey
+    package let target, extent, minimumExtent, maximumExtent: FontDesignUnits
+    package let kind: Kind
+    package let variantIndex: Int?
+    package let repeatCountPerExtender: Int
+    package let glyphs: [OpenTypePlannedGlyph]
+    package let overlaps: [FontDesignUnits]
+    package let maximumUniformOverlap: FontDesignUnits?
+    package let italicCorrection: FontDesignUnits?
+    package let workEntries: Int
 }
 
 /// Pure FontDU policy. No scaling, semantic lookup, font owner or drawing occurs.
-public enum OpenTypeStretchPlanner {
-    public static let policy = "W19.C.vertical-stretch.uniform-overlap.v1"
-    public static let horizontalPolicy = "W25.C.horizontal-stretch.uniform-overlap.v1"
+package enum OpenTypeStretchPlanner {
+    package static let policy = "W19.C.vertical-stretch.uniform-overlap.v1"
+    package static let horizontalPolicy = "W25.C.horizontal-stretch.uniform-overlap.v1"
     /// Explicit finite-variant policy: the returned extent can be less than the
     /// requested target. It never repairs or bypasses an invalid assembly.
-    public static let horizontalFiniteVariantPolicy = "RC1.horizontal-stretch.finite-variant.v1"
+    package static let horizontalFiniteVariantPolicy = "RC1.horizontal-stretch.finite-variant.v1"
 
-    public static func plan(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
+    package static func plan(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
                             limits: OpenTypeStretchLimits = .standard) throws -> OpenTypeStretchPlan {
         try plan(construction:c,target:target,limits:limits,direction:.vertical,policy:policy)
     }
 
-    public static func planHorizontal(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
+    package static func planHorizontal(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
                                       limits: OpenTypeStretchLimits = .standard) throws -> OpenTypeStretchPlan {
         try plan(construction:c,target:target,limits:limits,direction:.horizontal,policy:horizontalPolicy)
     }
@@ -73,7 +73,7 @@ public enum OpenTypeStretchPlanner {
     /// When no assembly exists, return the last actual font variant; inspect
     /// `extent` against `target` before treating the result as full coverage.
     /// Invalid assemblies and all resource limits retain their original errors.
-    public static func planHorizontalFiniteVariant(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
+    package static func planHorizontalFiniteVariant(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
                                                    limits: OpenTypeStretchLimits = .standard) throws -> OpenTypeStretchPlan {
         try plan(construction:c,target:target,limits:limits,direction:.horizontal,
                  policy:horizontalFiniteVariantPolicy,allowFiniteUndersize:true)
@@ -81,13 +81,13 @@ public enum OpenTypeStretchPlanner {
 
     /// Opt-in observation of the same algorithm, preserving its original throw.
     /// Ordinary plan/planHorizontal entry points collect no diagnostic state.
-    public static func planObserved(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
+    package static func planObserved(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
                                     limits: OpenTypeStretchLimits = .standard,
                                     accounting: inout OpenTypeStretchAccounting?) throws -> OpenTypeStretchPlan {
         try observed(c,target,limits,.vertical,policy,&accounting)
     }
 
-    public static func planHorizontalObserved(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
+    package static func planHorizontalObserved(construction c: OpenTypeGlyphConstruction, target: FontDesignUnits,
                                               limits: OpenTypeStretchLimits = .standard,
                                               accounting: inout OpenTypeStretchAccounting?) throws -> OpenTypeStretchPlan {
         try observed(c,target,limits,.horizontal,horizontalPolicy,&accounting)

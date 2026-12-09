@@ -4,9 +4,9 @@ import SwiftMathModel
 
 /// Authenticated finite physical construction roles, separate from atom cmap
 /// authority. Original bad joints remain raw data until a request is planned.
-public struct OpenTypeDecorationRoleInventory: Sendable {
-    public let constructions: [DecorationKind: OpenTypeGlyphConstruction]
-    public let physicalGlyphs: [GlyphID]
+package struct OpenTypeDecorationRoleInventory: Sendable {
+    package let constructions: [DecorationKind: OpenTypeGlyphConstruction]
+    package let physicalGlyphs: [GlyphID]
     private struct Value: Decodable { let value, deviceOffset: Int }
     private struct Physical: Decodable {
         let glyph, advance, leftSideBearing: Int

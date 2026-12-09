@@ -1,15 +1,15 @@
 import Foundation
 
 /// Only the twelve pinned font companions. Font-command aliases are functions, not macros.
-public struct FontBuiltinDefinition: Codable, Hashable, Sendable {
-    public let macroName: String
-    public let path: String
-    public let blobSHA: String
-    public let line: Int
-    public let replacement: SourceDocument
-    public let alphabet: MathAlphabet
-    public let target: String
-    public init(macroName: String) throws {
+package struct FontBuiltinDefinition: Codable, Hashable, Sendable {
+    package let macroName: String
+    package let path: String
+    package let blobSHA: String
+    package let line: Int
+    package let replacement: SourceDocument
+    package let alphabet: MathAlphabet
+    package let target: String
+    package init(macroName: String) throws {
         guard let value = Self.definitions[macroName] else { throw ContractError.invalid("Unknown finite font companion") }
         self.macroName = macroName; path = "src/macros.ts"
         blobSHA = "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"; line = value.0
@@ -17,11 +17,11 @@ public struct FontBuiltinDefinition: Codable, Hashable, Sendable {
         replacement = .init(key: .init(documentID: "katex:" + EngineContract.katexCommit + ":src/macros.ts:" + macroName, revision: 1),
             text: value.1, profile: .katex019)
     }
-    public var definitionSpan: SourceSpan { .init(source: replacement.key, start: 0, end: replacement.text.utf8.count) }
-    public func validate() throws {
+    package var definitionSpan: SourceSpan { .init(source: replacement.key, start: 0, end: replacement.text.utf8.count) }
+    package func validate() throws {
         guard self == (try Self(macroName: macroName)) else { throw ContractError.invalid("Pinned font companion differs from its definition") }
     }
-    public static let names = ["ℬ", "ℰ", "ℱ", "ℋ", "ℐ", "ℒ", "ℳ", "ℛ", "ℭ", "ℌ", "ℨ", "\\Bbbk"]
+    package static let names = ["ℬ", "ℰ", "ℱ", "ℋ", "ℐ", "ℒ", "ℳ", "ℛ", "ℭ", "ℌ", "ℨ", "\\Bbbk"]
     private static let definitions: [String: (Int, String, MathAlphabet, String)] = [
         "ℬ": (257, "\\mathscr{B}", .script, "B"), "ℰ": (258, "\\mathscr{E}", .script, "E"), "ℱ": (259, "\\mathscr{F}", .script, "F"),
         "ℋ": (260, "\\mathscr{H}", .script, "H"), "ℐ": (261, "\\mathscr{I}", .script, "I"), "ℒ": (262, "\\mathscr{L}", .script, "L"),
@@ -29,7 +29,7 @@ public struct FontBuiltinDefinition: Codable, Hashable, Sendable {
         "ℌ": (266, "\\mathfrak{H}", .fraktur, "H"), "ℨ": (267, "\\mathfrak{Z}", .fraktur, "Z"), "\\Bbbk": (270, "\\Bbb{k}", .doubleStruck, "k")
     ]
     private enum CodingKeys: String, CodingKey { case macroName, path, blobSHA, line, replacement, alphabet, target }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         macroName = try c.decode(String.self, forKey: .macroName); path = try c.decode(String.self, forKey: .path)
         blobSHA = try c.decode(String.self, forKey: .blobSHA); line = try c.decode(Int.self, forKey: .line)

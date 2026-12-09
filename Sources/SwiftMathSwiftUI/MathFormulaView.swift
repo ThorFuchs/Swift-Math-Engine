@@ -4,13 +4,13 @@ import SwiftMathQuartz
 
 /// Consumes the released native outcome; rendering never changes that outcome.
 /// L/E create an artifact only for the exact laid-out result they present.
-public struct MathFormulaView: View {
-    public let outcome: NativeOutcome
-    public let artifact: QuartzPDFArtifact?
-    public let accessibilityDescription: String
-    public let drawDiagnostics: [Diagnostic]
+package struct MathFormulaView: View {
+    package let outcome: NativeOutcome
+    package let artifact: QuartzPDFArtifact?
+    package let accessibilityDescription: String
+    package let drawDiagnostics: [Diagnostic]
 
-    public init(outcome: NativeOutcome, artifact: QuartzPDFArtifact? = nil,
+    package init(outcome: NativeOutcome, artifact: QuartzPDFArtifact? = nil,
                 accessibilityDescription: String, drawDiagnostics: [Diagnostic] = []) throws {
         if let artifact {
             guard case .laidOut(let layout) = outcome, layout.displayList == artifact.receipt.displayList,
@@ -24,7 +24,7 @@ public struct MathFormulaView: View {
     }
 
     /// Drawing availability only; never a source/layout/comparison verdict.
-    public var drawingCapability: CapabilityState {
+    package var drawingCapability: CapabilityState {
         if artifact != nil { return .supported }
         switch outcome {
         case .notImplemented, .unavailable: return .notImplemented
@@ -33,7 +33,7 @@ public struct MathFormulaView: View {
         }
     }
 
-    public var diagnostics: [Diagnostic] {
+    package var diagnostics: [Diagnostic] {
         let native: [Diagnostic]
         switch outcome {
         case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): native = d
@@ -42,7 +42,7 @@ public struct MathFormulaView: View {
         return native + drawDiagnostics
     }
 
-    public var body: some View {
+    package var body: some View {
         if let artifact {
             MathDisplayListView(artifact: artifact, accessibilityDescription: accessibilityDescription)
         } else {

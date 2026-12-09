@@ -5,15 +5,15 @@ import SwiftMathFontData
 /// Caller must first replay the exact public B request and compare the complete
 /// document/producer, then verify current token, card and preparation identity.
 /// No fonts, Apple handles, compiler or private prepared-metrics stand-in is used.
-public enum KaTeXEmptyFractionValidation {
-    public static let revision = "W20.C.empty-fraction-blank-validation.v1"
-    public static let commonSourceRevision = "W23.C.empty-fraction-common-validation.v1"
-    public static let everydaySourceRevision = "W24.C.empty-fraction-everyday-validation.v1"
+package enum KaTeXEmptyFractionValidation {
+    package static let revision = "W20.C.empty-fraction-blank-validation.v1"
+    package static let commonSourceRevision = "W23.C.empty-fraction-common-validation.v1"
+    package static let everydaySourceRevision = "W24.C.empty-fraction-everyday-validation.v1"
 
     /// Outside the finite semantic grammar returns false. An inconsistent actual
     /// result/profile/resource/metric contract throws. This never waives a bar
     /// required by positive-width content, including padded inner fractions.
-    public static func permits(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
+    package static func permits(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
         let request = result.request, list = result.displayList
         let document = request.notation, draft = document.draft
         guard request.profile == .rhoeTeXFeaturesV7, list.profile == request.profile,
@@ -72,7 +72,7 @@ public enum KaTeXEmptyFractionValidation {
     /// authentication remains the caller's responsibility. This source candidate
     /// requires actual small-worker qualification before a consumer enables it.
     /// The frozen F02 entry and recursive proof path above are unchanged.
-    public static func permitsCommonSource(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
+    package static func permitsCommonSource(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
         let request = result.request, list = result.displayList
         let document = request.notation, draft = document.draft
         guard request.profile == .rhoeTeXW23, list.profile == request.profile,
@@ -129,7 +129,7 @@ public enum KaTeXEmptyFractionValidation {
     /// Separate schema11/IR9 entry. This reuses the exact flat geometry proof;
     /// it does not authenticate source replay, the current card/token or owner.
     /// E must qualify the full new chain before any consumer enables blank paint.
-    public static func permitsEverydaySource(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
+    package static func permitsEverydaySource(_ result: LayoutResult, expectedResources: FontClosure) throws -> Bool {
         let request = result.request, list = result.displayList
         let document = request.notation, draft = document.draft
         guard request.profile == .rhoeTeXW24, list.profile == request.profile,

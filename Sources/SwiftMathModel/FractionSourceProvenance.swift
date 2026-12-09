@@ -1,19 +1,19 @@
 import Foundation
 
 /// Original scanned argument ranges, not a second normalized fraction tree.
-public enum FractionArgumentRole: String, Codable, Hashable, Sendable, CaseIterable {
+package enum FractionArgumentRole: String, Codable, Hashable, Sendable, CaseIterable {
     case leftDelimiter, rightDelimiter, thickness, style, numerator, denominator
 }
-public struct FractionArgumentSource: Codable, Hashable, Sendable {
-    public let role: FractionArgumentRole
-    public let origin: NotationOrigin
-    public init(role: FractionArgumentRole, origin: NotationOrigin) { self.role = role; self.origin = origin }
+package struct FractionArgumentSource: Codable, Hashable, Sendable {
+    package let role: FractionArgumentRole
+    package let origin: NotationOrigin
+    package init(role: FractionArgumentRole, origin: NotationOrigin) { self.role = role; self.origin = origin }
 }
-public struct FractionSourceProvenance: Codable, Hashable, Sendable {
-    public let command: SourceSpan
-    public let scope: SourceSpan
-    public let arguments: [FractionArgumentSource]
-    public init(command: SourceSpan, scope: SourceSpan, arguments: [FractionArgumentSource]) throws {
+package struct FractionSourceProvenance: Codable, Hashable, Sendable {
+    package let command: SourceSpan
+    package let scope: SourceSpan
+    package let arguments: [FractionArgumentSource]
+    package init(command: SourceSpan, scope: SourceSpan, arguments: [FractionArgumentSource]) throws {
         let order = arguments.compactMap { FractionArgumentRole.allCases.firstIndex(of: $0.role) }
         guard arguments.count <= 6, Set(arguments.map(\.role)).count == arguments.count, order == order.sorted() else {
             throw ContractError.invalid("Fraction argument roles must be finite, unique and in semantic order")
@@ -21,7 +21,7 @@ public struct FractionSourceProvenance: Codable, Hashable, Sendable {
         self.command = command; self.scope = scope; self.arguments = arguments
     }
     private enum CodingKeys: CodingKey { case command, scope, arguments }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(command: c.decode(SourceSpan.self, forKey: .command), scope: c.decode(SourceSpan.self, forKey: .scope),
             arguments: c.decode([FractionArgumentSource].self, forKey: .arguments))
@@ -29,11 +29,11 @@ public struct FractionSourceProvenance: Codable, Hashable, Sendable {
 }
 
 extension FeatureContract {
-    public static var stretchDotlessSourceRegistry: RegistryIdentity {
+    package static var stretchDotlessSourceRegistry: RegistryIdentity {
         get throws { try .init(revision: "E18.features-stretch-dotless.v1",
             digest: SHA256Digest("913ddb25ef9441ee2ff35d200cc9e38e186009f4b8a14ea81664d0c8da7d41cc")) }
     }
-    public static var stretchDotlessSourceRegistryV2: RegistryIdentity {
+    package static var stretchDotlessSourceRegistryV2: RegistryIdentity {
         get throws { try .init(revision:"E18.features-stretch-dotless.v2",digest:SHA256Digest("8db1330b7a9ac43646ee44815e1ea59df0a90c2fe65d3630ed01de55156e40cb")) }
     }
     static func validateFractionProvenance(_ fraction: GeneralizedFractionIntent, draft: NotationDraft,

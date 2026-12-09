@@ -2,33 +2,33 @@ import Foundation
 
 /// Percentage values never enter design-unit conversion. Script levels apply
 /// their own percentage to nominal text size, rather than multiplying levels.
-public struct MathPercentage: Codable, Hashable, Sendable {
-    public let value: UInt16
-    public init(_ value: UInt16) throws {
+package struct MathPercentage: Codable, Hashable, Sendable {
+    package let value: UInt16
+    package init(_ value: UInt16) throws {
         guard value <= 100 else { throw ContractError.invalid("Invalid finite MATH percentage") }
         self.value = value
     }
-    public init(from decoder: any Decoder) throws { try self.init(decoder.singleValueContainer().decode(UInt16.self)) }
-    public func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) }
-    public func applying(toNominal size: DrawingPoints) throws -> DrawingPoints {
+    package init(from decoder: any Decoder) throws { try self.init(decoder.singleValueContainer().decode(UInt16.self)) }
+    package func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) }
+    package func applying(toNominal size: DrawingPoints) throws -> DrawingPoints {
         guard size.value > 0, value > 0 else { throw ContractError.invalid("Nonpositive script size") }
         return try DrawingPoints(size.value * Double(value) / 100)
     }
 }
 
-public enum OpenTypeMathContract {
-    public static let resourceRevision = "E17.STIXTwoMath.resource.v1"
-    public static let decoderRevision = "W17.C.opentype-decoder.v1"
-    public static let metricsRevision = "W17.C.opentype-metrics.v1"
-    public static let layoutPolicy = "W17.C.opentype-scripts.v1"
-    public static let devicePolicy = "W17.design-units-no-device.v1"
-    public static let projectionProducer = "W17.B.OpenType.semantic.v1"
-    public static let fractionProjectionProducer = "W18.B.OpenType.fractions.v1"
-    public static let correctedMetricsRevision = "W18.C.opentype-metrics.root-axis.v2"
-    public static let correctedScriptPolicy = "W18.C.opentype-scripts.root-axis.v2"
-    public static let fractionPolicy = "W18.C.opentype-fractions.v1"
+package enum OpenTypeMathContract {
+    package static let resourceRevision = "E17.STIXTwoMath.resource.v1"
+    package static let decoderRevision = "W17.C.opentype-decoder.v1"
+    package static let metricsRevision = "W17.C.opentype-metrics.v1"
+    package static let layoutPolicy = "W17.C.opentype-scripts.v1"
+    package static let devicePolicy = "W17.design-units-no-device.v1"
+    package static let projectionProducer = "W17.B.OpenType.semantic.v1"
+    package static let fractionProjectionProducer = "W18.B.OpenType.fractions.v1"
+    package static let correctedMetricsRevision = "W18.C.opentype-metrics.root-axis.v2"
+    package static let correctedScriptPolicy = "W18.C.opentype-scripts.root-axis.v2"
+    package static let fractionPolicy = "W18.C.opentype-fractions.v1"
     /// Finite structural capability, separate from unchanged font/map identities.
-    public static func projectionProducer(for profile: LayoutProfile) throws -> String {
+    package static func projectionProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeO1, .openTypeO1V2: projectionProducer
         case .openTypeO2: fractionProjectionProducer
@@ -62,7 +62,7 @@ public enum OpenTypeMathContract {
         default: throw ContractError.invalid("Unadmitted OpenType projection profile")
         }
     }
-    public static func metricsRevision(for profile: LayoutProfile) throws -> String {
+    package static func metricsRevision(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeO1: metricsRevision
         case .openTypeO1V2, .openTypeO2: correctedMetricsRevision
@@ -84,7 +84,7 @@ public enum OpenTypeMathContract {
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
-    public static func layoutPolicy(for profile: LayoutProfile) throws -> String {
+    package static func layoutPolicy(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeO1: layoutPolicy
         case .openTypeO1V2: correctedScriptPolicy
@@ -120,18 +120,18 @@ public enum OpenTypeMathContract {
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
-    public static let fontSHA256 = "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
-    public static let mathSHA256 = "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a"
-    public static let manifestSHA256 = "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
-    public static var semanticMapIdentity: RegistryIdentity {
+    package static let fontSHA256 = "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
+    package static let mathSHA256 = "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a"
+    package static let manifestSHA256 = "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
+    package static var semanticMapIdentity: RegistryIdentity {
         get throws { try RegistryIdentity(revision: "W17.O1.semantic69.v1", digest: SHA256Digest("4d0d9e0c35b6fe832a61bfc0bfe7f553b288c587a11fb0934c322ac435aaf6a2")) }
     }
-    public static let delimiterResourceRevision = "E19.STIXTwoMath.delimiters.v1"
-    public static let delimiterManifestSHA256 = "b74f08771ce40c7dabaf424043dfefb5f6e36066e20f7d2c80d5297d6a1f522b"
-    public static var delimiterSemanticMapIdentity: RegistryIdentity {
+    package static let delimiterResourceRevision = "E19.STIXTwoMath.delimiters.v1"
+    package static let delimiterManifestSHA256 = "b74f08771ce40c7dabaf424043dfefb5f6e36066e20f7d2c80d5297d6a1f522b"
+    package static var delimiterSemanticMapIdentity: RegistryIdentity {
         get throws { try RegistryIdentity(revision: "W19.O3.semantic83.v1", digest: SHA256Digest("a08193e55eb5b1f89477278f459b0374d5ab1825e9ef139c3135444aa399921a")) }
     }
-    public static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
+    package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
         if profile == .openTypeW23 { return try OpenTypeW23Contract.logicalMapIdentity }
         if profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1))) { return try OpenTypeW24Contract.logicalMapIdentity }
@@ -143,8 +143,8 @@ public enum OpenTypeMathContract {
         return try profile == .openTypeO3 ? delimiterSemanticMapIdentity : semanticMapIdentity
     }
     /// Logical delimiter meanings stay separate from physical construction lookup.
-    public static let delimiterSemanticScalars: Set<UInt32> = [40, 41, 91, 93, 123, 125, 8739, 8741, 8968, 8969, 8970, 8971, 10216, 10217]
-    public static func delimiterConstructionScalar(for logicalScalar: UInt32) throws -> UInt32 {
+    package static let delimiterSemanticScalars: Set<UInt32> = [40, 41, 91, 93, 123, 125, 8739, 8741, 8968, 8969, 8970, 8971, 10216, 10217]
+    package static func delimiterConstructionScalar(for logicalScalar: UInt32) throws -> UInt32 {
         guard delimiterSemanticScalars.contains(logicalScalar) else { throw ContractError.invalid("Unselected O3 delimiter meaning") }
         switch logicalScalar {
         case 0x2223: return 0x007C
@@ -152,22 +152,22 @@ public enum OpenTypeMathContract {
         default: return logicalScalar
         }
     }
-    public static var sourceRegistry: RegistryIdentity {
+    package static var sourceRegistry: RegistryIdentity {
         get throws { try RegistryIdentity(revision: "E16.features-primary-dotless.v1", digest: SHA256Digest("cebd4fe1d6a8631ac0daa31597683a6358f765cf4f0a4e0d98d24bb7ef0e19f2")) }
     }
-    public static func stixFont() throws -> FontResource {
+    package static func stixFont() throws -> FontResource {
         try FontResource(id: FontID(rawValue: "stix-two-math/2.13b171/regular"), binarySHA256: SHA256Digest(fontSHA256),
             faceIndex: 0, postScriptName: "STIXTwoMath-Regular", glyphCount: 6760, unitsPerEm: 1000)
     }
     /// Exactly the reviewed finite semantic scalar set. Variant is intent
     /// metadata; these already styled Unicode scalars are not styled twice.
-    public static let semanticScalars: Set<UInt32> = {
+    package static let semanticScalars: Set<UInt32> = {
         var values = Set<UInt32>(0x1D434...0x1D44D)
         values.formUnion(0x1D44E...0x1D467); values.remove(0x1D455); values.insert(0x210E)
         values.formUnion(0x30...0x39); values.formUnion([0x2B, 0x2212, 0x3D, 0x1D6FC, 0x1D6FD, 0x1D6FE, 0x1D703])
         return values
     }()
-    public static func points(_ length: FontDesignUnits, pointSize: DrawingPoints, unitsPerEm: UInt16) throws -> DrawingPoints {
+    package static func points(_ length: FontDesignUnits, pointSize: DrawingPoints, unitsPerEm: UInt16) throws -> DrawingPoints {
         guard pointSize.value > 0, (16...16_384).contains(unitsPerEm) else { throw ContractError.invalid("Invalid MATH scale") }
         return try DrawingPoints(length.value * pointSize.value / Double(unitsPerEm))
     }
@@ -175,15 +175,15 @@ public enum OpenTypeMathContract {
 
 /// A production selection descriptor, not a trusted font-data snapshot. C must
 /// derive trusted tables/handles from these exact bytes and verify the envelope.
-public struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
-    public let revision: String
-    public let font: FontResource
-    public let mathSHA256: SHA256Digest
-    public let manifestSHA256: SHA256Digest
-    public let decoderRevision: String
-    public let devicePolicy: String
-    public let semanticMap: RegistryIdentity
-    public init(revision: String, font: FontResource, mathSHA256: SHA256Digest, manifestSHA256: SHA256Digest,
+package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
+    package let revision: String
+    package let font: FontResource
+    package let mathSHA256: SHA256Digest
+    package let manifestSHA256: SHA256Digest
+    package let decoderRevision: String
+    package let devicePolicy: String
+    package let semanticMap: RegistryIdentity
+    package init(revision: String, font: FontResource, mathSHA256: SHA256Digest, manifestSHA256: SHA256Digest,
                 decoderRevision: String, devicePolicy: String, semanticMap: RegistryIdentity) throws {
         let oldMap = try OpenTypeMathContract.semanticMapIdentity
         let delimiterMap = try OpenTypeMathContract.delimiterSemanticMapIdentity
@@ -223,56 +223,56 @@ public struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
         self.revision = revision; self.font = font; self.mathSHA256 = mathSHA256; self.manifestSHA256 = manifestSHA256
         self.decoderRevision = decoderRevision; self.devicePolicy = devicePolicy; self.semanticMap = semanticMap
     }
-    public static func stixO1() throws -> Self {
+    package static func stixO1() throws -> Self {
         try Self(revision: OpenTypeMathContract.resourceRevision, font: OpenTypeMathContract.stixFont(),
             mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeMathContract.manifestSHA256),
             decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
             semanticMap: OpenTypeMathContract.semanticMapIdentity)
     }
-    public static func stixO3() throws -> Self {
+    package static func stixO3() throws -> Self {
         try Self(revision: OpenTypeMathContract.delimiterResourceRevision, font: OpenTypeMathContract.stixFont(),
             mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeMathContract.delimiterManifestSHA256),
             decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
             semanticMap: OpenTypeMathContract.delimiterSemanticMapIdentity)
     }
-    public static func stixW23() throws -> Self {
+    package static func stixW23() throws -> Self {
         try Self(revision: OpenTypeW23Contract.resourceRevision, font: OpenTypeMathContract.stixFont(),
             mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeW23Contract.manifestSHA256),
             decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
             semanticMap: OpenTypeW23Contract.logicalMapIdentity)
     }
-    public static func stixW24() throws -> Self {
+    package static func stixW24() throws -> Self {
         try Self(revision:OpenTypeW24Contract.resourceRevision,font:OpenTypeMathContract.stixFont(),
             mathSHA256:SHA256Digest(OpenTypeMathContract.mathSHA256),manifestSHA256:SHA256Digest(OpenTypeW24Contract.manifestSHA256),
             decoderRevision:OpenTypeMathContract.decoderRevision,devicePolicy:OpenTypeMathContract.devicePolicy,
             semanticMap:OpenTypeW24Contract.logicalMapIdentity)
     }
-    public static func stixW25() throws -> Self {
+    package static func stixW25() throws -> Self {
         try Self(revision:OpenTypeW25Contract.resourceRevision,font:OpenTypeMathContract.stixFont(),
             mathSHA256:SHA256Digest(OpenTypeMathContract.mathSHA256),manifestSHA256:SHA256Digest(OpenTypeW25Contract.manifestSHA256),
             decoderRevision:OpenTypeMathContract.decoderRevision,devicePolicy:OpenTypeMathContract.devicePolicy,
             semanticMap:OpenTypeW25Contract.logicalMapIdentity)
     }
-    public static func stixW26Accents() throws -> Self {
+    package static func stixW26Accents() throws -> Self {
         try Self(revision:OpenTypeW26AccentContract.resourceRevision,font:OpenTypeMathContract.stixFont(),
             mathSHA256:SHA256Digest(OpenTypeMathContract.mathSHA256),manifestSHA256:SHA256Digest(OpenTypeW26AccentContract.manifestSHA256),
             decoderRevision:OpenTypeMathContract.decoderRevision,devicePolicy:OpenTypeMathContract.devicePolicy,
             semanticMap:OpenTypeW26AccentContract.logicalMapIdentity)
     }
-    public static func stixW26Decorations() throws -> Self {
+    package static func stixW26Decorations() throws -> Self {
         try Self(revision:OpenTypeW26DecorationContract.resourceRevision,font:OpenTypeMathContract.stixFont(),
             mathSHA256:SHA256Digest(OpenTypeMathContract.mathSHA256),manifestSHA256:SHA256Digest(OpenTypeW26DecorationContract.manifestSHA256),
             decoderRevision:OpenTypeMathContract.decoderRevision,devicePolicy:OpenTypeMathContract.devicePolicy,
             semanticMap:OpenTypeW26DecorationContract.logicalMapIdentity)
     }
-    public static func stixW26Dotless() throws -> Self {
+    package static func stixW26Dotless() throws -> Self {
         try Self(revision:OpenTypeW26DotlessContract.resourceRevision,font:OpenTypeMathContract.stixFont(),
             mathSHA256:SHA256Digest(OpenTypeMathContract.mathSHA256),manifestSHA256:SHA256Digest(OpenTypeW26DotlessContract.manifestSHA256),
             decoderRevision:OpenTypeMathContract.decoderRevision,devicePolicy:OpenTypeMathContract.devicePolicy,
             semanticMap:OpenTypeW26DotlessContract.logicalMapIdentity)
     }
     private enum CodingKeys: String, CodingKey { case revision, font, mathSHA256, manifestSHA256, decoderRevision, devicePolicy, semanticMap }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(revision: c.decode(String.self, forKey: .revision), font: c.decode(FontResource.self, forKey: .font),
             mathSHA256: c.decode(SHA256Digest.self, forKey: .mathSHA256), manifestSHA256: c.decode(SHA256Digest.self, forKey: .manifestSHA256),
@@ -281,14 +281,14 @@ public struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
     }
 }
 
-public struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
-    public let nodeID: NodeID
-    public let scalars: [UInt32]
-    public let atomClass: AtomClass
-    public let variant: MathVariant
+package struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
+    package let nodeID: NodeID
+    package let scalars: [UInt32]
+    package let atomClass: AtomClass
+    package let variant: MathVariant
     /// Nil retains the historical constructor and omitted wire field.
-    public let selection: RegistryIdentity?
-    public init(nodeID: NodeID, scalars: [UInt32], atomClass: AtomClass, variant: MathVariant,
+    package let selection: RegistryIdentity?
+    package init(nodeID: NodeID, scalars: [UInt32], atomClass: AtomClass, variant: MathVariant,
                 selection: RegistryIdentity? = nil) throws {
         guard !scalars.isEmpty, scalars.count <= 16_384 else { throw ContractError.invalid("Unknown/empty O1 semantic scalar payload") }
         if let selection, selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
@@ -317,7 +317,7 @@ public struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
         self.selection = selection
     }
     private enum CodingKeys: String, CodingKey { case nodeID, scalars, atomClass, variant, selection }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(nodeID: c.decode(NodeID.self, forKey: .nodeID), scalars: c.decode([UInt32].self, forKey: .scalars),
             atomClass: c.decode(AtomClass.self, forKey: .atomClass), variant: c.decode(MathVariant.self, forKey: .variant),
@@ -327,12 +327,12 @@ public struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
 
 /// A logical endpoint, never a prepared glyph or placement. Nil is checked
 /// against the original null delimiter intent at the projection boundary.
-public struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
-    public let nodeID: NodeID
-    public let logicalScalar: UInt32?
-    public let intent: DelimiterIntent
-    public let selection: RegistryIdentity?
-    public init(nodeID: NodeID, logicalScalar: UInt32?, intent: DelimiterIntent,
+package struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
+    package let nodeID: NodeID
+    package let logicalScalar: UInt32?
+    package let intent: DelimiterIntent
+    package let selection: RegistryIdentity?
+    package init(nodeID: NodeID, logicalScalar: UInt32?, intent: DelimiterIntent,
                 selection: RegistryIdentity? = nil) throws {
         if let selection, selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
             guard OpenTypeW26DotlessContract.delimiterIDs.contains(intent.definitionID),
@@ -372,7 +372,7 @@ public struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
         self.nodeID = nodeID; self.logicalScalar = logicalScalar; self.intent = intent; self.selection = selection
     }
     private enum CodingKeys: String, CodingKey { case nodeID, logicalScalar, intent, selection }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(nodeID: c.decode(NodeID.self, forKey: .nodeID), logicalScalar: c.decodeIfPresent(UInt32.self, forKey: .logicalScalar),
             intent: c.decode(DelimiterIntent.self, forKey: .intent), selection: c.decodeIfPresent(RegistryIdentity.self, forKey: .selection))
@@ -382,14 +382,14 @@ public struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
 /// Portable metadata carrier. B owns finite semantic interpretation/preflight;
 /// C must use B's reviewed validation before trusting user-supplied projections.
 /// This does not change or replace the original notation tree or logical Core.
-public struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
-    public let document: ValidatedNotationDocument
-    public let semanticMap: RegistryIdentity
-    public let producer: String
-    public let atoms: [OpenTypeSemanticAtom]
-    public let profile: LayoutProfile
-    public let delimiters: [OpenTypeSemanticDelimiter]
-    public init(document: ValidatedNotationDocument, semanticMap: RegistryIdentity, producer: String, atoms: [OpenTypeSemanticAtom],
+package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
+    package let document: ValidatedNotationDocument
+    package let semanticMap: RegistryIdentity
+    package let producer: String
+    package let atoms: [OpenTypeSemanticAtom]
+    package let profile: LayoutProfile
+    package let delimiters: [OpenTypeSemanticDelimiter]
+    package init(document: ValidatedNotationDocument, semanticMap: RegistryIdentity, producer: String, atoms: [OpenTypeSemanticAtom],
                 profile: LayoutProfile = .openTypeO1, delimiters: [OpenTypeSemanticDelimiter] = []) throws {
         let w24 = (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1))) || profile == .openTypeMacroStructuresV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeW24 || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))
         let w23 = profile == .openTypeW23
@@ -505,14 +505,14 @@ public struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
         self.profile = profile; self.delimiters = delimiters
     }
     private enum CodingKeys: String, CodingKey { case document, semanticMap, producer, atoms, profile, delimiters }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(document: c.decode(ValidatedNotationDocument.self, forKey: .document), semanticMap: c.decode(RegistryIdentity.self, forKey: .semanticMap),
             producer: c.decode(String.self, forKey: .producer), atoms: c.decode([OpenTypeSemanticAtom].self, forKey: .atoms),
             profile: c.decodeIfPresent(LayoutProfile.self, forKey: .profile) ?? .openTypeO1,
             delimiters: c.decodeIfPresent([OpenTypeSemanticDelimiter].self, forKey: .delimiters) ?? [])
     }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(document, forKey: .document); try c.encode(semanticMap, forKey: .semanticMap)
         try c.encode(producer, forKey: .producer); try c.encode(atoms, forKey: .atoms)

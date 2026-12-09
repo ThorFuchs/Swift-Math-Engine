@@ -2,13 +2,15 @@
 # Builds an external consumer that declares the engine's supported deployment
 # floors (macOS 15, iOS 18) and depends on this checkout by path.
 #
-#   Linux:  resolves and builds every portable product.
-#   macOS:  additionally builds every native product for macOS 15 and, unless
+#   Linux:  resolves and builds the portable product and calls its public API.
+#   macOS:  additionally builds the native products for macOS 15 and, unless
 #           SKIP_IOS=1, for the generic iOS Simulator with the iOS 18 floor.
 #
 # A dependency that declares a higher floor than its consumer fails resolution
 # with "requires minimum platform version", so a green run is the downstream
 # guarantee that SwiftUI-MD and other macOS 15 / iOS 18 clients rely on.
+# The client is an outside package, so it sees only public declarations: a
+# green build also proves that the public surface is complete enough to use.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -16,8 +18,8 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathTeX", "SwiftMathMathML", "SwiftMathStructural", "SwiftMathLayout", "SwiftMathFontData", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"'
-native_products='"SwiftMathNative", "SwiftMathQuartz", "SwiftMathSwiftUI"'
+portable_products='"SwiftMathStructural"'
+native_products='"SwiftMathNative", "SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
 // swift-tools-version: 6.0
@@ -39,23 +41,35 @@ let package = Package(
 MANIFEST
 
 cat > "$work/Sources/FloorClient/FloorClient.swift" <<'SOURCE'
-import SwiftMathTeX
-import SwiftMathMathML
 import SwiftMathStructural
-import SwiftMathLayout
-import SwiftMathFontData
-import SwiftMathOpenTypeResources
-import SwiftMathKaTeXResources
+
+public func floorClientMathML(_ tex: String) throws -> MathMLDocument {
+    try MathMLEngine().render(tex, mode: .display, budgets: EngineBudgets())
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientNative.swift" <<'SOURCE'
 #if canImport(Darwin)
+import SwiftUI
 import SwiftMathNative
-import SwiftMathQuartz
 import SwiftMathSwiftUI
 
-/// Referencing the native entry point forces the full native closure to link.
-public func floorClientEngine() -> HeadlessEngine { HeadlessEngine() }
+/// Referencing the native entry points forces the full native closure to link.
+public func floorClientPDF(_ tex: String) throws -> QuartzPDFArtifact? {
+    let request = HeadlessRequest(tex: tex, mode: .inline, output: .pdf(.openType), pointSize: 17,
+                                  foreground: HeadlessColor(red: 0, green: 0, blue: 0))
+    do {
+        return try HeadlessEngine(openTypeResources: .packaged).render(request).nativePDF
+    } catch let failure as HeadlessFailure {
+        _ = (failure.stage, failure.message, failure.diagnostics.map(\.message))
+        throw failure
+    }
+}
+
+@MainActor public func floorClientView(_ artifact: QuartzPDFArtifact) -> some View {
+    MathDisplayListView(artifact: artifact, accessibilityDescription: "formula")
+}
 #endif
 SOURCE
-
 cd "$work"
 echo "== Package.swift"; cat Package.swift
 echo "== Host build (floors: macOS 15 / iOS 18)"

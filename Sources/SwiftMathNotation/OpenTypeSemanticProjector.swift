@@ -1,35 +1,35 @@
 import SwiftMathModel
 
 /// A source/semantic boundary failure, before any font lookup or partial layout.
-public struct OpenTypeProjectionFailure: Error, Equatable, Sendable {
-    public let code: Diagnostic.Code
-    public let nodeID: NodeID?
-    public let message: String
+package struct OpenTypeProjectionFailure: Error, Equatable, Sendable {
+    package let code: Diagnostic.Code
+    package let nodeID: NodeID?
+    package let message: String
 
-    public init(code: Diagnostic.Code, nodeID: NodeID? = nil, message: String) {
+    package init(code: Diagnostic.Code, nodeID: NodeID? = nil, message: String) {
         self.code = code; self.nodeID = nodeID; self.message = message
     }
 }
 
 /// Finite O1 projection of existing logical notation. This never reads TeX,
 /// compatibility glyph encodings, fonts, cmap tables or geometry.
-public struct OpenTypeSemanticProjector: Sendable {
-    public static let producer = "W17.B.OpenType.semantic.v1"
-    public static let fractionProducer = "W18.B.OpenType.fractions.v1"
-    public static let delimiterProducer = "W19.B.OpenType.delimiters.v1"
-    public init() {}
+package struct OpenTypeSemanticProjector: Sendable {
+    package static let producer = "W17.B.OpenType.semantic.v1"
+    package static let fractionProducer = "W18.B.OpenType.fractions.v1"
+    package static let delimiterProducer = "W19.B.OpenType.delimiters.v1"
+    package init() {}
 
-    public func projectMacro(_ compilation: AuthenticatedMacroCompilation) throws -> OpenTypeSemanticProjection {
+    package func projectMacro(_ compilation: AuthenticatedMacroCompilation) throws -> OpenTypeSemanticProjection {
         return try projectEveryday(compilation.notation, profile: compilation.request.selection.openTypeProfile)
     }
 
-    public func project(_ document: ValidatedNotationDocument) throws -> OpenTypeSemanticProjection {
+    package func project(_ document: ValidatedNotationDocument) throws -> OpenTypeSemanticProjection {
         try project(document, profile: .openTypeO1)
     }
 
     /// Explicit finite profile selection. Historical O1 semantics remain closed;
     /// only O2 admits original ordinary/default-rule frac/dfrac/tfrac structure.
-    public func project(_ document: ValidatedNotationDocument, profile: LayoutProfile) throws -> OpenTypeSemanticProjection {
+    package func project(_ document: ValidatedNotationDocument, profile: LayoutProfile) throws -> OpenTypeSemanticProjection {
         if profile == .openTypeW25V5 { return try projectEveryday(document, profile: .openTypeW25V5) }
         if profile == .openTypeRC1BraceLabelsV1 { return try projectEveryday(document, profile: .openTypeRC1BraceLabelsV1) }
         if (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) { return try projectEveryday(document, profile: profile) }
@@ -129,7 +129,7 @@ public struct OpenTypeSemanticProjector: Sendable {
     /// shape/coverage; it cannot prove that an arbitrary valid scalar is the
     /// correct projection of its retained logical atom.
     @discardableResult
-    public func validate(_ projection: OpenTypeSemanticProjection) throws -> OpenTypeSemanticProjection {
+    package func validate(_ projection: OpenTypeSemanticProjection) throws -> OpenTypeSemanticProjection {
         if (projection.profile == .openTypeMacroStructuresV2 || (projection.profile == .openTypeMacroDefinitionsV1 || (projection.profile == .openTypeMacroDefinitionsV2 || projection.profile == .openTypeMacroBuiltinsV1))) || projection.profile == .openTypeMacroStructuresV1 || projection.profile == .openTypeMacroScriptsV1 || projection.profile == .openTypeMacroSymbolsV1 || projection.profile == .openTypeW24 || projection.profile == .openTypeW25 || projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV1 || projection.profile == .openTypeMacroSharedV2 || (projection.profile == .openTypeMacroSharedV3 || (projection.profile == .openTypeMacroSharedV4 || (projection.profile == .openTypeMacroSharedV5 || (projection.profile == .openTypeMacroSharedV6 || (projection.profile == .openTypeMacroSharedV7 || (projection.profile == .openTypeMacroSharedV8 || (projection.profile == .openTypeMacroSharedV9 || (projection.profile == .openTypeMacroSharedV10 || (projection.profile == .openTypeMacroSharedV11 || (projection.profile == .openTypeMacroSharedV12 || (projection.profile == .openTypeMacroSharedV13 || (projection.profile == .openTypeMacroSharedV14 || projection.profile == .openTypeMacroSharedV15)))))))))))))) {
             return try validateEveryday(projection)
         }

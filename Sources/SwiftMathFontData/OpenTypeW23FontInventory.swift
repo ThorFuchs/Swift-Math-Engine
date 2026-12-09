@@ -3,30 +3,30 @@ import SwiftMathModel
 /// Byte-derived data over E's actual finite logical envelope. This is not a
 /// prepared native snapshot, source projection, capability map or font fallback.
 /// No initializer accepts caller-authored glyph/coverage records.
-public struct OpenTypeW23FontInventory: Encodable, Sendable {
-    public static let revision = "W23.C.raw-logical-font-inventory.v1"
-    public static let maximumPhysicalGlyphs = 4096
-    public let stage = "byteDerivedOnlyNotNativePreparation"
-    public let logicalMap, sourceRegistry: RegistryIdentity
-    public let font: FontResource
-    public let mathSHA256: SHA256Digest
-    public let decoderRevision, devicePolicy: String
-    public struct Scalar: Encodable, Sendable {
-        public let logicalScalar: UInt32
+package struct OpenTypeW23FontInventory: Encodable, Sendable {
+    package static let revision = "W23.C.raw-logical-font-inventory.v1"
+    package static let maximumPhysicalGlyphs = 4096
+    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let logicalMap, sourceRegistry: RegistryIdentity
+    package let font: FontResource
+    package let mathSHA256: SHA256Digest
+    package let decoderRevision, devicePolicy: String
+    package struct Scalar: Encodable, Sendable {
+        package let logicalScalar: UInt32
         /// Nil means absent in this exact font's cmap, never a replacement glyph.
-        public let glyph: GlyphID?
+        package let glyph: GlyphID?
     }
-    public let scalars: [Scalar]
-    public let missingScalars: [UInt32]
+    package let scalars: [Scalar]
+    package let missingScalars: [UInt32]
     /// One entry per distinct physical base, in base-glyph order. Construction
     /// presence does not imply a sufficient variant/assembly for a request.
-    public let verticalConstructions: [OpenTypeGlyphConstruction]
+    package let verticalConstructions: [OpenTypeGlyphConstruction]
     /// Old E-selected automatic routing is separate from ordinary cmap meaning.
-    public let inheritedAutomaticDelimiters: OpenTypeConstructionInventory
-    public let physicalGlyphs: [GlyphID]
-    public let workEntries: Int
+    package let inheritedAutomaticDelimiters: OpenTypeConstructionInventory
+    package let physicalGlyphs: [GlyphID]
+    package let workEntries: Int
 
-    public init(data: OpenTypeFontData) throws {
+    package init(data: OpenTypeFontData) throws {
         try self.init(data:data,profile:.openTypeW23)
     }
 

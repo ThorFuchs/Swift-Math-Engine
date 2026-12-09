@@ -1,24 +1,24 @@
 /// Explicit source selection for the first bounded, text-only construction
 /// capability. It does not admit user macros, a native profile or a release.
-public enum TextSelection: String, Codable, Hashable, Sendable {
+package enum TextSelection: String, Codable, Hashable, Sendable {
     case inlineTextV1 = "E26.text.inline.v1"
     case inlineTextV2 = "E26.text.inline.v2"
     case inlineTextV3 = "E26.text.inline.v3"
     case inlineTextV4 = "E26.text.inline.v4"
 
-    public var sourceProfile: SourceProfile {
+    package var sourceProfile: SourceProfile {
         switch self { case .inlineTextV1: .katex0191TextV1; case .inlineTextV2: .katex0191TextV2; case .inlineTextV3: .katex0191TextV3; case .inlineTextV4: .katex0191TextV4 }
     }
-    public var compilerProducer: String {
+    package var compilerProducer: String {
         switch self { case .inlineTextV1: TextCompilationContract.compilerProducer; case .inlineTextV2: TextCompilationContract.unicodeCompilerProducer; case .inlineTextV3: TextCompilationContract.accentCompilerProducer; case .inlineTextV4: TextCompilationContract.expandedCompilerProducer }
     }
 }
 
-public struct TextCompileRequest: Codable, Hashable, Sendable {
-    public let compile: CompileRequest
-    public let selection: TextSelection
+package struct TextCompileRequest: Codable, Hashable, Sendable {
+    package let compile: CompileRequest
+    package let selection: TextSelection
 
-    public init(compile: CompileRequest, selection: TextSelection = .inlineTextV1) throws {
+    package init(compile: CompileRequest, selection: TextSelection = .inlineTextV1) throws {
         guard compile.sources.primary.profile == selection.sourceProfile,
               compile.sources.definitions.isEmpty,
               compile.registry == (try W24Contract.sourceRegistry) else {
@@ -28,7 +28,7 @@ public struct TextCompileRequest: Codable, Hashable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey { case compile, selection }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(compile: c.decode(CompileRequest.self, forKey: .compile),
                       selection: c.decode(TextSelection.self, forKey: .selection))
@@ -36,9 +36,9 @@ public struct TextCompileRequest: Codable, Hashable, Sendable {
 }
 
 /// A saved inspection is data only. Decoding it never creates a live authority.
-public struct TextCompilationInspection: Codable, Hashable, Sendable {
-    public let request: TextCompileRequest
-    public let draft: NotationDraft
+package struct TextCompilationInspection: Codable, Hashable, Sendable {
+    package let request: TextCompileRequest
+    package let draft: NotationDraft
     package init(request: TextCompileRequest, draft: NotationDraft) {
         self.request = request; self.draft = draft
     }
@@ -46,10 +46,10 @@ public struct TextCompilationInspection: Codable, Hashable, Sendable {
 
 /// A live value is issued only by a compiler in this package after the actual
 /// parse and validation. It is intentionally not Codable or publicly creatable.
-public struct AuthenticatedTextCompilation: Sendable {
-    public let request: TextCompileRequest
+package struct AuthenticatedTextCompilation: Sendable {
+    package let request: TextCompileRequest
     package let notation: ValidatedNotationDocument
-    public var inspection: TextCompilationInspection { .init(request: request, draft: notation.draft) }
+    package var inspection: TextCompilationInspection { .init(request: request, draft: notation.draft) }
 
     package init(request: TextCompileRequest, draft: NotationDraft) throws {
         guard draft.sources == request.compile.sources, draft.registry == request.compile.registry,
@@ -62,36 +62,36 @@ public struct AuthenticatedTextCompilation: Sendable {
     }
 }
 
-public enum TextCompileOutcome: Sendable {
+package enum TextCompileOutcome: Sendable {
     case compiled(AuthenticatedTextCompilation)
     case rejected([Diagnostic])
 }
 
-public enum TextCompilationAvailability: Sendable {
+package enum TextCompilationAvailability: Sendable {
     case unavailable([Diagnostic])
     case completed(TextCompileOutcome)
 }
 
-public protocol TextCompiling {
+package protocol TextCompiling {
     func compileText(_ request: TextCompileRequest) throws -> TextCompileOutcome
 }
 
-public protocol TextCoreExporting {
+package protocol TextCoreExporting {
     func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome
 }
 
 /// Structural validation supplements the single parser computation. This is not
 /// a second parser and does not authenticate a decoded inspection by itself.
-public enum TextCompilationContract {
-    public static let notationSchemaVersion = 10
-    public static let compilerProducer = "E26.B.TeX.text.inline.v1"
-    public static let unicodeCompilerProducer = "E26.B.TeX.text.inline.v2"
-    public static let unicodeNotationSchemaVersion = 11
-    public static let accentNotationSchemaVersion = 12
-    public static let accentCompilerProducer = "E26.B.TeX.text.inline.v3"
-    public static let expandedNotationSchemaVersion = 13
-    public static let expandedCompilerProducer = "E26.B.TeX.text.inline.v4"
-    public static let pin = "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66"
+package enum TextCompilationContract {
+    package static let notationSchemaVersion = 10
+    package static let compilerProducer = "E26.B.TeX.text.inline.v1"
+    package static let unicodeCompilerProducer = "E26.B.TeX.text.inline.v2"
+    package static let unicodeNotationSchemaVersion = 11
+    package static let accentNotationSchemaVersion = 12
+    package static let accentCompilerProducer = "E26.B.TeX.text.inline.v3"
+    package static let expandedNotationSchemaVersion = 13
+    package static let expandedCompilerProducer = "E26.B.TeX.text.inline.v4"
+    package static let pin = "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66"
 
     package static func validate(_ draft: NotationDraft, budgets: EngineBudgets, sharedMacro: Bool = false) throws {
         let source = draft.sources.primary

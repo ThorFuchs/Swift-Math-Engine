@@ -3,23 +3,23 @@ import SwiftMathModel
 
 /// Immutable native observations plus byte-derived MATH. Public construction from
 /// decoded tables/JSON is intentionally unavailable; the Apple owner creates it.
-public struct PreparedOpenTypeMetrics: Sendable {
-    public static let revision = OpenTypeMathContract.metricsRevision
-    public let metricsRevision: String
-    public let layoutPolicy: String
-    public let profile: LayoutProfile
-    public let ownerIdentity: UUID
-    public let identity: OpenTypeMathResourceIdentity
-    public let closure: FontClosure
-    public let data: OpenTypeFontData
-    public let scriptPercentage, scriptScriptPercentage: MathPercentage
+package struct PreparedOpenTypeMetrics: Sendable {
+    package static let revision = OpenTypeMathContract.metricsRevision
+    package let metricsRevision: String
+    package let layoutPolicy: String
+    package let profile: LayoutProfile
+    package let ownerIdentity: UUID
+    package let identity: OpenTypeMathResourceIdentity
+    package let closure: FontClosure
+    package let data: OpenTypeFontData
+    package let scriptPercentage, scriptScriptPercentage: MathPercentage
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
-    public let constructionInventory: OpenTypeConstructionInventory?
-    public let commonInventory: OpenTypeW23FontInventory?
-    public let everydayInventory: OpenTypeW24FontInventory?
-    public let structuralInventory: OpenTypeW25FontInventory?
-    public let physicalAccentRoles: OpenTypeAccentRoleInventory?
-    public let decorationRoles: OpenTypeDecorationRoleInventory?
+    package let constructionInventory: OpenTypeConstructionInventory?
+    package let commonInventory: OpenTypeW23FontInventory?
+    package let everydayInventory: OpenTypeW24FontInventory?
+    package let structuralInventory: OpenTypeW25FontInventory?
+    package let physicalAccentRoles: OpenTypeAccentRoleInventory?
+    package let decorationRoles: OpenTypeDecorationRoleInventory?
     private let physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement]
     private let commonConstructions: [GlyphID: OpenTypeGlyphConstruction]
     private let horizontalConstructions: [GlyphID: OpenTypeGlyphConstruction]
@@ -109,7 +109,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
         horizontalConstructions = horizontal
     }
 
-    public func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
+    package func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
         if profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) {
             let selected = (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) ? OpenTypeW26DotlessContract.logicalScalars
                 : profile == .openTypeW25V4 ? OpenTypeW26DecorationContract.logicalScalars
@@ -145,12 +145,12 @@ public struct PreparedOpenTypeMetrics: Sendable {
         return glyph
     }
 
-    public var preparedPhysicalGlyphs: [GlyphID] {
+    package var preparedPhysicalGlyphs: [GlyphID] {
         (constructionInventory == nil && commonInventory == nil && everydayInventory == nil && structuralInventory == nil ? Set(glyphs.values.map(\.glyph)) : Set(physicalGlyphs.keys))
             .sorted { $0.rawValue < $1.rawValue }
     }
 
-    public func construction(for logicalScalar: UInt32) throws -> OpenTypeGlyphConstruction {
+    package func construction(for logicalScalar: UInt32) throws -> OpenTypeGlyphConstruction {
         if profile == .openTypeW23 || (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) {
             // Automatic fence routing is separate from ordinary cmap meaning.
             if let c = commonInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
@@ -164,7 +164,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
         return c
     }
 
-    public func glyph(_ glyph: GlyphID, in construction: OpenTypeConstructionKey) throws -> OpenTypeGlyphMeasurement {
+    package func glyph(_ glyph: GlyphID, in construction: OpenTypeConstructionKey) throws -> OpenTypeGlyphMeasurement {
         if profile == .openTypeW23 || (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) {
             let candidates = construction.direction == .horizontal ? horizontalConstructions : commonConstructions
             guard let c = candidates[construction.baseGlyph], c.key == construction,
@@ -184,7 +184,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
 
     /// Direct logical cmap construction for radicals/operators. This deliberately
     /// does not apply the inherited automatic-bar delimiter routing.
-    public func verticalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
+    package func verticalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
         guard profile == .openTypeW23 || (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) else {
             throw OpenTypeDecodeFailure.unsupported("Direct vertical construction requires W23")
         }
@@ -196,7 +196,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
     }
 
     /// Only the actual E-selected accent meanings may use horizontal closure.
-    public func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
+    package func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
         guard profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))), OpenTypeW25Contract.accentScalars.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside exact W25 accent selection")
         }
@@ -209,7 +209,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
 
     /// Typed role lookup only within the exact prepared v3 physical closure.
     /// Nil is the selected uncovered-glyph policy, not an inherited metric.
-    public func physicalSubstitution(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) throws -> OpenTypeGlyphMeasurement? {
+    package func physicalSubstitution(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) throws -> OpenTypeGlyphMeasurement? {
         guard profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))), let roles = physicalAccentRoles else {
             throw ContractError.invalid("Physical accent substitution requires exact v3 preparation")
         }
@@ -221,7 +221,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
     }
 
     /// Finite physical role authority, independent of atom logical-scalar lookup.
-    public func decorationConstruction(for kind: DecorationKind) throws -> OpenTypeGlyphConstruction {
+    package func decorationConstruction(for kind: DecorationKind) throws -> OpenTypeGlyphConstruction {
         guard profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))), let construction = decorationRoles?.constructions[kind] else {
             throw OpenTypeDecodeFailure.unsupported("Decoration outside exact prepared v4 physical roles")
         }
@@ -230,7 +230,7 @@ public struct PreparedOpenTypeMetrics: Sendable {
 
     /// Every level uses the same nominal text size. Deep scripts never multiply
     /// script percentages recursively (STIX70/55, independent of compatibility).
-    public func size(for style: MathStyle, nominal: DrawingPoints) throws -> DrawingPoints {
+    package func size(for style: MathStyle, nominal: DrawingPoints) throws -> DrawingPoints {
         let result: DrawingPoints
         switch style {
         case .display, .text: result = nominal

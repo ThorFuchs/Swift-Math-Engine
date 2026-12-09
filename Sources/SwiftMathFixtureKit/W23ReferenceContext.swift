@@ -2,27 +2,27 @@ import Foundation
 import SwiftMathModel
 
 /// Exact opt-in comparison context. A checked declaration is not a browser run.
-public struct W23ReferenceContext: Codable, Hashable, Sendable {
-    public static let bootstrapProtocol = "L22.reference-bootstrap.w23.v1"
-    public static let optionsDigest = "4671e119b9f134de8cf27620fb488eab33bb78b657d4cbc890ddbdc85b82bc7f"
-    public static let assetManifestDigest = "1bc042e0037b52954f30a5cf94dabe62d5d2eb47199940222cdac71f89659432"
-    public let sourceProfile: SourceProfile
-    public let katexVersion, upstreamCommit, optionsRevision: String
-    public let optionsSHA256, assetManifestSHA256: SHA256Digest
+package struct W23ReferenceContext: Codable, Hashable, Sendable {
+    package static let bootstrapProtocol = "L22.reference-bootstrap.w23.v1"
+    package static let optionsDigest = "4671e119b9f134de8cf27620fb488eab33bb78b657d4cbc890ddbdc85b82bc7f"
+    package static let assetManifestDigest = "1bc042e0037b52954f30a5cf94dabe62d5d2eb47199940222cdac71f89659432"
+    package let sourceProfile: SourceProfile
+    package let katexVersion, upstreamCommit, optionsRevision: String
+    package let optionsSHA256, assetManifestSHA256: SHA256Digest
 
     private init(options: SHA256Digest, assets: SHA256Digest) {
         sourceProfile = W23Contract.sourceProfile; katexVersion = W23Contract.katexVersion
         upstreamCommit = W23Contract.katexCommit; optionsRevision = "W23.ComparisonPinOptions.v1"
         optionsSHA256 = options; assetManifestSHA256 = assets
     }
-    public static func current() throws -> Self {
+    package static func current() throws -> Self {
         _ = try optionsData(); _ = try assetManifestData()
         return try .init(options: SHA256Digest(optionsDigest), assets: SHA256Digest(assetManifestDigest))
     }
-    public static func optionsData() throws -> Data {
+    package static func optionsData() throws -> Data {
         try resource("w23-reference-options-v1", expected: optionsDigest)
     }
-    public static func assetManifestData() throws -> Data {
+    package static func assetManifestData() throws -> Data {
         try resource("w23-reference-asset-manifest", expected: assetManifestDigest)
     }
     private static func resource(_ name: String, expected: String) throws -> Data {
@@ -36,7 +36,7 @@ public struct W23ReferenceContext: Codable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case sourceProfile, katexVersion, upstreamCommit, optionsRevision, optionsSHA256, assetManifestSHA256
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self), expected = try Self.current()
         guard try c.decode(SourceProfile.self, forKey: .sourceProfile) == expected.sourceProfile,
               try c.decode(String.self, forKey: .katexVersion) == expected.katexVersion,
@@ -52,16 +52,16 @@ public struct W23ReferenceContext: Codable, Hashable, Sendable {
 
 /// Full current-request key, including source bytes, not just a caller's digest.
 /// A saved key never grants a live token, source epoch, bootstrap or publication.
-public struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
-    public let referenceContext: W23ReferenceContext
-    public let request: CompileRequest
-    public let token: RequestToken
-    public let instanceID, fixtureID: String
-    public let sourceEpoch: UInt64
-    public let nativeProfile: LayoutProfile
-    public let fontSizeCSSPixels: Double
-    public let dark: Bool
-    public init(referenceContext: W23ReferenceContext, request: CompileRequest, token: RequestToken,
+package struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
+    package let referenceContext: W23ReferenceContext
+    package let request: CompileRequest
+    package let token: RequestToken
+    package let instanceID, fixtureID: String
+    package let sourceEpoch: UInt64
+    package let nativeProfile: LayoutProfile
+    package let fontSizeCSSPixels: Double
+    package let dark: Bool
+    package init(referenceContext: W23ReferenceContext, request: CompileRequest, token: RequestToken,
                 instanceID: String, fixtureID: String, sourceEpoch: UInt64, nativeProfile: LayoutProfile,
                 fontSizeCSSPixels: Double, dark: Bool) throws {
         let common = request.registry == (try W23Contract.sourceRegistry)
@@ -111,7 +111,7 @@ public struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case referenceContext, request, token, instanceID, fixtureID, sourceEpoch, nativeProfile, fontSizeCSSPixels, dark
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(referenceContext: c.decode(W23ReferenceContext.self, forKey: .referenceContext),
             request: c.decode(CompileRequest.self, forKey: .request), token: c.decode(RequestToken.self, forKey: .token),
@@ -122,16 +122,16 @@ public struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
 }
 
 /// Byte-verification evidence only; reopening this value is not a new file check.
-public struct W23ReferenceAssetVerification: Codable, Equatable, Sendable {
-    public let rootPath: String
-    public let manifestSHA256: SHA256Digest
-    public let verifiedFileCount, fontFileCount, CSSFontFaceCount: Int
+package struct W23ReferenceAssetVerification: Codable, Equatable, Sendable {
+    package let rootPath: String
+    package let manifestSHA256: SHA256Digest
+    package let verifiedFileCount, fontFileCount, CSSFontFaceCount: Int
     fileprivate init(root: URL) throws {
         rootPath = root.path; manifestSHA256 = try SHA256Digest(W23ReferenceContext.assetManifestDigest)
         verifiedFileCount = 62; fontFileCount = 60; CSSFontFaceCount = 20
     }
     private enum CodingKeys: String, CodingKey { case rootPath, manifestSHA256, verifiedFileCount, fontFileCount, CSSFontFaceCount }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         rootPath = try c.decode(String.self, forKey: .rootPath)
         manifestSHA256 = try c.decode(SHA256Digest.self, forKey: .manifestSHA256)
@@ -145,7 +145,7 @@ public struct W23ReferenceAssetVerification: Codable, Equatable, Sendable {
     }
 }
 
-public enum W23ReferenceAssetValidator {
+package enum W23ReferenceAssetValidator {
     private struct Manifest: Decodable {
         struct File: Decodable { let path: String; let bytes: Int; let sha256: String }
         let files: [File]
@@ -171,7 +171,7 @@ public enum W23ReferenceAssetValidator {
             throw ContractError.invalid("W23 asset is missing, indirect or not a regular original")
         }
     }
-    public static func verify(katexDirectory root: URL) throws -> W23ReferenceAssetVerification {
+    package static func verify(katexDirectory root: URL) throws -> W23ReferenceAssetVerification {
         guard root.isFileURL else { throw ContractError.invalid("W23 assets require local original bytes") }
         try requireDirectoryChain(root)
         let expected = try W23ReferenceContext.assetManifestData()
@@ -227,13 +227,13 @@ public enum W23ReferenceAssetValidator {
     }
 }
 
-public struct W23ReferenceBootstrapReceipt: Codable, Equatable, Sendable {
-    public let identity: W23ReferenceRequestIdentity
-    public let assets: W23ReferenceAssetVerification
-    public let bootstrapProtocol, loadedVersion: String
-    public let fontFaceCount: Int
-    public let fontsReady, CSSReady: Bool
-    public init(identity: W23ReferenceRequestIdentity, assets: W23ReferenceAssetVerification,
+package struct W23ReferenceBootstrapReceipt: Codable, Equatable, Sendable {
+    package let identity: W23ReferenceRequestIdentity
+    package let assets: W23ReferenceAssetVerification
+    package let bootstrapProtocol, loadedVersion: String
+    package let fontFaceCount: Int
+    package let fontsReady, CSSReady: Bool
+    package init(identity: W23ReferenceRequestIdentity, assets: W23ReferenceAssetVerification,
                 bootstrapProtocol: String, loadedVersion: String, fontFaceCount: Int, fontsReady: Bool, CSSReady: Bool) throws {
         guard bootstrapProtocol == W23ReferenceContext.bootstrapProtocol,
               loadedVersion == identity.referenceContext.katexVersion,
@@ -245,11 +245,11 @@ public struct W23ReferenceBootstrapReceipt: Codable, Equatable, Sendable {
         self.loadedVersion = loadedVersion; self.fontFaceCount = fontFaceCount
         self.fontsReady = fontsReady; self.CSSReady = CSSReady
     }
-    public func validateCurrent(_ current: W23ReferenceRequestIdentity) throws {
+    package func validateCurrent(_ current: W23ReferenceRequestIdentity) throws {
         guard identity == current else { throw ContractError.invalid("Stale W23 bootstrap source/token/epoch/backend") }
     }
     private enum CodingKeys: String, CodingKey { case identity, assets, bootstrapProtocol, loadedVersion, fontFaceCount, fontsReady, CSSReady }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(identity: c.decode(W23ReferenceRequestIdentity.self, forKey: .identity),
             assets: c.decode(W23ReferenceAssetVerification.self, forKey: .assets),
@@ -262,13 +262,13 @@ public struct W23ReferenceBootstrapReceipt: Codable, Equatable, Sendable {
 /// Terminal reference observation only. Accepted does not mean native available,
 /// source parity, optical comparison or quality passed. Unknown warnings and
 /// placeholder observation stay nil rather than being fabricated as absent.
-public struct W23ReferencePublication: Codable, Equatable, Sendable {
-    public let identity: W23ReferenceRequestIdentity
-    public let bootstrap: W23ReferenceBootstrapReceipt
-    public let result: ReferenceResult
-    public let warningMessages: [String]?
-    public let unsupportedPlaceholderObserved: Bool?
-    public init(identity: W23ReferenceRequestIdentity, bootstrap: W23ReferenceBootstrapReceipt,
+package struct W23ReferencePublication: Codable, Equatable, Sendable {
+    package let identity: W23ReferenceRequestIdentity
+    package let bootstrap: W23ReferenceBootstrapReceipt
+    package let result: ReferenceResult
+    package let warningMessages: [String]?
+    package let unsupportedPlaceholderObserved: Bool?
+    package init(identity: W23ReferenceRequestIdentity, bootstrap: W23ReferenceBootstrapReceipt,
                 result: ReferenceResult, warningMessages: [String]? = nil,
                 unsupportedPlaceholderObserved: Bool? = nil) throws {
         try bootstrap.validateCurrent(identity)
@@ -281,12 +281,12 @@ public struct W23ReferencePublication: Codable, Equatable, Sendable {
         self.identity = identity; self.bootstrap = bootstrap; self.result = result
         self.warningMessages = warningMessages; self.unsupportedPlaceholderObserved = unsupportedPlaceholderObserved
     }
-    public func validateCurrent(_ current: W23ReferenceRequestIdentity) throws {
+    package func validateCurrent(_ current: W23ReferenceRequestIdentity) throws {
         guard identity == current else { throw ContractError.invalid("Stale W23 reference publication") }
         try bootstrap.validateCurrent(current)
     }
     private enum CodingKeys: String, CodingKey { case identity, bootstrap, result, warningMessages, unsupportedPlaceholderObserved }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(identity: c.decode(W23ReferenceRequestIdentity.self, forKey: .identity),
             bootstrap: c.decode(W23ReferenceBootstrapReceipt.self, forKey: .bootstrap),

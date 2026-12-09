@@ -3,82 +3,82 @@ import SwiftMathModel
 
 /// An additive, explicitly admitted catalogue. The historical schema-1 loader
 /// and schema-2 report remain independent and unchanged.
-public struct FixtureLibrarySnapshot: Codable, Sendable {
-    public let schemaVersion: Int
-    public let catalogVersion: String
-    public let reference: ReferencePin
-    public let fixtures: [Fixture]
+package struct FixtureLibrarySnapshot: Codable, Sendable {
+    package let schemaVersion: Int
+    package let catalogVersion: String
+    package let reference: ReferencePin
+    package let fixtures: [Fixture]
 }
 
-public struct FixtureOutline: Codable, Sendable {
-    public struct Group: Codable, Sendable, Identifiable {
-        public let id: String
-        public let title: String
-        public let subtitle: String
-        public let gate: String
-        public let fixtureIDs: [String]
+package struct FixtureOutline: Codable, Sendable {
+    package struct Group: Codable, Sendable, Identifiable {
+        package let id: String
+        package let title: String
+        package let subtitle: String
+        package let gate: String
+        package let fixtureIDs: [String]
     }
-    public struct Collection: Codable, Sendable, Identifiable {
-        public let id: String
-        public let title: String
-        public let groups: [Group]
+    package struct Collection: Codable, Sendable, Identifiable {
+        package let id: String
+        package let title: String
+        package let groups: [Group]
     }
-    public let schemaVersion: Int
-    public let projectionVersion: String
-    public let catalogVersion: String
-    public let collections: [Collection]
+    package let schemaVersion: Int
+    package let projectionVersion: String
+    package let catalogVersion: String
+    package let collections: [Collection]
 }
 
 /// E-owned release descriptor; hashes cover the original resource bytes, not a
 /// re-encoding. An engine card remains an engine admission, not evidence that
 /// newly curated inputs were executed.
-public struct FixtureLibraryAdmission: Codable, Sendable {
-    public let revision: String
-    public let catalogVersion: String
-    public let catalogSHA256: String
-    public let projectionVersion: String
-    public let projectionSHA256: String
-    public let baselineCatalogVersion: String
-    public let baselineCatalogSHA256: String
-    public let implementationSHA: String
-    public let operationCheckpointSHA: String
-    public let nativeCards: [String: String]
-    public let parent: FixtureLibraryParent?
+package struct FixtureLibraryAdmission: Codable, Sendable {
+    package let revision: String
+    package let catalogVersion: String
+    package let catalogSHA256: String
+    package let projectionVersion: String
+    package let projectionSHA256: String
+    package let baselineCatalogVersion: String
+    package let baselineCatalogSHA256: String
+    package let implementationSHA: String
+    package let operationCheckpointSHA: String
+    package let nativeCards: [String: String]
+    package let parent: FixtureLibraryParent?
 }
 
 /// Flat identity of the immutable library conserved by a new additive version.
 /// This does not recursively embed libraries or infer native capabilities.
-public struct FixtureLibraryParent: Codable, Equatable, Sendable {
-    public let catalogVersion: String
-    public let catalogSHA256: String
-    public let projectionVersion: String
-    public let projectionSHA256: String
-    public init(_ identity: FixtureLibraryIdentity) {
+package struct FixtureLibraryParent: Codable, Equatable, Sendable {
+    package let catalogVersion: String
+    package let catalogSHA256: String
+    package let projectionVersion: String
+    package let projectionSHA256: String
+    package init(_ identity: FixtureLibraryIdentity) {
         catalogVersion = identity.catalogVersion; catalogSHA256 = identity.catalogSHA256
         projectionVersion = identity.projectionVersion; projectionSHA256 = identity.projectionSHA256
     }
 }
 
-public struct FixtureLibraryIdentity: Codable, Equatable, Sendable {
-    public let admissionRevision: String
-    public let catalogVersion: String
-    public let catalogSHA256: String
-    public let projectionVersion: String
-    public let projectionSHA256: String
-    public let baselineCatalogVersion: String
-    public let baselineCatalogSHA256: String
-    public let parent: FixtureLibraryParent?
+package struct FixtureLibraryIdentity: Codable, Equatable, Sendable {
+    package let admissionRevision: String
+    package let catalogVersion: String
+    package let catalogSHA256: String
+    package let projectionVersion: String
+    package let projectionSHA256: String
+    package let baselineCatalogVersion: String
+    package let baselineCatalogSHA256: String
+    package let parent: FixtureLibraryParent?
 }
 
-public struct FixtureLibrary: Sendable {
-    public let snapshot: FixtureLibrarySnapshot
-    public let outline: FixtureOutline
-    public let admission: FixtureLibraryAdmission
-    public let identity: FixtureLibraryIdentity
+package struct FixtureLibrary: Sendable {
+    package let snapshot: FixtureLibrarySnapshot
+    package let outline: FixtureOutline
+    package let admission: FixtureLibraryAdmission
+    package let identity: FixtureLibraryIdentity
 
     /// No implicit default or fallback to an unreviewed resource. The bundled
     /// entry is unavailable until E actually releases the admission descriptor.
-    public static func loadReview() throws -> Self {
+    package static func loadReview() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
                 throw CatalogError.missingResource
@@ -91,7 +91,7 @@ public struct FixtureLibrary: Sendable {
 
     /// Explicit additive feature library. Its descriptor does not imply that
     /// every row has run in the selected context; qualification is separately scoped.
-    public static func loadFeatures() throws -> Self {
+    package static func loadFeatures() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
                 throw CatalogError.missingResource
@@ -104,7 +104,7 @@ public struct FixtureLibrary: Sendable {
 
     /// Additive reviewed data only. Per-row execution/admission stays separate;
     /// new schema4 reports bind AdmittedNativeBinding rather than legacy fields.
-    public static func loadE18Profiles() throws -> Self {
+    package static func loadE18Profiles() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource:name,withExtension:"json") else { throw CatalogError.missingResource }
             return try Data(contentsOf:url)
@@ -116,7 +116,7 @@ public struct FixtureLibrary: Sendable {
     /// The same frozen 227 objects/outline with an explicit additional O3 card
     /// association. This authorizes that profile's attempt, not row success.
     /// The historical loader and descriptor keep their original card map.
-    public static func loadE19OpenTypeProfiles() throws -> Self {
+    package static func loadE19OpenTypeProfiles() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
                 throw CatalogError.missingResource
@@ -132,7 +132,7 @@ public struct FixtureLibrary: Sendable {
 
     /// Exact association only; source acceptance, native availability and
     /// comparison are still independent observations for each current request.
-    public func validateNativeAssociation(_ binding: AdmittedNativeBinding) throws {
+    package func validateNativeAssociation(_ binding: AdmittedNativeBinding) throws {
         guard admission.nativeCards[binding.selection.rawValue] == binding.cardSHA256.hex else {
             throw CatalogError.invalid("Library and canonical native profile card differ")
         }
@@ -140,7 +140,7 @@ public struct FixtureLibrary: Sendable {
 
     /// Same frozen objects/outline, with a separately versioned F association.
     /// Loading it authorizes an explicit attempt, never an individual row pass.
-    public static func loadE21FractionProfiles() throws -> Self {
+    package static func loadE21FractionProfiles() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
                 throw CatalogError.missingResource
@@ -156,7 +156,7 @@ public struct FixtureLibrary: Sendable {
 
     /// A child release must explicitly provide its validated immutable parent.
     /// Historical admission descriptors have no parent and keep their original behavior.
-    public init(snapshotData: Data, outlineData: Data, admissionData: Data,
+    package init(snapshotData: Data, outlineData: Data, admissionData: Data,
                 preserving parentLibrary: FixtureLibrary? = nil) throws {
         let decoder = JSONDecoder()
         let snapshot = try decoder.decode(FixtureLibrarySnapshot.self, from: snapshotData)
@@ -259,8 +259,8 @@ public struct FixtureLibrary: Sendable {
             parent: admission.parent)
     }
 
-    public var groups: [FixtureOutline.Group] { outline.collections.flatMap(\.groups) }
-    public func group(id: String) throws -> FixtureGroup {
+    package var groups: [FixtureOutline.Group] { outline.collections.flatMap(\.groups) }
+    package func group(id: String) throws -> FixtureGroup {
         guard let group = groups.first(where: { $0.id == id }) else { throw CatalogError.invalid("Unknown outline group") }
         let fixtures = Dictionary(uniqueKeysWithValues: snapshot.fixtures.map { ($0.id, $0) })
         return FixtureGroup(id: group.id, title: group.title, subtitle: group.subtitle, gate: group.gate,
@@ -268,12 +268,12 @@ public struct FixtureLibrary: Sendable {
     }
     /// Selection is version-scoped; a removed or differently scoped group has a
     /// deterministic first-group fallback. It never changes fixture identity.
-    public func restoredGroupID(_ preferred: String?, catalogVersion: String?, projectionVersion: String?) -> String {
+    package func restoredGroupID(_ preferred: String?, catalogVersion: String?, projectionVersion: String?) -> String {
         if catalogVersion == identity.catalogVersion, projectionVersion == identity.projectionVersion,
            let preferred, groups.contains(where: { $0.id == preferred }) { return preferred }
         return groups[0].id
     }
-    public func membershipSHA256(groupID: String) throws -> String {
+    package func membershipSHA256(groupID: String) throws -> String {
         struct Member: Encodable { let fixtureID: String; let sourceUTF8SHA256: String; let displayMode: Bool }
         return try NativeEvidenceDigest.value(group(id: groupID).fixtures.map {
             Member(fixtureID: $0.id, sourceUTF8SHA256: NativeEvidenceDigest.bytes(Data($0.source.utf8)), displayMode: $0.displayMode)
@@ -283,23 +283,23 @@ public struct FixtureLibrary: Sendable {
 
 /// A new consumer envelope. It cannot be decoded or validated as a historical
 /// schema-2 report, and retains the original public request/result types.
-public struct FixtureLibraryNativeReport: Codable, Sendable {
-    public let schemaVersion: Int
-    public let evidenceKind: String
-    public let library: FixtureLibraryIdentity
-    public let groupID: String
-    public let membershipSHA256: String
-    public let runtimeContext: String
-    public let nativeCardSHA256: String
-    public let implementationSHA: String
-    public let operationCheckpointSHA: String
-    public let host: String
-    public let createdAt: String
-    public let complete: Bool
-    public let comparison: ComparisonState
-    public let observations: [NativeFixtureObservation]
+package struct FixtureLibraryNativeReport: Codable, Sendable {
+    package let schemaVersion: Int
+    package let evidenceKind: String
+    package let library: FixtureLibraryIdentity
+    package let groupID: String
+    package let membershipSHA256: String
+    package let runtimeContext: String
+    package let nativeCardSHA256: String
+    package let implementationSHA: String
+    package let operationCheckpointSHA: String
+    package let host: String
+    package let createdAt: String
+    package let complete: Bool
+    package let comparison: ComparisonState
+    package let observations: [NativeFixtureObservation]
 
-    public init(library: FixtureLibrary, groupID: String, runtimeContext: String,
+    package init(library: FixtureLibrary, groupID: String, runtimeContext: String,
                 nativeCardData: Data, observations: [NativeFixtureObservation]) throws {
         schemaVersion = 3; evidenceKind = "lab-versioned-native-stages"; self.library = library.identity
         self.groupID = groupID; membershipSHA256 = try library.membershipSHA256(groupID: groupID)
@@ -312,7 +312,7 @@ public struct FixtureLibraryNativeReport: Codable, Sendable {
         try validate(library: library, nativeCardData: nativeCardData)
     }
 
-    public func validate(library: FixtureLibrary, nativeCardData: Data) throws {
+    package func validate(library: FixtureLibrary, nativeCardData: Data) throws {
         struct Card: Decodable {
             let implementationSHA: String
             let operationCheckpointSHA: String

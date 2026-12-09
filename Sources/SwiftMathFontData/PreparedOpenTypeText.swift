@@ -4,12 +4,12 @@ import SwiftMathModel
 /// An observation of the bounded plain-text policy in the existing verified
 /// STIX face. This value cannot be decoded or manufactured by a caller; it is
 /// bound to the native owner's thread/lifetime and its exact font closure.
-public struct PreparedOpenTypeText: Sendable {
-    public let revision: String
+package struct PreparedOpenTypeText: Sendable {
+    package let revision: String
     private let unicodeSelection: Bool
-    public let closure: FontClosure
-    public let ownerIdentity: UUID
-    public let missingScalars: Set<UInt32>
+    package let closure: FontClosure
+    package let ownerIdentity: UUID
+    package let missingScalars: Set<UInt32>
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
 
     package init(metrics: PreparedOpenTypeMetrics, glyphs: [UInt32: OpenTypeGlyphMeasurement],
@@ -38,7 +38,7 @@ public struct PreparedOpenTypeText: Sendable {
         self.glyphs = glyphs; missingScalars = missing
     }
 
-    public func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
+    package func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
         let selected = unicodeSelection ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars
         guard selected.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Scalar outside finite OpenType text policy")

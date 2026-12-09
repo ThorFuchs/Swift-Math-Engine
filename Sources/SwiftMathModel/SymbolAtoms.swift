@@ -1,14 +1,14 @@
 import Foundation
 
 /// Finite physical/semantic tuple, independent of source spelling and Core markup.
-public struct SymbolAtomTuple: Codable, Hashable, Sendable {
-    public let text: String
-    public let role: AtomRole
-    public let atomClass: AtomClass
-    public let variant: MathVariant
-    public let compatibilityFace: KaTeXAtomFace
-    public let coreText: String?
-    public init(text: String, role: AtomRole, atomClass: AtomClass,
+package struct SymbolAtomTuple: Codable, Hashable, Sendable {
+    package let text: String
+    package let role: AtomRole
+    package let atomClass: AtomClass
+    package let variant: MathVariant
+    package let compatibilityFace: KaTeXAtomFace
+    package let coreText: String?
+    package init(text: String, role: AtomRole, atomClass: AtomClass,
                 variant: MathVariant, compatibilityFace: KaTeXAtomFace, coreText: String? = nil) {
         self.text = text; self.role = role; self.atomClass = atomClass
         self.variant = variant; self.compatibilityFace = compatibilityFace
@@ -18,10 +18,10 @@ public struct SymbolAtomTuple: Codable, Hashable, Sendable {
 
 /// Explicit W08 extension. Greek-only admission and historical schemas stay closed.
 /// The finite additional table is replaced only from reviewed pinned membership.
-public enum SymbolAtomContract {
-    public static let revision = "W08.SYMBOLS.v1"
-    public static let schemaVersion = 3
-    public static func admits(text: String, role: AtomRole, atomClass: AtomClass,
+package enum SymbolAtomContract {
+    package static let revision = "W08.SYMBOLS.v1"
+    package static let schemaVersion = 3
+    package static func admits(text: String, role: AtomRole, atomClass: AtomClass,
                               variant: MathVariant, compatibilityFace: KaTeXAtomFace, coreText: String? = nil) -> Bool {
         (coreText == nil && compatibilityFace.admits(text: text, role: role, atomClass: atomClass, variant: variant))
         || additionalTuples.contains {

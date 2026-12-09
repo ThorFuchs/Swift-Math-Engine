@@ -1,6 +1,7 @@
 import SwiftUI
 import CoreGraphics
-import SwiftMathQuartz
+@_exported import SwiftMathQuartz
+@_exported import SwiftMathNative
 
 /// Native vector replay of an already drawn display list, including manual fixtures.
 /// Create the artifact synchronously on the font owner's context before constructing

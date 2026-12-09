@@ -4,29 +4,29 @@ import SwiftMathTeX
 import SwiftMathMathML
 
 /// Composes the existing compiler and exporter without changing their authority.
-public struct StructuralEngine {
+package struct StructuralEngine {
     private let compiler: TeXCompiler
     private let exporter: CoreExporter
 
-    public init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
+    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
                 presentationPolicy: CorePresentationPolicy = .released) {
         compiler = TeXCompiler(registry: registry)
         exporter = CoreExporter(registry: registry, middleSpacing: middleSpacing, presentationPolicy: presentationPolicy)
     }
 
-    public func compile(_ request: CompileRequest) throws -> CompileOutcome {
+    package func compile(_ request: CompileRequest) throws -> CompileOutcome {
         try compiler.compile(request)
     }
 
-    public func compileMacro(_ request: MacroCompileRequest) throws -> MacroCompileOutcome {
+    package func compileMacro(_ request: MacroCompileRequest) throws -> MacroCompileOutcome {
         try compiler.compileMacro(request)
     }
 
-    public func export(_ document: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
+    package func export(_ document: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         try exporter.export(document, target: target)
     }
 
-    public func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
+    package func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
         try exporter.exportMacro(compilation, target: target)
     }
 }

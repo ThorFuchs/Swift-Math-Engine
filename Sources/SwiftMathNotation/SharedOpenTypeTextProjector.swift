@@ -2,9 +2,9 @@ import SwiftMathModel
 
 /// Bounded projection of a live shared-source result. It keeps the original
 /// text spans and math meaning; no font fallback or caller-supplied map.
-public struct SharedOpenTypeTextProjector: Sendable {
-    public init() {}
-    public func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
+package struct SharedOpenTypeTextProjector: Sendable {
+    package init() {}
+    package func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
         let doc = compilation.notation
         let selection = compilation.request.selection
         let structural = selection == .sharedV3 || selection == .sharedV4 || selection == .sharedV5 || selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))

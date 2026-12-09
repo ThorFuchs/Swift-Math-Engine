@@ -4,24 +4,24 @@ import Foundation
 /// and baseline object conservation are checked by script/catalog_admission.py.
 /// Swift consumers retain exact revision/pin/ID/group guards; contract specimens
 /// additionally verify every source byte/span they consume.
-public struct FixtureCatalogAdmission: Decodable, Sendable {
-    public let revision: String
-    public let catalogVersion: String
-    public let catalogSHA256: String
-    public let fixtureCount: Int
-    public let reference: ReferencePin
-    public let groupSizes: [String: Int]
+package struct FixtureCatalogAdmission: Decodable, Sendable {
+    package let revision: String
+    package let catalogVersion: String
+    package let catalogSHA256: String
+    package let fixtureCount: Int
+    package let reference: ReferencePin
+    package let groupSizes: [String: Int]
     private let baselineFixtureObjectSHA256: [String: String]
-    public let addedFixtureIDs: [String]
+    package let addedFixtureIDs: [String]
 
-    public static func current() throws -> Self {
+    package static func current() throws -> Self {
         guard let url = Bundle.module.url(forResource: "catalog-admission", withExtension: "json") else {
             throw CatalogError.missingResource
         }
         return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
     }
 
-    public func validate(_ catalog: FixtureCatalog) throws {
+    package func validate(_ catalog: FixtureCatalog) throws {
         try catalog.validate()
         let fixtures = catalog.groups.flatMap(\.fixtures)
         let expected = Set(baselineFixtureObjectSHA256.keys).union(addedFixtureIDs)

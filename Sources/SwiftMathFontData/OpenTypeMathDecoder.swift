@@ -5,9 +5,9 @@ import Foundation
 import SwiftMathModel
 
 /// OpenType MATH1.0 wire data, not layout. Field vocabulary follows the normative specification.
-public final class OpenTypeMathDecoder {
-    public static let revision = "W17.C.opentype-raw-decoder.v1"
-    public static let valueNames = [
+package final class OpenTypeMathDecoder {
+    package static let revision = "W17.C.opentype-raw-decoder.v1"
+    package static let valueNames = [
         "MathLeading", "AxisHeight", "AccentBaseHeight", "FlattenedAccentBaseHeight",
         "SubscriptShiftDown", "SubscriptTopMax", "SubscriptBaselineDropMin",
         "SuperscriptShiftUp", "SuperscriptShiftUpCramped", "SuperscriptBottomMin",
@@ -27,12 +27,12 @@ public final class OpenTypeMathDecoder {
     private let r: OpenTypeCheckedReader
     private let glyphCount: Int
     private let budget: OpenTypeDecodeBudget
-    public init(table: [UInt8], glyphCount: Int, limits: OpenTypeDecodeLimits = .init()) throws {
+    package init(table: [UInt8], glyphCount: Int, limits: OpenTypeDecodeLimits = .init()) throws {
         guard table.count <= OpenTypeDecodeLimits.maximumMathBytes else { throw OpenTypeDecodeFailure.budget("MATH bytes") }
         try otRequire((1...65535).contains(glyphCount), "glyph count")
         r = OpenTypeCheckedReader(bytes: table); self.glyphCount = glyphCount; budget = try OpenTypeDecodeBudget(limits.entries)
     }
-    public func decode() throws -> OpenTypeRawMathTable {
+    package func decode() throws -> OpenTypeRawMathTable {
         try r.span(0, 10)
         let major = try r.u16(0), minor = try r.u16(2)
         guard major == 1 && minor == 0 else { throw OpenTypeDecodeFailure.unsupported("MATH version") }

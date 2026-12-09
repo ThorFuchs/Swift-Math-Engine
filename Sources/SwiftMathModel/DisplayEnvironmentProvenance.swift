@@ -1,10 +1,10 @@
 import Foundation
 
 /// Original command spans and complete braced literal names, not normalized aliases.
-public struct DisplayEnvironmentProvenance: Codable, Hashable, Sendable {
-    public let beginCommand, beginName, endCommand, endName: SourceSpan
-    public let alignmentPairArgument: NotationOrigin?
-    public init(beginCommand: SourceSpan, beginName: SourceSpan, endCommand: SourceSpan, endName: SourceSpan,
+package struct DisplayEnvironmentProvenance: Codable, Hashable, Sendable {
+    package let beginCommand, beginName, endCommand, endName: SourceSpan
+    package let alignmentPairArgument: NotationOrigin?
+    package init(beginCommand: SourceSpan, beginName: SourceSpan, endCommand: SourceSpan, endName: SourceSpan,
                 alignmentPairArgument: NotationOrigin? = nil) {
         self.beginCommand = beginCommand; self.beginName = beginName
         self.endCommand = endCommand; self.endName = endName
@@ -12,10 +12,10 @@ public struct DisplayEnvironmentProvenance: Codable, Hashable, Sendable {
     }
 }
 extension TableContract {
-    public static var displaySourceRegistry: RegistryIdentity {
+    package static var displaySourceRegistry: RegistryIdentity {
         get throws { try .init(revision: "E18.features-display-dotless.v1", digest: SHA256Digest("f838c82d6e7e2e924f7c2999842649f0ff8e080ac16fc8cbcabcfc18e9a511b6")) }
     }
-    public static var displaySourceRegistryV2: RegistryIdentity {
+    package static var displaySourceRegistryV2: RegistryIdentity {
         get throws { try .init(revision:"E18.features-display-dotless.v2",digest:SHA256Digest("e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a")) }
     }
     static func validateDisplay(_ intent: TableIntent, node: NotationNode, draft: NotationDraft, budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {

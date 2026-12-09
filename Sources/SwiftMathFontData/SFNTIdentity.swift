@@ -2,11 +2,11 @@ import SwiftMathModel
 
 /// Bounded identity extraction for admitted standalone TrueType files.
 /// This does not implement OpenType MATH, collections, variations or shaping.
-public struct SFNTIdentity: Equatable, Sendable {
-    public let unitsPerEm: UInt16
-    public let glyphCount: UInt16
+package struct SFNTIdentity: Equatable, Sendable {
+    package let unitsPerEm: UInt16
+    package let glyphCount: UInt16
 
-    public init(bytes: [UInt8]) throws {
+    package init(bytes: [UInt8]) throws {
         func u16(_ offset: Int) throws -> UInt16 {
             guard offset >= 0, offset <= bytes.count - 2 else {
                 throw ContractError.invalid("Truncated sfnt UInt16")

@@ -65,20 +65,11 @@ let package = Package(
     // Supported deployment floors: macOS 15 and iOS 18. Linux needs no entry and
     // builds the portable products. See Docs/PLATFORMS.md.
     platforms: [.macOS(.v15), .iOS(.v18)],
+    // The public surface is one source profile. SwiftMathStructural is the
+    // portable TeX-to-MathML entry point; the native products below add
+    // drawing on Apple platforms. Every other target is package-internal.
     products: [
-        .library(name: "SwiftMathBootstrap", targets: ["SwiftMathBootstrap"]),
-        .library(name: "SwiftMathModel", targets: ["SwiftMathModel"]),
-        .library(name: "SwiftMathNotation", targets: ["SwiftMathNotation"]),
-        .library(name: "SwiftMathCatalog", targets: ["SwiftMathCatalog"]),
-        .library(name: "SwiftMathEngine", targets: ["SwiftMathEngine"]),
-        .library(name: "SwiftMathTeX", targets: ["SwiftMathTeX"]),
-        .library(name: "SwiftMathMathML", targets: ["SwiftMathMathML"]),
-        .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"]),
-        .library(name: "SwiftMathLayout", targets: ["SwiftMathLayout"]),
-        .library(name: "SwiftMathFixtureKit", targets: ["SwiftMathFixtureKit"]),
-        .library(name: "SwiftMathFontData", targets: ["SwiftMathFontData"]),
-        .library(name: "SwiftMathKaTeXResources", targets: ["SwiftMathKaTeXResources"]),
-        .library(name: "SwiftMathOpenTypeResources", targets: ["SwiftMathOpenTypeResources"])
+        .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
@@ -124,9 +115,6 @@ let package = Package(
 // portable products above.
 #if os(macOS)
 package.products += [
-    .library(name: "SwiftMathNativeContracts", targets: ["SwiftMathNativeContracts"]),
-    .library(name: "SwiftMathAppleFonts", targets: ["SwiftMathAppleFonts"]),
-    .library(name: "SwiftMathQuartz", targets: ["SwiftMathQuartz"]),
     .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
     .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"])
 ]
@@ -141,7 +129,7 @@ package.targets += [
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
-    .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz"]),
+    .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"])
 ]
 #endif

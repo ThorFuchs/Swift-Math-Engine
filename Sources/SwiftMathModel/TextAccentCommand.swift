@@ -1,6 +1,6 @@
 /// The finite text-accent registration in KaTeX 0.19.1 accent.ts. This is
 /// descriptive typed data: declaring it does not enable parsing or output.
-public enum TextAccentCommand: String, CaseIterable, Codable, Hashable, Sendable {
+package enum TextAccentCommand: String, CaseIterable, Codable, Hashable, Sendable {
     case acute = "\\'"
     case grave = "\\`"
     case circumflex = "\\^"
@@ -17,7 +17,7 @@ public enum TextAccentCommand: String, CaseIterable, Codable, Hashable, Sendable
 
     /// Exact source unicodeAccents.js entry; circled has no corresponding
     /// combining-mark entry there. This is not a normalization instruction.
-    public var combiningScalar: UInt32? {
+    package var combiningScalar: UInt32? {
         switch self {
         case .acute: 0x0301
         case .grave: 0x0300
@@ -37,7 +37,7 @@ public enum TextAccentCommand: String, CaseIterable, Codable, Hashable, Sendable
 
     /// Pinned text-mode logical accent glyph; this does not select a font or
     /// assert a physical glyph, geometry, shaping, or browser result.
-    public var presentationScalar: UInt32 {
+    package var presentationScalar: UInt32 {
         switch self {
         case .acute: 0x02ca
         case .grave: 0x02cb

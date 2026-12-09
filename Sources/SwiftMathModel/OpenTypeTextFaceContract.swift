@@ -1,10 +1,10 @@
 /// Exact candidate STIX Two Text static faces paired with the existing pinned
 /// STIX Two Math release. A descriptor is not an observed font, a selected
 /// combined closure, a shaping result, or native-output admission.
-public enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable {
+package enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable {
     case regular, bold, italic, boldItalic
 
-    public var fileName: String {
+    package var fileName: String {
         switch self {
         case .regular: "STIXTwoText-Regular.otf"
         case .bold: "STIXTwoText-Bold.otf"
@@ -13,7 +13,7 @@ public enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable 
         }
     }
 
-    public var upstreamGitBlob: String {
+    package var upstreamGitBlob: String {
         switch self {
         case .regular: "630bf714c11899702dae297fb320b1c97484f3c3"
         case .bold: "e617a64192ad144f772abe64028526044c21ec67"
@@ -22,7 +22,7 @@ public enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable 
         }
     }
 
-    public func resource() throws -> FontResource {
+    package func resource() throws -> FontResource {
         let sha: String, name: String, count: UInt32
         switch self {
         case .regular:
@@ -44,8 +44,8 @@ public enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable 
     }
 }
 
-public enum OpenTypeTextFaceContract {
-    public static let revision = "E26.STIXTwoText.candidate.v1"
-    public static let upstreamCommit = "744a22a4dd626cd14d75728aef34fc8ad7c85db0"
-    public static let oflGitBlob = "11b7b8e8892a6ec8fbe709cc10fa7a12d53a4501"
+package enum OpenTypeTextFaceContract {
+    package static let revision = "E26.STIXTwoText.candidate.v1"
+    package static let upstreamCommit = "744a22a4dd626cd14d75728aef34fc8ad7c85db0"
+    package static let oflGitBlob = "11b7b8e8892a6ec8fbe709cc10fa7a12d53a4501"
 }

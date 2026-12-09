@@ -3,25 +3,25 @@ import SwiftMathModel
 /// Ready glyph selection for a non-stretchy large operator in display style.
 /// The requested MATH minimum and any shortfall remain explicit; physicalPlan
 /// describes only the selected glyph's real extent, never a claimed minimum fit.
-public struct OpenTypeDisplayOperatorPlan: Encodable, Sendable {
-    public enum Reason: String, Encodable, Sendable {
+package struct OpenTypeDisplayOperatorPlan: Encodable, Sendable {
+    package enum Reason: String, Encodable, Sendable {
         case firstVariantMeetingMinimum, largestNonBaseVariantBelowMinimum
     }
-    public let policy: String
-    public let requestedMinimum: FontDesignUnits
-    public let meetsMinimum: Bool
-    public let reason: Reason
-    public let physicalPlan: OpenTypeStretchPlan
+    package let policy: String
+    package let requestedMinimum: FontDesignUnits
+    package let meetsMinimum: Bool
+    package let reason: Reason
+    package let physicalPlan: OpenTypeStretchPlan
 }
 
 /// MathML Core3.2.4.3 largeop policy, applied to the native MATH backend:
 /// first ready variant meeting DisplayOperatorMinHeight; otherwise largest
 /// non-base ready glyph. No font fallback, outline scaling or assembly growth.
 /// https://www.w3.org/TR/mathml-core/#layout-of-operators
-public enum OpenTypeDisplayOperatorPlanner {
-    public static let policy = "W23.C.display-operator.ready-variant.v1"
+package enum OpenTypeDisplayOperatorPlanner {
+    package static let policy = "W23.C.display-operator.ready-variant.v1"
 
-    public static func plan(construction c: OpenTypeGlyphConstruction, minimum: FontDesignUnits,
+    package static func plan(construction c: OpenTypeGlyphConstruction, minimum: FontDesignUnits,
                             limits: OpenTypeStretchLimits = .standard) throws -> OpenTypeDisplayOperatorPlan {
         guard c.key.direction == .vertical else { throw OpenTypeStretchFailure.unsupportedDirection }
         guard minimum.value.isFinite, minimum.value >= 0 else { throw OpenTypeStretchFailure.invalidTarget }

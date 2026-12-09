@@ -3,32 +3,32 @@ import SwiftMathModel
 /// Explicit diagnostic producer, separate from layout/resource/selection identity.
 /// Encodable scalar state survives a refused attempt; it never substitutes an
 /// outcome or reconstructs counts from the error message. No Apple objects.
-public struct OpenTypeStretchAccounting: Encodable, Sendable {
-    public static let revision = "W26.C.stretch-accounting.v1"
-    public let producer: String
-    public let constructionKey: OpenTypeConstructionKey
-    public let target: FontDesignUnits
-    public let requestedDirection: OpenTypeConstructionDirection
-    public let partLimit, repeatLimit, workLimit: Int
-    public internal(set) var phase = "entry"
-    public internal(set) var sourcePartCount: Int?
-    public internal(set) var sourceExtenderCount: Int?
-    public internal(set) var repeatCount: Int?
+package struct OpenTypeStretchAccounting: Encodable, Sendable {
+    package static let revision = "W26.C.stretch-accounting.v1"
+    package let producer: String
+    package let constructionKey: OpenTypeConstructionKey
+    package let target: FontDesignUnits
+    package let requestedDirection: OpenTypeConstructionDirection
+    package let partLimit, repeatLimit, workLimit: Int
+    package internal(set) var phase = "entry"
+    package internal(set) var sourcePartCount: Int?
+    package internal(set) var sourceExtenderCount: Int?
+    package internal(set) var repeatCount: Int?
     /// Full candidate instance count before any physical output allocation.
-    public internal(set) var candidatePartCount: Int?
-    public internal(set) var scannedPartIndex: Int?
-    public internal(set) var countedPartsBeforePart: Int?
-    public internal(set) var copiesAtPart: Int?
+    package internal(set) var candidatePartCount: Int?
+    package internal(set) var scannedPartIndex: Int?
+    package internal(set) var countedPartsBeforePart: Int?
+    package internal(set) var copiesAtPart: Int?
     /// Instances actually appended to the output array, not candidate counts.
-    public internal(set) var generatedPartInstances = 0
-    public internal(set) var workEntries = 0
-    public internal(set) var remainingWork: Int
-    public internal(set) var remainingParts: Int
-    public internal(set) var attemptedWorkIncrement: Int?
-    public internal(set) var chosenKind: OpenTypeStretchPlan.Kind?
-    public internal(set) var chosenVariantIndex: Int?
-    public internal(set) var succeeded = false
-    public internal(set) var failureDescription: String?
+    package internal(set) var generatedPartInstances = 0
+    package internal(set) var workEntries = 0
+    package internal(set) var remainingWork: Int
+    package internal(set) var remainingParts: Int
+    package internal(set) var attemptedWorkIncrement: Int?
+    package internal(set) var chosenKind: OpenTypeStretchPlan.Kind?
+    package internal(set) var chosenVariantIndex: Int?
+    package internal(set) var succeeded = false
+    package internal(set) var failureDescription: String?
 
     init(construction: OpenTypeGlyphConstruction, target: FontDesignUnits,
          direction: OpenTypeConstructionDirection, limits: OpenTypeStretchLimits) {

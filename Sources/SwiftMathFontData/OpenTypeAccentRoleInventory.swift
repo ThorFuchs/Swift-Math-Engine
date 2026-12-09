@@ -4,9 +4,9 @@ import SwiftMathModel
 
 /// Only exact E-hashed physical role bytes plus actual decoded GSUB/MATH can
 /// create this selection. No caller-provided glyph map or decoded initializer.
-public struct OpenTypeAccentRoleInventory: Sendable {
-    public let physicalGlyphs: [GlyphID]
-    public let gsub: OpenTypeGSUBAccentInventory
+package struct OpenTypeAccentRoleInventory: Sendable {
+    package let physicalGlyphs: [GlyphID]
+    package let gsub: OpenTypeGSUBAccentInventory
     private let mappings: [OpenTypeW26AccentContract.PhysicalRole: [GlyphID: GlyphID]]
 
     private struct Value: Decodable { let value, deviceOffset: Int }

@@ -56,13 +56,30 @@ public struct HeadlessEngine: Sendable {
     }
 
     public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
+        if request.input == .latest { return try renderLatest(request) }
         if request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || request.input == .sharedV15)))))))))) { return try executeShared(request).result }
         return try renderImpl(request)
     }
 
+    /// The single public profile: the standard grammar first; a source that it
+    /// rejects is tried on the shared macro and text grammar. Failures at any
+    /// stage after source acceptance are final and do not fall back.
+    private func renderLatest(_ request: HeadlessRequest) throws -> HeadlessResult {
+        do {
+            return try renderImpl(request.selecting(.math))
+        } catch let standard as HeadlessFailure where standard.stage == .source {
+            do {
+                return try executeShared(request.selecting(.sharedV15)).result
+            } catch let shared as HeadlessFailure where shared.stage == .source {
+                throw HeadlessFailure(.source, "Source compilation failed",
+                                      diagnostics: standard.diagnostics + shared.diagnostics)
+            }
+        }
+    }
+
     /// Execute the selected shared frontend and output exactly once, retaining
     /// the actual authenticated compilation for another package consumer.
-    public func executeShared(_ request: HeadlessRequest) throws -> SharedEngineExecution {
+    package func executeShared(_ request: HeadlessRequest) throws -> SharedEngineExecution {
         guard request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || request.input == .sharedV15)))))))))) else {
             throw HeadlessFailure(.request, "Shared execution requires the explicit shared source selection")
         }
@@ -74,7 +91,7 @@ public struct HeadlessEngine: Sendable {
 
     /// Export from the very same live compilation, without a second parse or
     /// activating a decoded inspection as source authority.
-    public func exportSharedPresentation(_ execution: SharedEngineExecution) throws -> HeadlessResult {
+    package func exportSharedPresentation(_ execution: SharedEngineExecution) throws -> HeadlessResult {
         try cancelled()
         let compilation = execution.compilation
         guard compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15)))))))))) else {
@@ -117,7 +134,7 @@ public struct HeadlessEngine: Sendable {
         try stage(.request) { try request.budgets.validate() }
         let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
         let profile: SourceProfile = switch request.input {
-        case .math, .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14: .katex0191
+        case .latest, .math, .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14: .katex0191
         case .mixedText: .katex0191TextV3
         case .mixedTextUnicode, .mixedTextUnicodeComposition: .katex0191TextV4
         }
@@ -130,6 +147,8 @@ public struct HeadlessEngine: Sendable {
         let compiler = TeXCompiler(registry: registry)
         try cancelled()
         switch request.input {
+        case .latest:
+            throw HeadlessFailure(.request, "The latest profile is resolved before route execution")
         case .math:
             let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(compileRequest) }
             let document: ValidatedNotationDocument

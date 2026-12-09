@@ -4,7 +4,7 @@ import SwiftMathModel
 
 extension AdmittedNativeBinding {
     /// Loads the exact admitted source lane, independently of native success.
-    public func registrySnapshot() throws -> RegistrySnapshot {
+    package func registrySnapshot() throws -> RegistrySnapshot {
         let result: RegistrySnapshot
         switch selection {
         case .e24CompatibilityEveryday, .e24OpenTypeEveryday, .rc1OpenTypeStructural, .rc1OpenTypeBraceLabels: result = try .w24EverydaySource()
@@ -17,7 +17,7 @@ extension AdmittedNativeBinding {
     }
 
     /// Historical card bytes are embedded unchanged and remain inspectable.
-    public func admissionCardData() throws -> Data {
+    package func admissionCardData() throws -> Data {
         let name: String
         switch selection {
         case .e24CompatibilityEveryday: name = "E25_W24_COMPATIBILITY_CARD"
@@ -39,7 +39,7 @@ extension AdmittedNativeBinding {
 
     /// Exact-byte identity plus the shared resource decoder; a foreign card
     /// cannot be reused with another source lane or relabelled as O3.
-    public func validateAdmissionCard(_ data: Data) throws -> FontClosure {
+    package func validateAdmissionCard(_ data: Data) throws -> FontClosure {
         guard data.count <= 131_072,
               Digest.hex(Digest.sha256(data)) == cardSHA256.hex else {
             throw ContractError.invalid("Native binding admission card bytes mismatch")

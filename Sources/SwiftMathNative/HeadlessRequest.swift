@@ -1,9 +1,12 @@
 import Foundation
 import SwiftMathModel
-import SwiftMathQuartz
+@_exported import SwiftMathQuartz
 
 /// Explicit finite source routes; none claims complete KaTeX support.
-public enum HeadlessInput: String, Sendable {
+package enum HeadlessInput: String, Sendable {
+    /// The single public profile: `math` first, then `sharedV15` when the
+    /// standard grammar rejects the source.
+    case latest
     case math, mixedText
     /// Explicit finite user-macro structure selection; the default math route is unchanged.
     case macroStructuresV2
@@ -39,7 +42,7 @@ public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType }
 /// The established selection preserves the original W24 behavior; structural
 /// uses the later W26 resource and layout contract; full RC1 and visual
 /// qualification remain open.
-public enum HeadlessOpenTypeMathSelection: String, Sendable {
+package enum HeadlessOpenTypeMathSelection: String, Sendable {
     case established
     case structural
     /// Explicit experimental brace-label layout; no historical profile changes.
@@ -86,7 +89,7 @@ public struct HeadlessRequest: Sendable {
     public let source: String
     public let documentID: String
     public let revision: UInt64
-    public let input: HeadlessInput
+    package let input: HeadlessInput
     public let mode: HeadlessMode
     public let output: HeadlessOutput
     public let pointSize: Double
@@ -95,8 +98,8 @@ public struct HeadlessRequest: Sendable {
     public let background: HeadlessColor
     public let maxPixels: Int
     public let budgets: HeadlessBudgets
-    public let openTypeMathSelection: HeadlessOpenTypeMathSelection
-    public init(source: String, documentID: String = "headless", revision: UInt64 = 0,
+    package let openTypeMathSelection: HeadlessOpenTypeMathSelection
+    package init(source: String, documentID: String = "headless", revision: UInt64 = 0,
                 input: HeadlessInput = .math, mode: HeadlessMode = .inline,
                 output: HeadlessOutput, pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
@@ -106,6 +109,25 @@ public struct HeadlessRequest: Sendable {
         self.input = input; self.mode = mode; self.output = output; self.pointSize = pointSize
         self.padding = padding; self.foreground = foreground; self.background = background
         self.maxPixels = maxPixels; self.budgets = budgets; self.openTypeMathSelection = openTypeMathSelection
+    }
+
+    /// A request on the single public source profile.
+    public init(tex source: String, mode: HeadlessMode = .inline, output: HeadlessOutput,
+                pointSize: Double = 20, padding: Double = 2,
+                foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
+                maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(),
+                documentID: String = "headless", revision: UInt64 = 0) {
+        self.init(source: source, documentID: documentID, revision: revision, input: .latest, mode: mode,
+                  output: output, pointSize: pointSize, padding: padding, foreground: foreground,
+                  background: background, maxPixels: maxPixels, budgets: budgets)
+    }
+
+    /// The same request on another internal source route.
+    func selecting(_ input: HeadlessInput) -> HeadlessRequest {
+        HeadlessRequest(source: source, documentID: documentID, revision: revision, input: input, mode: mode,
+                        output: output, pointSize: pointSize, padding: padding, foreground: foreground,
+                        background: background, maxPixels: maxPixels, budgets: budgets,
+                        openTypeMathSelection: openTypeMathSelection)
     }
 }
 
@@ -127,31 +149,31 @@ public struct HeadlessResult: Sendable {
     public let data: Data
     public let mediaType: String
     public let stylesheet: String?
-    public let sourceDocument: SourceDocument
-    public let sourceProfile: SourceProfile
-    public let registry: RegistryIdentity
+    package let sourceDocument: SourceDocument
+    package let sourceProfile: SourceProfile
+    package let registry: RegistryIdentity
     public let compilerProducer: String
     public let backend: HeadlessBackend?
-    public let layoutProfile: LayoutProfile?
-    public let layoutProducer: DisplayProducer?
+    package let layoutProfile: LayoutProfile?
+    package let layoutProducer: DisplayProducer?
     public let rendererRevision: String?
-    public let fontResources: [FontResource]
+    package let fontResources: [FontResource]
     public let metrics: FormulaMetrics?
     public let viewport: HeadlessViewport?
-    public let mathMLTarget: CoreTarget?
+    package let mathMLTarget: CoreTarget?
     public let mathMLProducer: String?
     /// Actual native layout and PDF receipt, if those stages completed. These
     /// contain no live font handles and are not reconstructed from PDF bytes.
-    public let nativeLayout: LayoutResult?
+    package let nativeLayout: LayoutResult?
     public let nativePDF: QuartzPDFArtifact?
 }
 
 /// One successful shared-source execution. The compilation is live authority;
 /// its inspection is data and decoding that data does not recreate authority.
 /// A failed operation throws its real `HeadlessFailure` instead of this value.
-public struct SharedEngineExecution: Sendable {
-    public let compilation: AuthenticatedMacroCompilation
-    public let result: HeadlessResult
+package struct SharedEngineExecution: Sendable {
+    package let compilation: AuthenticatedMacroCompilation
+    package let result: HeadlessResult
     package init(compilation: AuthenticatedMacroCompilation, result: HeadlessResult) {
         self.compilation = compilation
         self.result = result

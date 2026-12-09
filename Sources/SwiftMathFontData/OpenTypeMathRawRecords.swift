@@ -3,73 +3,73 @@
 // Original SHA256: 20b8ccedcf7215c495d2ae0241eb3479f77f73749315fca3fd7dfc89f9b53da8
 import Foundation
 // Raw design-unit data/provenance. No scaling or correction application occurs.
-public struct OpenTypeRawDeviceRecord: Encodable, Equatable, Sendable {
-    public let offset, format, first, last: Int
-    public let packedWords, deltas: [Int]
+package struct OpenTypeRawDeviceRecord: Encodable, Equatable, Sendable {
+    package let offset, format, first, last: Int
+    package let packedWords, deltas: [Int]
 }
-public struct OpenTypeRawMathValue: Encodable, Equatable, Sendable {
-    public let value, parentOffset, recordOffset, deviceRelativeOffset: Int
-    public let device: OpenTypeRawDeviceRecord?
+package struct OpenTypeRawMathValue: Encodable, Equatable, Sendable {
+    package let value, parentOffset, recordOffset, deviceRelativeOffset: Int
+    package let device: OpenTypeRawDeviceRecord?
 }
-public struct OpenTypeRawCoverage: Encodable, Equatable, Sendable {
-    public let offset, format: Int
-    public let glyphs: [Int]
+package struct OpenTypeRawCoverage: Encodable, Equatable, Sendable {
+    package let offset, format: Int
+    package let glyphs: [Int]
 }
-public struct OpenTypeRawConstants: Encodable, Sendable {
-    public let scalar: [String: Int]
-    public let values: [String: OpenTypeRawMathValue]
+package struct OpenTypeRawConstants: Encodable, Sendable {
+    package let scalar: [String: Int]
+    package let values: [String: OpenTypeRawMathValue]
 }
-public struct OpenTypeRawGlyphValue: Encodable, Sendable {
-    public let glyph: Int
-    public let value: OpenTypeRawMathValue
+package struct OpenTypeRawGlyphValue: Encodable, Sendable {
+    package let glyph: Int
+    package let value: OpenTypeRawMathValue
 }
-public struct OpenTypeRawValueInfo: Encodable, Sendable {
-    public let coverage: OpenTypeRawCoverage
-    public let records: [OpenTypeRawGlyphValue]
+package struct OpenTypeRawValueInfo: Encodable, Sendable {
+    package let coverage: OpenTypeRawCoverage
+    package let records: [OpenTypeRawGlyphValue]
 }
-public struct OpenTypeRawMathKern: Encodable, Sendable {
-    public let offset: Int
-    public let correctionHeights, kernValues: [OpenTypeRawMathValue]
+package struct OpenTypeRawMathKern: Encodable, Sendable {
+    package let offset: Int
+    package let correctionHeights, kernValues: [OpenTypeRawMathValue]
 }
-public struct OpenTypeRawGlyphKerns: Encodable, Sendable {
-    public let glyph: Int
-    public let corners: [String: OpenTypeRawMathKern]
+package struct OpenTypeRawGlyphKerns: Encodable, Sendable {
+    package let glyph: Int
+    package let corners: [String: OpenTypeRawMathKern]
 }
-public struct OpenTypeRawKernInfo: Encodable, Sendable {
-    public let coverage: OpenTypeRawCoverage
-    public let records: [OpenTypeRawGlyphKerns]
+package struct OpenTypeRawKernInfo: Encodable, Sendable {
+    package let coverage: OpenTypeRawCoverage
+    package let records: [OpenTypeRawGlyphKerns]
 }
-public struct OpenTypeRawGlyphInfo: Encodable, Sendable {
-    public let italics, topAccent: OpenTypeRawValueInfo?
-    public let extendedShape: OpenTypeRawCoverage?
-    public let kern: OpenTypeRawKernInfo?
+package struct OpenTypeRawGlyphInfo: Encodable, Sendable {
+    package let italics, topAccent: OpenTypeRawValueInfo?
+    package let extendedShape: OpenTypeRawCoverage?
+    package let kern: OpenTypeRawKernInfo?
 }
-public struct OpenTypeRawVariant: Encodable, Sendable { public let glyph, advance: Int }
-public struct OpenTypeRawAssemblyPart: Encodable, Sendable {
-    public let glyph, startConnector, endConnector, fullAdvance, flags: Int
+package struct OpenTypeRawVariant: Encodable, Sendable { package let glyph, advance: Int }
+package struct OpenTypeRawAssemblyPart: Encodable, Sendable {
+    package let glyph, startConnector, endConnector, fullAdvance, flags: Int
 }
-public struct OpenTypeRawAssembly: Encodable, Sendable {
-    public let offset: Int
-    public let italics: OpenTypeRawMathValue
-    public let parts: [OpenTypeRawAssemblyPart]
+package struct OpenTypeRawAssembly: Encodable, Sendable {
+    package let offset: Int
+    package let italics: OpenTypeRawMathValue
+    package let parts: [OpenTypeRawAssemblyPart]
     /// Raw wire data can decode while assembly geometry remains unqualified.
-    public let connectorExceedsFullAdvanceParts: [Int]
-    public let layoutStatus: String
+    package let connectorExceedsFullAdvanceParts: [Int]
+    package let layoutStatus: String
 }
-public struct OpenTypeRawConstruction: Encodable, Sendable {
-    public let glyph, offset: Int
-    public let variants: [OpenTypeRawVariant]
-    public let assembly: OpenTypeRawAssembly?
+package struct OpenTypeRawConstruction: Encodable, Sendable {
+    package let glyph, offset: Int
+    package let variants: [OpenTypeRawVariant]
+    package let assembly: OpenTypeRawAssembly?
 }
-public struct OpenTypeRawVariants: Encodable, Sendable {
-    public let minConnectorOverlap: Int
-    public let verticalCoverage, horizontalCoverage: OpenTypeRawCoverage?
-    public let vertical, horizontal: [OpenTypeRawConstruction]
+package struct OpenTypeRawVariants: Encodable, Sendable {
+    package let minConnectorOverlap: Int
+    package let verticalCoverage, horizontalCoverage: OpenTypeRawCoverage?
+    package let vertical, horizontal: [OpenTypeRawConstruction]
 }
-public struct OpenTypeRawMathTable: Encodable, Sendable {
-    public let version: String
-    public let constants: OpenTypeRawConstants
-    public let glyphInfo: OpenTypeRawGlyphInfo?
-    public let variants: OpenTypeRawVariants?
-    public let devicePolicy, decoderRevision: String
+package struct OpenTypeRawMathTable: Encodable, Sendable {
+    package let version: String
+    package let constants: OpenTypeRawConstants
+    package let glyphInfo: OpenTypeRawGlyphInfo?
+    package let variants: OpenTypeRawVariants?
+    package let devicePolicy, decoderRevision: String
 }

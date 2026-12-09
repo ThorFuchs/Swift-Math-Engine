@@ -4,9 +4,9 @@ import SwiftMathNotation
 
 /// Opt-in one-font source-bound MATH geometry with closed per-profile capabilities.
 /// B semantic validation is mandatory; this module never parses source or maps PUA.
-public struct OpenTypeLayout: MathLayingOut {
-    public static let revision = "W17.C.opentype-layout.v1"
-    public static func revision(for profile: LayoutProfile) throws -> String {
+package struct OpenTypeLayout: MathLayingOut {
+    package static let revision = "W17.C.opentype-layout.v1"
+    package static func revision(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeO1: revision
         case .openTypeO1V2: "W18.C.opentype-layout.root-axis.v2"
@@ -42,11 +42,11 @@ public struct OpenTypeLayout: MathLayingOut {
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
-    public let metrics: PreparedOpenTypeMetrics
+    package let metrics: PreparedOpenTypeMetrics
     private let projection: OpenTypeSemanticProjection
     private let requestGate: OpenTypeRequestGate
 
-    public init(metrics: PreparedOpenTypeMetrics, projection: OpenTypeSemanticProjection,
+    package init(metrics: PreparedOpenTypeMetrics, projection: OpenTypeSemanticProjection,
                 requestGate: OpenTypeRequestGate) throws {
         _ = try OpenTypeSemanticProjector().validate(projection)
         guard metrics.identity.semanticMap == projection.semanticMap, metrics.closure == requestGate.closure,
@@ -59,17 +59,17 @@ public struct OpenTypeLayout: MathLayingOut {
         self.metrics = metrics; self.projection = projection; self.requestGate = requestGate
     }
 
-    public func layout(_ request: LayoutRequest) throws -> NativeOutcome {
+    package func layout(_ request: LayoutRequest) throws -> NativeOutcome {
         try layoutWithSelections(request).outcome
     }
 
-    public func layoutWithSelections(_ request: LayoutRequest) throws -> OpenTypeLayoutEvaluation {
+    package func layoutWithSelections(_ request: LayoutRequest) throws -> OpenTypeLayoutEvaluation {
         try evaluation(request,collectAccounting:false)
     }
 
     /// Diagnostic entry, with the same outcome and one planner evaluation.
     /// Collection does not select new math behavior or bypass the current gate.
-    public func layoutWithResourceAccounting(_ request: LayoutRequest) throws -> OpenTypeLayoutEvaluation {
+    package func layoutWithResourceAccounting(_ request: LayoutRequest) throws -> OpenTypeLayoutEvaluation {
         try evaluation(request,collectAccounting:true)
     }
 
@@ -1765,12 +1765,12 @@ private struct OpenTypeWorker {
 /// Explicit plain-text route into the existing OpenType layout worker. It uses
 /// the separately issued live projection and measured text glyphs, while the
 /// old OpenTypeLayout initializer and request gate remain unchanged.
-public struct TextOpenTypeLayout: TextOpenTypeLayingOut {
-    public let metrics: PreparedOpenTypeMetrics
-    public let textResources: PreparedOpenTypeText
+package struct TextOpenTypeLayout: TextOpenTypeLayingOut {
+    package let metrics: PreparedOpenTypeMetrics
+    package let textResources: PreparedOpenTypeText
     private let gate: OpenTypeRequestGate
 
-    public init(metrics: PreparedOpenTypeMetrics, textResources: PreparedOpenTypeText,
+    package init(metrics: PreparedOpenTypeMetrics, textResources: PreparedOpenTypeText,
                 requestGate: OpenTypeRequestGate) throws {
         guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
               metrics.identity == (try OpenTypeMathResourceIdentity.stixW24()),
@@ -1782,7 +1782,7 @@ public struct TextOpenTypeLayout: TextOpenTypeLayingOut {
         self.metrics = metrics; self.textResources = textResources; self.gate = requestGate
     }
 
-    public func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
+    package func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
         try gate.validate(request)
         guard request.profile == .openTypeW24, request.resources == metrics.closure,
               request.notation == projection.compilation.notation,
@@ -1818,26 +1818,26 @@ public struct TextOpenTypeLayout: TextOpenTypeLayingOut {
 
 /// Explicit mixed STIX selection; delegates math geometry to the same bounded
 /// OpenType worker while consuming only live, owner-bound shaped text runs.
-public struct OpenTypeMixedTextLayout {
-    public let metrics: PreparedOpenTypeMetrics
+package struct OpenTypeMixedTextLayout {
+    package let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
-    public init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
+    package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
         guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
               metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
             throw ContractError.invalid("Mixed STIX layout owner mismatch")
         }
         self.metrics = metrics; self.gate = requestGate
     }
-    public func layout(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> LayoutResult {
+    package func layout(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> LayoutResult {
         try evaluate(prepared, projection: projection, captureClusters: false).layout
     }
     /// Creates an inspectable sidecar bound to this exact layout and source.
-    public func layoutWithSourceClusters(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> OpenTypeTextClusterArchive {
+    package func layoutWithSourceClusters(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> OpenTypeTextClusterArchive {
         let evaluated = try evaluate(prepared, projection: projection, captureClusters: true)
         return try OpenTypeTextClusterArchive(layout: evaluated.layout, clusters: evaluated.clusters)
     }
     /// Recompute under the live token; decoded sidecars are not authority.
-    public func verifySourceClusters(_ archive: OpenTypeTextClusterArchive, prepared: PreparedOpenTypeMixedText,
+    package func verifySourceClusters(_ archive: OpenTypeTextClusterArchive, prepared: PreparedOpenTypeMixedText,
                                      projection: TextOpenTypeStyledProjection) throws {
         let actual = try layoutWithSourceClusters(prepared, projection: projection)
         guard archive == actual else { throw ContractError.invalid("Cluster sidecar differs from live source and shaping") }
@@ -1869,17 +1869,17 @@ public struct OpenTypeMixedTextLayout {
 }
 
 /// Live shared-source mixed layout using the same bounded OpenType worker.
-public struct OpenTypeSharedTextLayout {
-    public let metrics: PreparedOpenTypeMetrics
+package struct OpenTypeSharedTextLayout {
+    package let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
-    public init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
+    package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
         guard (metrics.profile == .openTypeMacroSharedV1 || (metrics.profile == .openTypeMacroSharedV3 || (metrics.profile == .openTypeMacroSharedV4 || (metrics.profile == .openTypeMacroSharedV5 || (metrics.profile == .openTypeMacroSharedV6 || (metrics.profile == .openTypeMacroSharedV7 || (metrics.profile == .openTypeMacroSharedV8 || (metrics.profile == .openTypeMacroSharedV9 || (metrics.profile == .openTypeMacroSharedV10 || (metrics.profile == .openTypeMacroSharedV11 || (metrics.profile == .openTypeMacroSharedV12 || (metrics.profile == .openTypeMacroSharedV13 || (metrics.profile == .openTypeMacroSharedV14 || metrics.profile == .openTypeMacroSharedV15))))))))))))), requestGate.profile == metrics.profile,
               metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
             throw ContractError.invalid("Shared text layout owner mismatch")
         }
         self.metrics = metrics; self.gate = requestGate
     }
-    public func layout(_ prepared: PreparedOpenTypeSharedText, projection: SharedOpenTypeTextProjection) throws -> LayoutResult {
+    package func layout(_ prepared: PreparedOpenTypeSharedText, projection: SharedOpenTypeTextProjection) throws -> LayoutResult {
         try gate.validate(prepared.mathRequest, token: prepared.token)
         let request = prepared.request
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,

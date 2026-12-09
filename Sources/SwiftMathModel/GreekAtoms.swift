@@ -1,11 +1,11 @@
 import Foundation
 
 /// Explicit physical intent under W07.GREEK.v1. Core semantics use MathVariant.
-public enum KaTeXAtomFace: String, Codable, Hashable, Sendable {
+package enum KaTeXAtomFace: String, Codable, Hashable, Sendable {
     case mainRegular = "Main-Regular", mathItalic = "Math-Italic"
     case amsRegular = "AMS-Regular", mainItalic = "Main-Italic"
 
-    public func admits(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant) -> Bool {
+    package func admits(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant) -> Bool {
         guard role == .identifier, atomClass == .ordinary, text.unicodeScalars.count == 1 else { return false }
         let scalar = text.unicodeScalars.first!.value
         let capitals = "ΓΔΘΛΞΠΣΥΦΨΩ"
@@ -19,33 +19,33 @@ public enum KaTeXAtomFace: String, Codable, Hashable, Sendable {
     }
 }
 
-public enum GreekAtomContract {
-    public static let revision = "W07.GREEK.v1"
-    public static let schemaVersion = 2
+package enum GreekAtomContract {
+    package static let revision = "W07.GREEK.v1"
+    package static let schemaVersion = 2
 }
 
-public enum BuiltinAliasRecipe: String, Codable, Hashable, Sendable {
+package enum BuiltinAliasRecipe: String, Codable, Hashable, Sendable {
     case mathItalicCapital, uprightCapital, symbolAlias, dualOutputDotless
 }
 
 /// Closed, pinned definitions; this is not an author macro table or a parser.
 /// Codable validates every field against the immutable finite contract.
-public struct PinnedBuiltinDefinition: Codable, Hashable, Sendable {
-    public let macroName: String
-    public let path: String
-    public let blobSHA: String
-    public let line: Int
-    public let replacement: SourceDocument
-    public let recipe: BuiltinAliasRecipe
-    public let target: String
-    public let text: String
-    public let variant: MathVariant
-    public let compatibilityFace: KaTeXAtomFace
+package struct PinnedBuiltinDefinition: Codable, Hashable, Sendable {
+    package let macroName: String
+    package let path: String
+    package let blobSHA: String
+    package let line: Int
+    package let replacement: SourceDocument
+    package let recipe: BuiltinAliasRecipe
+    package let target: String
+    package let text: String
+    package let variant: MathVariant
+    package let compatibilityFace: KaTeXAtomFace
     /// Only the separately selected W16 dotless aliases have a logical branch.
     /// Historical definitions omit this field and retain their encoded identity.
-    public let coreText: String?
+    package let coreText: String?
 
-    public init(macroName: String) throws {
+    package init(macroName: String) throws {
         guard let value = Self.definitions[macroName] else { throw ContractError.invalid("Unknown pinned built-in alias") }
         self.macroName = macroName; path = "src/macros.ts"
         blobSHA = "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
@@ -66,17 +66,17 @@ public struct PinnedBuiltinDefinition: Codable, Hashable, Sendable {
         replacement = .init(key: .init(documentID: "katex:" + EngineContract.katexCommit + ":src/macros.ts:" + macroName, revision: 1),
                             text: expansion, profile: .katex019)
     }
-    public var definitionSpan: SourceSpan {
+    package var definitionSpan: SourceSpan {
         .init(source: replacement.key, start: 0, end: replacement.text.utf8.count)
     }
-    public func validate() throws {
+    package func validate() throws {
         let expected = try Self(macroName: macroName)
         guard self == expected, text.utf8.elementsEqual(expected.text.utf8) else { throw ContractError.invalid("Pinned built-in definition mismatch") }
     }
     private enum CodingKeys: String, CodingKey {
         case macroName, path, blobSHA, line, replacement, recipe, target, text, variant, compatibilityFace, coreText
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         macroName = try c.decode(String.self, forKey: .macroName); path = try c.decode(String.self, forKey: .path)
         blobSHA = try c.decode(String.self, forKey: .blobSHA); line = try c.decode(Int.self, forKey: .line)
@@ -87,8 +87,8 @@ public struct PinnedBuiltinDefinition: Codable, Hashable, Sendable {
         coreText = try c.decodeIfPresent(String.self, forKey: .coreText)
         try validate()
     }
-    public static var names: [String] { definitions.keys.filter { !featureDotlessNames.contains($0) }.sorted() }
-    public static let featureDotlessNames = ["\\imath", "\\jmath"]
+    package static var names: [String] { definitions.keys.filter { !featureDotlessNames.contains($0) }.sorted() }
+    package static let featureDotlessNames = ["\\imath", "\\jmath"]
     private static let definitions: [String: (target: String, text: String, recipe: BuiltinAliasRecipe, line: Int)] = [
         "\\varGamma": ("\\Gamma", "Γ", .mathItalicCapital, 357),
         "\\varDelta": ("\\Delta", "Δ", .mathItalicCapital, 358),

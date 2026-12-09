@@ -2,8 +2,8 @@ import Foundation
 
 public protocol MathUnit: Sendable {}
 public enum DrawingPointUnit: MathUnit {}
-public enum EmUnit: MathUnit {}
-public enum FontDesignUnit: MathUnit {}
+package enum EmUnit: MathUnit {}
+package enum FontDesignUnit: MathUnit {}
 
 /// Finite scalar; unit identity is a compile-time distinction, not a conversion rule.
 public struct Measure<Unit: MathUnit>: Codable, Hashable, Sendable {
@@ -23,8 +23,8 @@ public struct Measure<Unit: MathUnit>: Codable, Hashable, Sendable {
     }
 }
 public typealias DrawingPoints = Measure<DrawingPointUnit>
-public typealias EmLength = Measure<EmUnit>
-public typealias FontDesignUnits = Measure<FontDesignUnit>
+package typealias EmLength = Measure<EmUnit>
+package typealias FontDesignUnits = Measure<FontDesignUnit>
 
 public struct MathPoint: Codable, Hashable, Sendable {
     public let x: DrawingPoints
@@ -74,18 +74,18 @@ public struct FormulaMetrics: Codable, Hashable, Sendable {
     }
 }
 
-public struct AffineTransform: Codable, Hashable, Sendable {
-    public let a: Double
-    public let b: Double
-    public let c: Double
-    public let d: Double
-    public let translation: MathPoint
-    public init(a: Double, b: Double, c: Double, d: Double, translation: MathPoint) throws {
+package struct AffineTransform: Codable, Hashable, Sendable {
+    package let a: Double
+    package let b: Double
+    package let c: Double
+    package let d: Double
+    package let translation: MathPoint
+    package init(a: Double, b: Double, c: Double, d: Double, translation: MathPoint) throws {
         guard [a, b, c, d].allSatisfy(\.isFinite) else { throw ContractError.invalid("Nonfinite transform") }
         self.a = a; self.b = b; self.c = c; self.d = d; self.translation = translation
     }
     private enum CodingKeys: String, CodingKey { case a, b, c, d, translation }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let v = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(a: v.decode(Double.self, forKey: .a), b: v.decode(Double.self, forKey: .b),
                       c: v.decode(Double.self, forKey: .c), d: v.decode(Double.self, forKey: .d),

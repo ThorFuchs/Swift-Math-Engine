@@ -4,15 +4,15 @@ import SwiftMathModel
 
 /// Byte-derived, immutable raw font snapshot. Deliberately not Decodable and has no
 /// initializer accepting decoded records. This is O0 data, not native preparation.
-public struct OpenTypeFontData: Sendable {
-    public static let revision = "W17.C.opentype-font-data.v1"
-    public let decoderRevision = OpenTypeMathContract.decoderRevision
-    public let rawDecoderRevision = OpenTypeMathDecoder.revision
-    public let devicePolicy = OpenTypeMathContract.devicePolicy
-    public let resource: FontResource
-    public let mathSHA256: SwiftMathModel.SHA256Digest
-    public let rawMath: OpenTypeRawMathTable
-    public let outlineFormat: String
+package struct OpenTypeFontData: Sendable {
+    package static let revision = "W17.C.opentype-font-data.v1"
+    package let decoderRevision = OpenTypeMathContract.decoderRevision
+    package let rawDecoderRevision = OpenTypeMathDecoder.revision
+    package let devicePolicy = OpenTypeMathContract.devicePolicy
+    package let resource: FontResource
+    package let mathSHA256: SwiftMathModel.SHA256Digest
+    package let rawMath: OpenTypeRawMathTable
+    package let outlineFormat: String
     private let cmap: OpenTypeCmap
     private let hmtx: [UInt8]
     private let horizontalMetrics: Int
@@ -20,7 +20,7 @@ public struct OpenTypeFontData: Sendable {
     private let italics: [UInt16: OpenTypeRawMathValue]
     private let kerns: [UInt16: [String: OpenTypeRawMathKern]]
 
-    public init(bytes: [UInt8], resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
+    package init(bytes: [UInt8], resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
                 limits: OpenTypeDecodeLimits = .init()) throws {
         // Bound before hashing/copying. Native PS/name/configuration is checked again
         // by the Apple owner; the exact file hash is the raw-data identity here.
@@ -67,12 +67,12 @@ public struct OpenTypeFontData: Sendable {
     }
 
     /// Unicode semantics must come from the admitted B projection, never KaTeX PUA inference.
-    public func glyph(for scalar: UInt32) throws -> GlyphID {
+    package func glyph(for scalar: UInt32) throws -> GlyphID {
         try cmap.glyph(for: scalar)
     }
 
     /// Exact byte-derived MATH coverage, independent of native preparation.
-    public func isExtendedShape(_ glyph: GlyphID) throws -> Bool {
+    package func isExtendedShape(_ glyph: GlyphID) throws -> Bool {
         guard glyph.rawValue > 0, glyph.rawValue < resource.glyphCount else {
             throw OpenTypeDecodeFailure.missing("extended-shape glyph")
         }
@@ -85,7 +85,7 @@ public struct OpenTypeFontData: Sendable {
         return low < selected.count && selected[low] == Int(glyph.rawValue)
     }
 
-    public enum LengthField: String, Sendable {
+    package enum LengthField: String, Sendable {
         case axisHeight = "AxisHeight"
         case superscriptShiftUp = "SuperscriptShiftUp", superscriptShiftUpCramped = "SuperscriptShiftUpCramped"
         case superscriptBottomMin = "SuperscriptBottomMin", superscriptBaselineDropMax = "SuperscriptBaselineDropMax"
@@ -119,52 +119,52 @@ public struct OpenTypeFontData: Sendable {
     }
     /// These two wire scalars are unsigned design-unit lengths, not percentages
     /// or MathValueRecords. Keep them on an explicitly different typed route.
-    public enum ScalarLengthField: String, Sendable {
+    package enum ScalarLengthField: String, Sendable {
         case delimitedSubFormulaMinHeight = "DelimitedSubFormulaMinHeight"
         case displayOperatorMinHeight = "DisplayOperatorMinHeight"
     }
-    public enum PercentageField: String, Sendable {
+    package enum PercentageField: String, Sendable {
         case script = "ScriptPercentScaleDown", scriptScript = "ScriptScriptPercentScaleDown"
     }
     /// Finite typed execution API. Other decoded fields remain raw inspection data;
     /// a percentage cannot accidentally enter this design-unit length route.
-    public func length(_ field: LengthField) throws -> FontDesignUnits {
+    package func length(_ field: LengthField) throws -> FontDesignUnits {
         guard let record = rawMath.constants.values[field.rawValue] else { throw OpenTypeDecodeFailure.missing(field.rawValue) }
         return try FontDesignUnits(Double(record.value))
     }
-    public func scalarLength(_ field: ScalarLengthField) throws -> FontDesignUnits {
+    package func scalarLength(_ field: ScalarLengthField) throws -> FontDesignUnits {
         guard let value = rawMath.constants.scalar[field.rawValue] else { throw OpenTypeDecodeFailure.missing(field.rawValue) }
         guard (0...65_535).contains(value) else { throw OpenTypeDecodeFailure.invalid("Unsigned MATH scalar length") }
         return try FontDesignUnits(Double(value))
     }
     /// A zero degree raise is meaningful. Do not apply the old positive script-
     /// size policy or turn this percentage into an em/design-unit length.
-    public func radicalDegreeBottomRaisePercentage() throws -> MathPercentage {
+    package func radicalDegreeBottomRaisePercentage() throws -> MathPercentage {
         guard let value = rawMath.constants.scalar["RadicalDegreeBottomRaisePercent"], (0...100).contains(value) else {
             throw OpenTypeDecodeFailure.unsupported("Radical degree raise percentage outside 0...100")
         }
         return try MathPercentage(UInt16(value))
     }
-    public func percentage(_ field: PercentageField) throws -> MathPercentage {
+    package func percentage(_ field: PercentageField) throws -> MathPercentage {
         guard let value = rawMath.constants.scalar[field.rawValue], (1...100).contains(value) else {
             throw OpenTypeDecodeFailure.unsupported("O1 requires positive script percentage <=100")
         }
         return try MathPercentage(UInt16(value))
     }
 
-    public func advance(of glyph: GlyphID) throws -> FontDesignUnits {
+    package func advance(of glyph: GlyphID) throws -> FontDesignUnits {
         try requireGlyph(glyph)
         return try FontDesignUnits(Double(OpenTypeCheckedReader(bytes: hmtx).u16(min(Int(glyph.rawValue), horizontalMetrics - 1) * 4)))
     }
 
-    public func leftSideBearing(of glyph: GlyphID) throws -> FontDesignUnits {
+    package func leftSideBearing(of glyph: GlyphID) throws -> FontDesignUnits {
         try requireGlyph(glyph)
         let id = Int(glyph.rawValue)
         let offset = id < horizontalMetrics ? id * 4 + 2 : horizontalMetrics * 4 + (id - horizontalMetrics) * 2
         return try FontDesignUnits(Double(OpenTypeCheckedReader(bytes: hmtx).i16(offset)))
     }
 
-    public func italicCorrection(of glyph: GlyphID) throws -> FontDesignUnits? {
+    package func italicCorrection(of glyph: GlyphID) throws -> FontDesignUnits? {
         try requireGlyph(glyph)
         return try italics[glyph.rawValue].map { try FontDesignUnits(Double($0.value)) }
     }
@@ -172,7 +172,7 @@ public struct OpenTypeFontData: Sendable {
     /// Present zero and absent attachment remain distinct. This exposes only an
     /// already decoded MATH value; it neither activates a scalar nor substitutes
     /// a centered/italic attachment when the font has no record.
-    public func topAccentAttachment(of glyph: GlyphID) throws -> FontDesignUnits? {
+    package func topAccentAttachment(of glyph: GlyphID) throws -> FontDesignUnits? {
         try requireGlyph(glyph)
         let records = rawMath.glyphInfo?.topAccent?.records ?? []
         var low = 0, high = records.count
@@ -185,13 +185,13 @@ public struct OpenTypeFontData: Sendable {
     }
 
     /// Raw optional OS/2.sxHeight in this verified font's design units.
-    public func typographicXHeight() -> FontDesignUnits? { typographicXHeightValue }
+    package func typographicXHeight() -> FontDesignUnits? { typographicXHeightValue }
 
-    public enum Corner: String, Sendable { case topRight = "TopRight", topLeft = "TopLeft", bottomRight = "BottomRight", bottomLeft = "BottomLeft" }
+    package enum Corner: String, Sendable { case topRight = "TopRight", topLeft = "TopLeft", bottomRight = "BottomRight", bottomLeft = "BottomLeft" }
 
     /// Optional absence is retained; present zero is different from absent. At a
     /// correction-height boundary use the next interval, including the last one.
-    public func kern(of glyph: GlyphID, corner: Corner, at height: FontDesignUnits) throws -> FontDesignUnits? {
+    package func kern(of glyph: GlyphID, corner: Corner, at height: FontDesignUnits) throws -> FontDesignUnits? {
         try requireGlyph(glyph)
         guard let table = kerns[glyph.rawValue]?[corner.rawValue] else { return nil }
         return try Self.kern(table, at: height)
@@ -209,7 +209,7 @@ public struct OpenTypeFontData: Sendable {
         return try FontDesignUnits(Double(table.kernValues[low].value))
     }
 
-    public func points(_ length: FontDesignUnits, at size: DrawingPoints) throws -> DrawingPoints {
+    package func points(_ length: FontDesignUnits, at size: DrawingPoints) throws -> DrawingPoints {
         try Self.scale(length, at: size, unitsPerEm: resource.unitsPerEm)
     }
 

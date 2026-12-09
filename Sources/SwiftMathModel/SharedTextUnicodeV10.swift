@@ -1,6 +1,6 @@
 /// Explicit additive above-accent text recipes for the shared v10 candidate.
 /// Logical text remains the original source scalar; the physical recipe is pinned.
-public enum SharedTextUnicodeV10 {
+package enum SharedTextUnicodeV10 {
     private static let additions: [UInt32: (base: UInt32, accent: UInt32)] = [
         0x00cc: (0x49, 0x02cb), // Ì
         0x00cd: (0x49, 0x02ca), // Í
@@ -39,9 +39,9 @@ public enum SharedTextUnicodeV10 {
         0x0179: (0x5a, 0x02ca), // Ź
         0x017a: (0x7a, 0x02ca), // ź
     ]
-    public static let scalars = SharedTextUnicodeV9.scalars.union(additions.keys)
-    public static let accentScalars = SharedTextUnicodeV9.accentScalars
-    public static func kaTeXRecipe(for scalar: UInt32) -> (base: UInt32, accent: UInt32)? {
+    package static let scalars = SharedTextUnicodeV9.scalars.union(additions.keys)
+    package static let accentScalars = SharedTextUnicodeV9.accentScalars
+    package static func kaTeXRecipe(for scalar: UInt32) -> (base: UInt32, accent: UInt32)? {
         additions[scalar] ?? SharedTextUnicodeV9.kaTeXRecipe(for: scalar)
     }
 }

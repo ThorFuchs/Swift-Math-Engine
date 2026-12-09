@@ -1,7 +1,7 @@
 import Foundation
 
 /// W16 finite semantic intent. Geometry and physical glyph/path recipes remain C-owned.
-public enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
+package enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
     case acute, grave, ddot, tilde, bar, breve, check, hat, vec, dot, mathring
     case widecheck, widehat, widetilde, overline, underline, overbrace, underbrace
     case overrightarrow, overleftarrow, Overrightarrow, overleftrightarrow
@@ -9,15 +9,15 @@ public enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
     case underleftarrow, underrightarrow, underleftrightarrow, undergroup, underlinesegment, utilde
     case overbracket, underbracket
 
-    public var command: String { "\\" + rawValue }
-    public var placement: DecorationPlacement {
+    package var command: String { "\\" + rawValue }
+    package var placement: DecorationPlacement {
         switch self {
         case .underline, .underbrace, .underleftarrow, .underrightarrow, .underleftrightarrow,
              .undergroup, .underlinesegment, .utilde, .underbracket: .below
         default: .above
         }
     }
-    public var recipe: DecorationRecipe {
+    package var recipe: DecorationRecipe {
         switch self {
         case .overline, .underline: .rule
         case .overbrace, .underbrace, .overbracket, .underbracket: .brace
@@ -25,7 +25,7 @@ public enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
         default: .stretchAccent
         }
     }
-    public var isPrimary: Bool {
+    package var isPrimary: Bool {
         switch self {
         case .acute, .grave, .ddot, .tilde, .bar, .breve, .check, .hat, .vec, .dot, .mathring,
              .widecheck, .widehat, .widetilde, .overline, .underline, .overbrace, .underbrace: true
@@ -33,91 +33,91 @@ public enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
         }
     }
 }
-public enum DecorationPlacement: String, Codable, Hashable, Sendable { case above, below }
-public enum DecorationRecipe: String, Codable, Hashable, Sendable { case fixedAccent, stretchAccent, rule, brace }
-public enum DecorationNucleus: String, Codable, Hashable, Sendable { case character, composite }
-public struct DecorationIntent: Codable, Hashable, Sendable {
-    public let kind: DecorationKind
-    public let nucleus: DecorationNucleus
+package enum DecorationPlacement: String, Codable, Hashable, Sendable { case above, below }
+package enum DecorationRecipe: String, Codable, Hashable, Sendable { case fixedAccent, stretchAccent, rule, brace }
+package enum DecorationNucleus: String, Codable, Hashable, Sendable { case character, composite }
+package struct DecorationIntent: Codable, Hashable, Sendable {
+    package let kind: DecorationKind
+    package let nucleus: DecorationNucleus
     /// Pinned normalized source ordgroup cardinality, before lossy lowering; not measured width.
-    public let wideSourceItems: Int?
-    public init(kind: DecorationKind, nucleus: DecorationNucleus, wideSourceItems: Int? = nil) {
+    package let wideSourceItems: Int?
+    package init(kind: DecorationKind, nucleus: DecorationNucleus, wideSourceItems: Int? = nil) {
         self.kind = kind; self.nucleus = nucleus; self.wideSourceItems = wideSourceItems
     }
-    public var wideVariant: Int? {
+    package var wideVariant: Int? {
         guard let count = wideSourceItems else { return nil }
         return count <= 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4
     }
     /// Brace labels remain real children of the enclosing scripts node, never shared here.
-    public var permitsBraceLabel: Bool { kind.recipe == .brace }
+    package var permitsBraceLabel: Bool { kind.recipe == .brace }
 }
 
-public enum FeatureFractionCommand: String, Codable, Hashable, Sendable, CaseIterable {
+package enum FeatureFractionCommand: String, Codable, Hashable, Sendable, CaseIterable {
     case dfrac, tfrac, binom, dbinom, tbinom, cfrac, genfrac, over, choose, atop, brace, brack, above
-    public var command: String { "\\" + rawValue }
-    public var isPrimary: Bool { [.dfrac, .tfrac, .binom, .dbinom, .tbinom].contains(self) }
+    package var command: String { "\\" + rawValue }
+    package var isPrimary: Bool { [.dfrac, .tfrac, .binom, .dbinom, .tbinom].contains(self) }
 }
-public enum FeatureFractionStyle: String, Codable, Hashable, Sendable {
+package enum FeatureFractionStyle: String, Codable, Hashable, Sendable {
     case inherited, display, text, script, scriptScript
-    public var legacyStyle: FractionStyle {
+    package var legacyStyle: FractionStyle {
         switch self { case .display: .display; case .text: .text; default: .inherited }
     }
 }
-public enum FractionThickness: Codable, Hashable, Sendable {
+package enum FractionThickness: Codable, Hashable, Sendable {
     case defaultRule
     case none
     /// Original unit, signed-zero spelling and source span are retained in thicknessOrigin/source archive.
     case explicit(FeatureLength)
-    public var hasBar: Bool {
+    package var hasBar: Bool {
         switch self { case .none: false; case .defaultRule: true; case .explicit(let length): length.value > 0 }
     }
 }
 /// Separate W16 dimension vocabulary; the frozen table-authoring units are not broadened.
-public enum FeatureLengthUnit: String, Codable, Hashable, Sendable, CaseIterable {
+package enum FeatureLengthUnit: String, Codable, Hashable, Sendable, CaseIterable {
     case pt, mm, cm, `in`, bp, pc, dd, cc, nd, nc, sp, px, em, ex, mu
 }
-public struct FeatureLength: Codable, Hashable, Sendable {
-    public let value: Double
-    public let unit: FeatureLengthUnit
-    public init(value: Double, unit: FeatureLengthUnit) { self.value = value; self.unit = unit }
+package struct FeatureLength: Codable, Hashable, Sendable {
+    package let value: Double
+    package let unit: FeatureLengthUnit
+    package init(value: Double, unit: FeatureLengthUnit) { self.value = value; self.unit = unit }
 }
-public struct GeneralizedFractionIntent: Codable, Hashable, Sendable {
-    public let command: FeatureFractionCommand
-    public let style: FeatureFractionStyle
-    public let thickness: FractionThickness
-    public let thicknessOrigin: NotationOrigin?
+package struct GeneralizedFractionIntent: Codable, Hashable, Sendable {
+    package let command: FeatureFractionCommand
+    package let style: FeatureFractionStyle
+    package let thickness: FractionThickness
+    package let thicknessOrigin: NotationOrigin?
     /// IDs from the existing finite delimiter definitions; nil is an absent delimiter.
-    public let leftDelimiterID: String?
-    public let rightDelimiterID: String?
+    package let leftDelimiterID: String?
+    package let rightDelimiterID: String?
     /// W18 original ignored/scanned arguments; absent in all historical wire records.
-    public let provenance: FractionSourceProvenance?
-    public init(command: FeatureFractionCommand, style: FeatureFractionStyle, thickness: FractionThickness,
+    package let provenance: FractionSourceProvenance?
+    package init(command: FeatureFractionCommand, style: FeatureFractionStyle, thickness: FractionThickness,
                 thicknessOrigin: NotationOrigin? = nil, leftDelimiterID: String? = nil, rightDelimiterID: String? = nil,
                 provenance: FractionSourceProvenance? = nil) {
         self.command = command; self.style = style; self.thickness = thickness; self.thicknessOrigin = thicknessOrigin
         self.leftDelimiterID = leftDelimiterID; self.rightDelimiterID = rightDelimiterID; self.provenance = provenance
     }
-    public var isContinued: Bool { command == .cfrac }
+    package var isContinued: Bool { command == .cfrac }
 }
-public enum FeatureTier: String, Codable, Hashable, Sendable { case primary, stretch }
-public struct FeatureSelection: Codable, Hashable, Sendable {
-    public let registry: RegistryIdentity
-    public let tier: FeatureTier
-    public init(registry: RegistryIdentity, tier: FeatureTier) { self.registry = registry; self.tier = tier }
-    public func admits(_ kind: DecorationKind) -> Bool { tier == .stretch || kind.isPrimary }
-    public func admits(_ command: FeatureFractionCommand) -> Bool { tier == .stretch || command.isPrimary }
+package enum FeatureTier: String, Codable, Hashable, Sendable { case primary, stretch }
+package struct FeatureSelection: Codable, Hashable, Sendable {
+    package let registry: RegistryIdentity
+    package let tier: FeatureTier
+    package init(registry: RegistryIdentity, tier: FeatureTier) { self.registry = registry; self.tier = tier }
+    package func admits(_ kind: DecorationKind) -> Bool { tier == .stretch || kind.isPrimary }
+    package func admits(_ command: FeatureFractionCommand) -> Bool { tier == .stretch || command.isPrimary }
 }
 
-public enum FeatureContract {
-    public static let revision = "W16.FEATURES.v1"
-    public static let schemaVersion = 8
-    public static let maximumStretchParts = 4_096
-    public static let maximumPathElements = 65_536
-    public static func decorationRecipeID(_ kind: DecorationKind) -> String { "W16.decoration." + kind.rawValue + ".v1" }
-    public static func fractionRecipeID(_ command: FeatureFractionCommand) -> String { "W16.fraction." + command.rawValue + ".v1" }
+package enum FeatureContract {
+    package static let revision = "W16.FEATURES.v1"
+    package static let schemaVersion = 8
+    package static let maximumStretchParts = 4_096
+    package static let maximumPathElements = 65_536
+    package static func decorationRecipeID(_ kind: DecorationKind) -> String { "W16.decoration." + kind.rawValue + ".v1" }
+    package static func fractionRecipeID(_ command: FeatureFractionCommand) -> String { "W16.fraction." + command.rawValue + ".v1" }
 
     /// Mirrors the pinned character-box distinction through plain row/group/font boundaries only.
-    public static func nucleus(of root: NodeID, nodes: [NodeID: NotationNode]) -> DecorationNucleus {
+    package static func nucleus(of root: NodeID, nodes: [NodeID: NotationNode]) -> DecorationNucleus {
         var id = root
         for _ in 0..<nodes.count {
             guard let node = nodes[id], node.decorationIntent == nil, node.generalizedFractionIntent == nil,

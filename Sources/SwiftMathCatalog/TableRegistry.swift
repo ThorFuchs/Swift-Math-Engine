@@ -1,12 +1,12 @@
 import Foundation
 import SwiftMathModel
 
-public struct TableRegistry: Codable, Hashable, Sendable {
-    public let contractRevision: String
-    public let environments: [TableEnvironment]
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
-    public func validate() throws {
+package struct TableRegistry: Codable, Hashable, Sendable {
+    package let contractRevision: String
+    package let environments: [TableEnvironment]
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
+    package func validate() throws {
         guard contractRevision == TableContract.revision, !environments.isEmpty,
               Set(environments).count == environments.count,
               evidencePath == "src/environments/array.ts",
@@ -17,7 +17,7 @@ public struct TableRegistry: Codable, Hashable, Sendable {
 }
 
 extension RegistrySnapshot {
-    public func tableSelection() throws -> TableSelection {
+    package func tableSelection() throws -> TableSelection {
         guard ((manifest.schemaVersion == TableContract.schemaVersion && manifest.atomContractRevision == TableContract.revision)
                 || (manifest.schemaVersion == AuthoringContract.schemaVersion && manifest.atomContractRevision == AuthoringContract.revision && manifest.authoring != nil)
                 || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.authoring != nil)),
@@ -27,7 +27,7 @@ extension RegistrySnapshot {
         try table.validate()
         return try .init(registry: identity, environments: table.environments)
     }
-    public func tableEnvironment(named name: String) -> TableEnvironment? {
+    package func tableEnvironment(named name: String) -> TableEnvironment? {
         guard let e = TableEnvironment(rawValue: name), manifest.table?.environments.contains(e) == true else { return nil }
         return e
     }

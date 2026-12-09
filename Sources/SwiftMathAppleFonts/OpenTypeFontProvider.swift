@@ -6,14 +6,14 @@ import SwiftMathNativeContracts
 
 /// Exact single-font production owner. Fresh/default one request; a larger bounded
 /// batch is explicit. No CTFont, notation, display-list or result cache.
-public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing {
-    public static let revision = "W17.C.opentype-provider.v1"
-    public let metrics: PreparedOpenTypeMetrics
-    public let requestGate: OpenTypeRequestGate
-    public var closure: FontClosure { metrics.closure }
-    public var creatingPhysicalThread: UInt64 { face.creatingPhysicalThread }
-    public var profile: LayoutProfile { metrics.profile }
-    public var providerRevision: String {
+package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing {
+    package static let revision = "W17.C.opentype-provider.v1"
+    package let metrics: PreparedOpenTypeMetrics
+    package let requestGate: OpenTypeRequestGate
+    package var closure: FontClosure { metrics.closure }
+    package var creatingPhysicalThread: UInt64 { face.creatingPhysicalThread }
+    package var profile: LayoutProfile { metrics.profile }
+    package var providerRevision: String {
         switch profile {
         case .openTypeO1: Self.revision
         case .openTypeO3: "W19.C.opentype-provider.v3"
@@ -37,7 +37,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
     private let face: OpenTypeNativeFace
     private var performing = false
 
-    public init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1,
+    package init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1,
                 limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         let selected: OpenTypeMathResourceIdentity
@@ -112,7 +112,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
         }
     }
 
-    public static func withOwner<Value: Sendable>(data: Data, identity: OpenTypeMathResourceIdentity,
+    package static func withOwner<Value: Sendable>(data: Data, identity: OpenTypeMathResourceIdentity,
         profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1, limits: OpenTypeDecodeLimits = .init(),
         physicalRoleData: Data? = nil, decorationRoleData: Data? = nil, body: (OpenTypeFontProvider) throws -> Value) throws -> Value {
         let owner = try Self(data:data,identity:identity,profile:profile,maximumRequests:maximumRequests,limits:limits,
@@ -121,7 +121,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
         catch { try owner.close(); throw error }
     }
 
-    public func perform<Value: Sendable>(token: RequestToken, request: LayoutRequest,
+    package func perform<Value: Sendable>(token: RequestToken, request: LayoutRequest,
         body: (OpenTypeFontProvider) throws -> Value) throws -> Value {
         // Check before changing the current request, including a caught reentry.
         try face.checkThread()
@@ -139,7 +139,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
     }
 
     /// Explicit live macro operation; the selected profile, owner, token and thread remain checked.
-    public func performMacro<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
+    package func performMacro<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
         guard profile == compilation.request.selection.openTypeProfile else { throw ContractError.invalid("Macro operation requires its explicit OpenType profile") }
@@ -150,7 +150,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
 
     /// A separately authenticated text operation uses the same thread, token,
     /// resource and close discipline without opening the old source gate.
-    public func performText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func performText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
         try face.checkThread()
@@ -170,7 +170,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
     }
 
     /// Explicit V3 source route; the historical text gate is unchanged.
-    public func performAccentText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func performAccentText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
         try face.checkThread()
@@ -190,7 +190,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
     }
 
     /// Explicit V4 Unicode source operation.
-    public func performExpandedText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func performExpandedText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
         try face.checkThread()
@@ -212,9 +212,9 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
     /// Observe the separately selected finite plain-text repertoire from this
     /// exact STIX owner. No system fallback, replacement glyph or shaping is
     /// inferred from scalar membership.
-    public func prepareText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: false) }
+    package func prepareText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: false) }
 
-    public func prepareUnicodeText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: true) }
+    package func prepareUnicodeText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: true) }
 
     private func prepareText(unicodeSelection: Bool) throws -> PreparedOpenTypeText {
         try face.checkThread()
@@ -238,7 +238,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
         return try .init(metrics: metrics, glyphs: glyphs, missing: missing, unicodeSelection: unicodeSelection)
     }
 
-    public func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
+    package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
         let active = try requestGate.activeRequest()
         do {
             guard request.profile == active.profile, request.resources == active.resources else {
@@ -250,7 +250,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
         }
     }
 
-    public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
                                  body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         let request = try requestGate.activeRequest()
         do {
@@ -263,7 +263,7 @@ public final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing
         }
     }
 
-    public func close() throws {
+    package func close() throws {
         try face.checkThread()
         guard !performing else { throw ContractError.invalid("Cannot close active OpenType perform") }
         try requestGate.close(); try face.close()

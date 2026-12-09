@@ -2,53 +2,53 @@ import Foundation
 
 /// Finite W10 semantics. These declarations describe intent; admission still needs
 /// an explicit registry, physical selection, backend and execution card.
-public enum OperatorSemanticKind: String, Codable, Hashable, Sendable {
+package enum OperatorSemanticKind: String, Codable, Hashable, Sendable {
     case symbol, builtInName, operatorNameBody, mathopBody
 }
-public struct OperatorDefinition: Codable, Hashable, Sendable {
-    public let id: String
-    public let input: String
-    public let canonicalID: String
-    public let kind: OperatorSemanticKind
-    public let logicalText: String
-    public let defaultLimits: Bool
-    public let alwaysHandleSupSub: Bool
-    public let growsInDisplay: Bool
-    public let allowedInPrimitiveArgument: Bool
-    public let expansion: String?
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
+package struct OperatorDefinition: Codable, Hashable, Sendable {
+    package let id: String
+    package let input: String
+    package let canonicalID: String
+    package let kind: OperatorSemanticKind
+    package let logicalText: String
+    package let defaultLimits: Bool
+    package let alwaysHandleSupSub: Bool
+    package let growsInDisplay: Bool
+    package let allowedInPrimitiveArgument: Bool
+    package let expansion: String?
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
 }
-public enum OperatorLimitControlKind: String, Codable, Hashable, Sendable { case limits, nolimits }
-public struct OperatorLimitControl: Codable, Hashable, Sendable {
-    public let kind: OperatorLimitControlKind
-    public let span: SourceSpan
+package enum OperatorLimitControlKind: String, Codable, Hashable, Sendable { case limits, nolimits }
+package struct OperatorLimitControl: Codable, Hashable, Sendable {
+    package let kind: OperatorLimitControlKind
+    package let span: SourceSpan
     /// Only an authenticated finite compound may supply a non-authored control.
-    public let definitionID: String?
-    public init(kind: OperatorLimitControlKind, span: SourceSpan, definitionID: String? = nil) {
+    package let definitionID: String?
+    package init(kind: OperatorLimitControlKind, span: SourceSpan, definitionID: String? = nil) {
         self.kind = kind; self.span = span; self.definitionID = definitionID
     }
 }
-public struct OperatorIntent: Codable, Hashable, Sendable {
-    public let definitionID: String
-    public let controls: [OperatorLimitControl]
-    public init(definitionID: String, controls: [OperatorLimitControl] = []) {
+package struct OperatorIntent: Codable, Hashable, Sendable {
+    package let definitionID: String
+    package let controls: [OperatorLimitControl]
+    package init(definitionID: String, controls: [OperatorLimitControl] = []) {
         self.definitionID = definitionID; self.controls = controls
     }
-    public var definition: OperatorDefinition? { OperatorDelimiterContract.operatorDefinition(id: definitionID) }
-    public var limits: Bool {
+    package var definition: OperatorDefinition? { OperatorDelimiterContract.operatorDefinition(id: definitionID) }
+    package var limits: Bool {
         guard let definition else { return false }
         // Plain operatorname consumes controls without changing their force.
         if definition.kind == .operatorNameBody && !definition.alwaysHandleSupSub { return definition.defaultLimits }
         return controls.last.map { $0.kind == .limits } ?? definition.defaultLimits
     }
-    public var alwaysHandleSupSub: Bool {
+    package var alwaysHandleSupSub: Bool {
         guard let definition else { return false }
         return definition.alwaysHandleSupSub || (definition.kind != .operatorNameBody && !controls.isEmpty)
     }
     /// Separate pinned op/operatorname delegation rules, including the inline
     /// explicit-both-scripts Core policy. Never derive this from a reference XML tag.
-    public func usesLimits(in style: MathStyle) -> Bool {
+    package func usesLimits(in style: MathStyle) -> Bool {
         guard let definition else { return false }
         if definition.kind == .operatorNameBody {
             return alwaysHandleSupSub && (style == .display || limits)
@@ -57,92 +57,92 @@ public struct OperatorIntent: Codable, Hashable, Sendable {
     }
 }
 
-public enum DelimiterSide: String, Codable, Hashable, Sendable { case fixed, left, middle, right }
-public enum DelimiterNullPolicy: String, Codable, Hashable, Sendable { case zero, texNullSpace }
-public struct DelimiterDefinition: Codable, Hashable, Sendable {
-    public let id: String
-    public let input: String
-    public let logicalText: String
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
+package enum DelimiterSide: String, Codable, Hashable, Sendable { case fixed, left, middle, right }
+package enum DelimiterNullPolicy: String, Codable, Hashable, Sendable { case zero, texNullSpace }
+package struct DelimiterDefinition: Codable, Hashable, Sendable {
+    package let id: String
+    package let input: String
+    package let logicalText: String
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
 }
-public struct FixedDelimiterCommand: Codable, Hashable, Sendable {
-    public let spelling: String
-    public let size: Int
-    public let atomClass: AtomClass
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
+package struct FixedDelimiterCommand: Codable, Hashable, Sendable {
+    package let spelling: String
+    package let size: Int
+    package let atomClass: AtomClass
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
 }
-public enum DelimiterSizeIntent: Codable, Hashable, Sendable {
+package enum DelimiterSizeIntent: Codable, Hashable, Sendable {
     case fixed(command: String, size: Int)
     /// A grouped middle is still owned, but the pinned HTML builder does not
     /// expose its marker to the outer fence's sizing pass.
     case automatic(fence: NodeID, participatesInSizing: Bool)
 }
-public struct DelimiterIntent: Codable, Hashable, Sendable {
-    public let definitionID: String
-    public let side: DelimiterSide
-    public let atomClass: AtomClass
-    public let size: DelimiterSizeIntent
-    public init(definitionID: String, side: DelimiterSide, atomClass: AtomClass, size: DelimiterSizeIntent) {
+package struct DelimiterIntent: Codable, Hashable, Sendable {
+    package let definitionID: String
+    package let side: DelimiterSide
+    package let atomClass: AtomClass
+    package let size: DelimiterSizeIntent
+    package init(definitionID: String, side: DelimiterSide, atomClass: AtomClass, size: DelimiterSizeIntent) {
         self.definitionID = definitionID; self.side = side; self.atomClass = atomClass; self.size = size
     }
-    public var definition: DelimiterDefinition? { OperatorDelimiterContract.delimiterDefinition(id: definitionID) }
-    public var nullPolicy: DelimiterNullPolicy { side == .fixed ? .zero : .texNullSpace }
+    package var definition: DelimiterDefinition? { OperatorDelimiterContract.delimiterDefinition(id: definitionID) }
+    package var nullPolicy: DelimiterNullPolicy { side == .fixed ? .zero : .texNullSpace }
 }
 /// A fence is a row with exactly [left, body, right] children. Middle nodes stay
 /// inside that real body tree and authenticate their nearest enclosing fence.
-public struct FenceIntent: Codable, Hashable, Sendable {
-    public let left: NodeID
-    public let body: NodeID
-    public let right: NodeID
-    public init(left: NodeID, body: NodeID, right: NodeID) { self.left = left; self.body = body; self.right = right }
+package struct FenceIntent: Codable, Hashable, Sendable {
+    package let left: NodeID
+    package let body: NodeID
+    package let right: NodeID
+    package init(left: NodeID, body: NodeID, right: NodeID) { self.left = left; self.body = body; self.right = right }
 }
-public struct OperatorNameAtomIntent: Codable, Hashable, Sendable {
-    public let sourceText: String
-    public let normalizedText: String
-    public let owner: NodeID
-    public let glyphRecipeID: String
-    public init(sourceText: String, normalizedText: String, owner: NodeID, glyphRecipeID: String) {
+package struct OperatorNameAtomIntent: Codable, Hashable, Sendable {
+    package let sourceText: String
+    package let normalizedText: String
+    package let owner: NodeID
+    package let glyphRecipeID: String
+    package init(sourceText: String, normalizedText: String, owner: NodeID, glyphRecipeID: String) {
         self.sourceText = sourceText; self.normalizedText = normalizedText; self.owner = owner; self.glyphRecipeID = glyphRecipeID
     }
 }
-public enum MathGlueIntent: String, Codable, Hashable, Sendable {
+package enum MathGlueIntent: String, Codable, Hashable, Sendable {
     case thin, medium, thick, negativeThin, space
-    public var mu: Double {
+    package var mu: Double {
         switch self { case .thin: 3; case .medium: 4; case .thick: 5; case .negativeThin: -3; case .space: 6 }
     }
 }
-public enum OperatorGlyphMetricPolicy: String, Codable, Hashable, Sendable {
+package enum OperatorGlyphMetricPolicy: String, Codable, Hashable, Sendable {
     case strict, multipleIntegralPhysicalAdvance, operatorNameSubstitution
 }
-public struct OperatorNameGlyphKey: Codable, Hashable, Sendable {
-    public let sourceText: String
-    public let normalizedText: String
-    public let face: KaTeXFontFace
-    public init(sourceText: String, normalizedText: String, face: KaTeXFontFace) {
+package struct OperatorNameGlyphKey: Codable, Hashable, Sendable {
+    package let sourceText: String
+    package let normalizedText: String
+    package let face: KaTeXFontFace
+    package init(sourceText: String, normalizedText: String, face: KaTeXFontFace) {
         self.sourceText = sourceText; self.normalizedText = normalizedText; self.face = face
     }
 }
-public struct OperatorGlyphRecipe: Codable, Hashable, Sendable {
-    public let id: String
-    public let physicalFace: KaTeXFontFace
-    public let physicalScalar: UInt32
-    public let metricFace: KaTeXFontFace
-    public let metricScalar: UInt32
-    public let metricPolicy: OperatorGlyphMetricPolicy
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
-    public let nameKey: OperatorNameGlyphKey?
+package struct OperatorGlyphRecipe: Codable, Hashable, Sendable {
+    package let id: String
+    package let physicalFace: KaTeXFontFace
+    package let physicalScalar: UInt32
+    package let metricFace: KaTeXFontFace
+    package let metricScalar: UInt32
+    package let metricPolicy: OperatorGlyphMetricPolicy
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
+    package let nameKey: OperatorNameGlyphKey?
 }
-public struct OperatorDelimiterSelection: Codable, Hashable, Sendable {
-    public let registry: RegistryIdentity
-    public let fontStyle: FontStyleSelection
-    public let operatorIDs: [String]
-    public let delimiterIDs: [String]
-    public let fixedCommands: [String]
-    public let glyphRecipeIDs: [String]
-    public init(registry: RegistryIdentity, fontStyle: FontStyleSelection, operatorIDs: [String],
+package struct OperatorDelimiterSelection: Codable, Hashable, Sendable {
+    package let registry: RegistryIdentity
+    package let fontStyle: FontStyleSelection
+    package let operatorIDs: [String]
+    package let delimiterIDs: [String]
+    package let fixedCommands: [String]
+    package let glyphRecipeIDs: [String]
+    package init(registry: RegistryIdentity, fontStyle: FontStyleSelection, operatorIDs: [String],
                 delimiterIDs: [String], fixedCommands: [String], glyphRecipeIDs: [String]) throws {
         guard fontStyle.registry == registry else { throw ContractError.invalid("Mixed operator/font selection authority") }
         for ids in [operatorIDs, delimiterIDs, fixedCommands, glyphRecipeIDs] {
@@ -159,9 +159,9 @@ public struct OperatorDelimiterSelection: Codable, Hashable, Sendable {
         self.registry = registry; self.fontStyle = fontStyle; self.operatorIDs = operatorIDs
         self.delimiterIDs = delimiterIDs; self.fixedCommands = fixedCommands; self.glyphRecipeIDs = glyphRecipeIDs
     }
-    public var glyphRecipes: [OperatorGlyphRecipe] { glyphRecipeIDs.compactMap { OperatorDelimiterContract.glyphRecipe(id: $0) } }
+    package var glyphRecipes: [OperatorGlyphRecipe] { glyphRecipeIDs.compactMap { OperatorDelimiterContract.glyphRecipe(id: $0) } }
     private enum CodingKeys: CodingKey { case registry, fontStyle, operatorIDs, delimiterIDs, fixedCommands, glyphRecipeIDs }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(registry: c.decode(RegistryIdentity.self, forKey: .registry),
             fontStyle: c.decode(FontStyleSelection.self, forKey: .fontStyle), operatorIDs: c.decode([String].self, forKey: .operatorIDs),
@@ -170,9 +170,9 @@ public struct OperatorDelimiterSelection: Codable, Hashable, Sendable {
     }
 }
 
-public enum OperatorDelimiterContract {
-    public static let revision = "W10.OPDELIM.v1"
-    public static let schemaVersion = 5
+package enum OperatorDelimiterContract {
+    package static let revision = "W10.OPDELIM.v1"
+    package static let schemaVersion = 5
     private struct Definitions: Decodable {
         let operators: [OperatorDefinition]
         let delimiters: [DelimiterDefinition]
@@ -207,15 +207,15 @@ public enum OperatorDelimiterContract {
         }
         return v
     }()
-    public static var operators: [OperatorDefinition] { definitions?.operators ?? [] }
-    public static var delimiters: [DelimiterDefinition] { definitions?.delimiters ?? [] }
-    public static var fixedCommands: [FixedDelimiterCommand] { definitions?.fixedCommands ?? [] }
-    public static var glyphRecipes: [OperatorGlyphRecipe] { definitions?.glyphRecipes ?? [] }
-    public static func operatorDefinition(id: String) -> OperatorDefinition? { operators.first { $0.id.utf8.elementsEqual(id.utf8) } }
-    public static func delimiterDefinition(id: String) -> DelimiterDefinition? { delimiters.first { $0.id.utf8.elementsEqual(id.utf8) } }
-    public static func fixedCommand(_ input: String) -> FixedDelimiterCommand? { fixedCommands.first { $0.spelling == input } }
-    public static func glyphRecipe(id: String) -> OperatorGlyphRecipe? { glyphRecipes.first { $0.id == id } }
-    public static func nameGlyph(key: OperatorNameGlyphKey) -> OperatorGlyphRecipe? {
+    package static var operators: [OperatorDefinition] { definitions?.operators ?? [] }
+    package static var delimiters: [DelimiterDefinition] { definitions?.delimiters ?? [] }
+    package static var fixedCommands: [FixedDelimiterCommand] { definitions?.fixedCommands ?? [] }
+    package static var glyphRecipes: [OperatorGlyphRecipe] { definitions?.glyphRecipes ?? [] }
+    package static func operatorDefinition(id: String) -> OperatorDefinition? { operators.first { $0.id.utf8.elementsEqual(id.utf8) } }
+    package static func delimiterDefinition(id: String) -> DelimiterDefinition? { delimiters.first { $0.id.utf8.elementsEqual(id.utf8) } }
+    package static func fixedCommand(_ input: String) -> FixedDelimiterCommand? { fixedCommands.first { $0.spelling == input } }
+    package static func glyphRecipe(id: String) -> OperatorGlyphRecipe? { glyphRecipes.first { $0.id == id } }
+    package static func nameGlyph(key: OperatorNameGlyphKey) -> OperatorGlyphRecipe? {
         let values = glyphRecipes.filter { $0.nameKey == key }
         return values.count == 1 ? values.first : nil
     }

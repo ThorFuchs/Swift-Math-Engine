@@ -2,11 +2,11 @@ import CoreText
 import SwiftMathModel
 
 /// A checked record of individual font use, not complete artifact-closure or geometry evidence.
-public struct FontUseReceipt: Sendable, Hashable {
-    public let resource: FontResource
-    public let pointSize: DrawingPoints
-    public let providerRevision: String
-    public init(requested: FontResource, actual: FontResource, requestedSize: DrawingPoints,
+package struct FontUseReceipt: Sendable, Hashable {
+    package let resource: FontResource
+    package let pointSize: DrawingPoints
+    package let providerRevision: String
+    package init(requested: FontResource, actual: FontResource, requestedSize: DrawingPoints,
                 actualSize: DrawingPoints, providerRevision: String) throws {
         guard requested == actual, requestedSize == actualSize, actualSize.value > 0,
               !providerRevision.isEmpty else {
@@ -18,7 +18,7 @@ public struct FontUseReceipt: Sendable, Hashable {
 
 /// C implements this owner; D consumes it synchronously on the owner's serial execution context.
 /// This protocol and its native handles are deliberately not Sendable.
-public protocol NativeFontAccess: AnyObject {
+package protocol NativeFontAccess: AnyObject {
     var closure: FontClosure { get }
 
     /// Verify actual binary/face/axes/features before calling body exactly once.

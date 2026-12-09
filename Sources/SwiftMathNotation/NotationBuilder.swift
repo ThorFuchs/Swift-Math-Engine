@@ -2,14 +2,14 @@ import SwiftMathModel
 
 /// Bounded construction of the released Model vocabulary. This does not parse source
 /// or invent normalization/geometry beyond the admitted containment contract.
-public struct NotationBuilder {
-    public let request: CompileRequest
-    public private(set) var nodes: [NotationNode] = []
+package struct NotationBuilder {
+    package let request: CompileRequest
+    package private(set) var nodes: [NotationNode] = []
     private var pending = Set<NodeID>()
     private var allocatedNodeWork = 0
     private let allowGeneratedRelation: Bool
 
-    public init(request: CompileRequest) { self.request = request; self.allowGeneratedRelation = false }
+    package init(request: CompileRequest) { self.request = request; self.allowGeneratedRelation = false }
 
     /// Allows construction only; the live compiler must authenticate generated
     /// tokens and the public finalizer still cannot grant macro authority.
@@ -18,7 +18,7 @@ public struct NotationBuilder {
     }
 
     @discardableResult
-    public mutating func append(_ kind: NotationKind, origin: NotationOrigin,
+    package mutating func append(_ kind: NotationKind, origin: NotationOrigin,
                                 compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
                                 fontScope: MathAlphabet? = nil, mathStyle: MathStyle? = nil,
                                 atomClassOverride: AtomClass? = nil, fontRecipe: FontAtomRecipe? = nil,
@@ -50,7 +50,7 @@ public struct NotationBuilder {
     /// tree. Allocation work is NOT refunded. Retained children must never point
     /// into the discarded suffix; original source provenance is retained by the
     /// caller through the released Model argument-origin contract.
-    public mutating func discardAppendedNodes(from count: Int) throws {
+    package mutating func discardAppendedNodes(from count: Int) throws {
         guard count >= 0, count <= nodes.count,
               nodes.prefix(count).allSatisfy({ $0.kind.children.allSatisfy { Int($0.rawValue) < count } }) else {
             throw ContractError.invalid("Transient argument discard would invalidate retained ownership")
@@ -61,20 +61,20 @@ public struct NotationBuilder {
 
     /// Reserve ownership before parsing a rooted body. Finalization rejects an
     /// unfinished reservation; replacement never changes the stable node ID.
-    public mutating func reserve(origin: NotationOrigin) throws -> NodeID {
+    package mutating func reserve(origin: NotationOrigin) throws -> NodeID {
         let id = try append(.row([]), origin: origin)
         pending.insert(id)
         return id
     }
 
-    public mutating func replace(_ node: NotationNode) throws {
+    package mutating func replace(_ node: NotationNode) throws {
         guard Int(node.id.rawValue) < nodes.count else { throw ContractError.invalid("Unknown builder node") }
         try request.sources.validate(node.origin, allowGeneratedRelation: allowGeneratedRelation)
         nodes[Int(node.id.rawValue)] = node
         pending.remove(node.id)
     }
 
-    public func finalize(root: NodeID, compilerRevision: String,
+    package func finalize(root: NodeID, compilerRevision: String,
                          atomContractRevision: String? = nil) throws -> ValidatedNotationDocument {
         try ValidatedNotationDocument(draft(root: root, compilerRevision: compilerRevision,
                                              atomContractRevision: atomContractRevision), budgets: request.budgets)

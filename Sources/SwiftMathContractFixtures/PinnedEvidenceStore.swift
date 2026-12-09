@@ -3,14 +3,14 @@ import SwiftMathDigest
 
 /// Test/review infrastructure only. No production engine target depends on this
 /// target, and retrieving old evidence never supplies a parser implementation.
-public enum PinnedEvidenceStore {
-    public struct Record: Decodable, Sendable {
-        public let path: String
-        public let ref: String
-        public let blob: String
-        public let bytes: Int
-        public let sha256: String
-        public let mode: String
+package enum PinnedEvidenceStore {
+    package struct Record: Decodable, Sendable {
+        package let path: String
+        package let ref: String
+        package let blob: String
+        package let bytes: Int
+        package let sha256: String
+        package let mode: String
     }
 
     private struct Index: Decodable { let files: [Record] }
@@ -28,18 +28,18 @@ public enum PinnedEvidenceStore {
         return matches[0]
     }
 
-    public static func read(_ relativePath: String, root: URL) throws -> Data {
+    package static func read(_ relativePath: String, root: URL) throws -> Data {
         try read(descriptor(relativePath, root: root), root: root)
     }
 
     /// Two bounded passes: verify the immutable input before caller work, then
     /// stream and independently rehash all consumed bytes. No bulk restore/Data.
-    public static func forEachVerifiedChunk(_ relativePath: String, root: URL,
+    package static func forEachVerifiedChunk(_ relativePath: String, root: URL,
                                             consume: (Data) throws -> Void) throws {
         try forEachVerifiedChunk(descriptor(relativePath, root: root), root: root, consume: consume)
     }
 
-    public static func forEachVerifiedChunk(_ record: Record, root: URL,
+    package static func forEachVerifiedChunk(_ record: Record, root: URL,
                                             consume: (Data) throws -> Void) throws {
         try chunks(record, root: root) { _ in }
         try chunks(record, root: root, consume: consume)
@@ -88,7 +88,7 @@ public enum PinnedEvidenceStore {
         guard count == record.bytes, digest == record.sha256 else { throw EvidenceError.invalid("Evidence stream hash/length mismatch") }
     }
 
-    public static func read(_ record: Record, root: URL) throws -> Data {
+    package static func read(_ record: Record, root: URL) throws -> Data {
         guard (0...512 * 1024 * 1024).contains(record.bytes),
               record.sha256.count == 64, record.blob.count == 40, record.ref.count == 40,
               (record.sha256 + record.blob + record.ref).allSatisfy({ "0123456789abcdef".contains($0) }),

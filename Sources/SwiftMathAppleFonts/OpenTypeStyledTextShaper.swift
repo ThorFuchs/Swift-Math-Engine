@@ -7,18 +7,18 @@ import SwiftMathNativeContracts
 
 /// A finite Core Text shaping experiment using exactly one verified STIX text
 /// face. Its records are observations, not a native-layout admission.
-public final class OpenTypeStyledTextShaper {
-    public struct Glyph: Sendable {
-        public let id: GlyphID
-        public let utf16Index: Int
-        public let x, y, advance: Double
-        public let inkX, inkY, inkWidth, inkHeight: Double
+package final class OpenTypeStyledTextShaper {
+    package struct Glyph: Sendable {
+        package let id: GlyphID
+        package let utf16Index: Int
+        package let x, y, advance: Double
+        package let inkX, inkY, inkWidth, inkHeight: Double
     }
-    public struct Run: Sendable {
-        public let face: FontResource
-        public let text: String
-        public let glyphs: [Glyph]
-        public let width: Double
+    package struct Run: Sendable {
+        package let face: FontResource
+        package let text: String
+        package let glyphs: [Glyph]
+        package let width: Double
     }
     private let owner: pthread_t
     private let font: CTFont
@@ -26,7 +26,7 @@ public final class OpenTypeStyledTextShaper {
     private var closed = false
     private var usingFont = false
 
-    public init(data: Data, face: OpenTypeTextFace, pointSize: Double) throws {
+    package init(data: Data, face: OpenTypeTextFace, pointSize: Double) throws {
         let expected = try face.resource()
         let hash = Digest.hex(Digest.sha256(data))
         guard hash == expected.binarySHA256.hex, pointSize.isFinite, pointSize > 0, pointSize <= 4096,
@@ -41,10 +41,10 @@ public final class OpenTypeStyledTextShaper {
         self.owner = pthread_self(); self.font = actual; self.resource = expected
     }
 
-    public func shape(_ text: String) throws -> Run { try shapeInternal(text, accent: false, allowNBSP: false, expandedUnicode: false) }
+    package func shape(_ text: String) throws -> Run { try shapeInternal(text, accent: false, allowNBSP: false, expandedUnicode: false) }
 
     /// One exact ASCII base and selected combining mark; no general Unicode fallback.
-    public func shapeAccent(base: UInt32, command: TextAccentCommand) throws -> Run {
+    package func shapeAccent(base: UInt32, command: TextAccentCommand) throws -> Run {
         guard ((65...90).contains(base) || (97...122).contains(base)), base != 105, base != 106,
               let scalar = command.combiningScalar, let mark = UnicodeScalar(scalar),
               let letter = UnicodeScalar(base) else { throw ContractError.invalid("Unselected accent base or mark") }
@@ -53,7 +53,7 @@ public final class OpenTypeStyledTextShaper {
 
     /// Expanded selection maps authored i/j to the pinned dotless text glyph
     /// before positioning an above/below combining mark.
-    public func shapeExpandedAccent(base: UInt32, command: TextAccentCommand) throws -> Run {
+    package func shapeExpandedAccent(base: UInt32, command: TextAccentCommand) throws -> Run {
         guard ((65...90).contains(base) || (97...122).contains(base)),
               let scalar = command.combiningScalar, let mark = UnicodeScalar(scalar),
               let letter = UnicodeScalar(base == 105 ? 0x0131 : base == 106 ? 0x0237 : base) else {
@@ -63,31 +63,31 @@ public final class OpenTypeStyledTextShaper {
     }
 
     /// Separately selected mixed-text run admits the authored NBSP blank.
-    public func shapeTextRun(_ text: String) throws -> Run { try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false) }
+    package func shapeTextRun(_ text: String) throws -> Run { try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false) }
 
     /// V4 finite Unicode repertoire; unsupported scalars are not substituted.
-    public func shapeExpandedText(_ text: String) throws -> Run {
+    package func shapeExpandedText(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true)
     }
 
     /// New shared selection with an explicit finite precomposed repertoire.
-    public func shapeSharedV8Text(_ text: String) throws -> Run {
+    package func shapeSharedV8Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV8: true)
     }
 
-    public func shapeSharedV9Text(_ text: String) throws -> Run {
+    package func shapeSharedV9Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV9: true)
     }
 
-    public func shapeSharedV10Text(_ text: String) throws -> Run {
+    package func shapeSharedV10Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV10: true)
     }
 
-    public func shapeSharedV11Text(_ text: String) throws -> Run {
+    package func shapeSharedV11Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV11: true)
     }
 
-    public func shapeSharedV12Text(_ text: String) throws -> Run {
+    package func shapeSharedV12Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV12: true)
     }
 
@@ -148,7 +148,7 @@ public final class OpenTypeStyledTextShaper {
     }
 
     /// The native handle remains confined to this callback and owner thread.
-    public func withVerifiedFont(pointSize: DrawingPoints, body: (CTFont) throws -> Void) throws -> FontUseReceipt {
+    package func withVerifiedFont(pointSize: DrawingPoints, body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont, pointSize.value == CTFontGetSize(font) else {
             throw ContractError.invalid("Inactive or mismatched text font")
         }
@@ -161,7 +161,7 @@ public final class OpenTypeStyledTextShaper {
     }
 
     /// Exact same verified physical face at a bounded selected math-style size.
-    public func withScaledFont(pointSize: DrawingPoints, body: (CTFont) throws -> Void) throws -> FontUseReceipt {
+    package func withScaledFont(pointSize: DrawingPoints, body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont,
               pointSize.value > 0, pointSize.value <= 4096 else { throw ContractError.invalid("Inactive or invalid scaled text font") }
         let scaled = CTFontCreateCopyWithAttributes(font, pointSize.value, nil, nil)
@@ -176,7 +176,7 @@ public final class OpenTypeStyledTextShaper {
         try body(scaled); return receipt
     }
 
-    public func close() throws {
+    package func close() throws {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else { throw ContractError.invalid("Invalid STIX shaper close") }
         closed = true
     }

@@ -3,16 +3,16 @@ import SwiftMathDigest
 import SwiftMathModel
 
 extension RegistrySnapshot {
-    public static func w24EverydaySourceManifestData() throws -> Data {
+    package static func w24EverydaySourceManifestData() throws -> Data {
         guard let url = Bundle.module.url(forResource:"e24-everyday-source-v1",withExtension:"json") else { throw ContractError.invalid("Missing W24 selected source") }
         let data = try Data(contentsOf:url)
         guard Digest.hex(Digest.sha256(data)) == W24Contract.registryDigest else { throw ContractError.invalid("Changed W24 selected source bytes") }
         return data
     }
-    public static func w24EverydaySource() throws -> Self {
+    package static func w24EverydaySource() throws -> Self {
         try .init(identity:W24Contract.sourceRegistry,manifest:JSONDecoder().decode(RegistryManifest.self,from:w24EverydaySourceManifestData()))
     }
-    public var isW24EverydaySource:Bool {
+    package var isW24EverydaySource:Bool {
         manifest.schemaVersion == W24Contract.schemaVersion && manifest.sourceProfile == W24Contract.sourceProfile
             && manifest.upstreamCommit == W24Contract.katexCommit && identity == (try? W24Contract.sourceRegistry)
     }

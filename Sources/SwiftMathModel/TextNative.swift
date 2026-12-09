@@ -1,10 +1,10 @@
 /// A measured space in one exact prepared compatibility-font closure. Only a
 /// package provider may issue this value after checking the actual font bytes.
-public struct PreparedTextSpace: Sendable {
-    public let resources: FontClosure
-    public let font: FontID
-    public let glyph: GlyphID
-    public let advanceEm: Double
+package struct PreparedTextSpace: Sendable {
+    package let resources: FontClosure
+    package let font: FontID
+    package let glyph: GlyphID
+    package let advanceEm: Double
     package init(resources: FontClosure, font: FontID, glyph: GlyphID, advanceEm: Double) throws {
         guard resources.fonts.contains(where: { $0.id == font }), glyph.rawValue != 0,
               advanceEm.isFinite, advanceEm > 0, advanceEm <= 4 else {
@@ -17,12 +17,12 @@ public struct PreparedTextSpace: Sendable {
 /// Explicit live text-native request; inspection/decoded drafts cannot create
 /// the authenticated compilation it contains. The resource closure remains
 /// the exact observed pinned compatibility-font closure.
-public struct TextKaTeXLayoutRequest: Sendable {
-    public let compilation: AuthenticatedTextCompilation
-    public let space: PreparedTextSpace
-    public let nominalSize: DrawingPoints
-    public let overflow: OverflowPolicy
-    public init(compilation: AuthenticatedTextCompilation, space: PreparedTextSpace,
+package struct TextKaTeXLayoutRequest: Sendable {
+    package let compilation: AuthenticatedTextCompilation
+    package let space: PreparedTextSpace
+    package let nominalSize: DrawingPoints
+    package let overflow: OverflowPolicy
+    package init(compilation: AuthenticatedTextCompilation, space: PreparedTextSpace,
                 nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws {
         guard nominalSize.value > 0 else { throw ContractError.invalid("Nominal text size must be positive") }
         try overflow.validate()
@@ -30,7 +30,7 @@ public struct TextKaTeXLayoutRequest: Sendable {
     }
 }
 
-public protocol TextKaTeXLayingOut {
+package protocol TextKaTeXLayingOut {
     func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome
 }
 
@@ -38,13 +38,13 @@ public protocol TextKaTeXLayingOut {
 /// measured in its actual font; unavailable faces remain unavailable.
 /// One native observation from an exact selected text face. This is not a
 /// shaping result; each record is tied to its resource and literal scalar.
-public struct PreparedStyledTextGlyph: Sendable {
-    public let font: FontID
-    public let scalar: UInt32
+package struct PreparedStyledTextGlyph: Sendable {
+    package let font: FontID
+    package let scalar: UInt32
     /// Logical KaTeX text metric lookup, distinct from the physical glyph.
-    public let compatibilityMetricScalar: UInt32
-    public let glyph: GlyphID
-    public let advanceEm, inkX, inkY, inkWidth, inkHeight: Double
+    package let compatibilityMetricScalar: UInt32
+    package let glyph: GlyphID
+    package let advanceEm, inkX, inkY, inkWidth, inkHeight: Double
     package init(font: FontID, scalar: UInt32, glyph: GlyphID, advanceEm: Double,
                  inkX: Double, inkY: Double, inkWidth: Double, inkHeight: Double,
                  sharedV8Accent: Bool = false, sharedV9Accent: Bool = false,
@@ -62,13 +62,13 @@ public struct PreparedStyledTextGlyph: Sendable {
     }
 }
 
-public struct PreparedStyledTextSpaces: Sendable {
-    public let resources: FontClosure
-    public let unicodeSelection: Bool
-    public let sharedV8Accents: Bool
-    public let sharedV9Accents: Bool
-    public let sharedV11Dotless: Bool
-    public let sharedV12Accents: Bool
+package struct PreparedStyledTextSpaces: Sendable {
+    package let resources: FontClosure
+    package let unicodeSelection: Bool
+    package let sharedV8Accents: Bool
+    package let sharedV9Accents: Bool
+    package let sharedV11Dotless: Bool
+    package let sharedV12Accents: Bool
     private let spaces: [FontID: PreparedTextSpace]
     private let glyphs: [FontID: [UInt32: PreparedStyledTextGlyph]]
     package init(resources: FontClosure, spaces: [FontID: PreparedTextSpace],
@@ -82,16 +82,16 @@ public struct PreparedStyledTextSpaces: Sendable {
         }
         self.resources = resources; self.spaces = spaces; self.glyphs = glyphs; self.unicodeSelection = unicodeSelection; self.sharedV8Accents = sharedV8Accents; self.sharedV9Accents = sharedV9Accents; self.sharedV11Dotless = sharedV11Dotless; self.sharedV12Accents = sharedV12Accents
     }
-    public func space(for font: FontID) -> PreparedTextSpace? { spaces[font] }
-    public func glyph(_ scalar: UInt32, for font: FontID) -> PreparedStyledTextGlyph? { glyphs[font]?[scalar] }
+    package func space(for font: FontID) -> PreparedTextSpace? { spaces[font] }
+    package func glyph(_ scalar: UInt32, for font: FontID) -> PreparedStyledTextGlyph? { glyphs[font]?[scalar] }
 }
 
-public struct TextKaTeXStyledRequest: Sendable {
-    public let compilation: AuthenticatedTextCompilation
-    public let spaces: PreparedStyledTextSpaces
-    public let nominalSize: DrawingPoints
-    public let overflow: OverflowPolicy
-    public init(compilation: AuthenticatedTextCompilation, spaces: PreparedStyledTextSpaces,
+package struct TextKaTeXStyledRequest: Sendable {
+    package let compilation: AuthenticatedTextCompilation
+    package let spaces: PreparedStyledTextSpaces
+    package let nominalSize: DrawingPoints
+    package let overflow: OverflowPolicy
+    package init(compilation: AuthenticatedTextCompilation, spaces: PreparedStyledTextSpaces,
                 nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws {
         guard nominalSize.value > 0 else { throw ContractError.invalid("Nominal text size must be positive") }
         try overflow.validate()
@@ -99,15 +99,15 @@ public struct TextKaTeXStyledRequest: Sendable {
     }
 }
 
-public protocol TextKaTeXStyledLayingOut {
+package protocol TextKaTeXStyledLayingOut {
     func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
 }
 
-public protocol TextKaTeXUnicodeLayingOut {
+package protocol TextKaTeXUnicodeLayingOut {
     func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
 }
 
 /// Explicit V3 text-accent route; older text selections remain unchanged.
-public protocol TextKaTeXAccentLayingOut {
+package protocol TextKaTeXAccentLayingOut {
     func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
 }

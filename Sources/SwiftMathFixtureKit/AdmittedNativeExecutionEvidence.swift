@@ -5,7 +5,7 @@ import SwiftMathNotation
 
 /// A projection failure keeps its real attribution. An absent node ID remains
 /// unknown; it is never guessed from a nearby source span.
-public enum AdmittedNativeProjectionEvidence: Codable, Hashable, Sendable {
+package enum AdmittedNativeProjectionEvidence: Codable, Hashable, Sendable {
     case notRun
     case notRequired
     case projected(OpenTypeSemanticProjection)
@@ -16,18 +16,18 @@ public enum AdmittedNativeProjectionEvidence: Codable, Hashable, Sendable {
 /// Additive report evidence for explicit historical E18 selections only. Old
 /// schema2/3 evidence semantics remain unchanged. This validates saved values;
 /// current-token publication and physical owner lifetimes are runtime duties.
-public struct AdmittedNativeExecutionEvidence: Codable, Hashable, Sendable {
-    public let binding: AdmittedNativeBinding
-    public let token: RequestToken
-    public let request: CompileRequest
-    public let compilation: CompilationAvailability
-    public let projection: AdmittedNativeProjectionEvidence
-    public let preparation: ResourcePreparationOutcome?
-    public let layout: NativeOutcome?
-    public let drawing: NativeDrawingEvidence
-    public let cleanupDiagnostics: [Diagnostic]
+package struct AdmittedNativeExecutionEvidence: Codable, Hashable, Sendable {
+    package let binding: AdmittedNativeBinding
+    package let token: RequestToken
+    package let request: CompileRequest
+    package let compilation: CompilationAvailability
+    package let projection: AdmittedNativeProjectionEvidence
+    package let preparation: ResourcePreparationOutcome?
+    package let layout: NativeOutcome?
+    package let drawing: NativeDrawingEvidence
+    package let cleanupDiagnostics: [Diagnostic]
 
-    public init(binding: AdmittedNativeBinding, token: RequestToken, request: CompileRequest,
+    package init(binding: AdmittedNativeBinding, token: RequestToken, request: CompileRequest,
                 compilation: CompilationAvailability, projection: AdmittedNativeProjectionEvidence,
                 preparation: ResourcePreparationOutcome? = nil, layout: NativeOutcome? = nil,
                 drawing: NativeDrawingEvidence = .notRun, cleanupDiagnostics: [Diagnostic] = []) throws {
@@ -38,7 +38,7 @@ public struct AdmittedNativeExecutionEvidence: Codable, Hashable, Sendable {
         try validate()
     }
 
-    public func validate() throws {
+    package func validate() throws {
         guard binding == (try AdmittedNativeBinding(binding.selection)), request.registry == binding.registry,
               !token.id.isEmpty else { throw ContractError.invalid("Admitted execution binding/source/token mismatch") }
         for d in cleanupDiagnostics { try diagnostic(d) }
@@ -140,7 +140,7 @@ public struct AdmittedNativeExecutionEvidence: Codable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case binding, token, request, compilation, projection, preparation, layout, drawing, cleanupDiagnostics
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(binding: c.decode(AdmittedNativeBinding.self, forKey: .binding),
             token: c.decode(RequestToken.self, forKey: .token), request: c.decode(CompileRequest.self, forKey: .request),

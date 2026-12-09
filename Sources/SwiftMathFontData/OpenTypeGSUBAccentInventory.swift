@@ -4,30 +4,30 @@ import SwiftMathModel
 
 /// Raw, exact-font feature evidence only. This does not select or execute a
 /// feature, change a logical scalar, or widen any native preparation closure.
-public struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
-    public static let revision = "W26.C.raw-GSUB-accent-inventory.v1"
-    public enum Feature: String, Encodable, Sendable { case dtls, flac }
-    public struct Glyph: Encodable, Sendable {
-        public let id: GlyphID
-        public let advance, leftSideBearing: FontDesignUnits
-        public let italicCorrection, topAccentAttachment: FontDesignUnits?
+package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
+    package static let revision = "W26.C.raw-GSUB-accent-inventory.v1"
+    package enum Feature: String, Encodable, Sendable { case dtls, flac }
+    package struct Glyph: Encodable, Sendable {
+        package let id: GlyphID
+        package let advance, leftSideBearing: FontDesignUnits
+        package let italicCorrection, topAccentAttachment: FontDesignUnits?
     }
-    public struct Pair: Encodable, Sendable {
-        public let source, substitute: Glyph
+    package struct Pair: Encodable, Sendable {
+        package let source, substitute: Glyph
     }
-    public struct Lookup: Encodable, Sendable {
-        public let feature: Feature
-        public let featureIndex, lookupIndex: Int
-        public let requiredInMathDefault: Bool
-        public let pairs: [Pair]
+    package struct Lookup: Encodable, Sendable {
+        package let feature: Feature
+        package let featureIndex, lookupIndex: Int
+        package let requiredInMathDefault: Bool
+        package let pairs: [Pair]
     }
-    public let producer = Self.revision
-    public let stage = "rawByteEvidenceNotFeatureSelectionOrNativePreparation"
-    public let font: FontResource
-    public let mathSHA256, gsubSHA256: SwiftMathModel.SHA256Digest
-    public let lookups: [Lookup]
+    package let producer = Self.revision
+    package let stage = "rawByteEvidenceNotFeatureSelectionOrNativePreparation"
+    package let font: FontResource
+    package let mathSHA256, gsubSHA256: SwiftMathModel.SHA256Digest
+    package let lookups: [Lookup]
 
-    public init(bytes: [UInt8], limits: OpenTypeDecodeLimits = .init()) throws {
+    package init(bytes: [UInt8], limits: OpenTypeDecodeLimits = .init()) throws {
         let selected = try OpenTypeMathResourceIdentity.stixW25()
         // Reuse the existing full hash/identity/MATH validation, not private
         // glyph records or a caller-authored substitution map.

@@ -1,23 +1,23 @@
 import Foundation
 
-public struct PositionedGlyph: Codable, Hashable, Sendable {
-    public let glyph: GlyphID
-    public let position: MathPoint
-    public init(glyph: GlyphID, position: MathPoint) { self.glyph = glyph; self.position = position }
+package struct PositionedGlyph: Codable, Hashable, Sendable {
+    package let glyph: GlyphID
+    package let position: MathPoint
+    package init(glyph: GlyphID, position: MathPoint) { self.glyph = glyph; self.position = position }
 }
-public struct GlyphRun: Codable, Hashable, Sendable {
-    public let font: FontID
-    public let pointSize: DrawingPoints
-    public let glyphs: [PositionedGlyph]
-    public let node: NodeID?
-    public init(font: FontID, pointSize: DrawingPoints, glyphs: [PositionedGlyph], node: NodeID?) {
+package struct GlyphRun: Codable, Hashable, Sendable {
+    package let font: FontID
+    package let pointSize: DrawingPoints
+    package let glyphs: [PositionedGlyph]
+    package let node: NodeID?
+    package init(font: FontID, pointSize: DrawingPoints, glyphs: [PositionedGlyph], node: NodeID?) {
         self.font = font; self.pointSize = pointSize; self.glyphs = glyphs; self.node = node
     }
 }
-public enum PathElement: Codable, Hashable, Sendable {
+package enum PathElement: Codable, Hashable, Sendable {
     case move(MathPoint), line(MathPoint), cubic(control1: MathPoint, control2: MathPoint, end: MathPoint), close
 }
-public enum DisplayOperation: Codable, Hashable, Sendable {
+package enum DisplayOperation: Codable, Hashable, Sendable {
     case pushState
     case popState
     case transform(AffineTransform)
@@ -26,24 +26,24 @@ public enum DisplayOperation: Codable, Hashable, Sendable {
     case fillRule(MathRect, node: NodeID?)
     case fillPath([PathElement], node: NodeID?)
 }
-public enum DisplayProducer: Codable, Hashable, Sendable {
+package enum DisplayProducer: Codable, Hashable, Sendable {
     case layoutEngine(revision: String)
     case manualContractFixture(id: String)
 }
 
 /// Portable draw instructions in 1/72-inch drawing points, baseline (0,0), positive Y upwards.
 /// The drawing adapter performs the single target-coordinate conversion; zoom is external.
-public struct DisplayList: Codable, Hashable, Sendable {
-    public let schemaVersion: Int
-    public let profile: LayoutProfile
-    public let resources: FontClosure
-    public let metrics: FormulaMetrics
-    public let producer: DisplayProducer
-    public let operations: [DisplayOperation]
-    public let budgets: EngineBudgets
-    public let knownNodes: [NodeID]
+package struct DisplayList: Codable, Hashable, Sendable {
+    package let schemaVersion: Int
+    package let profile: LayoutProfile
+    package let resources: FontClosure
+    package let metrics: FormulaMetrics
+    package let producer: DisplayProducer
+    package let operations: [DisplayOperation]
+    package let budgets: EngineBudgets
+    package let knownNodes: [NodeID]
 
-    public init(profile: LayoutProfile, resources: FontClosure, metrics: FormulaMetrics,
+    package init(profile: LayoutProfile, resources: FontClosure, metrics: FormulaMetrics,
                 producer: DisplayProducer, operations: [DisplayOperation],
                 budgets: EngineBudgets = .init(), knownNodes: Set<NodeID> = []) throws {
         try budgets.validate()
@@ -104,7 +104,7 @@ public struct DisplayList: Codable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case schemaVersion, profile, resources, metrics, producer, operations, budgets, knownNodes
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         guard try c.decode(Int.self, forKey: .schemaVersion) == EngineContract.schemaVersion else {
             throw ContractError.invalid("Unsupported display-list schema")
@@ -120,10 +120,10 @@ public struct DisplayList: Codable, Hashable, Sendable {
     }
 }
 
-public struct LayoutResult: Codable, Hashable, Sendable {
-    public let request: LayoutRequest
-    public let displayList: DisplayList
-    public init(request: LayoutRequest, displayList: DisplayList) throws {
+package struct LayoutResult: Codable, Hashable, Sendable {
+    package let request: LayoutRequest
+    package let displayList: DisplayList
+    package init(request: LayoutRequest, displayList: DisplayList) throws {
         guard request.profile == displayList.profile, request.resources == displayList.resources,
               request.notation.budgets == displayList.budgets,
               Set(displayList.knownNodes) == Set(request.notation.draft.nodes.map(\.id)) else {
@@ -132,7 +132,7 @@ public struct LayoutResult: Codable, Hashable, Sendable {
         self.request = request; self.displayList = displayList
     }
     private enum CodingKeys: String, CodingKey { case request, displayList }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(request: c.decode(LayoutRequest.self, forKey: .request),
                       displayList: c.decode(DisplayList.self, forKey: .displayList))

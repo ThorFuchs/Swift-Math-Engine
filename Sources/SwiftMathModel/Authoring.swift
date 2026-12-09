@@ -1,73 +1,73 @@
 import Foundation
 
 /// Closed semantic spaces. Source selection is separate from typed vocabulary.
-public enum ExplicitSpaceIntent: String, Codable, Hashable, Sendable, CaseIterable {
+package enum ExplicitSpaceIntent: String, Codable, Hashable, Sendable, CaseIterable {
     case thinMu, mediumMu, thickMu, halfEm, em, doubleEm
     case negativeThinMu, negativeMediumMu, negativeThickMu
-    public enum Unit: String, Codable, Hashable, Sendable { case mu, em }
-    public var unit: Unit { [.halfEm, .em, .doubleEm].contains(self) ? .em : .mu }
-    public var value: Double {
+    package enum Unit: String, Codable, Hashable, Sendable { case mu, em }
+    package var unit: Unit { [.halfEm, .em, .doubleEm].contains(self) ? .em : .mu }
+    package var value: Double {
         switch self {
         case .thinMu: 3; case .mediumMu: 4; case .thickMu: 5
         case .halfEm: 0.5; case .em: 1; case .doubleEm: 2
         case .negativeThinMu: -3; case .negativeMediumMu: -4; case .negativeThickMu: -5
         }
     }
-    public var isNegative: Bool { value < 0 }
+    package var isNegative: Bool { value < 0 }
 }
-public enum AuthoringTier: String, Codable, Hashable, Sendable { case primary, stretch }
-public enum TableLengthUnit: String, Codable, Hashable, Sendable { case pt, em, ex }
+package enum AuthoringTier: String, Codable, Hashable, Sendable { case primary, stretch }
+package enum TableLengthUnit: String, Codable, Hashable, Sendable { case pt, em, ex }
 /// Logical TeX length, not measured drawing coordinates. Layout owns conversion.
-public struct TableLength: Codable, Hashable, Sendable {
-    public let value: Double
-    public let unit: TableLengthUnit
-    public init(value: Double, unit: TableLengthUnit) { self.value = value; self.unit = unit }
+package struct TableLength: Codable, Hashable, Sendable {
+    package let value: Double
+    package let unit: TableLengthUnit
+    package init(value: Double, unit: TableLengthUnit) { self.value = value; self.unit = unit }
 }
-public struct TableRowDistance: Codable, Hashable, Sendable {
-    public let row: Int
-    public let length: TableLength
-    public let origin: NotationOrigin
-    public init(row: Int, length: TableLength, origin: NotationOrigin) {
+package struct TableRowDistance: Codable, Hashable, Sendable {
+    package let row: Int
+    package let length: TableLength
+    package let origin: NotationOrigin
+    package init(row: Int, length: TableLength, origin: NotationOrigin) {
         self.row = row; self.length = length; self.origin = origin
     }
 }
-public enum TableRuleStyle: String, Codable, Hashable, Sendable { case solid, dashed }
-public struct TableRule: Codable, Hashable, Sendable {
-    public let boundary: Int
-    public let style: TableRuleStyle
-    public let origin: NotationOrigin
-    public init(boundary: Int, style: TableRuleStyle, origin: NotationOrigin) {
+package enum TableRuleStyle: String, Codable, Hashable, Sendable { case solid, dashed }
+package struct TableRule: Codable, Hashable, Sendable {
+    package let boundary: Int
+    package let style: TableRuleStyle
+    package let origin: NotationOrigin
+    package init(boundary: Int, style: TableRuleStyle, origin: NotationOrigin) {
         self.boundary = boundary; self.style = style; self.origin = origin
     }
 }
-public struct TableAuthoringIntent: Codable, Hashable, Sendable {
-    public let rowDistances: [TableRowDistance]
-    public let horizontalRules: [TableRule]
-    public let verticalRules: [TableRule]
-    public init(rowDistances: [TableRowDistance] = [], horizontalRules: [TableRule] = [], verticalRules: [TableRule] = []) {
+package struct TableAuthoringIntent: Codable, Hashable, Sendable {
+    package let rowDistances: [TableRowDistance]
+    package let horizontalRules: [TableRule]
+    package let verticalRules: [TableRule]
+    package init(rowDistances: [TableRowDistance] = [], horizontalRules: [TableRule] = [], verticalRules: [TableRule] = []) {
         self.rowDistances = rowDistances; self.horizontalRules = horizontalRules; self.verticalRules = verticalRules
     }
-    public var isEmpty: Bool { rowDistances.isEmpty && horizontalRules.isEmpty && verticalRules.isEmpty }
+    package var isEmpty: Bool { rowDistances.isEmpty && horizontalRules.isEmpty && verticalRules.isEmpty }
 }
 /// Structural schema and finite work caps. Reserved stretch intent is not activation.
-public enum AuthoringContract {
-    public static let revision = "W14.AUTHORING.v1"
-    public static let schemaVersion = 7
-    public static let maximumNumericDigits = 12
-    public static let maximumFractionDigits = 6
-    public static let maximumLengthMagnitude = 1_024.0
-    public static let maximumRuleRecords = 4_096
-    public static let maximumRulesPerBoundary = 8
-    public static let maximumDashSegmentsPerRule = 4_096
-    public static let maximumTableDecorationOperations = 16_384
-    public static let maximumRequestDecorationOperations = 65_536
-    public static let spaceRecipeID = "W14.authoring.space.v1"
-    public static let substackRecipeID = "W14.authoring.substack.v1"
-    public static let minimumRuleThickness = 0.0
+package enum AuthoringContract {
+    package static let revision = "W14.AUTHORING.v1"
+    package static let schemaVersion = 7
+    package static let maximumNumericDigits = 12
+    package static let maximumFractionDigits = 6
+    package static let maximumLengthMagnitude = 1_024.0
+    package static let maximumRuleRecords = 4_096
+    package static let maximumRulesPerBoundary = 8
+    package static let maximumDashSegmentsPerRule = 4_096
+    package static let maximumTableDecorationOperations = 16_384
+    package static let maximumRequestDecorationOperations = 65_536
+    package static let spaceRecipeID = "W14.authoring.space.v1"
+    package static let substackRecipeID = "W14.authoring.substack.v1"
+    package static let minimumRuleThickness = 0.0
 
-    public static let positiveSpaceInputs = ["\\,", "\\thinspace", "\\:", "\\>", "\\medspace", "\\;", "\\thickspace", "\\enspace", "\\enskip", "\\quad", "\\qquad"]
-    public static let negativeSpaceInputs = ["\\!", "\\negthinspace", "\\negmedspace", "\\negthickspace"]
-    public static func space(for input: String) -> ExplicitSpaceIntent? {
+    package static let positiveSpaceInputs = ["\\,", "\\thinspace", "\\:", "\\>", "\\medspace", "\\;", "\\thickspace", "\\enspace", "\\enskip", "\\quad", "\\qquad"]
+    package static let negativeSpaceInputs = ["\\!", "\\negthinspace", "\\negmedspace", "\\negthickspace"]
+    package static func space(for input: String) -> ExplicitSpaceIntent? {
         switch input {
         case "\\,", "\\thinspace": .thinMu
         case "\\:", "\\>", "\\medspace": .mediumMu
@@ -151,15 +151,15 @@ public enum AuthoringContract {
         }
     }
 }
-public struct AuthoringSelection: Codable, Hashable, Sendable {
-    public let registry: RegistryIdentity
-    public let tier: AuthoringTier
-    public init(registry: RegistryIdentity, tier: AuthoringTier) { self.registry = registry; self.tier = tier }
-    public var permitsNegative: Bool { tier == .stretch }
-    public var permitsDashed: Bool { tier == .stretch }
-    public var permitsRepeated: Bool { tier == .stretch }
-    public var permitsCr: Bool { tier == .stretch }
-    public func space(for input: String) -> ExplicitSpaceIntent? {
+package struct AuthoringSelection: Codable, Hashable, Sendable {
+    package let registry: RegistryIdentity
+    package let tier: AuthoringTier
+    package init(registry: RegistryIdentity, tier: AuthoringTier) { self.registry = registry; self.tier = tier }
+    package var permitsNegative: Bool { tier == .stretch }
+    package var permitsDashed: Bool { tier == .stretch }
+    package var permitsRepeated: Bool { tier == .stretch }
+    package var permitsCr: Bool { tier == .stretch }
+    package func space(for input: String) -> ExplicitSpaceIntent? {
         guard let space = AuthoringContract.space(for: input), permitsNegative || !space.isNegative else { return nil }
         return space
     }

@@ -2,11 +2,11 @@ import Foundation
 
 /// Original parsed, semantically ignored equation break. No extra row, space,
 /// fabricated node or upstream warning is implied by strict-error/report-false.
-public struct IgnoredDisplayBreak: Codable, Hashable, Sendable {
-    public let command: SourceSpan
-    public let size: FeatureLength?
-    public let sizeOrigin: NotationOrigin?
-    public init(command: SourceSpan, size: FeatureLength? = nil, sizeOrigin: NotationOrigin? = nil) throws {
+package struct IgnoredDisplayBreak: Codable, Hashable, Sendable {
+    package let command: SourceSpan
+    package let size: FeatureLength?
+    package let sizeOrigin: NotationOrigin?
+    package init(command: SourceSpan, size: FeatureLength? = nil, sizeOrigin: NotationOrigin? = nil) throws {
         guard (size == nil) == (sizeOrigin == nil) else { throw ContractError.invalid("Ignored break size/origin must be paired") }
         if let size {
             guard size.value.isFinite, abs(size.value) <= AuthoringContract.maximumLengthMagnitude else {
@@ -16,15 +16,15 @@ public struct IgnoredDisplayBreak: Codable, Hashable, Sendable {
         self.command = command; self.size = size; self.sizeOrigin = sizeOrigin
     }
     private enum CodingKeys: String, CodingKey { case command, size, sizeOrigin }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(command:c.decode(SourceSpan.self,forKey:.command),
             size:c.decodeIfPresent(FeatureLength.self,forKey:.size),sizeOrigin:c.decodeIfPresent(NotationOrigin.self,forKey:.sizeOrigin))
     }
 }
 extension FeatureContract {
-    public static let ignoredDisplayBreakPolicy = "W19.K.equation-ignored-break.strict-error-report-false.v1"
-    public static var convergenceSourceRegistry: RegistryIdentity {
+    package static let ignoredDisplayBreakPolicy = "W19.K.equation-ignored-break.strict-error-report-false.v1"
+    package static var convergenceSourceRegistry: RegistryIdentity {
         get throws { try .init(revision:"E19.features-display-dotless.v1",digest:SHA256Digest("81b9f6400ac66e7426e870926dd20bc725e5bae6052f46687273115fee054972")) }
     }
 }

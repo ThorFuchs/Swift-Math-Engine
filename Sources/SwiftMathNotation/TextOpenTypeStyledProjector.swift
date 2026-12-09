@@ -2,27 +2,27 @@ import SwiftMathModel
 
 /// Separately selected semantic candidate. It never loads fonts, substitutes
 /// glyphs, shapes text, or changes the existing plain OpenType projection.
-public struct TextOpenTypeStyledProjector: Sendable {
-    public init() {}
-    public func project(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
+package struct TextOpenTypeStyledProjector: Sendable {
+    package init() {}
+    package func project(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
         try project(compilation, accentSelection: false, expanded: false, fractions: false)
     }
     /// New V3 source selection; the original V1 entry remains frozen.
-    public func projectAccents(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
+    package func projectAccents(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
         try project(compilation, accentSelection: true, expanded: false, fractions: false)
     }
     /// Explicit expanded V3 route; older projections keep their boundaries.
-    public func projectExpanded(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
+    package func projectExpanded(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
         try project(compilation, accentSelection: true, expanded: true, fractions: false)
     }
     /// Additive V3 composition of ordinary ruled fractions and mixed text.
     /// Existing projection methods retain their previous structural limits.
-    public func projectAccentsWithRuledFractions(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
+    package func projectAccentsWithRuledFractions(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
         try project(compilation, accentSelection: true, expanded: false, fractions: true)
     }
     /// Additive V4 Unicode/scaled-text composition. The earlier V4 projection
     /// and the V3 ruled-fraction selection retain their original boundaries.
-    public func projectExpandedWithRuledFractions(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
+    package func projectExpandedWithRuledFractions(_ compilation: AuthenticatedTextCompilation) throws -> TextOpenTypeStyledProjection {
         guard compilation.request.selection == .inlineTextV4 else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Expanded fraction composition requires V4 text")
         }

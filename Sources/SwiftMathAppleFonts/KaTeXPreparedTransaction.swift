@@ -7,15 +7,15 @@ import SwiftMathNativeContracts
 /// Opt-in synchronous lifetime, separate from the default fresh-per-request owner.
 /// Retains verified CGFonts/portable metrics between requests on one physical thread.
 /// No notation, layout, request token or CTFont is cached. All callbacks are synchronous.
-public final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePreparing {
-    public static let revision = "W09.C.prepared-transaction.v1"
-    public let registry: RegistryIdentity
-    public let schemaVersion: Int
-    public let notationProducer: NotationProducer
-    public let maximumRequests: Int
-    public var closure: FontClosure { provider.closure }
-    public var metrics: PreparedKaTeXMetrics { provider.metrics }
-    public var providerRevision: String { provider.producerRevision }
+package final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePreparing {
+    package static let revision = "W09.C.prepared-transaction.v1"
+    package let registry: RegistryIdentity
+    package let schemaVersion: Int
+    package let notationProducer: NotationProducer
+    package let maximumRequests: Int
+    package var closure: FontClosure { provider.closure }
+    package var metrics: PreparedKaTeXMetrics { provider.metrics }
+    package var providerRevision: String { provider.producerRevision }
     private let provider: KaTeXFontProvider
     private let thread: pthread_t
     private var tokens: Set<RequestToken> = []
@@ -41,7 +41,7 @@ public final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePrepa
 
     /// The result must be portable/Sendable. Apple handles and this owner are not Sendable.
     /// On success or throw, the owner is closed once before returning to the caller.
-    public static func withOwner<Value: Sendable>(context: KaTeXPreparationContext,
+    package static func withOwner<Value: Sendable>(context: KaTeXPreparationContext,
         registry: RegistryIdentity, schemaVersion: Int, notationProducer: NotationProducer,
         maximumRequests: Int = 256, selection: FontStyleSelection? = nil, operatorSelection: OperatorDelimiterSelection? = nil,
         tableSelection: TableSelection? = nil, authoringSelection: AuthoringSelection? = nil, featureSelection: FeatureSelection? = nil,
@@ -62,7 +62,7 @@ public final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePrepa
     /// A duplicate token, mismatch, budget exhaustion or thrown body invalidates
     /// the entire transaction; continuation cannot turn that failure into a stale result.
     /// A recursive perform is rejected before touching the current request state.
-    public func perform<Value: Sendable>(token: RequestToken, request: LayoutRequest,
+    package func perform<Value: Sendable>(token: RequestToken, request: LayoutRequest,
         body: (KaTeXPreparedTransaction) throws -> Value) throws -> Value {
         try checkThread()
         guard !closed, !active else { throw ContractError.invalid("Closed/reentrant prepared transaction") }
@@ -85,16 +85,16 @@ public final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePrepa
         }
     }
 
-    public func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
+    package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
         try checkActive()
         return try provider.prepare(request)
     }
-    public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
                                  body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         try checkActive()
         return try provider.withVerifiedFont(id, pointSize: pointSize, body: body)
     }
-    public func close() throws {
+    package func close() throws {
         try checkThread()
         guard !active else { throw ContractError.invalid("Cannot close an active prepared transaction") }
         guard !closed else { return }

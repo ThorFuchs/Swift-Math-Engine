@@ -4,29 +4,29 @@ import SwiftMathCatalog
 
 /// One fixture's actual, independently staged result. Saved decoding is
 /// inspection; it never authenticates a live token, resource owner or execution.
-public struct W23CurrentReport: Codable, Sendable {
-    public static let limitsRevision = "E24.CurrentReportLimits.v1"
+package struct W23CurrentReport: Codable, Sendable {
+    package static let limitsRevision = "E24.CurrentReportLimits.v1"
     /// The existing Lab transport allows 32 MiB/PDF and 128 MiB/artifact set.
     /// Keep those bounds explicit here; the file bound includes base64 expansion,
     /// all model copies, diagnostics, reference and Presentation together.
-    public static let maximumFileBytes = 128 * 1024 * 1024
-    public static let maximumPDFBytes = 32 * 1024 * 1024
-    public static let maximumMathMLBytes = 8_388_608
+    package static let maximumFileBytes = 128 * 1024 * 1024
+    package static let maximumPDFBytes = 32 * 1024 * 1024
+    package static let maximumMathMLBytes = 8_388_608
     /// Messages have no smaller hidden per-message truncation. This is the
     /// maximum total diagnostic data within the bounded complete report file.
-    public static let maximumDiagnosticBytes = maximumFileBytes
-    public let revision: String
-    public let identity: W23ReferenceRequestIdentity
-    public let library: FixtureLibraryIdentity
-    public let execution: AdmittedNativeExecutionEvidence
-    public let nativePDF: Data?
+    package static let maximumDiagnosticBytes = maximumFileBytes
+    package let revision: String
+    package let identity: W23ReferenceRequestIdentity
+    package let library: FixtureLibraryIdentity
+    package let execution: AdmittedNativeExecutionEvidence
+    package let nativePDF: Data?
     /// nil is notRun, including an early bootstrap error. A reference observation
     /// or emitted Presentation document does not certify a native comparison.
-    public let reference: W23ReferencePublication?
-    public let presentation: W23PresentationPublication?
-    public let comparison: String
+    package let reference: W23ReferencePublication?
+    package let presentation: W23PresentationPublication?
+    package let comparison: String
 
-    public init(identity:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
+    package init(identity:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
                 execution:AdmittedNativeExecutionEvidence, nativePDF:Data?,
                 reference:W23ReferencePublication? = nil, presentation:W23PresentationPublication? = nil) throws {
         revision = identity.request.registry == (try W24Contract.sourceRegistry)
@@ -89,7 +89,7 @@ public struct W23CurrentReport: Codable, Sendable {
 
     /// Staleness check only. Matching keys alone do not authorize saved bytes as
     /// live output: publication/export must also call validateCurrentExecution.
-    public func validateCurrent(key:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
+    package func validateCurrent(key:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
                                 binding:AdmittedNativeBinding) throws {
         try ReportEncodingBudget.validate(key,limit:Self.maximumFileBytes)
         guard try InspectionEncoding.encode(identity) == InspectionEncoding.encode(key),
@@ -101,7 +101,7 @@ public struct W23CurrentReport: Codable, Sendable {
     /// Compare against the store's independently produced current values. An
     /// attacker who rehashes a saved PDF, CSS or valid-looking model cannot turn
     /// that saved payload into the current result by keeping the same key.
-    public func validateCurrentExecution(key:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
+    package func validateCurrentExecution(key:W23ReferenceRequestIdentity, library:FixtureLibraryIdentity,
         binding:AdmittedNativeBinding, execution:AdmittedNativeExecutionEvidence, nativePDF:Data?,
         reference:W23ReferencePublication?, presentation:W23PresentationPublication?) throws {
         try validateCurrent(key:key,library:library,binding:binding)
@@ -114,7 +114,7 @@ public struct W23CurrentReport: Codable, Sendable {
             throw ContractError.invalid("Saved report is not the store's actual current execution/publications")
         }
     }
-    public static func checkedByteCount(_ parts:[Int], limit:Int = maximumFileBytes) throws -> Int {
+    package static func checkedByteCount(_ parts:[Int], limit:Int = maximumFileBytes) throws -> Int {
         guard limit >= 0 else { throw ContractError.limitExceeded("Negative report limit") }
         var total=0
         for part in parts {
@@ -123,19 +123,19 @@ public struct W23CurrentReport: Codable, Sendable {
         }
         return total
     }
-    public func encodedData() throws -> Data {
+    package func encodedData() throws -> Data {
         try ReportEncodingBudget.validate(self,limit:Self.maximumFileBytes)
         let data=try InspectionEncoding.encode(self)
         _ = try Self.checkedByteCount([data.count])
         return data
     }
-    public static func decode(_ data:Data) throws -> Self {
+    package static func decode(_ data:Data) throws -> Self {
         _ = try checkedByteCount([data.count])
         return try JSONDecoder().decode(Self.self,from:data)
     }
     /// Bound file allocation before JSON decoding; the same handle is read in
     /// finite chunks and checked again if a concurrent writer grows the file.
-    public static func read(from url:URL) throws -> Self {
+    package static func read(from url:URL) throws -> Self {
         guard url.isFileURL else { throw ContractError.invalid("Current report must be a local file") }
         let values=try url.resourceValues(forKeys:[.isRegularFileKey,.fileSizeKey])
         guard values.isRegularFile == true, let size=values.fileSize else {
@@ -150,7 +150,7 @@ public struct W23CurrentReport: Codable, Sendable {
         return try decode(data)
     }
     private enum CodingKeys:String,CodingKey { case revision,identity,library,execution,nativePDF,reference,presentation,comparison }
-    public init(from decoder:any Decoder) throws {
+    package init(from decoder:any Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         try self.init(identity:c.decode(W23ReferenceRequestIdentity.self,forKey:.identity),
             library:c.decode(FixtureLibraryIdentity.self,forKey:.library),

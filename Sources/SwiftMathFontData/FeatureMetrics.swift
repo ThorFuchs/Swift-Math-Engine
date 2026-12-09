@@ -3,14 +3,14 @@ import SwiftMathModel
 /// Finite physical realization of the pinned accent.ts textord + makeOrd route.
 /// This does not admit source symbols or alter the shared semantic registry.
 /// Requested alphabet is explicit; default Main is the pinned bundled text route.
-public enum KaTeXFeatureMetrics {
-    public static let revision = "W16.C.feature-physical-recipes.v1"
-    public struct Accent: Sendable {
-        public let face: KaTeXFace
-        public let scalar: UInt32
-        public let metrics: KaTeXCharacterMetrics
+package enum KaTeXFeatureMetrics {
+    package static let revision = "W16.C.feature-physical-recipes.v1"
+    package struct Accent: Sendable {
+        package let face: KaTeXFace
+        package let scalar: UInt32
+        package let metrics: KaTeXCharacterMetrics
     }
-    public static func accent(_ kind: DecorationKind, alphabet: MathAlphabet?) throws -> Accent {
+    package static func accent(_ kind: DecorationKind, alphabet: MathAlphabet?) throws -> Accent {
         let scalar: UInt32
         switch kind {
         case .acute: scalar = 0x2ca
@@ -47,7 +47,7 @@ public enum KaTeXFeatureMetrics {
         }
         return .init(face: face, scalar: scalar, metrics: raw)
     }
-    public static func scalars(face: KaTeXFace) -> [UInt32] {
+    package static func scalars(face: KaTeXFace) -> [UInt32] {
         let kinds: [DecorationKind] = [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring]
         let alphabets: [MathAlphabet?] = [nil,.roman,.textItalic,.bold,.normal,.sansItalic,.doubleStruck,
                                          .calligraphic,.fraktur,.script,.sans,.typewriter,.boldSymbol]
@@ -67,7 +67,7 @@ public enum KaTeXFeatureMetrics {
 }
 
 extension KaTeXPreparationContext {
-    public func validateFeatureSelection(_ selection: FeatureSelection?, registry: RegistryIdentity?) throws {
+    package func validateFeatureSelection(_ selection: FeatureSelection?, registry: RegistryIdentity?) throws {
         guard usesFeatureContract == (selection != nil) else {
             throw ContractError.invalid("Feature preparation requires its explicit selection; old contexts prohibit it")
         }

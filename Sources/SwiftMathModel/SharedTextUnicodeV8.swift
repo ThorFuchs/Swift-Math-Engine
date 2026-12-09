@@ -1,6 +1,6 @@
 /// Explicit precomposed Latin inputs. The scalar remains the logical token;
 /// the base and spacing accent are the pinned KaTeX text-font recipe.
-public enum SharedTextUnicodeV8 {
+package enum SharedTextUnicodeV8 {
     private static let recipes: [UInt32: (base: UInt32, accent: UInt32)] = [
         0x00e1: (0x61, 0x02ca), 0x00e9: (0x65, 0x02ca), 0x00f3: (0x6f, 0x02ca), 0x00fa: (0x75, 0x02ca),
         0x00c1: (0x41, 0x02ca), 0x00c9: (0x45, 0x02ca), 0x00d3: (0x4f, 0x02ca), 0x00da: (0x55, 0x02ca),
@@ -9,7 +9,7 @@ public enum SharedTextUnicodeV8 {
         0x00e4: (0x61, 0x00a8), 0x00eb: (0x65, 0x00a8), 0x00f6: (0x6f, 0x00a8), 0x00fc: (0x75, 0x00a8),
         0x00c4: (0x41, 0x00a8), 0x00cb: (0x45, 0x00a8), 0x00d6: (0x4f, 0x00a8), 0x00dc: (0x55, 0x00a8),
     ]
-    public static let scalars = Set(recipes.keys)
-    public static let accentScalars: Set<UInt32> = [0x02ca, 0x02cb, 0x00a8]
-    public static func kaTeXRecipe(for scalar: UInt32) -> (base: UInt32, accent: UInt32)? { recipes[scalar] }
+    package static let scalars = Set(recipes.keys)
+    package static let accentScalars: Set<UInt32> = [0x02ca, 0x02cb, 0x00a8]
+    package static func kaTeXRecipe(for scalar: UInt32) -> (base: UInt32, accent: UInt32)? { recipes[scalar] }
 }

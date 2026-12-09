@@ -4,19 +4,19 @@ import SwiftMathFontData
 /// Native physical inspection only, preserving the original logical identity.
 /// Both measurements are in the authenticated font's design units. The original
 /// width plan is retained separately from the actual drawn substituted glyph.
-public struct OpenTypePhysicalAccentSelection: Encodable, Sendable {
-    public let role: OpenTypeW26AccentContract.PhysicalRole
-    public let nodeID, accentOwner: NodeID
-    public let sourceOrigin: NotationOrigin
-    public let logicalScalar: UInt32
-    public let style: MathStyle
-    public let cramped: Bool
-    public let original, substitute: OpenTypeGlyphMeasurement
-    public let originalConstruction: OpenTypeStretchPlan?
-    public let pointSize, nucleusPointSize: DrawingPoints
-    public let baseInkTop: FontDesignUnits?
-    public let resource: OpenTypeMathResourceIdentity
-    public private(set) var origin: MathPoint
+package struct OpenTypePhysicalAccentSelection: Encodable, Sendable {
+    package let role: OpenTypeW26AccentContract.PhysicalRole
+    package let nodeID, accentOwner: NodeID
+    package let sourceOrigin: NotationOrigin
+    package let logicalScalar: UInt32
+    package let style: MathStyle
+    package let cramped: Bool
+    package let original, substitute: OpenTypeGlyphMeasurement
+    package let originalConstruction: OpenTypeStretchPlan?
+    package let pointSize, nucleusPointSize: DrawingPoints
+    package let baseInkTop: FontDesignUnits?
+    package let resource: OpenTypeMathResourceIdentity
+    package private(set) var origin: MathPoint
 
     init(role: OpenTypeW26AccentContract.PhysicalRole, nodeID: NodeID, accentOwner: NodeID,
          sourceOrigin: NotationOrigin, logicalScalar: UInt32, style: MathStyle, cramped: Bool, original: OpenTypeGlyphMeasurement,

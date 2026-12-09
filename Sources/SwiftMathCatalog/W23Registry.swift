@@ -4,13 +4,13 @@ import SwiftMathModel
 
 extension RegistrySnapshot {
     /// An opt-in source selection, not a capability or a parity admission.
-    public static func w23CommonSource() throws -> Self {
+    package static func w23CommonSource() throws -> Self {
         let data = try w23CommonSourceManifestData()
         return try .init(identity: W23Contract.sourceRegistry,
             manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
     }
 
-    public static func w23CommonSourceManifestData() throws -> Data {
+    package static func w23CommonSourceManifestData() throws -> Data {
         guard let url = Bundle.module.url(forResource: "e23-common-source-v1", withExtension: "json") else {
             throw ContractError.invalid("Missing W23 common source registry")
         }
@@ -21,7 +21,7 @@ extension RegistrySnapshot {
         return data
     }
 
-    public var isW23CommonSource: Bool {
+    package var isW23CommonSource: Bool {
         manifest.schemaVersion == W23Contract.schemaVersion
             && manifest.sourceProfile == W23Contract.sourceProfile
             && manifest.upstreamCommit == W23Contract.katexCommit
@@ -29,20 +29,20 @@ extension RegistrySnapshot {
             && identity.digest.hex == W23Contract.registryDigest
     }
 
-    public var isW23RawDataLiteral: Bool {
+    package var isW23RawDataLiteral: Bool {
         manifest.schemaVersion == RawDataContract.registrySchemaVersion
             && manifest.sourceProfile == RawDataContract.sourceProfile
             && manifest.upstreamCommit == W23Contract.katexCommit
             && identity.revision == RawDataContract.registryRevision
             && identity.digest.hex == RawDataContract.registrySHA256
     }
-    public var isW23SourceSelection: Bool { isW23CommonSource || isW23RawDataLiteral }
-    public static func w23RawDataLiteral() throws -> Self {
+    package var isW23SourceSelection: Bool { isW23CommonSource || isW23RawDataLiteral }
+    package static func w23RawDataLiteral() throws -> Self {
         let data = try w23RawDataLiteralManifestData()
         return try .init(identity: RawDataContract.sourceRegistry,
             manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
     }
-    public static func w23RawDataLiteralManifestData() throws -> Data {
+    package static func w23RawDataLiteralManifestData() throws -> Data {
         guard let url = Bundle.module.url(forResource: "e23-html-data-literal-v1", withExtension: "json") else {
             throw ContractError.invalid("Missing W23 literal raw data registry")
         }

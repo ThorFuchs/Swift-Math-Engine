@@ -4,8 +4,8 @@ import SwiftMathCatalog
 import SwiftMathFixtureKit
 
 /// Test infrastructure. Source strings come only from FixtureKit's single catalogue.
-public enum ContractFixtures {
-    public static func notation(fixtureID: String) throws -> ValidatedNotationDocument {
+package enum ContractFixtures {
+    package static func notation(fixtureID: String) throws -> ValidatedNotationDocument {
         let catalog = try FixtureCatalog.load()
         try FixtureCatalogAdmission.current().validate(catalog)
         guard let fixture = catalog.groups.flatMap(\.fixtures).first(where: { $0.id == fixtureID }) else {
@@ -69,7 +69,7 @@ public enum ContractFixtures {
             producer: .manualContractFixture(id: fixtureID + ".notation.v1"), root: id(0), nodes: nodes))
     }
 
-    public static func drawingResources() throws -> FontClosure {
+    package static func drawingResources() throws -> FontClosure {
         let font = try FontResource(id: .init(rawValue: "katex-0.19.0/Main-Regular"),
             binarySHA256: SHA256Digest("d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"),
             faceIndex: 0, postScriptName: "KaTeX_Main-Regular", glyphCount: 286, unitsPerEm: 1000)
@@ -78,7 +78,7 @@ public enum ContractFixtures {
     }
 
     /// Manually positioned 1, 2 and a rule. No parser or mathematical layout generated this specimen.
-    public static func glyphRuleDisplayList() throws -> DisplayList {
+    package static func glyphRuleDisplayList() throws -> DisplayList {
         let resources = try drawingResources()
         func point(_ x: Double, _ y: Double) throws -> MathPoint {
             try MathPoint(x: DrawingPoints(x), y: DrawingPoints(y))
@@ -104,7 +104,7 @@ public enum ContractFixtures {
     /// Synthetic radical-shaped filled path, baseline rule, negative overhang,
     /// clipping and translation exercise. These numbers are not KaTeX expectations.
     /// Source links identify the manual specimen, never a layout implementation.
-    public static func radicalBaselineDisplayList() throws -> DisplayList {
+    package static func radicalBaselineDisplayList() throws -> DisplayList {
         let notation = try notation(fixtureID: "g00-f03")
         let resources = try drawingResources()
         func point(_ x: Double, _ y: Double) throws -> MathPoint {

@@ -6,12 +6,12 @@ import SwiftMathNativeContracts
 /// Immutable vector bytes for PDF export and native replay. No CTFont/CGFont escapes.
 public struct QuartzPDFArtifact: Sendable {
     public let data: Data
-    public let receipt: QuartzDrawReceipt
+    package let receipt: QuartzDrawReceipt
     public let viewport: FormulaViewport
 }
 
 extension QuartzRenderer {
-    public static func pdf(_ list: DisplayList, fonts: any NativeFontAccess,
+    package static func pdf(_ list: DisplayList, fonts: any NativeFontAccess,
                            scale: Double = 1, padding: Double = 0,
                            foreground: CGColor = CGColor(gray: 0, alpha: 1)) throws -> QuartzPDFArtifact {
         let viewport = try FormulaViewport(metrics: list.metrics, scale: scale, padding: padding)

@@ -1,13 +1,13 @@
 import Foundation
 
 /// Finite mathematical alphabets, not an arbitrary font picker or CSS style.
-public enum MathAlphabet: String, Codable, Hashable, Sendable {
+package enum MathAlphabet: String, Codable, Hashable, Sendable {
     case roman, textItalic, bold, normal, sansItalic, doubleStruck
     case calligraphic, fraktur, script, sans, typewriter, boldSymbol
 }
 
 /// Physical and lookup roles are explicit and independent. Historical atom faces stay closed.
-public enum KaTeXFontFace: String, Codable, Hashable, Sendable, CaseIterable {
+package enum KaTeXFontFace: String, Codable, Hashable, Sendable, CaseIterable {
     case mainRegular = "Main-Regular", mainBold = "Main-Bold"
     case mainItalic = "Main-Italic", mainBoldItalic = "Main-BoldItalic"
     case mathItalic = "Math-Italic", mathBoldItalic = "Math-BoldItalic"
@@ -19,27 +19,27 @@ public enum KaTeXFontFace: String, Codable, Hashable, Sendable, CaseIterable {
     case size1 = "Size1-Regular", size2 = "Size2-Regular", size3 = "Size3-Regular", size4 = "Size4-Regular"
 }
 
-public enum FontMetricPolicy: String, Codable, Hashable, Sendable {
+package enum FontMetricPolicy: String, Codable, Hashable, Sendable {
     case strict, boldFrakturRegularMetrics, boldFrakturPhysicalAdvance, boldFrakturPhysicalMetrics, wideBoldItalicPhysicalMetrics, degreeLogicalAdvance
 }
-public enum FontRecipeSourceKind: String, Codable, Hashable, Sendable { case registered, wideLiteral, companion }
-public enum FontCorrectionPolicy: String, Codable, Hashable, Sendable {
+package enum FontRecipeSourceKind: String, Codable, Hashable, Sendable { case registered, wideLiteral, companion }
+package enum FontCorrectionPolicy: String, Codable, Hashable, Sendable {
     case raw, textFamilyAdjacency
 }
-public enum FontRecipeNativeGap: String, Codable, Hashable, Sendable { case missingBundledGlyph, missingLookupMetrics, unpinnedFallback }
-public enum CoreLetterStyle: String, Codable, Hashable, Sendable {
+package enum FontRecipeNativeGap: String, Codable, Hashable, Sendable { case missingBundledGlyph, missingLookupMetrics, unpinnedFallback }
+package enum CoreLetterStyle: String, Codable, Hashable, Sendable {
     case automaticItalic, normal
 }
 
 /// Original registered semantic/physical atom before an alphabet is resolved.
-public struct FontSourceAtom: Codable, Hashable, Sendable {
-    public let text: String
-    public let role: AtomRole
-    public let atomClass: AtomClass
-    public let variant: MathVariant
-    public let compatibilityFace: KaTeXAtomFace?
-    public let coreText: String?
-    public init(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant,
+package struct FontSourceAtom: Codable, Hashable, Sendable {
+    package let text: String
+    package let role: AtomRole
+    package let atomClass: AtomClass
+    package let variant: MathVariant
+    package let compatibilityFace: KaTeXAtomFace?
+    package let coreText: String?
+    package init(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant,
                 compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil) {
         self.text = text; self.role = role; self.atomClass = atomClass; self.variant = variant
         self.compatibilityFace = compatibilityFace; self.coreText = coreText
@@ -47,23 +47,23 @@ public struct FontSourceAtom: Codable, Hashable, Sendable {
 }
 
 /// Exact finite recipe. An instance alone is not admission: it must match the released table byte-for-byte.
-public struct FontAtomRecipe: Codable, Hashable, Sendable {
-    public let id: String
-    public let requestedAlphabet: MathAlphabet?
-    public let source: FontSourceAtom
-    public let sourceKind: FontRecipeSourceKind?
-    public let logicalText: String
-    public let nativeGap: FontRecipeNativeGap?
-    public let physicalFace: KaTeXFontFace
-    public let physicalScalar: UInt32
-    public let metricFace: KaTeXFontFace
-    public let metricScalar: UInt32
-    public let metricPolicy: FontMetricPolicy
-    public let correction: FontCorrectionPolicy
-    public let coreLetterStyle: CoreLetterStyle
-    public let evidencePath: String
-    public let evidenceBlobSHA: String
-    public init(id: String, requestedAlphabet: MathAlphabet?, source: FontSourceAtom,
+package struct FontAtomRecipe: Codable, Hashable, Sendable {
+    package let id: String
+    package let requestedAlphabet: MathAlphabet?
+    package let source: FontSourceAtom
+    package let sourceKind: FontRecipeSourceKind?
+    package let logicalText: String
+    package let nativeGap: FontRecipeNativeGap?
+    package let physicalFace: KaTeXFontFace
+    package let physicalScalar: UInt32
+    package let metricFace: KaTeXFontFace
+    package let metricScalar: UInt32
+    package let metricPolicy: FontMetricPolicy
+    package let correction: FontCorrectionPolicy
+    package let coreLetterStyle: CoreLetterStyle
+    package let evidencePath: String
+    package let evidenceBlobSHA: String
+    package init(id: String, requestedAlphabet: MathAlphabet?, source: FontSourceAtom,
                 sourceKind: FontRecipeSourceKind? = nil, logicalText: String, nativeGap: FontRecipeNativeGap? = nil, physicalFace: KaTeXFontFace, physicalScalar: UInt32,
                 metricFace: KaTeXFontFace, metricScalar: UInt32, metricPolicy: FontMetricPolicy = .strict,
                 correction: FontCorrectionPolicy = .raw, coreLetterStyle: CoreLetterStyle = .normal,
@@ -74,14 +74,14 @@ public struct FontAtomRecipe: Codable, Hashable, Sendable {
         self.correction = correction; self.coreLetterStyle = coreLetterStyle
         self.evidencePath = evidencePath; self.evidenceBlobSHA = evidenceBlobSHA
     }
-    public var physicalText: String { UnicodeScalar(physicalScalar).map(String.init) ?? "" }
+    package var physicalText: String { UnicodeScalar(physicalScalar).map(String.init) ?? "" }
 }
 
-public enum FontStyleContract {
-    public static let revision = "W09.FONTSTYLE.v1"
-    public static let schemaVersion = 4
+package enum FontStyleContract {
+    package static let revision = "W09.FONTSTYLE.v1"
+    package static let schemaVersion = 4
     /// Closed immutable data; the early typed seam intentionally admits no font recipes until reviewed data is joined.
-    public static let recipes: [FontAtomRecipe] = {
+    package static let recipes: [FontAtomRecipe] = {
         guard let url = Bundle.module.url(forResource: "font-style-recipes", withExtension: "json"),
               let data = try? Data(contentsOf: url), let base = try? JSONDecoder().decode([FontAtomRecipe].self, from: data),
               let supplementURL = Bundle.module.url(forResource: "font-style-dotless-recipes", withExtension: "json"),
@@ -94,7 +94,7 @@ public enum FontStyleContract {
         guard keys.count == values.count else { return [] }
         return values
     }()
-    public static func resolutionKey(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) throws -> Data {
+    package static func resolutionKey(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) throws -> Data {
         var key = Data((requestedAlphabet?.rawValue ?? "intrinsic").utf8); key.append(0)
         key.append(try InspectionEncoding.encode(source)); return key
     }
@@ -102,16 +102,16 @@ public enum FontStyleContract {
         try! resolutionKey(source: $0.source, requestedAlphabet: $0.requestedAlphabet)
     }
     /// Context-free resolution fails closed when immutable releases differ.
-    public static func recipe(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) -> FontAtomRecipe? {
+    package static func recipe(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) -> FontAtomRecipe? {
         guard let key = try? resolutionKey(source: source, requestedAlphabet: requestedAlphabet) else { return nil }
         let values = byResolution[key] ?? []
         return values.count == 1 ? values.first : nil
     }
-    public static func recipes(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) -> [FontAtomRecipe] {
+    package static func recipes(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) -> [FontAtomRecipe] {
         guard let key = try? resolutionKey(source: source, requestedAlphabet: requestedAlphabet) else { return [] }
         return byResolution[key] ?? []
     }
-    public static func validateResolutionKeys(recipeIDs: [String]) throws {
+    package static func validateResolutionKeys(recipeIDs: [String]) throws {
         let values = recipeIDs.compactMap { recipe(id: $0) }
         let keys = try values.map { try resolutionKey(source: $0.source, requestedAlphabet: $0.requestedAlphabet) }
         guard values.count == recipeIDs.count, Set(keys).count == keys.count else {
@@ -122,18 +122,18 @@ public enum FontStyleContract {
     private static let encodedByID = Dictionary(uniqueKeysWithValues: recipes.compactMap { recipe -> (String, Data)? in
         guard let bytes = try? InspectionEncoding.encode(recipe) else { return nil }; return (recipe.id, bytes)
     })
-    public static func recipe(id: String) -> FontAtomRecipe? { byID[id] }
-    public static func admits(_ recipe: FontAtomRecipe) -> Bool {
+    package static func recipe(id: String) -> FontAtomRecipe? { byID[id] }
+    package static func admits(_ recipe: FontAtomRecipe) -> Bool {
         guard let expectedBytes = encodedByID[recipe.id], let actualBytes = try? InspectionEncoding.encode(recipe) else { return false }
         return actualBytes == expectedBytes
     }
 }
 
 /// Exact selected recipe authority passed from Catalog to C without a Catalog dependency.
-public struct FontStyleSelection: Codable, Hashable, Sendable {
-    public let registry: RegistryIdentity
-    public let recipeIDs: [String]
-    public init(registry: RegistryIdentity, recipeIDs: [String]) throws {
+package struct FontStyleSelection: Codable, Hashable, Sendable {
+    package let registry: RegistryIdentity
+    package let recipeIDs: [String]
+    package init(registry: RegistryIdentity, recipeIDs: [String]) throws {
         guard !recipeIDs.isEmpty, Set(recipeIDs).count == recipeIDs.count,
               recipeIDs.allSatisfy({ FontStyleContract.recipe(id: $0) != nil }) else {
             throw ContractError.invalid("Empty, duplicate or unknown selected font recipes")
@@ -141,9 +141,9 @@ public struct FontStyleSelection: Codable, Hashable, Sendable {
         try FontStyleContract.validateResolutionKeys(recipeIDs: recipeIDs)
         self.registry = registry; self.recipeIDs = recipeIDs.sorted()
     }
-    public var recipes: [FontAtomRecipe] { recipeIDs.compactMap { FontStyleContract.recipe(id: $0) } }
+    package var recipes: [FontAtomRecipe] { recipeIDs.compactMap { FontStyleContract.recipe(id: $0) } }
     private enum CodingKeys: String, CodingKey { case registry, recipeIDs }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(registry: c.decode(RegistryIdentity.self, forKey: .registry), recipeIDs: c.decode([String].self, forKey: .recipeIDs))
     }

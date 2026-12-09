@@ -6,14 +6,14 @@ import SwiftMathLayout
 /// Finite new-lane blank authentication, independent of PDF decoding/paint
 /// inspection. Public B replay authenticates source; C validates actual geometry.
 /// Old compatibility and OpenType evidence policies do not call this helper.
-public enum CompatibilityEmptyPaintEligibility {
-    public static let revision = "W21.F.authenticated-empty-fraction.v2"
-    public static let commonSourceRevision = "E24.W23.authenticated-empty-fraction.v1"
-    public static let everydaySourceRevision = "E24.W24.authenticated-empty-fraction.v1"
+package enum CompatibilityEmptyPaintEligibility {
+    package static let revision = "W21.F.authenticated-empty-fraction.v2"
+    package static let commonSourceRevision = "E24.W23.authenticated-empty-fraction.v1"
+    package static let everydaySourceRevision = "E24.W24.authenticated-empty-fraction.v1"
 
     /// New source selection and producer, fresh public B compilation, exact whole
     /// document, and C's independently versioned W24 flat geometry proof.
-    public static func permitsEverydaySource(_ result:LayoutResult, request:CompileRequest,
+    package static func permitsEverydaySource(_ result:LayoutResult, request:CompileRequest,
                                               expectedResources:FontClosure) throws -> Bool {
         guard result.request.profile == .rhoeTeXW24,
               result.request.resources == expectedResources, result.displayList.resources == expectedResources,
@@ -31,7 +31,7 @@ public enum CompatibilityEmptyPaintEligibility {
 
     /// Exact Main9 replay and C's separately released flat proof. This is not a
     /// redirect of F02, a W24 proof, a current-token check or drawing admission.
-    public static func permitsCommonSource(_ result:LayoutResult, request:CompileRequest,
+    package static func permitsCommonSource(_ result:LayoutResult, request:CompileRequest,
                                             expectedResources:FontClosure) throws -> Bool {
         guard result.request.profile == .rhoeTeXW23,
               result.request.resources == expectedResources, result.displayList.resources == expectedResources,
@@ -47,7 +47,7 @@ public enum CompatibilityEmptyPaintEligibility {
         return try KaTeXEmptyFractionValidation.permitsCommonSource(result,expectedResources:expectedResources)
     }
 
-    public static func permits(_ result: LayoutResult, request: CompileRequest,
+    package static func permits(_ result: LayoutResult, request: CompileRequest,
                                expectedResources: FontClosure) throws -> Bool {
         guard result.request.profile == .rhoeTeXFeaturesV7,
               result.request.resources == expectedResources,
@@ -69,7 +69,7 @@ public enum CompatibilityEmptyPaintEligibility {
     /// saved execution values are never allowed to nominate those authorities.
     /// This overload proves source/layout eligibility only; drawing success,
     /// expected native size/overflow, binding/card and renderer are caller guards.
-    public static func permits(_ execution: NativeExecutionEvidence,
+    package static func permits(_ execution: NativeExecutionEvidence,
                                currentToken: RequestToken, currentRequest: CompileRequest,
                                expectedResources: FontClosure) throws -> Bool {
         guard try InspectionEncoding.encode(execution.token) == InspectionEncoding.encode(currentToken),

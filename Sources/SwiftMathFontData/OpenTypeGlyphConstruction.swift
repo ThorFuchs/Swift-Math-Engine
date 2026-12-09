@@ -1,48 +1,48 @@
 import SwiftMathModel
 
-public enum OpenTypeConstructionDirection: String, Encodable, Hashable, Sendable {
+package enum OpenTypeConstructionDirection: String, Encodable, Hashable, Sendable {
     case vertical, horizontal
 }
 
 /// Physical data key, independent of logical Unicode/source-node identity.
-public struct OpenTypeConstructionKey: Encodable, Hashable, Sendable {
-    public let font: FontResource
-    public let mathSHA256: SHA256Digest
-    public let baseGlyph: GlyphID
-    public let direction: OpenTypeConstructionDirection
+package struct OpenTypeConstructionKey: Encodable, Hashable, Sendable {
+    package let font: FontResource
+    package let mathSHA256: SHA256Digest
+    package let baseGlyph: GlyphID
+    package let direction: OpenTypeConstructionDirection
 }
 
-public struct OpenTypeGlyphVariant: Encodable, Sendable {
-    public let glyph: GlyphID
-    public let advance: FontDesignUnits
-    public let italicCorrection: FontDesignUnits?
+package struct OpenTypeGlyphVariant: Encodable, Sendable {
+    package let glyph: GlyphID
+    package let advance: FontDesignUnits
+    package let italicCorrection: FontDesignUnits?
 }
 
-public struct OpenTypeGlyphAssemblyPart: Encodable, Sendable {
-    public let glyph: GlyphID
-    public let startConnector, endConnector, fullAdvance: FontDesignUnits
-    public let isExtender: Bool
+package struct OpenTypeGlyphAssemblyPart: Encodable, Sendable {
+    package let glyph: GlyphID
+    package let startConnector, endConnector, fullAdvance: FontDesignUnits
+    package let isExtender: Bool
 }
 
-public struct OpenTypeGlyphAssembly: Encodable, Sendable {
-    public let italicCorrection: FontDesignUnits
+package struct OpenTypeGlyphAssembly: Encodable, Sendable {
+    package let italicCorrection: FontDesignUnits
     /// Original order: bottom to top vertically, left to right horizontally.
-    public let parts: [OpenTypeGlyphAssemblyPart]
+    package let parts: [OpenTypeGlyphAssemblyPart]
 }
 
 /// Trusted immutable data from the verified font, never decoded from an evidence
 /// record. Internal initializers also support malformed-table unit controls.
-public struct OpenTypeGlyphConstruction: Encodable, Sendable {
-    public let key: OpenTypeConstructionKey
-    public let minimumConnectorOverlap: FontDesignUnits
-    public let variants: [OpenTypeGlyphVariant]
-    public let assembly: OpenTypeGlyphAssembly?
+package struct OpenTypeGlyphConstruction: Encodable, Sendable {
+    package let key: OpenTypeConstructionKey
+    package let minimumConnectorOverlap: FontDesignUnits
+    package let variants: [OpenTypeGlyphVariant]
+    package let assembly: OpenTypeGlyphAssembly?
 }
 
 extension OpenTypeFontData {
     /// Byte-derived access does not activate a glyph in a prepared native profile.
     /// The raw decoder has already checked offsets, coverage, counts and flags.
-    public func construction(of glyph: GlyphID, direction: OpenTypeConstructionDirection) throws -> OpenTypeGlyphConstruction? {
+    package func construction(of glyph: GlyphID, direction: OpenTypeConstructionDirection) throws -> OpenTypeGlyphConstruction? {
         guard glyph.rawValue > 0, glyph.rawValue < resource.glyphCount else {
             throw OpenTypeDecodeFailure.missing("construction glyph")
         }

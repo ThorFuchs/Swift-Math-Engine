@@ -2,9 +2,9 @@ import SwiftMathModel
 
 /// Finite O3 physical closure derived from the shared logical routing and actual
 /// byte-derived constructions. A glyph in the font is not automatically in it.
-public struct OpenTypeConstructionInventory: Encodable, Sendable {
-    public let constructions: [UInt32: OpenTypeGlyphConstruction]
-    public let glyphs: [GlyphID]
+package struct OpenTypeConstructionInventory: Encodable, Sendable {
+    package let constructions: [UInt32: OpenTypeGlyphConstruction]
+    package let glyphs: [GlyphID]
     private let membership: [OpenTypeConstructionKey: Set<GlyphID>]
 
     package init(data: OpenTypeFontData) throws {
@@ -36,7 +36,7 @@ public struct OpenTypeConstructionInventory: Encodable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey { case revision, constructions, glyphs }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         struct Entry: Encodable {
             let logicalScalar: UInt32
             let construction: OpenTypeGlyphConstruction

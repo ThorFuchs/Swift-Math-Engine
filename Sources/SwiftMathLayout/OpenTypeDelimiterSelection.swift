@@ -1,26 +1,26 @@
 import SwiftMathModel
 import SwiftMathFontData
 
-public struct OpenTypeDelimiterGlyphPlacement: Encodable, Sendable {
-    public let measurement: OpenTypeGlyphMeasurement
-    public let x, baseline: FontDesignUnits
+package struct OpenTypeDelimiterGlyphPlacement: Encodable, Sendable {
+    package let measurement: OpenTypeGlyphMeasurement
+    package let x, baseline: FontDesignUnits
 }
 
 /// Native diagnostic values; never part of logical Core or notation. DU positions
 /// are local to this fence. origin locates that fence in the final point-space list.
-public struct OpenTypeDelimiterSelection: Encodable, Sendable {
-    public let nodeID, fenceID: NodeID
-    public let sourceOrigin: NotationOrigin
-    public let logicalScalar: UInt32?
-    public let intent: DelimiterIntent
-    public let style: MathStyle
-    public let cramped: Bool
-    public let pointSize: DrawingPoints
-    public let axis, target, logicalBottom, advance: FontDesignUnits
-    public let nullAdvance: DrawingPoints
-    public let plan: OpenTypeStretchPlan?
-    public let placements: [OpenTypeDelimiterGlyphPlacement]
-    public private(set) var origin: MathPoint
+package struct OpenTypeDelimiterSelection: Encodable, Sendable {
+    package let nodeID, fenceID: NodeID
+    package let sourceOrigin: NotationOrigin
+    package let logicalScalar: UInt32?
+    package let intent: DelimiterIntent
+    package let style: MathStyle
+    package let cramped: Bool
+    package let pointSize: DrawingPoints
+    package let axis, target, logicalBottom, advance: FontDesignUnits
+    package let nullAdvance: DrawingPoints
+    package let plan: OpenTypeStretchPlan?
+    package let placements: [OpenTypeDelimiterGlyphPlacement]
+    package private(set) var origin: MathPoint
 
     func translated(x: Double, y: Double) throws -> Self {
         var copy = self
@@ -29,13 +29,13 @@ public struct OpenTypeDelimiterSelection: Encodable, Sendable {
     }
 }
 
-public struct OpenTypeLayoutEvaluation: Encodable, Sendable {
-    public let outcome: NativeOutcome
-    public let delimiterSelections: [OpenTypeDelimiterSelection]
-    public let constructionSelections: [OpenTypeConstructionSelection]
-    public let fixedDelimiterSelections: [OpenTypeFixedDelimiterSelection]
-    public let resourceAccounting: OpenTypeLayoutResourceAccounting?
-    public let physicalAccentSelections: [OpenTypePhysicalAccentSelection]
+package struct OpenTypeLayoutEvaluation: Encodable, Sendable {
+    package let outcome: NativeOutcome
+    package let delimiterSelections: [OpenTypeDelimiterSelection]
+    package let constructionSelections: [OpenTypeConstructionSelection]
+    package let fixedDelimiterSelections: [OpenTypeFixedDelimiterSelection]
+    package let resourceAccounting: OpenTypeLayoutResourceAccounting?
+    package let physicalAccentSelections: [OpenTypePhysicalAccentSelection]
 
     init(outcome: NativeOutcome, delimiterSelections: [OpenTypeDelimiterSelection],
          constructionSelections: [OpenTypeConstructionSelection] = [],
@@ -50,7 +50,7 @@ public struct OpenTypeLayoutEvaluation: Encodable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey { case outcome, delimiterSelections, constructionSelections, fixedDelimiterSelections, resourceAccounting, physicalAccentSelections }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy:CodingKeys.self)
         try container.encode(outcome,forKey:.outcome)
         try container.encode(delimiterSelections,forKey:.delimiterSelections)
@@ -67,18 +67,18 @@ public struct OpenTypeLayoutEvaluation: Encodable, Sendable {
 /// while `pointSize` is the actual nominal-text render size. A ready variant's
 /// placements keep native baseline zero; an assembly uses the nominal MATH axis.
 /// E ACKed this additive inspection route; it is emitted only by new execution.
-public struct OpenTypeFixedDelimiterSelection: Encodable, Sendable {
-    public let nodeID: NodeID
-    public let sourceOrigin: NotationOrigin
-    public let logicalScalar: UInt32?
-    public let intent: DelimiterIntent
-    public let style: MathStyle
-    public let cramped: Bool
-    public let pointSize: DrawingPoints
-    public let axis, target, logicalBottom, advance: FontDesignUnits
-    public let plan: OpenTypeStretchPlan?
-    public let placements: [OpenTypeDelimiterGlyphPlacement]
-    public private(set) var origin: MathPoint
+package struct OpenTypeFixedDelimiterSelection: Encodable, Sendable {
+    package let nodeID: NodeID
+    package let sourceOrigin: NotationOrigin
+    package let logicalScalar: UInt32?
+    package let intent: DelimiterIntent
+    package let style: MathStyle
+    package let cramped: Bool
+    package let pointSize: DrawingPoints
+    package let axis, target, logicalBottom, advance: FontDesignUnits
+    package let plan: OpenTypeStretchPlan?
+    package let placements: [OpenTypeDelimiterGlyphPlacement]
+    package private(set) var origin: MathPoint
 
     func translated(x: Double, y: Double) throws -> Self {
         var copy = self
@@ -90,25 +90,25 @@ public struct OpenTypeFixedDelimiterSelection: Encodable, Sendable {
 /// Native ledger for radicals/operators/implicit fraction signs, without inventing
 /// source endpoint/fence identities. DU placements are local to the original node;
 /// origin is that node's translation in the final point-space display list.
-public struct OpenTypeConstructionSelection: Encodable, Sendable {
-    public enum Kind: String, Encodable, Sendable {
+package struct OpenTypeConstructionSelection: Encodable, Sendable {
+    package enum Kind: String, Encodable, Sendable {
         case radical, displayOperator
         /// The actual fraction node owns implicit delimiters; no source endpoint
         /// or enclosing fence ID is manufactured for these physical operations.
         case fractionLeftDelimiter, fractionRightDelimiter
         case horizontalDecoration
     }
-    public let kind: Kind
-    public let nodeID: NodeID
-    public let sourceOrigin: NotationOrigin
-    public let logicalScalar: UInt32
-    public let style: MathStyle
-    public let cramped: Bool
-    public let pointSize: DrawingPoints
-    public let plan: OpenTypeStretchPlan
-    public let displayOperator: OpenTypeDisplayOperatorPlan?
-    public let placements: [OpenTypeDelimiterGlyphPlacement]
-    public private(set) var origin: MathPoint
+    package let kind: Kind
+    package let nodeID: NodeID
+    package let sourceOrigin: NotationOrigin
+    package let logicalScalar: UInt32
+    package let style: MathStyle
+    package let cramped: Bool
+    package let pointSize: DrawingPoints
+    package let plan: OpenTypeStretchPlan
+    package let displayOperator: OpenTypeDisplayOperatorPlan?
+    package let placements: [OpenTypeDelimiterGlyphPlacement]
+    package private(set) var origin: MathPoint
 
     func translated(x: Double, y: Double) throws -> Self {
         var copy = self

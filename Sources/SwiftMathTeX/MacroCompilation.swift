@@ -3,7 +3,7 @@ import SwiftMathCatalog
 
 extension TeXCompiler: MacroCompiling {
     /// A single real parse with request-local expansion; unsupported syntax rejects.
-    public func compileMacro(_ request: MacroCompileRequest) throws -> MacroCompileOutcome {
+    package func compileMacro(_ request: MacroCompileRequest) throws -> MacroCompileOutcome {
         let compile = request.compile, source = compile.sources.primary
         func reject(_ code: Diagnostic.Code, _ message: String) -> MacroCompileOutcome {
             .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,

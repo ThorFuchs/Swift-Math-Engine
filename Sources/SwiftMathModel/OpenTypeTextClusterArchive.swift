@@ -2,27 +2,27 @@ import Foundation
 
 /// Inspectable, versioned sidecar carrying complete text-cluster ownership
 /// alongside its exact layout. Decoding alone never grants live authority.
-public struct OpenTypeTextClusterArchive: Codable, Hashable, Sendable {
-    public struct Cluster: Codable, Hashable, Sendable {
-        public let operationIndex: Int
-        public let nodes: [NodeID]
-        public let spans: [SourceSpan]
+package struct OpenTypeTextClusterArchive: Codable, Hashable, Sendable {
+    package struct Cluster: Codable, Hashable, Sendable {
+        package let operationIndex: Int
+        package let nodes: [NodeID]
+        package let spans: [SourceSpan]
         package init(operationIndex: Int, nodes: [NodeID], spans: [SourceSpan]) {
             self.operationIndex = operationIndex; self.nodes = nodes; self.spans = spans
         }
     }
-    public static let revision = "E26.STIX.text-cluster-sidecar.v1"
-    public let revision: String
+    package static let revision = "E26.STIX.text-cluster-sidecar.v1"
+    package let revision: String
     /// Opaque inspection bytes. A decoded archive does not authenticate notation.
-    public let layoutBytes: Data
-    public let clusters: [Cluster]
+    package let layoutBytes: Data
+    package let clusters: [Cluster]
 
     package init(layout: LayoutResult, clusters: [Cluster]) throws {
         self.revision = Self.revision; self.layoutBytes = try InspectionEncoding.encode(layout); self.clusters = clusters
         try validate(against: layout)
     }
     private enum CodingKeys: String, CodingKey { case revision, layoutBytes, clusters }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         revision = try c.decode(String.self, forKey: .revision)
         layoutBytes = try c.decode(Data.self, forKey: .layoutBytes)
@@ -32,7 +32,7 @@ public struct OpenTypeTextClusterArchive: Codable, Hashable, Sendable {
 
     /// Checks structure and exact binding. Authentic replay additionally needs
     /// a live compiler/owner and rederivation via the layout's verify method.
-    public func validate(against layout: LayoutResult) throws {
+    package func validate(against layout: LayoutResult) throws {
         guard revision == Self.revision, try InspectionEncoding.encode(layout) == layoutBytes,
               clusters.count <= layout.request.notation.budgets.drawOperations else {
             throw ContractError.invalid("Cluster sidecar layout, version or budget mismatch")

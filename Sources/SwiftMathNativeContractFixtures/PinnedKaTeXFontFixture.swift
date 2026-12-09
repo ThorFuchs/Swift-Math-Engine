@@ -9,13 +9,13 @@ import SwiftMathKaTeXResources
 
 /// Test-only Main-Regular font handle owner. No registration, fallback, resolver,
 /// production preparation or layout. Confined to its creating thread and lifetime.
-public final class PinnedKaTeXFontFixture: NativeFontAccess {
-    public let closure: FontClosure
+package final class PinnedKaTeXFontFixture: NativeFontAccess {
+    package let closure: FontClosure
     private let owner: pthread_t
     private var graphicsFont: CGFont?
     private var active = false
 
-    public init() throws {
+    package init() throws {
         closure = try ContractFixtures.drawingResources()
         owner = pthread_self()
         guard let url = KaTeXFontAssets.fontURL(fileName: "KaTeX_Main-Regular.ttf") else {
@@ -33,7 +33,7 @@ public final class PinnedKaTeXFontFixture: NativeFontAccess {
         }
         graphicsFont = font
     }
-    public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
                                  body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         try checkContext()
         guard !active, let graphicsFont, id == closure.fonts[0].id, pointSize.value > 0 else {
@@ -55,7 +55,7 @@ public final class PinnedKaTeXFontFixture: NativeFontAccess {
         try body(font)
         return receipt
     }
-    public func close() throws {
+    package func close() throws {
         try checkContext()
         guard !active else { throw ContractError.invalid("Cannot close a font during its callback") }
         graphicsFont = nil // No global registrations were created; no unrelated font can be removed.

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Closed environment vocabulary. A registry selection separately activates source spellings.
-public enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable {
+package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable {
     case matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix, smallmatrix
     case array, darray, cases, dcases, rcases, drcases
     case matrixStar = "matrix*", pmatrixStar = "pmatrix*", bmatrixStar = "bmatrix*"
@@ -10,20 +10,20 @@ public enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable 
     case alignStar = "align*", gatherStar = "gather*", alignatStar = "alignat*", equationStar = "equation*", split
 
     /// Frozen W13 vocabulary in original order; old-profile controls remain23.
-    public static let legacyCases: [Self] = [.matrix,.pmatrix,.bmatrix,.Bmatrix,.vmatrix,.Vmatrix,.smallmatrix,
+    package static let legacyCases: [Self] = [.matrix,.pmatrix,.bmatrix,.Bmatrix,.vmatrix,.Vmatrix,.smallmatrix,
         .array,.darray,.cases,.dcases,.rcases,.drcases,.matrixStar,.pmatrixStar,.bmatrixStar,
         .BmatrixStar,.vmatrixStar,.VmatrixStar,.subarray,.aligned,.gathered,.alignedat]
-    public static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split]
-    public var isDisplayEnvironment: Bool { Self.displayCases.contains(self) }
+    package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split]
+    package var isDisplayEnvironment: Bool { Self.displayCases.contains(self) }
 
-    public static let primary: [Self] = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix,
+    package static let primary: [Self] = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix,
         .smallmatrix, .array, .darray, .cases, .dcases, .rcases, .drcases]
-    public var isCases: Bool { [.cases, .dcases, .rcases, .drcases].contains(self) }
-    public var isArray: Bool { self == .array || self == .darray }
-    public var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(self) }
-    public var isSmall: Bool { self == .smallmatrix || self == .subarray }
-    public var isStarred: Bool { [.matrixStar,.pmatrixStar,.bmatrixStar,.BmatrixStar,.vmatrixStar,.VmatrixStar].contains(self) }
-    public var cellStyle: MathStyle {
+    package var isCases: Bool { [.cases, .dcases, .rcases, .drcases].contains(self) }
+    package var isArray: Bool { self == .array || self == .darray }
+    package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(self) }
+    package var isSmall: Bool { self == .smallmatrix || self == .subarray }
+    package var isStarred: Bool { [.matrixStar,.pmatrixStar,.bmatrixStar,.BmatrixStar,.vmatrixStar,.VmatrixStar].contains(self) }
+    package var cellStyle: MathStyle {
         switch self {
         case .smallmatrix, .subarray: .script
         case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split: .display
@@ -32,21 +32,21 @@ public enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable 
     }
 }
 
-public enum TableColumnAlignment: String, Codable, Hashable, Sendable { case left, center, right }
+package enum TableColumnAlignment: String, Codable, Hashable, Sendable { case left, center, right }
 
 /// Logical configuration only. Measured widths, row struts and coordinates belong to layout.
-public struct TableIntent: Codable, Hashable, Sendable {
-    public let environment: TableEnvironment
-    public let columnAlignments: [TableColumnAlignment]
-    public let alignmentPairs: Int?
-    public let authoring: TableAuthoringIntent?
-    public let displayProvenance: DisplayEnvironmentProvenance?
-    public let ignoredDisplayBreaks: [IgnoredDisplayBreak]
-    public init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = []) {
+package struct TableIntent: Codable, Hashable, Sendable {
+    package let environment: TableEnvironment
+    package let columnAlignments: [TableColumnAlignment]
+    package let alignmentPairs: Int?
+    package let authoring: TableAuthoringIntent?
+    package let displayProvenance: DisplayEnvironmentProvenance?
+    package let ignoredDisplayBreaks: [IgnoredDisplayBreak]
+    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = []) {
         self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks
     }
     private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(environment:try c.decode(TableEnvironment.self,forKey:.environment),
             columnAlignments:try c.decode([TableColumnAlignment].self,forKey:.columnAlignments),
@@ -55,33 +55,33 @@ public struct TableIntent: Codable, Hashable, Sendable {
             displayProvenance:try c.decodeIfPresent(DisplayEnvironmentProvenance.self,forKey:.displayProvenance),
             ignoredDisplayBreaks:try c.decodeIfPresent([IgnoredDisplayBreak].self,forKey:.ignoredDisplayBreaks) ?? [])
     }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy:CodingKeys.self)
         try c.encode(environment,forKey:.environment);try c.encode(columnAlignments,forKey:.columnAlignments)
         try c.encodeIfPresent(alignmentPairs,forKey:.alignmentPairs);try c.encodeIfPresent(authoring,forKey:.authoring)
         try c.encodeIfPresent(displayProvenance,forKey:.displayProvenance)
         if !ignoredDisplayBreaks.isEmpty { try c.encode(ignoredDisplayBreaks,forKey:.ignoredDisplayBreaks) }
     }
-    public var cellStyle: MathStyle { environment.cellStyle }
-    public var resetsCellFont: Bool { true }
-    public var isCases: Bool { environment.isCases }
-    public var isArray: Bool { environment.isArray }
-    public var isAlignment: Bool { environment.isAlignment }
-    public var isSmall: Bool { environment.isSmall }
+    package var cellStyle: MathStyle { environment.cellStyle }
+    package var resetsCellFont: Bool { true }
+    package var isCases: Bool { environment.isCases }
+    package var isArray: Bool { environment.isArray }
+    package var isAlignment: Bool { environment.isAlignment }
+    package var isSmall: Bool { environment.isSmall }
 }
 
-public enum TableContract {
-    public static let revision = "W13.TABLE.v1"
-    public static let schemaVersion = 6
-    public static let maximumRows = 1_024
-    public static let maximumColumns = 256
-    public static let maximumCells = 16_384
-    public static let paddingRecipeID = "W13.table.padding.v1"
-    public static let fenceRecipeID = "W13.table.fence.v1"
-    public static let alignmentPrefixRecipeID = "W13.table.alignment-prefix.v1"
+package enum TableContract {
+    package static let revision = "W13.TABLE.v1"
+    package static let schemaVersion = 6
+    package static let maximumRows = 1_024
+    package static let maximumColumns = 256
+    package static let maximumCells = 16_384
+    package static let paddingRecipeID = "W13.table.padding.v1"
+    package static let fenceRecipeID = "W13.table.fence.v1"
+    package static let alignmentPrefixRecipeID = "W13.table.alignment-prefix.v1"
 
     /// Run before flattening children or multiplying caller-controlled dimensions.
-    public static func validate(rows: [[NodeID]], intent: TableIntent, budgets: EngineBudgets) throws {
+    package static func validate(rows: [[NodeID]], intent: TableIntent, budgets: EngineBudgets) throws {
         let r = rows.count, c = intent.columnAlignments.count
         guard r <= maximumRows, c <= maximumColumns else { throw ContractError.limitExceeded("table dimensions") }
         if r == 0 {
@@ -148,17 +148,17 @@ public enum TableContract {
 }
 
 /// Finite source activation passed without a Catalog dependency; not native admission.
-public struct TableSelection: Codable, Hashable, Sendable {
-    public let registry: RegistryIdentity
-    public let environments: [TableEnvironment]
-    public init(registry: RegistryIdentity, environments: [TableEnvironment]) throws {
+package struct TableSelection: Codable, Hashable, Sendable {
+    package let registry: RegistryIdentity
+    package let environments: [TableEnvironment]
+    package init(registry: RegistryIdentity, environments: [TableEnvironment]) throws {
         guard !environments.isEmpty, Set(environments).count == environments.count else {
             throw ContractError.invalid("Empty or duplicate table selection")
         }
         self.registry = registry; self.environments = environments
     }
     private enum CodingKeys: CodingKey { case registry, environments }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(registry: c.decode(RegistryIdentity.self, forKey: .registry),
             environments: c.decode([TableEnvironment].self, forKey: .environments))

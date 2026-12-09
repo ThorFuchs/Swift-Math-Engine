@@ -1,24 +1,24 @@
 import Foundation
 
-public enum NegatedRelationKind: String, Codable, Hashable, Sendable {
+package enum NegatedRelationKind: String, Codable, Hashable, Sendable {
     case notEqual, notElementOf
-    public var logicalText: String { self == .notEqual ? "≠" : "∉" }
+    package var logicalText: String { self == .notEqual ? "≠" : "∉" }
 }
 
 /// Canonical pinned builtin metadata, not author macro execution. Helper documents
 /// are independent definition provenance; the char function source is never run.
-public struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
-    public let macroName, path, blobSHA: String
-    public let line: Int
-    public let kind: NegatedRelationKind
-    public let replacement: SourceDocument
-    public let definitionSources: [SourceDocument]
-    public let expansionHops: [String]
-    public let expansionSteps: Int
-    public var logicalText: String { kind.logicalText }
-    public var recipeID: String { "W24.relation." + kind.rawValue }
-    public var definitionSpan: SourceSpan { .init(source:replacement.key,start:0,end:replacement.text.utf8.count) }
-    public static let names = ["\\neq","\\ne","≠","\\notin","∉"]
+package struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
+    package let macroName, path, blobSHA: String
+    package let line: Int
+    package let kind: NegatedRelationKind
+    package let replacement: SourceDocument
+    package let definitionSources: [SourceDocument]
+    package let expansionHops: [String]
+    package let expansionSteps: Int
+    package var logicalText: String { kind.logicalText }
+    package var recipeID: String { "W24.relation." + kind.rawValue }
+    package var definitionSpan: SourceSpan { .init(source:replacement.key,start:0,end:replacement.text.utf8.count) }
+    package static let names = ["\\neq","\\ne","≠","\\notin","∉"]
     private struct Row { let kind:NegatedRelationKind; let line:Int; let hops:[String] }
     private static let rows: [String:Row] = [
         "\\neq": Row(kind:.notEqual,line:296,hops:["\\neq","\\not","\\char","\\char"]),
@@ -44,7 +44,7 @@ public struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
         return .init(key:.init(documentID:"katex:"+W23Contract.katexCommit+":src/macros.ts:"+name,revision:1),
             text:text,profile:W23Contract.sourceProfile)
     }
-    public init(macroName:String) throws {
+    package init(macroName:String) throws {
         guard Self.names.contains(where:{$0.utf8.elementsEqual(macroName.utf8)}),let row = Self.rows[macroName] else {
             throw ContractError.invalid("Unknown finite relation builtin")
         }
@@ -55,12 +55,12 @@ public struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
         for name in row.hops where seen.insert(name).inserted { values.append(try Self.source(name)) }
         definitionSources = values
     }
-    public func validate() throws {
+    package func validate() throws {
         let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
         guard try e.encode(self) == e.encode(Self(macroName:macroName)) else { throw ContractError.invalid("Changed finite relation definition/hops/charge") }
     }
     private enum CodingKeys:CodingKey { case macroName,path,blobSHA,line,kind,replacement,definitionSources,expansionHops,expansionSteps }
-    public init(from decoder:any Decoder) throws {
+    package init(from decoder:any Decoder) throws {
         let c = try decoder.container(keyedBy:CodingKeys.self)
         macroName = try c.decode(String.self,forKey:.macroName); path = try c.decode(String.self,forKey:.path)
         blobSHA = try c.decode(String.self,forKey:.blobSHA); line = try c.decode(Int.self,forKey:.line)
@@ -71,19 +71,19 @@ public struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
     }
 }
 
-public struct NegatedRelationIntent: Codable, Hashable, Sendable {
-    public let revision, builtinName: String
-    public let kind: NegatedRelationKind
-    public init(builtinName:String) throws {
+package struct NegatedRelationIntent: Codable, Hashable, Sendable {
+    package let revision, builtinName: String
+    package let kind: NegatedRelationKind
+    package init(builtinName:String) throws {
         revision = "W24.RelationIntent.v1"; self.builtinName = builtinName
         kind = try RelationBuiltinDefinition(macroName:builtinName).kind
     }
-    public func validate() throws {
+    package func validate() throws {
         let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
         guard try e.encode(self) == e.encode(Self(builtinName:builtinName)) else { throw ContractError.invalid("Changed finite relation intent") }
     }
     private enum CodingKeys:CodingKey { case revision,builtinName,kind }
-    public init(from decoder:any Decoder) throws {
+    package init(from decoder:any Decoder) throws {
         let c = try decoder.container(keyedBy:CodingKeys.self); revision = try c.decode(String.self,forKey:.revision)
         builtinName = try c.decode(String.self,forKey:.builtinName); kind = try c.decode(NegatedRelationKind.self,forKey:.kind)
         try validate()

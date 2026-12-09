@@ -7,27 +7,27 @@ import SwiftMathNotation
 /// The released first-slice compatibility subset, with isolated state per call.
 /// No author macro or package loader is installed. Registry capability declarations
 /// are not treated as proof that an algorithm has been implemented.
-public struct TeXCompiler: CompatibilityCompiling, TextCompiling {
+package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
     /// Frozen legacy contexts keep their producer and serialized output contract.
-    public static let revision = "W01.B.TeX.v2"
-    public static let greekRevision = "W07.B.TeX.greek.v2"
-    public static let symbolsRevision = "W08.B.TeX.symbols.v1"
-    public static let fontStyleRevision = "W09.B.TeX.fontstyle.v1"
-    public static let operatorDelimiterRevision = "W10.B.TeX.opdelim.v1"
-    public static let tablesRevision = "W13.B.TeX.tables.v1"
-    public static let tablesStretchRevision = "W13.B.TeX.tables.v2"
-    public static let authoringRevision = "W14.B.TeX.authoring.v1"
-    public static let authoringStretchRevision = "W14.B.TeX.authoring.v2"
-    public static let featuresRevision = "W16.B.TeX.features.v1"
-    public static let featuresDotlessRevision = "W16.B.TeX.features-dotless.v1"
-    public static let featuresStretchDotlessRevision = "W18.B.TeX.features-stretch.v1"
-    public static let featuresDisplayDotlessRevision = "W18.B.TeX.features-display.v1"
-    public static let featuresStretchDotlessV2Revision = "W18.B.TeX.features-stretch.v2"
-    public static let featuresDisplayDotlessV2Revision = "W18.B.TeX.features-display.v2"
-    public static let featuresConvergenceRevision = "W19.B.TeX.features-display.v1"
-    public let registry: RegistrySnapshot
+    package static let revision = "W01.B.TeX.v2"
+    package static let greekRevision = "W07.B.TeX.greek.v2"
+    package static let symbolsRevision = "W08.B.TeX.symbols.v1"
+    package static let fontStyleRevision = "W09.B.TeX.fontstyle.v1"
+    package static let operatorDelimiterRevision = "W10.B.TeX.opdelim.v1"
+    package static let tablesRevision = "W13.B.TeX.tables.v1"
+    package static let tablesStretchRevision = "W13.B.TeX.tables.v2"
+    package static let authoringRevision = "W14.B.TeX.authoring.v1"
+    package static let authoringStretchRevision = "W14.B.TeX.authoring.v2"
+    package static let featuresRevision = "W16.B.TeX.features.v1"
+    package static let featuresDotlessRevision = "W16.B.TeX.features-dotless.v1"
+    package static let featuresStretchDotlessRevision = "W18.B.TeX.features-stretch.v1"
+    package static let featuresDisplayDotlessRevision = "W18.B.TeX.features-display.v1"
+    package static let featuresStretchDotlessV2Revision = "W18.B.TeX.features-stretch.v2"
+    package static let featuresDisplayDotlessV2Revision = "W18.B.TeX.features-display.v2"
+    package static let featuresConvergenceRevision = "W19.B.TeX.features-display.v1"
+    package let registry: RegistrySnapshot
     let fontRecipes: [FontRecipeKey: FontAtomRecipe]
-    public var producerRevision: String {
+    package var producerRevision: String {
         if registry.isW24EverydaySource { return W24Contract.compilerProducer }
         if registry.isW23RawDataLiteral { return RawDataContract.compilerProducer }
         if registry.isW23CommonSource { return W23Contract.compilerProducer }
@@ -51,7 +51,7 @@ public struct TeXCompiler: CompatibilityCompiling, TextCompiling {
         }
     }
 
-    public init(registry: RegistrySnapshot) {
+    package init(registry: RegistrySnapshot) {
         self.registry = registry
         let selection = Set(registry.manifest.fontStyle?.recipeIDs ?? [])
         var index: [FontRecipeKey: FontAtomRecipe] = [:]
@@ -64,9 +64,9 @@ public struct TeXCompiler: CompatibilityCompiling, TextCompiling {
         for key in ambiguous { index.removeValue(forKey: key) }
         self.fontRecipes = index
     }
-    public init() throws { self.init(registry: try .firstSlice()) }
+    package init() throws { self.init(registry: try .firstSlice()) }
 
-    public func compile(_ request: CompileRequest) throws -> CompileOutcome {
+    package func compile(_ request: CompileRequest) throws -> CompileOutcome {
         let source = request.sources.primary
         func reject(_ code: Diagnostic.Code, _ message: String, _ range: Range<Int>) -> CompileOutcome {
             .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,
@@ -134,7 +134,7 @@ public struct TeXCompiler: CompatibilityCompiling, TextCompiling {
 
     /// Explicit text source entry. This bounded selection does not enable user
     /// macro definitions, native layout, or any historical source profile.
-    public func compileText(_ request: TextCompileRequest) throws -> TextCompileOutcome {
+    package func compileText(_ request: TextCompileRequest) throws -> TextCompileOutcome {
         let compile = request.compile, source = compile.sources.primary
         func reject(_ code: Diagnostic.Code, _ message: String, _ range: Range<Int>) -> TextCompileOutcome {
             .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,

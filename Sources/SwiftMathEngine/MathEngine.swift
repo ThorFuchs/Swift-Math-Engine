@@ -2,7 +2,7 @@ import SwiftMathModel
 
 /// Public boundary with explicit absent dependencies. Does not parse, prepare, lay out,
 /// draw, export, invoke JS, or return successful blank stand-ins by default.
-public final class MathEngine {
+package final class MathEngine {
     private let compiler: (any CompatibilityCompiling)?
     private let preparer: (any MathResourcePreparing)?
     private let layouter: (any MathLayingOut)?
@@ -14,7 +14,7 @@ public final class MathEngine {
     private let textKaTeXUnicodeLayouter: (any TextKaTeXUnicodeLayingOut)?
     private let textKaTeXAccentLayouter: (any TextKaTeXAccentLayingOut)?
     private let textOpenTypeLayouter: (any TextOpenTypeLayingOut)?
-    public init(compiler: (any CompatibilityCompiling)? = nil,
+    package init(compiler: (any CompatibilityCompiling)? = nil,
                 preparer: (any MathResourcePreparing)? = nil,
                 layouter: (any MathLayingOut)? = nil,
                 exporter: (any CoreExporting)? = nil,
@@ -36,7 +36,7 @@ public final class MathEngine {
         self.textKaTeXAccentLayouter = textKaTeXAccentLayouter
     }
 
-    public func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard let textKaTeXAccentLayouter else { return .unavailable([missing(.layout)]) }
         let outcome = try textKaTeXAccentLayouter.layoutAccentTextKaTeX(request)
         if case .laidOut(let result) = outcome,
@@ -46,7 +46,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard let textKaTeXUnicodeLayouter else { return .unavailable([missing(.layout)]) }
         let outcome = try textKaTeXUnicodeLayouter.layoutUnicodeTextKaTeX(request)
         if case .laidOut(let result) = outcome,
@@ -56,7 +56,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard let textKaTeXStyledLayouter else { return .unavailable([missing(.layout)]) }
         let outcome = try textKaTeXStyledLayouter.layoutStyledTextKaTeX(request)
         if case .laidOut(let result) = outcome,
@@ -66,7 +66,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
+    package func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
         guard let textOpenTypeLayouter else { return .unavailable([missing(.layout)]) }
         let outcome = try textOpenTypeLayouter.layoutTextOpenType(projection, request: request)
         if case .laidOut(let result) = outcome,
@@ -76,7 +76,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
+    package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
         guard let textKaTeXLayouter else { return .unavailable([missing(.layout)]) }
         let outcome = try textKaTeXLayouter.layoutTextKaTeX(request)
         if case .laidOut(let result) = outcome,
@@ -86,7 +86,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func exportText(_ compilation: AuthenticatedTextCompilation,
+    package func exportText(_ compilation: AuthenticatedTextCompilation,
                            target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
         guard let textExporter else { return .unavailable([missing(.core)]) }
         let outcome = try textExporter.exportText(compilation, target: target)
@@ -97,7 +97,7 @@ public final class MathEngine {
         return outcome
     }
 
-    public func compileText(_ request: TextCompileRequest) throws -> TextCompilationAvailability {
+    package func compileText(_ request: TextCompileRequest) throws -> TextCompilationAvailability {
         guard let textCompiler else { return .unavailable([missing(.source)]) }
         let outcome = try textCompiler.compileText(request)
         if case .compiled(let compilation) = outcome, compilation.request != request {
@@ -108,12 +108,12 @@ public final class MathEngine {
 
     /// Inspection never transfers authority: reactivation recompiles the exact
     /// current request using the installed frontend.
-    public func recompileTextInspection(_ inspection: TextCompilationInspection,
+    package func recompileTextInspection(_ inspection: TextCompilationInspection,
                                         current request: TextCompileRequest) throws -> TextCompilationAvailability {
         guard inspection.request == request else { throw ContractError.invalid("Text inspection belongs to another request") }
         return try compileText(request)
     }
-    public func compile(_ request: CompileRequest) throws -> CompilationAvailability {
+    package func compile(_ request: CompileRequest) throws -> CompilationAvailability {
         guard let compiler else { return .unavailable([missing(.source)]) }
         let outcome = try compiler.compile(request)
         if case .notRun = outcome { throw ContractError.invalid("Compiler dependency returned notRun") }
@@ -122,7 +122,7 @@ public final class MathEngine {
             request: request, compile: outcome, native: .notImplemented, core: nil, comparison: .notRun)
         return .completed(outcome)
     }
-    public func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
+    package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
         guard let preparer else { return .unavailable([missing(.resources)]) }
         let result = try preparer.prepare(request)
         if case .prepared(let receipt) = result, receipt.request != request {
@@ -130,7 +130,7 @@ public final class MathEngine {
         }
         return result
     }
-    public func layout(_ request: LayoutRequest) throws -> NativeOutcome {
+    package func layout(_ request: LayoutRequest) throws -> NativeOutcome {
         guard let layouter else { return .unavailable([missing(.layout)]) }
         let result = try layouter.layout(request)
         if case .laidOut(let layout) = result, layout.request != request {
@@ -138,7 +138,7 @@ public final class MathEngine {
         }
         return result
     }
-    public func export(_ notation: ValidatedNotationDocument, target: CoreTarget = .candidate2025) throws -> CoreExportOutcome {
+    package func export(_ notation: ValidatedNotationDocument, target: CoreTarget = .candidate2025) throws -> CoreExportOutcome {
         guard let exporter else { return .unavailable([missing(.core)]) }
         let result = try exporter.export(notation, target: target)
         if case .exported(let bundle) = result, bundle.notation != notation || bundle.coreSnapshot != target {

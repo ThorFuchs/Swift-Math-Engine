@@ -3,16 +3,16 @@ import SwiftMathFontData
 
 /// Finite text-only layout from a live combined owner and authenticated clusters.
 /// Mixed math, multiple style runs and accents are not selected by this entry.
-public struct OpenTypeStyledTextLayout {
+package struct OpenTypeStyledTextLayout {
     private let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
-    public init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
+    package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
         guard metrics.profile == .openTypeW24, metrics.ownerIdentity == requestGate.ownerIdentity,
               metrics.closure == requestGate.closure else { throw ContractError.invalid("Styled layout owner mismatch") }
         self.metrics = metrics; gate = requestGate
     }
 
-    public func layout(_ prepared: PreparedOpenTypeStyledText) throws -> LayoutResult {
+    package func layout(_ prepared: PreparedOpenTypeStyledText) throws -> LayoutResult {
         try gate.validate(prepared.mathRequest, token: prepared.token)
         let request = prepared.request
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.notation == request.notation,

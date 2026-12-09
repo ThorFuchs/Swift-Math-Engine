@@ -2,28 +2,28 @@ import SwiftMathModel
 
 /// Exact E25 logical selection with raw physical/attachment proof. This does not
 /// assert source acceptance, sufficient stretch or a successful native outline.
-public struct OpenTypeW25FontInventory: Encodable, Sendable {
-    public static let revision = "W25.C.raw-logical-font-inventory.structural.v1"
-    public let stage = "byteDerivedOnlyNotNativePreparation"
-    public let logicalMap, sourceRegistry: RegistryIdentity
-    public let font: FontResource
-    public let mathSHA256: SHA256Digest
-    public let decoderRevision, devicePolicy: String
-    public let scalars: [OpenTypeW23FontInventory.Scalar]
-    public let missingScalars: [UInt32]
-    public let verticalConstructions, horizontalConstructions: [OpenTypeGlyphConstruction]
-    public let inheritedAutomaticDelimiters: OpenTypeConstructionInventory
-    public let physicalGlyphs: [GlyphID]
-    public let workEntries: Int
-    public struct Accent: Encodable, Sendable {
-        public let logicalScalar: UInt32
-        public let glyph: GlyphID?
-        public let topAttachment: FontDesignUnits?
-        public let hasHorizontalConstruction: Bool
+package struct OpenTypeW25FontInventory: Encodable, Sendable {
+    package static let revision = "W25.C.raw-logical-font-inventory.structural.v1"
+    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let logicalMap, sourceRegistry: RegistryIdentity
+    package let font: FontResource
+    package let mathSHA256: SHA256Digest
+    package let decoderRevision, devicePolicy: String
+    package let scalars: [OpenTypeW23FontInventory.Scalar]
+    package let missingScalars: [UInt32]
+    package let verticalConstructions, horizontalConstructions: [OpenTypeGlyphConstruction]
+    package let inheritedAutomaticDelimiters: OpenTypeConstructionInventory
+    package let physicalGlyphs: [GlyphID]
+    package let workEntries: Int
+    package struct Accent: Encodable, Sendable {
+        package let logicalScalar: UInt32
+        package let glyph: GlyphID?
+        package let topAttachment: FontDesignUnits?
+        package let hasHorizontalConstruction: Bool
     }
-    public let accents: [Accent]
+    package let accents: [Accent]
 
-    public init(data: OpenTypeFontData) throws {
+    package init(data: OpenTypeFontData) throws {
         try self.init(data:data,profile:.openTypeW25)
     }
 

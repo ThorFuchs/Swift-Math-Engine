@@ -28,13 +28,13 @@ extension W23Contract {
         "e09-font-e9823391f46c1cdc80b10309",
         "e09-font-ffb28b9a77705faa8c8792ed",
     ]
-    public static let selectedFontRecipeIDs: Set<String> = {
+    package static let selectedFontRecipeIDs: Set<String> = {
         let all = Set(FontStyleContract.recipes.map(\.id))
         guard all.count == 6635, excludedFontRecipeIDs.isSubset(of: all) else { return [] }
         let selected = all.subtracting(excludedFontRecipeIDs)
         return selected.count == 6611 ? selected : []
     }()
-    public static func admitsSelectedFontRecipe(_ recipe: FontAtomRecipe) -> Bool {
+    package static func admitsSelectedFontRecipe(_ recipe: FontAtomRecipe) -> Bool {
         selectedFontRecipeIDs.contains(recipe.id) && FontStyleContract.admits(recipe)
     }
 }

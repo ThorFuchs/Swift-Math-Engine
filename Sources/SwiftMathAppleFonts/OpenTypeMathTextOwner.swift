@@ -7,9 +7,9 @@ import SwiftMathNativeContracts
 
 /// A new combined resource owner around the unchanged W24 math request gate.
 /// The initial physical selection is one same-style text-only source run.
-public final class OpenTypeMathTextOwner: NativeFontAccess {
-    public let math: OpenTypeFontProvider
-    public let closure: FontClosure
+package final class OpenTypeMathTextOwner: NativeFontAccess {
+    package let math: OpenTypeFontProvider
+    package let closure: FontClosure
     private let thread: pthread_t
     private let shapers: [OpenTypeTextFace: OpenTypeStyledTextShaper]
     private let size: DrawingPoints
@@ -19,13 +19,13 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     private var expandedFonts = false
     private var closed = false
 
-    public convenience init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints) throws {
+    package convenience init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints) throws {
         try self.init(mathData: mathData, textData: textData, nominalSize: nominalSize,
                       profile: .openTypeW24, physicalRoleData: nil, decorationRoleData: nil)
     }
 
     /// Explicit combined owner for the shared macro source and pinned W26 roles.
-    public convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
+    package convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
                             sharedProfile: LayoutProfile = .openTypeMacroSharedV1) throws {
         guard sharedProfile == .openTypeMacroSharedV1 || sharedProfile == .openTypeMacroSharedV3 || sharedProfile == .openTypeMacroSharedV4 || sharedProfile == .openTypeMacroSharedV5 || sharedProfile == .openTypeMacroSharedV6 || sharedProfile == .openTypeMacroSharedV7 || sharedProfile == .openTypeMacroSharedV8 || (sharedProfile == .openTypeMacroSharedV9 || (sharedProfile == .openTypeMacroSharedV10 || (sharedProfile == .openTypeMacroSharedV11 || (sharedProfile == .openTypeMacroSharedV12 || (sharedProfile == .openTypeMacroSharedV13 || (sharedProfile == .openTypeMacroSharedV14 || sharedProfile == .openTypeMacroSharedV15)))))) else { throw ContractError.invalid("Unselected shared math/text profile") }
@@ -52,7 +52,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         } catch { try? mathOwner.close(); throw error }
     }
 
-    public func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
+    package func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))), pthread_equal(thread, pthread_self()) != 0,
               !closed, active == nil, math.profile == compilation.request.selection.openTypeProfile else {
@@ -67,7 +67,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }
     }
 
-    public func perform<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func perform<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active == nil else {
             throw ContractError.invalid("Closed or reentrant combined text owner")
@@ -82,7 +82,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     }
 
     /// Select the separately authenticated V3 accent request gate.
-    public func performAccent<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func performAccent<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active == nil else {
             throw ContractError.invalid("Closed or reentrant combined text owner")
@@ -97,7 +97,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
     }
 
     /// Enter a separately authenticated V4 expanded source request.
-    public func performExpanded<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
+    package func performExpanded<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active == nil else {
             throw ContractError.invalid("Closed or reentrant combined text owner")
@@ -111,7 +111,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }
     }
 
-    public func shape(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeStyledText {
+    package func shape(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeStyledText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active, let mathRequest = activeMath, let token = activeToken,
               projection.compilation.notation == request.notation else { throw ContractError.invalid("Shaping needs its current authenticated source") }
         try math.requestGate.validate(mathRequest, token: token)
@@ -163,7 +163,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
 
     /// The initial native accent route selects one literal text base. Core Text
     /// supplies actual STIX positioning; this is not a KaTeX geometry claim.
-    public func shapeAccent(_ compilation: AuthenticatedTextCompilation) throws -> PreparedOpenTypeStyledText {
+    package func shapeAccent(_ compilation: AuthenticatedTextCompilation) throws -> PreparedOpenTypeStyledText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
               compilation.request.selection == .inlineTextV3,
@@ -213,24 +213,24 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
 
     /// Prepares independent same-style sibling runs and text accents while
     /// leaving mathematical atoms for the shared OpenType geometry worker.
-    public func prepareMixed(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
+    package func prepareMixed(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
         guard projection.scope == .legacy else { throw ContractError.invalid("Mixed text requires its matching projection scope") }
         return try prepareMixed(projection, expanded: false, allowEmpty: false)
     }
     /// New explicit selection; old preparation stays finite and unchanged.
-    public func prepareExpanded(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
+    package func prepareExpanded(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
         guard projection.scope == .legacy else { throw ContractError.invalid("Expanded text requires its matching projection scope") }
         return try prepareMixed(projection, expanded: true, allowEmpty: false)
     }
     /// Explicitly selects the separately projected ruled-fraction/empty composition.
-    public func prepareMixedWithRuledFractions(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
+    package func prepareMixedWithRuledFractions(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
         guard projection.scope == .ruledFractionsAndEmptyV1, projection.compilation.request.selection == .inlineTextV3 else {
             throw ContractError.invalid("Ruled-fraction text requires the explicit V3 projection")
         }
         return try prepareMixed(projection, expanded: false, allowEmpty: true)
     }
     /// Exact V4 expanded composition; the prior expanded and V3 paths remain closed.
-    public func prepareExpandedWithRuledFractions(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
+    package func prepareExpandedWithRuledFractions(_ projection: TextOpenTypeStyledProjection) throws -> PreparedOpenTypeMixedText {
         guard projection.scope == .expandedRuledFractionsAndEmptyV1,
               projection.compilation.request.selection == .inlineTextV4 else {
             throw ContractError.invalid("Expanded ruled-fraction text requires the explicit V4 projection")
@@ -342,7 +342,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                      token: token, owner: math.metrics.ownerIdentity, runs: runs, expanded: expanded, scope: projection.scope)
     }
 
-    public func prepareShared(_ projection: SharedOpenTypeTextProjection) throws -> PreparedOpenTypeSharedText {
+    package func prepareShared(_ projection: SharedOpenTypeTextProjection) throws -> PreparedOpenTypeSharedText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
               (math.profile == .openTypeMacroSharedV1 || (math.profile == .openTypeMacroSharedV3 || (math.profile == .openTypeMacroSharedV4 || (math.profile == .openTypeMacroSharedV5 || (math.profile == .openTypeMacroSharedV6 || (math.profile == .openTypeMacroSharedV7 || (math.profile == .openTypeMacroSharedV8 || (math.profile == .openTypeMacroSharedV9 || (math.profile == .openTypeMacroSharedV10 || (math.profile == .openTypeMacroSharedV11 || (math.profile == .openTypeMacroSharedV12 || (math.profile == .openTypeMacroSharedV13 || (math.profile == .openTypeMacroSharedV14 || math.profile == .openTypeMacroSharedV15))))))))))))),
@@ -420,7 +420,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                      token: token, owner: math.metrics.ownerIdentity, runs: runs)
     }
 
-    public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
                                  body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active != nil, let current = activeMath else {
             throw ContractError.invalid("Native combined font access requires an active request")
@@ -436,7 +436,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         throw ContractError.invalid("Unknown combined font")
     }
 
-    public func close() throws {
+    package func close() throws {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, active == nil else {
             throw ContractError.invalid("Invalid combined owner close")
         }

@@ -4,52 +4,52 @@ import SwiftMathModel
 
 /// Schema2 inspection envelope. Engine requests/results retain their shared types.
 /// This contains no font owner, parser, layout or automatic comparison implementation.
-public enum NativeEvidenceDigest {
-    public static func bytes(_ data: Data) -> String {
+package enum NativeEvidenceDigest {
+    package static func bytes(_ data: Data) -> String {
         Digest.hex(Digest.sha256(data))
     }
-    public static func value<T: Encodable>(_ value: T) throws -> String {
+    package static func value<T: Encodable>(_ value: T) throws -> String {
         bytes(try InspectionEncoding.encode(value))
     }
 }
 
-public struct NativeFontUseEvidence: Codable, Hashable, Sendable {
-    public let resource: FontResource
-    public let pointSize: DrawingPoints
-    public let providerRevision: String
-    public init(resource: FontResource, pointSize: DrawingPoints, providerRevision: String) {
+package struct NativeFontUseEvidence: Codable, Hashable, Sendable {
+    package let resource: FontResource
+    package let pointSize: DrawingPoints
+    package let providerRevision: String
+    package init(resource: FontResource, pointSize: DrawingPoints, providerRevision: String) {
         self.resource = resource; self.pointSize = pointSize; self.providerRevision = providerRevision
     }
 }
-public struct NativeArtifactEvidence: Codable, Hashable, Sendable {
-    public let sha256: String
-    public let byteCount: Int
-    public let displayListSHA256: String
-    public let rendererRevision: String
-    public let fontUses: [NativeFontUseEvidence]
-    public init(sha256: String, byteCount: Int, displayListSHA256: String,
+package struct NativeArtifactEvidence: Codable, Hashable, Sendable {
+    package let sha256: String
+    package let byteCount: Int
+    package let displayListSHA256: String
+    package let rendererRevision: String
+    package let fontUses: [NativeFontUseEvidence]
+    package init(sha256: String, byteCount: Int, displayListSHA256: String,
                 rendererRevision: String, fontUses: [NativeFontUseEvidence]) {
         self.sha256 = sha256; self.byteCount = byteCount; self.displayListSHA256 = displayListSHA256
         self.rendererRevision = rendererRevision; self.fontUses = fontUses
     }
 }
-public enum NativeDrawingEvidence: Codable, Hashable, Sendable {
+package enum NativeDrawingEvidence: Codable, Hashable, Sendable {
     case notRun
     case failed([Diagnostic])
     case drawn(NativeArtifactEvidence)
 }
 
-public struct NativeExecutionEvidence: Codable, Hashable, Sendable {
-    public let token: RequestToken
-    public let request: CompileRequest
-    public let compilation: CompilationAvailability
+package struct NativeExecutionEvidence: Codable, Hashable, Sendable {
+    package let token: RequestToken
+    package let request: CompileRequest
+    package let compilation: CompilationAvailability
     /// nil is precisely notRun, never an implicit success.
-    public let preparation: ResourcePreparationOutcome?
-    public let layout: NativeOutcome?
-    public let drawing: NativeDrawingEvidence
-    public let cleanupDiagnostics: [Diagnostic]
+    package let preparation: ResourcePreparationOutcome?
+    package let layout: NativeOutcome?
+    package let drawing: NativeDrawingEvidence
+    package let cleanupDiagnostics: [Diagnostic]
 
-    public init(token: RequestToken, request: CompileRequest, compilation: CompilationAvailability,
+    package init(token: RequestToken, request: CompileRequest, compilation: CompilationAvailability,
                 preparation: ResourcePreparationOutcome? = nil, layout: NativeOutcome? = nil,
                 drawing: NativeDrawingEvidence = .notRun, cleanupDiagnostics: [Diagnostic] = []) throws {
         self.token = token; self.request = request; self.compilation = compilation
@@ -57,7 +57,7 @@ public struct NativeExecutionEvidence: Codable, Hashable, Sendable {
         self.cleanupDiagnostics = cleanupDiagnostics
         try validate()
     }
-    public func validate() throws {
+    package func validate() throws {
         let compile: CompileOutcome
         switch compilation {
         case .completed(let result):
@@ -135,7 +135,7 @@ public struct NativeExecutionEvidence: Codable, Hashable, Sendable {
         }
     }
     private enum CodingKeys: String, CodingKey { case token, request, compilation, preparation, layout, drawing, cleanupDiagnostics }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(token: c.decode(RequestToken.self, forKey: .token), request: c.decode(CompileRequest.self, forKey: .request),
             compilation: c.decode(CompilationAvailability.self, forKey: .compilation),
@@ -145,13 +145,13 @@ public struct NativeExecutionEvidence: Codable, Hashable, Sendable {
     }
 }
 
-public struct NativeFixtureObservation: Codable, Sendable {
-    public let fixtureID: String
-    public let currentToken: RequestToken
-    public let currentRequest: CompileRequest
-    public let reference: ReferenceResult
-    public let execution: NativeExecutionEvidence
-    public init(fixtureID: String, currentToken: RequestToken, currentRequest: CompileRequest,
+package struct NativeFixtureObservation: Codable, Sendable {
+    package let fixtureID: String
+    package let currentToken: RequestToken
+    package let currentRequest: CompileRequest
+    package let reference: ReferenceResult
+    package let execution: NativeExecutionEvidence
+    package init(fixtureID: String, currentToken: RequestToken, currentRequest: CompileRequest,
                 reference: ReferenceResult, execution: NativeExecutionEvidence) throws {
         guard currentToken == execution.token, currentRequest == execution.request else {
             throw ContractError.invalid("Stale native publication")
@@ -160,29 +160,29 @@ public struct NativeFixtureObservation: Codable, Sendable {
         self.fixtureID = fixtureID; self.currentToken = currentToken; self.currentRequest = currentRequest
         self.reference = reference; self.execution = execution
     }
-    public func validate() throws {
+    package func validate() throws {
         _ = try Self(fixtureID: fixtureID, currentToken: currentToken, currentRequest: currentRequest,
                      reference: reference, execution: execution)
     }
 }
 
-public struct NativeLabReport: Codable, Sendable {
-    public let schemaVersion: Int
-    public let evidenceKind: String
-    public let catalogVersion: String
-    public let catalogSHA256: String
-    public let groupID: String
-    public let implementationSHA: String
-    public let operationCheckpointSHA: String
-    public let host: String
-    public let createdAt: String
-    public let referenceComplete: Bool
-    public let nativeComplete: Bool
-    public let complete: Bool
-    public let comparison: ComparisonState
-    public let observations: [NativeFixtureObservation]
+package struct NativeLabReport: Codable, Sendable {
+    package let schemaVersion: Int
+    package let evidenceKind: String
+    package let catalogVersion: String
+    package let catalogSHA256: String
+    package let groupID: String
+    package let implementationSHA: String
+    package let operationCheckpointSHA: String
+    package let host: String
+    package let createdAt: String
+    package let referenceComplete: Bool
+    package let nativeComplete: Bool
+    package let complete: Bool
+    package let comparison: ComparisonState
+    package let observations: [NativeFixtureObservation]
 
-    public init(catalog: FixtureCatalog, groupID: String, implementationSHA: String,
+    package init(catalog: FixtureCatalog, groupID: String, implementationSHA: String,
                 operationCheckpointSHA: String, observations: [NativeFixtureObservation]) throws {
         schemaVersion = 2; evidenceKind = "lab-native-stages"
         catalogVersion = catalog.catalogVersion; catalogSHA256 = try FixtureCatalogAdmission.current().catalogSHA256
@@ -194,7 +194,7 @@ public struct NativeLabReport: Codable, Sendable {
         nativeComplete = true; complete = referenceComplete && nativeComplete; comparison = .notRun
         try validate(catalog: catalog)
     }
-    public func validate(catalog: FixtureCatalog) throws {
+    package func validate(catalog: FixtureCatalog) throws {
         try FixtureCatalogAdmission.current().validate(catalog)
         func commit(_ value: String) -> Bool { value.count == 40 && value.allSatisfy { $0.isHexDigit && !$0.isUppercase } && value != String(repeating: "0", count: 40) }
         guard schemaVersion == 2, evidenceKind == "lab-native-stages", comparison == .notRun,

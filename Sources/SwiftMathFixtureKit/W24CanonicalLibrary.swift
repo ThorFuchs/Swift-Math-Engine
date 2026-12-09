@@ -4,7 +4,7 @@ import SwiftMathModel
 extension FixtureLibrary {
     /// Reviewed data only. This preserves the 227 parent objects and every old
     /// card association; it grants no W24 engine capability or default switch.
-    public static func loadW24Canonical() throws -> Self {
+    package static func loadW24Canonical() throws -> Self {
         let catalog = try W24FixtureReferenceIntent.bytes("fixtures-w24-canonical")
         let outline = try W24FixtureReferenceIntent.bytes("fixture-outline-w24-canonical")
         guard NativeEvidenceDigest.bytes(catalog) == "f6ebc0e2fe6f033776515f690c84cdbc536f0a1e7cf0ce258984910ae678fc67",
@@ -17,7 +17,7 @@ extension FixtureLibrary {
     }
     /// Same conserved235 data/outline, separate finite native-card association.
     /// The data-only W24 loader and all historical associations remain unchanged.
-    public static func loadE25CurrentNative() throws -> Self {
+    package static func loadE25CurrentNative() throws -> Self {
         let old = try loadW24Canonical()
         let value = try Self(snapshotData:W24FixtureReferenceIntent.bytes("fixtures-w24-canonical"),
             outlineData:W24FixtureReferenceIntent.bytes("fixture-outline-w24-canonical"),
@@ -32,7 +32,7 @@ extension FixtureLibrary {
     }
 
     /// Same frozen data, with a separately versioned, bounded structural card.
-    public static func loadRC1Structural() throws -> Self {
+    package static func loadRC1Structural() throws -> Self {
         let old = try loadE25CurrentNative()
         let value = try Self(snapshotData: W24FixtureReferenceIntent.bytes("fixtures-w24-canonical"),
             outlineData: W24FixtureReferenceIntent.bytes("fixture-outline-w24-canonical"),
@@ -52,7 +52,7 @@ extension FixtureLibrary {
     }
 
     /// Conserved fixture data and historical cards plus the six-case label candidate.
-    public static func loadRC1BraceLabels() throws -> Self {
+    package static func loadRC1BraceLabels() throws -> Self {
         let old = try loadRC1Structural()
         let value = try Self(snapshotData: W24FixtureReferenceIntent.bytes("fixtures-w24-canonical"),
             outlineData: W24FixtureReferenceIntent.bytes("fixture-outline-w24-canonical"),
@@ -74,13 +74,13 @@ extension FixtureLibrary {
 
 /// Source-derived comparison intent, separate from all observed stages. Saved
 /// decoding revalidates the exact released sidecar and never supplies a live key.
-public struct W24FixtureReferenceIntent: Codable, Sendable {
-    public struct Entry: Codable, Sendable {
-        public let fixtureID, source, sourceUTF8SHA256: String
-        public let displayMode: Bool
+package struct W24FixtureReferenceIntent: Codable, Sendable {
+    package struct Entry: Codable, Sendable {
+        package let fixtureID, source, sourceUTF8SHA256: String
+        package let displayMode: Bool
         /// nil is unknown, including every inherited row in this new context.
-        public let expected: String?
-        public let basis: String
+        package let expected: String?
+        package let basis: String
     }
     private struct Wire: Codable, Sendable {
         let revision: String
@@ -92,11 +92,11 @@ public struct W24FixtureReferenceIntent: Codable, Sendable {
         let observation: String
         let entries: [Entry]
     }
-    public static let resourceSHA256 = "b51aa6c909e3cf266e6178101f847c0ff461541d2cc36e3db1f75de1bd1fc43f"
+    package static let resourceSHA256 = "b51aa6c909e3cf266e6178101f847c0ff461541d2cc36e3db1f75de1bd1fc43f"
     private let wire: Wire
-    public var revision: String { wire.revision }
-    public var sourceRegistry: RegistryIdentity { wire.sourceRegistry }
-    public var entries: [Entry] { wire.entries }
+    package var revision: String { wire.revision }
+    package var sourceRegistry: RegistryIdentity { wire.sourceRegistry }
+    package var entries: [Entry] { wire.entries }
 
     static func bytes(_ name:String) throws -> Data {
         guard let url=Bundle.module.url(forResource:name,withExtension:"json") else { throw CatalogError.missingResource }
@@ -126,10 +126,10 @@ public struct W24FixtureReferenceIntent: Codable, Sendable {
         }
         self.wire=wire
     }
-    public static func load() throws -> Self { try Self(wire:canonical()) }
+    package static func load() throws -> Self { try Self(wire:canonical()) }
     /// Edits or another source context have no inferred expectation. The caller
     /// still creates a fresh complete request identity and records real outcomes.
-    public func entry(fixtureID:String, request:CompileRequest) -> Entry? {
+    package func entry(fixtureID:String, request:CompileRequest) -> Entry? {
         guard request.registry==wire.sourceRegistry, request.sources.primary.profile==wire.sourceProfile,
               request.sources.definitions.isEmpty,
               let row=wire.entries.first(where:{$0.fixtureID==fixtureID}),
@@ -137,6 +137,6 @@ public struct W24FixtureReferenceIntent: Codable, Sendable {
               row.displayMode==(request.mode == .display) else { return nil }
         return row
     }
-    public init(from decoder:any Decoder) throws { try self.init(wire:Wire(from:decoder)) }
-    public func encode(to encoder:any Encoder) throws { try wire.encode(to:encoder) }
+    package init(from decoder:any Decoder) throws { try self.init(wire:Wire(from:decoder)) }
+    package func encode(to encoder:any Encoder) throws { try wire.encode(to:encoder) }
 }

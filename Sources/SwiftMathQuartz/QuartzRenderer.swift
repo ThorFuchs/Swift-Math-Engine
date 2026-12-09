@@ -4,19 +4,19 @@ import SwiftMathModel
 import SwiftMathNativeContracts
 
 /// Execution evidence only. Does not upgrade layout, parsing or comparison status.
-public struct QuartzDrawReceipt: Sendable {
-    public let displayList: DisplayList
-    public let fontUses: [FontUseReceipt]
-    public let operationCount: Int
+package struct QuartzDrawReceipt: Sendable {
+    package let displayList: DisplayList
+    package let fontUses: [FontUseReceipt]
+    package let operationCount: Int
 }
 
 /// Synchronous; call on the NativeFontAccess owner's execution context.
 /// No font handle escapes its verified callback. Foreground is caller-supplied.
-public enum QuartzRenderer {
-    public static let revision = "W01.D.quartz.v1"
+package enum QuartzRenderer {
+    package static let revision = "W01.D.quartz.v1"
 
     @discardableResult
-    public static func draw(_ list: DisplayList, in context: CGContext,
+    package static func draw(_ list: DisplayList, in context: CGContext,
                             fonts: any NativeFontAccess, viewport: FormulaViewport,
                             coordinates: QuartzCoordinates, foreground: CGColor) throws -> QuartzDrawReceipt {
         guard list.resources == fonts.closure else {

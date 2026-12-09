@@ -1,16 +1,16 @@
 /// Pinned, additive ring and cedilla text recipes. The logical token remains
 /// the authored scalar; this inventory is not itself an activated profile.
-public enum SharedTextUnicodeV12 {
-    public enum Placement: Sendable, Equatable {
+package enum SharedTextUnicodeV12 {
+    package enum Placement: Sendable, Equatable {
         case above
         case below
     }
 
-    public struct Recipe: Sendable, Equatable {
-        public let base: UInt32
-        public let accent: UInt32
-        public let placement: Placement
-        public init(base: UInt32, accent: UInt32, placement: Placement) {
+    package struct Recipe: Sendable, Equatable {
+        package let base: UInt32
+        package let accent: UInt32
+        package let placement: Placement
+        package init(base: UInt32, accent: UInt32, placement: Placement) {
             self.base = base; self.accent = accent; self.placement = placement
         }
     }
@@ -38,12 +38,12 @@ public enum SharedTextUnicodeV12 {
         0x0163: .init(base: 0x74, accent: 0x00b8, placement: .below), // ţ
     ]
 
-    public static let addedScalars = Set(additions.keys)
-    public static let scalars = SharedTextUnicodeV11.scalars.union(addedScalars)
-    public static let addedAccentScalars: Set<UInt32> = [0x02da, 0x00b8]
-    public static let accentScalars = SharedTextUnicodeV11.accentScalars.union(addedAccentScalars)
+    package static let addedScalars = Set(additions.keys)
+    package static let scalars = SharedTextUnicodeV11.scalars.union(addedScalars)
+    package static let addedAccentScalars: Set<UInt32> = [0x02da, 0x00b8]
+    package static let accentScalars = SharedTextUnicodeV11.accentScalars.union(addedAccentScalars)
 
-    public static func kaTeXRecipe(for scalar: UInt32) -> Recipe? {
+    package static func kaTeXRecipe(for scalar: UInt32) -> Recipe? {
         if let recipe = additions[scalar] { return recipe }
         guard let prior = SharedTextUnicodeV11.kaTeXRecipe(for: scalar) else { return nil }
         return .init(base: prior.base, accent: prior.accent, placement: .above)

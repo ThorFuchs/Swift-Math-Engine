@@ -4,7 +4,7 @@ import SwiftMathModel
 /// Public serialization selection, independent of native capability/admission.
 /// A caller must explicitly select the new logical recipe when publishing or
 /// validating it. Released report bytes and their default recipe stay frozen.
-public enum PresentationPublicationPolicy: String, Codable, Hashable, Sendable {
+package enum PresentationPublicationPolicy: String, Codable, Hashable, Sendable {
     case released
     case structuralW25
     case structuralW26
@@ -13,23 +13,23 @@ public enum PresentationPublicationPolicy: String, Codable, Hashable, Sendable {
 /// A current-request serialization handoff, not browser, native or RC1 admission.
 /// The common request identity is the same full key used by the reference lane;
 /// no reference bootstrap is required or inferred by producing MathML.
-public struct W23PresentationPublication: Codable, Hashable, Sendable {
-    public static let policyRevision = "W23.M12.presentation.v3"
-    public static let CSSDigest = "46f8991fea2db1b74fc9491d483f6943b3f5bf8999b13f645afc7cc329e3b20b"
-    public static let everydayPolicyRevision = "W24.M13.presentation.v3"
-    public static let everydayCSSDigest = "f2a89053b5e44837dae244f2c66257be95fc89f9e63cd7bd0120758ce07340c6"
-    public static let structuralPolicyRevision = "W25.M.presentation.v1"
-    public static let structuralCSSDigest = "196e348a652ffe96dd746b0ac8c4e1eda38f58567358893679412d0791cc3d5d"
-    public static let structuralW26PolicyRevision = "W26.M.presentation.v1"
-    public static let structuralW26CSSDigest = "20109080e2ff3684eae37ffde93567dc0d0210e40673ace84b75ec70751d2ca3"
-    public let policy: PresentationPublicationPolicy
-    public let identity: W23ReferenceRequestIdentity
-    public let compilation: ValidatedNotationDocument
-    public let target: CoreTarget
-    public let outcome: CoreExportOutcome
-    public let outcomeSHA256: SHA256Digest
+package struct W23PresentationPublication: Codable, Hashable, Sendable {
+    package static let policyRevision = "W23.M12.presentation.v3"
+    package static let CSSDigest = "46f8991fea2db1b74fc9491d483f6943b3f5bf8999b13f645afc7cc329e3b20b"
+    package static let everydayPolicyRevision = "W24.M13.presentation.v3"
+    package static let everydayCSSDigest = "f2a89053b5e44837dae244f2c66257be95fc89f9e63cd7bd0120758ce07340c6"
+    package static let structuralPolicyRevision = "W25.M.presentation.v1"
+    package static let structuralCSSDigest = "196e348a652ffe96dd746b0ac8c4e1eda38f58567358893679412d0791cc3d5d"
+    package static let structuralW26PolicyRevision = "W26.M.presentation.v1"
+    package static let structuralW26CSSDigest = "20109080e2ff3684eae37ffde93567dc0d0210e40673ace84b75ec70751d2ca3"
+    package let policy: PresentationPublicationPolicy
+    package let identity: W23ReferenceRequestIdentity
+    package let compilation: ValidatedNotationDocument
+    package let target: CoreTarget
+    package let outcome: CoreExportOutcome
+    package let outcomeSHA256: SHA256Digest
 
-    public init(identity: W23ReferenceRequestIdentity, compilation: ValidatedNotationDocument,
+    package init(identity: W23ReferenceRequestIdentity, compilation: ValidatedNotationDocument,
                 target: CoreTarget, outcome: CoreExportOutcome,
                 policy: PresentationPublicationPolicy = .released) throws {
         let everyday = compilation.draft.registry == (try W24Contract.sourceRegistry)
@@ -83,14 +83,14 @@ public struct W23PresentationPublication: Codable, Hashable, Sendable {
 
     /// Saved values are inspection evidence. A live store supplies its own key
     /// before publication, export or cache use; decoding never supplies a token.
-    public func validateCurrent(_ current: W23ReferenceRequestIdentity,
+    package func validateCurrent(_ current: W23ReferenceRequestIdentity,
                                 policy: PresentationPublicationPolicy = .released) throws {
         guard identity == current, self.policy == policy else {
             throw ContractError.invalid("Stale Presentation request/epoch/backend or unselected logical policy")
         }
     }
     private enum CodingKeys: String, CodingKey { case identity, compilation, target, outcome, outcomeSHA256, policy }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(identity: c.decode(W23ReferenceRequestIdentity.self, forKey: .identity),
             compilation: c.decode(ValidatedNotationDocument.self, forKey: .compilation),
@@ -100,7 +100,7 @@ public struct W23PresentationPublication: Codable, Hashable, Sendable {
             throw ContractError.invalid("W23 Presentation saved outcome bytes differ")
         }
     }
-    public func encode(to encoder: any Encoder) throws {
+    package func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(identity, forKey: .identity); try c.encode(compilation, forKey: .compilation)
         try c.encode(target, forKey: .target); try c.encode(outcome, forKey: .outcome)

@@ -3,41 +3,41 @@ import SwiftMathFontData
 
 /// Bounded compatibility geometry from validated notation and immutable prepared data.
 /// No source parsing, native font lookup, UI measurement or browser dependency.
-public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLayingOut, TextKaTeXUnicodeLayingOut, TextKaTeXAccentLayingOut {
-    public static let revision = "W01.C.katex-layout.v2"
-    public static let w24Revision = "W24.C.katex-layout.everyday.v1"
-    public static let w23Revision = "W23.C.katex-layout.common.v1"
-    public static let w23RawDataRevision = "W23.C.katex-layout.raw-data-literal.v1"
-    public static let greekRevision = "W07.C.katex-layout.v3"
-    public static let symbolsRevision = "W08.C.katex-layout.v5"
-    public static let fontStylesRevision = "W09.C.katex-layout.v6"
-    public static let operatorDelimiterRevision = "W10.C.katex-layout.v7"
-    public static let scopedBuiltinNameRevision = "W10.C.katex-layout.v8"
-    public static let classlessMiddleRevision = "W12.C.katex-layout.v9"
-    public static let tableRevision = "W13.C.katex-layout.tables.v1"
-    public static let tableStretchRevision = "W13.C.katex-layout.tables.v2"
-    public static let authoringRevision = "W14.C.katex-layout.authoring.v2"
-    public static let authoringStretchRevision = "W14.C.katex-layout.authoring-stretch.v2"
-    public static let featuresRevision = "W16.C.katex-layout.features.v1"
-    public static let featuresDotlessRevision = "W16.C.katex-layout.features-dotless.v1"
-    public static let featuresStretchDotlessRevision = "W18.C.katex-layout.features-stretch-dotless.v1"
-    public static let featuresStretchDotlessV2Revision = "W18.C.katex-layout.features-stretch-dotless.v2"
-    public static let featuresDisplayDotlessRevision = "W18.C.katex-layout.features-display-dotless.v1"
-    public static let featuresDisplayDotlessV2Revision = "W18.C.katex-layout.features-display-dotless.v2"
-    public static let emptyFractionsRevision = "W20.C.katex-layout.empty-fractions.v2"
-    public let metrics: PreparedKaTeXMetrics
-    public var producerRevision: String {
+package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLayingOut, TextKaTeXUnicodeLayingOut, TextKaTeXAccentLayingOut {
+    package static let revision = "W01.C.katex-layout.v2"
+    package static let w24Revision = "W24.C.katex-layout.everyday.v1"
+    package static let w23Revision = "W23.C.katex-layout.common.v1"
+    package static let w23RawDataRevision = "W23.C.katex-layout.raw-data-literal.v1"
+    package static let greekRevision = "W07.C.katex-layout.v3"
+    package static let symbolsRevision = "W08.C.katex-layout.v5"
+    package static let fontStylesRevision = "W09.C.katex-layout.v6"
+    package static let operatorDelimiterRevision = "W10.C.katex-layout.v7"
+    package static let scopedBuiltinNameRevision = "W10.C.katex-layout.v8"
+    package static let classlessMiddleRevision = "W12.C.katex-layout.v9"
+    package static let tableRevision = "W13.C.katex-layout.tables.v1"
+    package static let tableStretchRevision = "W13.C.katex-layout.tables.v2"
+    package static let authoringRevision = "W14.C.katex-layout.authoring.v2"
+    package static let authoringStretchRevision = "W14.C.katex-layout.authoring-stretch.v2"
+    package static let featuresRevision = "W16.C.katex-layout.features.v1"
+    package static let featuresDotlessRevision = "W16.C.katex-layout.features-dotless.v1"
+    package static let featuresStretchDotlessRevision = "W18.C.katex-layout.features-stretch-dotless.v1"
+    package static let featuresStretchDotlessV2Revision = "W18.C.katex-layout.features-stretch-dotless.v2"
+    package static let featuresDisplayDotlessRevision = "W18.C.katex-layout.features-display-dotless.v1"
+    package static let featuresDisplayDotlessV2Revision = "W18.C.katex-layout.features-display-dotless.v2"
+    package static let emptyFractionsRevision = "W20.C.katex-layout.empty-fractions.v2"
+    package let metrics: PreparedKaTeXMetrics
+    package var producerRevision: String {
         metrics.context == .w24EverydaySource ? Self.w24Revision : metrics.context == .w23RawDataLiteral ? Self.w23RawDataRevision : metrics.context == .w23CommonSource ? Self.w23Revision : metrics.context == .featuresEmptyFractions ? Self.emptyFractionsRevision : metrics.context == .featuresConvergenceDotless ? "W19.E.katex-layout.convergence.v1" : metrics.context == .featuresDisplayDotlessV2 ? Self.featuresDisplayDotlessV2Revision : metrics.context == .featuresStretchDotlessV2 ? Self.featuresStretchDotlessV2Revision : metrics.context.usesCompatibilityDisplayContract ? Self.featuresDisplayDotlessRevision : metrics.context.usesCompatibilityStretchContract ? Self.featuresStretchDotlessRevision : metrics.context.usesFeatureDotlessContract ? Self.featuresDotlessRevision : metrics.context.usesFeatureContract ? Self.featuresRevision : metrics.context.usesAuthoringStretchContract ? Self.authoringStretchRevision : metrics.context.usesAuthoringContract ? Self.authoringRevision : metrics.context.usesTableStretchContract ? Self.tableStretchRevision : metrics.context.usesTableContract ? Self.tableRevision : metrics.context.usesClasslessMiddlePolicy ? Self.classlessMiddleRevision : metrics.context.usesScopedBuiltinNameCorrection ? Self.scopedBuiltinNameRevision : metrics.context.usesOperatorDelimiterContract ? Self.operatorDelimiterRevision : metrics.context.usesFontStyleContract ? Self.fontStylesRevision : metrics.context.usesSymbolContract ? Self.symbolsRevision :
             (metrics.context == .legacy ? Self.revision : Self.greekRevision)
     }
-    public init(metrics: PreparedKaTeXMetrics) { self.metrics = metrics }
+    package init(metrics: PreparedKaTeXMetrics) { self.metrics = metrics }
 
-    public func layout(_ request: LayoutRequest) throws -> NativeOutcome {
+    package func layout(_ request: LayoutRequest) throws -> NativeOutcome {
         try layoutInternal(request, textSpace: nil)
     }
 
     /// Explicit finite source-to-layout route. The legacy layout method remains closed to macro notation.
-    public func layoutMacro(_ compilation: AuthenticatedMacroCompilation, nominalSize: DrawingPoints,
+    package func layoutMacro(_ compilation: AuthenticatedMacroCompilation, nominalSize: DrawingPoints,
                             resources: FontClosure, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
         let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.kaTeXProfile,
                                         nominalSize: nominalSize, resources: resources, overflow: overflow)
@@ -45,7 +45,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
     }
 
     /// Bounded combined source route with the same prepared KaTeX text faces.
-    public func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
+    package func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
                                   nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
         guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))), metrics.context == .w24EverydaySource,
               spaces.resources == metrics.closure, spaces.unicodeSelection,
@@ -61,7 +61,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
         return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true)
     }
 
-    public func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
+    package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
         guard metrics.context == .w24EverydaySource, request.space.resources == metrics.closure,
               request.space.font == KaTeXFace.main.fontID else {
             return .unsupported([diagnostic(.resourceMismatch, "Text layout requires its exact pinned Main-Regular closure", sourceProfile: .katex0191TextV1)])
@@ -76,7 +76,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
         return try layoutInternal(underlying, textSpace: request.space)
     }
 
-    public func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard metrics.context == .w24EverydaySource, !request.spaces.unicodeSelection, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Styled text requires the exact prepared W24 font closure", sourceProfile: .katex0191TextV1)])
@@ -86,7 +86,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
         return try layoutInternal(underlying, textSpace: mainSpace, styledSpaces: request.spaces)
     }
 
-    public func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard metrics.context == .w24EverydaySource, request.spaces.unicodeSelection,
               request.compilation.request.selection == .inlineTextV2, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
@@ -97,7 +97,7 @@ public struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLay
         return try layoutInternal(underlying, textSpace: mainSpace, styledSpaces: request.spaces, unicodeText: true)
     }
 
-    public func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
+    package func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
         guard metrics.context == .w24EverydaySource, request.spaces.unicodeSelection,
               request.compilation.request.selection == .inlineTextV3, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {

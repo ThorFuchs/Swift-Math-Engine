@@ -3,13 +3,13 @@ import SwiftMathModel
 import SwiftMathCatalog
 
 /// Explicit output policy; legacy defaults and historical XML stay reproducible.
-public enum CoreMiddleSpacing: String, Codable, Hashable, Sendable {
+package enum CoreMiddleSpacing: String, Codable, Hashable, Sendable {
     case legacyRelations
     case classlessMiddle
 }
 
 /// Explicit opt-in recipe. Released selectors and defaults stay reproducible.
-public enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
+package enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
     case released
     case structuralW25
     case structuralW26
@@ -20,33 +20,33 @@ public enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
 /// Direct logical MathML recipes, independent of native layout. Historical Core
 /// policies stay frozen; explicit W23 Presentation output requires its exact CSS.
 /// No exact-font or browser-rendering fidelity is implied by structural export.
-public struct CoreExporter: CoreExporting, TextCoreExporting {
+package struct CoreExporter: CoreExporting, TextCoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
-    public static let revision = "W01.B.Core.direct.v1"
-    public static let greekRevision = "W07.B.Core.greek.v1"
-    public static let symbolsRevision = "W08.B.Core.symbols.v2"
-    public static let fontStyleRevision = "W09.B.Core.fontstyle.v2"
-    public static let operatorDelimiterRevision = "W10.B.Core.opdelim.v1"
-    public static let classlessMiddleRevision = "W12.B.Core.middle.v2"
-    public static let tablesRevision = "W13.B.Core.tables.v1"
-    public static let tablesStretchRevision = "W13.B.Core.tables.v2"
-    public static let authoringRevision = "W14.B.Core.authoring.v1"
-    public static let authoringStretchRevision = "W14.B.Core.authoring.v2"
-    public static let featuresRevision = "W16.B.Core.features.v1"
-    public static let featuresStretchRevision = "W18.B.Core.features-stretch.v1"
-    public static let featuresDisplayRevision = "W18.B.Core.features-display.v1"
-    public static let featuresStretchV2Revision = "W18.B.Core.features-stretch.v2"
-    public static let featuresDisplayV2Revision = "W18.B.Core.features-display.v2"
-    public static let convergenceRevision = "W19.B.Core.convergence.v1"
-    public static let featureTargetRevision = "W16.Core.features.target.v1"
-    public static let featureStretchTargetRevision = "W18.Core.features-stretch.target.v1"
-    public static let featureDisplayTargetRevision = "W18.Core.features-display.target.v1"
-    public static let featureStretchV2TargetRevision = "W18.Core.features-stretch.target.v2"
-    public static let featureDisplayV2TargetRevision = "W18.Core.features-display.target.v2"
-    public static let maximumMarkupBytes = 8_388_608
-    public let registry: RegistrySnapshot
-    public let middleSpacing: CoreMiddleSpacing
-    public let presentationPolicy: CorePresentationPolicy
+    package static let revision = "W01.B.Core.direct.v1"
+    package static let greekRevision = "W07.B.Core.greek.v1"
+    package static let symbolsRevision = "W08.B.Core.symbols.v2"
+    package static let fontStyleRevision = "W09.B.Core.fontstyle.v2"
+    package static let operatorDelimiterRevision = "W10.B.Core.opdelim.v1"
+    package static let classlessMiddleRevision = "W12.B.Core.middle.v2"
+    package static let tablesRevision = "W13.B.Core.tables.v1"
+    package static let tablesStretchRevision = "W13.B.Core.tables.v2"
+    package static let authoringRevision = "W14.B.Core.authoring.v1"
+    package static let authoringStretchRevision = "W14.B.Core.authoring.v2"
+    package static let featuresRevision = "W16.B.Core.features.v1"
+    package static let featuresStretchRevision = "W18.B.Core.features-stretch.v1"
+    package static let featuresDisplayRevision = "W18.B.Core.features-display.v1"
+    package static let featuresStretchV2Revision = "W18.B.Core.features-stretch.v2"
+    package static let featuresDisplayV2Revision = "W18.B.Core.features-display.v2"
+    package static let convergenceRevision = "W19.B.Core.convergence.v1"
+    package static let featureTargetRevision = "W16.Core.features.target.v1"
+    package static let featureStretchTargetRevision = "W18.Core.features-stretch.target.v1"
+    package static let featureDisplayTargetRevision = "W18.Core.features-display.target.v1"
+    package static let featureStretchV2TargetRevision = "W18.Core.features-stretch.target.v2"
+    package static let featureDisplayV2TargetRevision = "W18.Core.features-display.target.v2"
+    package static let maximumMarkupBytes = 8_388_608
+    package let registry: RegistrySnapshot
+    package let middleSpacing: CoreMiddleSpacing
+    package let presentationPolicy: CorePresentationPolicy
     private let selectedFontRecipes: [String: FontAtomRecipe]
     private let selectedDotlessDefinitions: Set<PinnedBuiltinDefinition>
     private var supportsTablesPrimary: Bool {
@@ -120,16 +120,16 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
     }
     /// Target selection is a policy dispatch, never a label copied onto old output.
     /// The property below retains the historical default producer behavior.
-    public static let presentationRevision = "W23.M12.presentation.v3"
-    public static let presentationW24Revision = "W24.M13.presentation.v3"
-    public static let presentationW25Revision = "W25.M.presentation.v1"
-    public static let presentationW26Revision = "W26.M.presentation.v1"
+    package static let presentationRevision = "W23.M12.presentation.v3"
+    package static let presentationW24Revision = "W24.M13.presentation.v3"
+    package static let presentationW25Revision = "W25.M.presentation.v1"
+    package static let presentationW26Revision = "W26.M.presentation.v1"
 
     private var usesW25Presentation: Bool {
         presentationPolicy == .structuralW25 && supportsW24Source && middleSpacing == .classlessMiddle
     }
 
-    public func producerRevision(for target: CoreTarget) -> String? {
+    package func producerRevision(for target: CoreTarget) -> String? {
         if presentationPolicy == .textStylesV2 {
             return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
                 ? "E26.M.presentation.text.v2" : nil
@@ -160,7 +160,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         return (registry.identity == identity && registry.manifest.atomContractRevision == OperatorDelimiterContract.revision)
             || supportsTablesPrimary || supportsTablesStretch || supportsAuthoringPrimary || supportsAuthoringStretch || supportsFeatures
     }
-    public var producerRevision: String {
+    package var producerRevision: String {
         if presentationPolicy == .textStylesV2 && supportsW24Source && middleSpacing == .classlessMiddle {
             return "E26.M.presentation.text.v2"
         }
@@ -191,7 +191,7 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
         return registry.manifest.atomContractRevision == GreekAtomContract.revision ? Self.greekRevision : Self.revision
     }
 
-    public init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
+    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
                 presentationPolicy: CorePresentationPolicy = .released) {
         self.registry = registry
         self.middleSpacing = middleSpacing
@@ -201,18 +201,18 @@ public struct CoreExporter: CoreExporting, TextCoreExporting {
             FontStyleContract.recipe(id: id).map { (id, $0) }
         })
     }
-    public init() throws { self.init(registry: try .firstSlice()) }
+    package init() throws { self.init(registry: try .firstSlice()) }
 
-    public func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
+    package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         try exportInternal(notation, target: target, authenticatedText: false)
     }
 
-    public func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome {
+    package func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome {
         try exportInternal(compilation.notation, target: target, authenticatedText: true)
     }
 
     /// Explicit live macro route; a decoded inspection cannot select it.
-    public func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
+    package func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
         let sharedV11 = compilation.request.selection == .sharedV11
         let sharedV15 = compilation.request.selection == .sharedV15
         let sharedV14 = compilation.request.selection == .sharedV14

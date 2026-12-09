@@ -4,10 +4,10 @@ import SwiftMathModel
 /// Opaque, non-Sendable C lifecycle gate shared by C's native owner and layouter.
 /// Only package production code constructs/changes it. Layout cannot substitute a
 /// caller-supplied validation closure or use a detached metrics snapshot as authority.
-public final class OpenTypeRequestGate {
-    public let closure: FontClosure
-    public let ownerIdentity: UUID
-    public let profile: LayoutProfile
+package final class OpenTypeRequestGate {
+    package let closure: FontClosure
+    package let ownerIdentity: UUID
+    package let profile: LayoutProfile
     private let assertContext: () throws -> Void
     private let maximumRequests: Int
     private var tokens: Set<RequestToken> = []
@@ -174,7 +174,7 @@ public final class OpenTypeRequestGate {
         try checkThread(); current = nil; currentToken = nil; closed = true
     }
 
-    public func validate(_ request: LayoutRequest) throws {
+    package func validate(_ request: LayoutRequest) throws {
         try checkThread()
         guard !closed, let current, let currentToken, tokens.contains(currentToken), request == current else {
             throw ContractError.invalid("OpenType layout requires its exact active request/token")
@@ -182,7 +182,7 @@ public final class OpenTypeRequestGate {
     }
 
     /// Binds newly prepared combined-font results to the current live token.
-    public func validate(_ request: LayoutRequest, token: RequestToken) throws {
+    package func validate(_ request: LayoutRequest, token: RequestToken) throws {
         try validate(request)
         guard currentToken == token else { throw ContractError.invalid("Stale OpenType request token") }
     }

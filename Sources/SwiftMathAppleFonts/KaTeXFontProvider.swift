@@ -10,31 +10,31 @@ import SwiftMathKaTeXResources
 
 /// Serial, creating-thread owner. Never registers fonts or resolves a system name.
 /// Retains verified graphics fonts; transient CTFonts remain inside synchronous callbacks.
-public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
-    public static let revision = "W01.C.katex-provider.v1"
-    public static let w24Revision = "W24.C.katex-provider.everyday.v1"
-    public static let w23Revision = "W23.C.katex-provider.common.v1"
-    public static let w23RawDataRevision = "W23.C.katex-provider.raw-data-literal.v1"
-    public static let greekRevision = "W07.C.katex-provider.v2"
-    public static let symbolsRevision = "W08.C.katex-provider.v3"
-    public static let fontStylesRevision = "W09.C.katex-provider.v4"
-    public static let operatorDelimiterRevision = "W10.C.katex-provider.v5"
-    public static let tableRevision = "W13.C.katex-provider.tables.v1"
-    public static let tableStretchRevision = "W13.C.katex-provider.tables.v2"
-    public static let authoringRevision = "W14.C.katex-provider.authoring.v1"
-    public static let authoringStretchRevision = "W14.C.katex-provider.authoring-stretch.v1"
-    public static let featuresRevision = "W16.C.katex-provider.features.v1"
-    public static let featuresDotlessRevision = "W16.C.katex-provider.features-dotless.v1"
-    public static let featuresStretchDotlessRevision = "W18.C.katex-provider.features-stretch-dotless.v1"
-    public static let featuresStretchDotlessV2Revision = "W18.C.katex-provider.features-stretch-dotless.v2"
-    public static let featuresDisplayDotlessRevision = "W18.C.katex-provider.features-display-dotless.v1"
-    public static let featuresDisplayDotlessV2Revision = "W18.C.katex-provider.features-display-dotless.v2"
-    public let context: KaTeXPreparationContext
-    public var producerRevision: String {
+package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
+    package static let revision = "W01.C.katex-provider.v1"
+    package static let w24Revision = "W24.C.katex-provider.everyday.v1"
+    package static let w23Revision = "W23.C.katex-provider.common.v1"
+    package static let w23RawDataRevision = "W23.C.katex-provider.raw-data-literal.v1"
+    package static let greekRevision = "W07.C.katex-provider.v2"
+    package static let symbolsRevision = "W08.C.katex-provider.v3"
+    package static let fontStylesRevision = "W09.C.katex-provider.v4"
+    package static let operatorDelimiterRevision = "W10.C.katex-provider.v5"
+    package static let tableRevision = "W13.C.katex-provider.tables.v1"
+    package static let tableStretchRevision = "W13.C.katex-provider.tables.v2"
+    package static let authoringRevision = "W14.C.katex-provider.authoring.v1"
+    package static let authoringStretchRevision = "W14.C.katex-provider.authoring-stretch.v1"
+    package static let featuresRevision = "W16.C.katex-provider.features.v1"
+    package static let featuresDotlessRevision = "W16.C.katex-provider.features-dotless.v1"
+    package static let featuresStretchDotlessRevision = "W18.C.katex-provider.features-stretch-dotless.v1"
+    package static let featuresStretchDotlessV2Revision = "W18.C.katex-provider.features-stretch-dotless.v2"
+    package static let featuresDisplayDotlessRevision = "W18.C.katex-provider.features-display-dotless.v1"
+    package static let featuresDisplayDotlessV2Revision = "W18.C.katex-provider.features-display-dotless.v2"
+    package let context: KaTeXPreparationContext
+    package var producerRevision: String {
         context == .w24EverydaySource ? Self.w24Revision : context == .w23RawDataLiteral ? Self.w23RawDataRevision : context == .w23CommonSource ? Self.w23Revision : (context == .featuresConvergenceDotless || context == .featuresEmptyFractions) ? "W19.E.katex-provider.convergence.v1" : context == .featuresDisplayDotlessV2 ? Self.featuresDisplayDotlessV2Revision : context == .featuresStretchDotlessV2 ? Self.featuresStretchDotlessV2Revision : context.usesCompatibilityDisplayContract ? Self.featuresDisplayDotlessRevision : context.usesCompatibilityStretchContract ? Self.featuresStretchDotlessRevision : context.usesFeatureDotlessContract ? Self.featuresDotlessRevision : context.usesFeatureContract ? Self.featuresRevision : context.usesAuthoringStretchContract ? Self.authoringStretchRevision : context.usesAuthoringContract ? Self.authoringRevision : context.usesTableStretchContract ? Self.tableStretchRevision : context.usesTableContract ? Self.tableRevision : context.usesOperatorDelimiterContract ? Self.operatorDelimiterRevision : context.usesFontStyleContract ? Self.fontStylesRevision : context.usesSymbolContract ? Self.symbolsRevision : (context == .legacy ? Self.revision : Self.greekRevision)
     }
-    public let closure: FontClosure
-    public let metrics: PreparedKaTeXMetrics
+    package let closure: FontClosure
+    package let metrics: PreparedKaTeXMetrics
     private let owner: pthread_t
     private var fonts: [FontID: CGFont]
     private var active = false
@@ -47,7 +47,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         struct Entry: Decodable { let path: String; let bytes: Int; let sha256: String }
     }
 
-    public init(context: KaTeXPreparationContext = .legacy, selection suppliedSelection: FontStyleSelection? = nil,
+    package init(context: KaTeXPreparationContext = .legacy, selection suppliedSelection: FontStyleSelection? = nil,
                 operatorSelection: OperatorDelimiterSelection? = nil, tableSelection: TableSelection? = nil,
                 authoringSelection: AuthoringSelection? = nil, featureSelection: FeatureSelection? = nil) throws {
         self.context = context
@@ -140,7 +140,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         fonts = native
     }
 
-    public func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
+    package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
         try checkContext()
         guard !closed, !active else { throw ContractError.invalid("Closed/reentrant KaTeX preparation") }
         guard request.profile == context.layoutProfile, request.resources == closure else {
@@ -153,7 +153,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     /// Measure the actual NBSP glyph in the exact verified Main-Regular face.
     /// The result is separately bound to this closure; historical preparation
     /// sets and metrics are not changed or relabelled.
-    public func prepareTextSpace() throws -> PreparedTextSpace {
+    package func prepareTextSpace() throws -> PreparedTextSpace {
         guard context == .w24EverydaySource else {
             throw ContractError.invalid("Text space requires the explicit W24 pinned font closure")
         }
@@ -162,28 +162,28 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
 
     /// A separate style selection: each present face receives its own actual
     /// measured blank. Missing physical faces are never replaced by another.
-    public func prepareStyledTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: false) }
+    package func prepareStyledTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: false) }
 
-    public func prepareUnicodeTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: true) }
+    package func prepareUnicodeTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: true) }
 
     /// Separate v8 request: measure each selected accent in its actual text face.
-    public func prepareSharedV8TextSpaces() throws -> PreparedStyledTextSpaces {
+    package func prepareSharedV8TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV8Accents: true)
     }
 
-    public func prepareSharedV9TextSpaces() throws -> PreparedStyledTextSpaces {
+    package func prepareSharedV9TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true)
     }
 
-    public func prepareSharedV10TextSpaces() throws -> PreparedStyledTextSpaces {
+    package func prepareSharedV10TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true)
     }
 
-    public func prepareSharedV11TextSpaces() throws -> PreparedStyledTextSpaces {
+    package func prepareSharedV11TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true)
     }
 
-    public func prepareSharedV12TextSpaces() throws -> PreparedStyledTextSpaces {
+    package func prepareSharedV12TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true)
     }
 
@@ -248,7 +248,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         return try PreparedTextSpace(resources: closure, font: face.fontID, glyph: measured.0, advanceEm: measured.1)
     }
 
-    public func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
                                  body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         try checkContext()
         guard !closed, !active, pointSize.value > 0, pointSize.value <= 4096,
@@ -268,7 +268,7 @@ public final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         return receipt
     }
 
-    public func close() throws {
+    package func close() throws {
         try checkContext()
         guard !active else { throw ContractError.invalid("Cannot close during a KaTeX font callback") }
         fonts.removeAll(); closed = true

@@ -1,7 +1,7 @@
 /// Metadata for a future authenticated text-enabled notation selection.
 /// Legacy notation validation rejects every non-nil value. These cases carry
 /// semantic ownership and source identity, not physical glyphs or metrics.
-public enum TextNodeIntent: Codable, Hashable, Sendable {
+package enum TextNodeIntent: Codable, Hashable, Sendable {
     /// The owning notation node's children retain their original order and IDs.
     case scope(command: TextStyleCommand, commandSpan: SourceSpan, argumentSpan: SourceSpan,
                effectiveStyle: TextStyleIntent)
@@ -17,21 +17,21 @@ public enum TextNodeIntent: Codable, Hashable, Sendable {
     /// The owning node has the actual embedded math subtree as its child.
     case mathTransition(delimiter: Delimiter, opening: SourceSpan, closing: SourceSpan)
 
-    public enum LeafKind: String, Codable, Hashable, Sendable { case ordinary, space, ligature }
-    public enum Delimiter: String, Codable, Hashable, Sendable { case dollar, parentheses }
+    package enum LeafKind: String, Codable, Hashable, Sendable { case ordinary, space, ligature }
+    package enum Delimiter: String, Codable, Hashable, Sendable { case dollar, parentheses }
 
-    public struct LeafContent: Sendable {
-        public let kind: LeafKind
-        public let spans: [SourceSpan]
-        public let logicalText: String
+    package struct LeafContent: Sendable {
+        package let kind: LeafKind
+        package let spans: [SourceSpan]
+        package let logicalText: String
     }
-    public var scopeContent: (command: TextStyleCommand, effectiveStyle: TextStyleIntent)? {
+    package var scopeContent: (command: TextStyleCommand, effectiveStyle: TextStyleIntent)? {
         switch self {
         case .scope(let command, _, _, let style), .macroScope(let command, _, _, _, _, let style): (command, style)
         default: nil
         }
     }
-    public var leafContent: LeafContent? {
+    package var leafContent: LeafContent? {
         switch self {
         case .leaf(let kind, let span, let text): .init(kind: kind, spans: [span], logicalText: text)
         case .generatedLeaf(let kind, _, let spans, let text): .init(kind: kind, spans: spans, logicalText: text)

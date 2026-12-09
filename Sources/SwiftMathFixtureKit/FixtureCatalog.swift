@@ -1,40 +1,40 @@
 import Foundation
 
-public enum ReferenceExpectation: String, Codable, Sendable {
+package enum ReferenceExpectation: String, Codable, Sendable {
     case accept, reject
 }
 
-public struct Fixture: Codable, Identifiable, Hashable, Sendable {
-    public let id: String
-    public let title: String
-    public let source: String
-    public let note: String
-    public let displayMode: Bool
-    public let expected: ReferenceExpectation
-    public let tags: [String]
+package struct Fixture: Codable, Identifiable, Hashable, Sendable {
+    package let id: String
+    package let title: String
+    package let source: String
+    package let note: String
+    package let displayMode: Bool
+    package let expected: ReferenceExpectation
+    package let tags: [String]
 }
 
-public struct FixtureGroup: Codable, Identifiable, Sendable {
-    public let id: String
-    public let title: String
-    public let subtitle: String
-    public let gate: String
-    public let fixtures: [Fixture]
+package struct FixtureGroup: Codable, Identifiable, Sendable {
+    package let id: String
+    package let title: String
+    package let subtitle: String
+    package let gate: String
+    package let fixtures: [Fixture]
 }
 
-public struct ReferencePin: Codable, Sendable {
-    public let version: String
-    public let commit: String
-    public let sourceProfile: String
+package struct ReferencePin: Codable, Sendable {
+    package let version: String
+    package let commit: String
+    package let sourceProfile: String
 }
 
-public struct FixtureCatalog: Codable, Sendable {
-    public let schemaVersion: Int
-    public let catalogVersion: String
-    public let reference: ReferencePin
-    public let groups: [FixtureGroup]
+package struct FixtureCatalog: Codable, Sendable {
+    package let schemaVersion: Int
+    package let catalogVersion: String
+    package let reference: ReferencePin
+    package let groups: [FixtureGroup]
 
-    public static func load() throws -> Self {
+    package static func load() throws -> Self {
         guard let url = Bundle.module.url(forResource: "fixtures", withExtension: "json") else {
             throw CatalogError.missingResource
         }
@@ -43,7 +43,7 @@ public struct FixtureCatalog: Codable, Sendable {
         return catalog
     }
 
-    public func validate() throws {
+    package func validate() throws {
         guard schemaVersion == 1 else { throw CatalogError.invalid("Unknown schema version") }
         guard !groups.isEmpty else { throw CatalogError.invalid("Empty catalogue") }
         var groupIDs = Set<String>()
@@ -66,13 +66,13 @@ public struct FixtureCatalog: Codable, Sendable {
         }
     }
 
-    public var fixtureCount: Int { groups.reduce(0) { $0 + $1.fixtures.count } }
+    package var fixtureCount: Int { groups.reduce(0) { $0 + $1.fixtures.count } }
 }
 
-public enum CatalogError: Error, CustomStringConvertible {
+package enum CatalogError: Error, CustomStringConvertible {
     case missingResource
     case invalid(String)
-    public var description: String {
+    package var description: String {
         switch self {
         case .missingResource: "Fixture catalogue resource is missing."
         case .invalid(let message): message

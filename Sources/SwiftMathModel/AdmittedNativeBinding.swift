@@ -2,7 +2,7 @@ import Foundation
 
 /// Explicit versioned admissions. Selecting a binding does not claim that the
 /// current request compiled, projected, rendered or compared successfully.
-public enum AdmittedNativeSelection: String, Codable, CaseIterable, Hashable, Sendable {
+package enum AdmittedNativeSelection: String, Codable, CaseIterable, Hashable, Sendable {
     case e18Compatibility = "e18-compatibility-profile5"
     case e18OpenTypeScripts = "e18-opentype-o1-v2"
     case e18OpenTypeFractions = "e18-opentype-o2"
@@ -18,30 +18,30 @@ public enum AdmittedNativeSelection: String, Codable, CaseIterable, Hashable, Se
     /// Six-case, self-reviewed candidate; visual and Lab qualification are separate.
     case rc1OpenTypeBraceLabels = "rc1-opentype-brace-labels-v1"
 
-    public var isEverydaySource: Bool {
+    package var isEverydaySource: Bool {
         self == .e24CompatibilityEveryday || self == .e24OpenTypeEveryday || self == .rc1OpenTypeStructural || self == .rc1OpenTypeBraceLabels
     }
 }
 
 /// Value-only public handoff. The canonical tuple is strict on construction and
 /// decode; old reports/default contexts are not migrated by reading this DTO.
-public struct AdmittedNativeBinding: Codable, Hashable, Sendable {
-    public let revision: String
-    public let selection: AdmittedNativeSelection
-    public let registry: RegistryIdentity
-    public let compilerProducer: String
-    public let profile: LayoutProfile
-    public let preparationContext: String
-    public let providerProducer: String
-    public let metricsProducer: String
-    public let layoutProducer: String
-    public let projectionProducer: String?
-    public let semanticMap: RegistryIdentity?
-    public let cardSHA256: SHA256Digest
-    public let admissionSHA: String
-    public let operationSHA: String
-    public let rendererProducer: String
-    public init(_ selection: AdmittedNativeSelection) throws {
+package struct AdmittedNativeBinding: Codable, Hashable, Sendable {
+    package let revision: String
+    package let selection: AdmittedNativeSelection
+    package let registry: RegistryIdentity
+    package let compilerProducer: String
+    package let profile: LayoutProfile
+    package let preparationContext: String
+    package let providerProducer: String
+    package let metricsProducer: String
+    package let layoutProducer: String
+    package let projectionProducer: String?
+    package let semanticMap: RegistryIdentity?
+    package let cardSHA256: SHA256Digest
+    package let admissionSHA: String
+    package let operationSHA: String
+    package let rendererProducer: String
+    package init(_ selection: AdmittedNativeSelection) throws {
         self.selection = selection
         revision = selection == .rc1OpenTypeBraceLabels ? "RC1.brace-label-native-binding.v1"
             : selection == .rc1OpenTypeStructural ? "RC1.structural-native-binding.v1" : selection.isEverydaySource ? "E25.W24-native-binding.v1"
@@ -149,10 +149,10 @@ public struct AdmittedNativeBinding: Codable, Hashable, Sendable {
     }
 
     /// Canonical binding fields are the shared semantic-plane authority.
-    public var requiresSemanticProjection: Bool { projectionProducer != nil }
+    package var requiresSemanticProjection: Bool { projectionProducer != nil }
 
     /// Preserve every historical Core target; F uses its actually tested lane.
-    public var coreTarget: CoreTarget {
+    package var coreTarget: CoreTarget {
         selection.isEverydaySource ? .presentationW23
             : selection == .e21CompatibilityFractions ? .convergenceW19 : .candidate2025
     }
@@ -174,7 +174,7 @@ public struct AdmittedNativeBinding: Codable, Hashable, Sendable {
         case operationSHA
         case rendererProducer
     }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(c.decode(AdmittedNativeSelection.self, forKey: .selection))
         guard try c.decode(String.self, forKey: .revision) == revision else { throw ContractError.invalid("Native binding revision mismatch") }

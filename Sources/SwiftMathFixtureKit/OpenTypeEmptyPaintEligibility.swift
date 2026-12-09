@@ -3,9 +3,9 @@ import SwiftMathNotation
 
 /// Candidate-output inspection predicate, not layout or a blanket blank waiver.
 /// The painter and independent metric/artifact checks remain separate.
-public enum OpenTypeEmptyPaintEligibility {
-    public static let revision = "W19.O3.semantic-empty-null-only.v1"
-    public static func permits(_ projection: OpenTypeSemanticProjection) throws -> Bool {
+package enum OpenTypeEmptyPaintEligibility {
+    package static let revision = "W19.O3.semantic-empty-null-only.v1"
+    package static func permits(_ projection: OpenTypeSemanticProjection) throws -> Bool {
         guard projection.profile == .openTypeO3 else { return false }
         _ = try OpenTypeSemanticProjector().validate(projection)
         guard projection.atoms.isEmpty, !projection.delimiters.isEmpty,

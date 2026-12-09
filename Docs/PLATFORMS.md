@@ -16,19 +16,19 @@ The compiler requirement concerns the machine that builds the package. It does n
 
 | Platform | Minimum | Products |
 | --- | --- | --- |
-| macOS | 15 | All products |
-| iOS | 18 | All products |
-| Linux | Any Swift 6.4 Linux platform | Portable products only |
+| macOS | 15 | `SwiftMathStructural`, `SwiftMathNative`, `SwiftMathSwiftUI` |
+| iOS | 18 | `SwiftMathStructural`, `SwiftMathNative`, `SwiftMathSwiftUI` |
+| Linux | Any Swift 6.4 Linux platform | `SwiftMathStructural` |
 
 tvOS, watchOS, visionOS, Windows and Android are not supported. The manifest does not declare them, and no build of them is checked.
 
-### Portable products
+### Portable product
 
-`SwiftMathTeX`, `SwiftMathMathML`, `SwiftMathStructural`, `SwiftMathLayout`, `SwiftMathFontData`, `SwiftMathKaTeXResources`, `SwiftMathOpenTypeResources` and the model, catalog and notation products use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
+`SwiftMathStructural` converts TeX to Presentation MathML with `MathMLEngine`. It and the internal modules behind it use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
 
 ### Native products
 
-`SwiftMathNative`, `SwiftMathQuartz`, `SwiftMathSwiftUI`, `SwiftMathAppleFonts` and `SwiftMathNativeContracts` use CoreText, CoreGraphics, ImageIO, UniformTypeIdentifiers and SwiftUI. SwiftPM evaluates the manifest on the build host, and every macOS or iOS build runs on a macOS host. So these products exist for macOS and iOS clients and are absent on Linux.
+`SwiftMathNative` renders PDF, PNG and MathML with `HeadlessEngine`. `SwiftMathSwiftUI` shows a rendered PDF with `MathDisplayListView` and re-exports `SwiftMathNative`. They use CoreText, CoreGraphics, ImageIO, UniformTypeIdentifiers and SwiftUI. SwiftPM evaluates the manifest on the build host, and every macOS or iOS build runs on a macOS host. So these products exist for macOS and iOS clients and are absent on Linux.
 
 A cross-platform client should depend on the native products only inside its own `#if os(macOS)` manifest block, or in a separate Apple-only package.
 
@@ -48,7 +48,7 @@ All of them are within the declared floors. Because no source carries `@availabl
 
 | Package | Requirement | Linked on |
 | --- | --- | --- |
-| `swift-crypto` | 5.2.0 exactly | Linux |
+| `swift-crypto` | `from: "5.2.0"` (5.2.0 up to, not including, 6.0.0) | Linux |
 | `swift-asn1` | via `swift-crypto` | Linux |
 
 SwiftPM resolves both packages on every platform, including Apple platforms where they are not linked.
@@ -57,9 +57,9 @@ SwiftPM resolves both packages on every platform, including Apple platforms wher
 
 The `CI` workflow runs on every push:
 
-- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against every portable product.
-- **macOS:** Xcode 27. It builds and tests the package. It then builds the same external client against every portable and native product. It checks that the engine's modules compile for `macos15.0` and for nothing newer, and it builds the client for the generic iOS Simulator with an iOS 18.0 target.
+- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against `SwiftMathStructural` and calls its public API.
+- **macOS:** Xcode 27. It builds and tests the package. It then builds the same external client against all three products, using only their public API. It checks that the engine's modules compile for `macos15.0` and for nothing newer, and it builds the client for the generic iOS Simulator with an iOS 18.0 target.
 
-What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph.
+What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph, and the public API is enough to render a formula.
 
 What CI does not yet prove: execution on a machine actually running macOS 15 or iOS 18. Tests run on the macOS 27 host. Runtime qualification on the floor operating systems is open release work.

@@ -3,13 +3,13 @@ import SwiftMathModel
 
 /// Finite staging bridge to E16's released engine. Parsing this card proves
 /// identity only; current-ID, report and GUI outcomes require separate evidence.
-public struct FeatureConsumerRuntimeCard: Sendable {
-    public static let context = "features-primary-dotless-v1"
-    public static let implementationSHA = "00586a992ab5c599f33202712e30743325657009"
-    public static let cardSHA256 = "e4b9e468eb01af4604e47d078825c1d7e08bc014026f9c29b856fc68e62b0c12"
-    public let resources: FontClosure
-    public let registry: RegistryIdentity
-    public let budgets: EngineBudgets
+package struct FeatureConsumerRuntimeCard: Sendable {
+    package static let context = "features-primary-dotless-v1"
+    package static let implementationSHA = "00586a992ab5c599f33202712e30743325657009"
+    package static let cardSHA256 = "e4b9e468eb01af4604e47d078825c1d7e08bc014026f9c29b856fc68e62b0c12"
+    package let resources: FontClosure
+    package let registry: RegistryIdentity
+    package let budgets: EngineBudgets
     private struct Payload: Decodable {
         let schemaRevision, runtimeContext, implementationSHA, operationCheckpointSHA: String
         let catalogSHA256, preparationContext, notationContract: String
@@ -21,7 +21,7 @@ public struct FeatureConsumerRuntimeCard: Sendable {
         let coreProducer, corePolicy, rendererRevision, engineAdmission, engineCardSHA256: String
         let resources: FontClosure
     }
-    public static func validate(_ data: Data) throws -> Self {
+    package static func validate(_ data: Data) throws -> Self {
         guard NativeEvidenceDigest.bytes(data) == cardSHA256 else {
             throw CatalogError.invalid("Feature consumer card bytes differ from the released staging binding")
         }

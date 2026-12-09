@@ -1,33 +1,33 @@
 import Foundation
 
-public enum RawDataArgumentKind: String, Codable, Hashable, Sendable { case raw, original }
-public enum RawDataCommand: String, Codable, Hashable, Sendable {
+package enum RawDataArgumentKind: String, Codable, Hashable, Sendable { case raw, original }
+package enum RawDataCommand: String, Codable, Hashable, Sendable {
     case htmlData
-    public var spelling: String { "\\htmlData" }
+    package var spelling: String { "\\htmlData" }
 }
 
 /// A dedicated raw-first/math-second declaration. It is not two math arguments.
-public struct RawDataPilotDeclaration: Codable, Hashable, Sendable {
-    public let revision, command: String
-    public let argumentKinds: [RawDataArgumentKind]
-    public let literalPolicy: String
-    public let strict: Bool
-    public let trustPolicy, annotationEncoding, wrapper, metadataCaps, EOFPolicy: String
+package struct RawDataPilotDeclaration: Codable, Hashable, Sendable {
+    package let revision, command: String
+    package let argumentKinds: [RawDataArgumentKind]
+    package let literalPolicy: String
+    package let strict: Bool
+    package let trustPolicy, annotationEncoding, wrapper, metadataCaps, EOFPolicy: String
 }
 
-public enum RawDataContract {
-    public static let revision = "W23.htmlData-literal.v1"
-    public static let registrySchemaVersion = 10
-    public static let registryRevision = "E23.htmlData-literal.v1"
-    public static let registrySHA256 = "c414011405df2600368ca0757d1e9ba864dc85e0621405a5f3e19aa6fc8be229"
-    public static let sourceProfile = SourceProfile.katex0191RawDataLiteralV1
-    public static let compilerProducer = "W23.B.TeX.htmlData-literal.v1"
-    public static let wrapperRecipeID = "W23.raw-data.htmlData.literal.v1"
-    public static let annotationEncoding = "application/vnd.rhoe.raw-data+json;version=1"
-    public static var sourceRegistry: RegistryIdentity {
+package enum RawDataContract {
+    package static let revision = "W23.htmlData-literal.v1"
+    package static let registrySchemaVersion = 10
+    package static let registryRevision = "E23.htmlData-literal.v1"
+    package static let registrySHA256 = "c414011405df2600368ca0757d1e9ba864dc85e0621405a5f3e19aa6fc8be229"
+    package static let sourceProfile = SourceProfile.katex0191RawDataLiteralV1
+    package static let compilerProducer = "W23.B.TeX.htmlData-literal.v1"
+    package static let wrapperRecipeID = "W23.raw-data.htmlData.literal.v1"
+    package static let annotationEncoding = "application/vnd.rhoe.raw-data+json;version=1"
+    package static var sourceRegistry: RegistryIdentity {
         get throws { try .init(revision: registryRevision, digest: SHA256Digest(registrySHA256)) }
     }
-    public static let declaration = RawDataPilotDeclaration(revision: revision, command: "\\htmlData",
+    package static let declaration = RawDataPilotDeclaration(revision: revision, command: "\\htmlData",
         argumentKinds: [.raw, .original], literalPolicy: "W23.literal-raw.no-expand.v1", strict: false,
         trustPolicy: "fixed-htmlData-only", annotationEncoding: annotationEncoding,
         wrapper: "transparent-one-body-row", metadataCaps: "sourceBytes/tokens/expansionSteps",
@@ -35,7 +35,7 @@ public enum RawDataContract {
 
     /// DOM XML-NameChar surface after the fixed data- prefix. This is a bounded
     /// literal pilot, not a caller-controlled trust callback or HTML application.
-    public static func admitsAttributeName(_ name: String) -> Bool {
+    package static func admitsAttributeName(_ name: String) -> Bool {
         guard name.hasPrefix("data-") else { return false }
         return name.unicodeScalars.allSatisfy { s in
             let c = s.value
@@ -116,38 +116,38 @@ public enum RawDataContract {
     }
 }
 
-public struct RawDataAttribute: Codable, Hashable, Sendable {
-    public let name, value: String
-    public init(name: String, value: String) throws {
+package struct RawDataAttribute: Codable, Hashable, Sendable {
+    package let name, value: String
+    package init(name: String, value: String) throws {
         guard RawDataContract.admitsAttributeName(name) else { throw ContractError.invalid("Raw data name is outside the literal DOM-name surface") }
         self.name = name; self.value = value
     }
     private enum CodingKeys: String, CodingKey { case name, value }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(name: c.decode(String.self, forKey: .name), value: c.decode(String.self, forKey: .value))
     }
-    public static func == (a: Self, b: Self) -> Bool {
+    package static func == (a: Self, b: Self) -> Bool {
         a.name.utf8.elementsEqual(b.name.utf8) && a.value.utf8.elementsEqual(b.value.utf8)
     }
-    public func hash(into h: inout Hasher) { h.combine(Data(name.utf8)); h.combine(Data(value.utf8)) }
+    package func hash(into h: inout Hasher) { h.combine(Data(name.utf8)); h.combine(Data(value.utf8)) }
 }
 
-public struct RawDataAnnotation: Codable, Hashable, Sendable {
-    public let command: RawDataCommand
-    public let invocation, rawArgument, rawContent: SourceSpan
-    public let value: String
-    public let attributes: [RawDataAttribute]
-    public init(command: RawDataCommand = .htmlData, invocation: SourceSpan, rawArgument: SourceSpan,
+package struct RawDataAnnotation: Codable, Hashable, Sendable {
+    package let command: RawDataCommand
+    package let invocation, rawArgument, rawContent: SourceSpan
+    package let value: String
+    package let attributes: [RawDataAttribute]
+    package init(command: RawDataCommand = .htmlData, invocation: SourceSpan, rawArgument: SourceSpan,
                 rawContent: SourceSpan, value: String, attributes: [RawDataAttribute]) {
         self.command = command; self.invocation = invocation; self.rawArgument = rawArgument
         self.rawContent = rawContent; self.value = value; self.attributes = attributes
     }
-    public static func == (a: Self, b: Self) -> Bool {
+    package static func == (a: Self, b: Self) -> Bool {
         a.command == b.command && a.invocation == b.invocation && a.rawArgument == b.rawArgument
             && a.rawContent == b.rawContent && a.value.utf8.elementsEqual(b.value.utf8) && a.attributes == b.attributes
     }
-    public func hash(into h: inout Hasher) {
+    package func hash(into h: inout Hasher) {
         h.combine(command); h.combine(invocation); h.combine(rawArgument); h.combine(rawContent)
         h.combine(Data(value.utf8)); h.combine(attributes)
     }

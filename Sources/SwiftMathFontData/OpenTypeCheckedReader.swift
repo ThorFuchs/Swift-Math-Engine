@@ -3,9 +3,9 @@
 // Original SHA256: 6fca06c2f2ffdd5463d6772fe05d59d6dea471efea27b76348415e9ae34dce43
 import Foundation
 
-public enum OpenTypeDecodeFailure: Error, Equatable, CustomStringConvertible {
+package enum OpenTypeDecodeFailure: Error, Equatable, CustomStringConvertible {
     case missing(String), unsupported(String), invalid(String), budget(String)
-    public var description: String {
+    package var description: String {
         switch self {
         case .missing(let s): "missing: \(s)"
         case .unsupported(let s): "unsupported: \(s)"
@@ -27,11 +27,11 @@ func otMultiply(_ a: Int, _ b: Int) throws -> Int {
     try otRequire(!overflow && a >= 0 && b >= 0, "count multiplication")
     return v
 }
-public struct OpenTypeDecodeLimits: Sendable {
-    public static let maximumFontBytes = 16 * 1024 * 1024
-    public static let maximumMathBytes = 2 * 1024 * 1024
-    public let entries: Int
-    public init(entries: Int = 100_000) { self.entries = entries }
+package struct OpenTypeDecodeLimits: Sendable {
+    package static let maximumFontBytes = 16 * 1024 * 1024
+    package static let maximumMathBytes = 2 * 1024 * 1024
+    package let entries: Int
+    package init(entries: Int = 100_000) { self.entries = entries }
 }
 final class OpenTypeDecodeBudget {
     private var remaining: Int
@@ -76,18 +76,18 @@ struct OpenTypeCheckedReader {
         return p
     }
 }
-public struct OpenTypeSFNTTable: Encodable, Sendable {
-    public let tag: String
-    public let offset, length: Int
-    public let checksum: UInt32
+package struct OpenTypeSFNTTable: Encodable, Sendable {
+    package let tag: String
+    package let offset, length: Int
+    package let checksum: UInt32
 }
 /// Static single-face envelope. Full font conformance and outline validation are deferred.
-public struct OpenTypeSFNT: Sendable {
-    public let bytes: [UInt8]
-    public let tables: [OpenTypeSFNTTable]
-    public let unitsPerEm, glyphCount: Int
-    public let outlineFormat: String
-    public init(bytes: [UInt8]) throws {
+package struct OpenTypeSFNT: Sendable {
+    package let bytes: [UInt8]
+    package let tables: [OpenTypeSFNTTable]
+    package let unitsPerEm, glyphCount: Int
+    package let outlineFormat: String
+    package init(bytes: [UInt8]) throws {
         guard bytes.count <= OpenTypeDecodeLimits.maximumFontBytes else { throw OpenTypeDecodeFailure.budget("font bytes") }
         let r = OpenTypeCheckedReader(bytes: bytes), version = try r.u32(0)
         guard version == 0x4F54544F || version == 0x00010000 else {
@@ -126,7 +126,7 @@ public struct OpenTypeSFNT: Sendable {
             records.contains(where: { $0.tag == "CFF2" }) ? "CFF2" :
             records.contains(where: { $0.tag == "glyf" }) ? "glyf" : "missingOutlineTable"
     }
-    public func table(_ tag: String) throws -> [UInt8] {
+    package func table(_ tag: String) throws -> [UInt8] {
         guard let t = tables.first(where: { $0.tag == tag }) else { throw OpenTypeDecodeFailure.missing(tag) }
         if tag == "MATH" && t.length > OpenTypeDecodeLimits.maximumMathBytes { throw OpenTypeDecodeFailure.budget("MATH bytes") }
         return Array(bytes[t.offset..<(t.offset + t.length)])

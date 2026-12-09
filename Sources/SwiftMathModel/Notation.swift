@@ -1,16 +1,16 @@
 import Foundation
 
-public enum AtomClass: String, Codable, Hashable, Sendable {
+package enum AtomClass: String, Codable, Hashable, Sendable {
     case ordinary, binary, relation, open, close, punctuation, inner, `operator`
 }
-public enum MathVariant: String, Codable, Hashable, Sendable { case normal, italic, bold, boldItalic }
-public enum AtomRole: String, Codable, Hashable, Sendable { case identifier, number, symbol, text }
-public enum LimitsPolicy: String, Codable, Hashable, Sendable { case display, always, never }
-public enum AttachmentPlacement: String, Codable, Hashable, Sendable { case side, operatorDefault, limits }
-public enum FractionStyle: String, Codable, Hashable, Sendable { case inherited, display, text }
+package enum MathVariant: String, Codable, Hashable, Sendable { case normal, italic, bold, boldItalic }
+package enum AtomRole: String, Codable, Hashable, Sendable { case identifier, number, symbol, text }
+package enum LimitsPolicy: String, Codable, Hashable, Sendable { case display, always, never }
+package enum AttachmentPlacement: String, Codable, Hashable, Sendable { case side, operatorDefault, limits }
+package enum FractionStyle: String, Codable, Hashable, Sendable { case inherited, display, text }
 
 /// Closed first-slice vocabulary. Extension requires a new contract revision and backend dispositions.
-public enum NotationKind: Codable, Hashable, Sendable {
+package enum NotationKind: Codable, Hashable, Sendable {
     case atom(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant)
     case row([NodeID])
     case group(NodeID)
@@ -20,7 +20,7 @@ public enum NotationKind: Codable, Hashable, Sendable {
     case largeOperator(symbolID: String, text: String, limits: LimitsPolicy)
     case table(rows: [[NodeID]], intent: TableIntent)
 
-    public var children: [NodeID] {
+    package var children: [NodeID] {
         switch self {
         case .atom, .largeOperator: []
         case .row(let children): children
@@ -34,28 +34,28 @@ public enum NotationKind: Codable, Hashable, Sendable {
     }
 }
 
-public struct NotationNode: Codable, Hashable, Sendable {
-    public let id: NodeID
-    public let kind: NotationKind
-    public let origin: NotationOrigin
-    public let compatibilityFace: KaTeXAtomFace?
-    public let coreText: String?
-    public let fontScope: MathAlphabet?
-    public let mathStyle: MathStyle?
-    public let atomClassOverride: AtomClass?
-    public let fontRecipe: FontAtomRecipe?
-    public let operatorIntent: OperatorIntent?
-    public let delimiterIntent: DelimiterIntent?
-    public let fenceIntent: FenceIntent?
-    public let operatorNameAtom: OperatorNameAtomIntent?
-    public let glueIntent: MathGlueIntent?
-    public let spaceIntent: ExplicitSpaceIntent?
-    public let decorationIntent: DecorationIntent?
-    public let generalizedFractionIntent: GeneralizedFractionIntent?
-    public let rawDataAnnotation: RawDataAnnotation?
-    public let negatedRelationIntent: NegatedRelationIntent?
-    public let textIntent: TextNodeIntent?
-    public init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
+package struct NotationNode: Codable, Hashable, Sendable {
+    package let id: NodeID
+    package let kind: NotationKind
+    package let origin: NotationOrigin
+    package let compatibilityFace: KaTeXAtomFace?
+    package let coreText: String?
+    package let fontScope: MathAlphabet?
+    package let mathStyle: MathStyle?
+    package let atomClassOverride: AtomClass?
+    package let fontRecipe: FontAtomRecipe?
+    package let operatorIntent: OperatorIntent?
+    package let delimiterIntent: DelimiterIntent?
+    package let fenceIntent: FenceIntent?
+    package let operatorNameAtom: OperatorNameAtomIntent?
+    package let glueIntent: MathGlueIntent?
+    package let spaceIntent: ExplicitSpaceIntent?
+    package let decorationIntent: DecorationIntent?
+    package let generalizedFractionIntent: GeneralizedFractionIntent?
+    package let rawDataAnnotation: RawDataAnnotation?
+    package let negatedRelationIntent: NegatedRelationIntent?
+    package let textIntent: TextNodeIntent?
+    package init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
                 fontScope: MathAlphabet? = nil, mathStyle: MathStyle? = nil,
                 atomClassOverride: AtomClass? = nil, fontRecipe: FontAtomRecipe? = nil,
                 operatorIntent: OperatorIntent? = nil, delimiterIntent: DelimiterIntent? = nil,
@@ -76,21 +76,21 @@ public struct NotationNode: Codable, Hashable, Sendable {
     }
 }
 
-public enum NotationProducer: Codable, Hashable, Sendable {
+package enum NotationProducer: Codable, Hashable, Sendable {
     case compatibilityCompiler(revision: String)
     case manualContractFixture(id: String)
 }
 
 /// Construction input; it cannot be passed to layout/export as validated notation.
-public struct NotationDraft: Codable, Hashable, Sendable {
-    public let sources: SourceArchive
-    public let registry: RegistryIdentity
-    public let mode: MathMode
-    public let producer: NotationProducer
-    public let root: NodeID
-    public let nodes: [NotationNode]
-    public let atomContractRevision: String?
-    public init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
+package struct NotationDraft: Codable, Hashable, Sendable {
+    package let sources: SourceArchive
+    package let registry: RegistryIdentity
+    package let mode: MathMode
+    package let producer: NotationProducer
+    package let root: NodeID
+    package let nodes: [NotationNode]
+    package let atomContractRevision: String?
+    package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
                 producer: NotationProducer, root: NodeID, nodes: [NotationNode], atomContractRevision: String? = nil) {
         self.sources = sources; self.registry = registry; self.mode = mode
         self.producer = producer; self.root = root; self.nodes = nodes
@@ -100,12 +100,12 @@ public struct NotationDraft: Codable, Hashable, Sendable {
 
 /// Structural admission only. B owns syntax lowering and normalization, C owns geometry.
 /// Schema 1 containment is a rooted tree: shared children and unreachable nodes are rejected.
-public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
-    public let schemaVersion: Int
-    public let draft: NotationDraft
-    public let budgets: EngineBudgets
+package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
+    package let schemaVersion: Int
+    package let draft: NotationDraft
+    package let budgets: EngineBudgets
 
-    public init(_ draft: NotationDraft, budgets: EngineBudgets = .init()) throws {
+    package init(_ draft: NotationDraft, budgets: EngineBudgets = .init()) throws {
         try self.init(draft, budgets: budgets, authenticatedText: false)
     }
 
@@ -353,7 +353,7 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey { case schemaVersion, draft, budgets }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let version = try container.decode(Int.self, forKey: .schemaVersion)
         guard version == EngineContract.schemaVersion || version == GreekAtomContract.schemaVersion
@@ -368,18 +368,18 @@ public struct ValidatedNotationDocument: Codable, Hashable, Sendable {
     }
 }
 
-public struct CompileRequest: Codable, Hashable, Sendable {
-    public let sources: SourceArchive
-    public let registry: RegistryIdentity
-    public let mode: MathMode
-    public let budgets: EngineBudgets
-    public init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
+package struct CompileRequest: Codable, Hashable, Sendable {
+    package let sources: SourceArchive
+    package let registry: RegistryIdentity
+    package let mode: MathMode
+    package let budgets: EngineBudgets
+    package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
                 budgets: EngineBudgets = .init()) throws {
         try sources.validate(budgets: budgets)
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
     }
     private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets }
-    public init(from decoder: any Decoder) throws {
+    package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
@@ -388,7 +388,7 @@ public struct CompileRequest: Codable, Hashable, Sendable {
     }
 }
 
-public enum CompileOutcome: Codable, Hashable, Sendable {
+package enum CompileOutcome: Codable, Hashable, Sendable {
     case notRun
     case compiled(ValidatedNotationDocument)
     case rejected([Diagnostic])
