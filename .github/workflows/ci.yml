@@ -47,6 +47,20 @@ jobs:
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh
+  native-coverage:
+    name: Native KaTeX coverage gate (macOS)
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          swift --version
+          python3 --version
+      - name: Native coverage against the ledgers
+        run: python3 Tools/Coverage/native.py
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
     runs-on: xcode-27

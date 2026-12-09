@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Native KaTeX coverage gate (macOS only).
+
+Usage: python3 Tools/Coverage/native.py [--update]
+
+Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
+the public HeadlessEngine as PDF with the KaTeX fonts and with OpenType, and compares
+each backend with its ledger in Docs/Coverage (see ledger.py). With --update the ledgers
+are rewritten from this run.
+
+The corpus runs in shards. If a shard crashes or hangs, it runs again one input at a
+time; the input that brings the probe down is recorded as failed at stage "crash" and
+the rest of the shard continues. A crash is reported, so that it is fixed, but it
+counts only as a missing input.
+"""
+import json, os, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+CORPUS = os.path.join(HERE, 'corpus.jsonl')
+SHARD = 4000
+TIMEOUT = 1200
+BACKENDS = ('kaTeXFonts', 'openType')
+
+def inputs():
+    seen, out = set(), []
+    for line in open(CORPUS):
+        c = json.loads(line)
+        for mode in c['modes']:
+            if (c['source'], mode) not in seen:
+                seen.add((c['source'], mode)); out.append((c['source'], mode))
+    return out
+
+def run(probe, start, count, out, serial=False):
+    cmd = [probe, CORPUS, out, str(start), str(count)] + (['--serial'] if serial else [])
+    err = out + '.stderr'
+    try:
+        with open(err, 'w') as e:
+            code = subprocess.run(cmd, stderr=e, timeout=TIMEOUT).returncode
+    except subprocess.TimeoutExpired:
+        code = 'timeout'
+    return code, open(err).read()
+
+def main():
+    update = sys.argv[1:] == ['--update']
+    if sys.argv[1:] not in ([], ['--update']):
+        sys.exit(__doc__)
+    os.chdir(REPO)
+    subprocess.run(['swift', 'build', '-c', 'release', '--product', 'NativeCoverageProbe'], check=True)
+    bin_path = subprocess.run(['swift', 'build', '-c', 'release', '--show-bin-path'], check=True,
+                              capture_output=True, text=True).stdout.strip()
+    probe = os.path.join(bin_path, 'NativeCoverageProbe')
+    all_inputs = inputs()
+    work = os.path.join(os.environ.get('RUNNER_TEMP') or tempfile.mkdtemp(), 'swift-math-native-coverage')
+    os.makedirs(work, exist_ok=True)
+    results, crashes = os.path.join(work, 'results.jsonl'), []
+    with open(results, 'w') as sink:
+        def collect(path):
+            sink.write(open(path).read())
+        pending = [(s, min(SHARD, len(all_inputs) - s)) for s in range(0, len(all_inputs), SHARD)]
+        while pending:
+            start, count = pending.pop(0)
+            out = os.path.join(work, f'shard-{start}.jsonl')
+            code, _ = run(probe, start, count, out)
+            if code == 0:
+                collect(out); print(f'inputs {start}..{start + count - 1}: done', flush=True); continue
+            print(f'inputs {start}..{start + count - 1}: probe ended with {code}; running them one at a time', flush=True)
+            code, err = run(probe, start, count, out, serial=True)
+            if code == 0:
+                collect(out); continue
+            started = [int(x) for x in err.split() if x.isdigit()]
+            culprit = started[-1] if started else start
+            source, mode = all_inputs[culprit]
+            crashes.append((culprit, source, mode, code))
+            for backend in BACKENDS:
+                sink.write(json.dumps(dict(source=source, mode=mode, backend=backend, ok=False, stage='crash',
+                                           message=f'probe ended with {code}', milliseconds=0), ensure_ascii=False) + '\n')
+            # Inputs before the culprit ran but their results were lost with the process.
+            if culprit > start:
+                pending.insert(0, (start, culprit - start))
+            if culprit + 1 < start + count:
+                pending.insert(1 if culprit > start else 0, (culprit + 1, start + count - culprit - 1))
+    if crashes:
+        print(f'\nCRASHES ({len(crashes)}): these inputs bring the native renderer down')
+        for i, source, mode, code in crashes:
+            print(f'  #{i} {mode} {code}: {source}')
+    failed = False
+    for target in ('native-katex-fonts', 'native-opentype'):
+        print()
+        cmd = [sys.executable, os.path.join(HERE, 'ledger.py'), results, '--target', target] + (['--update'] if update else [])
+        failed |= subprocess.run(cmd).returncode != 0
+    if failed:
+        sys.exit(1)
+
+if __name__ == '__main__':
+    main()

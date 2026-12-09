@@ -1,0 +1,80 @@
+// Renders corpus inputs through the public HeadlessEngine as PDF, once with the
+// KaTeX fonts and once with OpenType, and writes one result line per
+// (source, mode, backend). macOS only; driven by Tools/Coverage/native.py.
+//
+// Usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]
+// Inputs are the unique (source, mode) pairs of the corpus in corpus order.
+// With --serial, inputs run one at a time and each index is written to stderr
+// before it starts, so that a crash can be attributed to its input.
+import Foundation
+import SwiftMathNative
+
+struct Case: Decodable { let source: String; let modes: [String] }
+struct Result: Encodable, Sendable {
+    let source: String; let mode: String; let backend: String
+    let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int
+}
+
+let args = CommandLine.arguments
+guard args.count == 5 || (args.count == 6 && args[5] == "--serial"),
+      let start = Int(args[3]), let count = Int(args[4]) else {
+    FileHandle.standardError.write(Data("usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]\n".utf8))
+    exit(2)
+}
+let serial = args.count == 6
+let decoder = JSONDecoder()
+var all: [(String, String)] = [], seen = Set<String>()
+for line in try String(contentsOfFile: args[1], encoding: .utf8).split(separator: "\n") {
+    let c = try decoder.decode(Case.self, from: Data(line.utf8))
+    for mode in c.modes where seen.insert(mode + "\u{0}" + c.source).inserted { all.append((c.source, mode)) }
+}
+let inputs = Array(all[min(start, all.count)..<min(start + count, all.count)])
+let backends: [HeadlessBackend] = [.kaTeXFonts, .openType]
+
+final class Results: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [Result?]
+    init(count: Int) { storage = .init(repeating: nil, count: count) }
+    func set(_ i: Int, _ r: Result) { lock.lock(); storage[i] = r; lock.unlock() }
+    var all: [Result] { storage.map { $0! } }
+}
+
+func render(_ engine: HeadlessEngine, _ source: String, _ mode: String, _ backend: HeadlessBackend) -> Result {
+    let start = DispatchTime.now()
+    func ms() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000) }
+    let request = HeadlessRequest(tex: source, mode: mode == "display" ? .display : .inline, output: .pdf(backend))
+    do {
+        _ = try engine.render(request)
+        return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil, milliseconds: ms())
+    } catch let failure as HeadlessFailure {
+        return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: failure.stage.rawValue,
+                      message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms())
+    } catch {
+        return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: "error",
+                      message: String(describing: error), milliseconds: ms())
+    }
+}
+
+func probe() -> [Result] {
+    let engine = HeadlessEngine(), results = Results(count: inputs.count * backends.count)
+    let work = { (i: Int) in
+        let (source, mode) = inputs[i]
+        for (b, backend) in backends.enumerated() { results.set(i * backends.count + b, render(engine, source, mode, backend)) }
+    }
+    if serial {
+        for i in inputs.indices {
+            FileHandle.standardError.write(Data("\(start + i)\n".utf8))
+            work(i)
+        }
+    } else {
+        DispatchQueue.concurrentPerform(iterations: inputs.count, execute: work)
+    }
+    return results.all
+}
+
+let results = probe()
+let encoder = JSONEncoder()
+encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+var out = Data()
+for r in results { out += try encoder.encode(r); out += Data("\n".utf8) }
+try out.write(to: URL(fileURLWithPath: args[2]))
