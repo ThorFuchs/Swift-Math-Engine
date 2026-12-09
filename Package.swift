@@ -62,7 +62,9 @@ let nativeLayoutExcludes: [String] = [
 
 let package = Package(
     name: "SwiftMathEngine",
-    platforms: [.macOS("27.0")],
+    // Supported deployment floors: macOS 15 and iOS 18. Linux needs no entry and
+    // builds the portable products. See Docs/PLATFORMS.md.
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "SwiftMathBootstrap", targets: ["SwiftMathBootstrap"]),
         .library(name: "RhoeMathModel", targets: ["RhoeMathModel"]),
@@ -119,6 +121,10 @@ let package = Package(
     swiftLanguageModes: [.v6]
 )
 
+// SwiftPM evaluates this manifest on the build host. Every Apple build, whether
+// it targets macOS or iOS, runs on a macOS host, so these native products are
+// available to macOS 15 and iOS 18 clients. Linux hosts resolve only the
+// portable products above.
 #if os(macOS)
 package.products += [
     .library(name: "RhoeMathNativeContracts", targets: ["RhoeMathNativeContracts"]),

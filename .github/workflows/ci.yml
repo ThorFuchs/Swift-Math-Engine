@@ -1,0 +1,52 @@
+name: CI
+# General gate for every push and pull request. The SM-numbered workflows remain
+# milestone qualification records and are not replaced by this one.
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    name: Linux (Swift 6.4.2)
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          if ! command -v python3 >/dev/null; then apt-get update && apt-get install -y python3; fi
+          swift --version
+          python3 --version
+      - name: Build and test
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash Scripts/CI/test.sh
+      - name: Downstream floor client (portable products)
+        run: bash Scripts/CI/platform-floor-client.sh
+  macos:
+    name: macOS 15 / iOS 18 floors (Xcode 27)
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+          xcrun --sdk iphonesimulator --show-sdk-version
+      - name: Build and test
+        run: bash Scripts/CI/test.sh
+      - name: Downstream floor client (macOS 15 and iOS 18 Simulator)
+        run: bash Scripts/CI/platform-floor-client.sh

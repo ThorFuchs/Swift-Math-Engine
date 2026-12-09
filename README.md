@@ -4,7 +4,7 @@
 
 Swift Math Engine compiles supported TeX input into validated mathematical notation, from which applications can derive MathML, mathematical layout and native artwork. It separates compilation, notation, font resources, layout and presentation, allowing consumers to select the products they need.
 
-[Architecture](Docs/SM00/ARCHITECTURE.md) · [Platform and tooling matrix](Docs/SM00/PLATFORMS.md) · [Qualification records](Docs/SM02.4.3-R1/README.md) · [Licence](LICENSE)
+[Architecture](Docs/SM00/ARCHITECTURE.md) · [Platforms](Docs/PLATFORMS.md) · [Qualification records](Docs/SM02.4.3-R1/README.md) · [Licence](LICENSE)
 
 ## Development status
 
@@ -20,7 +20,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `SwiftMathStructural` | Structural compilation and export without the native rendering closure |
 | `SwiftMathMathML` | MathML projection for selected profiles |
 | `RhoeMathLayout` | Mathematical layout and display geometry |
-| `SwiftMathNative` | Headless artwork and export requests on macOS |
+| `SwiftMathNative` | Headless artwork and export requests on macOS and iOS |
 | `SwiftMathQuartz` | Native drawing and vector PDF output |
 | `SwiftMathSwiftUI` | Optional native SwiftUI presentation |
 
@@ -28,9 +28,17 @@ The [SwiftPM manifest](Package.swift) records the current products, their actual
 
 ## Development and verification
 
-The current development manifest requires Swift tools 6.4 and declares macOS 27.0. Portable structural products are also exercised on Linux. Native artwork and SwiftUI products are conditional on macOS. These are development and qualification boundaries, not a general minimum-runtime guarantee.
+The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these deployment floors:
 
-Use a clean checkout and the documented toolchain. Consult the [platform matrix](Docs/SM00/PLATFORMS.md), [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) and [external-client dependency admission record](Docs/SM02.4.3-R1/README.md) for precise source identities, platform scope, limitations and verification procedures.
+| Platform | Minimum | Products |
+| --- | --- | --- |
+| macOS | 15 | All products |
+| iOS | 18 | All products |
+| Linux | Swift 6.4 | Portable products (TeX, MathML, structural, layout, font data and resources) |
+
+Native artwork, Quartz and SwiftUI products need Apple frameworks and are absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
+
+Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md), [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) and [external-client dependency admission record](Docs/SM02.4.3-R1/README.md) for precise source identities, platform scope, limitations and verification procedures.
 
 A stable installation example will follow a qualified versioned release. Development branches and historical test receipts must not be interpreted as release admission.
 
