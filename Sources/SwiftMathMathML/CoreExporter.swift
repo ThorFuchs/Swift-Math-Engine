@@ -308,6 +308,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         }
         var presentationGaps: [NodeID: CoreW23DisplayGaps.Plan] = [:]
         var presentationRules: [NodeID: CoreW26TableRules.Plan] = [:]
+        var usesW26GapRows = false, usesW26DoubleRules = false
         let featureContext = registry.manifest.atomContractRevision == FeatureContract.revision
         guard !featureContext || (supportsFeatures && middleSpacing == .classlessMiddle) else {
             return .unsupported([diagnostic(.resourceMismatch, "Feature Core requires the exact released selection and explicit classlessMiddle policy")])
@@ -356,7 +357,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                     || registry.manifest.featureFamily?.fractions.contains(fraction.command) != true {
                     return .unsupported([diagnostic(.unsupportedFeature, "Fraction is outside the implemented primary Core target", node: node)])
                 }
-                if let space = node.spaceIntent, !authoringContext || space.isNegative {
+                if let space = node.spaceIntent, !authoringContext || (space.isNegative && !w26Presentation) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Explicit spacing is outside this Core selection", node: node)])
                 }
                 if case .table(let rows, let intent) = node.kind, let a = intent.authoring, !a.isEmpty {
@@ -791,6 +792,12 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let space = node.spaceIntent, space.isNegative, w26Presentation, authoringContext,
+                           let magnitude = CoreAuthoringSpace.negativeMagnitude(space, style: style) {
+                            tag = "mspace"
+                            attributes += " width=\"0em\" data-tex-mu=\"\(Int(space.value))\" style=\"margin-inline-start:-" + magnitude + "\""
+                            break
+                        }
                         if let space = node.spaceIntent {
                             guard authoringContext, let width = CoreAuthoringSpace.width(space, style: style) else {
                                 throw CoreFailure.unsupported("Explicit spacing is not selected")
@@ -884,9 +891,18 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             guard [.text, .display].contains(style) else {
                                 throw CoreFailure.unsupported("W23 display-gap carrier requires a text/display parent; script parent is not silently rescaled")
                             }
-                            tableClasses.append("rhoe-w23-gap-table")
+                            // Display environments keep their frozen W23 cell model; other
+                            // environments keep their column padding (W26 only).
+                            if intent.environment.isDisplayEnvironment || !w26Presentation {
+                                tableClasses.append("rhoe-w23-gap-table")
+                            } else {
+                                tableClasses.append("rhoe-w26-gap-rows"); usesW26GapRows = true
+                            }
                         }
-                        if rulePlan != nil { tableClasses.append("rhoe-w26-rule-table") }
+                        if let rulePlan {
+                            tableClasses.append("rhoe-w26-rule-table")
+                            if rulePlan.usesDouble { usesW26DoubleRules = true }
+                        }
                         if !tableClasses.isEmpty { attributes += " class=\"" + tableClasses.joined(separator: " ") + "\"" }
                         if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
@@ -913,9 +929,9 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             + "\" scriptlevel=\"" + level + "\">"
                         content = []
                         for (rowIndex, row) in rows.enumerated() {
-                            let gap = gapPlan?.rows[rowIndex]
+                            let gap = gapPlan.map { (row: $0.rows[rowIndex], strutHeight: $0.strutHeight) }
                             var rowAttributes = ""
-                            if let distance = gap?.distance {
+                            if let distance = gap?.row.distance {
                                 let origin = String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self)
                                 rowAttributes = " data-row-distance-origin=\"" + (try XMLWriter.escape(origin)) + "\""
                             }
@@ -929,8 +945,8 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                     guard elementCount <= notation.budgets.drawOperations else {
                                         throw CoreFailure.exhausted("W23 display-gap cell wrapper element budget exhausted")
                                     }
-                                    content.append(.raw("<mpadded depth=\"" + gap.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"0.84em\" depth=\""
-                                        + gap.strutDepth + "\"></mspace>"))
+                                    content.append(.raw("<mpadded depth=\"" + gap.row.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"" + gap.strutHeight + "\" depth=\""
+                                        + gap.row.strutDepth + "\"></mspace>"))
                                 }
                                 content.append(.raw(styleOpen))
                                 // A cell is a real independent math list; no inherited
@@ -1213,7 +1229,8 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 }
             }
             let css = target == .presentationW23
-                ? (w26Presentation ? CoreFeatureCarriers.presentationW26CSS
+                ? (w26Presentation ? CoreFeatureCarriers.presentationW26CSS + (usesW26GapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
+                        + (usesW26DoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "")
                     : w25Presentation ? CoreFeatureCarriers.presentationW25CSS
                     : supportsW24Source ? CoreFeatureCarriers.presentationW24CSS : CoreFeatureCarriers.presentationCSS) : ""
             return .exported(.init(notation: notation, coreSnapshot: target, markup: writer.text, css: css,

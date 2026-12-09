@@ -1,6 +1,6 @@
 # Plan: full KaTeX 0.19.1 coverage (2026-12-09)
 
-This plan lists what has to be built so that the public `latest` profile covers every command that KaTeX 0.19.1 registers. The counts come from the coverage run in [COVERAGE-0.1.0.md](COVERAGE-0.1.0.md), recomputed after `latest` began to try every internal route. The per-item data is in [Coverage/coverage-current.json](Coverage/coverage-current.json).
+This plan lists what has to be built so that the public `latest` profile covers every command that KaTeX 0.19.1 registers. The counts come from the coverage gate in [Tools/Coverage](../Tools/Coverage/README.md), which CI runs on every push. The per-item status is in the ledger, [Coverage/ledger.json](Coverage/ledger.json).
 
 ## What 100 % means
 
@@ -11,27 +11,39 @@ A KaTeX surface counts as covered when an input that KaTeX 0.19.1 accepts and th
 3. **Native:** `latest` draws it as PDF with the KaTeX fonts and with OpenType. This step is not measured yet; see F1.
 4. **Visual:** the output matches KaTeX within a stated tolerance. This step comes after 1.0 at the earliest, because no calibrated comparison exists.
 
-The target for 1.0 is steps 1 to 3 for all 2,918 command surfaces and all 1,245 accepted documentation examples. The 14 settings (`trust`, `macros`, `leqno`, …) count as API options, covered by F3. The 16 surfaces for which no probe could be built are reviewed by hand in F0.
+The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,245 accepted documentation examples. The census has 2,949 surfaces. The 14 settings (`trust`, `macros`, `leqno`, …) count as API options, covered by F3, and `\]` is excluded because KaTeX rejects every input that uses it.
 
 ## Where we stand
 
 | | Covered by `latest` | Missing |
 | --- | ---: | ---: |
-| Command surfaces | 1,874 of 2,918 (64 %) | 1,044 |
-| KaTeX documentation examples | 815 of 1,245 (65 %) | 430 |
-| Fixture catalogue | 186 of 217 (86 %) | 31 |
+| Command surfaces | 1,891 of 2,934 (64.5 %) | 1,043 |
+| KaTeX documentation examples | 823 of 1,245 (66.1 %) | 422 |
+| Fixture catalogue | 199 of 217 (91.7 %) | 18 |
 
-Every internal route now feeds `latest`, so no gap is left that only internal selections could close. All 1,044 missing surfaces need new engine work.
+Every internal route feeds `latest`, so no gap is left that only internal selections could close. All 1,043 missing surfaces need new engine work.
+
+### Progress
+
+| Date | Step | Surfaces | Docs | Fixtures |
+| --- | --- | ---: | ---: | ---: |
+| 2026-12-09 | 0.1.0: standard and newest shared grammar | 1,838 of 2,918 | 801 | 180 |
+| 2026-12-09 | All internal routes in `latest` | 1,874 of 2,918 | 815 | 186 |
+| 2026-12-09 | F0: new corpus with token-checked and hand-written probes | 1,886 of 2,934 | 815 | 186 |
+| 2026-12-09 | WP1: negative spaces, row distances in every table, double rules | 1,891 of 2,934 | 823 | 199 |
+
+The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
 ## Foundations
 
 These come first, because every work package depends on them.
 
-### F0: coverage as a CI gate
+### F0: coverage as a CI gate (done)
 
-- Run `Tools/Coverage` in CI on every pull request. Compare against a committed ledger (`Docs/Coverage/coverage-current.json`). Fail if a covered surface regresses. Update the ledger in the same pull request when coverage grows.
-- Vendor the pinned KaTeX 0.19.1 distribution and the census inputs (`SURFACES.jsonl.gz`, `DOCUMENTED_FORMS.jsonl.gz`) into this repository, so that the run no longer needs the donor checkout.
-- Replace generated probes with hand-checked probes where a generic probe cannot isolate a surface, including the 16 without any probe.
+- CI runs `Tools/Coverage/run.sh` on every push, against the public `MathMLEngine`. It compares the result with the committed ledger `Docs/Coverage/ledger.json` and fails on any regression, and also on any gain that the ledger does not record.
+- The census (`SURFACES.jsonl.gz`, `DOCUMENTED_FORMS.jsonl.gz`) is vendored in `Tools/Coverage/Census`. KaTeX 0.19.1 was already pinned in `ThirdParty`. The corpus of KaTeX-accepted inputs is committed, so the gate needs no node; only regenerating the corpus does.
+- A generated probe counts only if it contains the surface's spelling as a token. Surfaces that no generated probe can isolate have hand-written probes in `Tools/Coverage/hand_probes.json`, each checked against KaTeX.
+- The gate showed that every render rebuilt the registry and the compiler's font-recipe index. Both are now built once per process, which makes `MathMLEngine.render` about 50 times faster for short formulas. The full run takes about two minutes on four cores.
 
 ### F1: native coverage on macOS
 
@@ -69,7 +81,7 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 
 | Package | Surfaces | What to build | Size |
 | ---: | ---: | --- | :---: |
-| **WP1** MathML export policy | 5 (+8 docs, 13 fixtures) | Negative spaces `\!`, `\negthinspace`, `\negmedspace` and `\negthickspace` as `mspace` with negative width. Row distances `\\[…]` together with `\hline` or `\|` rules in the structural presentation policy. | S |
+| **WP1** MathML export policy | **done:** 5 (+8 docs, 13 fixtures) | Negative spaces `\!`, `\negthinspace`, `\negmedspace` and `\negthickspace` as an empty `mspace` with a negative inline-start margin, because MathML Core has no negative width. Row distances `\\[…]` in every table environment, with KaTeX's row model (`\arraystretch` of the environment, `\jot` only in the alignment environments). Two solid rules on one boundary (`\hline\hline`, `\|\|`) as a CSS double border. Mixed or triple rules on one boundary are still refused. | S |
 | **WP2** Math symbols and controls | 23 | `!` and `?` as math symbols (factorial), control space `\ `, `\space`, `\nobreakspace`, `\nobreak`, `\allowbreak`, `\origof`, `\imageof`, `Ð`, `Þ`, `þ`, the box-drawing corners. Mostly registry rows plus a font check. | S |
 | **WP3** KaTeX macro library | 180 | Port KaTeX's `macros.ts` definitions as expansion into existing primitives: `\iff`, `\implies`, `\impliedby`, the `\dots` family, `\vdots`, `\pmod`, `\bmod`, `\pod`, `\mod`, the colon family (37), negated relations (`\ngeqq`, …), aliases (`\N`, `\R`, `\Z`, `\darr`, `\lang`, …, about 50), `\TeX`, `\LaTeX`, `\KaTeX`, bra-ket and sets, `\not`, `\underbar`, `\dddot`, `\ddddot`, `\newline`, and Unicode relations (`≘`, `≙`, …). The expansion machinery already exists in the shared routes; the work is the definitions and the primitives a few of them still need. | M |
 | **WP4a** Atom classes and stacking | 12 | `\mathord`, `\mathbin`, `\mathrel`, `\mathopen`, `\mathclose`, `\mathpunct`, `\mathinner`, `\@binrel`; `\overset`, `\underset`, `\stackrel`; `\pmb`. Notation nodes exist for classes and scripts; the work is the frontend, then MathML and layout. | M |
@@ -82,19 +94,19 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 | **WP4h** Equation numbering | 10 | `\tag`, `\notag`, `\nonumber` and the environments `align`, `alignat`, `gather`, `gathered`, `equation`. Display-only layout with tags, `leqno` and `fleqn` (F3). | L |
 | **WP4i** `\verb` and `\mathchoice` | 4 | `\verb` (also fixes the lexer difference the donor audit found), `\mathchoice`, `\operatorname@`, and `\htmlData` key parsing. | S |
 | **WP4j** Trust-gated commands | 7 | `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle`, `\includegraphics`. Only behind `trust` (F3). MathML gets attributes; native output ignores the HTML parts and draws the content. | M |
-| **WP4k** Generalized fractions | 4 | The internal `\\atopfrac`, `\\bracefrac`, `\\brackfrac` and `\\abovefrac`, which `\atop`, `\brace`, `\brack` and `\above` expand to. | S |
+| **WP4k** Generalized fractions | **already covered:** 4 | The internal `\\atopfrac`, `\\bracefrac`, `\\brackfrac` and `\\abovefrac`, which `\atop`, `\brace`, `\brack` and `\above` expand to. The 0.1.0 probes could not reach them; the hand-written probes in F0 show they work. | – |
 | **WP5** Text-mode symbols | 645 | Inside `\text{…}`: 540 mathematical alphanumeric characters, 45 text commands (`\S`, `\P`, `\dag`, `\ss`, `\ae`, `\o`, `\i`, `\j`, `\textless`, `\textbackslash`, `\textdegree`, quotes and dashes), accented Latin, `¥`, `°` and more. One text symbol table from KaTeX's `symbols.ts`, plus native font coverage for characters the KaTeX fonts lack (KaTeX falls back to system fonts). | M |
-| | **1,044** | | |
+| | **1,043 open** | | |
 
 ## Order and milestones
 
 | Release | Content | Expected surfaces |
 | --- | --- | ---: |
-| 0.2 | F0, F1, F2 decision and skeleton, WP1, WP2, WP4e, WP4i, WP4k | about 1,930 (66 %) |
+| 0.2 | F0 (done), WP1 (done), WP4k (already covered), F1, F2 decision and skeleton, WP2, WP4e, WP4i | about 1,935 (66 %) |
 | 0.3 | WP3, WP4a, WP4g | about 2,140 (73 %) |
 | 0.4 | WP5, WP4b | about 2,840 (97 %) |
 | 0.5 | WP4c, WP4d, F3, WP4j | about 2,880 (99 %) |
-| 0.6 | WP4f, WP4h | 2,918 (100 %) |
+| 0.6 | WP4f, WP4h | 2,934 (100 %) |
 | 1.0 | Native coverage at 100 % (F1), API review, release qualification | |
 
 The order puts the most-used commands early. The factorial `!`, the dots, `\iff` and `\implies`, `\pmod`, `\overset` and `\underset`, and colour reach most documents. The largest single block, text symbols, comes after that, because it is broad rather than deep. Extensible arrows and equation numbering come last, because they need the most layout work.
@@ -103,4 +115,5 @@ The order puts the most-used commands early. The factorial `!`, the dots, `\iff`
 
 - **Native fonts.** KaTeX's fonts do not contain every text character. KaTeX relies on the browser's fallback fonts there. A native renderer needs an explicit fallback rule; the current resource model pins every font, so this is a design question for WP5.
 - **Frozen evidence.** Many tests compare against digest-pinned outputs of the historical selections. F2 keeps those selections, so the tests keep their oracle. But new behaviour on `latest` needs its own tests, not edits to frozen evidence.
+- **Lossy fallbacks.** Before WP1, `latest` covered arrays with row distances by falling back to a shared macro grammar, and that grammar printed `[2pt]` as text in the next cell. The gate counts what exports, not what is right. Any surface that `latest` covers only through a fallback route deserves a check of its output; F2 removes this class of error.
 - **Measuring with probes.** A generated probe shows that one form of a command works, not every form. The documentation examples and hand-written probes in F0 reduce this risk. Visual quality is outside this plan.

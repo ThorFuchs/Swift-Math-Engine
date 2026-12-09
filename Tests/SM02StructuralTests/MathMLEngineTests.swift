@@ -56,16 +56,64 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertThrowsError(try MathMLEngine().render(tex, mode: .display))
     }
 
-    func testExportFailureFallsBackToTheNextRoute() throws {
+    // Until WP1 the standard route refused row distances outside the display
+    // environments, and the public profile fell back to a shared macro route
+    // that printed "[2pt]" as text in the next cell. The standard route now
+    // carries the distance, so the fallback must not be reached.
+    func testRowDistanceIsAGapOnTheStandardRoute() throws {
         let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
         let (engine, request) = try standardRoute(tex, mode: .display)
         guard case .compiled(let notation) = try engine.compile(request),
-              case .exported = try engine.export(notation, target: .presentationW23) else {
-            let document = try MathMLEngine().render(tex, mode: .display)
-            XCTAssertTrue(document.markup.contains("<mtable"))
-            return
+              case .exported(let bundle) = try engine.export(notation, target: .presentationW23) else {
+            return XCTFail("standard route no longer exports a row distance")
         }
-        XCTFail("fixture no longer exercises the export fallback: the standard route exports it")
+        let document = try MathMLEngine().render(tex, mode: .display)
+        XCTAssertEqual(document.markup, bundle.markup)
+        XCTAssertTrue(document.markup.contains(#"class="rhoe-w26-gap-rows""#))
+        XCTAssertTrue(document.markup.contains(#"data-row-distance-origin"#))
+        XCTAssertFalse(document.markup.contains(">p</mi>"), "the distance must not be printed as text")
+        XCTAssertTrue(document.stylesheet.contains("mtable.rhoe-w26-gap-rows > mtr > mtd"))
+    }
+
+    // KaTeX's row model: struts 0.84em/0.36em x arraystretch, \jot only in the
+    // alignment environments, positive distances deepen the row.
+    func testRowDistanceFollowsTheEnvironmentRowModel() throws {
+        func struts(_ tex: String) throws -> [String] {
+            let markup = try MathMLEngine().render(tex, mode: .display).markup
+            // One entry per cell: the row adjustment, then the strut's height and depth.
+            return markup.components(separatedBy: "<mpadded ").dropFirst().map {
+                String($0.prefix(while: { $0 != ">" })) + " " + ($0.components(separatedBy: "<mspace ").dropFirst().first.map { String($0.prefix(while: { $0 != ">" })) } ?? "")
+            }
+        }
+        let matrix = try struts(#"\begin{matrix}a\\[1em]b\end{matrix}"#)
+        XCTAssertEqual(matrix.count, 2)
+        XCTAssertTrue(matrix[0].contains(#"depth="+0em""#) && matrix[0].contains(#"height="0.84em" depth="1.36em""#), matrix[0])
+        XCTAssertTrue(matrix[1].contains(#"height="0.84em" depth="0.36em""#), matrix[1])
+        let cases = try struts(#"\begin{cases}a\\[-1pt]b\end{cases}"#)
+        XCTAssertTrue(cases[0].contains(#"depth="-0.1em""#) && cases[0].contains(#"height="1.008em" depth="0.432em""#), cases[0])
+        let gathered = try struts(#"\begin{gathered}a\\[1pt]b\end{gathered}"#)
+        XCTAssertTrue(gathered[0].contains(#"depth="+0.3em""#), gathered[0])
+    }
+
+    func testNegativeSpaceIsANegativeMargin() throws {
+        for (tex, mu, width) in [(#"a\!b"#, -3, "0.166666666667em"), (#"a\negmedspace b"#, -4, "0.222222222222em"),
+                                 (#"a\negthickspace b"#, -5, "0.277777777778em"), (#"x_{a\!b}"#, -3, "0.195166666667em")] {
+            let markup = try MathMLEngine().render(tex).markup
+            XCTAssertTrue(markup.contains(#"width="0em" data-tex-mu="\#(mu)" style="margin-inline-start:-\#(width)""#), tex)
+        }
+    }
+
+    func testTwoSolidRulesOnOneBoundaryAreADoubleRule() throws {
+        let columns = try MathMLEngine().render(#"\begin{array}{l||c}a&b\end{array}"#, mode: .display)
+        XCTAssertTrue(columns.markup.contains(#"data-rhoe-rule-left="double""#))
+        XCTAssertTrue(columns.stylesheet.contains(#"[data-rhoe-rule-left="double"] { border-left: 0.24em double currentColor; }"#))
+        let rows = try MathMLEngine().render(#"\begin{matrix}a\\\hline\hline b\end{matrix}"#, mode: .display)
+        XCTAssertTrue(rows.markup.contains(#"data-rhoe-rule-top="double""#))
+        XCTAssertThrowsError(try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display))
+        // Documents without these carriers keep the earlier stylesheet bytes.
+        let plain = try MathMLEngine().render(#"\begin{array}{l|c}a&b\end{array}"#, mode: .display)
+        XCTAssertFalse(plain.stylesheet.contains("double"))
+        XCTAssertFalse(plain.stylesheet.contains("rhoe-w26-gap-rows"))
     }
 
     func testSourceRejectedByBothGrammarsReportsBoth() {

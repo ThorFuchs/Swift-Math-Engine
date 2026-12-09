@@ -12,6 +12,10 @@ extension RegistrySnapshot {
     package static func w24EverydaySource() throws -> Self {
         try .init(identity:W24Contract.sourceRegistry,manifest:JSONDecoder().decode(RegistryManifest.self,from:w24EverydaySourceManifestData()))
     }
+    /// The same snapshot, read and verified once per process. Engines that
+    /// render many formulas use this instead of rereading the resource.
+    package static func w24EverydaySourceShared() throws -> Self { try w24Shared.get() }
+    private static let w24Shared = Result { try w24EverydaySource() }
     package var isW24EverydaySource:Bool {
         manifest.schemaVersion == W24Contract.schemaVersion && manifest.sourceProfile == W24Contract.sourceProfile
             && manifest.upstreamCommit == W24Contract.katexCommit && identity == (try? W24Contract.sourceRegistry)

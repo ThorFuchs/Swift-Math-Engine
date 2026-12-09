@@ -104,7 +104,9 @@ let package = Package(
         .testTarget(name: "SwiftMathFoundationContractTests", dependencies: ["SwiftMathEngine", "SwiftMathContractFixtures", "SwiftMathModel", "SwiftMathCatalog"], path: "Tests/SwiftMathContractTests"),
         .testTarget(name: "SwiftMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/SwiftMathOpenTypeSharedTests"),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
-        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"])
+        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
+        // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.
+        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural"], path: "Tools/Coverage/Probe")
     ],
     swiftLanguageModes: [.v6]
 )

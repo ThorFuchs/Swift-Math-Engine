@@ -6,11 +6,27 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 
 ### Source profile
 
-- The public profile now tries every internal grammar in turn: the standard grammar, all shared macro grammars, the macro built-in, definition and structure grammars, and for inline formulas the text grammars. It also falls back when an accepted source fails in MathML export, or in native projection or layout. This covers 1,874 of KaTeX 0.19.1's 2,918 command surfaces, up from 1,838.
+- The public profile now tries every internal grammar in turn: the standard grammar, all shared macro grammars, the macro built-in, definition and structure grammars, and for inline formulas the text grammars. It also falls back when an accepted source fails in MathML export, or in native projection or layout.
+
+### MathML export
+
+- Negative spaces `\!`, `\negthinspace`, `\negmedspace` and `\negthickspace` export as MathML: an empty `mspace` with a negative inline-start margin.
+- Row distances `\\[…]` export in every table environment, not only in `align*`, `gather*`, `alignat*` and `split`. They follow KaTeX's row model. Before, arrays and matrices with a row distance fell back to a macro grammar that printed the distance as text.
+- Two solid rules on one table boundary (`\hline\hline`, `||`) export as a double rule.
+- Documents without these constructs keep their earlier stylesheet bytes.
+
+### Performance
+
+- `MathMLEngine.render` reads the registry and builds its compiler and exporters once per process instead of on every call. Short formulas render about 50 times faster. `HeadlessEngine` shares the registry and the compiler's font-recipe index in the same way.
+
+### Coverage
+
+- CI runs a KaTeX 0.19.1 coverage gate on every push (`Tools/Coverage`). It renders about 41,000 KaTeX-accepted inputs through the public `MathMLEngine`, compares the result with `Docs/Coverage/ledger.json`, and fails on any regression or unrecorded gain.
+- Coverage is 1,891 of 2,934 command surfaces, 823 of 1,245 documentation examples and 199 of 217 fixtures.
 
 ### Documentation
 
-- `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage.
+- `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage, and records progress.
 
 ## 0.1.0 (2026-12-09)
 

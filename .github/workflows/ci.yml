@@ -32,6 +32,21 @@ jobs:
           bash Scripts/CI/test.sh
       - name: Downstream floor client (portable products)
         run: bash Scripts/CI/platform-floor-client.sh
+  coverage:
+    name: KaTeX coverage gate (Linux)
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          if ! command -v python3 >/dev/null; then apt-get update && apt-get install -y python3; fi
+          swift --version
+      - name: Coverage against the ledger
+        run: bash Tools/Coverage/run.sh
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
     runs-on: xcode-27

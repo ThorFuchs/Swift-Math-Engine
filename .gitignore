@@ -68,3 +68,4 @@ fastlane/test_output
 /Evidence
 /Research/MathML/M02/Evidence/E13-joined-primary-frameworks
 /Research/MathML/M0[2357]/Evidence/output
+__pycache__/

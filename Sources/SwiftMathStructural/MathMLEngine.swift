@@ -34,18 +34,31 @@ public struct MathMLFailure: Error, Sendable {
 public struct MathMLEngine: Sendable {
     public init() {}
 
+    /// The pinned registry with its compiler and exporters. They hold no
+    /// per-request state, so they are built once per process.
+    private struct Pipeline: Sendable {
+        let registry: RegistrySnapshot
+        let compiler: TeXCompiler
+        let exporter: CoreExporter
+        let textExporter: CoreExporter
+    }
+    private static let pipeline = Result { () throws -> Pipeline in
+        let registry = try RegistrySnapshot.w24EverydaySourceShared()
+        return Pipeline(registry: registry, compiler: TeXCompiler(registry: registry),
+                        exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26),
+                        textExporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .textStylesV2))
+    }
+
     public func render(_ tex: String, mode: MathMode = .inline,
                        budgets: EngineBudgets = .init()) throws -> MathMLDocument {
-        let registry: RegistrySnapshot
+        let pipeline: Pipeline
         do {
             try budgets.validate()
-            registry = try RegistrySnapshot.w24EverydaySource()
+            pipeline = try Self.pipeline.get()
         } catch {
             throw MathMLFailure(.request, String(describing: error))
         }
-        let compiler = TeXCompiler(registry: registry)
-        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
-        let textExporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .textStylesV2)
+        let (registry, compiler, exporter, textExporter) = (pipeline.registry, pipeline.compiler, pipeline.exporter, pipeline.textExporter)
         func request(_ profile: SourceProfile) throws -> CompileRequest {
             let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: profile)
             do {

@@ -52,6 +52,25 @@ extension CoreFeatureCarriers {
 
     // Closed generated selectors: authored strings never become CSS. Rule
     // thickness is an explicit logical recipe, not a measured native metric.
+    // Appended only to documents that carry row distances outside the display
+    // environments, so every earlier W26 stylesheet stays byte-identical.
+    static let presentationW26GapRowsCSS = """
+    math[data-rhoe-presentation="W26.M.presentation.v1"] mtable.rhoe-w26-gap-rows > mtr > mtd {
+      padding-top: 0;
+      padding-bottom: 0;
+      vertical-align: baseline;
+    }
+
+    """
+    // Appended only to documents with a double rule. A CSS double border
+    // approximates KaTeX's two 0.04em rules 0.2em apart (\\doublerulesep).
+    static let presentationW26DoubleRulesCSS = """
+    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-top="double"] { border-top: 0.24em double currentColor; }
+    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-bottom="double"] { border-bottom: 0.24em double currentColor; }
+    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-left="double"] { border-left: 0.24em double currentColor; }
+    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-right="double"] { border-right: 0.24em double currentColor; }
+
+    """
     static let presentationW26CSS = presentationW25CSS.replacingOccurrences(
         of: CoreExporter.presentationW25Revision, with: CoreExporter.presentationW26Revision) + """
     math[data-rhoe-presentation="W26.M.presentation.v1"] mtable.rhoe-w26-rule-table {

@@ -254,6 +254,12 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     }
 }
 
+private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async -> T {
+    await withCheckedContinuation { continuation in
+        Thread { continuation.resume(returning: body()) }.start()
+    }
+}
+
 @Test func headlessConcurrentRequestsUseIndependentOwners() async throws {
     let gate = ConcurrentPublicationGate()
     let engine = HeadlessEngine(testHooks: .init(beforePublication: { gate.rendezvous() }))
@@ -261,16 +267,23 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
         for index in 0..<4 {
             group.addTask {
                 let backend: HeadlessBackend = index.isMultiple(of: 2) ? .kaTeXFonts : .openType
-                if index == 3 {
-                    do {
-                        _ = try engine.render(.init(source: #"\frac{"#, documentID: "concurrent-invalid", output: .pdf(backend)))
-                        Issue.record("Concurrent invalid request unexpectedly succeeded")
-                    } catch let failure as HeadlessFailure {
-                        #expect(failure.stage == .source && !failure.diagnostics.isEmpty)
+                let invalid = index == 3
+                let request = HeadlessRequest(source: invalid ? #"\frac{"# : #"\frac{x}{y}"#,
+                                              documentID: invalid ? "concurrent-invalid" : "concurrent-\(index)", output: .pdf(backend))
+                // The gate blocks each render until three arrive. Blocking threads of
+                // the cooperative pool can starve the third request on a two-core
+                // runner, so every render gets its own thread.
+                let outcome = await onOwnThread { Result { try engine.render(request) } }
+                if invalid {
+                    switch outcome {
+                    case .success: Issue.record("Concurrent invalid request unexpectedly succeeded")
+                    case .failure(let error):
+                        let failure = error as? HeadlessFailure
+                        #expect(failure?.stage == .source && failure?.diagnostics.isEmpty == false)
                     }
                     return nil
                 }
-                return try engine.render(.init(source: #"\frac{x}{y}"#, documentID: "concurrent-\(index)", output: .pdf(backend)))
+                return try outcome.get()
             }
         }
         var ids = Set<String>()

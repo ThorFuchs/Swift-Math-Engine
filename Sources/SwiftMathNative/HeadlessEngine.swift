@@ -106,7 +106,7 @@ public struct HeadlessEngine: Sendable {
         guard compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15)))))))))) else {
             throw HeadlessFailure(.source, "Presentation requires the shared live compilation")
         }
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
+        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
         guard compilation.request.compile.registry == registry.identity,
               execution.result.sourceDocument == compilation.request.compile.sources.primary else {
             throw HeadlessFailure(.source, "Presentation source differs from the shared execution")
@@ -141,7 +141,7 @@ public struct HeadlessEngine: Sendable {
             throw HeadlessFailure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
         }
         try stage(.request) { try request.budgets.validate() }
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
+        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
         let profile: SourceProfile = switch request.input {
         case .latest, .math, .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14: .katex0191
         case .mixedText: .katex0191TextV3

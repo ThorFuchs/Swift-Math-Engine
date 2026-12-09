@@ -676,7 +676,7 @@ private enum M26Contract {
     var run = try M26Contract.run("T1-negative-recovery")
     let cases = [(#"\begin{array}{c}\hline\hdashline a\\b\end{array}"#, "one rule per boundary"),
         (#"\begin{array}{|:c}a\\b\end{array}"#, "one rule per boundary"),
-        (#"\begin{array}{c}a\\[1pt]b\end{array}"#, "four declared display environments"),
+        (#"\begin{array}{c}a\\\hline\hline\hline b\end{array}"#, "one rule per boundary"),
         (#"\begin{align*}\hline a&=b\\[-1pt]\end{align*}"#, "negative trailing row distance")]
     for (index, pair) in cases.enumerated() {
         let stem = "unsupported-\(index)"
@@ -692,6 +692,17 @@ private enum M26Contract {
         let origins = a.rowDistances.map(\.origin) + a.horizontalRules.map(\.origin) + a.verticalRules.map(\.origin)
         #expect(diagnostic.spans == origins.flatMap(\.spans))
         #expect(try InspectionEncoding.encode(document) == before)
+    }
+    // Row distances outside the display environments and two solid rules on
+    // one boundary were refused here until WP1; they now export.
+    for (index, source) in [#"\begin{array}{c}a\\[1pt]b\end{array}"#, #"\begin{array}{c||c}a&b\end{array}"#].enumerated() {
+        let document = try run.compile(source, stem: "supported-\(index)")
+        let bundle = try M12Contract.exported(run.export(document, stem: "supported-\(index)"))
+        // Only these documents carry the added rules; the pinned W26 bytes stay their prefix.
+        let pinned = try Data(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Structural01/presentation.css"))
+        #expect(Data(bundle.css.utf8).starts(with: pinned) && bundle.css.utf8.count > pinned.count)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        _ = try XMLDocument(xmlString: bundle.markup)
     }
     let recovery = try run.compile(#"\begin{array}{c|c}x&1\end{array}"#, stem: "recovery")
     let xml = try M26Contract.check(M12Contract.exported(run.export(recovery, stem: "recovery")), document: recovery)

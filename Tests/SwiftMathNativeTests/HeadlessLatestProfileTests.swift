@@ -52,14 +52,15 @@ final class HeadlessLatestProfileTests: XCTestCase {
         }
     }
 
-    func testMathMLExportFailureFallsBackToTheNextRoute() throws {
+    // The standard route now exports row distances (WP1); before, latest fell
+    // back to a shared macro route that printed "[2pt]" as cell text.
+    func testRowDistanceStaysOnTheStandardRoute() throws {
         let engine = HeadlessEngine()
         let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
-        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .presentationMathML))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .mathML, "fixture no longer exercises the export fallback")
-        }
+        let math = try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .presentationMathML))
         let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .presentationMathML))
-        XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("<mtable"))
+        XCTAssertEqual(latest.data, math.data)
+        XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="rhoe-w26-gap-rows""#))
     }
 
     func testSourceRejectedByBothRoutesReportsBoth() {

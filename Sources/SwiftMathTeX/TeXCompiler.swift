@@ -53,7 +53,12 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
 
     package init(registry: RegistrySnapshot) {
         self.registry = registry
-        let selection = Set(registry.manifest.fontStyle?.recipeIDs ?? [])
+        self.fontRecipes = FontRecipeIndexCache.shared.index(for: Set(registry.manifest.fontStyle?.recipeIDs ?? []))
+    }
+
+    /// Resolution index of the selected font recipes. Building it encodes every
+    /// recipe, so it is built once per selection and then shared.
+    static func fontRecipeIndex(selection: Set<String>) -> [FontRecipeKey: FontAtomRecipe] {
         var index: [FontRecipeKey: FontAtomRecipe] = [:]
         var ambiguous = Set<FontRecipeKey>()
         for recipe in FontStyleContract.recipes where selection.contains(recipe.id) {
@@ -62,7 +67,7 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
         }
         // A duplicate resolution key cannot silently choose a recipe by table order.
         for key in ambiguous { index.removeValue(forKey: key) }
-        self.fontRecipes = index
+        return index
     }
     package init() throws { self.init(registry: try .firstSlice()) }
 
@@ -1122,5 +1127,20 @@ final class CompatibilityParser {
            case .row(let children) = first.kind, let id = children.first { first = builder.nodes[Int(id.rawValue)] }
         if case .atom(_, _, let atomClass, _) = first.kind, atomClass == .binary || atomClass == .relation { return atomClass }
         return .ordinary
+    }
+}
+
+final class FontRecipeIndexCache: @unchecked Sendable {
+    static let shared = FontRecipeIndexCache()
+    private let lock = NSLock()
+    private var indexes: [Set<String>: [FontRecipeKey: FontAtomRecipe]] = [:]
+
+    func index(for selection: Set<String>) -> [FontRecipeKey: FontAtomRecipe] {
+        lock.lock()
+        if let index = indexes[selection] { lock.unlock(); return index }
+        lock.unlock()
+        let index = TeXCompiler.fontRecipeIndex(selection: selection)
+        lock.lock(); indexes[selection] = index; lock.unlock()
+        return index
     }
 }
