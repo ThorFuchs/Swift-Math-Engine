@@ -19,7 +19,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `SwiftMathTeX` | TeX compilation |
 | `SwiftMathStructural` | Structural compilation and export without the native rendering closure |
 | `SwiftMathMathML` | MathML projection for selected profiles |
-| `RhoeMathLayout` | Mathematical layout and display geometry |
+| `SwiftMathLayout` | Mathematical layout and display geometry |
 | `SwiftMathNative` | Headless artwork and export requests on macOS and iOS |
 | `SwiftMathQuartz` | Native drawing and vector PDF output |
 | `SwiftMathSwiftUI` | Optional native SwiftUI presentation |

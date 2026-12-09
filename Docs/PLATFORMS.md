@@ -24,11 +24,11 @@ tvOS, watchOS, visionOS, Windows and Android are not supported. The manifest doe
 
 ### Portable products
 
-`SwiftMathTeX`, `SwiftMathMathML`, `SwiftMathStructural`, `RhoeMathLayout`, `RhoeMathFontData`, `RhoeMathKaTeXResources`, `RhoeMathOpenTypeResources` and the model, catalog and notation products use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
+`SwiftMathTeX`, `SwiftMathMathML`, `SwiftMathStructural`, `SwiftMathLayout`, `SwiftMathFontData`, `SwiftMathKaTeXResources`, `SwiftMathOpenTypeResources` and the model, catalog and notation products use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
 
 ### Native products
 
-`SwiftMathNative`, `SwiftMathQuartz`, `SwiftMathSwiftUI`, `RhoeMathAppleFonts` and `RhoeMathNativeContracts` use CoreText, CoreGraphics, ImageIO, UniformTypeIdentifiers and SwiftUI. SwiftPM evaluates the manifest on the build host, and every macOS or iOS build runs on a macOS host. So these products exist for macOS and iOS clients and are absent on Linux.
+`SwiftMathNative`, `SwiftMathQuartz`, `SwiftMathSwiftUI`, `SwiftMathAppleFonts` and `SwiftMathNativeContracts` use CoreText, CoreGraphics, ImageIO, UniformTypeIdentifiers and SwiftUI. SwiftPM evaluates the manifest on the build host, and every macOS or iOS build runs on a macOS host. So these products exist for macOS and iOS clients and are absent on Linux.
 
 A cross-platform client should depend on the native products only inside its own `#if os(macOS)` manifest block, or in a separate Apple-only package.
 

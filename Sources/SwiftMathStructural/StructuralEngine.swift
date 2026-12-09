@@ -1,7 +1,7 @@
-import RhoeMathModel
-import RhoeMathCatalog
-import RhoeMathTeX
-import RhoeMathMathML
+import SwiftMathModel
+import SwiftMathCatalog
+import SwiftMathTeX
+import SwiftMathMathML
 
 /// Composes the existing compiler and exporter without changing their authority.
 public struct StructuralEngine {

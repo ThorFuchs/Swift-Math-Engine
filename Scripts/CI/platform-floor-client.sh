@@ -16,7 +16,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathTeX", "SwiftMathMathML", "SwiftMathStructural", "RhoeMathLayout", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathKaTeXResources"'
+portable_products='"SwiftMathTeX", "SwiftMathMathML", "SwiftMathStructural", "SwiftMathLayout", "SwiftMathFontData", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"'
 native_products='"SwiftMathNative", "SwiftMathQuartz", "SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -39,17 +39,17 @@ let package = Package(
 MANIFEST
 
 cat > "$work/Sources/FloorClient/FloorClient.swift" <<'SOURCE'
-import RhoeMathTeX
-import RhoeMathMathML
+import SwiftMathTeX
+import SwiftMathMathML
 import SwiftMathStructural
-import RhoeMathLayout
-import RhoeMathFontData
-import RhoeMathOpenTypeResources
-import RhoeMathKaTeXResources
+import SwiftMathLayout
+import SwiftMathFontData
+import SwiftMathOpenTypeResources
+import SwiftMathKaTeXResources
 #if canImport(Darwin)
-import RhoeMathHeadless
-import RhoeMathQuartz
-import RhoeMathSwiftUI
+import SwiftMathNative
+import SwiftMathQuartz
+import SwiftMathSwiftUI
 
 /// Referencing the native entry point forces the full native closure to link.
 public func floorClientEngine() -> HeadlessEngine { HeadlessEngine() }

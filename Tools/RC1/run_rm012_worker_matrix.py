@@ -55,8 +55,8 @@ def main():
     if min(before.values()) < FLOOR + 1024**3:
         raise ValueError('Insufficient floor, reserve and witness-output allowance')
     product = scratch / 'out' / 'Products' / args.configuration.capitalize()
-    bundle = product / 'RhoeMathHeadlessTests.xctest'
-    binary = bundle / 'Contents/MacOS/RhoeMathHeadlessTests'
+    bundle = product / 'SwiftMathNativeTests.xctest'
+    binary = bundle / 'Contents/MacOS/SwiftMathNativeTests'
     binary_sha = sha(binary.read_bytes())
     baseline = json.loads(BASELINE.read_text())
     if baseline['kind'] != 'RM01.2.S2WorkerSemanticBaseline.v1':
@@ -81,7 +81,7 @@ def main():
                        RHOE_SHARED_WORKER_CASE=name, RHOE_SHARED_WORKER_STACK=mode,
                        RHOE_SHARED_WORKER_SOURCE=source, RHOE_SHARED_WORKER_BINARY=binary_sha)
             command = ['/usr/bin/xcrun', 'xctest', '-XCTest',
-                       'RhoeMathHeadlessTests.SharedExecutionWorkerTests/testCrashIsolatedSharedExecution', str(bundle)]
+                       'SwiftMathNativeTests.SharedExecutionWorkerTests/testCrashIsolatedSharedExecution', str(bundle)]
             start = time.monotonic()
             reason = None
             with (directory / 'xctest.log').open('wb') as log:

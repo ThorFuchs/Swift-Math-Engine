@@ -1,11 +1,11 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
-var layoutTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathFontData", "RhoeMathOpenTypeResources", "RhoeMathLayout", "RhoeMathFixtureKit", "RhoeMathContractFixtures"]
-var sharedTestDependencies: [Target.Dependency] = ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathFontData", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]
+var layoutTestDependencies: [Target.Dependency] = ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathFontData", "SwiftMathOpenTypeResources", "SwiftMathLayout", "SwiftMathFixtureKit", "SwiftMathContractFixtures"]
+var sharedTestDependencies: [Target.Dependency] = ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathFontData", "SwiftMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]
 #if os(macOS)
-layoutTestDependencies += ["RhoeMathAppleFonts", "RhoeMathNativeContracts"]
-sharedTestDependencies += ["RhoeMathAppleFonts"]
+layoutTestDependencies += ["SwiftMathAppleFonts", "SwiftMathNativeContracts"]
+sharedTestDependencies += ["SwiftMathAppleFonts"]
 let nativeLayoutExcludes: [String] = []
 #else
 let nativeLayoutExcludes: [String] = [
@@ -67,24 +67,21 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "SwiftMathBootstrap", targets: ["SwiftMathBootstrap"]),
-        .library(name: "RhoeMathModel", targets: ["RhoeMathModel"]),
-        .library(name: "RhoeMathNotation", targets: ["RhoeMathNotation"]),
-        .library(name: "RhoeMathCatalog", targets: ["RhoeMathCatalog"]),
-        .library(name: "RhoeMath", targets: ["RhoeMath"]),
-        .library(name: "RhoeMathTeX", targets: ["RhoeMathTeX"]),
-        .library(name: "RhoeMathMathML", targets: ["RhoeMathMathML"]),
-        .library(name: "SwiftMathTeX", targets: ["RhoeMathTeX"]),
-        .library(name: "SwiftMathMathML", targets: ["RhoeMathMathML"]),
+        .library(name: "SwiftMathModel", targets: ["SwiftMathModel"]),
+        .library(name: "SwiftMathNotation", targets: ["SwiftMathNotation"]),
+        .library(name: "SwiftMathCatalog", targets: ["SwiftMathCatalog"]),
+        .library(name: "SwiftMathEngine", targets: ["SwiftMathEngine"]),
+        .library(name: "SwiftMathTeX", targets: ["SwiftMathTeX"]),
+        .library(name: "SwiftMathMathML", targets: ["SwiftMathMathML"]),
         .library(name: "SwiftMathStructural", targets: ["SwiftMathStructural"]),
-        .library(name: "RhoeMathLayout", targets: ["RhoeMathLayout"]),
-        .library(name: "RhoeMathFixtureKit", targets: ["RhoeMathFixtureKit"]),
-        .library(name: "RhoeMathFontData", targets: ["RhoeMathFontData"]),
-        .library(name: "RhoeMathKaTeXResources", targets: ["RhoeMathKaTeXResources"]),
-        .library(name: "RhoeMathOpenTypeResources", targets: ["RhoeMathOpenTypeResources"])
+        .library(name: "SwiftMathLayout", targets: ["SwiftMathLayout"]),
+        .library(name: "SwiftMathFixtureKit", targets: ["SwiftMathFixtureKit"]),
+        .library(name: "SwiftMathFontData", targets: ["SwiftMathFontData"]),
+        .library(name: "SwiftMathKaTeXResources", targets: ["SwiftMathKaTeXResources"]),
+        .library(name: "SwiftMathOpenTypeResources", targets: ["SwiftMathOpenTypeResources"])
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-crypto.git",
-                 exact: "5.2.0")
+        .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
     ],
     targets: [
         .target(name: "SwiftMathDigest", dependencies: [
@@ -93,30 +90,30 @@ let package = Package(
         .target(name: "SwiftMathBootstrap", dependencies: ["SwiftMathDigest"]),
         .testTarget(name: "SwiftMathDigestTests", dependencies: ["SwiftMathDigest"]),
         .testTarget(name: "SwiftMathBootstrapTests", dependencies: ["SwiftMathBootstrap"]),
-        .target(name: "RhoeMathModel", resources: [.process("Resources")]),
-        .target(name: "RhoeMathNotation", dependencies: ["RhoeMathModel"]),
-        .target(name: "RhoeMathCatalog", dependencies: ["RhoeMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
-        .target(name: "RhoeMath", dependencies: ["RhoeMathModel"]),
-        .target(name: "RhoeMathTeX", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
-        .target(name: "RhoeMathMathML", dependencies: ["RhoeMathModel", "RhoeMathCatalog"]),
-        .target(name: "SwiftMathStructural", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathMathML"]),
-        .target(name: "RhoeMathFontData", dependencies: ["RhoeMathModel", "SwiftMathDigest"]),
-        .target(name: "RhoeMathKaTeXResources", resources: [.copy("Resources")]),
-        .target(name: "RhoeMathOpenTypeResources", dependencies: ["RhoeMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
-        .target(name: "RhoeMathLayout", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNotation"]),
-        .target(name: "RhoeMathFixtureKit", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
-        .target(name: "RhoeMathContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathFixtureKit", "SwiftMathDigest"]),
-        .testTarget(name: "RhoeMathFixtureKitTests", dependencies: ["RhoeMathFixtureKit", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML"]),
-        .testTarget(name: "RhoeMathLayoutTests", dependencies: layoutTestDependencies, exclude: nativeLayoutExcludes),
-        .testTarget(name: "SM0232Tests", dependencies: ["RhoeMathContractFixtures", "RhoeMathFixtureKit", "RhoeMathModel", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
-        .testTarget(name: "RhoeMathFontDataTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathKaTeXResources", "RhoeMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
-        .testTarget(name: "RhoeMathMathMLTests", dependencies: ["RhoeMathFixtureKit", "RhoeMathContractFixtures", "RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", "RhoeMathMathML", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
-        .testTarget(name: "RhoeMathTeXTests", dependencies: ["RhoeMathContractFixtures", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation", "RhoeMathTeX", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
-        .testTarget(name: "RhoeMathNotationTests", dependencies: ["RhoeMathModel", "RhoeMathCatalog", "RhoeMathNotation"]),
-        .testTarget(name: "RhoeMathFoundationContractTests", dependencies: ["RhoeMath", "RhoeMathContractFixtures", "RhoeMathModel", "RhoeMathCatalog"], path: "Tests/RhoeMathContractTests"),
-        .testTarget(name: "RhoeMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/RhoeMathOpenTypeSharedTests"),
-        .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathMathML"]),
-        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "RhoeMathModel", "RhoeMathNotation", "RhoeMathCatalog"])
+        .target(name: "SwiftMathModel", resources: [.process("Resources")]),
+        .target(name: "SwiftMathNotation", dependencies: ["SwiftMathModel"]),
+        .target(name: "SwiftMathCatalog", dependencies: ["SwiftMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
+        .target(name: "SwiftMathEngine", dependencies: ["SwiftMathModel"]),
+        .target(name: "SwiftMathTeX", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation"]),
+        .target(name: "SwiftMathMathML", dependencies: ["SwiftMathModel", "SwiftMathCatalog"]),
+        .target(name: "SwiftMathStructural", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathMathML"]),
+        .target(name: "SwiftMathFontData", dependencies: ["SwiftMathModel", "SwiftMathDigest"]),
+        .target(name: "SwiftMathKaTeXResources", resources: [.copy("Resources")]),
+        .target(name: "SwiftMathOpenTypeResources", dependencies: ["SwiftMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
+        .target(name: "SwiftMathLayout", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNotation"]),
+        .target(name: "SwiftMathFixtureKit", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation", "SwiftMathTeX", "SwiftMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
+        .target(name: "SwiftMathContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathFixtureKit", "SwiftMathDigest"]),
+        .testTarget(name: "SwiftMathFixtureKitTests", dependencies: ["SwiftMathFixtureKit", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML"]),
+        .testTarget(name: "SwiftMathLayoutTests", dependencies: layoutTestDependencies, exclude: nativeLayoutExcludes),
+        .testTarget(name: "SM0232Tests", dependencies: ["SwiftMathContractFixtures", "SwiftMathFixtureKit", "SwiftMathModel", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
+        .testTarget(name: "SwiftMathFontDataTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
+        .testTarget(name: "SwiftMathMathMLTests", dependencies: ["SwiftMathFixtureKit", "SwiftMathContractFixtures", "SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation", "SwiftMathTeX", "SwiftMathMathML", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
+        .testTarget(name: "SwiftMathTeXTests", dependencies: ["SwiftMathContractFixtures", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation", "SwiftMathTeX", .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux]))]),
+        .testTarget(name: "SwiftMathNotationTests", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation"]),
+        .testTarget(name: "SwiftMathFoundationContractTests", dependencies: ["SwiftMathEngine", "SwiftMathContractFixtures", "SwiftMathModel", "SwiftMathCatalog"], path: "Tests/SwiftMathContractTests"),
+        .testTarget(name: "SwiftMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/SwiftMathOpenTypeSharedTests"),
+        .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
+        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"])
     ],
     swiftLanguageModes: [.v6]
 )
@@ -127,26 +124,24 @@ let package = Package(
 // portable products above.
 #if os(macOS)
 package.products += [
-    .library(name: "RhoeMathNativeContracts", targets: ["RhoeMathNativeContracts"]),
-    .library(name: "RhoeMathAppleFonts", targets: ["RhoeMathAppleFonts"]),
-    .library(name: "RhoeMathQuartz", targets: ["RhoeMathQuartz"]),
-    .library(name: "SwiftMathQuartz", targets: ["RhoeMathQuartz"]),
-    .library(name: "RhoeMathHeadless", targets: ["RhoeMathHeadless"]),
-    .library(name: "SwiftMathNative", targets: ["RhoeMathHeadless"]),
-    .library(name: "SwiftMathSwiftUI", targets: ["RhoeMathSwiftUI"])
+    .library(name: "SwiftMathNativeContracts", targets: ["SwiftMathNativeContracts"]),
+    .library(name: "SwiftMathAppleFonts", targets: ["SwiftMathAppleFonts"]),
+    .library(name: "SwiftMathQuartz", targets: ["SwiftMathQuartz"]),
+    .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
+    .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"])
 ]
 package.targets += [
-    .target(name: "RhoeMathNativeContracts", dependencies: ["RhoeMathModel"]),
-    .target(name: "RhoeMathAppleFonts", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathNativeContracts", "RhoeMathKaTeXResources", "SwiftMathDigest"]),
-    .target(name: "RhoeMathNativeContractFixtures", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathKaTeXResources"]),
-    .testTarget(name: "RhoeMathNativeContractTests", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
-    .testTarget(name: "RhoeMathAppleFontsTests", dependencies: ["RhoeMathModel", "RhoeMathFontData", "RhoeMathAppleFonts", "RhoeMathOpenTypeResources"]),
-    .target(name: "RhoeMathQuartz", dependencies: ["RhoeMathModel", "RhoeMathNativeContracts"]),
-    .target(name: "RhoeMathHeadless", dependencies: ["RhoeMath", "RhoeMathModel", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathNotation", "RhoeMathMathML", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathQuartz", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts"]),
-    .testTarget(name: "RhoeMathQuartzTests", dependencies: ["RhoeMathQuartz", "RhoeMathModel", "RhoeMathNativeContracts", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures"]),
-    .testTarget(name: "RhoeMathHeadlessTests", dependencies: ["RhoeMathHeadless", "RhoeMathModel", "RhoeMathOpenTypeResources", "RhoeMathNativeContracts", "RhoeMathCatalog", "RhoeMathTeX", "RhoeMathAppleFonts", "RhoeMathLayout", "RhoeMathNotation", "RhoeMathQuartz"]),
-    .testTarget(name: "RhoeMathPinnedEvidenceTests", dependencies: ["RhoeMathContractFixtures"]),
-    .target(name: "RhoeMathSwiftUI", dependencies: ["RhoeMathModel", "RhoeMathQuartz"]),
-    .testTarget(name: "RhoeMathSwiftUITests", dependencies: ["RhoeMathModel", "RhoeMathContractFixtures", "RhoeMathNativeContractFixtures", "RhoeMathQuartz", "RhoeMathSwiftUI"])
+    .target(name: "SwiftMathNativeContracts", dependencies: ["SwiftMathModel"]),
+    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathDigest"]),
+    .target(name: "SwiftMathNativeContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathKaTeXResources"]),
+    .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
+    .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),
+    .target(name: "SwiftMathQuartz", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts"]),
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts"]),
+    .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
+    .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
+    .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
+    .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz"]),
+    .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"])
 ]
 #endif

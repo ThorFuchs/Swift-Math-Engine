@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 import SwiftMathDigest
-import RhoeMathCatalog
+import SwiftMathCatalog
 
 // Frozen from the sealed donor's registry identities, independent of the adapter.
 @Test func frozenRegistriesPreserveBytesAndIdentity() throws {
