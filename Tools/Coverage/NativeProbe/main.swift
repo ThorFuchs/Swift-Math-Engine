@@ -4,6 +4,7 @@
 //
 // Usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]
 //        NativeCoverageProbe --profile
+//        NativeCoverageProbe --dump-measurements <out.json>
 // Inputs are the unique (source, mode) pairs of the corpus in corpus order.
 // With --serial, inputs run one at a time and each index is written to stderr
 // before it starts, so that a crash can be attributed to its input.
@@ -18,6 +19,7 @@ struct Result: Encodable, Sendable {
 
 let args = CommandLine.arguments
 if args.count == 2 && args[1] == "--profile" { try runProfile(); exit(0) }
+if args.count == 3 && args[1] == "--dump-measurements" { try dumpMeasurements(to: args[2]); exit(0) }
 guard args.count == 5 || (args.count == 6 && args[5] == "--serial"),
       let start = Int(args[3]), let count = Int(args[4]) else {
     FileHandle.standardError.write(Data("usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]\n".utf8))

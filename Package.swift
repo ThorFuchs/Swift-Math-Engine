@@ -134,6 +134,6 @@ package.targets += [
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
     // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
-    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"], path: "Tools/Coverage/NativeProbe")
+    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
 ]
 #endif

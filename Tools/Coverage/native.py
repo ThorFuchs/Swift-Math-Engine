@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native KaTeX coverage gate (macOS only).
 
-Usage: python3 Tools/Coverage/native.py [--update | --profile]
+Usage: python3 Tools/Coverage/native.py [--update | --profile | --dump-measurements]
 
 Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
 the public HeadlessEngine as PDF with the KaTeX fonts and with OpenType, and compares
@@ -42,9 +42,37 @@ def run(probe, start, count, out, serial=False):
         code = 'timeout'
     return code, open(err).read()
 
+def report_gaps(results):
+    """Inputs that the MathML ledger covers but a native backend does not draw,
+    grouped by failure stage and message."""
+    mathml = json.load(open(os.path.join(REPO, 'Docs', 'Coverage', 'ledger.json')))
+    covered = {(g, r['key']) for g in ('surfaces', 'docs', 'fixtures') for r in mathml[g] if r['status'] == 'covered'}
+    group_name = {'surface': 'surfaces', 'doc': 'docs', 'fixture': 'fixtures'}
+    wanted = {}
+    for line in open(CORPUS):
+        c = json.loads(line)
+        if (group_name[c['group']], c['key']) in covered:
+            for mode in c['modes']:
+                wanted.setdefault((c['source'], mode), c['label'])
+    for backend in BACKENDS:
+        groups = {}
+        for line in open(results):
+            r = json.loads(line)
+            if r['backend'] != backend or r['ok'] or r['stage'] == 'source' or (r['source'], r['mode']) not in wanted:
+                continue
+            message = (r['message'] or '')[:300]
+            groups.setdefault((r['stage'], message), []).append((wanted[(r['source'], r['mode'])], r['mode'], r['source']))
+        print(f'\nGAPS {backend}: {sum(map(len, groups.values()))} inputs that export as MathML but fail natively')
+        for (stage, message), items in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            labels = sorted({label for label, _, _ in items})
+            print(f'  [{stage}] {len(items)} inputs, {len(labels)} items: {message}')
+            print('      items: ' + '; '.join(labels[:12]) + (' …' if len(labels) > 12 else ''))
+            for _, mode, source in items[:3]:
+                print(f'      e.g. {mode}: {source}')
+
 def main():
     update = sys.argv[1:] == ['--update']
-    if sys.argv[1:] not in ([], ['--update'], ['--profile']):
+    if sys.argv[1:] not in ([], ['--update'], ['--profile'], ['--dump-measurements']):
         sys.exit(__doc__)
     os.chdir(REPO)
     subprocess.run(['swift', 'build', '-c', 'release', '--product', 'NativeCoverageProbe'], check=True)
@@ -53,6 +81,17 @@ def main():
     probe = os.path.join(bin_path, 'NativeCoverageProbe')
     if sys.argv[1:] == ['--profile']:
         sys.exit(subprocess.run([probe, '--profile']).returncode)
+    if sys.argv[1:] == ['--dump-measurements']:
+        # Printed as gzip and base64 between markers, so that a CI log carries it.
+        import base64, gzip
+        out = os.path.join(tempfile.mkdtemp(), 'measurements.json')
+        subprocess.run([probe, '--dump-measurements', out], check=True)
+        blob = base64.b64encode(gzip.compress(open(out, 'rb').read(), mtime=0)).decode()
+        print('----- BEGIN measurements.json.gz.b64 -----')
+        for i in range(0, len(blob), 4000):
+            print(blob[i:i + 4000])
+        print('----- END measurements.json.gz.b64 -----')
+        return
     all_inputs = inputs()
     work = os.path.join(os.environ.get('RUNNER_TEMP') or tempfile.mkdtemp(), 'swift-math-native-coverage')
     os.makedirs(work, exist_ok=True)
@@ -87,6 +126,7 @@ def main():
         print(f'\nCRASHES ({len(crashes)}): these inputs bring the native renderer down')
         for i, source, mode, code in crashes:
             print(f'  #{i} {mode} {code}: {source}')
+    report_gaps(results)
     failed = False
     for target in ('native-katex-fonts', 'native-opentype'):
         print()

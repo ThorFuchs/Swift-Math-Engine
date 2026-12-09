@@ -61,6 +61,8 @@ jobs:
           python3 --version
       - name: Time of one native render
         run: python3 Tools/Coverage/native.py --profile
+      - name: CoreText measurements of the pinned fonts
+        run: python3 Tools/Coverage/native.py --dump-measurements
       - name: Native coverage against the ledgers
         run: python3 Tools/Coverage/native.py
   macos:
