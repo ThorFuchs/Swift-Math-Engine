@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Native KaTeX coverage gate (macOS only).
 
-Usage: python3 Tools/Coverage/native.py [--update]
+Usage: python3 Tools/Coverage/native.py [--update | --profile]
 
 Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
 the public HeadlessEngine as PDF with the KaTeX fonts and with OpenType, and compares
 each backend with its ledger in Docs/Coverage (see ledger.py). With --update the ledgers
-are rewritten from this run.
+are rewritten from this run. --profile only times the font owners and a few whole
+renders, to show where the time of a native render goes.
 
 The corpus runs in shards. If a shard crashes or hangs, it runs again one input at a
 time; the input that brings the probe down is recorded as failed at stage "crash" and
@@ -43,13 +44,15 @@ def run(probe, start, count, out, serial=False):
 
 def main():
     update = sys.argv[1:] == ['--update']
-    if sys.argv[1:] not in ([], ['--update']):
+    if sys.argv[1:] not in ([], ['--update'], ['--profile']):
         sys.exit(__doc__)
     os.chdir(REPO)
     subprocess.run(['swift', 'build', '-c', 'release', '--product', 'NativeCoverageProbe'], check=True)
     bin_path = subprocess.run(['swift', 'build', '-c', 'release', '--show-bin-path'], check=True,
                               capture_output=True, text=True).stdout.strip()
     probe = os.path.join(bin_path, 'NativeCoverageProbe')
+    if sys.argv[1:] == ['--profile']:
+        sys.exit(subprocess.run([probe, '--profile']).returncode)
     all_inputs = inputs()
     work = os.path.join(os.environ.get('RUNNER_TEMP') or tempfile.mkdtemp(), 'swift-math-native-coverage')
     os.makedirs(work, exist_ok=True)

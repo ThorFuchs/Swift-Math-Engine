@@ -59,6 +59,8 @@ jobs:
         run: |
           swift --version
           python3 --version
+      - name: Time of one native render
+        run: python3 Tools/Coverage/native.py --profile
       - name: Native coverage against the ledgers
         run: python3 Tools/Coverage/native.py
   macos:
