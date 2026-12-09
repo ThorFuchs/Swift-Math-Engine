@@ -60,3 +60,7 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Runtime output that tests write into the checkout when no evidence directory is set
+/Research/MathML/M12/Evidence/
+/Research/MathML/M12/W2*/Runtime/
