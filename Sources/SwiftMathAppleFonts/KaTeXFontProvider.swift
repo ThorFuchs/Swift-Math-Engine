@@ -52,6 +52,14 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                 authoringSelection: AuthoringSelection? = nil, featureSelection: FeatureSelection? = nil) throws {
         self.context = context
         owner = pthread_self()
+        // The prepared closure, metrics and graphics fonts are a pure function
+        // of these inputs; an owner built from equal inputs reuses them.
+        let inputs = KaTeXPreparationInputs(context: context, selection: suppliedSelection, operatorSelection: operatorSelection,
+            tableSelection: tableSelection, authoringSelection: authoringSelection, featureSelection: featureSelection)
+        if let prepared = KaTeXPreparationCache.shared.lookup(inputs) {
+            closure = prepared.closure; metrics = prepared.metrics; fonts = prepared.fonts
+            return
+        }
         let selection = suppliedSelection ?? operatorSelection?.fontStyle
         guard context.usesOperatorDelimiterContract == (operatorSelection != nil),
               operatorSelection == nil || operatorSelection?.fontStyle == selection else {
@@ -113,6 +121,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             inventorySHA256: SHA256Digest(inventoryHash)), fonts: resources, stage: .observed)
         metrics = try PreparedKaTeXMetrics(closure: closure, glyphs: prepared, context: context, selection: selection, operatorSelection: operatorSelection, tableSelection: tableSelection, authoringSelection: authoringSelection, featureSelection: featureSelection)
         fonts = native
+        KaTeXPreparationCache.shared.store(inputs, .init(closure: closure, metrics: metrics, fonts: native))
     }
 
     package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
@@ -352,5 +361,35 @@ private final class KaTeXFaceCache: @unchecked Sendable {
         }
         observed[face] = known
         return known
+    }
+}
+
+private struct KaTeXPreparationInputs: Equatable {
+    let context: KaTeXPreparationContext
+    let selection: FontStyleSelection?
+    let operatorSelection: OperatorDelimiterSelection?
+    let tableSelection: TableSelection?
+    let authoringSelection: AuthoringSelection?
+    let featureSelection: FeatureSelection?
+}
+
+/// A few recent successful preparations. Selections from one shared registry
+/// share storage, so comparing them is cheap.
+private final class KaTeXPreparationCache: @unchecked Sendable {
+    struct Prepared { let closure: FontClosure; let metrics: PreparedKaTeXMetrics; let fonts: [FontID: CGFont] }
+    static let shared = KaTeXPreparationCache()
+    private let lock = NSLock()
+    private var entries: [(KaTeXPreparationInputs, Prepared)] = []
+
+    func lookup(_ inputs: KaTeXPreparationInputs) -> Prepared? {
+        lock.lock(); defer { lock.unlock() }
+        return entries.first(where: { $0.0 == inputs })?.1
+    }
+
+    func store(_ inputs: KaTeXPreparationInputs, _ prepared: Prepared) {
+        lock.lock(); defer { lock.unlock() }
+        guard !entries.contains(where: { $0.0 == inputs }) else { return }
+        entries.append((inputs, prepared))
+        if entries.count > 32 { entries.removeFirst() }
     }
 }

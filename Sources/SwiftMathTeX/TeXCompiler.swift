@@ -53,7 +53,7 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
 
     package init(registry: RegistrySnapshot) {
         self.registry = registry
-        self.fontRecipes = FontRecipeIndexCache.shared.index(for: Set(registry.manifest.fontStyle?.recipeIDs ?? []))
+        self.fontRecipes = FontRecipeIndexCache.shared.index(registry: registry.identity, recipeIDs: registry.manifest.fontStyle?.recipeIDs ?? [])
     }
 
     /// Resolution index of the selected font recipes. Building it encodes every
@@ -1133,14 +1133,16 @@ final class CompatibilityParser {
 final class FontRecipeIndexCache: @unchecked Sendable {
     static let shared = FontRecipeIndexCache()
     private let lock = NSLock()
-    private var indexes: [Set<String>: [FontRecipeKey: FontAtomRecipe]] = [:]
+    private var indexes: [RegistryIdentity: (recipeIDs: [String], index: [FontRecipeKey: FontAtomRecipe])] = [:]
 
-    func index(for selection: Set<String>) -> [FontRecipeKey: FontAtomRecipe] {
+    /// Keyed by registry; the recipe list is compared too, which is cheap when
+    /// it comes from the same manifest.
+    func index(registry: RegistryIdentity, recipeIDs: [String]) -> [FontRecipeKey: FontAtomRecipe] {
         lock.lock()
-        if let index = indexes[selection] { lock.unlock(); return index }
+        if let entry = indexes[registry], entry.recipeIDs == recipeIDs { lock.unlock(); return entry.index }
         lock.unlock()
-        let index = TeXCompiler.fontRecipeIndex(selection: selection)
-        lock.lock(); indexes[selection] = index; lock.unlock()
+        let index = TeXCompiler.fontRecipeIndex(selection: Set(recipeIDs))
+        lock.lock(); indexes[registry] = (recipeIDs, index); lock.unlock()
         return index
     }
 }

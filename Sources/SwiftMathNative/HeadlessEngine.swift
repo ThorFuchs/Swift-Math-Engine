@@ -443,7 +443,12 @@ public struct HeadlessEngine: Sendable {
         }
     }
     private func kaTeXOwner(_ registry: RegistrySnapshot) throws -> KaTeXFontProvider {
-        try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
+        let shared = try RegistrySnapshot.w24EverydayOwnerSelectionsShared()
+        if shared.registry == registry.identity {
+            return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: shared.operatorDelimiter,
+                tableSelection: shared.table, authoringSelection: shared.authoring, featureSelection: shared.feature)
+        }
+        return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
     }
     private func backend(_ output: HeadlessOutput) -> HeadlessBackend? {

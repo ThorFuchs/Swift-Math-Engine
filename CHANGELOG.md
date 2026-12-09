@@ -18,11 +18,13 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 ### Performance
 
 - `MathMLEngine.render` reads the registry and builds its compiler and exporters once per process instead of on every call. Short formulas render about 50 times faster. `HeadlessEngine` shares the registry and the compiler's font-recipe index in the same way.
+- `HeadlessEngine` prepares fonts once per process instead of on every render. Before, each render read and hashed the font files, decoded the STIX MATH table, measured hundreds of glyphs with CoreText and recomputed the registry selections. Those results depend only on the pinned fonts and the registry; font owners are still created per request and stay bound to their thread.
 
 ### Coverage
 
 - CI runs a KaTeX 0.19.1 coverage gate on every push (`Tools/Coverage`). It renders about 41,000 KaTeX-accepted inputs through the public `MathMLEngine`, compares the result with `Docs/Coverage/ledger.json`, and fails on any regression or unrecorded gain.
 - Coverage is 1,891 of 2,934 command surfaces, 823 of 1,245 documentation examples and 199 of 217 fixtures.
+- A second gate on macOS renders the same inputs through `HeadlessEngine` as PDF with both backends and checks them against `Docs/Coverage/ledger-native-katex-fonts.json` and `ledger-native-opentype.json`. Native coverage is 1,861 surfaces with the KaTeX fonts and 1,852 with OpenType.
 
 ### Documentation
 

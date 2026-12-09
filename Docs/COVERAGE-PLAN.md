@@ -8,7 +8,7 @@ A KaTeX surface counts as covered when an input that KaTeX 0.19.1 accepts and th
 
 1. **Source:** `latest` accepts the input.
 2. **MathML:** `latest` exports Presentation MathML for it.
-3. **Native:** `latest` draws it as PDF with the KaTeX fonts and with OpenType. This step is not measured yet; see F1.
+3. **Native:** `latest` draws it as PDF with the KaTeX fonts and with OpenType. Measured on macOS since F1, with one ledger per backend.
 4. **Visual:** the output matches KaTeX within a stated tolerance. This step comes after 1.0 at the earliest, because no calibrated comparison exists.
 
 The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,245 accepted documentation examples. The census has 2,949 surfaces. The 14 settings (`trust`, `macros`, `leqno`, …) count as API options, covered by F3, and `\]` is excluded because KaTeX rejects every input that uses it.
@@ -23,6 +23,19 @@ The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,245 
 
 Every internal route feeds `latest`, so no gap is left that only internal selections could close. All 1,043 missing surfaces need new engine work.
 
+Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json), [OpenType](Coverage/ledger-native-opentype.json)):
+
+| | KaTeX fonts | OpenType |
+| --- | ---: | ---: |
+| Command surfaces | 1,861 (63.4 %) | 1,852 (63.1 %) |
+| KaTeX documentation examples | 802 (64.4 %) | 784 (63.0 %) |
+| Fixture catalogue | 199 (91.7 %) | 151 (69.6 %) |
+
+Everything drawn natively also exports as MathML. The other way round, MathML covers more:
+
+- **KaTeX fonts, 30 surfaces:** the delimiters `\lceil`, `\rceil`, `\lfloor`, `\rfloor`, `\lvert`, `\rvert`, `\lVert`, `\rVert`, `\lgroup`, `\rgroup`, `\lmoustache`, `\rmoustache` and their Unicode forms, and the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled`. All fail in layout: the KaTeX-font owner does not prepare these glyphs.
+- **OpenType, 39 surfaces and 48 fixtures:** the starred matrices, `aligned`, `alignedat`, `gathered`, `split`, `equation*`, `align*`, `gather*`, `alignat*`, the `cases` variants `dcases`, `rcases` and `drcases`, `subarray` and `\substack`, the generalized fractions (`\genfrac`, `\binom`, `\dbinom`, `\tbinom`, `\choose`, `\atop`, `\above`, `\brace`, `\brack`), `\hline`, `\hdashline`, rules in array columns, `\textsf`, `\texttt`, `\imath` and `\jmath`. They fail in layout (578 inputs) or in projection (189 inputs): OpenType has no layout for these structures yet.
+
 ### Progress
 
 | Date | Step | Surfaces | Docs | Fixtures |
@@ -31,6 +44,8 @@ Every internal route feeds `latest`, so no gap is left that only internal select
 | 2026-12-09 | All internal routes in `latest` | 1,874 of 2,918 | 815 | 186 |
 | 2026-12-09 | F0: new corpus with token-checked and hand-written probes | 1,886 of 2,934 | 815 | 186 |
 | 2026-12-09 | WP1: negative spaces, row distances in every table, double rules | 1,891 of 2,934 | 823 | 199 |
+| 2026-12-09 | F1: native measurement, KaTeX fonts | 1,861 of 2,934 | 802 | 199 |
+| 2026-12-09 | F1: native measurement, OpenType | 1,852 of 2,934 | 784 | 151 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
@@ -45,9 +60,11 @@ These come first, because every work package depends on them.
 - A generated probe counts only if it contains the surface's spelling as a token. Surfaces that no generated probe can isolate have hand-written probes in `Tools/Coverage/hand_probes.json`, each checked against KaTeX.
 - The gate showed that every render rebuilt the registry and the compiler's font-recipe index. Both are now built once per process, which makes `MathMLEngine.render` about 50 times faster for short formulas. The full run takes about two minutes on four cores.
 
-### F1: native coverage on macOS
+### F1: native coverage on macOS (done)
 
-The same inputs through `HeadlessEngine` for PDF with both backends, as a macOS CI job. Coverage then has a native column. Earlier evidence suggests the native gap is larger than the MathML gap for OpenType: the donor audit saw 95 OpenType layout failures on the standard route. Many of those now reach the newer structural OpenType profile through the shared routes, but that is not measured.
+- A macOS CI job renders the same corpus through the public `HeadlessEngine` as PDF, once with the KaTeX fonts and once with OpenType (`Tools/Coverage/native.py`). Each backend has its own ledger and the same rules as the MathML gate. The corpus runs in shards; an input that crashes or hangs the renderer is isolated and reported. The first run had no crash.
+- The gaps it found are listed under "Where we stand". They form a new package, WP6.
+- The first run took 48 minutes for 40,000 inputs, about 110 ms per render. Every render rebuilt its font owners: it read and hashed the font files, decoded the STIX MATH table, measured hundreds of glyphs with CoreText and recomputed the registry selections. All of that depends only on the pinned bytes and the registry, so it is now done once per process. Owners stay per request and bound to their creating thread. `native.py --profile` times the owners and a few whole renders; CI prints it before the gate.
 
 ### F2: one evolving grammar instead of new frozen versions
 
@@ -96,13 +113,14 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 | **WP4j** Trust-gated commands | 7 | `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle`, `\includegraphics`. Only behind `trust` (F3). MathML gets attributes; native output ignores the HTML parts and draws the content. | M |
 | **WP4k** Generalized fractions | **already covered:** 4 | The internal `\\atopfrac`, `\\bracefrac`, `\\brackfrac` and `\\abovefrac`, which `\atop`, `\brace`, `\brack` and `\above` expand to. The 0.1.0 probes could not reach them; the hand-written probes in F0 show they work. | – |
 | **WP5** Text-mode symbols | 645 | Inside `\text{…}`: 540 mathematical alphanumeric characters, 45 text commands (`\S`, `\P`, `\dag`, `\ss`, `\ae`, `\o`, `\i`, `\j`, `\textless`, `\textbackslash`, `\textdegree`, quotes and dashes), accented Latin, `¥`, `°` and more. One text symbol table from KaTeX's `symbols.ts`, plus native font coverage for characters the KaTeX fonts lack (KaTeX falls back to system fonts). | M |
+| **WP6** Native parity | 39 natively (OpenType), 30 (KaTeX fonts) | Surfaces that export as MathML but do not draw natively (F1). OpenType: layout for the starred matrices, `aligned`, `alignedat`, `gathered`, `split`, the starred display environments, `dcases`, `rcases`, `drcases`, `subarray`, `\substack`, generalized fractions, `\hline`, `\hdashline`, column rules, `\textsf`, `\texttt`, `\imath` and `\jmath`. KaTeX fonts: prepare the floor, ceiling, bar, group and moustache delimiters and the text accents `\H`, `\^`, `\c`, `\~`, `\textcircled`. | M |
 | | **1,043 open** | | |
 
 ## Order and milestones
 
 | Release | Content | Expected surfaces |
 | --- | --- | ---: |
-| 0.2 | F0 (done), WP1 (done), WP4k (already covered), F1, F2 decision and skeleton, WP2, WP4e, WP4i | about 1,935 (66 %) |
+| 0.2 | F0 (done), WP1 (done), WP4k (already covered), F1 (done), F2 decision and skeleton, WP2, WP4e, WP4i | about 1,935 (66 %) |
 | 0.3 | WP3, WP4a, WP4g | about 2,140 (73 %) |
 | 0.4 | WP5, WP4b | about 2,840 (97 %) |
 | 0.5 | WP4c, WP4d, F3, WP4j | about 2,880 (99 %) |
