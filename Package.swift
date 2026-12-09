@@ -106,7 +106,9 @@ let package = Package(
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.
-        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural"], path: "Tools/Coverage/Probe")
+        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural"], path: "Tools/Coverage/Probe"),
+        // Portable native layout from dumped CoreText measurements (Tools/Coverage/LayoutProbe). Not a product.
+        .executableTarget(name: "LayoutProbe", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathEngine", "SwiftMathNotation", "SwiftMathFontData", "SwiftMathLayout", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources"], path: "Tools/Coverage/LayoutProbe")
     ],
     swiftLanguageModes: [.v6]
 )
