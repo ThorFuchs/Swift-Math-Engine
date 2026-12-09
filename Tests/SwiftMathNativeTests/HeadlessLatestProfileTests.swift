@@ -3,8 +3,8 @@ import Foundation
 import XCTest
 import SwiftMathNative
 
-/// The single public profile: the standard grammar first, the shared macro and
-/// text grammar when the standard grammar rejects the source.
+/// The single public profile: every internal route in a fixed order, the
+/// standard grammar first.
 final class HeadlessLatestProfileTests: XCTestCase {
     func testStandardSourceTakesTheStandardRoute() throws {
         let engine = HeadlessEngine()
@@ -36,6 +36,30 @@ final class HeadlessLatestProfileTests: XCTestCase {
             let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))
             XCTAssertNotNil(pdf.nativePDF)
         }
+    }
+
+    func testTextOnlySourceFallsBackToTheTextRoutes() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\text{\'{a}}"#
+        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)))
+        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .sharedV15, output: .presentationMathML)))
+        let mathML = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
+        XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))
+        // V4 text has no KaTeX-font layout, so that backend reaches the V3 text route.
+        for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+            let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))
+            XCTAssertNotNil(pdf.nativePDF, "\(backend)")
+        }
+    }
+
+    func testMathMLExportFailureFallsBackToTheNextRoute() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
+        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .presentationMathML))) { error in
+            XCTAssertEqual((error as? HeadlessFailure)?.stage, .mathML, "fixture no longer exercises the export fallback")
+        }
+        let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .presentationMathML))
+        XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("<mtable"))
     }
 
     func testSourceRejectedByBothRoutesReportsBoth() {

@@ -2,6 +2,16 @@
 
 This project uses [semantic versioning](https://semver.org). Before 1.0.0, any minor release may change the public API.
 
+## Unreleased
+
+### Source profile
+
+- The public profile now tries every internal grammar in turn: the standard grammar, all shared macro grammars, the macro built-in, definition and structure grammars, and for inline formulas the text grammars. It also falls back when an accepted source fails in MathML export, or in native projection or layout. This covers 1,874 of KaTeX 0.19.1's 2,918 command surfaces, up from 1,838.
+
+### Documentation
+
+- `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage.
+
 ## 0.1.0 (2026-12-09)
 
 First tagged release. It is an early development release, made so that clients can depend on a version range.

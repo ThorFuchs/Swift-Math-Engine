@@ -24,46 +24,86 @@ public struct MathMLFailure: Error, Sendable {
 
 /// Portable TeX-to-MathML conversion on the single public source profile.
 ///
-/// The profile is the union of the engine's two source grammars: the standard
-/// math grammar runs first, and a source that it rejects is tried on the
-/// macro and text grammar. A source that both reject fails with the
-/// diagnostics of both.
+/// The profile is the union of every source route the engine has. Routes run
+/// in a fixed order: the standard math grammar, the shared macro and text
+/// grammars from newest to oldest, the earlier macro selections, then the
+/// inline text grammars. The first route that compiles the source and
+/// exports MathML wins, so a source that an earlier route already handles
+/// keeps that route's output. A source that every route rejects fails with the
+/// diagnostics of the standard, newest shared and newest text grammars.
 public struct MathMLEngine: Sendable {
     public init() {}
 
     public func render(_ tex: String, mode: MathMode = .inline,
                        budgets: EngineBudgets = .init()) throws -> MathMLDocument {
         let registry: RegistrySnapshot
-        let request: CompileRequest
         do {
             try budgets.validate()
             registry = try RegistrySnapshot.w24EverydaySource()
-            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: .katex0191)
-            request = try CompileRequest(sources: .init(primary: source), registry: registry.identity,
-                                         mode: mode, budgets: budgets)
-        } catch let failure as MathMLFailure {
-            throw failure
         } catch {
             throw MathMLFailure(.request, String(describing: error))
         }
         let compiler = TeXCompiler(registry: registry)
         let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let textExporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .textStylesV2)
+        func request(_ profile: SourceProfile) throws -> CompileRequest {
+            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: profile)
+            do {
+                return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode, budgets: budgets)
+            } catch {
+                throw MathMLFailure(.request, String(describing: error))
+            }
+        }
+        let standard = try request(.katex0191)
 
-        let standardDiagnostics: [Diagnostic]
-        switch try sourceStage({ try compiler.compile(request) }) {
-        case .compiled(let notation):
-            return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) })
-        case .rejected(let diagnostics): standardDiagnostics = diagnostics
-        case .notRun: standardDiagnostics = []
+        var reported: [Diagnostic] = []
+        var exportFailure: MathMLFailure?
+        func attempt(_ body: () throws -> MathMLDocument?) -> MathMLDocument? {
+            do { return try body() } catch let failure as MathMLFailure {
+                if failure.stage == .export, exportFailure == nil { exportFailure = failure }
+                return nil
+            } catch { return nil }
         }
 
-        let selected = try sourceStage { try MacroCompileRequest(compile: request, selection: .sharedV15) }
-        switch try sourceStage({ try compiler.compileMacro(selected) }) {
-        case .compiled(let compilation):
-            return try document(from: exportStage { try exporter.exportMacro(compilation) })
-        case .rejected(let diagnostics):
-            throw MathMLFailure(.source, "Source compilation failed", diagnostics: standardDiagnostics + diagnostics)
+        if let document = attempt({
+            switch try sourceStage({ try compiler.compile(standard) }) {
+            case .compiled(let notation):
+                return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) })
+            case .rejected(let diagnostics): reported += diagnostics; return nil
+            case .notRun: return nil
+            }
+        }) { return document }
+
+        for selection in LatestRoutes.macro {
+            if let document = attempt({
+                let selected = try sourceStage { try MacroCompileRequest(compile: standard, selection: selection) }
+                switch try sourceStage({ try compiler.compileMacro(selected) }) {
+                case .compiled(let compilation):
+                    return try document(from: exportStage { try exporter.exportMacro(compilation) })
+                case .rejected(let diagnostics):
+                    if selection == LatestRoutes.macro.first { reported += diagnostics }
+                    return nil
+                }
+            }) { return document }
         }
+
+        if mode == .inline {
+            for selection in LatestRoutes.text {
+                if let document = attempt({
+                    let selected = try sourceStage { try TextCompileRequest(compile: request(selection.sourceProfile), selection: selection) }
+                    switch try sourceStage({ try compiler.compileText(selected) }) {
+                    case .compiled(let compilation):
+                        return try document(from: exportStage { try textExporter.exportText(compilation, target: .presentationW23) })
+                    case .rejected(let diagnostics):
+                        if selection == LatestRoutes.text.first { reported += diagnostics }
+                        return nil
+                    }
+                }) { return document }
+            }
+        }
+
+        if let exportFailure { throw exportFailure }
+        throw MathMLFailure(.source, "Source compilation failed", diagnostics: reported)
     }
 
     private func document(from outcome: CoreExportOutcome) throws -> MathMLDocument {
@@ -82,4 +122,16 @@ public struct MathMLEngine: Sendable {
     private func exportStage<T>(_ body: () throws -> T) throws -> T {
         do { return try body() } catch { throw MathMLFailure(.export, String(describing: error)) }
     }
+}
+
+/// The internal routes behind the public profile, in the order they are tried
+/// after the standard math grammar.
+package enum LatestRoutes {
+    package static let macro: [MacroSelection] = [
+        .sharedV15, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10, .sharedV9, .sharedV8,
+        .sharedV7, .sharedV6, .sharedV5, .sharedV4, .sharedV3, .sharedV2, .sharedV1,
+        .builtinsV1, .definitionsV2, .definitionsV1, .structuresV2, .structuresV1, .symbolsAndScriptsV1, .symbolsV1
+    ]
+    /// Inline only.
+    package static let text: [TextSelection] = [.inlineTextV4, .inlineTextV3, .inlineTextV2, .inlineTextV1]
 }

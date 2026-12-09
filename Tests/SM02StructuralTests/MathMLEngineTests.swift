@@ -3,7 +3,7 @@ import SwiftMathCatalog
 import SwiftMathMathML
 import SwiftMathStructural
 
-/// The single public profile: standard grammar first, macro grammar on rejection.
+/// The single public profile: every internal route in a fixed order.
 final class MathMLEngineTests: XCTestCase {
     private func standardRoute(_ tex: String, mode: MathMode) throws -> (StructuralEngine, CompileRequest) {
         let registry = try RegistrySnapshot.w24EverydaySource()
@@ -40,6 +40,32 @@ final class MathMLEngineTests: XCTestCase {
         let document = try MathMLEngine().render(tex)
         XCTAssertTrue(document.markup.contains("<math"))
         XCTAssertTrue(document.markup.contains(">x</mi>"))
+    }
+
+    func testTextOnlySourceFallsBackToTheTextGrammar() throws {
+        let tex = #"\text{\'{a}}"#
+        let (engine, request) = try standardRoute(tex, mode: .inline)
+        guard case .rejected = try engine.compile(request) else {
+            return XCTFail("fixture no longer exercises the text fallback")
+        }
+        let document = try MathMLEngine().render(tex)
+        XCTAssertTrue(document.markup.contains("<math"))
+        XCTAssertTrue(document.markup.contains("<mover"), document.markup)
+        XCTAssertTrue(document.markup.contains("ˊ"), document.markup)
+        // The text grammars are inline only.
+        XCTAssertThrowsError(try MathMLEngine().render(tex, mode: .display))
+    }
+
+    func testExportFailureFallsBackToTheNextRoute() throws {
+        let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
+        let (engine, request) = try standardRoute(tex, mode: .display)
+        guard case .compiled(let notation) = try engine.compile(request),
+              case .exported = try engine.export(notation, target: .presentationW23) else {
+            let document = try MathMLEngine().render(tex, mode: .display)
+            XCTAssertTrue(document.markup.contains("<mtable"))
+            return
+        }
+        XCTFail("fixture no longer exercises the export fallback: the standard route exports it")
     }
 
     func testSourceRejectedByBothGrammarsReportsBoth() {

@@ -9,10 +9,15 @@ for c in ref:
 eng = {}
 for f in glob.glob('out*.json'):
     for o in json.load(open(f)): eng[(o['source'], o['display'])] = o
-SV15 = 'RC1.S2.macro.shared.v15'
+# The public profile tries every route in this order and keeps the first one
+# that compiles the source and exports MathML (Sources/SwiftMathStructural/MathMLEngine.swift).
+ORDER = ['math'] + ['RC1.S2.macro.shared.v%d' % v for v in range(15, 0, -1)] + [
+    'RC1.S2.macro.builtins.v1', 'RC1.S2.macro.definitions.v2', 'RC1.S2.macro.definitions.v1',
+    'RC1.S2.macro.structures.v2', 'RC1.S2.macro.structures.v1', 'RC1.S2.macro.symbols-scripts.v1', 'RC1.S2.macro.symbols.v1',
+    'E26.text.inline.v4', 'E26.text.inline.v3', 'E26.text.inline.v2', 'E26.text.inline.v1']
 def latest(o):
-    if 'math' in o['compiled']: return ('math', 'math' in o['exported'])
-    if SV15 in o['compiled']: return ('sharedV15', SV15 in o['exported'])
+    for route in ORDER:
+        if route in o['exported']: return (route, True)
     return (None, False)
 def evaluate(c):
     """Best status of one candidate across the modes in which KaTeX accepts it."""

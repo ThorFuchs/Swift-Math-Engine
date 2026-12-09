@@ -61,20 +61,29 @@ public struct HeadlessEngine: Sendable {
         return try renderImpl(request)
     }
 
-    /// The single public profile: the standard grammar first; a source that it
-    /// rejects is tried on the shared macro and text grammar. Failures at any
-    /// stage after source acceptance are final and do not fall back.
+    /// The single public profile: every source route in a fixed order, the
+    /// standard grammar first. A route that fails while reading the source,
+    /// projecting, laying out or exporting MathML hands over to the next
+    /// route. Request, resource, drawing, output and cancellation failures are
+    /// final, because no other route would change them.
     private func renderLatest(_ request: HeadlessRequest) throws -> HeadlessResult {
-        do {
-            return try renderImpl(request.selecting(.math))
-        } catch let standard as HeadlessFailure where standard.stage == .source {
+        let fallible: Set<HeadlessStage> = [.source, .projection, .layout, .mathML]
+        var sourceDiagnostics: [Diagnostic] = []
+        var later: HeadlessFailure?
+        for input in HeadlessInput.latestOrder(request.mode) {
             do {
-                return try executeShared(request.selecting(.sharedV15)).result
-            } catch let shared as HeadlessFailure where shared.stage == .source {
-                throw HeadlessFailure(.source, "Source compilation failed",
-                                      diagnostics: standard.diagnostics + shared.diagnostics)
+                return try render(request.selecting(input))
+            } catch let failure as HeadlessFailure where fallible.contains(failure.stage) {
+                if failure.stage == .source {
+                    if HeadlessInput.latestReported.contains(input) { sourceDiagnostics += failure.diagnostics }
+                } else if later == nil {
+                    later = failure
+                }
             }
         }
+        // A route that accepted the source failed later: that is the more useful report.
+        if let later { throw later }
+        throw HeadlessFailure(.source, "Source compilation failed", diagnostics: sourceDiagnostics)
     }
 
     /// Execute the selected shared frontend and output exactly once, retaining

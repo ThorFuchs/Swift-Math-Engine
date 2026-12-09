@@ -36,6 +36,20 @@ package enum HeadlessInput: String, Sendable {
     /// Separate V4 selection for ordinary ruled fractions and empty text.
     case mixedTextUnicodeComposition
 }
+extension HeadlessInput {
+    /// The routes behind `latest`, in the order they are tried. The mixed-text
+    /// routes are inline only.
+    static func latestOrder(_ mode: HeadlessMode) -> [HeadlessInput] {
+        let routes: [HeadlessInput] = [.math, .sharedV15, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10,
+            .sharedV9, .sharedV8, .sharedV7, .sharedV6, .sharedV5, .sharedV4, .sharedV3, .sharedV2, .sharedV1,
+            .macroBuiltinsV1, .macroDefinitionsV2, .macroDefinitionsV1, .macroStructuresV2]
+        let text: [HeadlessInput] = [.mixedTextUnicodeComposition, .mixedTextUnicode, .mixedText]
+        return mode == .inline ? routes + text : routes
+    }
+    /// The routes whose source diagnostics a total rejection reports.
+    static let latestReported: Set<HeadlessInput> = [.math, .sharedV15, .mixedTextUnicodeComposition]
+}
+
 public enum HeadlessMode: String, Sendable { case inline, display }
 public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType }
 /// Selects a finite OpenType math capability without changing the source route.

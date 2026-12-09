@@ -48,7 +48,7 @@ if let pdf = result.nativePDF {
 
 ### Source profile
 
-There is one public source profile. The engine first compiles a formula with its standard math grammar. If that grammar rejects the source, the engine compiles it with its macro and text grammar, which adds `\def`, user macros and inline text. A source that both reject fails with the diagnostics of both. Errors after a grammar has accepted the source, such as layout or drawing errors, do not fall back.
+There is one public source profile. It tries the engine's grammars in a fixed order: the standard math grammar first, then the macro grammars (`\def`, user macros, KaTeX's built-in macros, structures and symbols), and for inline formulas the text grammars. The first grammar that accepts the source and completes the output wins. If an accepted source fails in MathML export or, for native output, in projection or layout, the next grammar is tried. A source that every grammar rejects fails with the diagnostics of the standard, macro and text grammars. Errors in the request, the resources or drawing do not fall back.
 
 ## Development and verification
 
