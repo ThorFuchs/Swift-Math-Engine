@@ -5,7 +5,7 @@ import SwiftMathModel
 package struct OpenTypeW24FontInventory: Encodable, Sendable {
     package static let revision = "W24.C.raw-logical-font-inventory.everyday.v1"
     package static let maximumPhysicalGlyphs = OpenTypeW23FontInventory.maximumPhysicalGlyphs
-    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let stage: String
     package typealias Scalar = OpenTypeW23FontInventory.Scalar
     package let logicalMap, sourceRegistry: RegistryIdentity
     package let font: FontResource
@@ -19,6 +19,11 @@ package struct OpenTypeW24FontInventory: Encodable, Sendable {
     package let workEntries: Int
 
     package init(data: OpenTypeFontData) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w24-inventory", data)) { try Self(uncached: data) }
+    }
+
+    private init(uncached data: OpenTypeFontData) throws {
+        stage = "byteDerivedOnlyNotNativePreparation"
         let raw = try OpenTypeW23FontInventory(data:data,profile:.openTypeW24)
         logicalMap = raw.logicalMap; sourceRegistry = raw.sourceRegistry
         font = raw.font; mathSHA256 = raw.mathSHA256

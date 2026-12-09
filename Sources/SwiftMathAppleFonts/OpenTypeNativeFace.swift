@@ -22,20 +22,25 @@ package final class OpenTypeNativeFace {
     package init(bytes: Data, resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
                  limits: OpenTypeDecodeLimits = .init()) throws {
         guard bytes.count <= OpenTypeDecodeLimits.maximumFontBytes else { throw OpenTypeDecodeFailure.budget("font bytes") }
-        let decoded = try OpenTypeFontData(bytes: Array(bytes), resource: resource, mathSHA256: mathSHA256, limits: limits)
-        guard let provider = CGDataProvider(data: bytes as CFData), let cg = CGFont(provider),
-              cg.postScriptName as String? == resource.postScriptName,
-              cg.unitsPerEm == resource.unitsPerEm, cg.numberOfGlyphs == resource.glyphCount,
-              (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
-            throw ContractError.invalid("Actual OpenType CGFont file/face/identity/configuration mismatch")
+        // Decoding, the graphics font and the first full CT envelope/MATH check
+        // depend only on the bytes, so they are done once per process.
+        let face = try OpenTypeNativeFaceCache.shared.face(bytes: bytes, resource: resource, mathSHA256: mathSHA256, limits: limits) {
+            let decoded = try OpenTypeFontData(bytes: Array(bytes), resource: resource, mathSHA256: mathSHA256, limits: limits)
+            guard let provider = CGDataProvider(data: bytes as CFData), let cg = CGFont(provider),
+                  cg.postScriptName as String? == resource.postScriptName,
+                  cg.unitsPerEm == resource.unitsPerEm, cg.numberOfGlyphs == resource.glyphCount,
+                  (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
+                throw ContractError.invalid("Actual OpenType CGFont file/face/identity/configuration mismatch")
+            }
+            // Eagerly check actual full CT envelope/MATH readback before trusting this face.
+            let font = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
+            try Self.verify(font, size: 1000, data: decoded)
+            return (decoded, cg)
         }
         thread = pthread_self()
         var physical: UInt64 = 0
         guard pthread_threadid_np(nil,&physical) == 0 else { throw ContractError.invalid("Missing physical creating thread") }
-        creatingPhysicalThread = physical; data = decoded; graphicsFont = cg
-        // Eagerly check actual full CT envelope/MATH readback before trusting this owner.
-        let font = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
-        try verify(font, size: 1000)
+        creatingPhysicalThread = physical; data = face.0; graphicsFont = face.1
     }
 
     package func withFont(pointSize: DrawingPoints, providerRevision: String,
@@ -63,6 +68,15 @@ package final class OpenTypeNativeFace {
     }
 
     package func measure(_ glyph: GlyphID) throws -> OpenTypeGlyphMeasurement {
+        try checkThread()
+        guard !closed, !active, graphicsFont != nil else { throw ContractError.invalid("Closed/reentrant OpenType font access") }
+        if let cached = OpenTypeNativeFaceCache.shared.measurements(data.resource, [glyph])?.first { return cached }
+        let measured = try measureUncached(glyph)
+        OpenTypeNativeFaceCache.shared.store(data.resource, [measured])
+        return measured
+    }
+
+    private func measureUncached(_ glyph: GlyphID) throws -> OpenTypeGlyphMeasurement {
         let rawAdvance = try data.advance(of: glyph)
         var result: OpenTypeGlyphMeasurement?
         _ = try withFont(pointSize: DrawingPoints(1000), providerRevision: "W17.C.opentype-native-face.v1") { font in
@@ -93,6 +107,12 @@ package final class OpenTypeNativeFace {
               Set(glyphs).count == glyphs.count else {
             throw ContractError.invalid("Empty, duplicate or oversized OpenType measurement batch")
         }
+        // CoreText observations of the pinned face are the same for every owner.
+        guard !closed, !active, graphicsFont != nil else { throw ContractError.invalid("Closed/reentrant OpenType font access") }
+        if let cached = OpenTypeNativeFaceCache.shared.measurements(data.resource, glyphs),
+           let receipt = OpenTypeNativeFaceCache.shared.batchReceipt(data.resource) {
+            return (cached, receipt)
+        }
         let advances = try glyphs.map { try data.advance(of:$0) }
         var observations: [OpenTypeGlyphMeasurement] = []
         let receipt = try withFont(pointSize:DrawingPoints(1000),providerRevision:"W23.C.opentype-native-face.batch.v1") { font in
@@ -113,6 +133,7 @@ package final class OpenTypeNativeFace {
             }
         }
         guard observations.count == glyphs.count else { throw ContractError.invalid("Incomplete OpenType batch measurement") }
+        OpenTypeNativeFaceCache.shared.store(data.resource, observations, batchReceipt: receipt)
         return (observations,receipt)
     }
 
@@ -122,7 +143,9 @@ package final class OpenTypeNativeFace {
         graphicsFont = nil; closed = true
     }
 
-    private func verify(_ font: CTFont, size: Double) throws {
+    private func verify(_ font: CTFont, size: Double) throws { try Self.verify(font, size: size, data: data) }
+
+    private static func verify(_ font: CTFont, size: Double, data: OpenTypeFontData) throws {
         let descriptor = CTFontCopyFontDescriptor(font)
         let features = CTFontDescriptorCopyAttribute(descriptor, kCTFontFeatureSettingsAttribute)
         // Nil and an actual empty feature list both mean no explicit features;
@@ -137,7 +160,7 @@ package final class OpenTypeNativeFace {
               (CTFontCopyVariation(font).map { CFDictionaryGetCount($0) } ?? 0) == 0,
               emptyFeatures,
               let math = CTFontCopyTable(font, CTFontTableTag(0x4d415448), CTFontTableOptions(rawValue: 0)),
-              Self.digest(math as Data) == data.mathSHA256.hex else {
+              OpenTypeNativeFaceCache.shared.isVerifiedMath(math as Data, data.mathSHA256, digest: { Self.digest($0) }) else {
             throw ContractError.invalid("Actual CTFont size/matrix/variation/features/identity/MATH envelope mismatch")
         }
     }
@@ -146,5 +169,65 @@ package final class OpenTypeNativeFace {
     }
     private static func digest(_ bytes: Data) -> String {
         Digest.hex(Digest.sha256(bytes))
+    }
+}
+
+/// Process-wide record of what the pinned OpenType bytes yield natively: the
+/// decoded data and graphics font, the MATH table read back through CoreText,
+/// and glyph observations at 1000 points. All of it is keyed by the exact
+/// bytes or their checked hashes. Failures are not cached.
+private final class OpenTypeNativeFaceCache: @unchecked Sendable {
+    static let shared = OpenTypeNativeFaceCache()
+    private struct FaceKey: Hashable { let bytes: Data; let resource: FontResource; let mathSHA256: SwiftMathModel.SHA256Digest; let entries: Int }
+    private struct GlyphKey: Hashable { let resource: FontResource; let glyph: GlyphID }
+    private let lock = NSLock()
+    private var faces: [FaceKey: (OpenTypeFontData, CGFont)] = [:]
+    private var verifiedMath: [SwiftMathModel.SHA256Digest: Data] = [:]
+    private var glyphs: [GlyphKey: OpenTypeGlyphMeasurement] = [:]
+    private var receipts: [FontResource: FontUseReceipt] = [:]
+
+    func face(bytes: Data, resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest, limits: OpenTypeDecodeLimits,
+              make: () throws -> (OpenTypeFontData, CGFont)) throws -> (OpenTypeFontData, CGFont) {
+        let key = FaceKey(bytes: bytes, resource: resource, mathSHA256: mathSHA256, entries: limits.entries)
+        lock.lock()
+        if let cached = faces[key] { lock.unlock(); return cached }
+        lock.unlock()
+        let made = try make()
+        lock.lock(); faces[key] = made; lock.unlock()
+        return made
+    }
+
+    /// The MATH table bytes are hashed once; later readbacks must equal them.
+    func isVerifiedMath(_ math: Data, _ expected: SwiftMathModel.SHA256Digest, digest: (Data) -> String) -> Bool {
+        lock.lock()
+        let known = verifiedMath[expected]
+        lock.unlock()
+        if let known { return known == math }
+        guard digest(math) == expected.hex else { return false }
+        lock.lock(); verifiedMath[expected] = math; lock.unlock()
+        return true
+    }
+
+    /// All of the glyphs' observations, or nil if any is not known yet.
+    func measurements(_ resource: FontResource, _ requested: [GlyphID]) -> [OpenTypeGlyphMeasurement]? {
+        lock.lock(); defer { lock.unlock() }
+        var out: [OpenTypeGlyphMeasurement] = []
+        out.reserveCapacity(requested.count)
+        for glyph in requested {
+            guard let known = glyphs[GlyphKey(resource: resource, glyph: glyph)] else { return nil }
+            out.append(known)
+        }
+        return out
+    }
+
+    func batchReceipt(_ resource: FontResource) -> FontUseReceipt? {
+        lock.lock(); defer { lock.unlock() }
+        return receipts[resource]
+    }
+
+    func store(_ resource: FontResource, _ measured: [OpenTypeGlyphMeasurement], batchReceipt: FontUseReceipt? = nil) {
+        lock.lock(); defer { lock.unlock() }
+        for value in measured { glyphs[GlyphKey(resource: resource, glyph: value.glyph)] = value }
+        if let batchReceipt { receipts[resource] = batchReceipt }
     }
 }

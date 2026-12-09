@@ -91,12 +91,24 @@ package enum OpenTypeMathResources {
         let name = String(face.fileName.dropLast(4))
         return try bytes(name, extension: "otf", sha256: resource.binarySHA256.hex)
     }
+    /// Packaged resources are read and hash-checked once per process.
     private static func bytes(_ name: String, extension ext: String, sha256: String) throws -> Data {
+        let key = name + "." + ext + "#" + sha256
+        if let cached = VerifiedBytes.shared.get(key) { return cached }
         guard let url = Bundle.module.url(forResource: name, withExtension: ext) else { throw ContractError.invalid("Missing admitted OpenType resource") }
         let data = try Data(contentsOf: url)
         guard Digest.hex(Digest.sha256(data)) == sha256 else {
             throw ContractError.invalid("Changed admitted OpenType resource")
         }
+        VerifiedBytes.shared.set(key, data)
         return data
     }
+}
+
+private final class VerifiedBytes: @unchecked Sendable {
+    static let shared = VerifiedBytes()
+    private let lock = NSLock()
+    private var values: [String: Data] = [:]
+    func get(_ key: String) -> Data? { lock.lock(); defer { lock.unlock() }; return values[key] }
+    func set(_ key: String, _ value: Data) { lock.lock(); values[key] = value; lock.unlock() }
 }

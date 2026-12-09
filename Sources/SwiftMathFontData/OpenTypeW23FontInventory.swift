@@ -6,7 +6,7 @@ import SwiftMathModel
 package struct OpenTypeW23FontInventory: Encodable, Sendable {
     package static let revision = "W23.C.raw-logical-font-inventory.v1"
     package static let maximumPhysicalGlyphs = 4096
-    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let stage: String
     package let logicalMap, sourceRegistry: RegistryIdentity
     package let font: FontResource
     package let mathSHA256: SHA256Digest
@@ -33,6 +33,13 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
     /// Shared physical traversal; only package code chooses an exact E envelope.
     /// No caller-authored scalar set/map/coverage payload is accepted.
     package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w23-inventory", data, profile.rawValue)) {
+            try Self(uncached: data, profile: profile)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, profile: LayoutProfile) throws {
+        stage = "byteDerivedOnlyNotNativePreparation"
         let selected: Set<UInt32>
         let selectedMap, selectedRegistry: RegistryIdentity
         switch profile {

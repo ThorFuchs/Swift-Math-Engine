@@ -40,7 +40,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     private var active = false
     private var closed = false
 
-    private struct Inventory: Decodable {
+    fileprivate struct Inventory: Decodable {
         let schemaVersion: Int
         let revision, commit, profile: String
         let files: [Entry]
@@ -76,63 +76,38 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             for recipe in operatorSelection.glyphRecipes { _ = try KaTeXMetrics.operatorCharacter(recipe) }
         }
         let faces = KaTeXMetrics.preparationFaces(context: context, selection: selection, operatorSelection: operatorSelection)
-        let inventoryData = try Data(contentsOf: KaTeXFontAssets.inventoryURL)
-        let inventoryHash = "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc"
-        guard Self.digest(inventoryData) == inventoryHash else {
-            throw ContractError.invalid("KaTeX font inventory hash mismatch")
-        }
-        let inventory = try JSONDecoder().decode(Inventory.self, from: inventoryData)
-        guard inventory.schemaVersion == 1, inventory.revision == KaTeXFontAssets.revision,
-              inventory.commit == EngineContract.katexCommit, inventory.profile == LayoutProfile.katex019.rawValue else {
-            throw ContractError.invalid("KaTeX font inventory identity mismatch")
-        }
+        // Verified bytes, graphics fonts and CoreText observations are immutable
+        // per pinned face and are shared by every owner in the process. Each
+        // owner still checks every scalar against its own expected advances.
+        let cache = KaTeXFaceCache.shared
+        try cache.checkInventory()
+        let inventoryHash = KaTeXFaceCache.inventoryHash
         var native: [FontID: CGFont] = [:]
         var resources: [FontResource] = []
         var prepared: [KaTeXFace: [UInt32: PreparedKaTeXGlyph]] = [:]
         for face in faces {
-            guard let entry = inventory.files.first(where: { $0.path == "Fonts/" + face.fileName }),
-                  let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else {
-                throw ContractError.invalid("Missing exact KaTeX face: " + face.rawValue)
-            }
-            let data = try Data(contentsOf: url)
-            guard data.count == entry.bytes, Self.digest(data) == entry.sha256 else {
-                throw ContractError.invalid("KaTeX font binary hash/size mismatch")
-            }
-            let sfnt = try SFNTIdentity(bytes: Array(data))
-            guard let provider = CGDataProvider(data: data as CFData), let cg = CGFont(provider),
-                  cg.postScriptName as String? == "KaTeX_" + face.rawValue,
-                  cg.unitsPerEm == sfnt.unitsPerEm, cg.numberOfGlyphs == sfnt.glyphCount,
-                  (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
-                throw ContractError.invalid("KaTeX native face/configuration mismatch")
-            }
-            let font = try FontResource(id: face.fontID, binarySHA256: SHA256Digest(entry.sha256),
-                faceIndex: 0, postScriptName: "KaTeX_" + face.rawValue,
-                glyphCount: UInt32(sfnt.glyphCount), unitsPerEm: sfnt.unitsPerEm)
-            // Observe native outlines at 1000 drawing points; freeze ink in em units.
-            let ct = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
-            try Self.verify(ct, expected: font, size: 1000)
+            let verified = try cache.face(face)
+            let scalars = KaTeXMetrics.preparationScalars(face: face, context: context, selection: selection, operatorSelection: operatorSelection)
+            let observed = try cache.observations(face, scalars: scalars.filter { $0 <= 0xffff })
             var glyphs: [UInt32: PreparedKaTeXGlyph] = [:]
-            for scalar in KaTeXMetrics.preparationScalars(face: face, context: context, selection: selection, operatorSelection: operatorSelection) {
+            for scalar in scalars {
                 let expectedAdvance = context.usesFontStyleContract
                     ? KaTeXMetrics.physicalAdvance(scalar, face: face)
                     : KaTeXMetrics.character(scalar, face: face)?.advance
-                guard scalar <= 0xffff, let expectedAdvance else {
+                guard scalar <= 0xffff, let expectedAdvance, let observation = observed[scalar] else {
                     throw ContractError.invalid("Unprepared scalar")
                 }
-                var character = UniChar(scalar), glyph = CGGlyph(0)
-                guard CTFontGetGlyphsForCharacters(ct, &character, &glyph, 1), glyph != 0 else {
+                guard observation.glyph != 0 else {
                     throw ContractError.invalid("Pinned font has missing glyph")
                 }
-                var advance = CGSize.zero
-                CTFontGetAdvancesForGlyphs(ct, .horizontal, &glyph, &advance, 1)
-                guard abs(advance.width / 1000 - expectedAdvance) <= (context.usesFontStyleContract ? 0.000001 : 0.0011) else {
+                guard abs(observation.advance.width / 1000 - expectedAdvance) <= (context.usesFontStyleContract ? 0.000001 : 0.0011) else {
                     throw ContractError.invalid("Pinned TeX/native advance mismatch: \(face.rawValue)/\(scalar)")
                 }
-                let ink = CTFontGetBoundingRectsForGlyphs(ct, .horizontal, &glyph, nil, 1)
-                glyphs[scalar] = try .init(glyph: .init(rawValue: glyph), inkX: ink.minX / 1000,
+                let ink = observation.ink
+                glyphs[scalar] = try .init(glyph: .init(rawValue: observation.glyph), inkX: ink.minX / 1000,
                     inkY: ink.minY / 1000, inkWidth: ink.width / 1000, inkHeight: ink.height / 1000)
             }
-            resources.append(font); native[face.fontID] = cg; prepared[face] = glyphs
+            resources.append(verified.resource); native[face.fontID] = verified.graphicsFont; prepared[face] = glyphs
         }
         closure = try FontClosure(resolution: .katexCompatibility(commit: EngineContract.katexCommit,
             inventorySHA256: SHA256Digest(inventoryHash)), fonts: resources, stage: .observed)
@@ -198,11 +173,16 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
             spaces[face.fontID] = try measureTextSpace(face: face)
             var records: [UInt32: PreparedStyledTextGlyph] = [:]
-            _ = try withVerifiedFont(face.fontID, pointSize: DrawingPoints(1000)) { font in
+            try checkContext()
+            guard !closed, !active, fonts[face.fontID] != nil else {
+                throw ContractError.invalid("Closed/reentrant/unknown KaTeX font or unsupported point size")
+            }
+            do {
                 let scalars = Array(UInt32(33)...UInt32(126)) + (unicodeSelection ? [UInt32(0x00a3)] : [])
                     + (sharedV9Accents ? SharedTextUnicodeV9.accentScalars.sorted() : sharedV8Accents ? SharedTextUnicodeV8.accentScalars.sorted() : [])
                     + (sharedV11Dotless ? SharedTextUnicodeV11.dotlessScalars.sorted() : [])
                     + (sharedV12Accents ? SharedTextUnicodeV12.addedAccentScalars.sorted() : [])
+                let cachedObservations = try KaTeXFaceCache.shared.observations(face, scalars: scalars.filter { $0 <= 0xffff })
                 for scalar in scalars {
                     // KaTeX's pinned text-mode lookup uses Main-Italic M when
                     // these two Latin glyphs have no direct metrics. The
@@ -211,12 +191,9 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                     let physicalAdvance = sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
                     let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
                     guard let raw = KaTeXMetrics.character(metricScalar, face: face) else { continue }
-                    var character = UniChar(scalar), glyph = CGGlyph(0)
-                    guard CTFontGetGlyphsForCharacters(font, &character, &glyph, 1), glyph != 0 else { continue }
-                    var advance = CGSize.zero
-                    CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
-                    let ink = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &glyph, nil, 1)
-                    let observed = Double(advance.width / 1000)
+                    guard let observation = cachedObservations[scalar], observation.glyph != 0 else { continue }
+                    let glyph = observation.glyph, ink = observation.ink
+                    let observed = Double(observation.advance.width / 1000)
                     guard observed.isFinite, abs((physicalAdvance ?? raw.advance) - observed) <= (physicalAdvance == nil ? 0.0011 : 0.000001),
                           !ink.isNull, !ink.isInfinite else { continue }
                     records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: glyph),
@@ -230,21 +207,18 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     }
 
     private func measureTextSpace(face: KaTeXFace) throws -> PreparedTextSpace {
-        var measured: (GlyphID, Double)?
-        _ = try withVerifiedFont(face.fontID, pointSize: DrawingPoints(1000)) { font in
-            var scalar: UniChar = 0x00a0, glyph = CGGlyph(0)
-            guard CTFontGetGlyphsForCharacters(font, &scalar, &glyph, 1), glyph != 0 else {
-                throw ContractError.invalid("Pinned text face has no NBSP glyph")
-            }
-            var advance = CGSize.zero
-            CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
-            let ink = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &glyph, nil, 1)
-            guard advance.width.isFinite, advance.width > 0, ink.isNull || (ink.width == 0 && ink.height == 0) else {
-                throw ContractError.invalid("Pinned NBSP is not a positive-advance blank")
-            }
-            measured = (.init(rawValue: glyph), Double(advance.width / 1000))
+        try checkContext()
+        guard !closed, !active, fonts[face.fontID] != nil else {
+            throw ContractError.invalid("Closed/reentrant/unknown KaTeX font or unsupported point size")
         }
-        guard let measured else { throw ContractError.invalid("Text-space measurement did not complete") }
+        guard let observation = try KaTeXFaceCache.shared.observations(face, scalars: [0x00a0])[0x00a0], observation.glyph != 0 else {
+            throw ContractError.invalid("Pinned text face has no NBSP glyph")
+        }
+        let advance = observation.advance, ink = observation.ink
+        guard advance.width.isFinite, advance.width > 0, ink.isNull || (ink.width == 0 && ink.height == 0) else {
+            throw ContractError.invalid("Pinned NBSP is not a positive-advance blank")
+        }
+        let measured = (GlyphID(rawValue: observation.glyph), Double(advance.width / 1000))
         return try PreparedTextSpace(resources: closure, font: face.fontID, glyph: measured.0, advanceEm: measured.1)
     }
 
@@ -278,10 +252,10 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             throw ContractError.invalid("KaTeX provider used outside its creating thread")
         }
     }
-    private static func digest(_ data: Data) -> String {
+    fileprivate static func digest(_ data: Data) -> String {
         Digest.hex(Digest.sha256(data))
     }
-    private static func verify(_ font: CTFont, expected: FontResource, size: Double) throws {
+    fileprivate static func verify(_ font: CTFont, expected: FontResource, size: Double) throws {
         guard CTFontCopyPostScriptName(font) as String == expected.postScriptName,
               CTFontGetGlyphCount(font) == expected.glyphCount, CTFontGetUnitsPerEm(font) == expected.unitsPerEm,
               CTFontGetSize(font) == size,
@@ -289,5 +263,94 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
               CTFontDescriptorCopyAttribute(CTFontCopyFontDescriptor(font), kCTFontFeatureSettingsAttribute) == nil else {
             throw ContractError.invalid("Actual KaTeX CTFont identity/settings mismatch")
         }
+    }
+}
+
+/// Process-wide, lazily filled record of the pinned KaTeX faces: inventory,
+/// verified bytes, graphics fonts and CoreText observations at 1000 points.
+/// Everything here is derived from the hash-checked pinned files, so it is
+/// the same for every owner. Failures are not cached.
+private final class KaTeXFaceCache: @unchecked Sendable {
+    static let shared = KaTeXFaceCache()
+    static let inventoryHash = "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc"
+    struct Face { let resource: FontResource; let graphicsFont: CGFont; let font: CTFont }
+    struct Observation { let glyph: CGGlyph; let advance: CGSize; let ink: CGRect }
+    private let lock = NSLock()
+    private var inventory: KaTeXFontProvider.Inventory?
+    private var faces: [KaTeXFace: Face] = [:]
+    private var observed: [KaTeXFace: [UInt32: Observation]] = [:]
+
+    private func loadInventory() throws -> KaTeXFontProvider.Inventory {
+        if let inventory { return inventory }
+        let data = try Data(contentsOf: KaTeXFontAssets.inventoryURL)
+        guard KaTeXFontProvider.digest(data) == Self.inventoryHash else {
+            throw ContractError.invalid("KaTeX font inventory hash mismatch")
+        }
+        let decoded = try JSONDecoder().decode(KaTeXFontProvider.Inventory.self, from: data)
+        guard decoded.schemaVersion == 1, decoded.revision == KaTeXFontAssets.revision,
+              decoded.commit == EngineContract.katexCommit, decoded.profile == LayoutProfile.katex019.rawValue else {
+            throw ContractError.invalid("KaTeX font inventory identity mismatch")
+        }
+        inventory = decoded
+        return decoded
+    }
+
+    private func loadFace(_ face: KaTeXFace) throws -> Face {
+        if let cached = faces[face] { return cached }
+        let inventory = try loadInventory()
+        guard let entry = inventory.files.first(where: { $0.path == "Fonts/" + face.fileName }),
+              let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else {
+            throw ContractError.invalid("Missing exact KaTeX face: " + face.rawValue)
+        }
+        let data = try Data(contentsOf: url)
+        guard data.count == entry.bytes, KaTeXFontProvider.digest(data) == entry.sha256 else {
+            throw ContractError.invalid("KaTeX font binary hash/size mismatch")
+        }
+        let sfnt = try SFNTIdentity(bytes: Array(data))
+        guard let provider = CGDataProvider(data: data as CFData), let cg = CGFont(provider),
+              cg.postScriptName as String? == "KaTeX_" + face.rawValue,
+              cg.unitsPerEm == sfnt.unitsPerEm, cg.numberOfGlyphs == sfnt.glyphCount,
+              (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
+            throw ContractError.invalid("KaTeX native face/configuration mismatch")
+        }
+        let resource = try FontResource(id: face.fontID, binarySHA256: SHA256Digest(entry.sha256),
+            faceIndex: 0, postScriptName: "KaTeX_" + face.rawValue,
+            glyphCount: UInt32(sfnt.glyphCount), unitsPerEm: sfnt.unitsPerEm)
+        // Observe native outlines at 1000 drawing points; freeze ink in em units.
+        let ct = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
+        try KaTeXFontProvider.verify(ct, expected: resource, size: 1000)
+        let value = Face(resource: resource, graphicsFont: cg, font: ct)
+        faces[face] = value
+        return value
+    }
+
+    func checkInventory() throws {
+        lock.lock(); defer { lock.unlock() }
+        _ = try loadInventory()
+    }
+
+    func face(_ face: KaTeXFace) throws -> Face {
+        lock.lock(); defer { lock.unlock() }
+        return try loadFace(face)
+    }
+
+    /// Observations for BMP scalars; a scalar without a glyph has glyph 0.
+    func observations(_ face: KaTeXFace, scalars: [UInt32]) throws -> [UInt32: Observation] {
+        lock.lock(); defer { lock.unlock() }
+        let font = try loadFace(face).font
+        var known = observed[face] ?? [:]
+        for scalar in scalars where known[scalar] == nil && scalar <= 0xffff {
+            var character = UniChar(scalar), glyph = CGGlyph(0)
+            guard CTFontGetGlyphsForCharacters(font, &character, &glyph, 1), glyph != 0 else {
+                known[scalar] = Observation(glyph: 0, advance: .zero, ink: .null)
+                continue
+            }
+            var advance = CGSize.zero
+            CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
+            let ink = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &glyph, nil, 1)
+            known[scalar] = Observation(glyph: glyph, advance: advance, ink: ink)
+        }
+        observed[face] = known
+        return known
     }
 }

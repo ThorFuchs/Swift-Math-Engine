@@ -36,6 +36,13 @@ package struct OpenTypeAccentRoleInventory: Sendable {
     }
 
     package init(data: OpenTypeFontData, gsubTable: [UInt8], rolesData: Data) throws {
+        let key = FontDerivedKey("w26-accent-roles", data, String(gsubTable.count), extra: Data(gsubTable) + rolesData)
+        self = try FontDerivedCache.shared.value(key) {
+            try Self(uncached: data, gsubTable: gsubTable, rolesData: rolesData)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, gsubTable: [UInt8], rolesData: Data) throws {
         guard rolesData.count <= 2*1024*1024,
               Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26AccentContract.physicalRolesSHA256 else {
             throw ContractError.invalid("Changed/missing exact E accent role resource")

@@ -31,6 +31,12 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
     }
 
     package init(data: OpenTypeFontData, rolesData: Data) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w26-decoration-roles", data, extra: rolesData)) {
+            try Self(uncached: data, rolesData: rolesData)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, rolesData: Data) throws {
         guard rolesData.count <= 2*1024*1024,
               Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26DecorationContract.decorationRolesSHA256 else {
             throw ContractError.invalid("Changed/missing exact E decoration role resource")
