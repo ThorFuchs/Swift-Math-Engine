@@ -1,7 +1,7 @@
 import XCTest
-import RhoeMathModel
-import RhoeMathCatalog
-import RhoeMathMathML
+import SwiftMathModel
+import SwiftMathCatalog
+import SwiftMathMathML
 import SwiftMathStructural
 
 final class StructuralTests: XCTestCase {

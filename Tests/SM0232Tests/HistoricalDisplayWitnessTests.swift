@@ -5,9 +5,9 @@ import CryptoKit
 #else
 import Crypto
 #endif
-import RhoeMathModel
-import RhoeMathFixtureKit
-import RhoeMathContractFixtures
+import SwiftMathModel
+import SwiftMathFixtureKit
+import SwiftMathContractFixtures
 
 final class HistoricalDisplayWitnessTests: XCTestCase {
     func testOriginalSavedDisplayListsMatchIndependentDonorBytes() throws {

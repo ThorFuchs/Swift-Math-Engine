@@ -5,7 +5,7 @@ import CryptoKit
 #else
 import Crypto
 #endif
-import RhoeMathContractFixtures
+import SwiftMathContractFixtures
 
 final class EvidenceStreamConservationTests: XCTestCase {
     private let originalSHA = "0c5c5c759aa8164f9fb53c471ff060903c99edcb520fb7d9cb4bf7a45755f1c2"

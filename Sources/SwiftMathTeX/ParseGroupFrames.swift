@@ -1,0 +1,409 @@
+// Defunctionalized pinned group dispatch. MIT attribution: TeXLexer.swift.
+import SwiftMathModel
+import SwiftMathCatalog
+
+/// Tail dispatch: this frame retains no suspended group call after selection.
+final class TeXGroupFrame: TeXParseFrame {
+    let depth: Int
+    let primitive: Bool
+    init(depth: Int, asPrimitiveArgument: Bool = false) { self.depth = depth; primitive = asPrimitiveArgument }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        try p.checkDepth(depth)
+        if let input = p.activeMacroCursor {
+            if let next = try input.peek(), p.macroExpandedStructuralEnabled,
+               let fixed = p.registry.fixedDelimiterCommand(for: next.spelling) {
+                guard !primitive, let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Fixed delimiter requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroFixedDelimiterFrame(command: command, fixed: fixed, depth: depth))
+                return
+            }
+            if let next = try input.peek(), next.spelling == "\\begin", p.macroMatrixPilotEnabled {
+                guard !primitive, let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Matrix requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroMatrixFrame(command: command, depth: depth))
+                return
+            }
+            if let next = try input.peek(), p.macroFencePilotEnabled, ["\\left", "\\middle"].contains(next.spelling) {
+                guard !primitive, let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Fence requires a non-primitive argument", input: input, code: .invalidSyntax)
+                }
+                try m.push(TeXMacroFenceFrame(command: command, depth: depth))
+                return
+            }
+            // A new explicit selection: preserve the actual consumed/generated token and scope.
+            if (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)),
+               let next = try input.peek(), let intent = p.registry.explicitSpace(for: next.spelling), !intent.isNegative {
+                guard let token = try input.consume() else { throw ContractError.invalid("Missing explicit spacing token") }
+                let spans = p.macroPilotSpans(token.location)
+                guard !spans.isEmpty else { throw ContractError.invalid("Spacing token has no source contributors") }
+                try input.chargeRetainedSpans(spans.count)
+                let node = try p.builder.append(.row([]), origin: .init(spans: spans, recipeID: AuthoringContract.spaceRecipeID), spaceIntent: intent)
+                try input.bindDirectSpace(node: node, tokenID: token.id)
+                m.finishNode(node)
+                return
+            }
+            if (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer),
+               let next = try input.peek(), p.registry.manifest.w24Practical?.relationInputs.contains(next.spelling) == true {
+                if case .generated = next.location, p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer {
+                    throw try p.macroPilotFailure("Generated negated relation requires a separate provenance selection", input: input)
+                }
+                let definition = try RelationBuiltinDefinition(macroName: next.spelling)
+                // This bounded lowering implements the pinned relation, not a
+                // dynamic expansion of redefined helpers. Refuse that case
+                // rather than silently ignoring a request-local definition.
+                var dependencies = ["\\html@mathml", "\\mathrel", "\\char"]
+                switch definition.kind {
+                case .notEqual:
+                    dependencies += ["\\not", "\\@not", "\\mathrlap", "\\nobreak", "="]
+                    if next.spelling != "\\neq" { dependencies.append("\\neq") }
+                case .notElementOf:
+                    dependencies += ["\\in", "\\mathllap", "\\mskip", "/", "1", "m", "u"]
+                    if next.spelling != "\\notin" { dependencies.append("\\notin") }
+                }
+                for dependency in dependencies where try input.hasAuthoredDefinition(dependency) {
+                    throw try p.macroPilotFailure("Redefined relation helper requires dynamic expansion", input: input)
+                }
+                var fresh: [SourceKey] = [], bytes = 0
+                for source in definition.definitionSources where !p.relationDefinitionKeys.contains(source.key) {
+                    guard source.text.utf8.count <= p.remainingDefinitionBytes - bytes else { throw ContractError.limitExceeded("relation definition source bytes") }
+                    bytes += source.text.utf8.count; fresh.append(source.key)
+                }
+                try input.chargePinnedDefinitionBytes(bytes)
+                for _ in 0..<definition.expansionSteps { try input.chargePinnedMacroExpansion() }
+                guard let token = try input.consume() else { throw ContractError.invalid("Missing actual relation token") }
+                let spans = p.macroPilotSpans(token.location)
+                guard let first = spans.first, spans.count <= p.request.budgets.tokens else {
+                    throw ContractError.invalid("Relation token lacks bounded source contributors")
+                }
+                try input.chargeRetainedSpans(spans.count + 1)
+                let intent = try NegatedRelationIntent(builtinName: token.spelling)
+                let expansion: ExpansionOrigin
+                switch token.location {
+                case .authored:
+                    expansion = .init(macroName: token.spelling, invocation: first, definition: nil, relationDefinition: definition)
+                case .generated(let id, let eventIndex, _, let contributors):
+                    guard p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                          id == token.id, contributors == spans else {
+                        throw ContractError.invalid("Generated relation token provenance mismatch")
+                    }
+                    expansion = .init(macroName: token.spelling, invocation: first, relationDefinition: definition,
+                                      generatedRelation: .init(tokenID: id, eventIndex: eventIndex, contributors: contributors))
+                }
+                let origin = NotationOrigin(spans: spans, expansions: [expansion], recipeID: definition.recipeID)
+                let node = try p.builder.append(.atom(text: definition.logicalText, role: .symbol, atomClass: .relation, variant: .normal), origin: origin, negatedRelationIntent: intent)
+                try input.bindDirectRelation(node: node, tokenID: token.id)
+                p.remainingDefinitionBytes -= bytes; p.relationDefinitionKeys.formUnion(fresh)
+                m.finishNode(node); return
+            }
+            if let next = try input.peek(), p.macroOperatorPilotEnabled,
+               let definition = p.registry.operatorDefinition(for: next.spelling), definition.expansion == nil,
+               definition.kind == .symbol || definition.kind == .builtInName {
+                guard !primitive || definition.allowedInPrimitiveArgument else {
+                    throw try p.macroPilotFailure("Operator requires braces in a primitive argument", input: input, code: .invalidSyntax)
+                }
+                guard let token = try input.consume() else { throw ContractError.invalid("Missing macro operator command") }
+                let spans = p.macroPilotSpans(token.location)
+                guard !spans.isEmpty else { throw ContractError.invalid("Macro operator has no source contributors") }
+                try input.chargeRetainedSpans(spans.count)
+                let node = try p.builder.append(.largeOperator(symbolID: definition.id, text: definition.logicalText,
+                    limits: definition.defaultLimits ? .display : .never),
+                    origin: .init(spans: spans, recipeID: "operator:" + definition.id),
+                    operatorIntent: .init(definitionID: definition.id))
+                try input.bindDirectOperator(node: node, tokenID: token.id)
+                m.finishNode(node)
+                return
+            }
+            if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
+               next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
+                guard !primitive, let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Text pilot requires a non-primitive authored command", input: input)
+                }
+                try m.push(TeXMacroAuthoredTextFrame(command: command, depth: depth))
+                return
+            }
+            if let next = try input.peek(), next.spelling == "\\cdots", p.macroCenteredDotsPilotEnabled {
+                guard let invocation = try input.consume() else { throw ContractError.invalid("Missing actual dots invocation") }
+                let future = try input.peekRaw()
+                m.finishNode(try p.appendMacroPilotCenteredDots(invocation: invocation, future: future, input: input))
+                return
+            }
+            if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
+               kind.command == next.spelling, kind.recipe == .brace {
+                guard p.macroBracePilotEnabled, !primitive, p.featureSelection?.admits(kind) == true else {
+                    throw try p.macroPilotFailure("Brace decoration is outside the selected macro parser pilot", input: input)
+                }
+                guard let command = try input.consume() else { throw ContractError.invalid("Missing macro brace command") }
+                try m.push(TeXMacroBraceFrame(command: command, kind: kind, depth: depth))
+                return
+            }
+            if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
+               kind.command == next.spelling, kind.recipe == .fixedAccent, p.macroAccentPilotEnabled {
+                guard !primitive, p.featureSelection?.admits(kind) == true else {
+                    throw try p.macroPilotFailure("Accent is outside the selected macro parser pilot", input: input)
+                }
+                guard let command = try input.consume() else { throw ContractError.invalid("Missing macro accent command") }
+                try m.push(TeXMacroBraceFrame(command: command, kind: kind, depth: depth))
+                return
+            }
+            if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
+               kind.command == next.spelling, [.stretchAccent, .rule].contains(kind.recipe), p.macroExpandedStructuralEnabled {
+                guard !primitive, p.featureSelection?.admits(kind) == true, let command = try input.consume() else {
+                    throw try p.macroPilotFailure("Wide decoration is outside the selected macro route", input: input)
+                }
+                try m.push(TeXMacroBraceFrame(command: command, kind: kind, depth: depth))
+                return
+            }
+            if let next = try input.peek(), ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) {
+                guard p.macroStructuresEnabled, !primitive else {
+                    throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)
+                }
+                guard let command = try input.consume() else { throw ContractError.invalid("Missing macro structure command") }
+                try m.push(TeXMacroStructureFrame(command: command, depth: depth))
+                return
+            }
+            if let next = try input.peek(), next.spelling.utf8.elementsEqual("{".utf8) {
+                try m.push(TeXScannedGroupFrame(optional: false, depth: depth))
+                return
+            }
+            guard let node = try p.consumeMacroSymbol(from: input) else {
+                throw try p.macroPilotFailure("Input is outside the internal macro symbol pilot", input: input)
+            }
+            m.finishNode(node)
+            return
+        }
+        guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected math group") }
+        let token = p.tokens[p.cursor], spelling = p.text(at: p.cursor)
+        if p.textConstructionEnabled, let command = TextStyleCommand(rawValue: spelling) {
+            guard p.alphabet == nil else { throw p.failure(.unsupportedFeature, "Text inside a math-font override is not in this text slice") }
+            try m.push(TeXTextFrame(command: command, outerStyle: .init(), depth: depth)); return
+        }
+        if spelling == "{" { try m.push(TeXScannedGroupFrame(optional: false, depth: depth)); return }
+        guard !["}", "^", "_"].contains(spelling) else { throw p.failure(.invalidSyntax, "Expected math group") }
+        if p.rawDataContext, spelling == RawDataCommand.htmlData.spelling {
+            try m.push(TeXRawDataFrame(depth: depth, primitive: primitive)); return
+        }
+        if p.authoringContext {
+            if let space = try p.authoringSpace() { m.finishNode(space); return }
+            if spelling == "\\substack" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive, substack: true)); return }
+            if ["\\hline", "\\hdashline"].contains(spelling) { throw p.failure(.invalidSyntax, "Table rules require an exposed row boundary") }
+            if spelling == "\\cr" {
+                if p.authoringSelection?.permitsCr == true {
+                    try p.rejectBareCrBracket(at: p.cursor)
+                    throw p.failure(.invalidSyntax, "Misplaced table row break")
+                }
+                throw p.failure(.unsupportedFeature, "Bare cr is reserved to a separate stretch selection")
+            }
+        }
+        if p.featureContext {
+            if let kind = DecorationKind(rawValue: String(spelling.dropFirst())), kind.command == spelling {
+                try m.push(TeXDecorationFrame(kind: kind, depth: depth, primitive: primitive)); return
+            }
+            if let command = FeatureFractionCommand(rawValue: String(spelling.dropFirst())), command.command == spelling {
+                try m.push(TeXFeatureFractionFrame(command: command, depth: depth)); return
+            }
+        }
+        if p.tableContext, spelling == "\\begin" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive)); return }
+        if p.compatibilityDisplayContext, p.environmentStack.last == .equationStar,
+           spelling == "\\\\" || spelling == "\\cr" {
+            throw p.failure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy")
+        }
+        if p.tableContext, ["\\end", "&", "\\\\"].contains(spelling) { throw p.failure(.invalidSyntax, "Misplaced environment separator or end") }
+        if p.operatorContext {
+            if p.registry.fixedDelimiterCommand(for: spelling) != nil || ["\\left", "\\middle", "\\right"].contains(spelling) {
+                try m.push(TeXDelimiterFrame(depth: depth, primitive: primitive)); return
+            }
+            if ["\\,", "\\limits", "\\nolimits"].contains(spelling) || p.registry.operatorDefinition(for: spelling) != nil {
+                try m.push(TeXOperatorFrame(depth: depth, primitive: primitive)); return
+            }
+        }
+        if let result = try p.w24RelationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
+        if let result = try p.pinnedFontCompanionGroup(spelling: spelling, token: token) { m.finishNode(result); return }
+        if let command = p.registry.fontCommand(for: spelling) {
+            try m.push(TeXFontFrame(command: command, token: token, depth: depth, primitive: primitive)); return
+        }
+        if let command = p.registry.styleCommand(for: spelling) {
+            try m.push(TeXStyleFrame(command: command, token: token, depth: depth, primitive: primitive)); return
+        }
+        if let command = p.commands[spelling] {
+            try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
+        }
+        if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
+        throw p.failure(.unsupportedFeature, "Input is outside the released registry/implementation: " + spelling)
+    }
+}
+
+final class TeXFontFrame: TeXParseFrame {
+    let command: FontCommandDeclaration
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var waiting = false
+    private var outer: MathAlphabet?
+    private var ownsAlphabet = false
+    init(command: FontCommandDeclaration, token: TeXToken, depth: Int, primitive: Bool) {
+        self.command = command; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if !waiting {
+            guard !primitive || command.allowedInPrimitiveArgument else {
+                throw p.failure(.invalidSyntax, "Function " + command.spelling + " requires braces as a primitive/script argument")
+            }
+            p.cursor += 1; outer = p.alphabet; p.alphabet = command.alphabet; ownsAlphabet = true; waiting = true
+            switch command.argumentKind {
+            case .scanned: try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1))
+            case .remainder: try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.compatibilityStretchContext))
+            }
+            return
+        }
+        let body: NodeID, end: Int, override: AtomClass?
+        switch command.argumentKind {
+        case .scanned:
+            let argument = try m.takeBody()
+            let parsed = p.builder.nodes[Int(argument.body.rawValue)]
+            let retainsGroup: Bool
+            if case .row = parsed.kind { retainsGroup = true } else { retainsGroup = false }
+            override = command.alphabet == .boldSymbol ? p.binrelClass(argument.body) : nil
+            if command.alphabet == .boldSymbol || retainsGroup {
+                body = try p.append(.group(argument.body), argument.range, recipe: "font-argument-group")
+            } else { body = argument.body }
+            end = argument.range.upperBound
+        case .remainder:
+            body = try m.takeNode(); end = p.span(of: body).end; override = nil
+        }
+        let result = try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+            recipeID: "font:" + command.spelling), fontScope: command.alphabet, atomClassOverride: override)
+        restore(p); m.finishNode(result)
+    }
+    private func restore(_ p: CompatibilityParser) { if ownsAlphabet { p.alphabet = outer; ownsAlphabet = false } }
+    func unwind(_ m: TeXParseMachine, error: inout any Error) { restore(m.parser) }
+}
+
+final class TeXStyleFrame: TeXParseFrame {
+    let command: MathStyleCommandDeclaration
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var waiting = false
+    init(command: MathStyleCommandDeclaration, token: TeXToken, depth: Int, primitive: Bool) {
+        self.command = command; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if !waiting {
+            guard !primitive else { throw p.failure(.invalidSyntax, "Style switch requires braces as a primitive/script argument") }
+            p.cursor += 1; waiting = true
+            try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.compatibilityStretchContext)); return
+        }
+        let body = try m.takeNode()
+        m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],
+            recipeID: "style:" + command.spelling), mathStyle: command.style))
+    }
+}
+
+final class TeXStandardCommandFrame: TeXParseFrame {
+    let command: CommandDeclaration
+    let token: TeXToken
+    let spelling: String
+    let depth: Int
+    let primitive: Bool
+    private var phase = 0
+    private var numerator: NodeID?
+    private var index: NodeID?
+    init(command: CommandDeclaration, token: TeXToken, spelling: String, depth: Int, primitive: Bool) {
+        self.command = command; self.token = token; self.spelling = spelling; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if phase == 0 {
+            if primitive && (spelling == "\\sqrt" || spelling == "\\sum") {
+                throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument")
+            }
+            p.cursor += 1
+            switch (spelling, command.recipe, command.requiredMathArguments, command.optionalMathArguments) {
+            case ("\\frac", .fraction, 2, 0):
+                phase = 1; try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+            case ("\\sqrt", .radical, 1, 1):
+                p.skipSpaces()
+                if p.cursor < p.limit, p.text(at: p.cursor) == "[" {
+                    phase = 3; try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1)); return
+                }
+                try radicalBody(m); return
+            case ("\\sum", .largeOperator, 0, 0):
+                m.finishNode(try p.declaredSum(token: token, spelling: spelling, featureID: command.featureID)); return
+            default: throw TeXFailure(code: .unsupportedFeature, message: "Command recipe/arguments not implemented", range: token.range)
+            }
+        }
+        if phase == 1 {
+            numerator = try m.takeNode(); phase = 2
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        if phase == 2 {
+            guard let numerator else { throw ContractError.invalid("Missing fraction numerator continuation") }
+            m.finishNode(try p.appendOrdinaryFraction(numerator: numerator, denominator: m.takeNode(), start: token.range.lowerBound, featureID: command.featureID)); return
+        }
+        if phase == 3 { index = try m.takeNode(); try radicalBody(m); return }
+        m.finishNode(try p.appendParsedRadical(body: m.takeNode(), index: index, start: token.range.lowerBound, featureID: command.featureID))
+    }
+    private func radicalBody(_ m: TeXParseMachine) throws {
+        m.parser.skipSpaces(); phase = 4
+        if index == nil { try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true)) }
+        else { try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)) }
+    }
+}
+
+/// Finite scanned-braced structure arguments in the same parse trampoline.
+/// The selected source intentionally rejects unbraced and indexed forms.
+final class TeXMacroStructureFrame: TeXParseFrame {
+    let command: TextMacroParserCursor.Token
+    let depth: Int
+    private var children: [NodeID] = []
+    private var waiting = false
+    private var indexChecked = false
+    private var hasIndex = false
+    init(command: TextMacroParserCursor.Token, depth: Int) { self.command = command; self.depth = depth }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let input = p.activeMacroCursor, p.macroStructuresEnabled else { throw ContractError.invalid("Missing selected macro structure input") }
+        if waiting {
+            let child = try m.takeNode()
+            try input.chargeRetainedSpans(1)
+            children.append(child); waiting = false
+        }
+        if p.macroExtendedStructuresEnabled {
+            if !indexChecked {
+                while let space = try input.peekRaw(), space.spelling == " " { try input.consumeRawSpace() }
+                indexChecked = true
+                if command.spelling == "\\sqrt", let next = try input.peekRaw(), next.spelling == "[" {
+                    hasIndex = true; waiting = true
+                    try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1))
+                    return
+                }
+            }
+            let required = command.spelling == "\\frac" || hasIndex ? 2 : 1
+            if children.count == required {
+                m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input)); return
+            }
+            while let space = try input.peekRaw(), space.spelling == " " { try input.consumeRawSpace() }
+            guard try input.peekRaw() != nil else { throw try p.macroPilotFailure("Missing structure argument", input: input, code: .invalidSyntax) }
+            waiting = true
+            if command.spelling == "\\sqrt" && !hasIndex {
+                try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
+            } else { try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)) }
+            return
+        }
+        let required = command.spelling == "\\frac" ? 2 : 1
+        if children.count == required {
+            m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input))
+            return
+        }
+        while let space = try input.peek(), space.spelling == " " { _ = try input.consume() }
+        guard let next = try input.peek() else { throw try p.macroPilotFailure("Missing structure argument", input: input, code: .invalidSyntax) }
+        guard next.spelling == "{" else { throw try p.macroPilotFailure("Only braced, unindexed macro structure arguments are selected", input: input) }
+        waiting = true
+        try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+    }
+}

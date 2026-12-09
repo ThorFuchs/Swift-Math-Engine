@@ -1,9 +1,9 @@
 import Foundation
 import Testing
 import SwiftMathDigest
-import RhoeMathModel
-import RhoeMathNotation
-import RhoeMathCatalog
+import SwiftMathModel
+import SwiftMathNotation
+import SwiftMathCatalog
 
 @Test func catalogBundleAndFrozenDigestAreConserved() throws {
     let data = try RegistrySnapshot.operatorsAndFunctionsManifestData()
