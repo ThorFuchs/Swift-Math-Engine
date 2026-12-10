@@ -19,18 +19,11 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         case .openTypeO3: "W19.C.opentype-provider.v3"
         case .openTypeW23: "W23.C.opentype-provider.common.v1"
         case .openTypeW24: "W24.C.opentype-provider.everyday.v1"
-        case .openTypeMacroSymbolsV1: "RC1.S2.C.opentype-provider.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.C.opentype-provider.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.C.opentype-provider.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.C.opentype-provider.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.C.opentype-provider.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.C.opentype-provider.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.C.opentype-provider.macro.builtins.v1"
         case .openTypeW25: OpenTypeW25Contract.providerProducer
         case .openTypeW25V2: OpenTypeW26Contract.providerProducer
         case .openTypeW25V3: OpenTypeW26AccentContract.providerProducer
         case .openTypeW25V4: OpenTypeW26DecorationContract.providerProducer
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV1, .openTypeMacroSharedV2, .openTypeMacroSharedV3, .openTypeMacroSharedV4, .openTypeMacroSharedV5, .openTypeMacroSharedV6, .openTypeMacroSharedV7, .openTypeMacroSharedV8, .openTypeMacroSharedV9, .openTypeMacroSharedV10, .openTypeMacroSharedV11, .openTypeMacroSharedV12, .openTypeMacroSharedV13, .openTypeMacroSharedV15, .openTypeMacroSharedV14: OpenTypeW26DotlessContract.providerProducer
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: OpenTypeW26DotlessContract.providerProducer
         default: "W18.C.opentype-provider.v2"
         }
     }
@@ -42,8 +35,8 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
         guard identity == selected, (1...16_384).contains(maximumRequests),
-              (profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15)))))))))))))))) == (physicalRoleData != nil),
-              (profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15)))))))))))))))) == (decorationRoleData != nil) else {
+              (profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (physicalRoleData != nil),
+              (profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (decorationRoleData != nil) else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")
         }
         let native = try OpenTypeNativeFace(bytes:data,resource:identity.font,mathSHA256:identity.mathSHA256,limits:limits)
@@ -56,16 +49,16 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
             let decorationRoles = try decorationRoleData.map { try OpenTypeDecorationRoleInventory(data:native.data,rolesData:$0) }
             var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
             var physical: [GlyphID: OpenTypeGlyphMeasurement] = [:]
-            if profile == .openTypeW23 || (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) {
+            if profile == .openTypeW23 || (profile == .openTypeW24) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
                 let physicalGlyphs: [GlyphID]
                 let scalars: [OpenTypeW23FontInventory.Scalar]
-                if profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) {
-                    let inventory = try OpenTypeW25FontInventory(data:native.data,profile:(profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) ? .openTypeW25V5:.openTypeW25)
+                if profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
+                    let inventory = try OpenTypeW25FontInventory(data:native.data,profile:(profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) ? .openTypeW25V5:.openTypeW25)
                     if let accentRoles {
                         physicalGlyphs = Set(inventory.physicalGlyphs+accentRoles.physicalGlyphs+(decorationRoles?.physicalGlyphs ?? [])).sorted { $0.rawValue < $1.rawValue }
                     } else { physicalGlyphs = inventory.physicalGlyphs }
                     scalars = inventory.scalars
-                } else if (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) {
+                } else if (profile == .openTypeW24) {
                     let inventory = try OpenTypeW24FontInventory(data:native.data)
                     physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
                 } else {

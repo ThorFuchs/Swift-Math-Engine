@@ -309,7 +309,7 @@ final class CompatibilityParser {
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })
-        self.builder = .init(request: request, allowGeneratedRelation: MacroCompilationContract.isSharedV15(compilerRevision))
+        self.builder = .init(request: request, allowGeneratedRelation: MacroCompilationContract.isLatest(compilerRevision))
     }
 
     func run() throws -> ValidatedNotationDocument {
@@ -409,7 +409,7 @@ final class CompatibilityParser {
                     if token.spelling.utf8.elementsEqual("{".utf8) { closer = "}" }
                     else if macroExtendedStructuresEnabled && token.spelling.utf8.elementsEqual("[".utf8) { closer = "]" }
                     else { throw ContractError.invalid("Invalid scope opening token") }
-                    if compilerRevision == MacroCompilationContract.sharedV4CompilerProducer || compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision))))))) {
+                    if (MacroCompilationContract.isLatest(compilerRevision)) {
                         try input.chargeRetainedSpans(1)
                         scopeOpeners[id] = opening
                     }
@@ -503,7 +503,7 @@ final class CompatibilityParser {
                 }
             case .directSpace(let node, let tokenID, let scope):
                 let token = try input.inspectConsumedToken(id: tokenID)
-                guard (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision))),
+                guard (MacroCompilationContract.isLatest(compilerRevision)),
                       scope == scopes.last, spaceNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       let intent = registry.explicitSpace(for: token.spelling), !intent.isNegative,
@@ -515,7 +515,7 @@ final class CompatibilityParser {
                 }
             case .directRelation(let node, let tokenID, let scope):
                 let token = try input.inspectConsumedToken(id: tokenID)
-                guard (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)),
+                guard (MacroCompilationContract.isLatest(compilerRevision)),
                       scope == scopes.last, relationNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       let intent = builder.nodes[Int(node.rawValue)].negatedRelationIntent,
@@ -529,7 +529,7 @@ final class CompatibilityParser {
                 case .authored:
                     guard generated == nil else { throw ContractError.invalid("Authored relation has generated provenance") }
                 case .generated(let id, let eventIndex, _, let contributors):
-                    guard MacroCompilationContract.isSharedV15(compilerRevision),
+                    guard MacroCompilationContract.isLatest(compilerRevision),
                           generated?.tokenID == id, id == tokenID, generated?.eventIndex == eventIndex,
                           generated?.contributors == contributors else {
                         throw ContractError.invalid("Generated relation is not tied to its live expansion")
@@ -564,7 +564,7 @@ final class CompatibilityParser {
                 let opening = try input.inspectConsumedToken(id: openingID)
                 let delimiter = try input.inspectConsumedToken(id: delimiterID)
                 let closing = try input.inspectConsumedToken(id: closingID)
-                guard (compilerRevision == MacroCompilationContract.sharedV4CompilerProducer || compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))),
+                guard (MacroCompilationContract.isLatest(compilerRevision)),
                       macroFencePilotEnabled, scope == scopes.last, let currentScope = scope,
                       scopeOpeners[currentScope] == openingID, groupedScopeClosers[currentScope] == nil,
                       delimiterNodes.insert(node).inserted,
@@ -683,7 +683,7 @@ final class CompatibilityParser {
                 switch leaf.textIntent {
                 case .leaf: guard case .authored = token.location else { throw ContractError.invalid("Generated text was labeled authored") }
                 case .generatedLeaf(let kind, let recordedID, let contributors, let logical):
-                    guard (compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))),
+                    guard (MacroCompilationContract.isLatest(compilerRevision)),
                           case .generated = token.location, recordedID == tokenID,
                           contributors == macroPilotSpans(token.location), leaf.origin.spans == contributors,
                           (kind == .space ? token.spelling == " " && logical == "\u{00a0}" : kind == .ordinary && logical == token.spelling) else {
@@ -709,7 +709,7 @@ final class CompatibilityParser {
                 case .scope:
                     guard command.spelling == "\\text" else { throw ContractError.invalid("Unexpected authored text command") }
                 case .macroScope(let style, let c, let o, let z, let contributors, _):
-                    guard (compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))),
+                    guard (MacroCompilationContract.isLatest(compilerRevision)),
                           style.rawValue == command.spelling, c == commandID, o == openingID, z == closingID,
                           contributors == macroPilotSpans(command.location) + macroPilotSpans(opening.location) + macroPilotSpans(closing.location),
                           owner.origin.spans == contributors else { throw ContractError.invalid("Macro text owner lost its token provenance") }
@@ -813,7 +813,7 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Macro text leaf lost its actual authored origin")
                 }
             case (.generated(let id, _, _, _), .generatedLeaf(_, let recordedID, let contributors, _)):
-                guard (compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))),
+                guard (MacroCompilationContract.isLatest(compilerRevision)),
                       id == binding.tokenID, recordedID == id,
                       contributors == macroPilotSpans(token.location), node.origin.spans == contributors else {
                     throw ContractError.invalid("Macro text leaf lost its actual generated origin")
@@ -827,7 +827,7 @@ final class CompatibilityParser {
                 // Fence atoms have their own command-and-delimiter lifecycle
                 // binding, verified separately against both actual tokens.
                 if macroFencePilotEnabled && node.delimiterIntent != nil { continue }
-                if (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)) && node.negatedRelationIntent != nil { continue }
+                if (MacroCompilationContract.isLatest(compilerRevision)) && node.negatedRelationIntent != nil { continue }
                 throw ContractError.invalid("Macro symbol has no consumed-token binding")
             }
         }
@@ -870,7 +870,7 @@ final class CompatibilityParser {
         if token.spelling == " " { text = "\u{00a0}"; kind = .space }
         else {
             let scalars = token.spelling.unicodeScalars
-            guard scalars.count == 1, scalars.allSatisfy({ (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value) || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value) || ((compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))) && $0.value == 0x00a3) || (compilerRevision == MacroCompilationContract.sharedV7CompilerProducer && SharedTextUnicodeV7.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV8CompilerProducer && SharedTextUnicodeV8.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer && SharedTextUnicodeV9.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer && SharedTextUnicodeV10.scalars.contains($0.value)) || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer && SharedTextUnicodeV11.scalars.contains($0.value)) || ((compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))) && SharedTextUnicodeV12.scalars.contains($0.value)) }) else {
+            guard scalars.count == 1, scalars.allSatisfy({ (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value) || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value) || ((MacroCompilationContract.isLatest(compilerRevision)) && $0.value == 0x00a3) || ((MacroCompilationContract.isLatest(compilerRevision)) && SharedTextUnicodeV12.scalars.contains($0.value)) }) else {
                 throw ContractError.invalid("Text token is outside the authored ASCII pilot")
             }
             text = token.spelling; kind = .ordinary
@@ -881,7 +881,7 @@ final class CompatibilityParser {
         switch token.location {
         case .authored(let span): intent = .leaf(kind: kind, authoredSpan: span, logicalText: text)
         case .generated(let id, _, _, _):
-            guard (compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision)))))))), id == token.id else {
+            guard (MacroCompilationContract.isLatest(compilerRevision)), id == token.id else {
                 throw ContractError.invalid("Generated text needs its selected contributor-aware text model")
             }
             intent = .generatedLeaf(kind: kind, tokenID: id, contributors: spans, logicalText: text)
@@ -896,7 +896,7 @@ final class CompatibilityParser {
 
     func appendMacroPilotTextScope(command: TextMacroParserCursor.Token, origin: TextMacroParserCursor.ArgumentOrigin,
                                    children: [NodeID], input: TextMacroParserCursor, outerStyle: TextStyleIntent = .init()) throws -> NodeID {
-        if compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(compilerRevision))))))) {
+        if (MacroCompilationContract.isLatest(compilerRevision)) {
             guard macroAuthoredTextPilotEnabled, let style = TextStyleCommand(rawValue: command.spelling),
                   origin.braceTokenIDs.count == 2, origin.outerBraces.count == 2 else {
                 throw ContractError.invalid("Macro text requires actual command and braces")

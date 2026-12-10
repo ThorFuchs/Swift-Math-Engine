@@ -110,7 +110,7 @@ final class KaTeXFonts {
 
 /// OpenType metrics as OpenTypeFontProvider prepares them, from observations.
 func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace) throws -> (PreparedOpenTypeMetrics, OpenTypeRequestGate, FontClosure) {
-    let structural = profile != .openTypeW24 && !profile.rawValue.contains("macro.symbols") && ![LayoutProfile.openTypeMacroSymbolsV1, .openTypeMacroScriptsV1, .openTypeMacroStructuresV1, .openTypeMacroStructuresV2, .openTypeMacroDefinitionsV1, .openTypeMacroDefinitionsV2, .openTypeMacroBuiltinsV1].contains(profile)
+    let structural = profile != .openTypeW24
     let identity: OpenTypeMathResourceIdentity = try structural ? .w26Dotless(face) : .w24(face)
     let bytes = try OpenTypeMathResources.mathData(face, structural ? .dotless : .w24)
     let data = try OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)

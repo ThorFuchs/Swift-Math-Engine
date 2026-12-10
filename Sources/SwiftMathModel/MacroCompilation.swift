@@ -3,7 +3,6 @@
 /// package. It keeps the sharedV15 layout profiles.
 package enum MacroSelection: String, Codable, Hashable, Sendable {
     case latest = "SM.macro.latest"
-    package var isSharedV15: Bool { true }
     package var compilerProducer: String { MacroCompilationContract.latestCompilerProducer }
     package var notationSchemaVersion: Int { MacroCompilationContract.latestNotationSchemaVersion }
     package var kaTeXProfile: LayoutProfile { .rhoeTeXMacroSharedV15 }
@@ -11,75 +10,15 @@ package enum MacroSelection: String, Codable, Hashable, Sendable {
 }
 
 package enum MacroCompilationContract {
-    package static let compilerProducer = "RC1.S2.TeX.macro.symbols.v1"
-    package static let notationSchemaVersion = 14
-    package static let scriptsNotationSchemaVersion = 15
-    package static let scriptsCompilerProducer = "RC1.S2.TeX.macro.symbols-scripts.v1"
-    package static let structuresNotationSchemaVersion = 16
-    package static let structuresCompilerProducer = "RC1.S2.TeX.macro.structures.v1"
-    package static let structuresV2NotationSchemaVersion = 17
-    package static let structuresV2CompilerProducer = "RC1.S2.TeX.macro.structures.v2"
-    package static let definitionsNotationSchemaVersion = 18
-    package static let definitionsCompilerProducer = "RC1.S2.TeX.macro.definitions.v1"
-    package static let definitionsV2NotationSchemaVersion = 19
-    package static let definitionsV2CompilerProducer = "RC1.S2.TeX.macro.definitions.v2"
-    package static let builtinsNotationSchemaVersion = 20
-    package static let builtinsCompilerProducer = "RC1.S2.TeX.macro.builtins.v1"
-    package static let sharedNotationSchemaVersion = 21
-    package static let sharedCompilerProducer = "RC1.S2.TeX.macro.shared.v1"
-    package static let sharedV2NotationSchemaVersion = 22
-    package static let sharedV2CompilerProducer = "RC1.S2.TeX.macro.shared.v2"
-    package static let sharedV3NotationSchemaVersion = 23
-    package static let sharedV3CompilerProducer = "RC1.S2.TeX.macro.shared.v3"
-    package static let sharedV4NotationSchemaVersion = 24
-    package static let sharedV4CompilerProducer = "RC1.S2.TeX.macro.shared.v4"
-    package static let sharedV5NotationSchemaVersion = 25
-    package static let sharedV5CompilerProducer = "RC1.S2.TeX.macro.shared.v5"
-    package static let sharedV6NotationSchemaVersion = 26
-    package static let sharedV6CompilerProducer = "RC1.S2.TeX.macro.shared.v6"
-    package static let sharedV7NotationSchemaVersion = 27
-    package static let sharedV7CompilerProducer = "RC1.S2.TeX.macro.shared.v7"
-    package static let sharedV8NotationSchemaVersion = 28
-    package static let sharedV8CompilerProducer = "RC1.S2.TeX.macro.shared.v8"
-    package static let sharedV9NotationSchemaVersion = 29
-    package static let sharedV9CompilerProducer = "RC1.S2.TeX.macro.shared.v9"
-    package static let sharedV10NotationSchemaVersion = 30
-    package static let sharedV10CompilerProducer = "RC1.S2.TeX.macro.shared.v10"
-    package static let sharedV11NotationSchemaVersion = 31
-    package static let sharedV12NotationSchemaVersion = 32
-    package static let sharedV13NotationSchemaVersion = 33
-    package static let sharedV15NotationSchemaVersion = 35
-    package static let sharedV14NotationSchemaVersion = 34
-    package static let sharedV11CompilerProducer = "RC1.S2.TeX.macro.shared.v11"
-    package static let sharedV12CompilerProducer = "RC1.S2.TeX.macro.shared.v12"
-    package static let sharedV13CompilerProducer = "RC1.S2.TeX.macro.shared.v13"
-    package static let sharedV15CompilerProducer = "RC1.S2.TeX.macro.shared.v15"
-    package static let sharedV14CompilerProducer = "RC1.S2.TeX.macro.shared.v14"
     package static let pin = "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66"
     /// The evolving grammar. Its producer and schema stay stable across
     /// releases; the registry digest pins what a release accepts.
     package static let latestCompilerProducer = "SM.TeX.macro.latest"
     package static let latestNotationSchemaVersion = 36
-    /// sharedV15 or the evolving grammar, by compiler producer.
-    package static func isSharedV15(_ producer: String) -> Bool {
-        producer == sharedV15CompilerProducer || producer == latestCompilerProducer
-    }
-    package static func isSharedV15(_ producer: NotationProducer) -> Bool {
-        if case .compatibilityCompiler(let revision) = producer { return isSharedV15(revision) }
-        return false
-    }
-    /// The value a sharedV15-or-later check compares: the evolving grammar's
-    /// schema and producer read as sharedV15's, everything else unchanged.
-    /// A latest notation therefore matches exactly where sharedV15 would.
-    package static func v15Normalized(schema version: Int) -> Int {
-        version == latestNotationSchemaVersion ? sharedV15NotationSchemaVersion : version
-    }
-    package static func v15Normalized(_ producer: NotationProducer) -> NotationProducer {
-        producer == .compatibilityCompiler(revision: latestCompilerProducer) ? .compatibilityCompiler(revision: sharedV15CompilerProducer) : producer
-    }
-    /// sharedV15 or the evolving grammar, by notation schema version.
-    package static func isSharedV15Schema(_ version: Int) -> Bool {
-        version == sharedV15NotationSchemaVersion || version == latestNotationSchemaVersion
+    /// Whether a producer is the one macro grammar's.
+    package static func isLatest(_ producer: String) -> Bool { producer == latestCompilerProducer }
+    package static func isLatest(_ producer: NotationProducer) -> Bool {
+        producer == .compatibilityCompiler(revision: latestCompilerProducer)
     }
 }
 

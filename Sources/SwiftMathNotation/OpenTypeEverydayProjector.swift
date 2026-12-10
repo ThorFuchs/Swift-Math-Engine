@@ -5,38 +5,17 @@ import SwiftMathModel
 extension OpenTypeSemanticProjector {
     func projectEveryday(_ document: ValidatedNotationDocument,
                          profile: LayoutProfile = .openTypeW24) throws -> OpenTypeSemanticProjection {
-        if (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
+        if (profile == .openTypeMacroSharedV15), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: text.id,
                 message: "Shared OpenType text requires an explicit combined math/text owner")
         }
         let producer = try everydayProducer(for: profile)
-        let macroSharedV11 = profile == .openTypeMacroSharedV11
         let macroSharedV15 = profile == .openTypeMacroSharedV15
-        let macroSharedV14 = profile == .openTypeMacroSharedV14
-        let macroSharedV13 = profile == .openTypeMacroSharedV13
-        let macroSharedV12 = profile == .openTypeMacroSharedV12
-        let macroSharedV10 = profile == .openTypeMacroSharedV10
-        let macroSharedV9 = profile == .openTypeMacroSharedV9
-        let macroSharedV8 = profile == .openTypeMacroSharedV8
-        let macroSharedV7 = profile == .openTypeMacroSharedV7
-        let macroSharedV6 = profile == .openTypeMacroSharedV6
-        let macroSharedV5 = profile == .openTypeMacroSharedV5
-        let macroSharedV4 = profile == .openTypeMacroSharedV4
-        let macroSharedV3 = profile == .openTypeMacroSharedV3
-        let macroSharedV2 = profile == .openTypeMacroSharedV2 || macroSharedV3 || macroSharedV4 || macroSharedV5 || macroSharedV6 || macroSharedV7 || macroSharedV8 || macroSharedV9 || macroSharedV10 || macroSharedV11 || macroSharedV12 || macroSharedV13 || macroSharedV14 || macroSharedV15
-        let macroShared = profile == .openTypeMacroSharedV1 || macroSharedV2
-        let macroBuiltins = profile == .openTypeMacroBuiltinsV1 || macroShared
-        let macroDefinitionsV2 = profile == .openTypeMacroDefinitionsV2 || macroBuiltins
-        let macroDefinitions = profile == .openTypeMacroDefinitionsV1 || macroDefinitionsV2
-        let macroExtendedStructures = (profile == .openTypeMacroStructuresV2 || macroDefinitions)
-        let macroStructures = profile == .openTypeMacroStructuresV1
-        let macroScripts = profile == .openTypeMacroScriptsV1
-        let macro = macroExtendedStructures || macroStructures || macroScripts || profile == .openTypeMacroSymbolsV1
-        guard MacroCompilationContract.v15Normalized(schema: document.schemaVersion) == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : macro ? MacroCompilationContract.notationSchemaVersion : W24Contract.notationSchemaVersion),
+        guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.latestNotationSchemaVersion : W24Contract.notationSchemaVersion),
               document.draft.atomContractRevision == FeatureContract.revision,
               document.draft.registry == (try W24Contract.sourceRegistry),
               document.draft.sources.primary.profile == W24Contract.sourceProfile,
-              MacroCompilationContract.v15Normalized(document.draft.producer) == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : macro ? MacroCompilationContract.compilerProducer : W24Contract.compilerProducer) else {
+              document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.latestCompilerProducer : W24Contract.compilerProducer) else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch,
                 message: "Everyday projection requires the exact W24 source/compiler tuple")
         }
@@ -140,25 +119,7 @@ extension OpenTypeSemanticProjector {
     private func everydayProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeW24: W24Contract.openTypeProjectionProducer
-        case .openTypeMacroSymbolsV1: "RC1.S2.B.opentype.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.B.opentype.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.B.opentype.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.B.opentype.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.B.opentype.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.B.opentype.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.B.opentype.macro.builtins.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.B.opentype.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.B.opentype.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.B.opentype.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.B.opentype.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.B.opentype.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.B.opentype.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.B.opentype.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.B.opentype.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.B.opentype.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.B.opentype.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.B.opentype.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.B.opentype.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.B.opentype.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.B.opentype.macro.shared.v3"
+        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
         case .openTypeW25: OpenTypeW25Contract.projectionProducer
         case .openTypeW25V2: OpenTypeW26Contract.projectionProducer
         case .openTypeW25V3: OpenTypeW26AccentContract.projectionProducer

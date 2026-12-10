@@ -16,7 +16,7 @@ final class TeXMacroFixedDelimiterFrame: TeXParseFrame {
         try p.checkDepth(depth + 1)
         try input.beginDelimiter(commandID: command.id)
         while let next = try input.peek(), next.spelling == " " { _ = try input.consume() }
-        if (p.compilerRevision == MacroCompilationContract.sharedV4CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV5CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(p.compilerRevision)))))))),
+        if (MacroCompilationContract.isLatest(p.compilerRevision)),
            let next = try input.peek(), next.spelling == "{" {
             guard let opening = try input.consume() else { throw ContractError.invalid("Missing grouped delimiter opening") }
             try input.beginGroupedDelimiter(openingID: opening.id)

@@ -35,25 +35,7 @@ package enum OpenTypeMathContract {
         case .openTypeO3: "W19.B.OpenType.delimiters.v1"
         case .openTypeW23: W23Contract.openTypeProjectionProducer
         case .openTypeW24: W24Contract.openTypeProjectionProducer
-        case .openTypeMacroSymbolsV1: "RC1.S2.B.opentype.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.B.opentype.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.B.opentype.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.B.opentype.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.B.opentype.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.B.opentype.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.B.opentype.macro.builtins.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.B.opentype.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.B.opentype.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.B.opentype.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.B.opentype.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.B.opentype.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.B.opentype.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.B.opentype.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.B.opentype.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.B.opentype.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.B.opentype.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.B.opentype.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.B.opentype.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.B.opentype.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.B.opentype.macro.shared.v3"
+        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
         case .openTypeW25: OpenTypeW25Contract.projectionProducer
         case .openTypeW25V2: OpenTypeW26Contract.projectionProducer
         case .openTypeW25V3: OpenTypeW26AccentContract.projectionProducer
@@ -69,18 +51,11 @@ package enum OpenTypeMathContract {
         case .openTypeO3: "W19.C.opentype-metrics.delimiters.v1"
         case .openTypeW23: OpenTypeW23Contract.metricsRevision
         case .openTypeW24: OpenTypeW24Contract.metricsRevision
-        case .openTypeMacroSymbolsV1: "RC1.S2.C.opentype-metrics.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.C.opentype-metrics.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.C.opentype-metrics.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.C.opentype-metrics.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.C.opentype-metrics.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.C.opentype-metrics.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.C.opentype-metrics.macro.builtins.v1"
         case .openTypeW25: OpenTypeW25Contract.metricsRevision
         case .openTypeW25V2: OpenTypeW26Contract.metricsRevision
         case .openTypeW25V3: OpenTypeW26AccentContract.metricsRevision
         case .openTypeW25V4: OpenTypeW26DecorationContract.metricsRevision
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV1, .openTypeMacroSharedV2, .openTypeMacroSharedV3, .openTypeMacroSharedV4, .openTypeMacroSharedV5, .openTypeMacroSharedV6, .openTypeMacroSharedV7, .openTypeMacroSharedV8, .openTypeMacroSharedV9, .openTypeMacroSharedV10, .openTypeMacroSharedV11, .openTypeMacroSharedV12, .openTypeMacroSharedV13, .openTypeMacroSharedV15, .openTypeMacroSharedV14: OpenTypeW26DotlessContract.metricsRevision
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: OpenTypeW26DotlessContract.metricsRevision
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
@@ -92,31 +67,13 @@ package enum OpenTypeMathContract {
         case .openTypeO3: "W19.C.opentype-delimiters.v1"
         case .openTypeW23: OpenTypeW23Contract.layoutPolicy
         case .openTypeW24: OpenTypeW24Contract.layoutPolicy
-        case .openTypeMacroSymbolsV1: "RC1.S2.C.opentype-policy.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.C.opentype-policy.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.C.opentype-policy.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.C.opentype-policy.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.C.opentype-policy.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.C.opentype-policy.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.C.opentype-policy.macro.builtins.v1"
         case .openTypeW25: OpenTypeW25Contract.layoutPolicy
         case .openTypeW25V2: OpenTypeW26Contract.layoutPolicy
         case .openTypeW25V3: OpenTypeW26AccentContract.layoutPolicy
         case .openTypeW25V4: OpenTypeW26DecorationContract.layoutPolicy
         case .openTypeW25V5: OpenTypeW26DotlessContract.layoutPolicy
         case .openTypeRC1BraceLabelsV1: "RC1.C.opentype.brace-labels.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.C.opentype.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.C.opentype.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.C.opentype.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.C.opentype.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.C.opentype.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.C.opentype.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.C.opentype.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.C.opentype.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.C.opentype.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.C.opentype.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.C.opentype.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.C.opentype.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.C.opentype.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.C.opentype.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.C.opentype.macro.shared.v3"
+        case .openTypeMacroSharedV15: "RC1.S2.C.opentype.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
@@ -134,12 +91,12 @@ package enum OpenTypeMathContract {
     package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
         if profile == .openTypeW23 { return try OpenTypeW23Contract.logicalMapIdentity }
-        if profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1))) { return try OpenTypeW24Contract.logicalMapIdentity }
+        if profile == .openTypeW24 { return try OpenTypeW24Contract.logicalMapIdentity }
         if profile == .openTypeW25 { return try OpenTypeW25Contract.logicalMapIdentity }
         if profile == .openTypeW25V2 { return try OpenTypeW26Contract.logicalMapIdentity }
         if profile == .openTypeW25V3 { return try OpenTypeW26AccentContract.logicalMapIdentity }
         if profile == .openTypeW25V4 { return try OpenTypeW26DecorationContract.logicalMapIdentity }
-        if profile == .openTypeW25V5 || profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) { return try OpenTypeW26DotlessContract.logicalMapIdentity }
+        if profile == .openTypeW25V5 || profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15) { return try OpenTypeW26DotlessContract.logicalMapIdentity }
         return try profile == .openTypeO3 ? delimiterSemanticMapIdentity : semanticMapIdentity
     }
     /// Logical delimiter meanings stay separate from physical construction lookup.
@@ -402,7 +359,7 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
     package let delimiters: [OpenTypeSemanticDelimiter]
     package init(document: ValidatedNotationDocument, semanticMap: RegistryIdentity, producer: String, atoms: [OpenTypeSemanticAtom],
                 profile: LayoutProfile = .openTypeO1, delimiters: [OpenTypeSemanticDelimiter] = []) throws {
-        let w24 = (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1))) || profile == .openTypeMacroStructuresV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeW24 || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))
+        let w24 = profile == .openTypeW24 || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))
         let w23 = profile == .openTypeW23
         let common = w23 || w24
         guard semanticMap == (try OpenTypeMathContract.semanticMapIdentity(for: profile)),
@@ -410,33 +367,12 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
             throw ContractError.invalid("Foreign O1 semantic/source binding")
         }
         if w24 {
-            let macroSharedV11 = profile == .openTypeMacroSharedV11
             let macroSharedV15 = profile == .openTypeMacroSharedV15
-            let macroSharedV14 = profile == .openTypeMacroSharedV14
-            let macroSharedV13 = profile == .openTypeMacroSharedV13
-            let macroSharedV12 = profile == .openTypeMacroSharedV12
-            let macroSharedV10 = profile == .openTypeMacroSharedV10
-            let macroSharedV9 = profile == .openTypeMacroSharedV9
-            let macroSharedV8 = profile == .openTypeMacroSharedV8
-            let macroSharedV7 = profile == .openTypeMacroSharedV7
-            let macroSharedV6 = profile == .openTypeMacroSharedV6
-            let macroSharedV5 = profile == .openTypeMacroSharedV5
-            let macroSharedV4 = profile == .openTypeMacroSharedV4
-            let macroSharedV3 = profile == .openTypeMacroSharedV3
-            let macroSharedV2 = profile == .openTypeMacroSharedV2 || macroSharedV3 || macroSharedV4 || macroSharedV5 || macroSharedV6 || macroSharedV7 || macroSharedV8 || macroSharedV9 || macroSharedV10 || macroSharedV11 || macroSharedV12 || macroSharedV13 || macroSharedV14 || macroSharedV15
-            let macroShared = profile == .openTypeMacroSharedV1 || macroSharedV2
-            let macroBuiltins = profile == .openTypeMacroBuiltinsV1 || macroShared
-            let macroDefinitionsV2 = profile == .openTypeMacroDefinitionsV2 || macroBuiltins
-            let macroDefinitions = profile == .openTypeMacroDefinitionsV1 || macroDefinitionsV2
-            let macroExtendedStructures = (profile == .openTypeMacroStructuresV2 || macroDefinitions)
-            let macroStructures = profile == .openTypeMacroStructuresV1
-            let macroScripts = profile == .openTypeMacroScriptsV1
-            let macro = macroExtendedStructures || macroStructures || macroScripts || profile == .openTypeMacroSymbolsV1
-            guard MacroCompilationContract.v15Normalized(schema: document.schemaVersion) == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : macro ? MacroCompilationContract.notationSchemaVersion : W24Contract.notationSchemaVersion),
+            guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.latestNotationSchemaVersion : W24Contract.notationSchemaVersion),
                   document.draft.atomContractRevision == FeatureContract.revision,
                   document.draft.registry == (try W24Contract.sourceRegistry),
                   document.draft.sources.primary.profile == W24Contract.sourceProfile,
-                  MacroCompilationContract.v15Normalized(document.draft.producer) == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : macro ? MacroCompilationContract.compilerProducer : W24Contract.compilerProducer) else {
+                  document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.latestCompilerProducer : W24Contract.compilerProducer) else {
                 throw ContractError.invalid("Foreign W24 semantic/source binding")
             }
         } else if w23 {

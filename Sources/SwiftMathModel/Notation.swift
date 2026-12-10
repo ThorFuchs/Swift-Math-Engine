@@ -110,44 +110,13 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
     }
 
     package init(_ draft: NotationDraft, budgets: EngineBudgets, authenticatedText: Bool, authenticatedMacro: Bool = false) throws {
-        let macroProducer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.compilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.scriptsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.builtinsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV3CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV4CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV5CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer) || (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer) || MacroCompilationContract.isSharedV15(draft.producer))
+        let macroProducer = (MacroCompilationContract.isLatest(draft.producer))
         guard authenticatedMacro || !macroProducer else {
             throw ContractError.invalid("Macro notation requires live authenticated compilation")
         }
-        let sharedV11Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer)
-        let sharedV12Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer)
-        let sharedV13Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer)
-        let sharedV15Producer = MacroCompilationContract.isSharedV15(draft.producer)
-        let sharedV14Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer)
-        let sharedV10Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer)
-        let sharedV9Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer)
-        let sharedV8Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer)
-        let sharedV7Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer)
-        let sharedV6Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer)
-        let sharedV5Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV5CompilerProducer)
-        let sharedV4Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV4CompilerProducer)
-        let sharedV3Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV3CompilerProducer)
-        let sharedV2Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV2CompilerProducer)
-        let sharedProducer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedCompilerProducer) || sharedV2Producer || sharedV3Producer || sharedV4Producer || sharedV5Producer || sharedV6Producer || sharedV7Producer || sharedV8Producer || sharedV9Producer || sharedV10Producer || sharedV11Producer || sharedV12Producer || sharedV13Producer || sharedV14Producer || sharedV15Producer
-        guard !authenticatedMacro || (macroProducer && (!authenticatedText || sharedProducer)),
-              !sharedProducer || (authenticatedMacro && authenticatedText) else {
+        let sharedV15Producer = MacroCompilationContract.isLatest(draft.producer)
+        guard !authenticatedMacro || (macroProducer && (!authenticatedText || sharedV15Producer)),
+              !sharedV15Producer || (authenticatedMacro && authenticatedText) else {
             throw ContractError.invalid("Invalid macro authentication context")
         }
         guard draft.producer != .compatibilityCompiler(revision: MacroPilotContract.inspectionProducer) else {
@@ -345,8 +314,8 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard source.text.utf8.count <= remainingRelationBytes else { throw ContractError.limitExceeded("relation definition bytes") }
             remainingRelationBytes -= source.text.utf8.count
         }
-        if authenticatedText { try TextCompilationContract.validate(draft, budgets: budgets, sharedMacro: sharedProducer) }
-        self.schemaVersion = authenticatedMacro ? (sharedV15Producer ? (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer) ? MacroCompilationContract.latestNotationSchemaVersion : MacroCompilationContract.sharedV15NotationSchemaVersion) : sharedV14Producer ? MacroCompilationContract.sharedV14NotationSchemaVersion : sharedV13Producer ? MacroCompilationContract.sharedV13NotationSchemaVersion : sharedV12Producer ? MacroCompilationContract.sharedV12NotationSchemaVersion : sharedV11Producer ? MacroCompilationContract.sharedV11NotationSchemaVersion : sharedV10Producer ? MacroCompilationContract.sharedV10NotationSchemaVersion : sharedV9Producer ? MacroCompilationContract.sharedV9NotationSchemaVersion : sharedV8Producer ? MacroCompilationContract.sharedV8NotationSchemaVersion : sharedV7Producer ? MacroCompilationContract.sharedV7NotationSchemaVersion : sharedV6Producer ? MacroCompilationContract.sharedV6NotationSchemaVersion : sharedV5Producer ? MacroCompilationContract.sharedV5NotationSchemaVersion : sharedV4Producer ? MacroCompilationContract.sharedV4NotationSchemaVersion : sharedV3Producer ? MacroCompilationContract.sharedV3NotationSchemaVersion : sharedV2Producer ? MacroCompilationContract.sharedV2NotationSchemaVersion : sharedProducer ? MacroCompilationContract.sharedNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.builtinsCompilerProducer) ? MacroCompilationContract.builtinsNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsV2CompilerProducer) ? MacroCompilationContract.definitionsV2NotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsCompilerProducer) ? MacroCompilationContract.definitionsNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresV2CompilerProducer) ? MacroCompilationContract.structuresV2NotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresCompilerProducer) ? MacroCompilationContract.structuresNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.scriptsCompilerProducer) ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion) : authenticatedText ? (draft.sources.primary.profile == .katex0191TextV4 ? TextCompilationContract.expandedNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV3 ? TextCompilationContract.accentNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV2 ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
+        if authenticatedText { try TextCompilationContract.validate(draft, budgets: budgets, sharedMacro: sharedV15Producer) }
+        self.schemaVersion = authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : authenticatedText ? (draft.sources.primary.profile == .katex0191TextV4 ? TextCompilationContract.expandedNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV3 ? TextCompilationContract.accentNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV2 ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
             : (draft.nodes.contains { $0.compatibilityFace != nil } || !pinned.isEmpty
                 ? GreekAtomContract.schemaVersion : EngineContract.schemaVersion)
         self.draft = draft; self.budgets = budgets

@@ -71,32 +71,10 @@ package struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
         // An explicit shared candidate has its own layout identity. It is not
         // an admitted W24 binding; the Lab must independently keep its live
         // shared job current before accepting any reference observation.
-        let sharedV3 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV3, .openTypeMacroSharedV3].contains(nativeProfile)
-        let sharedV4 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV4, .openTypeMacroSharedV4].contains(nativeProfile)
-        let sharedV5 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV5, .openTypeMacroSharedV5].contains(nativeProfile)
-        let sharedV6 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV6, .openTypeMacroSharedV6].contains(nativeProfile)
-        let sharedV7 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV7, .openTypeMacroSharedV7].contains(nativeProfile)
-        let sharedV8 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV8, .openTypeMacroSharedV8].contains(nativeProfile)
-        let sharedV9 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV9, .openTypeMacroSharedV9].contains(nativeProfile)
-        let sharedV10 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV10, .openTypeMacroSharedV10].contains(nativeProfile)
-        let sharedV11 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV11, .openTypeMacroSharedV11].contains(nativeProfile)
-        let sharedV12 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV12, .openTypeMacroSharedV12].contains(nativeProfile)
-        let sharedV13 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV13, .openTypeMacroSharedV13].contains(nativeProfile)
         let sharedV15 = request.registry == (try W24Contract.sourceRegistry)
             && [.rhoeTeXMacroSharedV15, .openTypeMacroSharedV15].contains(nativeProfile)
         guard referenceContext == (try W23ReferenceContext.current()),
-              common || everyday || sharedV3 || sharedV4 || sharedV5 || sharedV6 || sharedV7 || sharedV8 || sharedV9 || sharedV10 || sharedV11 || sharedV12 || sharedV13 || sharedV15,
+              common || everyday || sharedV15,
               request.sources.primary.profile == W23Contract.sourceProfile, request.sources.definitions.isEmpty,
               request.sources.primary.text.utf8.count <= 65_536,
               !token.id.isEmpty, !instanceID.isEmpty, !fixtureID.isEmpty,

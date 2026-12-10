@@ -154,17 +154,13 @@ extension OpenTypeMathResourceIdentity {
     /// The O1/O3/W23 selections exist only for STIX Two Math.
     package static func selected(for profile: LayoutProfile, face: OpenTypeMathFace) throws -> Self {
         switch profile {
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV1, .openTypeMacroSharedV2,
-             .openTypeMacroSharedV3, .openTypeMacroSharedV4, .openTypeMacroSharedV5, .openTypeMacroSharedV6,
-             .openTypeMacroSharedV7, .openTypeMacroSharedV8, .openTypeMacroSharedV9, .openTypeMacroSharedV10,
-             .openTypeMacroSharedV11, .openTypeMacroSharedV12, .openTypeMacroSharedV13, .openTypeMacroSharedV14,
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1,
              .openTypeMacroSharedV15:
             return try w26Dotless(face)
         case .openTypeW25V4: return try w26Decorations(face)
         case .openTypeW25V3: return try w26Accents(face)
         case .openTypeW25V2, .openTypeW25: return try w25(face)
-        case .openTypeW24, .openTypeMacroSymbolsV1, .openTypeMacroScriptsV1, .openTypeMacroStructuresV1,
-             .openTypeMacroStructuresV2, .openTypeMacroDefinitionsV1, .openTypeMacroDefinitionsV2, .openTypeMacroBuiltinsV1:
+        case .openTypeW24:
             return try w24(face)
         default:
             guard face == .stixTwo else { throw ContractError.invalid("Profile is selected only for STIX Two Math") }

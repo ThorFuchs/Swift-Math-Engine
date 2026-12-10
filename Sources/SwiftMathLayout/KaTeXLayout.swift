@@ -159,31 +159,11 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
                 : unicodeText
                 ? request.notation.draft.sources.primary.profile == .katex0191TextV2 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.unicodeCompilerProducer)
                 : request.notation.draft.sources.primary.profile == .katex0191TextV1 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.compilerProducer))
-            let macroScripts = request.profile == .rhoeTeXMacroScriptsV1
-            let macroStructures = request.profile == .rhoeTeXMacroStructuresV1
-            let macroSharedV11 = request.profile == .rhoeTeXMacroSharedV11
             let macroSharedV15 = request.profile == .rhoeTeXMacroSharedV15
-            let macroSharedV14 = request.profile == .rhoeTeXMacroSharedV14
-            let macroSharedV13 = request.profile == .rhoeTeXMacroSharedV13
-            let macroSharedV12 = request.profile == .rhoeTeXMacroSharedV12
-            let macroSharedV10 = request.profile == .rhoeTeXMacroSharedV10
-            let macroSharedV9 = request.profile == .rhoeTeXMacroSharedV9
-            let macroSharedV8 = request.profile == .rhoeTeXMacroSharedV8
-            let macroSharedV7 = request.profile == .rhoeTeXMacroSharedV7
-            let macroSharedV6 = request.profile == .rhoeTeXMacroSharedV6
-            let macroSharedV5 = request.profile == .rhoeTeXMacroSharedV5
-            let macroSharedV4 = request.profile == .rhoeTeXMacroSharedV4
-            let macroSharedV3 = request.profile == .rhoeTeXMacroSharedV3
-            let macroSharedV2 = request.profile == .rhoeTeXMacroSharedV2 || macroSharedV3 || macroSharedV4 || macroSharedV5 || macroSharedV6 || macroSharedV7 || macroSharedV8 || macroSharedV9 || macroSharedV10 || macroSharedV11 || macroSharedV12 || macroSharedV13 || macroSharedV14 || macroSharedV15
-            let macroShared = request.profile == .rhoeTeXMacroSharedV1 || macroSharedV2
-            let macroBuiltins = request.profile == .rhoeTeXMacroBuiltinsV1 || macroShared
-            let macroDefinitionsV2 = request.profile == .rhoeTeXMacroDefinitionsV2 || macroBuiltins
-            let macroDefinitions = request.profile == .rhoeTeXMacroDefinitionsV1 || macroDefinitionsV2
-            let macroExtendedStructures = request.profile == .rhoeTeXMacroStructuresV2 || macroDefinitions
-            let macroMatch = authenticatedMacro && (macroShared ? textSpace != nil : textSpace == nil) && (request.profile == .rhoeTeXMacroSymbolsV1 || macroScripts || macroStructures || macroExtendedStructures)
-                && MacroCompilationContract.v15Normalized(schema: request.notation.schemaVersion) == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion)
+            let macroMatch = authenticatedMacro && (macroSharedV15 ? textSpace != nil : textSpace == nil) && (macroSharedV15)
+                && request.notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
                 && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-                && MacroCompilationContract.v15Normalized(request.notation.draft.producer) == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : MacroCompilationContract.compilerProducer)
+                && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
             guard request.notation.draft.registry == (try W24Contract.sourceRegistry), oldMatch || textMatch || macroMatch else {
                 return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
             }
@@ -197,14 +177,14 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
                 return .unsupported([diagnostic(.resourceMismatch,"W23 layout requires its exact common source/profile/producer")])
             }
         }
-        guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && metrics.context == .w24EverydaySource && (request.profile == .rhoeTeXMacroSymbolsV1 || request.profile == .rhoeTeXMacroScriptsV1 || request.profile == .rhoeTeXMacroStructuresV1 || request.profile == .rhoeTeXMacroStructuresV2 || request.profile == .rhoeTeXMacroDefinitionsV1 || request.profile == .rhoeTeXMacroDefinitionsV2 || request.profile == .rhoeTeXMacroBuiltinsV1 || request.profile == .rhoeTeXMacroSharedV1 || request.profile == .rhoeTeXMacroSharedV2 || (request.profile == .rhoeTeXMacroSharedV3 || (request.profile == .rhoeTeXMacroSharedV4 || (request.profile == .rhoeTeXMacroSharedV5 || (request.profile == .rhoeTeXMacroSharedV6 || (request.profile == .rhoeTeXMacroSharedV7 || (request.profile == .rhoeTeXMacroSharedV8 || (request.profile == .rhoeTeXMacroSharedV9 || (request.profile == .rhoeTeXMacroSharedV10 || (request.profile == .rhoeTeXMacroSharedV11 || (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15))))))))))))))), request.resources == metrics.closure else {
+        guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && metrics.context == .w24EverydaySource && (request.profile == .rhoeTeXMacroSharedV15))), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
         let expectedContract = metrics.context.usesFeatureContract ? FeatureContract.revision : metrics.context.usesAuthoringContract ? AuthoringContract.revision : metrics.context.usesTableContract ? TableContract.revision : metrics.context.usesOperatorDelimiterContract ? OperatorDelimiterContract.revision : metrics.context.usesFontStyleContract ? FontStyleContract.revision :
             (metrics.context.usesSymbolContract ? SymbolAtomContract.revision : nil)
         guard request.notation.draft.atomContractRevision == expectedContract,
-              (!metrics.context.usesSymbolContract || MacroCompilationContract.v15Normalized(schema: request.notation.schemaVersion) == (request.profile == .rhoeTeXMacroSharedV15 && authenticatedMacro ? MacroCompilationContract.sharedV15NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV14 && authenticatedMacro ? MacroCompilationContract.sharedV14NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV13 && authenticatedMacro ? MacroCompilationContract.sharedV13NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV12 && authenticatedMacro ? MacroCompilationContract.sharedV12NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV11 && authenticatedMacro ? MacroCompilationContract.sharedV11NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV10 && authenticatedMacro ? MacroCompilationContract.sharedV10NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV9 && authenticatedMacro ? MacroCompilationContract.sharedV9NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV8 && authenticatedMacro ? MacroCompilationContract.sharedV8NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV7 && authenticatedMacro ? MacroCompilationContract.sharedV7NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV6 && authenticatedMacro ? MacroCompilationContract.sharedV6NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV5 && authenticatedMacro ? MacroCompilationContract.sharedV5NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV4 && authenticatedMacro ? MacroCompilationContract.sharedV4NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV3 && authenticatedMacro ? MacroCompilationContract.sharedV3NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV2 && authenticatedMacro ? MacroCompilationContract.sharedV2NotationSchemaVersion : request.profile == .rhoeTeXMacroSharedV1 && authenticatedMacro ? MacroCompilationContract.sharedNotationSchemaVersion : textSpace == nil
-                  ? (authenticatedMacro ? (request.profile == .rhoeTeXMacroBuiltinsV1 ? MacroCompilationContract.builtinsNotationSchemaVersion : request.profile == .rhoeTeXMacroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : request.profile == .rhoeTeXMacroDefinitionsV1 ? MacroCompilationContract.definitionsNotationSchemaVersion : request.profile == .rhoeTeXMacroStructuresV2 ? MacroCompilationContract.structuresV2NotationSchemaVersion : request.profile == .rhoeTeXMacroStructuresV1 ? MacroCompilationContract.structuresNotationSchemaVersion : request.profile == .rhoeTeXMacroScriptsV1 ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion) : metrics.context.notationSchemaVersion) : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion)) else {
+              (!metrics.context.usesSymbolContract || request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
+                  ? metrics.context.notationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion)) else {
             return .unsupported([diagnostic(.resourceMismatch, "Notation requires its explicit preparation context/schema; historical contexts stay frozen")])
         }
         if metrics.context.usesFontStyleContract && request.notation.draft.registry != metrics.selection?.registry {
@@ -556,7 +536,7 @@ struct Worker {
                 rootAxisMultiplier),
             inkBounds: publicInk)
         let list = try DisplayList(profile: request.profile, resources: request.resources, metrics: formula,
-            producer: .layoutEngine(revision: authenticatedMacro ? (request.profile == .rhoeTeXMacroSharedV15 ? "RC1.S2.C.katex.macro.shared.v15" : (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15) ? "RC1.S2.C.katex.macro.shared.v14" : (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)) ? "RC1.S2.C.katex.macro.shared.v13" : (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15))) ? "RC1.S2.C.katex.macro.shared.v12" : request.profile == .rhoeTeXMacroSharedV11 ? "RC1.S2.C.katex.macro.shared.v11" : request.profile == .rhoeTeXMacroSharedV10 ? "RC1.S2.C.katex.macro.shared.v10" : request.profile == .rhoeTeXMacroSharedV9 ? "RC1.S2.C.katex.macro.shared.v9" : request.profile == .rhoeTeXMacroSharedV8 ? "RC1.S2.C.katex.macro.shared.v8" : request.profile == .rhoeTeXMacroSharedV7 ? "RC1.S2.C.katex.macro.shared.v7" : request.profile == .rhoeTeXMacroSharedV6 ? "RC1.S2.C.katex.macro.shared.v6" : request.profile == .rhoeTeXMacroSharedV5 ? "RC1.S2.C.katex.macro.shared.v5" : request.profile == .rhoeTeXMacroSharedV4 ? "RC1.S2.C.katex.macro.shared.v4" : request.profile == .rhoeTeXMacroSharedV3 ? "RC1.S2.C.katex.macro.shared.v3" : request.profile == .rhoeTeXMacroSharedV2 ? "RC1.S2.C.katex.macro.shared.v2" : request.profile == .rhoeTeXMacroSharedV1 ? "RC1.S2.C.katex.macro.shared.v1" : request.profile == .rhoeTeXMacroBuiltinsV1 ? "RC1.S2.C.katex.macro.builtins.v1" : request.profile == .rhoeTeXMacroDefinitionsV2 ? "RC1.S2.C.katex.macro.definitions.v2" : request.profile == .rhoeTeXMacroDefinitionsV1 ? "RC1.S2.C.katex.macro.definitions.v1" : request.profile == .rhoeTeXMacroStructuresV2 ? "RC1.S2.C.katex.macro.structures.v2" : request.profile == .rhoeTeXMacroStructuresV1 ? "RC1.S2.C.katex.macro.structures.v1" : request.profile == .rhoeTeXMacroScriptsV1 ? "RC1.S2.C.katex.macro.symbols-scripts.v1" : "RC1.S2.C.katex.macro.symbols.v1") : accentText ? "E26.C.katex-accent-text.v1" : unicodeText ? "E26.C.katex-unicode-text.v1" : styledSpaces != nil ? "E26.C.katex-styled-text.v2" : textSpace == nil ? KaTeXLayout(metrics: metrics).producerRevision : "E26.C.katex-text.v1"), operations: operations,
+            producer: .layoutEngine(revision: authenticatedMacro ? (request.profile == .rhoeTeXMacroSharedV15 ? "RC1.S2.C.katex.macro.shared.v15" : "RC1.S2.C.katex.macro.symbols.v1") : accentText ? "E26.C.katex-accent-text.v1" : unicodeText ? "E26.C.katex-unicode-text.v1" : styledSpaces != nil ? "E26.C.katex-styled-text.v2" : textSpace == nil ? KaTeXLayout(metrics: metrics).producerRevision : "E26.C.katex-text.v1"), operations: operations,
             budgets: request.notation.budgets, knownNodes: Set(draft.nodes.map(\.id)))
         return try LayoutResult(request: request, displayList: list)
     }
@@ -817,7 +797,6 @@ struct Worker {
     func layoutSeparated_scripts(_ node: NotationNode, style: Style, nodes: [NodeID: NotationNode],
                                 boxes: [NodeID: Box], textStyles: [NodeID: TextStyleIntent],
                                 nameScopes: [NodeID: BuiltinNameScope]) throws -> Box {
-        let id = node.id
         let em = nominal * style.multiplier
         func child(_ id: NodeID) throws -> Box {
             guard let value = boxes[id] else { throw ContractError.invalid("Missing child layout") }
@@ -900,7 +879,7 @@ struct Worker {
                     break
                 }
                 if let relation = node.negatedRelationIntent {
-                    guard request.profile == .rhoeTeXW24 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15) else {
+                    guard request.profile == .rhoeTeXW24 || (request.profile == .rhoeTeXMacroSharedV15) else {
                         throw unsupported(node, "Negated relation requires the exact new everyday profile")
                     }
                     let alphabet = nameScopes[id]?.alphabet
@@ -990,16 +969,8 @@ struct Worker {
                         guard text.unicodeScalars.count == 1, let scalar = text.unicodeScalars.first else {
                             throw unsupported(node, "Text token needs one selected Unicode scalar")
                         }
-                        if (request.profile == .rhoeTeXMacroSharedV8 || (request.profile == .rhoeTeXMacroSharedV9 || (request.profile == .rhoeTeXMacroSharedV10 || (request.profile == .rhoeTeXMacroSharedV11 || (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15))))))),
-                           let decomposed = (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)))
-                               ? SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) })
-                               : request.profile == .rhoeTeXMacroSharedV11
-                               ? SharedTextUnicodeV11.kaTeXRecipe(for: scalar.value)
-                               : request.profile == .rhoeTeXMacroSharedV10
-                                   ? SharedTextUnicodeV10.kaTeXRecipe(for: scalar.value)
-                                   : request.profile == .rhoeTeXMacroSharedV9
-                                       ? SharedTextUnicodeV9.kaTeXRecipe(for: scalar.value)
-                                       : SharedTextUnicodeV8.kaTeXRecipe(for: scalar.value) {
+                        if (request.profile == .rhoeTeXMacroSharedV15),
+                           let decomposed = SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) }) {
                             guard [.main, .mainBold, .mainItalic, .mainBoldItalic].contains(face),
                                   let styledSpaces, (styledSpaces.sharedV8Accents || styledSpaces.sharedV9Accents) else {
                                 throw unsupported(node, "Precomposed accent needs the selected measured roman text face")
@@ -1008,39 +979,15 @@ struct Worker {
                             let accent = try styledTextGlyph(decomposed.accent, face: face, em: em, node: node, resources: styledSpaces)
                             try preflightCombination([base, accent], additionalOperations: 0)
                             let x = (base.width - accent.width) / 2 + base.featureSkew
-                            let placement: SharedTextUnicodeV12.Placement = (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15))) ? (SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value)?.placement ?? .above) : .above
+                            let placement: SharedTextUnicodeV12.Placement = (request.profile == .rhoeTeXMacroSharedV15) ? (SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value)?.placement ?? .above) : .above
                             let y = sharedTextAccentBaseline(placement: placement, baseHeight: base.height,
                                 baseDepth: base.depth, accentDepth: accent.depth, xHeight: style.parameters.xHeight * em)
                             var result = Box(); result.width = base.width
                             result.add(base, x: 0, y: 0); result.add(accent, x: x, y: y)
                             box = result; break
                         }
-                        if request.profile == .rhoeTeXMacroSharedV7,
-                           let decomposed = SharedTextUnicodeV7.kaTeXRecipe(for: scalar.value) {
-                            guard face == .main, let styledSpaces else {
-                                throw unsupported(node, "Precomposed accent needs the selected regular KaTeX text face")
-                            }
-                            let base = try styledTextGlyph(decomposed.base, face: face, em: em, node: node, resources: styledSpaces)
-                            let recipe = try KaTeXFeatureMetrics.accent(decomposed.accent, alphabet: nil)
-                            guard let mark = metrics.glyph(recipe.scalar, face: recipe.face) else {
-                                throw unsupported(node, "Exact precomposed text accent is absent from the prepared closure")
-                            }
-                            try preflightCombination([base], additionalOperations: 1)
-                            let m = recipe.metrics
-                            let x = (base.width - m.advance * em) / 2 + base.featureSkew
-                            let y = base.height - min(base.height, style.parameters.xHeight * em) + max(0, m.depth) * em
-                            var result = Box(); result.width = base.width; result.add(base, x: 0, y: 0)
-                            result.primitives.append(.glyph(recipe.face, mark.glyph, em, x, y, node.id))
-                            result.height = max(base.height, y + max(0, m.height) * em)
-                            if mark.inkWidth > 0 && mark.inkHeight > 0 {
-                                let bounds = Ink(minX: x + mark.inkX * em, minY: y + mark.inkY * em,
-                                    maxX: x + (mark.inkX + mark.inkWidth) * em, maxY: y + (mark.inkY + mark.inkHeight) * em)
-                                result.ink = result.ink.map { $0.union(bounds) } ?? bounds
-                            }
-                            box = result; break
-                        }
                         guard (33...126).contains(scalar.value) || (unicodeText && scalar.value == 0x00a3)
-                                || ((request.profile == .rhoeTeXMacroSharedV11 || (request.profile == .rhoeTeXMacroSharedV12 || (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)))) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
+                                || ((request.profile == .rhoeTeXMacroSharedV15) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }
                         if let styledSpaces {

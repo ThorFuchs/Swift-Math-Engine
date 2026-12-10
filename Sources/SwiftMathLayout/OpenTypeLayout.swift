@@ -14,31 +14,13 @@ package struct OpenTypeLayout: MathLayingOut {
         case .openTypeO3: "W19.C.opentype-layout.delimiters.v1"
         case .openTypeW23: "W23.C.opentype-layout.common.v3"
         case .openTypeW24: "W24.C.opentype-layout.everyday.v1"
-        case .openTypeMacroSymbolsV1: "RC1.S2.C.opentype-layout.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.C.opentype-layout.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.C.opentype-layout.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.C.opentype-layout.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.C.opentype-layout.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.C.opentype-layout.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.C.opentype-layout.macro.builtins.v1"
         case .openTypeW25: OpenTypeW25Contract.layoutProducer
         case .openTypeW25V2: OpenTypeW26Contract.layoutProducer
         case .openTypeW25V3: OpenTypeW26AccentContract.layoutProducer
         case .openTypeW25V4: OpenTypeW26DecorationContract.layoutProducer
         case .openTypeW25V5: OpenTypeW26DotlessContract.layoutProducer
         case .openTypeRC1BraceLabelsV1: "RC1.C.opentype-layout.brace-labels.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.C.opentype-layout.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.C.opentype-layout.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.C.opentype-layout.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.C.opentype-layout.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.C.opentype-layout.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.C.opentype-layout.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.C.opentype-layout.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.C.opentype-layout.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.C.opentype-layout.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.C.opentype-layout.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.C.opentype-layout.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.C.opentype-layout.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.C.opentype-layout.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.C.opentype-layout.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.C.opentype-layout.macro.shared.v3"
+        case .openTypeMacroSharedV15: "RC1.S2.C.opentype-layout.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
@@ -122,12 +104,12 @@ package struct OpenTypeLayout: MathLayingOut {
         } catch ContractError.limitExceeded(let message) {
             return .failed([diagnostic(.resourceExhausted,message)])
         } catch OpenTypeStretchFailure.budget(let message) {
-            let prefix = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV1 || projection.profile == .openTypeMacroSharedV2 || (projection.profile == .openTypeMacroSharedV3 || (projection.profile == .openTypeMacroSharedV4 || (projection.profile == .openTypeMacroSharedV5 || (projection.profile == .openTypeMacroSharedV6 || (projection.profile == .openTypeMacroSharedV7 || (projection.profile == .openTypeMacroSharedV8 || (projection.profile == .openTypeMacroSharedV9 || (projection.profile == .openTypeMacroSharedV10 || (projection.profile == .openTypeMacroSharedV11 || (projection.profile == .openTypeMacroSharedV12 || (projection.profile == .openTypeMacroSharedV13 || (projection.profile == .openTypeMacroSharedV14 || projection.profile == .openTypeMacroSharedV15))))))))))))))) ? "W26 stretch budget: "
+            let prefix = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV15))) ? "W26 stretch budget: "
                 : projection.profile == .openTypeW25 ? "W25 stretch budget: "
                 : projection.profile == .openTypeW23 ? "W23 stretch budget: " : "O3 stretch budget: "
             return .failed([diagnostic(.resourceExhausted,prefix + message)])
         } catch OpenTypeStretchFailure.unrepresentable {
-            let message = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV1 || projection.profile == .openTypeMacroSharedV2 || (projection.profile == .openTypeMacroSharedV3 || (projection.profile == .openTypeMacroSharedV4 || (projection.profile == .openTypeMacroSharedV5 || (projection.profile == .openTypeMacroSharedV6 || (projection.profile == .openTypeMacroSharedV7 || (projection.profile == .openTypeMacroSharedV8 || (projection.profile == .openTypeMacroSharedV9 || (projection.profile == .openTypeMacroSharedV10 || (projection.profile == .openTypeMacroSharedV11 || (projection.profile == .openTypeMacroSharedV12 || (projection.profile == .openTypeMacroSharedV13 || (projection.profile == .openTypeMacroSharedV14 || projection.profile == .openTypeMacroSharedV15))))))))))))))) ? "W26 unrepresentable stretch arithmetic"
+            let message = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV15))) ? "W26 unrepresentable stretch arithmetic"
                 : projection.profile == .openTypeW25 ? "W25 unrepresentable stretch arithmetic"
                 : projection.profile == .openTypeW23 ? "W23 unrepresentable stretch arithmetic" : "O3 unrepresentable stretch arithmetic"
             return .failed([diagnostic(.resourceExhausted,message)])
@@ -262,11 +244,11 @@ private struct OpenTypeWorker {
     var physicalAccentSelections: [OpenTypePhysicalAccentSelection] = []
     var outputClusters: [OpenTypeTextClusterArchive.Cluster] = []
     private var common: Bool { request.profile == .openTypeW23 || everyday }
-    private var everyday: Bool { (request.profile == .openTypeMacroStructuresV2 || (request.profile == .openTypeMacroDefinitionsV1 || (request.profile == .openTypeMacroDefinitionsV2 || request.profile == .openTypeMacroBuiltinsV1))) || request.profile == .openTypeMacroStructuresV1 || request.profile == .openTypeMacroScriptsV1 || request.profile == .openTypeMacroSymbolsV1 || request.profile == .openTypeW24 || structural }
+    private var everyday: Bool { request.profile == .openTypeW24 || structural }
     private var structural: Bool { request.profile == .openTypeW25 || structuralV2 }
     private var structuralV2: Bool { request.profile == .openTypeW25V2 || physicalAccents }
     private var physicalAccents: Bool { request.profile == .openTypeW25V3 || physicalDecorations }
-    private var physicalDecorations: Bool { request.profile == .openTypeW25V4 || (request.profile == .openTypeW25V5 || (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15))))))))))))))) }
+    private var physicalDecorations: Bool { request.profile == .openTypeW25V4 || (request.profile == .openTypeW25V5 || (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV15))) }
     private var work = OpenTypeWorkerBudgetSnapshot.geometryWorkLimit
     private var remainingRules: Int
     private var remainingStretchWork = OpenTypeStretchLimits.maximumWork
@@ -294,7 +276,7 @@ private struct OpenTypeWorker {
         for atom in projection.atoms {
             guard atom.scalars.count <= cap - count else { throw ContractError.limitExceeded("O1 aggregate output glyph budget") }
             count += atom.scalars.count
-            guard [.openTypeW23,.openTypeW24,.openTypeMacroSymbolsV1,.openTypeMacroScriptsV1,.openTypeMacroStructuresV1,.openTypeMacroStructuresV2,.openTypeMacroDefinitionsV1,.openTypeMacroDefinitionsV2,.openTypeMacroBuiltinsV1,.openTypeW25,.openTypeW25V2,.openTypeW25V3,.openTypeW25V4,.openTypeW25V5,.openTypeRC1BraceLabelsV1,.openTypeMacroSharedV1,.openTypeMacroSharedV2,.openTypeMacroSharedV3,.openTypeMacroSharedV4,.openTypeMacroSharedV5,.openTypeMacroSharedV6,.openTypeMacroSharedV7,.openTypeMacroSharedV8,.openTypeMacroSharedV9, .openTypeMacroSharedV10, .openTypeMacroSharedV11, .openTypeMacroSharedV13, .openTypeMacroSharedV14, .openTypeMacroSharedV15].contains(request.profile) || [.ordinary,.binary,.relation].contains(atom.atomClass) else {
+            guard [.openTypeW23,.openTypeW24,.openTypeW25,.openTypeW25V2,.openTypeW25V3,.openTypeW25V4,.openTypeW25V5,.openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15].contains(request.profile) || [.ordinary,.binary,.relation].contains(atom.atomClass) else {
                 throw Unsupported(message:"Atom class outside finite O1 row policy",spans:[])
             }
         }
@@ -396,7 +378,7 @@ private struct OpenTypeWorker {
             mathAxis:metrics.data.points(metrics.data.length(.axisHeight),at:axisSize),
             inkBounds:.init(origin:.init(x:DrawingPoints(ink.minX),y:DrawingPoints(ink.minY)),width:DrawingPoints(ink.maxX-ink.minX),height:DrawingPoints(ink.maxY-ink.minY)))
         let list = try DisplayList(profile:request.profile,resources:hasMixed ? request.resources : metrics.closure,metrics:formula,
-            producer:.layoutEngine(revision:hasMixed ? (request.profile == .openTypeMacroSharedV15 ? "RC1.S2.C.opentype-layout.shared-text.v15" : (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v14" : (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)) ? "RC1.S2.C.opentype-layout.shared-text.v13" : (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15))) ? "RC1.S2.C.opentype-layout.shared-text.v12" : request.profile == .openTypeMacroSharedV11 ? "RC1.S2.C.opentype-layout.shared-text.v11" : request.profile == .openTypeMacroSharedV10 ? "RC1.S2.C.opentype-layout.shared-text.v10" : request.profile == .openTypeMacroSharedV9 ? "RC1.S2.C.opentype-layout.shared-text.v9" : request.profile == .openTypeMacroSharedV8 ? "RC1.S2.C.opentype-layout.shared-text.v8" : request.profile == .openTypeMacroSharedV7 ? "RC1.S2.C.opentype-layout.shared-text.v7" : request.profile == .openTypeMacroSharedV6 ? "RC1.S2.C.opentype-layout.shared-text.v6" : request.profile == .openTypeMacroSharedV5 ? "RC1.S2.C.opentype-layout.shared-text.v5" : request.profile == .openTypeMacroSharedV4 ? "RC1.S2.C.opentype-layout.shared-text.v4" : request.profile == .openTypeMacroSharedV3 ? "RC1.S2.C.opentype-layout.shared-text.v3" : request.profile == .openTypeMacroSharedV1 ? "RC1.S2.C.opentype-layout.shared-text.v1" : mixedScope == .expandedRuledFractionsAndEmptyV1 ? "S2.C.STIX-unicode-fraction.v1" : mixedScope == .ruledFractionsAndEmptyV1 ? "S1.C.STIX-mixed-fraction.v1" : mixedExpanded ? "E26.C.STIX-mixed-text.v2" : "E26.C.STIX-mixed-text.v1") : textResources == nil ? OpenTypeLayout.revision(for:request.profile) : textResources?.revision == TextOpenTypeUnicodeResourcePolicy.revision ? "E26.C.opentype-unicode-text.v2" : "E26.C.opentype-text-layout.v1"),operations:operations,budgets:request.notation.budgets,
+            producer:.layoutEngine(revision:hasMixed ? (request.profile == .openTypeMacroSharedV15 ? "RC1.S2.C.opentype-layout.shared-text.v15" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v14" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v13" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v12" : mixedScope == .expandedRuledFractionsAndEmptyV1 ? "S2.C.STIX-unicode-fraction.v1" : mixedScope == .ruledFractionsAndEmptyV1 ? "S1.C.STIX-mixed-fraction.v1" : mixedExpanded ? "E26.C.STIX-mixed-text.v2" : "E26.C.STIX-mixed-text.v1") : textResources == nil ? OpenTypeLayout.revision(for:request.profile) : textResources?.revision == TextOpenTypeUnicodeResourcePolicy.revision ? "E26.C.opentype-unicode-text.v2" : "E26.C.opentype-text-layout.v1"),operations:operations,budgets:request.notation.budgets,
             knownNodes:Set(nodes.keys))
         selections = box.selections
         constructionSelections = box.constructionSelections
@@ -575,7 +557,7 @@ private struct OpenTypeWorker {
                 for child in children.reversed() { pending.append(.enter(child,style,depth+1,eligible)) }
             }
         case .fraction(let numerator, let denominator, let forced, let bar):
-            guard structural || ([.openTypeO2,.openTypeO3,.openTypeW23,.openTypeW24,.openTypeMacroStructuresV1,.openTypeMacroStructuresV2,.openTypeMacroDefinitionsV1,.openTypeMacroDefinitionsV2,.openTypeMacroBuiltinsV1].contains(request.profile) && bar) else {
+            guard structural || ([.openTypeO2,.openTypeO3,.openTypeW23,.openTypeW24].contains(request.profile) && bar) else {
                 throw Unsupported(message:"Fraction requires the finite O2 ruled-fraction profile",spans:node.origin.spans)
             }
             if common && !structural, let intent = node.generalizedFractionIntent,
@@ -608,7 +590,7 @@ private struct OpenTypeWorker {
             } }
         case .scripts(let base, let lower, let upper, let placement) where placement == .side || common:
             if physicalDecorations, placement == .limits, let side = try braceBasePlacement(base) {
-                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)))))))))))))) else {
+                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV15)) else {
                     throw Unsupported(message:"W26 brace/bracket label limits remain explicitly unimplemented; original children retained",spans:node.origin.spans)
                 }
                 guard (side == .above && upper != nil && lower == nil) || (side == .below && lower != nil && upper == nil) else {
@@ -698,7 +680,7 @@ private struct OpenTypeWorker {
         case .scripts(let base, let lower, let upper, let placement) where placement == .side || common:
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
-            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)))))))))))))), placement == .limits,
+            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV15)), placement == .limits,
                let side = try braceBasePlacement(base), let label = side == .above ? above : below {
                 result = try braceLabel(base:children[0],label:label,placement:side,size:size)
             } else if common, try usesLimits(base:base,placement:placement,style:style.math) {
@@ -1873,7 +1855,7 @@ package struct OpenTypeSharedTextLayout {
     package let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
     package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
-        guard (metrics.profile == .openTypeMacroSharedV1 || (metrics.profile == .openTypeMacroSharedV3 || (metrics.profile == .openTypeMacroSharedV4 || (metrics.profile == .openTypeMacroSharedV5 || (metrics.profile == .openTypeMacroSharedV6 || (metrics.profile == .openTypeMacroSharedV7 || (metrics.profile == .openTypeMacroSharedV8 || (metrics.profile == .openTypeMacroSharedV9 || (metrics.profile == .openTypeMacroSharedV10 || (metrics.profile == .openTypeMacroSharedV11 || (metrics.profile == .openTypeMacroSharedV12 || (metrics.profile == .openTypeMacroSharedV13 || (metrics.profile == .openTypeMacroSharedV14 || metrics.profile == .openTypeMacroSharedV15))))))))))))), requestGate.profile == metrics.profile,
+        guard (metrics.profile == .openTypeMacroSharedV15), requestGate.profile == metrics.profile,
               metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
             throw ContractError.invalid("Shared text layout owner mismatch")
         }
