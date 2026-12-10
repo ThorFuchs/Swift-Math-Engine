@@ -21,8 +21,9 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | Product | Platforms | Entry point |
 | --- | --- | --- |
 | `SwiftMathStructural` | macOS 15, iOS 18, Linux | `MathMLEngine`: TeX to Presentation MathML |
-| `SwiftMathNative` | macOS 15, iOS 18 | `HeadlessEngine`: TeX to PDF, PNG or MathML |
-| `SwiftMathSwiftUI` | macOS 15, iOS 18 | `MathDisplayListView`; re-exports `SwiftMathNative` |
+| `SwiftMathNative` | macOS 15, iOS 18, Linux | `HeadlessEngine`: TeX to SVG, PDF, PNG or MathML |
+| `SwiftMathSwiftUI` | macOS 15, iOS 18 | `MathView`, `MathDisplayListView`; re-exports `SwiftMathNative` |
+| `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
 
@@ -37,13 +38,25 @@ print(document.stylesheet)  // CSS that the markup expects
 ```
 
 ```swift
+import SwiftMathNative
+
+// SVG, PDF or PNG; the same call on macOS, iOS and Linux.
+let svg = try HeadlessEngine().render(
+    HeadlessRequest(tex: #"\frac{1}{\sqrt{x}}"#, mode: .display, output: .svg(.openType)))
+try svg.data.write(to: URL(fileURLWithPath: "formula.svg"))
+```
+
+```swift
 import SwiftMathSwiftUI
 
-let result = try HeadlessEngine().render(
-    HeadlessRequest(tex: #"\frac{1}{\sqrt{x}}"#, mode: .display, output: .pdf(.openType)))
-if let pdf = result.nativePDF {
-    MathDisplayListView(artifact: pdf, accessibilityDescription: "One over the square root of x")
+HStack(alignment: .firstTextBaseline) {
+    Text("Area")
+    MathView(#"\pi r^2"#, backend: .ibmPlex, pointSize: 17)
 }
+```
+
+```bash
+echo '\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}' | swift run swift-math render --format png --display -o gauss.png
 ```
 
 Native output has three backends:
@@ -54,9 +67,11 @@ Native output has three backends:
 
 Both OpenType backends draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex Mono. All fonts are packaged and pinned by hash. IBM Plex comes unmodified from [IBM/plex](https://github.com/IBM/plex) under the SIL Open Font License.
 
+Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and lay out the same display lists: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names).
+
 ### Source profile
 
-There is one public source profile. It tries the engine's grammars in a fixed order: the standard math grammar first, then the macro grammars (`\def`, user macros, KaTeX's built-in macros, structures and symbols), and for inline formulas the text grammars. The first grammar that accepts the source and completes the output wins. If an accepted source fails in MathML export or, for native output, in projection or layout, the next grammar is tried. A source that every grammar rejects fails with the diagnostics of the standard, macro and text grammars. Errors in the request, the resources or drawing do not fall back.
+There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. On the OpenType backends the layout tries the established, structural, brace-label and shared layouts in turn; a layout that cannot place the input hands over to the next. Errors in the source, the request, the resources or drawing are final.
 
 ## Development and verification
 
@@ -66,9 +81,9 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | --- | --- | --- |
 | macOS | 15 | All products |
 | iOS | 18 | All products |
-| Linux | Swift 6.4 | `SwiftMathStructural` |
+| Linux | Swift 6.4 | `SwiftMathStructural`, `SwiftMathNative`, `swift-math` |
 
-The native and SwiftUI products need Apple frameworks and are absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
+The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
 
 Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md), [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) and [external-client dependency admission record](Docs/SM02.4.3-R1/README.md) for precise source identities, platform scope, limitations and verification procedures.
 
