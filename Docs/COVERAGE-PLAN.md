@@ -27,14 +27,14 @@ Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json
 
 | | KaTeX fonts | OpenType |
 | --- | ---: | ---: |
-| Command surfaces | 1,861 (63.4 %) | 1,852 (63.1 %) |
-| KaTeX documentation examples | 802 (64.4 %) | 784 (63.0 %) |
-| Fixture catalogue | 199 (91.7 %) | 151 (69.6 %) |
+| Command surfaces | 1,881 (64.1 %) | 1,889 (64.4 %) |
+| KaTeX documentation examples | 814 (65.4 %) | 806 (64.7 %) |
+| Fixture catalogue | 199 (91.7 %) | 191 (88.0 %) |
 
 Everything drawn natively also exports as MathML. The other way round, MathML covers more:
 
-- **KaTeX fonts, 30 surfaces:** the delimiters `\lceil`, `\rceil`, `\lfloor`, `\rfloor`, `\lvert`, `\rvert`, `\lVert`, `\rVert`, `\lgroup`, `\rgroup`, `\lmoustache`, `\rmoustache` and their Unicode forms, and the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled`. All fail in layout: the KaTeX-font owner does not prepare these glyphs.
-- **OpenType, 39 surfaces and 48 fixtures:** the starred matrices, `aligned`, `alignedat`, `gathered`, `split`, `equation*`, `align*`, `gather*`, `alignat*`, the `cases` variants `dcases`, `rcases` and `drcases`, `subarray` and `\substack`, the generalized fractions (`\genfrac`, `\binom`, `\dbinom`, `\tbinom`, `\choose`, `\atop`, `\above`, `\brace`, `\brack`), `\hline`, `\hdashline`, rules in array columns, `\textsf`, `\texttt`, `\imath` and `\jmath`. They fail in layout (578 inputs) or in projection (189 inputs): OpenType has no layout for these structures yet.
+- **KaTeX fonts (20 inputs):** the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled` (V4 text has no KaTeX-font layout yet) and a formula that is only negative space. The ordinary delimiters (`\lceil`, `\lfloor`, `\lvert`, `\lgroup`, `\lmoustache`, …) draw since WP6.
+- **OpenType (207 inputs):** `\textsf` and `\texttt` (STIX Two has no sans or mono text face), math alphabets over characters without a mathematical alphanumeric, wide decorations over long text, and a formula that is only negative space. The structures (generalized fractions, matrix and display environments, `cases` variants, table rules, `\substack`, `\imath`, `\jmath`) draw since WP6 through the structural OpenType layout.
 
 ### Progress
 
@@ -46,6 +46,8 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-09 | WP1: negative spaces, row distances in every table, double rules | 1,891 of 2,934 | 823 | 199 |
 | 2026-12-09 | F1: native measurement, KaTeX fonts | 1,861 of 2,934 | 802 | 199 |
 | 2026-12-09 | F1: native measurement, OpenType | 1,852 of 2,934 | 784 | 151 |
+| 2026-12-10 | WP6: native, KaTeX fonts (ordinary delimiters) | 1,881 of 2,934 | 814 | 199 |
+| 2026-12-10 | WP6: native, OpenType (structural fallback) | 1,889 of 2,934 | 806 | 191 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
