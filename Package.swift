@@ -91,7 +91,7 @@ package.targets += [
     .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathCatalog", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),
     .target(name: "SwiftMathQuartz", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts"]),
-    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts"]),
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathSVG"]),
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
@@ -105,7 +105,14 @@ package.targets += [
 // Linux physical output: FreeType outlines and metrics, HarfBuzz text shaping
 // and Cairo PNG/PDF. Apple platforms use Core Text and Quartz instead.
 #if os(Linux)
+package.products += [
+    .library(name: "SwiftMathNative", targets: ["SwiftMathNative"])
+]
 package.targets += [
+    // The same public HeadlessEngine as on Apple platforms, drawn with FreeType.
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX",
+        "SwiftMathMathML", "SwiftMathFreeType"]),
+    .testTarget(name: "SwiftMathNativeLinuxTests", dependencies: ["SwiftMathNative"]),
     .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
     .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),

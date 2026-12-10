@@ -1,4 +1,5 @@
 import Foundation
+#if canImport(SwiftMathAppleFonts)
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
@@ -13,6 +14,7 @@ import SwiftMathLayout
 import SwiftMathQuartz
 import SwiftMathOpenTypeResources
 import SwiftMathNativeContracts
+import SwiftMathSVG
 
 // Internal, per-engine test instrumentation. Production callers cannot select it.
 struct HeadlessTestHooks: Sendable {
@@ -322,7 +324,7 @@ public struct HeadlessEngine: Sendable {
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
     }
     private func backend(_ output: HeadlessOutput) -> HeadlessBackend? {
-        switch output { case .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
+        switch output { case .svg(let b), .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
     }
     /// The OpenType math face an output draws with, or nil for KaTeX fonts and MathML.
     private func mathFace(_ output: HeadlessOutput) -> OpenTypeMathFace? {
@@ -362,6 +364,15 @@ public struct HeadlessEngine: Sendable {
         let foreground = cgColor(request.foreground)
         let bytes: Data; let media: String; let pixels: (Int, Int)?; let pdf: QuartzPDFArtifact?
         switch request.output {
+        case .svg:
+            bytes = try stage(.drawing) {
+                try SVGRenderer.render(list, viewport: .init(width: viewport.size.width, height: viewport.size.height,
+                                                             baselineX: viewport.baseline.x, baselineY: viewport.baseline.y),
+                                       foreground: svgColor(request.foreground), background: svgColor(request.background)) { resource, size, glyph in
+                    try SVGFontOutlines.resolve(resource, size: size, glyph: glyph, fonts: drawingFonts)
+                }
+            }
+            media = "image/svg+xml"; pixels = nil; pdf = nil
         case .pdf:
             let artifact = try stage(.drawing) { try QuartzRenderer.pdf(list, fonts: drawingFonts, padding: request.padding, foreground: foreground) }
             bytes = artifact.data; pdf = artifact
@@ -405,6 +416,7 @@ public struct HeadlessEngine: Sendable {
             metrics: list.metrics, viewport: frame, mathMLTarget: nil, mathMLProducer: nil,
             nativeLayout: layout, nativePDF: pdf)
     }
+    private func svgColor(_ c: HeadlessColor) -> SVGRenderer.Color { .init(red: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }
     private func cgColor(_ c: HeadlessColor) -> CGColor { CGColor(srgbRed: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }
     private func closeOwner(_ owner: any NativeFontAccess) throws {
         do { try owner.close(); testHooks?.ownerClosed?(true) }
@@ -416,3 +428,4 @@ public struct HeadlessEngine: Sendable {
         catch { throw HeadlessFailure(stage, String(describing: error)) }
     }
 }
+#endif

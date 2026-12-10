@@ -9,7 +9,8 @@ package enum CairoDisplayListRenderer {
     private static let maximumOutputBytes = 256 * 1024 * 1024
 
     package static func render(_ list: DisplayList, frame: FormulaViewportGeometry,
-                               color: (Double, Double, Double, Double), format: Format, maxPixels: Int,
+                               color: (Double, Double, Double, Double),
+                               background: (Double, Double, Double, Double) = (0, 0, 0, 0), format: Format, maxPixels: Int,
                                outline: (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]) throws -> Data {
         let output = CairoOutput(limit: maximumOutputBytes)
         let context = Unmanaged.passRetained(output).toOpaque()
@@ -42,7 +43,7 @@ package enum CairoDisplayListRenderer {
         guard cairo_surface_status(surface) == CAIRO_STATUS_SUCCESS else { throw ContractError.invalid("Unable to initialize Cairo surface") }
         let isPDF: Bool
         if case .pdf = format { isPDF = true } else { isPDF = false }
-        try draw(list, surface: surface, frame: frame, color: color, scale: scale, finishPage: isPDF, outline: outline)
+        try draw(list, surface: surface, frame: frame, color: color, background: background, scale: scale, finishPage: isPDF, outline: outline)
         switch format {
         case .png:
             guard cairo_surface_write_to_png_stream(surface, cairoWrite, context) == CAIRO_STATUS_SUCCESS else {
@@ -59,11 +60,16 @@ package enum CairoDisplayListRenderer {
     }
 
     private static func draw(_ list: DisplayList, surface: OpaquePointer, frame: FormulaViewportGeometry,
-                             color: (Double, Double, Double, Double), scale: Double, finishPage: Bool,
+                             color: (Double, Double, Double, Double), background: (Double, Double, Double, Double),
+                             scale: Double, finishPage: Bool,
                              outline: (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]) throws {
         guard let context = cairo_create(surface) else { throw ContractError.invalid("Unable to create Cairo drawing context") }
         defer { cairo_destroy(context) }
         guard cairo_status(context) == CAIRO_STATUS_SUCCESS else { throw ContractError.invalid("Unable to initialize Cairo drawing context") }
+        if background.3 > 0 {
+            cairo_set_source_rgba(context, background.0, background.1, background.2, background.3)
+            cairo_paint(context)
+        }
         cairo_translate(context, frame.baselineX * scale, frame.baselineY * scale)
         cairo_scale(context, scale, -scale)
         cairo_set_source_rgba(context, color.0, color.1, color.2, color.3)

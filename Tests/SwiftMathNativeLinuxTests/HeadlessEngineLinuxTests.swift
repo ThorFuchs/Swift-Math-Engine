@@ -1,0 +1,47 @@
+import Foundation
+import XCTest
+import SwiftMathNative
+
+/// The public HeadlessEngine on Linux, used as a client would use it.
+final class HeadlessEngineLinuxTests: XCTestCase {
+    func testEveryOutputOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            for source in [#"\frac{a}{b}+\sqrt{x^2}"#, #"\text{area } \pi r^2"#] {
+                let svg = try engine.render(.init(tex: source, output: .svg(backend)))
+                XCTAssertEqual(svg.mediaType, "image/svg+xml")
+                XCTAssertTrue(String(decoding: svg.data, as: UTF8.self).hasPrefix("<svg"))
+                XCTAssertEqual(svg.backend, backend)
+                let png = try engine.render(.init(tex: source, mode: .display, output: .png(backend, pixelsPerPoint: 2),
+                                                  background: .init(red: 1, green: 1, blue: 1)))
+                XCTAssertEqual(png.mediaType, "image/png")
+                XCTAssertEqual(Array(png.data.prefix(4)), [0x89, 0x50, 0x4e, 0x47])
+                let viewport = try XCTUnwrap(png.viewport)
+                XCTAssertEqual(viewport.pixelWidth, Int(ceil(viewport.width * 2)))
+                XCTAssertGreaterThan(viewport.baselineX, 0)
+                let pdf = try engine.render(.init(tex: source, output: .pdf(backend)))
+                XCTAssertEqual(String(decoding: pdf.data.prefix(5), as: UTF8.self), "%PDF-")
+                XCTAssertNotNil(pdf.metrics)
+            }
+        }
+    }
+
+    func testMathMLAndFailures() throws {
+        let engine = HeadlessEngine()
+        let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))
+        XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<math"))
+        XCTAssertThrowsError(try engine.render(.init(tex: #"\frac{a"#, output: .svg(.openType)))) { error in
+            XCTAssertEqual((error as? HeadlessFailure)?.stage, .source)
+        }
+        XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .pdf(.openType), background: .black))) { error in
+            XCTAssertEqual((error as? HeadlessFailure)?.stage, .request)
+        }
+    }
+
+    func testWritesAtomically() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("headless-\(UUID()).svg")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let result = try HeadlessEngine().write(.init(tex: #"\sum_{k=1}^n k"#, mode: .display, output: .svg(.kaTeXFonts)), to: url)
+        XCTAssertEqual(try Data(contentsOf: url), result.data)
+    }
+}

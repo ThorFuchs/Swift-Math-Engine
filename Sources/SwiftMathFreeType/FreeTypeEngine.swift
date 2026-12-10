@@ -16,6 +16,7 @@ import SwiftMathEngine
 /// The engine keeps its font owners between calls and is bound to the thread
 /// that created it.
 package final class FreeTypeEngine {
+    package static let revision = "SM07.FreeType.Cairo.display-list.v1"
     package enum Backend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
     package enum Output: Sendable { case svg, pdf, png(pixelsPerPoint: Double) }
     package enum Stage: String, Sendable { case request, source, projection, resources, layout, drawing }
@@ -30,7 +31,7 @@ package final class FreeTypeEngine {
     package struct Rendered: Sendable {
         package let data: Data
         package let mediaType: String
-        package let width, height, baseline: Double
+        package let width, height, baseline, baselineX: Double
         package let fonts: [FontResource]
     }
 
@@ -62,8 +63,20 @@ package final class FreeTypeEngine {
     package func render(_ source: String, mode: MathMode = .inline, backend: Backend, outputs: [Output],
                         pointSize: Double = 20, padding: Double = 2,
                         color: (Double, Double, Double, Double) = (0, 0, 0, 1), maxPixels: Int = 16_777_216) throws -> [Rendered] {
+        try renderWithLayout(source, mode: mode, backend: backend, outputs: outputs, pointSize: pointSize, padding: padding,
+                             color: color, maxPixels: maxPixels).outputs
+    }
+
+    /// The same, returning the layout that was drawn as well.
+    package func renderWithLayout(_ source: String, mode: MathMode = .inline, backend: Backend, outputs: [Output],
+                                  pointSize: Double = 20, padding: Double = 2,
+                                  color: (Double, Double, Double, Double) = (0, 0, 0, 1),
+                                  background: (Double, Double, Double, Double) = (0, 0, 0, 0),
+                                  maxPixels: Int = 16_777_216, documentID: String = "math", revision: UInt64 = 0,
+                                  budgets: EngineBudgets = .init()) throws -> (layout: LayoutResult, outputs: [Rendered]) {
         guard padding.isFinite, (0...1024).contains(padding), !outputs.isEmpty, outputs.count <= 8,
-              [color.0, color.1, color.2, color.3].allSatisfy({ $0.isFinite && (0...1).contains($0) }),
+              [color.0, color.1, color.2, color.3, background.0, background.1, background.2, background.3]
+                .allSatisfy({ $0.isFinite && (0...1).contains($0) }),
               (1...67_108_864).contains(maxPixels) else {
             throw Failure(.request, "Invalid padding, color, output list or pixel limit")
         }
@@ -72,23 +85,26 @@ package final class FreeTypeEngine {
                 throw Failure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
             }
         }
-        return try layout(source, mode: mode, backend: backend, pointSize: pointSize) { layout, outline in
-            try draw(layout.displayList, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels, outline: outline)
+        let document = SourceDocument(key: .init(documentID: documentID, revision: revision), text: source, profile: .katex0191)
+        return try layout(document, mode: mode, backend: backend, pointSize: pointSize, budgets: budgets) { layout, outline in
+            (layout, try draw(layout.displayList, padding: padding, color: color, background: background, outputs: outputs,
+                              maxPixels: maxPixels, outline: outline))
         }
     }
 
     /// Compiles and lays out one source, as HeadlessEngine.renderLatest does.
     package func layout(_ source: String, mode: MathMode = .inline, backend: Backend, pointSize: Double = 20) throws -> LayoutResult {
-        try layout(source, mode: mode, backend: backend, pointSize: pointSize) { layout, _ in layout }
+        let document = SourceDocument(key: .init(documentID: "math", revision: 0), text: source, profile: .katex0191)
+        return try layout(document, mode: mode, backend: backend, pointSize: pointSize, budgets: .init()) { layout, _ in layout }
     }
 
     private typealias Outline = (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]
 
-    private func layout<T>(_ source: String, mode: MathMode, backend: Backend, pointSize: Double,
-                           body: (LayoutResult, Outline) throws -> T) throws -> T {
+    private func layout<T>(_ source: SourceDocument, mode: MathMode, backend: Backend, pointSize: Double,
+                           budgets: EngineBudgets, body: (LayoutResult, Outline) throws -> T) throws -> T {
         guard pointSize.isFinite, (1...512).contains(pointSize) else { throw Failure(.request, "Invalid point size") }
         let size = try DrawingPoints(pointSize)
-        let document = try compile(source, mode: mode)
+        let document = try compile(source, mode: mode, budgets: budgets)
         switch backend {
         case .kaTeXFonts:
             let fonts = try kaTeXFonts()
@@ -119,10 +135,9 @@ package final class FreeTypeEngine {
         }
     }
 
-    private func compile(_ source: String, mode: MathMode) throws -> ValidatedNotationDocument {
-        let document = SourceDocument(key: .init(documentID: "math", revision: 0), text: source, profile: .katex0191)
+    private func compile(_ document: SourceDocument, mode: MathMode, budgets: EngineBudgets) throws -> ValidatedNotationDocument {
         let request = try stage(.source) {
-            try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: .init())
+            try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: budgets)
         }
         let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(request) }
         switch availability {
@@ -213,7 +228,7 @@ package final class FreeTypeEngine {
     // MARK: Output
 
     private func draw(_ list: DisplayList, padding: Double, color: (Double, Double, Double, Double),
-                      outputs: [Output], maxPixels: Int, outline: Outline) throws -> [Rendered] {
+                      background: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int, outline: Outline) throws -> [Rendered] {
         let frame = try stage(.drawing) { try FormulaViewportGeometry(metrics: list.metrics, padding: padding) }
         guard frame.width > 0, frame.height > 0, frame.width <= 65_536, frame.height <= 65_536 else {
             throw Failure(.drawing, "Invalid output frame")
@@ -226,7 +241,8 @@ package final class FreeTypeEngine {
                     try SVGRenderer.render(list, viewport: .init(width: frame.width, height: frame.height,
                                                                  baselineX: frame.baselineX, baselineY: frame.baselineY),
                                            foreground: .init(red: color.0, green: color.1, blue: color.2, alpha: color.3),
-                                           background: .init(red: 0, green: 0, blue: 0, alpha: 0), outline: outline)
+                                           background: .init(red: background.0, green: background.1, blue: background.2, alpha: background.3),
+                                           outline: outline)
                 }
                 mediaType = "image/svg+xml"
             case .pdf:
@@ -236,13 +252,13 @@ package final class FreeTypeEngine {
                 mediaType = "application/pdf"
             case .png(let scale):
                 data = try stage(.drawing) {
-                    try CairoDisplayListRenderer.render(list, frame: frame, color: color, format: .png(pixelsPerPoint: scale),
+                    try CairoDisplayListRenderer.render(list, frame: frame, color: color, background: background, format: .png(pixelsPerPoint: scale),
                                                         maxPixels: maxPixels, outline: outline)
                 }
                 mediaType = "image/png"
             }
             return Rendered(data: data, mediaType: mediaType, width: frame.width, height: frame.height,
-                            baseline: frame.baselineY, fonts: list.resources.fonts)
+                            baseline: frame.baselineY, baselineX: frame.baselineX, fonts: list.resources.fonts)
         }
     }
 

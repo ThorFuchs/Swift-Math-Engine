@@ -1,6 +1,10 @@
 import Foundation
 import SwiftMathModel
+#if canImport(SwiftMathQuartz)
 @_exported import SwiftMathQuartz
+#else
+@_exported import SwiftMathModel
+#endif
 
 /// Explicit finite source routes; none claims complete KaTeX support.
 package enum HeadlessInput: String, Sendable {
@@ -36,6 +40,8 @@ package enum HeadlessOpenTypeMathSelection: String, Sendable {
     case shared
 }
 public enum HeadlessOutput: Sendable {
+    /// Glyph outlines as SVG paths; no font is embedded or referenced.
+    case svg(HeadlessBackend)
     case pdf(HeadlessBackend)
     case png(HeadlessBackend, pixelsPerPoint: Double)
     /// The named broader Presentation MathML target, not strict MathML Core.
@@ -152,6 +158,8 @@ public struct HeadlessResult: Sendable {
     /// Actual native layout and PDF receipt, if those stages completed. These
     /// contain no live font handles and are not reconstructed from PDF bytes.
     package let nativeLayout: LayoutResult?
+    #if canImport(SwiftMathQuartz)
     public let nativePDF: QuartzPDFArtifact?
+    #endif
 }
 
