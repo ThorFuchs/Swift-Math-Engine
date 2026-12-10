@@ -7,16 +7,6 @@ package struct SharedOpenTypeTextProjector: Sendable {
     /// The text scalars the one grammar admits (ParseTextFrame).
     private static let textScalars = TextOpenTypeUnicodeResourcePolicy.textScalars
         .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1])
-    package func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
-        let doc = compilation.notation
-        let selection = compilation.request.selection
-        guard doc.schemaVersion == selection.notationSchemaVersion,
-              doc.draft.producer == .compatibilityCompiler(revision: selection.compilerProducer) else {
-            throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
-        }
-        return try project(doc, profile: selection.openTypeProfile)
-    }
-
     /// The one grammar's notation with text, on the shared text profile.
     package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
         guard doc.draft.registry == (try W24Contract.sourceRegistry) else {

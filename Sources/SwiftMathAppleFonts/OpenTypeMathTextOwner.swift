@@ -49,11 +49,6 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         } catch { try? mathOwner.close(); throw error }
     }
 
-    package func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
-        body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
-        try performShared(token: token, notation: compilation.notation, profile: compilation.request.selection.openTypeProfile, body: body)
-    }
-
     package func performShared<Value: Sendable>(token: RequestToken, notation: ValidatedNotationDocument, profile: LayoutProfile,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard pthread_equal(thread, pthread_self()) != 0,

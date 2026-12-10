@@ -17,21 +17,6 @@ package struct KaTeXLayout: MathLayingOut {
     }
 
 
-    /// Bounded combined source route with the same prepared KaTeX text faces.
-    package func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
-                                  nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
-        guard spaces.resources == metrics.closure, spaces.unicodeSelection,
-              spaces.sharedV9Accents == true,
-              spaces.sharedV11Dotless == true,
-              spaces.sharedV12Accents == true,
-              let mainSpace = spaces.space(for: KaTeXFace.main.fontID) else {
-            return .unsupported([diagnostic(.resourceMismatch, "Shared macro text requires its exact prepared KaTeX closure", sourceProfile: .katex0191)])
-        }
-        let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.kaTeXProfile,
-                                        nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
-        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true)
-    }
-
     /// The one grammar's notation when it contains text: the same prepared
     /// KaTeX text faces as the shared macro layout.
     package func layoutWithText(_ notation: ValidatedNotationDocument, spaces: PreparedStyledTextSpaces,

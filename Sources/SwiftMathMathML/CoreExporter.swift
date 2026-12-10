@@ -92,11 +92,6 @@ package struct CoreExporter: CoreExporting {
         try exportInternal(notation, target: target, authenticatedText: true, macroShared: presentationPolicy == .structuralW26, unified: true)
     }
 
-    /// Explicit live macro route; a decoded inspection cannot select it.
-    package func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
-        return try exportInternal(compilation.notation, target: target, authenticatedText: true, authenticatedMacro: true, macroScripts: false, macroStructures: false, macroExtendedStructures: true, macroDefinitions: true, macroDefinitionsV2: true, macroBuiltins: true, macroShared: true, macroSharedV2: true, macroSharedV3: false, macroSharedV4: false, macroSharedV5: false, macroSharedV6: false, macroSharedV7: false, macroSharedV8: false, macroSharedV9: false, macroSharedV10: false, macroSharedV11: false, macroSharedV12: false, macroSharedV13: false, macroSharedV14: false, macroSharedV15: true)
-    }
-
     private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget,
                                 authenticatedText: Bool, authenticatedMacro: Bool = false, macroScripts: Bool = false, macroStructures: Bool = false, macroExtendedStructures: Bool = false, macroDefinitions: Bool = false, macroDefinitionsV2: Bool = false, macroBuiltins: Bool = false, macroShared: Bool = false, macroSharedV2: Bool = false, macroSharedV3: Bool = false, macroSharedV4: Bool = false, macroSharedV5: Bool = false, macroSharedV6: Bool = false, macroSharedV7: Bool = false, macroSharedV8: Bool = false, macroSharedV9: Bool = false, macroSharedV10: Bool = false, macroSharedV11: Bool = false, macroSharedV12: Bool = false, macroSharedV13: Bool = false, macroSharedV14: Bool = false, macroSharedV15: Bool = false, unified: Bool = false) throws -> CoreExportOutcome {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {

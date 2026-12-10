@@ -97,14 +97,6 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         }
     }
 
-    /// Explicit live macro operation; the selected profile, owner, token and thread remain checked.
-    package func performMacro<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
-        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
-        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
-        try performNotation(token: token, notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
-                            nominalSize: nominalSize, overflow: overflow, body: body)
-    }
-
     package func performNotation<Value: Sendable>(token: RequestToken, notation: ValidatedNotationDocument, profile selected: LayoutProfile,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {

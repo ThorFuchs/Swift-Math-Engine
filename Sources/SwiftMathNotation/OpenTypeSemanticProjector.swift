@@ -17,10 +17,6 @@ package struct OpenTypeProjectionFailure: Error, Equatable, Sendable {
 package struct OpenTypeSemanticProjector: Sendable {
     package init() {}
 
-    package func projectMacro(_ compilation: AuthenticatedMacroCompilation) throws -> OpenTypeSemanticProjection {
-        try projectEveryday(compilation.notation, profile: compilation.request.selection.openTypeProfile)
-    }
-
     /// The W24 envelope and the structural profiles share the everyday
     /// projection; physical accent and decoration roles do not change the
     /// retained logical document.
