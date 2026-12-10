@@ -129,7 +129,7 @@ public struct HeadlessFailure: Error, Sendable {
     public let stage: HeadlessStage
     public let message: String
     public let diagnostics: [Diagnostic]
-    init(_ stage: HeadlessStage, _ message: String, diagnostics: [Diagnostic] = []) {
+    package init(_ stage: HeadlessStage, _ message: String, diagnostics: [Diagnostic] = []) {
         self.stage = stage; self.message = message; self.diagnostics = diagnostics
     }
 }
