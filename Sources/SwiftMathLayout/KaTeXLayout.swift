@@ -32,6 +32,20 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
         return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true)
     }
 
+    /// The one grammar's notation when it contains text: the same prepared
+    /// KaTeX text faces as the shared macro layout.
+    package func layoutWithText(_ notation: ValidatedNotationDocument, spaces: PreparedStyledTextSpaces,
+                                nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
+        guard spaces.resources == metrics.closure, spaces.unicodeSelection,
+              spaces.sharedV9Accents == true, spaces.sharedV11Dotless == true, spaces.sharedV12Accents == true,
+              let mainSpace = spaces.space(for: KaTeXFace.main.fontID) else {
+            return .unsupported([diagnostic(.resourceMismatch, "Text layout requires its exact prepared KaTeX closure", sourceProfile: .katex0191)])
+        }
+        let request = try LayoutRequest(notation: notation, profile: .rhoeTeXMacroSharedV15,
+                                        nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
+        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true, unified: true)
+    }
+
     package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
         guard request.space.resources == metrics.closure,
               request.space.font == KaTeXFace.main.fontID else {
@@ -80,9 +94,9 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     }
 
     private func layoutInternal(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
-                                styledSpaces: PreparedStyledTextSpaces? = nil, unicodeText: Bool = false, accentText: Bool = false, authenticatedMacro: Bool = false) throws -> NativeOutcome {
+                                styledSpaces: PreparedStyledTextSpaces? = nil, unicodeText: Bool = false, accentText: Bool = false, authenticatedMacro: Bool = false, unified: Bool = false) throws -> NativeOutcome {
         if let rejection = try validateLayoutRequest(request, textSpace: textSpace, unicodeText: unicodeText,
-                                                     accentText: accentText, authenticatedMacro: authenticatedMacro) {
+                                                     accentText: accentText, authenticatedMacro: authenticatedMacro, unified: unified) {
             return rejection
         }
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
@@ -105,7 +119,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     // during a real small-stack Lab render. All checks retain their order.
     @inline(never)
     private func validateLayoutRequest(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
-                                       unicodeText: Bool, accentText: Bool, authenticatedMacro: Bool) throws -> NativeOutcome? {
+                                       unicodeText: Bool, accentText: Bool, authenticatedMacro: Bool, unified: Bool = false) throws -> NativeOutcome? {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
@@ -121,14 +135,14 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
             && request.notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
             && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
             && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
-        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), oldMatch || textMatch || macroMatch else {
+        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), unified || oldMatch || textMatch || macroMatch else {
             return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
         }
         guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
         guard request.notation.draft.atomContractRevision == FeatureContract.revision,
-              request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
+              unified || request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
                   ? metrics.context.notationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) else {
             return .unsupported([diagnostic(.resourceMismatch, "Notation requires its explicit preparation context/schema; historical contexts stay frozen")])
         }

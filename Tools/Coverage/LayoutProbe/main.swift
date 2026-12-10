@@ -145,9 +145,9 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
     return (metrics, gate, closure)
 }
 
-// As HeadlessInput.latestOrder (without the text routes, which this probe does not reproduce).
-// LP_MATH_ONLY=1 drops the macro route, to measure what the math route alone lays out.
-let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels"] + (ProcessInfo.processInfo.environment["LP_MATH_ONLY"] == nil ? ["latest"] : [])
+// As HeadlessEngine.renderLatest: the one grammar, then on OpenType the established,
+// structural and brace-label layouts. Text on OpenType is not reproduced.
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels"]
 let macroSelections: [String: MacroSelection] = ["latest": .latest]
 
 struct Engine {
@@ -182,6 +182,11 @@ struct Engine {
                 do { return try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layoutWithSelections(layoutRequest).outcome) }
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
             } else {
+                // As HeadlessEngine.mathKaTeX: text goes through the prepared text faces.
+                if notation.draft.nodes.contains(where: { $0.textIntent != nil }) {
+                    do { return try require(KaTeXLayout(metrics: katex.metrics).layoutWithText(notation, spaces: katex.sharedSpaces(), nominalSize: size)) }
+                    catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
+                }
                 let layoutRequest = try LayoutRequest(notation: notation, profile: .rhoeTeXW24, nominalSize: size, resources: katex.closure)
                 do { return try require(KaTeXLayout(metrics: katex.metrics).layout(layoutRequest)) }
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }

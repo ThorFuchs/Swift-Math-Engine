@@ -1733,13 +1733,13 @@ package struct OpenTypeSharedTextLayout {
         try gate.validate(prepared.mathRequest, token: prepared.token)
         let request = prepared.request
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
-              prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
-              projection.compilation.notation == request.notation, request.profile == metrics.profile,
+              prepared.mathRequest.notation == request.notation, prepared.notation == request.notation,
+              projection.notation == request.notation, request.profile == metrics.profile,
               request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed,
               case .openTypeSharedMathText(let identity) = request.resources.resolution, identity == metrics.identity else {
             throw ContractError.invalid("Shared text source, owner or resource mismatch")
         }
-        let checked = try SharedOpenTypeTextProjector().project(prepared.compilation)
+        let checked = try SharedOpenTypeTextProjector().project(prepared.notation, profile: prepared.profile)
         guard checked.atoms == projection.atoms, checked.delimiters == projection.delimiters else { throw ContractError.invalid("Shared text projection differs from its source") }
         var worker = try OpenTypeWorker(request: request, metrics: metrics, shared: checked, prepared: prepared)
         return try worker.run()

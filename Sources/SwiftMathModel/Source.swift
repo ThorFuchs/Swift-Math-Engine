@@ -136,6 +136,8 @@ package struct SourceArchive: Codable, Hashable, Sendable {
     package func validate(_ origin: NotationOrigin) throws {
         try validate(origin, allowGeneratedRelation: false)
     }
+    /// An expansion's invocation may be the macro call that produced the token
+    /// (macro expansion runs before parsing), so only its span is checked.
     package func validate(_ origin: NotationOrigin, allowGeneratedRelation: Bool) throws {
         let documents = [primary] + definitions
         let spans = origin.spans + origin.expansions.flatMap { [$0.invocation] + ($0.definition.map { [$0] } ?? []) }
@@ -158,11 +160,6 @@ package struct SourceArchive: Codable, Hashable, Sendable {
                           generated.contributors.first == expansion.invocation else {
                         throw ContractError.invalid("Generated relation requires its authenticated contributors")
                     }
-                } else {
-                    guard let document = documents.first(where: { $0.key == expansion.invocation.source }),
-                          try document.slice(expansion.invocation).utf8.elementsEqual(relation.macroName.utf8) else {
-                        throw ContractError.invalid("Finite relation invocation/definition mismatch")
-                    }
                 }
                 for source in relation.definitionSources {
                     try source.validate(.init(source:source.key,start:0,end:source.text.utf8.count))
@@ -170,27 +167,21 @@ package struct SourceArchive: Codable, Hashable, Sendable {
             }
             if let op = expansion.operatorDefinition {
                 try op.validate()
-                guard expansion.definition == nil, expansion.macroName == op.macroName,
-                      let document = documents.first(where: { $0.key == expansion.invocation.source }),
-                      try document.slice(expansion.invocation).utf8.elementsEqual(op.macroName.utf8) else {
+                guard expansion.definition == nil, expansion.macroName == op.macroName else {
                     throw ContractError.invalid("Finite operator invocation/definition mismatch")
                 }
                 try op.replacement.validate(op.definitionSpan)
             }
             if let font = expansion.fontDefinition {
                 try font.validate()
-                guard expansion.definition == nil, expansion.macroName == font.macroName,
-                      let document = documents.first(where: { $0.key == expansion.invocation.source }),
-                      try document.slice(expansion.invocation).utf8.elementsEqual(font.macroName.utf8) else {
+                guard expansion.definition == nil, expansion.macroName == font.macroName else {
                     throw ContractError.invalid("Pinned font companion invocation mismatch")
                 }
                 try font.replacement.validate(font.definitionSpan)
             }
             if let pinned = expansion.pinnedDefinition {
                 try pinned.validate()
-                guard expansion.definition == nil, expansion.macroName == pinned.macroName,
-                      let document = documents.first(where: { $0.key == expansion.invocation.source }),
-                      try document.slice(expansion.invocation).utf8.elementsEqual(pinned.macroName.utf8) else {
+                guard expansion.definition == nil, expansion.macroName == pinned.macroName else {
                     throw ContractError.invalid("Pinned alias invocation/definition mismatch")
                 }
                 try pinned.replacement.validate(pinned.definitionSpan)

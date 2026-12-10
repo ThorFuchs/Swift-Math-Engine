@@ -77,10 +77,12 @@ package struct TextOpenTypeStyledProjection: Sendable {
 /// Only package code can issue it; it never grants authority to decoded data.
 package struct SharedOpenTypeTextProjection: Sendable {
     package static let revision = "RC1.S2.B.opentype.shared-text.v1"
-    package let compilation: AuthenticatedMacroCompilation
+    package let notation: ValidatedNotationDocument
+    package let profile: LayoutProfile
     package let atoms: [TextOpenTypeStyledProjection.Atom]
     package let delimiters: [OpenTypeSemanticDelimiter]
-    package init(compilation: AuthenticatedMacroCompilation, atoms: [TextOpenTypeStyledProjection.Atom], delimiters: [OpenTypeSemanticDelimiter] = []) {
-        self.compilation = compilation; self.atoms = atoms; self.delimiters = delimiters
+    package init(notation: ValidatedNotationDocument, profile: LayoutProfile,
+                 atoms: [TextOpenTypeStyledProjection.Atom], delimiters: [OpenTypeSemanticDelimiter] = []) {
+        self.notation = notation; self.profile = profile; self.atoms = atoms; self.delimiters = delimiters
     }
 }

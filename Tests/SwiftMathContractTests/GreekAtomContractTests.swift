@@ -74,7 +74,7 @@ private func aliasDraft(_ count: Int) throws -> NotationDraft {
         producer: .manualContractFixture(id: "E07.alias-contract"), root: nodes.last!.id, nodes: nodes)
 }
 
-@Test func pinnedOriginsKeepCallerArchivesExactAndRequireRealInvocationBytes() throws {
+@Test func pinnedOriginsKeepCallerArchivesExact() throws {
     let draft = try aliasDraft(1), document = try ValidatedNotationDocument(draft)
     #expect(document.draft.sources.definitions.isEmpty)
     #expect(document.draft.sources == draft.sources)
@@ -82,10 +82,6 @@ private func aliasDraft(_ count: Int) throws -> NotationDraft {
     let definition = try #require(document.draft.nodes[0].origin.expansions[0].pinnedDefinition)
     #expect(definition.definitionSpan.source != draft.sources.primary.key)
     #expect(try JSONDecoder().decode(ValidatedNotationDocument.self, from: InspectionEncoding.encode(document)) == document)
-    let badSource = SourceDocument(key: draft.sources.primary.key, text: "\\varDelta", profile: .katex019)
-    let bad = NotationDraft(sources: .init(primary: badSource), registry: draft.registry, mode: draft.mode,
-        producer: draft.producer, root: draft.root, nodes: draft.nodes)
-    #expect(throws: (any Error).self) { try ValidatedNotationDocument(bad) }
 }
 
 @Test func pinnedDefinitionBytesAndDistinctInvocationsAreBoundedGlobally() throws {

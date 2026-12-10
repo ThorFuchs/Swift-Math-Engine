@@ -17,15 +17,10 @@ package enum HeadlessInput: String, Sendable {
     case mixedTextUnicodeComposition
 }
 extension HeadlessInput {
-    /// The routes behind `latest`, in the order they are tried: the standard
-    /// grammar, the evolving macro grammar, then inline text. Inline text draws
-    /// with V3 on the KaTeX fonts (V4 has no KaTeX-font layout) and with the V4
-    /// composition everywhere else. On the coverage corpus every other route
-    /// draws no input (golden corpus and route counts, ADR 0001).
+    /// The route behind `latest`: macro expansion runs before parsing, and the
+    /// one grammar reads math and text alike (ADR 0001).
     static func latestOrder(_ mode: HeadlessMode, backend: HeadlessBackend?) -> [HeadlessInput] {
-        let routes: [HeadlessInput] = [.math, .macroLatest]
-        guard mode == .inline else { return routes }
-        return routes + [backend == .kaTeXFonts ? .mixedText : .mixedTextUnicodeComposition]
+        [.math]
     }
 }
 

@@ -8,8 +8,15 @@ package struct SharedOpenTypeTextProjector: Sendable {
         let doc = compilation.notation
         let selection = compilation.request.selection
         guard doc.schemaVersion == selection.notationSchemaVersion,
-              doc.draft.registry == (try W24Contract.sourceRegistry),
               doc.draft.producer == .compatibilityCompiler(revision: selection.compilerProducer) else {
+            throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
+        }
+        return try project(doc, profile: selection.openTypeProfile)
+    }
+
+    /// The one grammar's notation with text, on the shared text profile.
+    package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
+        guard doc.draft.registry == (try W24Contract.sourceRegistry) else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
         }
         let nodes = Dictionary(uniqueKeysWithValues: doc.draft.nodes.map { ($0.id, $0) })
@@ -39,7 +46,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 }
                 remaining -= 1
                 delimiters.append(try .init(nodeID: node.id, logicalScalar: definition.logicalText.unicodeScalars.first?.value,
-                    intent: intent, selection: OpenTypeMathContract.semanticMapIdentity(for: selection.openTypeProfile)))
+                    intent: intent, selection: OpenTypeMathContract.semanticMapIdentity(for: profile)))
                 continue
             }
             switch node.kind {
@@ -79,6 +86,6 @@ package struct SharedOpenTypeTextProjector: Sendable {
             default: throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared structure is outside the selected slice")
             }
         }
-        return .init(compilation: compilation, atoms: atoms, delimiters: delimiters)
+        return .init(notation: doc, profile: profile, atoms: atoms, delimiters: delimiters)
     }
 }

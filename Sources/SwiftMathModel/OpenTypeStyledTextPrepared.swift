@@ -60,14 +60,15 @@ package struct PreparedOpenTypeMixedText: Sendable {
 
 /// Request-bound combined preparation for the explicit shared source route.
 package struct PreparedOpenTypeSharedText: Sendable {
-    package let compilation: AuthenticatedMacroCompilation
+    package let notation: ValidatedNotationDocument
+    package let profile: LayoutProfile
     package let mathRequest, request: LayoutRequest
     package let token: RequestToken
     package let owner: UUID
     package let runs: [PreparedOpenTypeMixedText.Run]
-    package init(compilation: AuthenticatedMacroCompilation, mathRequest: LayoutRequest, request: LayoutRequest,
+    package init(notation: ValidatedNotationDocument, profile: LayoutProfile, mathRequest: LayoutRequest, request: LayoutRequest,
                  token: RequestToken, owner: UUID, runs: [PreparedOpenTypeMixedText.Run]) {
-        self.compilation = compilation; self.mathRequest = mathRequest; self.request = request
+        self.notation = notation; self.profile = profile; self.mathRequest = mathRequest; self.request = request
         self.token = token; self.owner = owner; self.runs = runs
     }
 }

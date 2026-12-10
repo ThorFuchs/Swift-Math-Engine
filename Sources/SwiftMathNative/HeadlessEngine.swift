@@ -61,19 +61,17 @@ public struct HeadlessEngine: Sendable {
         return try renderImpl(request)
     }
 
-    /// The single public profile: every source route in a fixed order, the
-    /// standard grammar first. A route that fails while reading the source,
-    /// projecting, laying out or exporting MathML hands over to the next
-    /// route. Request, resource, drawing, output and cancellation failures are
-    /// final, because no other route would change them.
+    /// The single public profile: the one grammar. On OpenType the established
+    /// layout is tried first, then the structural and the brace-label layouts;
+    /// a layout that fails while projecting, laying out or exporting MathML
+    /// hands over to the next. Source, request, resource, drawing, output and
+    /// cancellation failures are final.
     private func renderLatest(_ request: HeadlessRequest) throws -> HeadlessResult {
         let fallible: Set<HeadlessStage> = [.source, .projection, .layout, .mathML]
         var sourceDiagnostics: [Diagnostic] = []
         var later: HeadlessFailure?
         let order = HeadlessInput.latestOrder(request.mode, backend: backend(request.output))
-        // Source diagnostics of a total rejection come from the standard grammar,
-        // the macro grammar and the text route.
-        let reported: Set<HeadlessInput> = [.math, .macroLatest, order.last ?? .math]
+        let reported: Set<HeadlessInput> = [.math]
         for input in order {
             // Ordinary math on OpenType tries the established W24 layout first, then the
             // structural W26 contract (generalized fractions, tables, decorations), then
@@ -256,6 +254,18 @@ public struct HeadlessEngine: Sendable {
     private func mathKaTeX(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
                            _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
         let owner = try stage(.resources) { try kaTeXOwner(registry) }
+        if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            // Text in the one grammar uses the prepared KaTeX text faces.
+            return try withHeadlessResource({
+                try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) })
+                let spaces = try stage(.resources) { try owner.prepareSharedV12TextSpaces() }
+                let layout = try requireLayout(stage(.layout) {
+                    try KaTeXLayout(metrics: owner.metrics).layoutWithText(document, spaces: spaces, nominalSize: DrawingPoints(request.pointSize))
+                })
+                try cancelled()
+                return try nativeResult(layout, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+            }, close: { try closeOwner(owner) })
+        }
         return try withHeadlessResource({
         let engine = MathEngine(preparer: owner, layouter: KaTeXLayout(metrics: owner.metrics))
         let prepared = try stage(.resources) { try engine.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) }
@@ -271,6 +281,10 @@ public struct HeadlessEngine: Sendable {
 
     private func mathOpenType(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
                               _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            // Text in the one grammar uses the shared math and text faces.
+            return try sharedOpenTypeText(document, profile: .openTypeMacroSharedV15, request, registry, producer)
+        }
         let structural = request.openTypeMathSelection != .established
         let selected: LayoutProfile = request.openTypeMathSelection == .braceLabels ? .openTypeRC1BraceLabelsV1
             : structural ? .openTypeW25V5 : .openTypeW24
@@ -314,7 +328,7 @@ public struct HeadlessEngine: Sendable {
     private func macroOpenType(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                                _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
         if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            return try sharedOpenTypeText(compilation, request, registry, producer)
+            return try sharedOpenTypeText(compilation.notation, profile: compilation.request.selection.openTypeProfile, request, registry, producer)
         }
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
         let face = try requireMathFace(request.output)
@@ -339,9 +353,9 @@ public struct HeadlessEngine: Sendable {
         }, close: { try closeOwner(owner) })
     }
 
-    private func sharedOpenTypeText(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+    private func sharedOpenTypeText(_ notation: ValidatedNotationDocument, profile: LayoutProfile, _ request: HeadlessRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
+        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(notation, profile: profile) }
         let mathFace = try requireMathFace(request.output)
         let math = try openTypeMathData(structural: true, face: mathFace)
         var faces: [OpenTypeTextFace: Data] = [:]
@@ -349,11 +363,11 @@ public struct HeadlessEngine: Sendable {
         let owner = try stage(.resources) {
             try OpenTypeMathTextOwner(sharedMathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize),
                 physicalRoleData: OpenTypeMathResources.accentRolesData(mathFace), decorationRoleData: OpenTypeMathResources.decorationRolesData(mathFace),
-                sharedProfile: compilation.request.selection.openTypeProfile, face: mathFace)
+                sharedProfile: profile, face: mathFace)
         }
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
-            return try owner.performShared(token: token, compilation: compilation) { current, _ in
+            return try owner.performShared(token: token, notation: notation, profile: profile) { current, _ in
                 let prepared = try stage(.projection) { try current.prepareShared(projection) }
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }

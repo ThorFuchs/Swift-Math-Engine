@@ -57,12 +57,17 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
 
     package func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
+        try performShared(token: token, notation: compilation.notation, profile: compilation.request.selection.openTypeProfile, body: body)
+    }
+
+    package func performShared<Value: Sendable>(token: RequestToken, notation: ValidatedNotationDocument, profile: LayoutProfile,
+        body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
         guard pthread_equal(thread, pthread_self()) != 0,
-              !closed, active == nil, math.profile == compilation.request.selection.openTypeProfile else {
+              !closed, active == nil, math.profile == profile else {
             throw ContractError.invalid("Shared combined owner requires its current source and physical thread")
         }
-        return try math.performMacro(token: token, compilation: compilation, nominalSize: size) { _, mathRequest in
-            let combined = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
+        return try math.performNotation(token: token, notation: notation, profile: profile, nominalSize: size) { _, mathRequest in
+            let combined = try LayoutRequest(notation: notation, profile: profile,
                                              nominalSize: size, resources: closure)
             active = combined; activeMath = mathRequest; activeToken = token
             defer { active = nil; activeMath = nil; activeToken = nil; expandedFonts = false }
@@ -343,7 +348,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
               (math.profile == .openTypeMacroSharedV15),
-              projection.compilation.request.selection.openTypeProfile == math.profile, projection.compilation.notation == request.notation else {
+              projection.profile == math.profile, projection.notation == request.notation else {
             throw ContractError.invalid("Shared shaping requires its current authenticated source and owner")
         }
         try math.requestGate.validate(mathRequest, token: token)
@@ -401,7 +406,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
             throw ContractError.invalid("Incomplete shared text source preparation")
         }
         expandedFonts = true
-        return .init(compilation: projection.compilation, mathRequest: mathRequest, request: request,
+        return .init(notation: projection.notation, profile: projection.profile, mathRequest: mathRequest, request: request,
                      token: token, owner: math.metrics.ownerIdentity, runs: runs)
     }
 

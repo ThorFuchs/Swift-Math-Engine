@@ -101,8 +101,15 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     package func performMacro<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
         nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
         body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
-        guard profile == compilation.request.selection.openTypeProfile else { throw ContractError.invalid("Macro operation requires its explicit OpenType profile") }
-        let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
+        try performNotation(token: token, notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
+                            nominalSize: nominalSize, overflow: overflow, body: body)
+    }
+
+    package func performNotation<Value: Sendable>(token: RequestToken, notation: ValidatedNotationDocument, profile selected: LayoutProfile,
+        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
+        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
+        guard profile == selected else { throw ContractError.invalid("Operation requires its explicit OpenType profile") }
+        let request = try LayoutRequest(notation: notation, profile: selected,
                                         nominalSize: nominalSize, resources: closure, overflow: overflow)
         return try perform(token: token, request: request) { current in try body(current, request) }
     }
