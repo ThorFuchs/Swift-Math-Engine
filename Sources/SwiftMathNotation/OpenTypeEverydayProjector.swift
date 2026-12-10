@@ -10,9 +10,8 @@ extension OpenTypeSemanticProjector {
                 message: "Shared OpenType text requires an explicit combined math/text owner")
         }
         let producer = try everydayProducer(for: profile)
-        let macroSharedV15 = profile == .openTypeMacroSharedV15
-        guard (document.schemaVersion == W24Contract.notationSchemaVersion && document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer))
-                  || (macroSharedV15 && document.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion && document.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)),
+        guard document.schemaVersion == W24Contract.notationSchemaVersion,
+              document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer),
               document.draft.atomContractRevision == FeatureContract.revision,
               document.draft.registry == (try W24Contract.sourceRegistry),
               document.draft.sources.primary.profile == W24Contract.sourceProfile else {

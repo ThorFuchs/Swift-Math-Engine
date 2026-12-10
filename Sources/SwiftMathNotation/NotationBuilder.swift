@@ -7,15 +7,8 @@ package struct NotationBuilder {
     package private(set) var nodes: [NotationNode] = []
     private var pending = Set<NodeID>()
     private var allocatedNodeWork = 0
-    private let allowGeneratedRelation: Bool
 
-    package init(request: CompileRequest) { self.request = request; self.allowGeneratedRelation = false }
-
-    /// Allows construction only; the live compiler must authenticate generated
-    /// tokens and the public finalizer still cannot grant macro authority.
-    package init(request: CompileRequest, allowGeneratedRelation: Bool) {
-        self.request = request; self.allowGeneratedRelation = allowGeneratedRelation
-    }
+    package init(request: CompileRequest) { self.request = request }
 
     @discardableResult
     package mutating func append(_ kind: NotationKind, origin: NotationOrigin,
@@ -32,7 +25,7 @@ package struct NotationBuilder {
         guard allocatedNodeWork < request.budgets.nodes, nodes.count < Int(UInt32.max) else {
             throw ContractError.limitExceeded("nodes")
         }
-        try request.sources.validate(origin, allowGeneratedRelation: allowGeneratedRelation)
+        try request.sources.validate(origin)
         let id = NodeID(rawValue: UInt32(nodes.count))
         nodes.append(.init(id: id, kind: kind, origin: origin, compatibilityFace: compatibilityFace, coreText: coreText,
                            fontScope: fontScope, mathStyle: mathStyle, atomClassOverride: atomClassOverride, fontRecipe: fontRecipe,
@@ -68,7 +61,7 @@ package struct NotationBuilder {
 
     package mutating func replace(_ node: NotationNode) throws {
         guard Int(node.id.rawValue) < nodes.count else { throw ContractError.invalid("Unknown builder node") }
-        try request.sources.validate(node.origin, allowGeneratedRelation: allowGeneratedRelation)
+        try request.sources.validate(node.origin)
         nodes[Int(node.id.rawValue)] = node
         pending.remove(node.id)
     }

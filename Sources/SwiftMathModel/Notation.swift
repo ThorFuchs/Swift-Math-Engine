@@ -126,7 +126,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // Existing decodable documents have no authority for text data.
             // A future explicit authenticated selection must validate it via a
             // separate path before any backend can consume it.
-            try W24Contract.validateRelation(node,in:draft,authenticatedMacro:false)
+            try W24Contract.validateRelation(node,in:draft)
             guard node.origin.spans.count <= budgets.tokens,
                   node.origin.expansions.count <= budgets.expansionSteps else {
                 throw ContractError.limitExceeded("origin records")

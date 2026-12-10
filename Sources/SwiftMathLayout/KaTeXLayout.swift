@@ -28,20 +28,19 @@ package struct KaTeXLayout: MathLayingOut {
         }
         let request = try LayoutRequest(notation: notation, profile: .rhoeTeXMacroSharedV15,
                                         nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
-        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, accentText: true, authenticatedMacro: true, unified: true)
+        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces)
     }
 
     private func layoutInternal(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
-                                styledSpaces: PreparedStyledTextSpaces? = nil, unicodeText: Bool = false, accentText: Bool = false, authenticatedMacro: Bool = false, unified: Bool = false) throws -> NativeOutcome {
-        if let rejection = try validateLayoutRequest(request, textSpace: textSpace, unicodeText: unicodeText,
-                                                     accentText: accentText, authenticatedMacro: authenticatedMacro, unified: unified) {
+                                styledSpaces: PreparedStyledTextSpaces? = nil) throws -> NativeOutcome {
+        if let rejection = try validateLayoutRequest(request, textSpace: textSpace, sharedText: styledSpaces != nil) {
             return rejection
         }
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
         do {
-            return .laidOut(try Worker(request: request, metrics: metrics, textSpace: textSpace, styledSpaces: styledSpaces, unicodeText: unicodeText, accentText: accentText, authenticatedMacro: authenticatedMacro).run())
+            return .laidOut(try Worker(request: request, metrics: metrics, textSpace: textSpace, styledSpaces: styledSpaces).run())
         } catch let failure as EmptyFractionGeometry.Failure {
             return .failed([diagnostic(failure.code, failure.message, spans: failure.spans)])
         } catch let failure as Unsupported {
@@ -57,20 +56,20 @@ package struct KaTeXLayout: MathLayingOut {
     // during a real small-stack Lab render. All checks retain their order.
     @inline(never)
     private func validateLayoutRequest(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
-                                       unicodeText: Bool, accentText: Bool, authenticatedMacro: Bool, unified: Bool = false) throws -> NativeOutcome? {
+                                       sharedText: Bool) throws -> NativeOutcome? {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
         let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
             && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
-        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), unified || oldMatch else {
+        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), sharedText || oldMatch else {
             return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
         }
-        guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
+        guard (request.profile == metrics.context.layoutProfile || (sharedText && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
         guard request.notation.draft.atomContractRevision == FeatureContract.revision,
-              unified || request.notation.schemaVersion == metrics.context.notationSchemaVersion else {
+              sharedText || request.notation.schemaVersion == metrics.context.notationSchemaVersion else {
             return .unsupported([diagnostic(.resourceMismatch, "Notation requires its explicit preparation context/schema; historical contexts stay frozen")])
         }
         if request.notation.draft.registry != metrics.selection?.registry {
@@ -197,9 +196,9 @@ struct Worker {
     let metrics: PreparedKaTeXMetrics
     var textSpace: PreparedTextSpace? = nil
     var styledSpaces: PreparedStyledTextSpaces? = nil
-    var unicodeText: Bool = false
-    var accentText: Bool = false
-    var authenticatedMacro: Bool = false
+    /// The one grammar's text-bearing layout: prepared text faces, Unicode
+    /// and accented text.
+    var sharedText: Bool { styledSpaces != nil }
     var nominal: Double { request.nominalSize.value }
 
     func run() throws -> LayoutResult {
@@ -355,7 +354,7 @@ struct Worker {
                 rootAxisMultiplier),
             inkBounds: publicInk)
         let list = try DisplayList(profile: request.profile, resources: request.resources, metrics: formula,
-            producer: .layoutEngine(revision: authenticatedMacro ? (request.profile == .rhoeTeXMacroSharedV15 ? "RC1.S2.C.katex.macro.shared.v15" : "RC1.S2.C.katex.macro.symbols.v1") : accentText ? "E26.C.katex-accent-text.v1" : unicodeText ? "E26.C.katex-unicode-text.v1" : styledSpaces != nil ? "E26.C.katex-styled-text.v2" : textSpace == nil ? KaTeXLayout(metrics: metrics).producerRevision : "E26.C.katex-text.v1"), operations: operations,
+            producer: .layoutEngine(revision: sharedText ? "RC1.S2.C.katex.macro.shared.v15" : KaTeXLayout(metrics: metrics).producerRevision), operations: operations,
             budgets: request.notation.budgets, knownNodes: Set(draft.nodes.map(\.id)))
         return try LayoutResult(request: request, displayList: list)
     }
@@ -400,7 +399,7 @@ struct Worker {
         var box: Box
         switch node.kind {
             case .group(let body):
-                if accentText, case .accent(let command, _, _) = node.textIntent {
+                if sharedText, case .accent(let command, _, _) = node.textIntent {
                     var descendants = [body], leaves: [NodeID] = []
                     while let next = descendants.popLast() {
                         guard let descendant = nodes[next] else { throw ContractError.invalid("Missing accent base") }
@@ -746,7 +745,7 @@ struct Worker {
                             result.add(base, x: 0, y: 0); result.add(accent, x: x, y: y)
                             box = result; break
                         }
-                        guard (33...126).contains(scalar.value) || (unicodeText && scalar.value == 0x00a3)
+                        guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
                                 || ((request.profile == .rhoeTeXMacroSharedV15) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }

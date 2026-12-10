@@ -133,18 +133,15 @@ package struct SourceArchive: Codable, Hashable, Sendable {
             remaining -= source.text.utf8.count
         }
     }
-    package func validate(_ origin: NotationOrigin) throws {
-        try validate(origin, allowGeneratedRelation: false)
-    }
     /// An expansion's invocation may be the macro call that produced the token
     /// (macro expansion runs before parsing), so only its span is checked.
-    package func validate(_ origin: NotationOrigin, allowGeneratedRelation: Bool) throws {
+    package func validate(_ origin: NotationOrigin) throws {
         let documents = [primary] + definitions
         let spans = origin.spans + origin.expansions.flatMap { [$0.invocation] + ($0.definition.map { [$0] } ?? []) }
         guard !origin.spans.isEmpty else { throw ContractError.invalid("Notation origin needs a source span") }
         for expansion in origin.expansions {
-            guard expansion.generatedRelation == nil || expansion.relationDefinition != nil else {
-                throw ContractError.invalid("Generated relation provenance requires a relation definition")
+            guard expansion.generatedRelation == nil else {
+                throw ContractError.invalid("Generated relation provenance is not produced by the one grammar")
             }
             guard [expansion.pinnedDefinition != nil, expansion.fontDefinition != nil, expansion.operatorDefinition != nil, expansion.relationDefinition != nil].filter({ $0 }).count <= 1 else {
                 throw ContractError.invalid("Expansion has conflicting finite authorities")
@@ -153,13 +150,6 @@ package struct SourceArchive: Codable, Hashable, Sendable {
                 try relation.validate()
                 guard expansion.definition == nil, expansion.macroName.utf8.elementsEqual(relation.macroName.utf8) else {
                     throw ContractError.invalid("Finite relation invocation/definition mismatch")
-                }
-                if let generated = expansion.generatedRelation {
-                    guard allowGeneratedRelation, generated.eventIndex >= 0,
-                          !generated.contributors.isEmpty, generated.contributors == origin.spans,
-                          generated.contributors.first == expansion.invocation else {
-                        throw ContractError.invalid("Generated relation requires its authenticated contributors")
-                    }
                 }
                 for source in relation.definitionSources {
                     try source.validate(.init(source:source.key,start:0,end:source.text.utf8.count))

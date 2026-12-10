@@ -39,11 +39,9 @@ package final class OpenTypeRequestGate {
         let validSource: Bool
         if (profile == .openTypeMacroSharedV15) {
             let registry = try W24Contract.sourceRegistry
-            // One grammar (ADR 0001): the standard compiler's tuple and the
-            // macro compiler's tuple both name the expanded source.
-            let schema = request.notation.schemaVersion, producer = request.notation.draft.producer
-            validSource = ((schema == W24Contract.notationSchemaVersion && producer == .compatibilityCompiler(revision: W24Contract.compilerProducer))
-                    || (schema == MacroCompilationContract.latestNotationSchemaVersion && producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)))
+            // One grammar (ADR 0001): the compiler's tuple names the expanded source.
+            validSource = request.notation.schemaVersion == W24Contract.notationSchemaVersion
+                && request.notation.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
                 && request.notation.draft.atomContractRevision == FeatureContract.revision
                 && request.notation.draft.registry == registry
                 && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile

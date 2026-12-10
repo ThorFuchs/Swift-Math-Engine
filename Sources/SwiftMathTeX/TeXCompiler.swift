@@ -145,7 +145,7 @@ final class CompatibilityParser {
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })
-        self.builder = .init(request: request, allowGeneratedRelation: MacroCompilationContract.isLatest(compilerRevision))
+        self.builder = .init(request: request)
     }
 
     func run() throws -> ValidatedNotationDocument {
