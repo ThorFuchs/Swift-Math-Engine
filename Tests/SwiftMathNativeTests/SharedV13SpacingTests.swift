@@ -78,7 +78,8 @@ final class SharedV13SpacingTests: XCTestCase {
         let engine = HeadlessEngine()
         let cases = [#"\langle a+b\rangle+(x_i)+[y^2]+|z|"#, "⟨a⟩"]
         for source in cases {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV12, mode: .display, output: .pdf(.kaTeXFonts))), source)
+            // Since WP6 the ordinary delimiters draw with KaTeX fonts in every selection, sharedV12 included.
+            XCTAssertNoThrow(try engine.executeShared(.init(source: source, input: .sharedV12, mode: .display, output: .pdf(.kaTeXFonts))), source)
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 let live = try engine.executeShared(.init(source: source, input: .sharedV13, mode: .display, output: .pdf(backend)))
                 XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: live.result.data as CFData)))).numberOfPages, 1, source)
