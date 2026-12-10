@@ -11,7 +11,7 @@ final class TeXGroupFrame: TeXParseFrame {
         let p = m.parser
         try p.checkDepth(depth)
         if let input = p.activeMacroCursor {
-            if let next = try input.peek(), p.macroExpandedStructuralEnabled,
+            if let next = try input.peek(),
                let fixed = p.registry.fixedDelimiterCommand(for: next.spelling) {
                 guard !primitive, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Fixed delimiter requires a non-primitive argument", input: input, code: .invalidSyntax)
@@ -19,14 +19,14 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXMacroFixedDelimiterFrame(command: command, fixed: fixed, depth: depth))
                 return
             }
-            if let next = try input.peek(), next.spelling == "\\begin", p.macroMatrixPilotEnabled {
+            if let next = try input.peek(), next.spelling == "\\begin" {
                 guard !primitive, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Matrix requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
                 try m.push(TeXMacroMatrixFrame(command: command, depth: depth))
                 return
             }
-            if let next = try input.peek(), p.macroFencePilotEnabled, ["\\left", "\\middle"].contains(next.spelling) {
+            if let next = try input.peek(), ["\\left", "\\middle"].contains(next.spelling) {
                 guard !primitive, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Fence requires a non-primitive argument", input: input, code: .invalidSyntax)
                 }
@@ -98,7 +98,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 p.remainingDefinitionBytes -= bytes; p.relationDefinitionKeys.formUnion(fresh)
                 m.finishNode(node); return
             }
-            if let next = try input.peek(), p.macroOperatorPilotEnabled,
+            if let next = try input.peek(),
                let definition = p.registry.operatorDefinition(for: next.spelling), definition.expansion == nil,
                definition.kind == .symbol || definition.kind == .builtInName {
                 guard !primitive || definition.allowedInPrimitiveArgument else {
@@ -116,7 +116,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 m.finishNode(node)
                 return
             }
-            if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
+            if let next = try input.peek(),
                next.spelling == "\\text" || ((MacroCompilationContract.isLatest(p.compilerRevision)) && TextStyleCommand(rawValue: next.spelling) != nil) {
                 guard !primitive, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Text pilot requires a non-primitive authored command", input: input)
@@ -124,7 +124,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXMacroAuthoredTextFrame(command: command, depth: depth))
                 return
             }
-            if let next = try input.peek(), next.spelling == "\\cdots", p.macroCenteredDotsPilotEnabled {
+            if let next = try input.peek(), next.spelling == "\\cdots" {
                 guard let invocation = try input.consume() else { throw ContractError.invalid("Missing actual dots invocation") }
                 let future = try input.peekRaw()
                 m.finishNode(try p.appendMacroPilotCenteredDots(invocation: invocation, future: future, input: input))
@@ -132,7 +132,7 @@ final class TeXGroupFrame: TeXParseFrame {
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
                kind.command == next.spelling, kind.recipe == .brace {
-                guard p.macroBracePilotEnabled, !primitive, p.featureSelection?.admits(kind) == true else {
+                guard !primitive, p.featureSelection?.admits(kind) == true else {
                     throw try p.macroPilotFailure("Brace decoration is outside the selected macro parser pilot", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro brace command") }
@@ -140,7 +140,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
-               kind.command == next.spelling, kind.recipe == .fixedAccent, p.macroAccentPilotEnabled {
+               kind.command == next.spelling, kind.recipe == .fixedAccent {
                 guard !primitive, p.featureSelection?.admits(kind) == true else {
                     throw try p.macroPilotFailure("Accent is outside the selected macro parser pilot", input: input)
                 }
@@ -149,7 +149,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if let next = try input.peek(), let kind = DecorationKind(rawValue: String(next.spelling.dropFirst())),
-               kind.command == next.spelling, [.stretchAccent, .rule].contains(kind.recipe), p.macroExpandedStructuralEnabled {
+               kind.command == next.spelling, [.stretchAccent, .rule].contains(kind.recipe) {
                 guard !primitive, p.featureSelection?.admits(kind) == true, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Wide decoration is outside the selected macro route", input: input)
                 }
@@ -157,7 +157,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if let next = try input.peek(), ["\\frac", "\\sqrt"].contains(where: { next.spelling.utf8.elementsEqual($0.utf8) }) {
-                guard p.macroStructuresEnabled, !primitive else {
+                guard !primitive else {
                     throw try p.macroPilotFailure("Macro fraction/root is outside this source selection", input: input)
                 }
                 guard let command = try input.consume() else { throw ContractError.invalid("Missing macro structure command") }
@@ -367,43 +367,30 @@ final class TeXMacroStructureFrame: TeXParseFrame {
     init(command: TextMacroParserCursor.Token, depth: Int) { self.command = command; self.depth = depth }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        guard let input = p.activeMacroCursor, p.macroStructuresEnabled else { throw ContractError.invalid("Missing selected macro structure input") }
+        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing selected macro structure input") }
         if waiting {
             let child = try m.takeNode()
             try input.chargeRetainedSpans(1)
             children.append(child); waiting = false
         }
-        if p.macroExtendedStructuresEnabled {
-            if !indexChecked {
-                while let space = try input.peekRaw(), space.spelling == " " { try input.consumeRawSpace() }
-                indexChecked = true
-                if command.spelling == "\\sqrt", let next = try input.peekRaw(), next.spelling == "[" {
-                    hasIndex = true; waiting = true
-                    try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1))
-                    return
-                }
-            }
-            let required = command.spelling == "\\frac" || hasIndex ? 2 : 1
-            if children.count == required {
-                m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input)); return
-            }
+        if !indexChecked {
             while let space = try input.peekRaw(), space.spelling == " " { try input.consumeRawSpace() }
-            guard try input.peekRaw() != nil else { throw try p.macroPilotFailure("Missing structure argument", input: input, code: .invalidSyntax) }
-            waiting = true
-            if command.spelling == "\\sqrt" && !hasIndex {
-                try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
-            } else { try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)) }
-            return
+            indexChecked = true
+            if command.spelling == "\\sqrt", let next = try input.peekRaw(), next.spelling == "[" {
+                hasIndex = true; waiting = true
+                try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1))
+                return
+            }
         }
-        let required = command.spelling == "\\frac" ? 2 : 1
+        let required = command.spelling == "\\frac" || hasIndex ? 2 : 1
         if children.count == required {
-            m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input))
-            return
+            m.finishNode(try p.appendMacroPilotStructure(command: command, children: children, input: input)); return
         }
-        while let space = try input.peek(), space.spelling == " " { _ = try input.consume() }
-        guard let next = try input.peek() else { throw try p.macroPilotFailure("Missing structure argument", input: input, code: .invalidSyntax) }
-        guard next.spelling == "{" else { throw try p.macroPilotFailure("Only braced, unindexed macro structure arguments are selected", input: input) }
+        while let space = try input.peekRaw(), space.spelling == " " { try input.consumeRawSpace() }
+        guard try input.peekRaw() != nil else { throw try p.macroPilotFailure("Missing structure argument", input: input, code: .invalidSyntax) }
         waiting = true
-        try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+        if command.spelling == "\\sqrt" && !hasIndex {
+            try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
+        } else { try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)) }
     }
 }

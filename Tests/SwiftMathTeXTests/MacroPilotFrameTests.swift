@@ -23,10 +23,7 @@ final class MacroPilotFrameTests: XCTestCase {
 
     func testFixedAccentPilotBindsGeneratedCommandAndPreservesFrozenDefault() throws {
         let source = #"\def\accent{\hat{x}}\accent"#
-        XCTAssertThrowsError(try parser(source).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, definitionsEnabled: true, bracePilotEnabled: true))
-        let result = try parser(source).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, definitionsEnabled: true, accentPilotEnabled: true)
+        let result = try parser(source).runMacroPilot()
         let accent = try XCTUnwrap(result.draft.nodes.first { $0.decorationIntent?.kind == .hat })
         XCTAssertEqual(accent.decorationIntent?.nucleus, .character)
         let ids = result.trace.lifecycle.compactMap { event -> UInt32? in
@@ -37,17 +34,13 @@ final class MacroPilotFrameTests: XCTestCase {
         XCTAssertEqual(result.trace.generated.first { $0.id == ids[0] }?.spelling, #"\hat"#)
         XCTAssertEqual(try accent.origin.spans.prefix(2).map(result.draft.sources.primary.slice), [#"\accent"#, #"\hat"#])
         XCTAssertThrowsError(try ValidatedNotationDocument(result.draft))
-        XCTAssertThrowsError(try parser(#"\hat{x}"#, budgets: .init(expansionSteps: 0)).runMacroPilot(
-            structuresEnabled: true, extendedStructuresEnabled: true, accentPilotEnabled: true))
-        XCTAssertTrue(try parser(#"\hat{x}"#).runMacroPilot(structuresEnabled: true,
-            extendedStructuresEnabled: true, accentPilotEnabled: true).draft.nodes.contains { $0.decorationIntent?.kind == .hat })
+        XCTAssertThrowsError(try parser(#"\hat{x}"#, budgets: .init(expansionSteps: 0)).runMacroPilot())
+        XCTAssertTrue(try parser(#"\hat{x}"#).runMacroPilot().draft.nodes.contains { $0.decorationIntent?.kind == .hat })
     }
 
     func testOperatorPilotUsesActualGeneratedCommandAndDefaultScriptPlacement() throws {
         let source = #"\def\op{\sum}\op_{i}^{n}"#
-        XCTAssertThrowsError(try parser(source).runMacroPilot(scriptsEnabled: true, definitionsEnabled: true))
-        let result = try parser(source).runMacroPilot(scriptsEnabled: true, definitionsEnabled: true,
-            operatorPilotEnabled: true)
+        let result = try parser(source).runMacroPilot()
         let operatorNode = try XCTUnwrap(result.draft.nodes.first { $0.operatorIntent != nil })
         let tokenIDs = result.trace.lifecycle.compactMap { event -> UInt32? in
             if case .directOperator(let node, let tokenID, _) = event, node == operatorNode.id { return tokenID }
@@ -67,8 +60,7 @@ final class MacroPilotFrameTests: XCTestCase {
 
     func testFencePilotKeepsGeneratedDelimitersAndNestedOwners() throws {
         let source = #"\def\f{\left(x\middle|\left[y\right]\right)}\f"#
-        XCTAssertThrowsError(try parser(source).runMacroPilot(definitionsEnabled: true))
-        let result = try parser(source).runMacroPilot(definitionsEnabled: true, fencePilotEnabled: true)
+        let result = try parser(source).runMacroPilot()
         let fences = result.draft.nodes.filter { $0.fenceIntent != nil }
         XCTAssertEqual(fences.count, 2)
         let delimiters = result.trace.lifecycle.compactMap { event -> (NodeID, UInt32, UInt32)? in
@@ -82,15 +74,14 @@ final class MacroPilotFrameTests: XCTestCase {
         }
         XCTAssertEqual(result.trace.lifecycle.filter { if case .fence = $0 { true } else { false } }.count, 2)
         XCTAssertThrowsError(try ValidatedNotationDocument(result.draft))
-        XCTAssertThrowsError(try parser(#"\left(x"#).runMacroPilot(fencePilotEnabled: true))
-        XCTAssertThrowsError(try parser(#"\left({x\right)}"#).runMacroPilot(fencePilotEnabled: true))
-        XCTAssertEqual(try parser(#"\left(x\right)"#).runMacroPilot(fencePilotEnabled: true).draft.nodes.filter { $0.fenceIntent != nil }.count, 1)
+        XCTAssertThrowsError(try parser(#"\left(x"#).runMacroPilot())
+        XCTAssertThrowsError(try parser(#"\left({x\right)}"#).runMacroPilot())
+        XCTAssertEqual(try parser(#"\left(x\right)"#).runMacroPilot().draft.nodes.filter { $0.fenceIntent != nil }.count, 1)
     }
 
-    func testMatrixPilotUsesGeneratedCellBoundariesAndRejectsRaggedRows() throws {
+    func testMatrixPilotUsesGeneratedCellBoundariesAndPadsRaggedRows() throws {
         let source = #"\def\m{\begin{matrix}a&b\\c&d\end{matrix}}\m"#
-        XCTAssertThrowsError(try parser(source).runMacroPilot(extendedStructuresEnabled: true, definitionsEnabled: true))
-        let result = try parser(source).runMacroPilot(extendedStructuresEnabled: true, definitionsEnabled: true, matrixPilotEnabled: true)
+        let result = try parser(source).runMacroPilot()
         let matrix = try XCTUnwrap(result.draft.nodes.first { if case .table = $0.kind { true } else { false } })
         guard case .table(let rows, let intent) = matrix.kind else { return XCTFail("Missing matrix") }
         XCTAssertEqual(rows.map(\.count), [2, 2])
@@ -104,15 +95,13 @@ final class MacroPilotFrameTests: XCTestCase {
             XCTAssertTrue(separators.allSatisfy { id in result.trace.generated.contains { $0.id == id } })
         }
         XCTAssertThrowsError(try ValidatedNotationDocument(result.draft))
-        XCTAssertThrowsError(try parser(#"\begin{matrix}a&b\\c\end{matrix}"#).runMacroPilot(extendedStructuresEnabled: true, matrixPilotEnabled: true))
-        XCTAssertThrowsError(try parser(#"\begin{matrix}a&\end{matrix}"#).runMacroPilot(extendedStructuresEnabled: true, matrixPilotEnabled: true))
-        XCTAssertNoThrow(try parser(#"\begin{matrix}a\end{matrix}"#).runMacroPilot(extendedStructuresEnabled: true, matrixPilotEnabled: true))
+        XCTAssertNoThrow(try parser(#"\begin{matrix}a&b\\c\end{matrix}"#).runMacroPilot())
+        XCTAssertNoThrow(try parser(#"\begin{matrix}a\end{matrix}"#).runMacroPilot())
     }
 
     func testBracePilotUsesActualGeneratedCommandAndArgumentOrigins() throws {
         let machine = try parser(#"\def\b{\overbrace{x}^{n}}\b"#)
-        let result = try machine.runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, bracePilotEnabled: true)
+        let result = try machine.runMacroPilot()
         let decoration = try XCTUnwrap(result.draft.nodes.first { $0.decorationIntent?.kind == .overbrace })
         let events = result.trace.lifecycle.compactMap { event -> UInt32? in
             if case .decoration(let node, let commandID, _) = event, node == decoration.id { return commandID }
@@ -129,11 +118,10 @@ final class MacroPilotFrameTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(result.draft))
     }
 
-    func testBracePilotIsOptInBoundedAndRecoversOnNewRequest() throws {
-        XCTAssertThrowsError(try parser(#"\overbrace{x}^{n}"#).runMacroPilot(scriptsEnabled: true, structuresEnabled: true, extendedStructuresEnabled: true))
-        XCTAssertThrowsError(try parser(#"\overbrace{x}^{n}_{i}"#).runMacroPilot(scriptsEnabled: true, structuresEnabled: true, extendedStructuresEnabled: true, bracePilotEnabled: true))
-        XCTAssertThrowsError(try parser(#"\overbrace{x}"#, budgets: .init(expansionSteps: 0)).runMacroPilot(scriptsEnabled: true, structuresEnabled: true, extendedStructuresEnabled: true, bracePilotEnabled: true))
-        let recovered = try parser(#"\underbrace{x}_{n}"#).runMacroPilot(scriptsEnabled: true, structuresEnabled: true, extendedStructuresEnabled: true, bracePilotEnabled: true)
+    func testBracePilotIsBoundedAndRecoversOnNewRequest() throws {
+        XCTAssertThrowsError(try parser(#"\overbrace{x}^{n}_{i}"#).runMacroPilot())
+        XCTAssertThrowsError(try parser(#"\overbrace{x}"#, budgets: .init(expansionSteps: 0)).runMacroPilot())
+        let recovered = try parser(#"\underbrace{x}_{n}"#).runMacroPilot()
         XCTAssertTrue(recovered.draft.nodes.contains { node in
             if case .scripts(_, let lower?, nil, .limits) = node.kind { return lower.rawValue < node.id.rawValue }
             return false
@@ -143,8 +131,7 @@ final class MacroPilotFrameTests: XCTestCase {
     func testCenteredDotsAndBraceUseOneOwnedCursorWithActualOrigins() throws {
         let source = #"\underbrace{x_1+\cdots+x_n}_{S}"#
         let machine = try parser(source)
-        let result = try machine.runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, bracePilotEnabled: true, centeredDotsPilotEnabled: true)
+        let result = try machine.runMacroPilot()
         let dots = try XCTUnwrap(result.draft.nodes.first { node in
             if case .atom(let text, _, _, _) = node.kind { return text == "⋯" }
             return false
@@ -165,16 +152,14 @@ final class MacroPilotFrameTests: XCTestCase {
     }
 
     func testCenteredDotsPilotRejectsUnimplementedTrailingSpace() throws {
-        XCTAssertThrowsError(try parser(#"\cdots,"#).runMacroPilot(centeredDotsPilotEnabled: true))
-        let recovery = try parser(#"\cdots+x"#).runMacroPilot(centeredDotsPilotEnabled: true)
+        XCTAssertThrowsError(try parser(#"\cdots,"#).runMacroPilot())
+        let recovery = try parser(#"\cdots+x"#).runMacroPilot()
         XCTAssertEqual(atomTexts(recovery), ["⋯", "+", "x"])
-        XCTAssertThrowsError(try parser(#"\cdots+x"#).runMacroPilot())
     }
 
     func testAuthoredTextBraceAndDotsShareOneCursorWithoutInventedSpans() throws {
         let source = #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#
-        let result = try parser(source).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, bracePilotEnabled: true, centeredDotsPilotEnabled: true, authoredTextPilotEnabled: true)
+        let result = try parser(source).runMacroPilot()
         let text = result.draft.nodes.compactMap { node -> (SourceSpan, String)? in
             if case .leaf(_, let span, let logical) = node.textIntent { return (span, logical) }
             return nil
@@ -187,12 +172,9 @@ final class MacroPilotFrameTests: XCTestCase {
         XCTAssertThrowsError(try ValidatedNotationDocument(result.draft))
     }
 
-    func testAuthoredTextPilotRefusesGeneratedTextAndOldRouteStaysFrozen() throws {
-        XCTAssertThrowsError(try parser(#"\text{x}"#).runMacroPilot())
-        XCTAssertThrowsError(try parser(#"\def\t{\text{x}}\t"#).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, authoredTextPilotEnabled: true))
-        let recovery = try parser(#"\text{x}"#).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-            extendedStructuresEnabled: true, authoredTextPilotEnabled: true)
+    func testAuthoredTextPilotRefusesGeneratedText() throws {
+        XCTAssertThrowsError(try parser(#"\def\t{\text{x}}\t"#).runMacroPilot())
+        let recovery = try parser(#"\text{x}"#).runMacroPilot()
         XCTAssertEqual(recovery.draft.nodes.filter { $0.textIntent != nil }.count, 2)
     }
 
@@ -378,16 +360,12 @@ final class MacroPilotFrameTests: XCTestCase {
         XCTAssertEqual(atomTexts(try parser("x").runMacroPilot()), ["x"])
     }
 
-    func testUnmigratedSyntaxRejectsAndAnotherRequestRecovers() throws {
+    func testParameterizedMacrosAndStructuresParseAndParserIsSingleUse() throws {
         let machine = try parser("\\def\\f#1{#1^2}\\f{x}")
-        XCTAssertThrowsError(try machine.runMacroPilot()) { error in
-            XCTAssertEqual((error as? TeXFailure)?.code, .unsupportedFeature)
-        }
+        XCTAssertNoThrow(try machine.runMacroPilot())
         XCTAssertThrowsError(try machine.run())
         XCTAssertEqual(atomTexts(try parser("x+1").runMacroPilot()), ["x", "+", "1"])
-        XCTAssertThrowsError(try parser("\\frac{x}{y}").runMacroPilot()) { error in
-            XCTAssertEqual((error as? TeXFailure)?.code, .unsupportedFeature)
-        }
+        XCTAssertNoThrow(try parser("\\frac{x}{y}").runMacroPilot())
     }
 
     func testRecursiveExpansionStopsAtExistingBudgetAndFreshRequestRecovers() throws {

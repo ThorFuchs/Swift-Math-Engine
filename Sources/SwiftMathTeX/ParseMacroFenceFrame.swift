@@ -10,7 +10,7 @@ final class TeXMacroFixedDelimiterFrame: TeXParseFrame {
     }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        guard let input = p.activeMacroCursor, p.macroExpandedStructuralEnabled else {
+        guard let input = p.activeMacroCursor else {
             throw ContractError.invalid("Missing selected fixed-delimiter cursor")
         }
         try p.checkDepth(depth + 1)
@@ -73,7 +73,7 @@ final class TeXMacroFenceFrame: TeXParseFrame {
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        guard let input = p.activeMacroCursor, p.macroFencePilotEnabled else {
+        guard let input = p.activeMacroCursor else {
             throw ContractError.invalid("Missing selected macro fence cursor")
         }
         if owner == nil {

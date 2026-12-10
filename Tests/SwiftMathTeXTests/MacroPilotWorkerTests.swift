@@ -91,9 +91,7 @@ final class MacroPilotWorkerTests: XCTestCase {
                     draft = try parser("x", budgets: .init()).runMacroPilot().draft
                     semantic = "expansionBudgetRejectedThenRecovered"
                 } else if name == "brace" || name == "brace-dots" || name == "brace-dots-text" {
-                    draft = try parser(text, budgets: .init()).runMacroPilot(scriptsEnabled: true, structuresEnabled: true,
-                        extendedStructuresEnabled: true, bracePilotEnabled: true, centeredDotsPilotEnabled: name != "brace",
-                        authoredTextPilotEnabled: name == "brace-dots-text").draft
+                    draft = try parser(text, budgets: .init()).runMacroPilot().draft
                     guard draft.nodes.contains(where: { node in
                         if case .scripts(_, let lower, let upper, .limits) = node.kind {
                             return (lower ?? upper).map { $0.rawValue < node.id.rawValue } ?? false

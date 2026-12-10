@@ -16,10 +16,7 @@ extension TeXCompiler: MacroCompiling {
             let parser = try CompatibilityParser(request: compile, registry: registry,
                 lexer: .init(bytes: Array(source.text.utf8), tokenBudget: compile.budgets.tokens),
                 compilerRevision: request.selection.compilerProducer, fontRecipes: fontRecipes)
-            let result = try parser.runMacroPilot(scriptsEnabled: true, structuresEnabled: true, extendedStructuresEnabled: true,
-                definitionsEnabled: true, expandedDefinitionsEnabled: true, builtinControlsEnabled: true, bracePilotEnabled: true,
-                accentPilotEnabled: true, operatorPilotEnabled: true, fencePilotEnabled: true, matrixPilotEnabled: true,
-                limitControlsEnabled: true, expandedStructuralEnabled: true, centeredDotsPilotEnabled: true, authoredTextPilotEnabled: true)
+            let result = try parser.runMacroPilot()
             let input = try parser.macroResultCursor()
             let trace = try parser.inspectMacroResult(result, input: input)
             let old = result.draft

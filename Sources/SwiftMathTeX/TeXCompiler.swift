@@ -206,23 +206,8 @@ final class CompatibilityParser {
     let tokenTape: TeXParserTokenTape
     private var ownedMacroCursor: TextMacroParserCursor?
     private var macroPilotStarted = false
-    private(set) var macroScriptsEnabled = false
-    private(set) var macroStructuresEnabled = false
-    private(set) var macroExtendedStructuresEnabled = false
-    private(set) var macroDefinitionsEnabled = false
-    private(set) var macroExpandedDefinitionsEnabled = false
-    private(set) var macroBuiltinControlsEnabled = false
-    private(set) var macroBracePilotEnabled = false
-    private(set) var macroAccentPilotEnabled = false
-    private(set) var macroOperatorPilotEnabled = false
-    private(set) var macroFencePilotEnabled = false
     var macroFenceStack: [(owner: NodeID, argumentDepth: Int)] = []
-    private(set) var macroMatrixPilotEnabled = false
-    private(set) var macroLimitControlsEnabled = false
-    private(set) var macroExpandedStructuralEnabled = false
     var macroMatrixStack: [Int] = []
-    private(set) var macroCenteredDotsPilotEnabled = false
-    private(set) var macroAuthoredTextPilotEnabled = false
     private var macroSymbolBindings: [MacroPilotSymbolBinding] = []
     private var macroDotsBindings: [MacroPilotDotsBinding] = []
     private var macroTextLeafBindings: [MacroPilotTextLeafBinding] = []
@@ -320,37 +305,10 @@ final class CompatibilityParser {
 
     /// Single-parser, finite symbol pilot. Its draft and trace are inspection
     /// only: no public compiler selection or output backend accepts them.
-    func runMacroPilot(scriptsEnabled: Bool = false, structuresEnabled: Bool = false, extendedStructuresEnabled: Bool = false, definitionsEnabled: Bool = false, expandedDefinitionsEnabled: Bool = false, builtinControlsEnabled: Bool = false, bracePilotEnabled: Bool = false, accentPilotEnabled: Bool = false, operatorPilotEnabled: Bool = false, fencePilotEnabled: Bool = false, matrixPilotEnabled: Bool = false, limitControlsEnabled: Bool = false, expandedStructuralEnabled: Bool = false, centeredDotsPilotEnabled: Bool = false, authoredTextPilotEnabled: Bool = false) throws -> MacroPilotInspection {
+    func runMacroPilot() throws -> MacroPilotInspection {
         guard !macroPilotStarted, builder.nodes.isEmpty else { throw ContractError.invalid("Macro pilot is single-use") }
-        guard !bracePilotEnabled || (scriptsEnabled && structuresEnabled && extendedStructuresEnabled) else {
-            throw ContractError.invalid("Brace pilot requires the selected script and extended-argument frames")
-        }
-        guard !authoredTextPilotEnabled || extendedStructuresEnabled else {
-            throw ContractError.invalid("Authored text pilot requires the selected argument-boundary frames")
-        }
-        guard !accentPilotEnabled || extendedStructuresEnabled else {
-            throw ContractError.invalid("Accent pilot requires the selected argument-boundary frames")
-        }
-        guard !matrixPilotEnabled || extendedStructuresEnabled else {
-            throw ContractError.invalid("Matrix pilot requires scoped argument boundaries")
-        }
-        let input = try makeMacroCursor(builtinControls: builtinControlsEnabled)
+        let input = try makeMacroCursor(builtinControls: true)
         macroPilotStarted = true
-        macroScriptsEnabled = scriptsEnabled
-        macroStructuresEnabled = structuresEnabled
-        macroExtendedStructuresEnabled = extendedStructuresEnabled
-        macroDefinitionsEnabled = definitionsEnabled
-        macroExpandedDefinitionsEnabled = expandedDefinitionsEnabled
-        macroBuiltinControlsEnabled = builtinControlsEnabled
-        macroBracePilotEnabled = bracePilotEnabled
-        macroAccentPilotEnabled = accentPilotEnabled
-        macroOperatorPilotEnabled = operatorPilotEnabled
-        macroFencePilotEnabled = fencePilotEnabled
-        macroMatrixPilotEnabled = matrixPilotEnabled
-        macroLimitControlsEnabled = limitControlsEnabled
-        macroExpandedStructuralEnabled = expandedStructuralEnabled
-        macroCenteredDotsPilotEnabled = centeredDotsPilotEnabled
-        macroAuthoredTextPilotEnabled = authoredTextPilotEnabled
         let root = try TeXParseMachine(self).run()
         try validateMacroPilotBindings(input: input)
         let trace = try input.completedTrace()
@@ -407,18 +365,17 @@ final class CompatibilityParser {
                 if let opening {
                     let token = try input.inspectConsumedToken(id: opening)
                     if token.spelling.utf8.elementsEqual("{".utf8) { closer = "}" }
-                    else if macroExtendedStructuresEnabled && token.spelling.utf8.elementsEqual("[".utf8) { closer = "]" }
+                    else if token.spelling.utf8.elementsEqual("[".utf8) { closer = "]" }
                     else { throw ContractError.invalid("Invalid scope opening token") }
                     if (MacroCompilationContract.isLatest(compilerRevision)) {
                         try input.chargeRetainedSpans(1)
                         scopeOpeners[id] = opening
                     }
                 } else {
-                    guard macroExtendedStructuresEnabled else { throw ContractError.invalid("Undelimited macro scope is not selected") }
                     closer = ""
                 }
-                try input.chargeRetainedSpans(macroExtendedStructuresEnabled ? 2 : 1)
-                if macroExtendedStructuresEnabled { scopeClosers[id] = closer }
+                try input.chargeRetainedSpans(2)
+                scopeClosers[id] = closer
                 scopes.append(id); nextScope += 1
             case .leaveScope(let id, let closing):
                 guard scopes.last == id else { throw ContractError.invalid("Invalid macro scope exit") }
@@ -426,11 +383,7 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Grouped delimiter scope closed by a different token")
                 }
                 scopeOpeners.removeValue(forKey: id)
-                let closer: String
-                if macroExtendedStructuresEnabled {
-                    guard let expected = scopeClosers.removeValue(forKey: id) else { throw ContractError.invalid("Missing scope closer") }
-                    closer = expected
-                } else { closer = "}" }
+                guard let closer = scopeClosers.removeValue(forKey: id) else { throw ContractError.invalid("Missing scope closer") }
                 if closer.isEmpty { guard closing == nil else { throw ContractError.invalid("Unexpected scope closing token") } }
                 else {
                     guard let closing else { throw ContractError.invalid("Missing scope closing token") }
@@ -444,8 +397,8 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Invalid ordered macro definition")
                 }
                 let primitive = try input.inspectConsumedToken(id: primitiveID)
-                let expected = global ? ["\\gdef"] + (macroDefinitionsEnabled ? ["\\xdef"] : [])
-                    : ["\\def"] + (macroDefinitionsEnabled ? ["\\edef", "\\newcommand", "\\renewcommand", "\\providecommand"] : [])
+                let expected = global ? ["\\gdef", "\\xdef"]
+                    : ["\\def", "\\edef", "\\newcommand", "\\renewcommand", "\\providecommand"]
                 guard expected.contains(where: { primitive.spelling.utf8.elementsEqual($0.utf8) }) else { throw ContractError.invalid("Invalid definition primitive") }
                 _ = try input.inspectConsumedToken(id: trace.definitions[definitionCount].scanned.nameID)
                 definitionCount += 1
@@ -458,7 +411,7 @@ final class CompatibilityParser {
                 _ = try input.inspectConsumedToken(id: invocationID)
                 expansionCount += 1
             case .noExpand(let primitiveID, let targetID, let scope):
-                guard macroExpandedDefinitionsEnabled, scope == scopes.last,
+                guard scope == scopes.last,
                       try input.inspectConsumedToken(id: primitiveID).spelling == "\\noexpand" else {
                     throw ContractError.invalid("Invalid noexpand event")
                 }
@@ -466,7 +419,7 @@ final class CompatibilityParser {
             case .builtinChoice(let invocationID, let first, let second, let selected, let scope):
                 let invocation = try input.inspectConsumedToken(id: invocationID)
                 let expected = invocation.spelling == "\\@firstoftwo" ? 1 : 2
-                guard macroBuiltinControlsEnabled, scope == scopes.last,
+                guard scope == scopes.last,
                       ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo"].contains(invocation.spelling), selected == expected else {
                     throw ContractError.invalid("Invalid selected builtin event")
                 }
@@ -477,7 +430,7 @@ final class CompatibilityParser {
                     }
                 }
             case .expandAfter(let invocationID, let deferredID, let targetID, let scope):
-                guard macroBuiltinControlsEnabled, scope == scopes.last,
+                guard scope == scopes.last,
                       try input.inspectConsumedToken(id: invocationID).spelling == "\\expandafter" else {
                     throw ContractError.invalid("Invalid expandafter event")
                 }
@@ -491,7 +444,7 @@ final class CompatibilityParser {
                 }
                 symbolCount += 1
             case .directOperator(let node, let tokenID, let scope):
-                guard macroOperatorPilotEnabled, scope == scopes.last, operatorNodes.insert(node).inserted,
+                guard scope == scopes.last, operatorNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       let intent = builder.nodes[Int(node.rawValue)].operatorIntent,
                       let definition = registry.operatorDefinition(for: try input.inspectConsumedToken(id: tokenID).spelling),
@@ -538,7 +491,7 @@ final class CompatibilityParser {
             case .limitControl(let node, let tokenID, let scope):
                 let token = try input.inspectConsumedToken(id: tokenID)
                 let index = limitCounts[node, default: 0]
-                guard macroLimitControlsEnabled, scope == scopes.last, operatorNodes.contains(node),
+                guard scope == scopes.last, operatorNodes.contains(node),
                       Int(node.rawValue) < builder.nodes.count, let controls = builder.nodes[Int(node.rawValue)].operatorIntent?.controls,
                       index < controls.count, token.spelling == "\\" + controls[index].kind.rawValue,
                       macroPilotSpans(token.location).contains(controls[index].span) else {
@@ -548,7 +501,7 @@ final class CompatibilityParser {
             case .delimiter(let node, let commandID, let delimiterID, let scope):
                 let command = try input.inspectConsumedToken(id: commandID)
                 let delimiter = try input.inspectConsumedToken(id: delimiterID)
-                guard macroFencePilotEnabled, scope == scopes.last, delimiterNodes.insert(node).inserted,
+                guard scope == scopes.last, delimiterNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       let intent = builder.nodes[Int(node.rawValue)].delimiterIntent,
                       let definition = registry.delimiterDefinition(for: delimiter.spelling),
@@ -565,7 +518,7 @@ final class CompatibilityParser {
                 let delimiter = try input.inspectConsumedToken(id: delimiterID)
                 let closing = try input.inspectConsumedToken(id: closingID)
                 guard (MacroCompilationContract.isLatest(compilerRevision)),
-                      macroFencePilotEnabled, scope == scopes.last, let currentScope = scope,
+                      scope == scopes.last, let currentScope = scope,
                       scopeOpeners[currentScope] == openingID, groupedScopeClosers[currentScope] == nil,
                       delimiterNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
@@ -582,7 +535,7 @@ final class CompatibilityParser {
                 try input.chargeRetainedSpans(1)
                 groupedScopeClosers[currentScope] = closingID
             case .fence(let node, let left, let right, let scope):
-                guard macroFencePilotEnabled, scope == scopes.last, fenceNodes.insert(node).inserted,
+                guard scope == scopes.last, fenceNodes.insert(node).inserted,
                       delimiterNodes.contains(left), delimiterNodes.contains(right), Int(node.rawValue) < builder.nodes.count,
                       let intent = builder.nodes[Int(node.rawValue)].fenceIntent,
                       intent.left == left, intent.right == right else {
@@ -592,12 +545,12 @@ final class CompatibilityParser {
                 let beginName = try beginNameIDs.map { try input.inspectConsumedToken(id: $0).spelling }.joined()
                 let endName = try endNameIDs.map { try input.inspectConsumedToken(id: $0).spelling }.joined()
                 let separators = try separatorIDs.map { try input.inspectConsumedToken(id: $0).spelling }
-                guard macroMatrixPilotEnabled, scope == scopes.last, matrixNodes.insert(node).inserted,
+                guard scope == scopes.last, matrixNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       try input.inspectConsumedToken(id: beginID).spelling == "\\begin",
                       try input.inspectConsumedToken(id: endID).spelling == "\\end",
                       let environment = registry.tableEnvironment(named: beginName), endName == beginName,
-                      beginName == "matrix" || (macroExpandedStructuralEnabled && TeXMacroMatrixFrame.supported.contains(environment)),
+                      beginName == "matrix" || TeXMacroMatrixFrame.supported.contains(environment),
                       separators.allSatisfy({ $0 == "&" || $0 == "\\\\" }),
                       case .table(let rows, let intent) = builder.nodes[Int(node.rawValue)].kind,
                       intent.environment == environment,
@@ -605,7 +558,7 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Macro matrix differs from its consumed structure or scope")
                 }
             case .matrixFence(let node, let table, let scope):
-                guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(table),
+                guard scope == scopes.last, matrixNodes.contains(table),
                       matrixFenceNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count,
                       let fence = builder.nodes[Int(node.rawValue)].fenceIntent, fence.body == table,
                       case .table(_, let intent) = builder.nodes[Int(table.rawValue)].kind,
@@ -625,7 +578,7 @@ final class CompatibilityParser {
                 let alignments: [TableColumnAlignment] = spellings.compactMap { spelling in
                     switch spelling { case "l": .left; case "c": .center; case "r": .right; default: nil }
                 }
-                guard macroExpandedStructuralEnabled, scope == scopes.last, matrixNodes.contains(node),
+                guard scope == scopes.last, matrixNodes.contains(node),
                       arrayPreambleNodes.insert(node).inserted, Int(node.rawValue) < builder.nodes.count,
                       case .table(_, let intent) = builder.nodes[Int(node.rawValue)].kind, intent.environment.isArray,
                       spellings.allSatisfy({ ["l", "c", "r", " "].contains($0) }),
@@ -634,7 +587,7 @@ final class CompatibilityParser {
                     throw ContractError.invalid("Array alignment differs from its actual preamble")
                 }
             case .scripts(let node, let lower, let upper, let scope):
-                guard macroScriptsEnabled, scope == scopes.last, scriptNodes.insert(node).inserted,
+                guard scope == scopes.last, scriptNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       case .scripts(_, let lowerNode, let upperNode, _) = builder.nodes[Int(node.rawValue)].kind,
                       (lowerNode != nil) == (lower != nil), (upperNode != nil) == (upper != nil) else {
@@ -643,7 +596,7 @@ final class CompatibilityParser {
                 if let lower { guard try input.inspectConsumedToken(id: lower).spelling == "_" else { throw ContractError.invalid("Invalid lower script token") } }
                 if let upper { guard try input.inspectConsumedToken(id: upper).spelling == "^" else { throw ContractError.invalid("Invalid upper script token") } }
             case .structure(let node, let commandID, let scope):
-                guard macroStructuresEnabled, scope == scopes.last, structureNodes.insert(node).inserted,
+                guard scope == scopes.last, structureNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count else { throw ContractError.invalid("Invalid macro structure node or scope") }
                 let command = try input.inspectConsumedToken(id: commandID).spelling
                 switch (command, builder.nodes[Int(node.rawValue)].kind) {
@@ -651,17 +604,16 @@ final class CompatibilityParser {
                 default: throw ContractError.invalid("Macro structure does not match its consumed command")
                 }
             case .decoration(let node, let commandID, let scope):
-                guard (macroBracePilotEnabled || macroAccentPilotEnabled), scope == scopes.last, decorationNodes.insert(node).inserted,
+                guard scope == scopes.last, decorationNodes.insert(node).inserted,
                       Int(node.rawValue) < builder.nodes.count,
                       let intent = builder.nodes[Int(node.rawValue)].decorationIntent,
-                      ((macroBracePilotEnabled && intent.kind.recipe == .brace) ||
-                       (macroAccentPilotEnabled && intent.kind.recipe == .fixedAccent) ||
-                       (macroExpandedStructuralEnabled && featureSelection?.admits(intent.kind) == true && [.stretchAccent, .rule].contains(intent.kind.recipe))),
+                      (intent.kind.recipe == .brace || intent.kind.recipe == .fixedAccent ||
+                       (featureSelection?.admits(intent.kind) == true && [.stretchAccent, .rule].contains(intent.kind.recipe))),
                       try input.inspectConsumedToken(id: commandID).spelling == intent.kind.command else {
                     throw ContractError.invalid("Macro decoration differs from its actual command or scope")
                 }
             case .centeredDots(let node, let invocationID, let futureID, let scope):
-                guard macroCenteredDotsPilotEnabled, scope == scopes.last, dotsNodes.insert(node).inserted, dotsCount < macroDotsBindings.count,
+                guard scope == scopes.last, dotsNodes.insert(node).inserted, dotsCount < macroDotsBindings.count,
                       macroDotsBindings[dotsCount].node == node, macroDotsBindings[dotsCount].invocationID == invocationID,
                       macroDotsBindings[dotsCount].futureID == futureID,
                       try input.inspectConsumedToken(id: invocationID).spelling == "\\cdots" else {
@@ -673,7 +625,7 @@ final class CompatibilityParser {
                 }
                 dotsCount += 1
             case .textLeaf(let node, let tokenID, let scope):
-                guard macroAuthoredTextPilotEnabled, scope == scopes.last, textLeafCount < macroTextLeafBindings.count,
+                guard scope == scopes.last, textLeafCount < macroTextLeafBindings.count,
                       macroTextLeafBindings[textLeafCount].node == node, macroTextLeafBindings[textLeafCount].tokenID == tokenID,
                       Int(node.rawValue) < builder.nodes.count else {
                     throw ContractError.invalid("Macro text leaf differs from its actual token or scope")
@@ -693,7 +645,7 @@ final class CompatibilityParser {
                 }
                 textLeafCount += 1
             case .textScope(let node, let commandID, let openingID, let closingID, let scope):
-                guard macroAuthoredTextPilotEnabled, scope == scopes.last, textScopeCount < macroTextScopeBindings.count,
+                guard scope == scopes.last, textScopeCount < macroTextScopeBindings.count,
                       macroTextScopeBindings[textScopeCount].node == node, macroTextScopeBindings[textScopeCount].commandID == commandID,
                       macroTextScopeBindings[textScopeCount].openingID == openingID, macroTextScopeBindings[textScopeCount].closingID == closingID,
                       Int(node.rawValue) < builder.nodes.count,
@@ -826,7 +778,7 @@ final class CompatibilityParser {
             if case .atom = node.kind, !boundNodes.contains(node.id) {
                 // Fence atoms have their own command-and-delimiter lifecycle
                 // binding, verified separately against both actual tokens.
-                if macroFencePilotEnabled && node.delimiterIntent != nil { continue }
+                if node.delimiterIntent != nil { continue }
                 if (MacroCompilationContract.isLatest(compilerRevision)) && node.negatedRelationIntent != nil { continue }
                 throw ContractError.invalid("Macro symbol has no consumed-token binding")
             }
@@ -850,7 +802,7 @@ final class CompatibilityParser {
     }
 
     func appendMacroPilotCenteredDots(invocation: TextMacroParserCursor.Token, future: TextMacroParserCursor.Token?, input: TextMacroParserCursor) throws -> NodeID {
-        guard macroCenteredDotsPilotEnabled, invocation.spelling == "\\cdots",
+        guard invocation.spelling == "\\cdots",
               KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil, future: future?.spelling) == [.centered],
               let symbol = symbols[Array("\\@cdots".utf8)], symbol.builtinAlias == nil else {
             throw ContractError.invalid("Centered dots are outside this finite pilot or require generated spacing")
@@ -865,7 +817,6 @@ final class CompatibilityParser {
     }
 
     func appendMacroPilotTextLeaf(token: TextMacroParserCursor.Token, input: TextMacroParserCursor) throws -> NodeID {
-        guard macroAuthoredTextPilotEnabled else { throw ContractError.invalid("Text is not selected") }
         let text: String, kind: TextNodeIntent.LeafKind
         if token.spelling == " " { text = "\u{00a0}"; kind = .space }
         else {
@@ -897,7 +848,7 @@ final class CompatibilityParser {
     func appendMacroPilotTextScope(command: TextMacroParserCursor.Token, origin: TextMacroParserCursor.ArgumentOrigin,
                                    children: [NodeID], input: TextMacroParserCursor, outerStyle: TextStyleIntent = .init()) throws -> NodeID {
         if (MacroCompilationContract.isLatest(compilerRevision)) {
-            guard macroAuthoredTextPilotEnabled, let style = TextStyleCommand(rawValue: command.spelling),
+            guard let style = TextStyleCommand(rawValue: command.spelling),
                   origin.braceTokenIDs.count == 2, origin.outerBraces.count == 2 else {
                 throw ContractError.invalid("Macro text requires actual command and braces")
             }
@@ -911,7 +862,7 @@ final class CompatibilityParser {
             macroTextScopeBindings.append(.init(node: node, commandID: command.id, openingID: origin.braceTokenIDs[0], closingID: origin.braceTokenIDs[1]))
             return node
         }
-        guard macroAuthoredTextPilotEnabled, command.spelling == "\\text", case .authored(let commandSpan) = command.location,
+        guard command.spelling == "\\text", case .authored(let commandSpan) = command.location,
               origin.braceTokenIDs.count == 2, origin.outerBraces.count == 2,
               case .authored(let opening) = origin.outerBraces[0], case .authored(let closing) = origin.outerBraces[1],
               commandSpan.source == opening.source, opening.source == closing.source, opening.start >= commandSpan.end, closing.end >= opening.start else {
@@ -970,8 +921,8 @@ final class CompatibilityParser {
         }
         try input.chargeRetainedSpans(spans.count)
         var placement: AttachmentPlacement = .side
-        if macroOperatorPilotEnabled, builder.nodes[Int(base.rawValue)].operatorIntent != nil { placement = .operatorDefault }
-        if macroBracePilotEnabled, let kind = builder.nodes[Int(base.rawValue)].decorationIntent?.kind, kind.recipe == .brace {
+        if builder.nodes[Int(base.rawValue)].operatorIntent != nil { placement = .operatorDefault }
+        if let kind = builder.nodes[Int(base.rawValue)].decorationIntent?.kind, kind.recipe == .brace {
             guard lower == nil || upper == nil else { throw ContractError.invalid("Mixed brace scripts await distinct macro attachment provenance") }
             if (kind.placement == .above && upper != nil) || (kind.placement == .below && lower != nil) { placement = .limits }
         }
@@ -995,7 +946,7 @@ final class CompatibilityParser {
         switch (command.spelling, children.count) {
         case ("\\frac", 2): kind = .fraction(numerator: children[0], denominator: children[1], style: .inherited, bar: true)
         case ("\\sqrt", 1): kind = .radical(radicand: children[0], index: nil)
-        case ("\\sqrt", 2) where macroExtendedStructuresEnabled: kind = .radical(radicand: children[1], index: children[0])
+        case ("\\sqrt", 2): kind = .radical(radicand: children[1], index: children[0])
         default: throw ContractError.invalid("Invalid selected macro structure")
         }
         let node = try builder.append(kind, origin: .init(spans: spans, recipeID: "macro-structure:" + command.spelling))

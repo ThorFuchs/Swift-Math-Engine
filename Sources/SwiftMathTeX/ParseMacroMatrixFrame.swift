@@ -34,7 +34,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        guard let input = p.activeMacroCursor, p.macroMatrixPilotEnabled else {
+        guard let input = p.activeMacroCursor else {
             throw ContractError.invalid("Missing selected macro matrix cursor")
         }
         if !initialized {
@@ -45,7 +45,7 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             try input.chargeRetainedSpans(spans.count)
             let name = try environmentName(p, input: input)
             guard let environment = p.registry.tableEnvironment(named: name.text),
-                  environment == .matrix || (p.macroExpandedStructuralEnabled && Self.supported.contains(environment)) else {
+                  environment == .matrix || Self.supported.contains(environment) else {
                 throw ContractError.invalid("Matrix environment is outside the selected source")
             }
             self.environment = environment
@@ -68,7 +68,6 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
             let cell = try m.takeNode()
             let empty: Bool
             if case .row(let children) = p.builder.nodes[Int(cell.rawValue)].kind { empty = children.isEmpty } else { empty = false }
-            if empty && !p.macroExpandedStructuralEnabled { throw ContractError.invalid("Empty matrix cells are outside the pilot") }
             guard row.count < TableContract.maximumColumns, row.count < p.request.budgets.nodes else {
                 throw ContractError.limitExceeded("matrix columns")
             }
@@ -94,19 +93,16 @@ final class TeXMacroMatrixFrame: TeXParseFrame {
                 if boundary.spelling == "\\\\" { separators.append(boundary.id) }
                 else {
                     let endName = try environmentName(p, input: input)
-                    guard let environment, endName.text == environment.rawValue, let width = rows.map(\.count).max(), width > 0,
-                          (p.macroExpandedStructuralEnabled || rows.allSatisfy({ $0.count == width })) else {
+                    guard let environment, endName.text == environment.rawValue, let width = rows.map(\.count).max(), width > 0 else {
                         throw ContractError.invalid("Matrix name or rectangular cell count differs")
                     }
                     guard rows.count <= min(TableContract.maximumCells, p.request.budgets.nodes) / width else {
                         throw ContractError.limitExceeded("matrix cells")
                     }
-                    if p.macroExpandedStructuralEnabled {
-                        for index in rows.indices {
-                            while rows[index].count < width {
-                                try input.chargeRetainedSpans(1)
-                                rows[index].append(try p.builder.append(.row([]), origin: .init(spans: [rowAnchors[index]], recipeID: TableContract.paddingRecipeID)))
-                            }
+                    for index in rows.indices {
+                        while rows[index].count < width {
+                            try input.chargeRetainedSpans(1)
+                            rows[index].append(try p.builder.append(.row([]), origin: .init(spans: [rowAnchors[index]], recipeID: TableContract.paddingRecipeID)))
                         }
                     }
                     try retain(endName.spans, p: p, input: input)
