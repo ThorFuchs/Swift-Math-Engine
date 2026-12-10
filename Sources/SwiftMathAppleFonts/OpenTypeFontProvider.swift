@@ -34,36 +34,10 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         }
         let native = try OpenTypeNativeFace(bytes:data,resource:identity.font,mathSHA256:identity.mathSHA256,limits:limits)
         do {
-            let accentRoles: OpenTypeAccentRoleInventory?
-            if let physicalRoleData {
-                let sfnt = try OpenTypeSFNT(bytes:Array(data))
-                accentRoles = try .init(data:native.data,gsubTable:sfnt.table("GSUB"),rolesData:physicalRoleData)
-            } else { accentRoles = nil }
-            let decorationRoles = try decorationRoleData.map { try OpenTypeDecorationRoleInventory(data:native.data,rolesData:$0) }
-            var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
-            var physical: [GlyphID: OpenTypeGlyphMeasurement] = [:]
-            let physicalGlyphs: [GlyphID]
-            let scalars: [OpenTypeW23FontInventory.Scalar]
-            if isStructural {
-                let inventory = try OpenTypeW25FontInventory(data:native.data,profile:.openTypeW25V5)
-                physicalGlyphs = Set(inventory.physicalGlyphs+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? []))
-                    .sorted { $0.rawValue < $1.rawValue }
-                scalars = inventory.scalars
-            } else {
-                let inventory = try OpenTypeW24FontInventory(data:native.data)
-                physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
-            }
-            let batch = try native.measureBatch(physicalGlyphs)
-            physical = Dictionary(uniqueKeysWithValues:batch.measurements.map { ($0.glyph,$0) })
-            for record in scalars {
-                if let id = record.glyph {
-                    guard let measurement = physical[id] else { throw ContractError.invalid("Missing batch observation") }
-                    glyphs[record.logicalScalar] = measurement
-                }
-            }
-            let resources = try FontClosure(resolution:.openTypeMath(identity),fonts:[identity.font],stage:.observed)
-            metrics = try .init(identity:identity,closure:resources,data:native.data,ownerIdentity:native.ownerIdentity,
-                                glyphs:glyphs,profile:profile,physicalGlyphs:physical,accentRoles:accentRoles,decorationRoles:decorationRoles)
+            metrics = try OpenTypeObservedPreparation.metrics(data: native.data, bytes: data, identity: identity,
+                profile: profile, ownerIdentity: native.ownerIdentity, physicalRoleData: physicalRoleData,
+                decorationRoleData: decorationRoleData) { glyphs in try native.measureBatch(glyphs).measurements }
+            let resources = metrics.closure
             requestGate = try .init(closure:resources,ownerIdentity:native.ownerIdentity,maximumRequests:maximumRequests,profile:profile,assertContext:{ try native.checkThread() })
             face = native
         } catch {

@@ -79,6 +79,19 @@ package final class OpenTypeStyledTextShaper {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true, sharedV12: true)
     }
 
+    /// The portable preparer's request: a shared text run, or one letter with
+    /// a combining mark, which shapes as an accent.
+    package func shapeShared(_ text: String) throws -> SharedTextShapedRun {
+        let units = Array(text.utf16)
+        let accent = units.count == 2 && (0x0300...0x036f).contains(units[1])
+        let run = try shapeInternal(text, accent: accent, allowNBSP: true, expandedUnicode: !accent, sharedV12: !accent)
+        return SharedTextShapedRun(face: run.face, glyphs: run.glyphs.map {
+            SharedTextShapedGlyph(id: $0.id, utf16Index: $0.utf16Index, x: $0.x, y: $0.y, advance: $0.advance,
+                                  inkX: $0.inkX, inkY: $0.inkY, inkWidth: $0.inkWidth, inkHeight: $0.inkHeight)
+        }, width: run.width, ascent: Double(CTFontGetAscent(font)), descent: Double(CTFontGetDescent(font)),
+           xHeight: Double(CTFontGetXHeight(font)))
+    }
+
     private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV12: Bool = false) throws -> Run {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else {
             throw ContractError.invalid("Closed or cross-thread STIX shaper")

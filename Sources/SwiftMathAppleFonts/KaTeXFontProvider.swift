@@ -69,32 +69,15 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         let inventoryHash = KaTeXFaceCache.inventoryHash
         var native: [FontID: CGFont] = [:]
         var resources: [FontResource] = []
-        var prepared: [KaTeXFace: [UInt32: PreparedKaTeXGlyph]] = [:]
         for face in faces {
             let verified = try cache.face(face)
-            let scalars = KaTeXMetrics.preparationScalars(face: face, context: context, selection: selection, operatorSelection: operatorSelection)
-            let observed = try cache.observations(face, scalars: scalars.filter { $0 <= 0xffff })
-            var glyphs: [UInt32: PreparedKaTeXGlyph] = [:]
-            for scalar in scalars {
-                let expectedAdvance = KaTeXMetrics.physicalAdvance(scalar, face: face)
-                guard scalar <= 0xffff, let expectedAdvance, let observation = observed[scalar] else {
-                    throw ContractError.invalid("Unprepared scalar")
-                }
-                guard observation.glyph != 0 else {
-                    throw ContractError.invalid("Pinned font has missing glyph")
-                }
-                guard abs(observation.advance.width / 1000 - expectedAdvance) <= 0.000001 else {
-                    throw ContractError.invalid("Pinned TeX/native advance mismatch: \(face.rawValue)/\(scalar)")
-                }
-                let ink = observation.ink
-                glyphs[scalar] = try .init(glyph: .init(rawValue: observation.glyph), inkX: ink.minX / 1000,
-                    inkY: ink.minY / 1000, inkWidth: ink.width / 1000, inkHeight: ink.height / 1000)
-            }
-            resources.append(verified.resource); native[face.fontID] = verified.graphicsFont; prepared[face] = glyphs
+            resources.append(verified.resource); native[face.fontID] = verified.graphicsFont
         }
         closure = try FontClosure(resolution: .katexCompatibility(commit: EngineContract.katexCommit,
             inventorySHA256: SHA256Digest(inventoryHash)), fonts: resources, stage: .observed)
-        metrics = try PreparedKaTeXMetrics(closure: closure, glyphs: prepared, context: context, selection: selection, operatorSelection: operatorSelection, tableSelection: tableSelection, authoringSelection: authoringSelection, featureSelection: featureSelection)
+        metrics = try KaTeXObservedPreparation.metrics(context: context, closure: closure, selection: selection,
+            operatorSelection: operatorSelection, tableSelection: tableSelection, authoringSelection: authoringSelection,
+            featureSelection: featureSelection) { face, scalars in try cache.observed(face, scalars: scalars) }
         fonts = native
         KaTeXPreparationCache.shared.store(inputs, .init(closure: closure, metrics: metrics, fonts: native))
     }
@@ -110,68 +93,14 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     }
 
 
-    /// A separate style selection: each present face receives its own actual
-    /// measured blank. Missing physical faces are never replaced by another.
-
+    /// The text faces of the one grammar's text, each with its measured blank.
     package func prepareSharedV12TextSpaces() throws -> PreparedStyledTextSpaces {
-        try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true)
-    }
-
-    private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false) throws -> PreparedStyledTextSpaces {
-        let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic,
-                                       .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
-        var spaces: [FontID: PreparedTextSpace] = [:]
-        var allGlyphs: [FontID: [UInt32: PreparedStyledTextGlyph]] = [:]
-        for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
-            spaces[face.fontID] = try measureTextSpace(face: face)
-            var records: [UInt32: PreparedStyledTextGlyph] = [:]
-            try checkContext()
-            guard !closed, !active, fonts[face.fontID] != nil else {
-                throw ContractError.invalid("Closed/reentrant/unknown KaTeX font or unsupported point size")
-            }
-            do {
-                let scalars = Array(UInt32(33)...UInt32(126)) + (unicodeSelection ? [UInt32(0x00a3)] : [])
-                    + (sharedV9Accents ? SharedTextUnicodeV9.accentScalars.sorted() : [])
-                    + (sharedV11Dotless ? SharedTextUnicodeV11.dotlessScalars.sorted() : [])
-                    + (sharedV12Accents ? SharedTextUnicodeV12.addedAccentScalars.sorted() : [])
-                let cachedObservations = try KaTeXFaceCache.shared.observations(face, scalars: scalars.filter { $0 <= 0xffff })
-                for scalar in scalars {
-                    // KaTeX's pinned text-mode lookup uses Main-Italic M when
-                    // these two Latin glyphs have no direct metrics. The
-                    // physical glyph and its advance remain independently
-                    // checked against the pinned Main-Italic font.
-                    let physicalAdvance = sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
-                    let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
-                    guard let raw = KaTeXMetrics.character(metricScalar, face: face) else { continue }
-                    guard let observation = cachedObservations[scalar], observation.glyph != 0 else { continue }
-                    let glyph = observation.glyph, ink = observation.ink
-                    let observed = Double(observation.advance.width / 1000)
-                    guard observed.isFinite, abs((physicalAdvance ?? raw.advance) - observed) <= (physicalAdvance == nil ? 0.0011 : 0.000001),
-                          !ink.isNull, !ink.isInfinite else { continue }
-                    records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: glyph),
-                        advanceEm: observed, inkX: Double(ink.minX / 1000), inkY: Double(ink.minY / 1000),
-                        inkWidth: Double(ink.width / 1000), inkHeight: Double(ink.height / 1000), sharedV9Accent: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents, compatibilityMetricScalar: metricScalar)
-                }
-            }
-            allGlyphs[face.fontID] = records
-        }
-        return try .init(resources: closure, spaces: spaces, glyphs: allGlyphs, unicodeSelection: unicodeSelection, sharedV9Accents: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents)
-    }
-
-    private func measureTextSpace(face: KaTeXFace) throws -> PreparedTextSpace {
         try checkContext()
-        guard !closed, !active, fonts[face.fontID] != nil else {
-            throw ContractError.invalid("Closed/reentrant/unknown KaTeX font or unsupported point size")
+        guard !closed, !active else { throw ContractError.invalid("Closed/reentrant KaTeX preparation") }
+        return try KaTeXObservedPreparation.sharedTextSpaces(closure: closure) { face, scalars in
+            guard fonts[face.fontID] != nil else { throw ContractError.invalid("Unknown KaTeX text face") }
+            return try KaTeXFaceCache.shared.observed(face, scalars: scalars)
         }
-        guard let observation = try KaTeXFaceCache.shared.observations(face, scalars: [0x00a0])[0x00a0], observation.glyph != 0 else {
-            throw ContractError.invalid("Pinned text face has no NBSP glyph")
-        }
-        let advance = observation.advance, ink = observation.ink
-        guard advance.width.isFinite, advance.width > 0, ink.isNull || (ink.width == 0 && ink.height == 0) else {
-            throw ContractError.invalid("Pinned NBSP is not a positive-advance blank")
-        }
-        let measured = (GlyphID(rawValue: observation.glyph), Double(advance.width / 1000))
-        return try PreparedTextSpace(resources: closure, font: face.fontID, glyph: measured.0, advanceEm: measured.1)
     }
 
     package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
@@ -304,6 +233,18 @@ private final class KaTeXFaceCache: @unchecked Sendable {
         }
         observed[face] = known
         return known
+    }
+
+    /// The same observations in design units, as the portable preparation reads them.
+    func observed(_ face: KaTeXFace, scalars: [UInt32]) throws -> [UInt32: ObservedGlyph] {
+        let units = try self.face(face).resource.unitsPerEm
+        let scale = Double(units) / 1000
+        return try observations(face, scalars: scalars).mapValues { o in
+            guard o.glyph != 0 else { return .missing }
+            let ink = o.ink.isNull ? nil : (Double(o.ink.minX) * scale, Double(o.ink.minY) * scale,
+                                            Double(o.ink.width) * scale, Double(o.ink.height) * scale)
+            return ObservedGlyph(glyph: o.glyph, advance: Double(o.advance.width) * scale, ink: ink)
+        }
     }
 }
 
