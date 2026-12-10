@@ -29,18 +29,19 @@ import SwiftMathNative
             try engine.render(.init(tex: tex, mode: mode, output: .pdf(backend), pointSize: pointSize, padding: 0,
                                     foreground: foreground))
         }
+        // Each stored constant is assigned once, after the throwing work.
+        let drawn: (light: QuartzPDFArtifact?, dark: QuartzPDFArtifact?, paints: Bool, failure: HeadlessFailure?)
         do {
             let black = try artifact(.black)
             let ownColors = black.nativeLayout?.displayList.operations.contains {
                 if case .setFillColor = $0 { true } else { false }
             } ?? false
-            light = black.nativePDF
-            dark = ownColors ? try artifact(.init(red: 1, green: 1, blue: 1)).nativePDF : black.nativePDF
-            paints = ownColors; failure = nil
+            let white = try ownColors ? artifact(.init(red: 1, green: 1, blue: 1)).nativePDF : black.nativePDF
+            drawn = (black.nativePDF, white, ownColors, nil)
         } catch {
-            light = nil; dark = nil; paints = false
-            failure = error as? HeadlessFailure ?? HeadlessFailure(.drawing, String(describing: error))
+            drawn = (nil, nil, false, error as? HeadlessFailure ?? HeadlessFailure(.drawing, String(describing: error)))
         }
+        light = drawn.light; dark = drawn.dark; paints = drawn.paints; failure = drawn.failure
     }
 
     /// Why the formula could not be drawn, if it could not.
