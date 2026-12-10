@@ -105,12 +105,16 @@ final class HeadlessOneRouteTests: XCTestCase {
         XCTAssertEqual(direct.ascent.value, 0.68333 * 20, accuracy: 0.00001)
     }
 
-    /// Text accent commands draw their mark on every backend.
+    /// Text accent commands draw their mark on every backend. The OpenType
+    /// faces may compose letter and mark into one glyph, so the mark shows as
+    /// a taller formula than the bare letter.
     func testTextAccentCommandsOnEveryBackend() throws {
+        func ascent(_ tex: String, _ backend: HeadlessBackend) throws -> Double {
+            try XCTUnwrap(try pdf(tex, backend).result.nativeLayout).displayList.metrics.ascent.value
+        }
         for tex in [#"\text{\'{a}}"#, #"\text{\"a}"#, #"\text{\r a}"#, #"\text{\v{a}}"#] {
             for backend in tex == #"\text{\'{a}}"# ? [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] : [.kaTeXFonts, .openType] {
-                let rendered = try pdf(tex, backend)
-                XCTAssertGreaterThanOrEqual(rendered.runs.reduce(0) { $0 + $1.glyphs.count }, 2, "\(tex) \(backend)")
+                XCTAssertGreaterThan(try ascent(tex, backend), try ascent(#"\text{a}"#, backend) + 0.5, "\(tex) \(backend)")
             }
         }
     }

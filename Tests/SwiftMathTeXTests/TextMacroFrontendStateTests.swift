@@ -12,7 +12,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
         let parser = try CompatibilityParser(request: request, registry: registry,
             lexer: .init(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens),
             compilerRevision: W24Contract.compilerProducer, fontRecipes: [:])
-        let shared = try parser.makeMacroState()
+        let shared = try TextMacroFrontendState(source: source, budgets: request.budgets, parserTape: parser.tokenTape)
         let separatelyScanned = try TextMacroFrontendState(source: source, budgets: request.budgets)
         XCTAssertEqual(shared.references.map(\.id), separatelyScanned.references.map(\.id))
         XCTAssertTrue(zip(shared.references, separatelyScanned.references).allSatisfy {
@@ -123,7 +123,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
         let parser = try CompatibilityParser(request: request, registry: registry,
             lexer: .init(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens),
             compilerRevision: W24Contract.compilerProducer, fontRecipes: [:])
-        _ = try parser.makeMacroState()
+        _ = try TextMacroFrontendState(source: source, budgets: request.budgets, parserTape: parser.tokenTape)
         let actual = try parser.run()
         guard case .compiled(let expected) = try TeXCompiler(registry: registry).compile(request) else {
             return XCTFail("Production control did not compile")

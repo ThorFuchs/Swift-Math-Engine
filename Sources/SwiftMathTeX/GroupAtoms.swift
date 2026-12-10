@@ -77,31 +77,6 @@ extension CompatibilityParser {
         return try lowerSymbol(symbol, origin: origin, diagnosticRange: range)
     }
 
-    /// Internal migration seam: consume from this parser's request-owned cursor
-    /// and reuse its actual symbol lowering. This does not finalize a document,
-    /// activate a compiler selection, or grant backend authority.
-    func consumeMacroSymbol(from macroCursor: TextMacroParserCursor) throws -> NodeID? {
-        guard ownsMacroCursor(macroCursor) else { throw ContractError.invalid("Macro cursor belongs to another parser") }
-        guard let head = try macroCursor.peek(), let symbol = symbols[Array(head.spelling.utf8)], symbol.limits == nil else { return nil }
-        guard symbol.builtinAlias == nil else {
-            throw ContractError.invalid("Macro symbol seam does not yet admit finite alias expansion")
-        }
-        guard let token = try macroCursor.consume() else { throw ContractError.invalid("Missing macro symbol") }
-        let spans: [SourceSpan]
-        switch token.location {
-        case .authored(let span): spans = [span]
-        case .generated(_, _, _, let contributors): spans = contributors
-        }
-        guard let first = spans.first, first.source == request.sources.primary.key else {
-            throw ContractError.invalid("Macro symbol lacks actual primary-source contributors")
-        }
-        let range = first.start..<first.end
-        try validateIntrinsicSymbol(symbol, spelling: token.spelling, range: range)
-        let origin = NotationOrigin(spans: spans, recipeID: "symbol:" + symbol.id)
-        let node = try lowerSymbol(symbol, origin: origin, diagnosticRange: range)
-        try recordMacroPilotSymbol(node, tokenID: token.id, input: macroCursor)
-        return node
-    }
 
     private func validateIntrinsicSymbol(_ symbol: SymbolDeclaration, spelling: String, range: Range<Int>) throws {
         if registry.isW24EverydaySource, spelling.utf8.elementsEqual(W24Contract.intrinsicAlphaInput.utf8) {

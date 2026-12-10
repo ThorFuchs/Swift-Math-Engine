@@ -111,34 +111,6 @@ final class TeXSequenceFrame: TeXParseFrame {
             guard children.count < p.request.budgets.nodes else { throw ContractError.limitExceeded("nodes") }
             children.append(child); awaitingAtom = false
         }
-        if let input = p.activeMacroCursor {
-            while let token = try input.peek() {
-                if token.spelling.utf8.elementsEqual(" ".utf8) { _ = try input.consume(); continue }
-                if token.spelling == "\\right", let fence = p.macroFenceStack.last {
-                    guard input.argumentDepth == fence.argumentDepth else {
-                        throw try p.macroPilotFailure("Right delimiter crosses an argument boundary", input: input, code: .invalidSyntax)
-                    }
-                    break
-                }
-                if let matrixDepth = p.macroMatrixStack.last,
-                   ["&", "\\\\", "\\end"].contains(token.spelling) {
-                    guard input.argumentDepth == matrixDepth else {
-                        throw try p.macroPilotFailure("Matrix separator crosses an argument boundary", input: input, code: .invalidSyntax)
-                    }
-                    break
-                }
-                if token.spelling.utf8.elementsEqual("\\def".utf8) || token.spelling.utf8.elementsEqual("\\gdef".utf8)
-                    || ["\\edef", "\\xdef", "\\newcommand", "\\renewcommand", "\\providecommand"].contains(token.spelling) {
-                    try input.executeDefinition(expandedControls: true); continue
-                }
-                awaitingAtom = true
-                try m.descend(self, TeXAtomFrame(depth: depth))
-                return
-            }
-            if children.count == 1 { m.finishNode(children[0]) }
-            else { m.finishNode(try p.appendMacroPilotRow(children, input: input)) }
-            return
-        }
         while true {
             p.skipSpaces()
             if p.cursor == p.limit { break }
@@ -182,54 +154,10 @@ final class TeXAtomFrame: TeXParseFrame {
     private var upperInvocation: Range<Int>?
     private var marker = ""
     private var markerStart = 0
-    private var macroMarker: TextMacroParserCursor.Token?
-    private var macroLowerMarkerID: UInt32?
-    private var macroUpperMarkerID: UInt32?
-    private var macroAttachments: [(TextMacroFrontendState.ParserLocation, NodeID)] = []
     init(depth: Int) { self.depth = depth }
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        if let input = p.activeMacroCursor {
-            if phase == 0 {
-                try p.checkDepth(depth)
-                phase = 1
-                try m.descend(self, TeXGroupFrame(depth: depth))
-                return
-            }
-            if phase == 1 { base = try m.takeNode(); phase = 2 }
-            if phase == 3 {
-                let child = try m.takeNode()
-                guard let current = macroMarker else { throw ContractError.invalid("Missing actual macro script marker") }
-                if current.spelling == "^" { upper = child; macroUpperMarkerID = current.id }
-                else { lower = child; macroLowerMarkerID = current.id }
-                try input.chargeRetainedSpans(1)
-                macroAttachments.append((current.location, child)); macroMarker = nil; phase = 2
-            }
-            guard phase == 2, let base else { throw ContractError.invalid("Invalid macro pilot atom phase") }
-            while let next = try input.peek() {
-                if next.spelling == " " { _ = try input.consume(); continue }
-                if ["\\limits", "\\nolimits"].contains(next.spelling) {
-                    guard let control = try input.consume() else { throw ContractError.invalid("Missing limit control") }
-                    try p.applyMacroLimitControl(base: base, token: control, input: input)
-                    continue
-                }
-                guard next.spelling == "^" || next.spelling == "_" else { break }
-                guard next.spelling == "^" ? upper == nil : lower == nil else {
-                    throw try p.macroPilotFailure("Double script", input: input, code: .invalidSyntax)
-                }
-                macroMarker = try input.consume()
-                while let space = try input.peek(), space.spelling == " " { _ = try input.consume() }
-                guard try input.peek() != nil else { throw try p.macroPilotFailure("Missing script argument", input: input, code: .invalidSyntax) }
-                phase = 3
-                try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
-                return
-            }
-            if lower == nil && upper == nil { m.finishNode(base) }
-            else { m.finishNode(try p.appendMacroPilotScripts(base: base, lower: lower, upper: upper,
-                attachments: macroAttachments, lowerMarkerID: macroLowerMarkerID, upperMarkerID: macroUpperMarkerID, input: input)) }
-            return
-        }
         if phase == 0 {
             try p.checkDepth(depth)
             start = p.currentRange.lowerBound
@@ -298,38 +226,8 @@ final class TeXScannedGroupFrame: TeXParseFrame {
     let optional: Bool
     let depth: Int
     private var waiting = false
-    private var macroOrigin: TextMacroParserCursor.ArgumentOrigin?
     init(optional: Bool, depth: Int) { self.optional = optional; self.depth = depth }
     func step(_ m: TeXParseMachine) throws {
-        if let input = m.parser.activeMacroCursor {
-            if !waiting {
-                let origin = try optional ? input.openOptionalArgument() : input.openScannedArgument()
-                if optional {
-                    guard origin.bracketTokenIDs.count == 2 else { throw ContractError.invalid("Optional argument lost its brackets") }
-                    try input.enterScope(openingTokenID: origin.bracketTokenIDs[0], bracket: true)
-                } else if origin.braceTokenIDs.count == 2 {
-                    try input.enterScope(openingTokenID: origin.braceTokenIDs[0])
-                } else {
-                    guard origin.braceTokenIDs.isEmpty, origin.singleLocation != nil else {
-                        throw ContractError.invalid("Macro group lost its real argument")
-                    }
-                    try input.enterScope()
-                }
-                macroOrigin = origin; waiting = true
-                try m.descend(self, TeXSequenceFrame(depth: depth + 1))
-                return
-            }
-            guard let origin = macroOrigin, input.isAtArgumentEnd else {
-                throw ContractError.invalid("Macro group did not finish at its boundary")
-            }
-            let body = try m.takeNode()
-            try input.closeArgument()
-            if optional { try input.leaveScope(closingTokenID: origin.bracketTokenIDs[1], bracket: true) }
-            else if origin.braceTokenIDs.count == 2 { try input.leaveScope(closingTokenID: origin.braceTokenIDs[1]) }
-            else { try input.leaveScope() }
-            m.finishNode(try m.parser.appendMacroPilotArgument(body, origin: origin, input: input))
-            return
-        }
         if !waiting { waiting = true; try m.descend(self, TeXScannedBodyFrame(optional: optional, depth: depth)); return }
         let argument = try m.takeBody()
         m.finishNode(try m.parser.appendScannedGroup(body: argument.body, range: argument.range, optional: optional))

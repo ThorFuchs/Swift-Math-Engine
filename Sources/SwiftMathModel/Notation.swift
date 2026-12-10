@@ -118,9 +118,6 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
               !sharedV15Producer || (authenticatedMacro && authenticatedText) else {
             throw ContractError.invalid("Invalid macro authentication context")
         }
-        guard draft.producer != .compatibilityCompiler(revision: MacroPilotContract.inspectionProducer) else {
-            throw ContractError.invalid("Internal macro pilot drafts are not validated notation")
-        }
         try draft.sources.validate(budgets: budgets)
         guard draft.atomContractRevision == nil || draft.atomContractRevision == SymbolAtomContract.revision
             || draft.atomContractRevision == FontStyleContract.revision || draft.atomContractRevision == OperatorDelimiterContract.revision
