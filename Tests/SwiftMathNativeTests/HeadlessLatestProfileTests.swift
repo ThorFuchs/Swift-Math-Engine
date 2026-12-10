@@ -21,16 +21,14 @@ final class HeadlessLatestProfileTests: XCTestCase {
         }
     }
 
-    func testRejectedStandardSourceFallsBackToTheSharedRoute() throws {
+    func testUserMacroRendersThroughTheOneRoute() throws {
         let engine = HeadlessEngine()
         let tex = #"\def\f{\neq}x\f y"#
-        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .source, "fixture no longer exercises the fallback")
-        }
+        // Macro expansion runs before the one grammar, so the math route accepts it.
+        let math = try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML))
         let latest = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
-        let shared = try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML))
-        XCTAssertEqual(latest.data, shared.data)
-        XCTAssertEqual(latest.compilerProducer, shared.compilerProducer)
+        XCTAssertEqual(latest.data, math.data)
+        XCTAssertEqual(latest.compilerProducer, math.compilerProducer)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("≠"))
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
             let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))

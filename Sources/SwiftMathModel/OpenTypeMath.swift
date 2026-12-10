@@ -247,11 +247,11 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
             throw ContractError.invalid("Foreign OpenType semantic/source binding")
         }
         let macroSharedV15 = profile == .openTypeMacroSharedV15
-        guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.latestNotationSchemaVersion : W24Contract.notationSchemaVersion),
+        guard (document.schemaVersion == W24Contract.notationSchemaVersion && document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer))
+                  || (macroSharedV15 && document.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion && document.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)),
               document.draft.atomContractRevision == FeatureContract.revision,
               document.draft.registry == (try W24Contract.sourceRegistry),
-              document.draft.sources.primary.profile == W24Contract.sourceProfile,
-              document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.latestCompilerProducer : W24Contract.compilerProducer) else {
+              document.draft.sources.primary.profile == W24Contract.sourceProfile else {
             throw ContractError.invalid("Foreign W24 semantic/source binding")
         }
         guard atoms.count <= document.budgets.nodes else { throw ContractError.limitExceeded("OpenType projection nodes") }

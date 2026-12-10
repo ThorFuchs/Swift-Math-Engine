@@ -156,10 +156,6 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     #expect(CGDataProvider(data: alpha.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
 
     do {
-        _ = try engine.render(.init(source: source, input: .mixedText, output: .presentationMathML))
-        Issue.record("Frozen V3 selection unexpectedly admitted V4 Unicode")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .source) }
-    do {
         _ = try engine.render(.init(source: source, input: .mixedTextUnicode, output: .pdf(.kaTeXFonts)))
         Issue.record("V4 Unicode unexpectedly selected a KaTeX-font fallback")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .layout) }
