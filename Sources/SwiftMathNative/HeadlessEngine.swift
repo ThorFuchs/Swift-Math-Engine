@@ -70,7 +70,11 @@ public struct HeadlessEngine: Sendable {
         let fallible: Set<HeadlessStage> = [.source, .projection, .layout, .mathML]
         var sourceDiagnostics: [Diagnostic] = []
         var later: HeadlessFailure?
-        for input in HeadlessInput.latestOrder(request.mode) {
+        let order = HeadlessInput.latestOrder(request.mode, backend: backend(request.output))
+        // Source diagnostics of a total rejection come from the standard grammar,
+        // the macro grammar and the text route.
+        let reported: Set<HeadlessInput> = [.math, .macroLatest, order.last ?? .math]
+        for input in order {
             // Ordinary math on OpenType tries the established W24 layout first, then the
             // structural W26 contract (generalized fractions, tables, decorations), then
             // the brace-label layout. A source rejection is final for all three.
@@ -81,7 +85,7 @@ public struct HeadlessEngine: Sendable {
                     return try render(request.selecting(input, openTypeMathSelection: selection))
                 } catch let failure as HeadlessFailure where fallible.contains(failure.stage) {
                     if failure.stage == .source {
-                        if HeadlessInput.latestReported.contains(input) { sourceDiagnostics += failure.diagnostics }
+                        if reported.contains(input) { sourceDiagnostics += failure.diagnostics }
                         break selection
                     } else if later == nil {
                         later = failure

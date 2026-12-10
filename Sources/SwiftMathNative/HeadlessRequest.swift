@@ -40,17 +40,16 @@ package enum HeadlessInput: String, Sendable {
     case mixedTextUnicodeComposition
 }
 extension HeadlessInput {
-    /// The routes behind `latest`, in the order they are tried. The mixed-text
-    /// routes are inline only. sharedV14 still wins inputs with the KaTeX fonts
-    /// whose sharedV15 layout is missing; the older macro selections win none
-    /// (golden corpus, ADR 0001) and are no longer tried.
-    static func latestOrder(_ mode: HeadlessMode) -> [HeadlessInput] {
-        let routes: [HeadlessInput] = [.math, .macroLatest, .sharedV14]
-        let text: [HeadlessInput] = [.mixedTextUnicodeComposition, .mixedTextUnicode, .mixedText]
-        return mode == .inline ? routes + text : routes
+    /// The routes behind `latest`, in the order they are tried: the standard
+    /// grammar, the evolving macro grammar, then inline text. Inline text draws
+    /// with V3 on the KaTeX fonts (V4 has no KaTeX-font layout) and with the V4
+    /// composition everywhere else. On the coverage corpus every other route
+    /// draws no input (golden corpus and route counts, ADR 0001).
+    static func latestOrder(_ mode: HeadlessMode, backend: HeadlessBackend?) -> [HeadlessInput] {
+        let routes: [HeadlessInput] = [.math, .macroLatest]
+        guard mode == .inline else { return routes }
+        return routes + [backend == .kaTeXFonts ? .mixedText : .mixedTextUnicodeComposition]
     }
-    /// The routes whose source diagnostics a total rejection reports.
-    static let latestReported: Set<HeadlessInput> = [.math, .macroLatest, .mixedTextUnicodeComposition]
 }
 
 public enum HeadlessMode: String, Sendable { case inline, display }
