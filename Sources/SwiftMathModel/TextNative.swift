@@ -47,11 +47,11 @@ package struct PreparedStyledTextGlyph: Sendable {
     package let advanceEm, inkX, inkY, inkWidth, inkHeight: Double
     package init(font: FontID, scalar: UInt32, glyph: GlyphID, advanceEm: Double,
                  inkX: Double, inkY: Double, inkWidth: Double, inkHeight: Double,
-                 sharedV8Accent: Bool = false, sharedV9Accent: Bool = false,
+                 sharedV9Accent: Bool = false,
                  sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false,
                  compatibilityMetricScalar: UInt32? = nil) throws {
         let metricScalar = compatibilityMetricScalar ?? scalar
-        guard ((33...126).contains(scalar) || scalar == 0x00a3 || (sharedV8Accent && SharedTextUnicodeV8.accentScalars.contains(scalar)) || (sharedV9Accent && SharedTextUnicodeV9.accentScalars.contains(scalar)) || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar)) || (sharedV12Accents && SharedTextUnicodeV12.addedAccentScalars.contains(scalar))),
+        guard ((33...126).contains(scalar) || scalar == 0x00a3 || (sharedV9Accent && SharedTextUnicodeV9.accentScalars.contains(scalar)) || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar)) || (sharedV12Accents && SharedTextUnicodeV12.addedAccentScalars.contains(scalar))),
               (metricScalar == scalar || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar) && metricScalar == 77)), glyph.rawValue != 0,
               [advanceEm, inkX, inkY, inkWidth, inkHeight].allSatisfy(\.isFinite),
               advanceEm >= 0, inkWidth >= 0, inkHeight >= 0 else {
@@ -65,7 +65,6 @@ package struct PreparedStyledTextGlyph: Sendable {
 package struct PreparedStyledTextSpaces: Sendable {
     package let resources: FontClosure
     package let unicodeSelection: Bool
-    package let sharedV8Accents: Bool
     package let sharedV9Accents: Bool
     package let sharedV11Dotless: Bool
     package let sharedV12Accents: Bool
@@ -73,14 +72,14 @@ package struct PreparedStyledTextSpaces: Sendable {
     private let glyphs: [FontID: [UInt32: PreparedStyledTextGlyph]]
     package init(resources: FontClosure, spaces: [FontID: PreparedTextSpace],
                  glyphs: [FontID: [UInt32: PreparedStyledTextGlyph]], unicodeSelection: Bool = false,
-                 sharedV8Accents: Bool = false, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false,
+                 sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false,
                  sharedV12Accents: Bool = false) throws {
-        guard !(sharedV8Accents && sharedV9Accents), (!sharedV11Dotless || sharedV9Accents), (!sharedV12Accents || sharedV11Dotless), !spaces.isEmpty, Set(glyphs.keys) == Set(spaces.keys),
+        guard (!sharedV11Dotless || sharedV9Accents), (!sharedV12Accents || sharedV11Dotless), !spaces.isEmpty, Set(glyphs.keys) == Set(spaces.keys),
               spaces.allSatisfy({ $0.key == $0.value.font && $0.value.resources == resources }),
-              glyphs.allSatisfy({ face, records in records.allSatisfy({ $0.key == $0.value.scalar && $0.value.font == face && (unicodeSelection || $0.key != 0x00a3) && (sharedV8Accents || sharedV9Accents || !SharedTextUnicodeV8.accentScalars.contains($0.key)) && (sharedV9Accents || !SharedTextUnicodeV9.addedAccentScalars.contains($0.key)) && (sharedV11Dotless || !SharedTextUnicodeV11.dotlessScalars.contains($0.key)) && (sharedV12Accents || !SharedTextUnicodeV12.addedAccentScalars.contains($0.key)) }) }) else {
+              glyphs.allSatisfy({ face, records in records.allSatisfy({ $0.key == $0.value.scalar && $0.value.font == face && (unicodeSelection || $0.key != 0x00a3) && (sharedV9Accents || !SharedTextUnicodeV8.accentScalars.contains($0.key)) && (sharedV9Accents || !SharedTextUnicodeV9.addedAccentScalars.contains($0.key)) && (sharedV11Dotless || !SharedTextUnicodeV11.dotlessScalars.contains($0.key)) && (sharedV12Accents || !SharedTextUnicodeV12.addedAccentScalars.contains($0.key)) }) }) else {
             throw ContractError.invalid("Styled text spaces differ from their exact font closure")
         }
-        self.resources = resources; self.spaces = spaces; self.glyphs = glyphs; self.unicodeSelection = unicodeSelection; self.sharedV8Accents = sharedV8Accents; self.sharedV9Accents = sharedV9Accents; self.sharedV11Dotless = sharedV11Dotless; self.sharedV12Accents = sharedV12Accents
+        self.resources = resources; self.spaces = spaces; self.glyphs = glyphs; self.unicodeSelection = unicodeSelection; self.sharedV9Accents = sharedV9Accents; self.sharedV11Dotless = sharedV11Dotless; self.sharedV12Accents = sharedV12Accents
     }
     package func space(for font: FontID) -> PreparedTextSpace? { spaces[font] }
     package func glyph(_ scalar: UInt32, for font: FontID) -> PreparedStyledTextGlyph? { glyphs[font]?[scalar] }

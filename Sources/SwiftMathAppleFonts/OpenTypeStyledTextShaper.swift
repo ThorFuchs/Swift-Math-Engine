@@ -74,34 +74,18 @@ package final class OpenTypeStyledTextShaper {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true)
     }
 
-    /// New shared selection with an explicit finite precomposed repertoire.
-    package func shapeSharedV8Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV8: true)
-    }
-
-    package func shapeSharedV9Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV9: true)
-    }
-
-    package func shapeSharedV10Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV10: true)
-    }
-
-    package func shapeSharedV11Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV11: true)
-    }
-
+    /// Shared selection with an explicit finite precomposed repertoire.
     package func shapeSharedV12Text(_ text: String) throws -> Run {
         try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV12: true)
     }
 
-    private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV8: Bool = false, sharedV9: Bool = false, sharedV10: Bool = false, sharedV11: Bool = false, sharedV12: Bool = false) throws -> Run {
+    private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV12: Bool = false) throws -> Run {
         guard pthread_equal(owner, pthread_self()) != 0, !closed, !usingFont else {
             throw ContractError.invalid("Closed or cross-thread STIX shaper")
         }
         let units = Array(text.utf16)
         let allowed = accent ? units.count == 2 && ((0x41...0x7a).contains(units[0]) || (allowNBSP && [0x0131,0x0237].contains(units[0]))) && (0x0300...0x036f).contains(units[1])
-            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV8 && SharedTextUnicodeV8.scalars.contains(UInt32($0))) || (sharedV9 && SharedTextUnicodeV9.scalars.contains(UInt32($0))) || (sharedV10 && SharedTextUnicodeV10.scalars.contains(UInt32($0))) || (sharedV11 && SharedTextUnicodeV11.scalars.contains(UInt32($0))) || (sharedV12 && SharedTextUnicodeV12.scalars.contains(UInt32($0))) })
+            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV12 && SharedTextUnicodeV12.scalars.contains(UInt32($0))) })
         guard allowed else {
             throw ContractError.invalid("Styled shaping is restricted to finite ASCII runs")
         }

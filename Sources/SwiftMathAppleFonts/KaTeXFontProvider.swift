@@ -146,32 +146,13 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
 
     /// A separate style selection: each present face receives its own actual
     /// measured blank. Missing physical faces are never replaced by another.
-    package func prepareStyledTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: false) }
-
     package func prepareUnicodeTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: true) }
-
-    /// Separate v8 request: measure each selected accent in its actual text face.
-    package func prepareSharedV8TextSpaces() throws -> PreparedStyledTextSpaces {
-        try prepareStyledTextSpaces(unicodeSelection: true, sharedV8Accents: true)
-    }
-
-    package func prepareSharedV9TextSpaces() throws -> PreparedStyledTextSpaces {
-        try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true)
-    }
-
-    package func prepareSharedV10TextSpaces() throws -> PreparedStyledTextSpaces {
-        try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true)
-    }
-
-    package func prepareSharedV11TextSpaces() throws -> PreparedStyledTextSpaces {
-        try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true)
-    }
 
     package func prepareSharedV12TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true)
     }
 
-    private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV8Accents: Bool = false, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false) throws -> PreparedStyledTextSpaces {
+    private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false) throws -> PreparedStyledTextSpaces {
         guard context == .w24EverydaySource else {
             throw ContractError.invalid("Styled text needs the exact W24 font owner")
         }
@@ -188,7 +169,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             }
             do {
                 let scalars = Array(UInt32(33)...UInt32(126)) + (unicodeSelection ? [UInt32(0x00a3)] : [])
-                    + (sharedV9Accents ? SharedTextUnicodeV9.accentScalars.sorted() : sharedV8Accents ? SharedTextUnicodeV8.accentScalars.sorted() : [])
+                    + (sharedV9Accents ? SharedTextUnicodeV9.accentScalars.sorted() : [])
                     + (sharedV11Dotless ? SharedTextUnicodeV11.dotlessScalars.sorted() : [])
                     + (sharedV12Accents ? SharedTextUnicodeV12.addedAccentScalars.sorted() : [])
                 let cachedObservations = try KaTeXFaceCache.shared.observations(face, scalars: scalars.filter { $0 <= 0xffff })
@@ -207,12 +188,12 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
                           !ink.isNull, !ink.isInfinite else { continue }
                     records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: glyph),
                         advanceEm: observed, inkX: Double(ink.minX / 1000), inkY: Double(ink.minY / 1000),
-                        inkWidth: Double(ink.width / 1000), inkHeight: Double(ink.height / 1000), sharedV8Accent: sharedV8Accents, sharedV9Accent: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents, compatibilityMetricScalar: metricScalar)
+                        inkWidth: Double(ink.width / 1000), inkHeight: Double(ink.height / 1000), sharedV9Accent: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents, compatibilityMetricScalar: metricScalar)
                 }
             }
             allGlyphs[face.fontID] = records
         }
-        return try .init(resources: closure, spaces: spaces, glyphs: allGlyphs, unicodeSelection: unicodeSelection, sharedV8Accents: sharedV8Accents, sharedV9Accents: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents)
+        return try .init(resources: closure, spaces: spaces, glyphs: allGlyphs, unicodeSelection: unicodeSelection, sharedV9Accents: sharedV9Accents, sharedV11Dotless: sharedV11Dotless, sharedV12Accents: sharedV12Accents)
     }
 
     private func measureTextSpace(face: KaTeXFace) throws -> PreparedTextSpace {

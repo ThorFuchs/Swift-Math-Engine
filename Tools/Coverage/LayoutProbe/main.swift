@@ -81,14 +81,14 @@ final class KaTeXFonts {
 
     /// As KaTeXFontProvider.prepareStyledTextSpaces.
     func sharedSpaces() throws -> PreparedStyledTextSpaces {
-        let v12 = true, v11 = true, v9 = true, v8 = false
+        let v12 = true, v11 = true, v9 = true
         let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic, .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
         var spaces: [FontID: PreparedTextSpace] = [:], all: [FontID: [UInt32: PreparedStyledTextGlyph]] = [:]
         for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
             guard let nbsp = observations[face]?[0xa0] else { throw Failure(stage: "resources", message: "no NBSP") }
             spaces[face.fontID] = try PreparedTextSpace(resources: closure, font: face.fontID, glyph: .init(rawValue: nbsp.g), advanceEm: nbsp.a / 1000)
             let scalars = Array(UInt32(33)...UInt32(126)) + [UInt32(0x00a3)]
-                + (v9 ? SharedTextUnicodeV9.accentScalars.sorted() : v8 ? SharedTextUnicodeV8.accentScalars.sorted() : [])
+                + (v9 ? SharedTextUnicodeV9.accentScalars.sorted() : [])
                 + (v11 ? SharedTextUnicodeV11.dotlessScalars.sorted() : []) + (v12 ? SharedTextUnicodeV12.addedAccentScalars.sorted() : [])
             var records: [UInt32: PreparedStyledTextGlyph] = [:]
             for scalar in scalars {
@@ -99,11 +99,11 @@ final class KaTeXFonts {
                 guard abs((physicalAdvance ?? raw.advance) - advance) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else { continue }
                 records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: o.g), advanceEm: advance,
                     inkX: ink[0] / 1000, inkY: ink[1] / 1000, inkWidth: ink[2] / 1000, inkHeight: ink[3] / 1000,
-                    sharedV8Accent: v8, sharedV9Accent: v9, sharedV11Dotless: v11, sharedV12Accents: v12, compatibilityMetricScalar: metricScalar)
+                    sharedV9Accent: v9, sharedV11Dotless: v11, sharedV12Accents: v12, compatibilityMetricScalar: metricScalar)
             }
             all[face.fontID] = records
         }
-        return try .init(resources: closure, spaces: spaces, glyphs: all, unicodeSelection: true, sharedV8Accents: v8,
+        return try .init(resources: closure, spaces: spaces, glyphs: all, unicodeSelection: true,
                          sharedV9Accents: v9, sharedV11Dotless: v11, sharedV12Accents: v12)
     }
 }

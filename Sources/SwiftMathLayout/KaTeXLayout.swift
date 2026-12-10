@@ -49,7 +49,6 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
                                   nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
         guard metrics.context == .w24EverydaySource,
               spaces.resources == metrics.closure, spaces.unicodeSelection,
-              spaces.sharedV8Accents == false,
               spaces.sharedV9Accents == true,
               spaces.sharedV11Dotless == true,
               spaces.sharedV12Accents == true,
@@ -972,7 +971,7 @@ struct Worker {
                         if (request.profile == .rhoeTeXMacroSharedV15),
                            let decomposed = SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) }) {
                             guard [.main, .mainBold, .mainItalic, .mainBoldItalic].contains(face),
-                                  let styledSpaces, (styledSpaces.sharedV8Accents || styledSpaces.sharedV9Accents) else {
+                                  let styledSpaces, styledSpaces.sharedV9Accents else {
                                 throw unsupported(node, "Precomposed accent needs the selected measured roman text face")
                             }
                             let base = try styledTextGlyph(decomposed.base, face: face, em: em, node: node, resources: styledSpaces)
