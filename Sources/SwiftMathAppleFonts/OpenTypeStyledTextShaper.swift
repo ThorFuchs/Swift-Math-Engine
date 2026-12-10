@@ -31,8 +31,12 @@ package final class OpenTypeStyledTextShaper {
         let hash = Digest.hex(Digest.sha256(data))
         guard hash == expected.binarySHA256.hex, pointSize.isFinite, pointSize > 0, pointSize <= 4096,
               let provider = CGDataProvider(data: data as CFData),
-              let graphics = CGFont(provider) else { throw ContractError.invalid("Unverified STIX text face") }
-        let actual = CTFontCreateWithGraphicsFont(graphics, pointSize, nil, nil)
+              CGFont(provider) != nil,
+              // From the pinned bytes, not by PostScript name: macOS ships STIX Two Text.
+              let descriptor = CTFontManagerCreateFontDescriptorFromData(data as CFData) else {
+            throw ContractError.invalid("Unverified STIX text face")
+        }
+        let actual = CTFontCreateWithFontDescriptor(descriptor, pointSize, nil)
         guard CTFontCopyPostScriptName(actual) as String == expected.postScriptName,
               UInt32(CTFontGetGlyphCount(actual)) == expected.glyphCount,
               UInt16(CTFontGetUnitsPerEm(actual)) == expected.unitsPerEm else {

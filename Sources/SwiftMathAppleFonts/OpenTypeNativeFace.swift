@@ -16,6 +16,10 @@ package final class OpenTypeNativeFace {
     package let creatingPhysicalThread: UInt64
     private let thread: pthread_t
     private var graphicsFont: CGFont?
+    /// Bound to the pinned bytes. CTFontCreateWithGraphicsFont may resolve the
+    /// PostScript name to an installed font of the same name (macOS ships STIX
+    /// Two Math), so every CTFont is created from this data descriptor instead.
+    private let descriptor: CTFontDescriptor
     private var active = false
     private var closed = false
 
@@ -32,26 +36,29 @@ package final class OpenTypeNativeFace {
                   (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
                 throw ContractError.invalid("Actual OpenType CGFont file/face/identity/configuration mismatch")
             }
+            guard let descriptor = CTFontManagerCreateFontDescriptorFromData(bytes as CFData) else {
+                throw ContractError.invalid("Actual OpenType font descriptor could not be created from the pinned bytes")
+            }
             // Eagerly check actual full CT envelope/MATH readback before trusting this face.
-            let font = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
+            let font = CTFontCreateWithFontDescriptor(descriptor, 1000, nil)
             try Self.verify(font, size: 1000, data: decoded)
-            return (decoded, cg)
+            return (decoded, cg, descriptor)
         }
         thread = pthread_self()
         var physical: UInt64 = 0
         guard pthread_threadid_np(nil,&physical) == 0 else { throw ContractError.invalid("Missing physical creating thread") }
-        creatingPhysicalThread = physical; data = face.0; graphicsFont = face.1
+        creatingPhysicalThread = physical; data = face.0; graphicsFont = face.1; descriptor = face.2
     }
 
     package func withFont(pointSize: DrawingPoints, providerRevision: String,
                           body: (CTFont) throws -> Void) throws -> FontUseReceipt {
         try checkThread()
-        guard !closed, !active, let cg = graphicsFont,
+        guard !closed, !active, graphicsFont != nil,
               pointSize.value > 0, pointSize.value <= 4096 else {
             throw ContractError.invalid("Closed/reentrant OpenType font access or unrepresentable size")
         }
         active = true; defer { active = false }
-        let font = CTFontCreateWithGraphicsFont(cg, pointSize.value, nil, nil)
+        let font = CTFontCreateWithFontDescriptor(descriptor, pointSize.value, nil)
         try verify(font, size: pointSize.value)
         let actual = try FontResource(id: data.resource.id, binarySHA256: data.resource.binarySHA256,
             faceIndex: 0, postScriptName: CTFontCopyPostScriptName(font) as String,
@@ -153,15 +160,22 @@ package final class OpenTypeNativeFace {
         let emptyFeatures: Bool
         if let features { emptyFeatures = (features as? [Any])?.isEmpty == true }
         else { emptyFeatures = true }
-        guard CTFontCopyPostScriptName(font) as String == data.resource.postScriptName,
-              CTFontGetUnitsPerEm(font) == data.resource.unitsPerEm,
-              CTFontGetGlyphCount(font) == data.resource.glyphCount,
-              CTFontGetSize(font) == size, CTFontGetMatrix(font) == .identity,
-              (CTFontCopyVariation(font).map { CFDictionaryGetCount($0) } ?? 0) == 0,
-              emptyFeatures,
-              let math = CTFontCopyTable(font, CTFontTableTag(0x4d415448), CTFontTableOptions(rawValue: 0)),
-              OpenTypeNativeFaceCache.shared.isVerifiedMath(math as Data, data.mathSHA256, digest: { Self.digest($0) }) else {
-            throw ContractError.invalid("Actual CTFont size/matrix/variation/features/identity/MATH envelope mismatch")
+        var mismatches: [String] = []
+        let name = CTFontCopyPostScriptName(font) as String
+        if name != data.resource.postScriptName { mismatches.append("name \(name)") }
+        if CTFontGetUnitsPerEm(font) != data.resource.unitsPerEm { mismatches.append("unitsPerEm \(CTFontGetUnitsPerEm(font))") }
+        if CTFontGetGlyphCount(font) != data.resource.glyphCount { mismatches.append("glyphs \(CTFontGetGlyphCount(font))") }
+        if CTFontGetSize(font) != size { mismatches.append("size \(CTFontGetSize(font)) for \(size)") }
+        if CTFontGetMatrix(font) != .identity { mismatches.append("matrix") }
+        if (CTFontCopyVariation(font).map { CFDictionaryGetCount($0) } ?? 0) != 0 { mismatches.append("variation") }
+        if !emptyFeatures { mismatches.append("features") }
+        if let math = CTFontCopyTable(font, CTFontTableTag(0x4d415448), CTFontTableOptions(rawValue: 0)) {
+            if !OpenTypeNativeFaceCache.shared.isVerifiedMath(math as Data, data.mathSHA256, digest: { Self.digest($0) }) {
+                mismatches.append("MATH \((math as Data).count) bytes")
+            }
+        } else { mismatches.append("no MATH") }
+        guard mismatches.isEmpty else {
+            throw ContractError.invalid("Actual CTFont size/matrix/variation/features/identity/MATH envelope mismatch: " + mismatches.joined(separator: ", "))
         }
     }
     package func checkThread() throws {
@@ -181,13 +195,13 @@ private final class OpenTypeNativeFaceCache: @unchecked Sendable {
     private struct FaceKey: Hashable { let bytes: Data; let resource: FontResource; let mathSHA256: SwiftMathModel.SHA256Digest; let entries: Int }
     private struct GlyphKey: Hashable { let resource: FontResource; let glyph: GlyphID }
     private let lock = NSLock()
-    private var faces: [FaceKey: (OpenTypeFontData, CGFont)] = [:]
+    private var faces: [FaceKey: (OpenTypeFontData, CGFont, CTFontDescriptor)] = [:]
     private var verifiedMath: [SwiftMathModel.SHA256Digest: Data] = [:]
     private var glyphs: [GlyphKey: OpenTypeGlyphMeasurement] = [:]
     private var receipts: [FontResource: FontUseReceipt] = [:]
 
     func face(bytes: Data, resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest, limits: OpenTypeDecodeLimits,
-              make: () throws -> (OpenTypeFontData, CGFont)) throws -> (OpenTypeFontData, CGFont) {
+              make: () throws -> (OpenTypeFontData, CGFont, CTFontDescriptor)) throws -> (OpenTypeFontData, CGFont, CTFontDescriptor) {
         let key = FaceKey(bytes: bytes, resource: resource, mathSHA256: mathSHA256, entries: limits.entries)
         lock.lock()
         if let cached = faces[key] { lock.unlock(); return cached }
