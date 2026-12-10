@@ -1,6 +1,8 @@
 // Renders corpus inputs through the public HeadlessEngine as PDF, once with the
 // KaTeX fonts, once with OpenType (STIX Two) and once with IBM Plex, and writes one result line per
-// (source, mode, backend). macOS only; driven by Tools/Coverage/native.py.
+// (source, mode, backend). An input that draws carries the SHA-256 of its display
+// list's drawing fingerprint, for the golden corpus (golden.py). macOS only;
+// driven by Tools/Coverage/native.py.
 //
 // Usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]
 //        NativeCoverageProbe --profile
@@ -9,12 +11,15 @@
 // With --serial, inputs run one at a time and each index is written to stderr
 // before it starts, so that a crash can be attributed to its input.
 import Foundation
+import SwiftMathDigest
+import SwiftMathModel
 import SwiftMathNative
 
 struct Case: Decodable { let source: String; let modes: [String] }
 struct Result: Encodable, Sendable {
     let source: String; let mode: String; let backend: String
     let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int
+    var digest: String? = nil
 }
 
 let args = CommandLine.arguments
@@ -48,8 +53,10 @@ func render(_ engine: HeadlessEngine, _ source: String, _ mode: String, _ backen
     func ms() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000) }
     let request = HeadlessRequest(tex: source, mode: mode == "display" ? .display : .inline, output: .pdf(backend))
     do {
-        _ = try engine.render(request)
-        return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil, milliseconds: ms())
+        let result = try engine.render(request)
+        let digest = result.nativeLayout.map { Digest.hex(Digest.sha256(Data($0.displayList.drawingFingerprint.utf8))) }
+        return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil,
+                      milliseconds: ms(), digest: digest)
     } catch let failure as HeadlessFailure {
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: failure.stage.rawValue,
                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms())

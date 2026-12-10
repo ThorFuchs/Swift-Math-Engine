@@ -106,9 +106,9 @@ let package = Package(
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.
-        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural"], path: "Tools/Coverage/Probe"),
+        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural", "SwiftMathDigest"], path: "Tools/Coverage/Probe"),
         // Portable native layout from dumped CoreText measurements (Tools/Coverage/LayoutProbe). Not a product.
-        .executableTarget(name: "LayoutProbe", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathEngine", "SwiftMathNotation", "SwiftMathFontData", "SwiftMathLayout", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources"], path: "Tools/Coverage/LayoutProbe")
+        .executableTarget(name: "LayoutProbe", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine", "SwiftMathNotation", "SwiftMathFontData", "SwiftMathLayout", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources"], path: "Tools/Coverage/LayoutProbe")
     ],
     swiftLanguageModes: [.v6]
 )
@@ -136,6 +136,6 @@ package.targets += [
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
     // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
-    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
+    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathDigest", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
 ]
 #endif

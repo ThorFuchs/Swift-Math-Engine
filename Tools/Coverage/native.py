@@ -5,8 +5,8 @@ Usage: python3 Tools/Coverage/native.py [--update | --profile | --dump-measureme
 
 Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
 the public HeadlessEngine as PDF with the KaTeX fonts, with OpenType (STIX Two) and
-with IBM Plex, and compares
-each backend with its ledger in Docs/Coverage (see ledger.py). With --update the ledgers
+with IBM Plex, and compares each backend with its ledger in Docs/Coverage (see ledger.py)
+and with its golden corpus (see golden.py). With --update the ledgers and golden files
 are rewritten from this run. --profile only times the font owners and a few whole
 renders, to show where the time of a native render goes.
 
@@ -131,8 +131,9 @@ def main():
     failed = False
     for target in ('native-katex-fonts', 'native-opentype', 'native-ibm-plex'):
         print()
-        cmd = [sys.executable, os.path.join(HERE, 'ledger.py'), results, '--target', target] + (['--update'] if update else [])
-        failed |= subprocess.run(cmd).returncode != 0
+        for tool in ('ledger.py', 'golden.py'):
+            cmd = [sys.executable, os.path.join(HERE, tool), results, '--target', target] + (['--update'] if update else [])
+            failed |= subprocess.run(cmd).returncode != 0
     if failed:
         sys.exit(1)
 

@@ -1,10 +1,13 @@
 // Renders every corpus input through the public MathMLEngine and writes one
-// result line per (source, mode). Usage: CoverageProbe <corpus.jsonl> <results.jsonl>
+// result line per (source, mode). An accepted input carries the SHA-256 of its
+// markup and stylesheet, for the golden corpus (golden.py).
+// Usage: CoverageProbe <corpus.jsonl> <results.jsonl>
 import Foundation
+import SwiftMathDigest
 import SwiftMathStructural
 
 struct Case: Decodable { let source: String; let modes: [String] }
-struct Result: Encodable, Sendable { let source: String; let mode: String; let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int }
+struct Result: Encodable, Sendable { let source: String; let mode: String; let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int; var digest: String? = nil }
 
 let args = CommandLine.arguments
 guard args.count == 3 else {
@@ -33,8 +36,9 @@ func probe(_ inputs: [(String, String)]) -> [Result] {
         let start = DispatchTime.now()
         func ms() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000) }
         do {
-            _ = try engine.render(source, mode: mode == "display" ? .display : .inline)
-            results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms()))
+            let document = try engine.render(source, mode: mode == "display" ? .display : .inline)
+            let digest = Digest.hex(Digest.sha256(Data((document.markup + "\n\u{0}\n" + document.stylesheet).utf8)))
+            results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms(), digest: digest))
         } catch let failure as MathMLFailure {
             results.set(i, Result(source: source, mode: mode, ok: false, stage: failure.stage.rawValue,
                                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms()))

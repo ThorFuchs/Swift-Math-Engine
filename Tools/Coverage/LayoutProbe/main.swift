@@ -10,6 +10,7 @@
 import Foundation
 import SwiftMathModel
 import SwiftMathCatalog
+import SwiftMathDigest
 import SwiftMathTeX
 import SwiftMathEngine
 import SwiftMathNotation
@@ -163,7 +164,7 @@ struct Engine {
         katex = try KaTeXFonts(dump, RegistrySnapshot.w24EverydayOwnerSelectionsShared())
     }
 
-    func route(_ name: String, _ source: String, _ mode: String, face: OpenTypeMathFace?) throws {
+    func route(_ name: String, _ source: String, _ mode: String, face: OpenTypeMathFace?) throws -> LayoutResult {
         let document = SourceDocument(key: .init(documentID: "probe", revision: 0), text: source, profile: .katex0191)
         let request: CompileRequest
         do { request = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode == "display" ? .display : .inline, budgets: .init()) }
@@ -183,14 +184,13 @@ struct Engine {
                 let layoutRequest = try LayoutRequest(notation: notation, profile: selected, nominalSize: size, resources: closure)
                 try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
                 defer { try? gate.end() }
-                do { _ = try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layoutWithSelections(layoutRequest).outcome) }
+                do { return try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layoutWithSelections(layoutRequest).outcome) }
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
             } else {
                 let layoutRequest = try LayoutRequest(notation: notation, profile: .rhoeTeXW24, nominalSize: size, resources: katex.closure)
-                do { _ = try require(KaTeXLayout(metrics: katex.metrics).layout(layoutRequest)) }
+                do { return try require(KaTeXLayout(metrics: katex.metrics).layout(layoutRequest)) }
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
             }
-            return
         }
         guard let selection = macroSelections[name] else { throw Failure(stage: "request", message: "unknown route") }
         let compilation: AuthenticatedMacroCompilation
@@ -215,29 +215,32 @@ struct Engine {
             let layoutRequest = try LayoutRequest(notation: compilation.notation, profile: profile, nominalSize: size, resources: closure)
             try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
             defer { try? gate.end() }
-            do { _ = try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layout(layoutRequest)) }
+            do { return try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layout(layoutRequest)) }
             catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
         } else {
             do {
-                if shared { _ = try require(KaTeXLayout(metrics: katex.metrics).layoutSharedMacro(compilation, spaces: katex.sharedSpaces(selection), nominalSize: size)) }
-                else { _ = try require(KaTeXLayout(metrics: katex.metrics).layoutMacro(compilation, nominalSize: size, resources: katex.closure)) }
+                if shared { return try require(KaTeXLayout(metrics: katex.metrics).layoutSharedMacro(compilation, spaces: katex.sharedSpaces(selection), nominalSize: size)) }
+                return try require(KaTeXLayout(metrics: katex.metrics).layoutMacro(compilation, nominalSize: size, resources: katex.closure))
             } catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
         }
     }
 
     /// As HeadlessEngine.renderLatest: the first route that lays out wins; a
     /// later-stage failure is reported in preference to source rejections.
-    func latest(_ source: String, _ mode: String, face: OpenTypeMathFace?) -> (ok: Bool, route: String?, stage: String, message: String, trace: [String]) {
+    func latest(_ source: String, _ mode: String, face: OpenTypeMathFace?) -> (ok: Bool, route: String?, stage: String, message: String, trace: [String], digest: String?) {
         var later: (String, Failure)?, trace: [String] = []
         for name in latestOrder where face != nil || !name.hasPrefix("math") || name == "math" {
-            do { try route(name, source, mode, face: face); return (true, name, "", "", trace) }
+            do {
+                let result = try route(name, source, mode, face: face)
+                return (true, name, "", "", trace, Digest.hex(Digest.sha256(Data(result.displayList.drawingFingerprint.utf8))))
+            }
             catch let f as Failure {
                 trace.append("\(name): [\(f.stage)] \(f.message)")
                 if f.stage != "source" && later == nil { later = (name, f) }
             } catch { trace.append("\(name): \(error)") }
         }
-        if let later { return (false, later.0, later.1.stage, later.1.message, trace) }
-        return (false, nil, "source", "Source compilation failed", trace)
+        if let later { return (false, later.0, later.1.stage, later.1.message, trace, nil) }
+        return (false, nil, "source", "Source compilation failed", trace, nil)
     }
 }
 
@@ -250,7 +253,7 @@ if args.count == 5, args[2] != "--batch" {
 } else if args.count == 5 {
     let engine = try Engine(args[1])
     struct Input: Decodable { let source: String; let mode: String }
-    struct Row: Encodable { let source, mode, backend: String; let ok: Bool; let route: String?; let stage, message: String }
+    struct Row: Encodable { let source, mode, backend: String; let ok: Bool; let route: String?; let stage, message: String; let digest: String? }
     let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     var out = Data()
     for line in try String(contentsOfFile: args[3], encoding: .utf8).split(separator: "\n") {
@@ -258,7 +261,7 @@ if args.count == 5, args[2] != "--batch" {
         let backends: [(String, OpenTypeMathFace?)] = [("kaTeXFonts", nil), ("openType", .stixTwo)] + (engine.dump.ibmplex == nil ? [] : [("ibmPlex", .ibmPlex)])
         for (backend, face) in backends {
             let r = engine.latest(input.source, input.mode, face: face)
-            out += try encoder.encode(Row(source: input.source, mode: input.mode, backend: backend, ok: r.ok, route: r.route, stage: r.stage, message: r.message))
+            out += try encoder.encode(Row(source: input.source, mode: input.mode, backend: backend, ok: r.ok, route: r.route, stage: r.stage, message: r.message, digest: r.digest))
             out += Data("\n".utf8)
         }
     }

@@ -14,7 +14,13 @@ Each case keeps the modes (inline, display) in which KaTeX accepts it. A case is
 
 This measures source acceptance and MathML export. It does not compare the output with KaTeX.
 
-The native renderer has its own measurement on macOS (see below). There, a case is covered for a backend when the public `HeadlessEngine` draws it as PDF with that backend. The KaTeX fonts and OpenType each have a ledger: [ledger-native-katex-fonts.json](../../Docs/Coverage/ledger-native-katex-fonts.json) and [ledger-native-opentype.json](../../Docs/Coverage/ledger-native-opentype.json).
+The native renderer has its own measurement on macOS (see below). There, a case is covered for a backend when the public `HeadlessEngine` draws it as PDF with that backend. The KaTeX fonts, OpenType (STIX Two) and IBM Plex each have a ledger: [ledger-native-katex-fonts.json](../../Docs/Coverage/ledger-native-katex-fonts.json), [ledger-native-opentype.json](../../Docs/Coverage/ledger-native-opentype.json) and [ledger-native-ibm-plex.json](../../Docs/Coverage/ledger-native-ibm-plex.json).
+
+## Golden corpus
+
+The ledgers record what is accepted. The golden corpus in [Docs/Coverage/golden](../../Docs/Coverage/golden) records what comes out: for every input a target accepts, a hash of its output. For MathML this is the markup and stylesheet. For a native backend it is the drawing of the display list (glyphs, rules, paths and metrics, rounded to 1/1000 point, without internal identities). It is the regression oracle of [ADR 0001](../../Docs/ADR-0001-ONE-GRAMMAR.md): internal routes and grammar versions may be merged or removed as long as the golden corpus does not change.
+
+`golden.py` checks each target after its ledger. It fails when an input is newly accepted, no longer accepted, or renders differently, and lists those inputs. `--update` rewrites the golden files together with the ledgers. When a check fails, the new file is also printed in gzip and base64 between markers, so that a native run in CI can be recorded.
 
 ## Running
 
@@ -36,7 +42,7 @@ CI runs the check on every push.
 python3 Tools/Coverage/native.py
 ```
 
-This builds `NativeCoverageProbe` in release mode and renders the corpus as PDF with both backends. It runs the corpus in shards. If a shard crashes or hangs, it runs again one input at a time; the input that brings the renderer down is reported and counted as missing. Then both backends are checked against their ledgers, with the same rules as above. `--update` rewrites both ledgers. A target without a ledger prints the ledger it would write, so that a first run in CI can be committed. CI runs the native check on every push.
+This builds `NativeCoverageProbe` in release mode and renders the corpus as PDF with all three backends. It runs the corpus in shards. If a shard crashes or hangs, it runs again one input at a time; the input that brings the renderer down is reported and counted as missing. Then each backend is checked against its ledger and golden file, with the same rules as above. `--update` rewrites them. A target without a ledger prints the ledger it would write, so that a first run in CI can be committed. CI runs the native check on every push.
 
 ## Regenerating the corpus
 
