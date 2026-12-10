@@ -105,19 +105,6 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
     package let budgets: EngineBudgets
 
     package init(_ draft: NotationDraft, budgets: EngineBudgets = .init()) throws {
-        try self.init(draft, budgets: budgets, authenticatedText: false)
-    }
-
-    package init(_ draft: NotationDraft, budgets: EngineBudgets, authenticatedText: Bool, authenticatedMacro: Bool = false) throws {
-        let macroProducer = (MacroCompilationContract.isLatest(draft.producer))
-        guard authenticatedMacro || !macroProducer else {
-            throw ContractError.invalid("Macro notation requires live authenticated compilation")
-        }
-        let sharedV15Producer = MacroCompilationContract.isLatest(draft.producer)
-        guard !authenticatedMacro || (macroProducer && (!authenticatedText || sharedV15Producer)),
-              !sharedV15Producer || (authenticatedMacro && authenticatedText) else {
-            throw ContractError.invalid("Invalid macro authentication context")
-        }
         try draft.sources.validate(budgets: budgets)
         guard draft.atomContractRevision == nil || draft.atomContractRevision == SymbolAtomContract.revision
             || draft.atomContractRevision == FontStyleContract.revision || draft.atomContractRevision == OperatorDelimiterContract.revision
@@ -139,7 +126,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // Existing decodable documents have no authority for text data.
             // A future explicit authenticated selection must validate it via a
             // separate path before any backend can consume it.
-            try W24Contract.validateRelation(node,in:draft,authenticatedMacro:authenticatedMacro)
+            try W24Contract.validateRelation(node,in:draft,authenticatedMacro:false)
             guard node.origin.spans.count <= budgets.tokens,
                   node.origin.expansions.count <= budgets.expansionSteps else {
                 throw ContractError.limitExceeded("origin records")
@@ -147,7 +134,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard nodes.updateValue(node, forKey: node.id) == nil else {
                 throw ContractError.invalid("Duplicate notation node ID")
             }
-            try draft.sources.validate(node.origin, allowGeneratedRelation: authenticatedMacro && sharedV15Producer)
+            try draft.sources.validate(node.origin)
             guard operators || !node.origin.expansions.contains(where: { $0.operatorDefinition != nil }) else {
                 throw ContractError.invalid("Operator expansion requires schema5")
             }
@@ -304,8 +291,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard source.text.utf8.count <= remainingRelationBytes else { throw ContractError.limitExceeded("relation definition bytes") }
             remainingRelationBytes -= source.text.utf8.count
         }
-        if authenticatedText { try TextCompilationContract.validate(draft, budgets: budgets, sharedMacro: sharedV15Producer) }
-        self.schemaVersion = authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : authenticatedText ? (draft.sources.primary.profile == .katex0191TextV4 ? TextCompilationContract.expandedNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV3 ? TextCompilationContract.accentNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV2 ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
+        self.schemaVersion = draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
             : (draft.nodes.contains { $0.compatibilityFace != nil } || !pinned.isEmpty
                 ? GreekAtomContract.schemaVersion : EngineContract.schemaVersion)
         self.draft = draft; self.budgets = budgets

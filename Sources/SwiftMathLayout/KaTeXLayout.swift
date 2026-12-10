@@ -63,25 +63,14 @@ package struct KaTeXLayout: MathLayingOut {
         }
         let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
             && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
-        let textMatch = textSpace != nil && (accentText
-            ? request.notation.draft.sources.primary.profile == .katex0191TextV3 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.accentCompilerProducer)
-            : unicodeText
-            ? request.notation.draft.sources.primary.profile == .katex0191TextV2 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.unicodeCompilerProducer)
-            : request.notation.draft.sources.primary.profile == .katex0191TextV1 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.compilerProducer))
-        let macroSharedV15 = request.profile == .rhoeTeXMacroSharedV15
-        let macroMatch = authenticatedMacro && (macroSharedV15 ? textSpace != nil : textSpace == nil) && (macroSharedV15)
-            && request.notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
-            && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-            && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
-        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), unified || oldMatch || textMatch || macroMatch else {
+        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), unified || oldMatch else {
             return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
         }
         guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
         guard request.notation.draft.atomContractRevision == FeatureContract.revision,
-              unified || request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
-                  ? metrics.context.notationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) else {
+              unified || request.notation.schemaVersion == metrics.context.notationSchemaVersion else {
             return .unsupported([diagnostic(.resourceMismatch, "Notation requires its explicit preparation context/schema; historical contexts stay frozen")])
         }
         if request.notation.draft.registry != metrics.selection?.registry {

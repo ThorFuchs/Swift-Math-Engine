@@ -89,11 +89,12 @@ package struct CoreExporter: CoreExporting {
     package init() throws { self.init(registry: try .firstSlice()) }
 
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
-        try exportInternal(notation, target: target, authenticatedText: true, macroShared: presentationPolicy == .structuralW26, unified: true)
+        try exportInternal(notation, target: target)
     }
 
-    private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget,
-                                authenticatedText: Bool, authenticatedMacro: Bool = false, macroScripts: Bool = false, macroStructures: Bool = false, macroExtendedStructures: Bool = false, macroDefinitions: Bool = false, macroDefinitionsV2: Bool = false, macroBuiltins: Bool = false, macroShared: Bool = false, macroSharedV2: Bool = false, macroSharedV3: Bool = false, macroSharedV4: Bool = false, macroSharedV5: Bool = false, macroSharedV6: Bool = false, macroSharedV7: Bool = false, macroSharedV8: Bool = false, macroSharedV9: Bool = false, macroSharedV10: Bool = false, macroSharedV11: Bool = false, macroSharedV12: Bool = false, macroSharedV13: Bool = false, macroSharedV14: Bool = false, macroSharedV15: Bool = false, unified: Bool = false) throws -> CoreExportOutcome {
+    private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
+        // The one grammar: text and macro expansion are part of every source.
+        let authenticatedText = true, macroShared = presentationPolicy == .structuralW26
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
             .init(code: code, severity: .error, backend: .core,
                   sourceProfile: notation.draft.sources.primary.profile,
@@ -107,37 +108,12 @@ package struct CoreExporter: CoreExporting {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])
         }
         let styledText = presentationPolicy == .textStylesV2 || macroShared
-        guard !styledText || authenticatedText else {
-            return .unsupported([diagnostic(.resourceMismatch, "Text style policy requires a live authenticated text compilation")])
-        }
-        let expandedText = unified || authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV4
-        let accentText = authenticatedText && (notation.draft.sources.primary.profile == .katex0191TextV3 || expandedText)
-        let unicodeText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV2
-        let outputProducer = unified ? historicalProducer : authenticatedMacro ? (macroSharedV15 ? "RC1.S2.presentation.macro.shared.v15" : macroSharedV14 ? "RC1.S2.presentation.macro.shared.v14" : macroSharedV13 ? "RC1.S2.presentation.macro.shared.v13" : macroSharedV12 ? "RC1.S2.presentation.macro.shared.v12" : macroSharedV11 ? "RC1.S2.presentation.macro.shared.v11" : macroSharedV10 ? "RC1.S2.presentation.macro.shared.v10" : macroSharedV9 ? "RC1.S2.presentation.macro.shared.v9" : macroSharedV8 ? "RC1.S2.presentation.macro.shared.v8" : macroSharedV7 ? "RC1.S2.presentation.macro.shared.v7" : macroSharedV6 ? "RC1.S2.presentation.macro.shared.v6" : macroSharedV5 ? "RC1.S2.presentation.macro.shared.v5" : macroSharedV4 ? "RC1.S2.presentation.macro.shared.v4" : macroSharedV3 ? "RC1.S2.presentation.macro.shared.v3" : macroSharedV2 ? "RC1.S2.presentation.macro.shared.v2" : macroShared ? "RC1.S2.presentation.macro.shared.v1" : macroBuiltins ? "RC1.S2.presentation.macro.builtins.v1" : macroDefinitionsV2 ? "RC1.S2.presentation.macro.definitions.v2" : macroDefinitions ? "RC1.S2.presentation.macro.definitions.v1" : macroExtendedStructures ? "RC1.S2.presentation.macro.structures.v2" : macroStructures ? "RC1.S2.presentation.macro.structures.v1" : macroScripts ? "RC1.S2.presentation.macro.symbols-scripts.v1" : "RC1.S2.presentation.macro.symbols.v1") : authenticatedText ? (expandedText ? "E26.M.presentation.text.expanded.v1" : accentText ? "E26.M.presentation.text.accent.v1" : unicodeText ? "E26.M.presentation.text.unicode.v1" : styledText ? "E26.M.presentation.text.v2" : "E26.M.presentation.text.v1") : historicalProducer
+        let accentText = true, unicodeText = false, outputProducer = historicalProducer
         let w26Presentation = presentationPolicy == .structuralW26 || styledText
         let w25Presentation = presentationPolicy == .structuralW25 || w26Presentation
         if supportsW24Source {
-            let textV1 = notation.schemaVersion == TextCompilationContract.notationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.compilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV1 && w26Presentation
-            let textV2 = notation.schemaVersion == TextCompilationContract.unicodeNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.unicodeCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV2 && styledText
-            let textV3 = notation.schemaVersion == TextCompilationContract.accentNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.accentCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV3 && styledText
-            let textV4 = notation.schemaVersion == TextCompilationContract.expandedNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.expandedCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV4 && styledText
-            let textMatch = authenticatedText && (textV1 || textV2 || textV3 || textV4)
-            let oldMatch = !authenticatedText && notation.schemaVersion == W24Contract.notationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-                && notation.draft.sources.primary.profile == W24Contract.sourceProfile
-            let macroMatch = authenticatedMacro && notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
-                && notation.draft.sources.primary.profile == W24Contract.sourceProfile && w26Presentation
-            guard target == .presentationW23, unified || textMatch || oldMatch || macroMatch else {
-                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
+            guard target == .presentationW23 else {
+                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the Presentation target")])
             }
         }
         guard middleSpacing == .legacyRelations || supportsW24Source else {
@@ -159,11 +135,10 @@ package struct CoreExporter: CoreExporting {
         let fontContext = operatorContext || registry.manifest.atomContractRevision == FontStyleContract.revision
         let symbolContext = fontContext || registry.manifest.atomContractRevision == SymbolAtomContract.revision
         guard notation.draft.atomContractRevision == (featureContext ? FeatureContract.revision : (authoringContext ? AuthoringContract.revision : (tableContext ? TableContract.revision : (operatorContext ? OperatorDelimiterContract.revision : (fontContext ? FontStyleContract.revision
-            : (symbolContext ? SymbolAtomContract.revision : nil)))))),
-              unified || !symbolContext || notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : authenticatedText ? (expandedText ? TextCompilationContract.expandedNotationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : supportsW24Source ? W24Contract.notationSchemaVersion : (featureContext ? FeatureContract.schemaVersion : (authoringContext ? AuthoringContract.schemaVersion : (tableContext ? TableContract.schemaVersion : (operatorContext ? OperatorDelimiterContract.schemaVersion : (fontContext ? FontStyleContract.schemaVersion : SymbolAtomContract.schemaVersion)))))) else {
+            : (symbolContext ? SymbolAtomContract.revision : nil)))))) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core notation/registry atom contracts differ")])
         }
-        if authenticatedText && !styledText {
+        if !styledText {
             for node in notation.draft.nodes {
                 if case .scope(let command, _, _, _) = node.textIntent, command != .text {
                     return .unsupported([diagnostic(.unsupportedFeature, "Text style output is not yet represented by this Presentation policy", node: node)])

@@ -34,12 +34,6 @@ package enum SourceProfile: String, Codable, Hashable, Sendable {
     case katex019 = "KaTeXCompatibility.v0_19_0"
     /// Additive W23 selector. Declaring it does not admit a compiler or RC1 parity.
     case katex0191 = "KaTeXCompatibility.v0_19_1"
-    /// Explicit text-construction capability; never an alias for the old source profile.
-    case katex0191TextV1 = "KaTeXCompatibility.v0_19_1.text.v1"
-    /// Separate finite Unicode text source selection; v1 stays frozen.
-    case katex0191TextV2 = "KaTeXCompatibility.v0_19_1.text.v2"
-    case katex0191TextV3 = "KaTeXCompatibility.v0_19_1.text.v3"
-    case katex0191TextV4 = "KaTeXCompatibility.v0_19_1.text.v4"
 }
 
 package enum LayoutProfile: String, Codable, Hashable, Sendable {
