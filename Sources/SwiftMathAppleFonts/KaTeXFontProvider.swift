@@ -48,7 +48,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             throw ContractError.invalid("Operator preparation requires its matching explicit finite selection")
         }
         guard let selection else {
-            throw ContractError.invalid("Font preparation requires exact explicit selection
+            throw ContractError.invalid("Font preparation requires exact explicit selection")
         }
         guard let tableSelection, tableSelection.registry == operatorSelection.registry,
               tableSelection.environments.allSatisfy({ context.admitsTableEnvironment($0) }) else {
