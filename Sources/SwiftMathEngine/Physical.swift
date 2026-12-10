@@ -77,7 +77,9 @@ extension MathEngine {
         #elseif canImport(SwiftMathFreeType)
         let equationWidth = try checkedEquationWidth(expression, options: options)
         guard !outputs.isEmpty, outputs.count <= 8 else { throw MathOutputError(.failed, "One to eight outputs are required") }
-        guard options.fontProvider == nil else { throw MathOutputError(.unsupported, "Custom fonts are not supported on Linux") }
+        if options.fontProvider != nil && options.profile != .openTypeMath {
+            throw MathOutputError(.unsupported, "Custom KaTeX fonts are not supported")
+        }
         guard case .macro(let compilation) = expression.storage else {
             throw MathOutputError(.unsupported, "Physical output currently requires source macro mode")
         }
@@ -90,6 +92,13 @@ extension MathEngine {
         let snapshots: [MathRenderedOutput]
         do {
             let color = (options.foreground.red, options.foreground.green, options.foreground.blue, options.foreground.alpha)
+            let customMathData = try options.fontProvider?.mathFontData()
+            var customTextData: [OpenTypeTextFace: Data] = [:]
+            if let provider = options.fontProvider {
+                for face in [MathTextFace.regular, .italic, .bold, .boldItalic] {
+                    if let data = try provider.textFontData(for: face), let native = OpenTypeTextFace(rawValue: face.rawValue) { customTextData[native] = data }
+                }
+            }
             let requested: [FreeTypeSVGRenderer.Output] = outputs.map {
                 switch $0 {
                 case .svg: .svg
@@ -101,7 +110,7 @@ extension MathEngine {
                 ? FreeTypeSVGRenderer.kaTeX(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
                                             padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels, equationWidth: equationWidth)
                 : FreeTypeSVGRenderer.openType(compilation: compilation, registry: expression.registry, pointSize: options.pointSize,
-                                               padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels, equationWidth: equationWidth)
+                                               padding: options.padding, color: color, outputs: requested, maxPixels: options.maxPixels, equationWidth: equationWidth, customMathData: customMathData, customTextData: customTextData)
             snapshots = values.map { value in
                 MathRenderedOutput(data: value.data, mediaType: value.mediaType, width: value.width,
                     height: value.height, baseline: value.baseline,

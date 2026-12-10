@@ -11,18 +11,20 @@ package final class FreeTypeOpenTypeOwner {
     private let font: FreeTypeOutlineFont
     private var active = false
 
-    package init(profile: LayoutProfile) throws {
+    package init(profile: LayoutProfile, custom: CustomOpenTypeMathFont? = nil, bytes supplied: Data? = nil) throws {
         guard profile == .openTypeMacroSharedV15 else { throw ContractError.invalid("Unsupported OpenType profile") }
-        let identity = try OpenTypeW26DotlessContract.resources
-        let bytes = try OpenTypeMathResources.stixW26DotlessData()
-        let decoded = try OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)
+        let identity = try custom?.identity ?? OpenTypeW26DotlessContract.resources
+        let bytes = try supplied ?? OpenTypeMathResources.stixW26DotlessData()
+        let decoded = try custom?.data ?? OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)
         let font = try FreeTypeOutlineFont(bytes: bytes, resource: identity.font)
         let sfnt = try OpenTypeSFNT(bytes: Array(bytes))
-        let accents = try OpenTypeAccentRoleInventory(data: decoded, gsubTable: sfnt.table("GSUB"),
-                                                       rolesData: OpenTypeMathResources.w26AccentRolesData())
-        let decorations = try OpenTypeDecorationRoleInventory(data: decoded, rolesData: OpenTypeMathResources.w26DecorationRolesData())
-        let inventory = try OpenTypeW25FontInventory(data: decoded, profile: .openTypeW25V5)
-        let glyphs = Set(inventory.physicalGlyphs + accents.physicalGlyphs + decorations.physicalGlyphs)
+        let accents: OpenTypeAccentRoleInventory?
+        if custom != nil { accents = try? OpenTypeAccentRoleInventory(customData: decoded, gsubTable: sfnt.table("GSUB")) }
+        else { accents = try OpenTypeAccentRoleInventory(data: decoded, gsubTable: sfnt.table("GSUB"), rolesData: OpenTypeMathResources.w26AccentRolesData()) }
+        let decorations = try custom != nil ? OpenTypeDecorationRoleInventory(customData: decoded)
+            : OpenTypeDecorationRoleInventory(data: decoded, rolesData: OpenTypeMathResources.w26DecorationRolesData())
+        let inventory = try OpenTypeW25FontInventory(data: decoded, profile: .openTypeW25V5, custom: custom != nil)
+        let glyphs = Set(inventory.physicalGlyphs + (accents?.physicalGlyphs ?? []) + decorations.physicalGlyphs)
         guard !glyphs.isEmpty, glyphs.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs else {
             throw ContractError.invalid("Invalid OpenType physical glyph inventory")
         }

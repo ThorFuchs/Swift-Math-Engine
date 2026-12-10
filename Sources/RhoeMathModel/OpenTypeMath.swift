@@ -215,14 +215,31 @@ public struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
         let dotlessSelection = revision == OpenTypeW26DotlessContract.resourceRevision
             && manifestSHA256.hex == OpenTypeW26DotlessContract.manifestSHA256
             && semanticMap == dotlessMap
-        guard oldSelection || delimiterSelection || w23Selection || w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection, font == (try OpenTypeMathContract.stixFont()),
-              mathSHA256.hex == OpenTypeMathContract.mathSHA256,
-              decoderRevision == OpenTypeMathContract.decoderRevision, devicePolicy == OpenTypeMathContract.devicePolicy else {
+        let customSelection = revision == Self.customRevision && semanticMap == dotlessMap
+            && manifestSHA256.hex == Self.customManifestSHA256 && font.faceIndex == 0
+            && font.variations.isEmpty && font.features.isEmpty
+            && font.id.rawValue == "custom-math/sha256/" + font.binarySHA256.hex
+        let pinnedFont = try OpenTypeMathContract.stixFont()
+        let pinnedSelection = (oldSelection || delimiterSelection || w23Selection || w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection)
+            && font == pinnedFont && mathSHA256.hex == OpenTypeMathContract.mathSHA256
+        guard (pinnedSelection || customSelection), decoderRevision == OpenTypeMathContract.decoderRevision,
+              devicePolicy == OpenTypeMathContract.devicePolicy else {
             throw ContractError.invalid("Unadmitted OpenType resource selection")
         }
         self.revision = revision; self.font = font; self.mathSHA256 = mathSHA256; self.manifestSHA256 = manifestSHA256
         self.decoderRevision = decoderRevision; self.devicePolicy = devicePolicy; self.semanticMap = semanticMap
     }
+    /// Separate identity for an explicitly supplied standalone static face.
+    package static let customRevision = "SM07.5.custom-math-resource.v1"
+    package static let customManifest = "SM07.5 custom OpenType MATH resource contract v1; static face 0; SHA-256 font and MATH; W26 semantic map; design units"
+    package static let customManifestSHA256 = "2c88cee916ef3a9399a58ec96f50bce9a97af0fab02c2f76c23f2bc5444f81fd"
+    package var isCustom: Bool { revision == Self.customRevision }
+    package static func custom(font: FontResource, mathSHA256: SHA256Digest) throws -> Self {
+        try Self(revision: customRevision, font: font, mathSHA256: mathSHA256,
+            manifestSHA256: SHA256Digest(customManifestSHA256), decoderRevision: OpenTypeMathContract.decoderRevision,
+            devicePolicy: OpenTypeMathContract.devicePolicy, semanticMap: OpenTypeW26DotlessContract.logicalMapIdentity)
+    }
+
     public static func stixO1() throws -> Self {
         try Self(revision: OpenTypeMathContract.resourceRevision, font: OpenTypeMathContract.stixFont(),
             mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeMathContract.manifestSHA256),

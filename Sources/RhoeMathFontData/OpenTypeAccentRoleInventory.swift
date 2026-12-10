@@ -107,6 +107,37 @@ public struct OpenTypeAccentRoleInventory: Sendable {
         physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }; mappings = mapping; gsub = decoded
     }
 
+    /// Derive the custom face's active math GSUB substitutions and physical closure.
+    package init(customData data: OpenTypeFontData, gsubTable: [UInt8]) throws {
+        let decoded = try OpenTypeGSUBAccentInventory(data: data, table: gsubTable, custom: true)
+        var selected: [OpenTypeW26AccentContract.PhysicalRole: [GlyphID: GlyphID]] = [:]
+        var physical = Set<GlyphID>()
+        for lookup in decoded.lookups {
+            let role: OpenTypeW26AccentContract.PhysicalRole = lookup.feature == .dtls ? .aboveAccentDotlessBase : .flattenedAboveAccentChosenMark
+            var mapping = selected[role] ?? [:]
+            let pairs = Dictionary(uniqueKeysWithValues: lookup.pairs.map { ($0.source.id, $0.substitute.id) })
+            let sources = Set(mapping.keys).union(pairs.keys)
+            guard sources.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs else { throw OpenTypeDecodeFailure.budget("custom GSUB mappings") }
+            for source in sources {
+                let current = mapping[source] ?? source
+                let next = pairs[current] ?? current
+                if next == source { mapping.removeValue(forKey: source) } else { mapping[source] = next }
+            }
+            selected[role] = mapping
+            for pair in lookup.pairs { physical.insert(pair.source.id); physical.insert(pair.substitute.id) }
+        }
+        for glyph in Array(physical) {
+            for direction in [OpenTypeConstructionDirection.horizontal, .vertical] {
+                if let construction = try data.construction(of: glyph, direction: direction) {
+                    physical.formUnion(construction.variants.map(\.glyph))
+                    physical.formUnion(construction.assembly?.parts.map(\.glyph) ?? [])
+                }
+            }
+        }
+        guard physical.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs else { throw OpenTypeDecodeFailure.budget("custom GSUB physical closure") }
+        physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }; mappings = selected; gsub = decoded
+    }
+
     package func substitute(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) -> GlyphID? {
         mappings[role]?[glyph]
     }

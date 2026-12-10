@@ -1,5 +1,6 @@
 import Foundation
 import RhoeMathModel
+import RhoeMathFontData
 import RhoeMathCatalog
 import RhoeMathLayout
 import RhoeMathNotation
@@ -47,14 +48,21 @@ package enum FreeTypeSVGRenderer {
     }
     package static func openType(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot,
                                  pointSize: Double, padding: Double, color: (Double, Double, Double, Double),
-                                 outputs: [Output], maxPixels: Int, equationWidth: Double? = nil) throws -> [Result] {
+                                 outputs: [Output], maxPixels: Int, equationWidth: Double? = nil, customMathData: Data? = nil,
+                                 customTextData: [OpenTypeTextFace: Data] = [:]) throws -> [Result] {
         try validate(compilation, registry: registry, pointSize: pointSize, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels)
+        let candidate = try customMathData.map { try CustomOpenTypeMathFont(bytes: $0) }
+        let custom = candidate?.identity.font.binarySHA256.hex == OpenTypeMathContract.fontSHA256 ? nil : candidate
+        if custom != nil && compilation.inspection.draft.nodes.contains(where: { $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
+            throw OpenTypeProjectionFailure(code: .unsupportedFeature, message: "This styled-digit face is not yet supported with a custom math font")
+        }
         if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil || $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
             return try openTypeText(compilation: compilation, registry: registry, pointSize: pointSize, padding: padding,
-                                    color: color, outputs: outputs, maxPixels: maxPixels, equationWidth: equationWidth)
+                                    color: color, outputs: outputs, maxPixels: maxPixels, equationWidth: equationWidth,
+                                    custom: custom, customMathData: customMathData, customTextData: customTextData)
         }
         let projection = try OpenTypeSemanticProjector().projectMacro(compilation)
-        let owner = try FreeTypeOpenTypeOwner(profile: compilation.request.selection.openTypeProfile)
+        let owner = try FreeTypeOpenTypeOwner(profile: compilation.request.selection.openTypeProfile, custom: custom, bytes: custom == nil ? nil : customMathData)
         return try withOwner({
             let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.openTypeProfile,
                                             nominalSize: DrawingPoints(pointSize), resources: owner.closure, overflow: .unbounded,
@@ -75,11 +83,13 @@ package enum FreeTypeSVGRenderer {
     }
 
     private static func openTypeText(compilation: AuthenticatedMacroCompilation, registry: RegistrySnapshot, pointSize: Double, padding: Double,
-                                     color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int, equationWidth: Double?) throws -> [Result] {
+                                     color: (Double, Double, Double, Double), outputs: [Output], maxPixels: Int, equationWidth: Double?,
+                                     custom: CustomOpenTypeMathFont?, customMathData: Data?, customTextData: [OpenTypeTextFace: Data]) throws -> [Result] {
         let projection = try SharedOpenTypeTextProjector().project(compilation)
         let size = try DrawingPoints(pointSize)
         let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
-        let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size, registry: registry, needsDigits: needsDigits)
+        let owner = try FreeTypeOpenTypeTextOwner(profile: compilation.request.selection.openTypeProfile, size: size, registry: registry,
+                                                  needsDigits: needsDigits, custom: custom, customMathData: customMathData, customTextData: customTextData)
         return try withOwner({
             let key = compilation.request.compile.sources.primary.key
             let prepared = try owner.prepare(projection, size: size, token: RequestToken(id: key.documentID, generation: key.revision), equationWidth: equationWidth.map { try DrawingPoints($0) })

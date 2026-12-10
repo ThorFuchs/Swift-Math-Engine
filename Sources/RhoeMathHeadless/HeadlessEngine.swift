@@ -8,6 +8,7 @@ import RhoeMathCatalog
 import RhoeMathTeX
 import RhoeMathNotation
 import RhoeMathMathML
+import RhoeMathFontData
 import RhoeMathAppleFonts
 import RhoeMathLayout
 import RhoeMathQuartz
@@ -338,8 +339,16 @@ public struct HeadlessEngine: Sendable {
 
     private func macroOpenTypeMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                                _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
+        let custom: CustomOpenTypeMathFont?
+        if case .supplied(let supplied) = openTypeResources, let bytes = supplied.math,
+           bytes != (try OpenTypeMathResources.stixW26DotlessData()) {
+            custom = try stage(.resources) { try CustomOpenTypeMathFont(bytes: bytes) }
+        } else { custom = nil }
+        if custom != nil && compilation.inspection.draft.nodes.contains(where: { $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
+            throw HeadlessFailure(.resources, "This styled-digit face is not yet supported with a custom math font", code: .unsupportedFeature)
+        }
         if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil || $0.fontRecipe.map(StyledDigitContract.admits) == true }) {
-            return try sharedOpenTypeTextMany(compilation, request, registry, producer, outputs: outputs)
+            return try sharedOpenTypeTextMany(compilation, request, registry, producer, outputs: outputs, custom: custom)
         }
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
         let shared = compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))
@@ -349,9 +358,9 @@ public struct HeadlessEngine: Sendable {
         let data = try openTypeMathData(structural: shared)
         let selected = compilation.request.selection.openTypeProfile
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try shared ? OpenTypeW26DotlessContract.resources : .stixW24()
-            let accents = try shared ? OpenTypeMathResources.w26AccentRolesData() : nil
-            let decorations = try shared ? OpenTypeMathResources.w26DecorationRolesData() : nil
+            let identity: OpenTypeMathResourceIdentity = try custom?.identity ?? (shared ? OpenTypeW26DotlessContract.resources : .stixW24())
+            let accents = try shared && custom == nil ? OpenTypeMathResources.w26AccentRolesData() : nil
+            let decorations = try shared && custom == nil ? OpenTypeMathResources.w26DecorationRolesData() : nil
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
                                             physicalRoleData: accents, decorationRoleData: decorations)
         }
@@ -368,12 +377,16 @@ public struct HeadlessEngine: Sendable {
     }
 
     private func sharedOpenTypeTextMany(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
-                                    _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput]) throws -> [HeadlessResult] {
+                                    _ registry: RegistrySnapshot, _ producer: String, outputs: [HeadlessOutput], custom: CustomOpenTypeMathFont? = nil) throws -> [HeadlessResult] {
         let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
         let math = try openTypeMathData(structural: true)
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in (compilation.request.selection == .sharedV15 ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces) { faces[face] = try openTypeTextData(face) }
+        let wantedFaces = custom != nil ? OpenTypeTextFace.stixFaces : (compilation.request.selection == .sharedV15 ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces)
+        for face in wantedFaces { faces[face] = try openTypeTextData(face) }
         let owner = try stage(.resources) {
+            if let custom {
+                return try OpenTypeMathTextOwner(customMathData: math, identity: custom.identity, textData: faces, nominalSize: DrawingPoints(request.pointSize))
+            }
             let needsDigits = compilation.inspection.draft.nodes.contains { $0.fontRecipe.map(StyledDigitContract.admits) == true }
             let digitFonts = try needsDigits ? kaTeXOwner(registry) : nil
             do {
@@ -474,7 +487,7 @@ public struct HeadlessEngine: Sendable {
                 switch face { case .regular: role = .regular; case .italic: role = .italic
                 case .bold: role = .bold; case .boldItalic: role = .boldItalic
                 default: throw HeadlessFailure(.resources, "Unselected supplied text face") }
-                guard let data = supplied.textFaces[role] else { throw HeadlessFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
+                guard let data = supplied.textFaces[role] else { throw HeadlessFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)", code: .unsupportedFeature) }
                 return data
             }
         }

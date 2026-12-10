@@ -29,11 +29,11 @@ public struct OpenTypeW25FontInventory: Encodable, Sendable {
 
     /// Historical callers retain the exact W25 envelope. Only the explicit
     /// E successor selects its additive logical map; physical recipes stay W25.
-    package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
+    package init(data: OpenTypeFontData, profile: LayoutProfile, custom: Bool = false) throws {
         guard profile == .openTypeW25 || profile == .openTypeW25V5 else {
             throw ContractError.invalid("Structural inventory requires its exact selected envelope")
         }
-        let raw = try OpenTypeW23FontInventory(data:data,profile:profile)
+        let raw = try OpenTypeW23FontInventory(data:data,profile:profile,custom:custom)
         var physical = Set(raw.physicalGlyphs), horizontal: [OpenTypeGlyphConstruction] = []
         var records: [Accent] = [], work = raw.workEntries, seen = Set<GlyphID>()
         let byScalar = Dictionary(uniqueKeysWithValues:raw.scalars.map { ($0.logicalScalar,$0) })

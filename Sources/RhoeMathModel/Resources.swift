@@ -146,9 +146,9 @@ public struct FontClosure: Codable, Hashable, Sendable {
             }
         case .openTypeSharedMathText(let identity):
             let expected = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() }
-            guard identity == (try OpenTypeW26DotlessContract.resources),
+            guard (identity == (try OpenTypeW26DotlessContract.resources) || identity.isCustom),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
-                throw ContractError.invalid("Unselected shared STIX math/text closure")
+                throw ContractError.invalid("Unselected shared math/text closure")
             }
         case .openTypeSharedMathTextStyledDigits(let identity):
             let expected = try [identity.font] + OpenTypeTextFace.stixFaces.map { try $0.resource() } + StyledDigitContract.resources()

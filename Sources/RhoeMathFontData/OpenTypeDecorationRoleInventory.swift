@@ -30,6 +30,25 @@ public struct OpenTypeDecorationRoleInventory: Sendable {
         let roles: [Role]
     }
 
+    /// Select only actual horizontal constructions in the supplied face.
+    package init(customData data: OpenTypeFontData) throws {
+        guard data.resource.id.rawValue == "custom-math/sha256/" + data.resource.binarySHA256.hex else {
+            throw ContractError.invalid("Custom decoration resource identity")
+        }
+        var selected: [DecorationKind: OpenTypeGlyphConstruction] = [:], physical = Set<GlyphID>()
+        for (kind, scalar) in OpenTypeW26DecorationContract.decorationScalars.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
+            let glyph: GlyphID
+            do { glyph = try data.glyph(for: scalar) }
+            catch OpenTypeDecodeFailure.missing { continue }
+            guard let construction = try data.construction(of: glyph, direction: .horizontal) else { continue }
+            selected[kind] = construction; physical.insert(glyph)
+            physical.formUnion(construction.variants.map(\.glyph))
+            physical.formUnion(construction.assembly?.parts.map(\.glyph) ?? [])
+            guard physical.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs else { throw OpenTypeDecodeFailure.budget("custom decoration physical closure") }
+        }
+        constructions = selected; physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }
+    }
+
     package init(data: OpenTypeFontData, rolesData: Data) throws {
         guard rolesData.count <= 2*1024*1024,
               Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26DecorationContract.decorationRolesSHA256 else {

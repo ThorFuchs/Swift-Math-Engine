@@ -13,20 +13,31 @@ package final class FreeTypeOpenTypeTextOwner {
     private let digitFonts: FreeTypeKaTeXOwner?
     private var active = false
 
-    package init(profile: LayoutProfile, size: DrawingPoints, registry: RegistrySnapshot, needsDigits: Bool) throws {
-        let math = try FreeTypeOpenTypeOwner(profile: profile)
+    package init(profile: LayoutProfile, size: DrawingPoints, registry: RegistrySnapshot, needsDigits: Bool,
+                 custom: CustomOpenTypeMathFont? = nil, customMathData: Data? = nil,
+                 customTextData: [OpenTypeTextFace: Data] = [:]) throws {
+        if custom != nil && needsDigits { throw OpenTypeProjectionFailure(code: .unsupportedFeature, message: "Custom styled-digit faces are not yet supported") }
+        let math = try FreeTypeOpenTypeOwner(profile: profile, custom: custom, bytes: customMathData)
         do {
             var faces: [OpenTypeTextFace: HarfBuzzTextFace] = [:]
-            for face in OpenTypeTextFace.sharedFaces {
-                faces[face] = try HarfBuzzTextFace(bytes: OpenTypeMathResources.textData(face), face: face, size: size)
+            let selectedFaces = custom == nil ? OpenTypeTextFace.sharedFaces : OpenTypeTextFace.stixFaces
+            for face in selectedFaces {
+                let bytes: Data
+                if custom != nil {
+                    guard let supplied = customTextData[face] else { throw SharedTextShapingFailure("Selected supplementary text face was not supplied") }
+                    bytes = supplied
+                } else { bytes = try OpenTypeMathResources.textData(face) }
+                faces[face] = try HarfBuzzTextFace(bytes: bytes, face: face, size: size)
             }
             let digitFonts = try needsDigits ? FreeTypeKaTeXOwner(registry: registry) : nil
             let digits = try needsDigits ? StyledDigitContract.resources() : []
             if let digitFonts, !digits.allSatisfy({ digitFonts.closure.fonts.contains($0) }) {
                 try? digitFonts.close(); throw ContractError.invalid("Styled-digit provider identity mismatch")
             }
-            let fonts = try Array(Set([math.metrics.identity.font] + OpenTypeTextFace.sharedFaces.map { try $0.resource() } + digits))
-            let closure = try FontClosure(resolution: .openTypeSharedTextFamilies(math.metrics.identity, styledDigits: needsDigits), fonts: fonts, stage: .observed)
+            let fonts = try Array(Set([math.metrics.identity.font] + selectedFaces.map { try $0.resource() } + digits))
+            let resolution: ResourceResolution = custom == nil ? .openTypeSharedTextFamilies(math.metrics.identity, styledDigits: needsDigits)
+                : .openTypeSharedMathText(math.metrics.identity)
+            let closure = try FontClosure(resolution: resolution, fonts: fonts, stage: .observed)
             self.math = math; self.faces = faces; self.closure = closure; self.digitFonts = digitFonts
         } catch { try? math.close(); throw error }
     }
@@ -45,7 +56,7 @@ package final class FreeTypeOpenTypeTextOwner {
         }, mathSymbol: { node in
             try SharedTextMathSymbol.prepare(node, metrics: self.math.metrics, size: size)
         }) { face, text in
-            guard let shaper = faces[face] else { throw ContractError.invalid("Missing selected text face") }
+            guard let shaper = faces[face] else { throw SharedTextShapingFailure("Selected supplementary text face was not supplied") }
             return try shaper.shape(text)
         }
     }

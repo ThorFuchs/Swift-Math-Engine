@@ -7,7 +7,7 @@ public struct OpenTypeConstructionInventory: Encodable, Sendable {
     public let glyphs: [GlyphID]
     private let membership: [OpenTypeConstructionKey: Set<GlyphID>]
 
-    package init(data: OpenTypeFontData) throws {
+    package init(data: OpenTypeFontData, allowMissing: Bool = false) throws {
         guard OpenTypeMathContract.delimiterSemanticScalars.count == 14 else {
             throw OpenTypeDecodeFailure.invalid("changed O3 delimiter preparation scope")
         }
@@ -16,8 +16,11 @@ public struct OpenTypeConstructionInventory: Encodable, Sendable {
         var all = Set<GlyphID>()
         for scalar in OpenTypeMathContract.delimiterSemanticScalars.sorted() {
             let lookup = try OpenTypeMathContract.delimiterConstructionScalar(for: scalar)
-            let base = try data.glyph(for: lookup)
+            let base: GlyphID
+            do { base = try data.glyph(for: lookup) }
+            catch OpenTypeDecodeFailure.missing where allowMissing { continue }
             guard let c = try data.construction(of: base, direction: .vertical) else {
+                if allowMissing { continue }
                 throw OpenTypeDecodeFailure.missing("O3 delimiter construction")
             }
             var physical: Set<GlyphID> = [base]

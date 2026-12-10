@@ -35,13 +35,23 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
                       profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData, digitFonts: digitFonts)
     }
 
+    /// Current custom-math path: supplementary faces must be supplied explicitly
+    /// and match the existing four pinned text-face identities.
+    package convenience init(customMathData: Data, identity: OpenTypeMathResourceIdentity,
+                             textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints) throws {
+        guard identity.isCustom else { throw ContractError.invalid("Expected an explicit custom math identity") }
+        try self.init(mathData: customMathData, textData: textData, nominalSize: nominalSize,
+                      profile: .openTypeMacroSharedV15, physicalRoleData: nil, decorationRoleData: nil, customIdentity: identity)
+    }
+
     private init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
-                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?, digitFonts: KaTeXFontProvider? = nil) throws {
+                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?, digitFonts: KaTeXFontProvider? = nil,
+                 customIdentity: OpenTypeMathResourceIdentity? = nil) throws {
         let extended = profile == .openTypeMacroSharedV15 && Set(textData.keys) == Set(OpenTypeTextFace.sharedFaces)
         guard (Set(textData.keys) == Set(OpenTypeTextFace.stixFaces) || extended), nominalSize.value > 0 else {
             throw ContractError.invalid("Combined owner requires an exact admitted text-face set and a positive size")
         }
-        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? OpenTypeW26DotlessContract.resources : .stixW24()
+        let identity: OpenTypeMathResourceIdentity = try customIdentity ?? ((profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? OpenTypeW26DotlessContract.resources : .stixW24())
         let mathOwner = try OpenTypeFontProvider(data: mathData, identity: identity, profile: profile,
                                                 physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
         do {
@@ -370,7 +380,7 @@ public final class OpenTypeMathTextOwner: NativeFontAccess {
         }, mathSymbol: { node in
             try SharedTextMathSymbol.prepare(node, metrics: self.math.metrics, size: self.size)
         }) { face, text in
-            guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
+            guard let shaper = shapers[face] else { throw SharedTextShapingFailure("Selected supplementary text face was not supplied") }
             let selection = projection.compilation.request.selection
             let shaped = try selection == .sharedV15 ? shaper.shapeSharedV15Text(text)
                 : (selection == .sharedV12 || selection == .sharedV13 || selection == .sharedV14) ? shaper.shapeSharedV12Text(text)

@@ -32,7 +32,7 @@ public struct OpenTypeW23FontInventory: Encodable, Sendable {
 
     /// Shared physical traversal; only package code chooses an exact E envelope.
     /// No caller-authored scalar set/map/coverage payload is accepted.
-    package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
+    package init(data: OpenTypeFontData, profile: LayoutProfile, custom: Bool = false) throws {
         let selected: Set<UInt32>
         let selectedMap, selectedRegistry: RegistryIdentity
         switch profile {
@@ -55,7 +55,9 @@ public struct OpenTypeW23FontInventory: Encodable, Sendable {
         default: throw ContractError.invalid("Raw source inventory requires its exact selected profile")
         }
         let pinned = try OpenTypeMathResourceIdentity.stixO1()
-        guard data.resource == pinned.font, data.mathSHA256 == pinned.mathSHA256,
+        let customIdentity = custom && profile == .openTypeW25V5
+            && data.resource.id.rawValue == "custom-math/sha256/" + data.resource.binarySHA256.hex
+        guard ((data.resource == pinned.font && data.mathSHA256 == pinned.mathSHA256) || customIdentity),
               data.decoderRevision == pinned.decoderRevision, data.devicePolicy == pinned.devicePolicy,
               data.rawDecoderRevision == OpenTypeMathDecoder.revision,
               data.rawMath.decoderRevision == data.rawDecoderRevision,
@@ -82,7 +84,7 @@ public struct OpenTypeW23FontInventory: Encodable, Sendable {
                 records.append(.init(logicalScalar:scalar,glyph:nil)); missing.append(scalar)
             }
         }
-        let automatic = try OpenTypeConstructionInventory(data:data)
+        let automatic = try OpenTypeConstructionInventory(data:data, allowMissing: custom)
         physical.formUnion(automatic.glyphs)
         var constructions: [GlyphID: OpenTypeGlyphConstruction] = [:]
         func include(_ c: OpenTypeGlyphConstruction) throws {
@@ -92,7 +94,7 @@ public struct OpenTypeW23FontInventory: Encodable, Sendable {
             physical.insert(c.key.baseGlyph)
             for v in c.variants { physical.insert(v.glyph) }
             for p in c.assembly?.parts ?? [] { physical.insert(p.glyph) }
-            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.font.glyphCount)) else {
+            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(data.resource.glyphCount)) else {
                 throw OpenTypeDecodeFailure.budget("W23 selected physical glyph closure")
             }
         }

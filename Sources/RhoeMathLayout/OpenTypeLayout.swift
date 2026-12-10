@@ -1304,7 +1304,7 @@ private struct OpenTypeWorker {
             // Preserve the historical W26 refusal. The current source profile
             // explicitly admits the same pinned vector path used by labelled
             // arrows when this one STIX assembly cannot meet its overlap rule.
-            if request.profile == .openTypeMacroSharedV15,
+            if request.profile == .openTypeMacroSharedV15, !metrics.identity.isCustom,
                [.overrightarrow, .underrightarrow, .overleftrightarrow, .underleftrightarrow].contains(intent.kind),
                reason == "active joint below minimum overlap" {
                 return try compatibilityVectorDecoration(node, intent:intent, body:body, size:size)

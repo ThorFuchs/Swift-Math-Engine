@@ -29,7 +29,8 @@ public final class OpenTypeRequestGate {
         else if profile == .openTypeW23 { selected = try .stixW23() }
         else { selected = try profile == .openTypeO3 ? .stixO3() : .stixO1() }
         guard (1...16_384).contains(maximumRequests), case .openTypeMath(let identity) = closure.resolution,
-              identity == selected, closure.stage == .observed, closure.fonts == [identity.font] else {
+              (identity == selected || (identity.isCustom && profile == .openTypeMacroSharedV15)),
+              closure.stage == .observed, closure.fonts == [identity.font] else {
             throw ContractError.invalid("Invalid bounded OpenType owner/resource gate")
         }
         self.closure = closure; self.maximumRequests = maximumRequests; self.assertContext = assertContext
