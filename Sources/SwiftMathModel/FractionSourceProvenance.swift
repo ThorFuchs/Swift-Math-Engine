@@ -29,23 +29,15 @@ package struct FractionSourceProvenance: Codable, Hashable, Sendable {
 }
 
 extension FeatureContract {
-    package static var stretchDotlessSourceRegistry: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-stretch-dotless.v1",
-            digest: SHA256Digest("913ddb25ef9441ee2ff35d200cc9e38e186009f4b8a14ea81664d0c8da7d41cc")) }
-    }
-    package static var stretchDotlessSourceRegistryV2: RegistryIdentity {
-        get throws { try .init(revision:"E18.features-stretch-dotless.v2",digest:SHA256Digest("8db1330b7a9ac43646ee44815e1ea59df0a90c2fe65d3630ed01de55156e40cb")) }
-    }
     static func validateFractionProvenance(_ fraction: GeneralizedFractionIntent, draft: NotationDraft,
         budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
-        let selections = try [stretchDotlessSourceRegistry, TableContract.displaySourceRegistry, stretchDotlessSourceRegistryV2, TableContract.displaySourceRegistryV2, convergenceSourceRegistry]
         let common = draft.registry == (try W23Contract.sourceRegistry)
             && draft.sources.primary.profile == W23Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
         let everyday = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        let selected = selections.contains(draft.registry) || common || everyday
+        let selected = common || everyday
         guard let provenance = fraction.provenance else {
             guard !selected || fraction.command.isPrimary else {
                 throw ContractError.invalid("Selected extended fraction needs original argument provenance")

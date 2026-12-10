@@ -271,7 +271,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard case .table(_, let intent) = node.kind else { return [] }
             let a = intent.authoring
             return (a?.rowDistances.map(\.origin) ?? []) + (a?.horizontalRules.map(\.origin) ?? [])
-                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? []) + intent.ignoredDisplayBreaks.compactMap(\.sizeOrigin)
+                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? [])
         } : []
         let featureOrigins: [NotationOrigin] = features ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard let fraction = node.generalizedFractionIntent else { return [] }

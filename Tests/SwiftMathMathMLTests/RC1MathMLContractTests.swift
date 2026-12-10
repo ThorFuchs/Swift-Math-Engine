@@ -441,7 +441,7 @@ private enum M25Contract {
                 }
             }
             if intent.environment.isDisplayEnvironment {
-                #expect(intent.displayProvenance != nil && intent.ignoredDisplayBreaks.isEmpty)
+                #expect(intent.displayProvenance != nil)
                 #expect(owner.sm02Attribute(forName: "data-display-environment")?.stringValue == intent.environment.rawValue)
                 let distance = try #require(intent.authoring?.rowDistances.first)
                 #expect(distance.length.value == 1 && distance.length.unit == .pt)

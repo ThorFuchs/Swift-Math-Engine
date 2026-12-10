@@ -12,25 +12,18 @@ package struct DisplayEnvironmentProvenance: Codable, Hashable, Sendable {
     }
 }
 extension TableContract {
-    package static var displaySourceRegistry: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-display-dotless.v1", digest: SHA256Digest("f838c82d6e7e2e924f7c2999842649f0ff8e080ac16fc8cbcabcfc18e9a511b6")) }
-    }
-    package static var displaySourceRegistryV2: RegistryIdentity {
-        get throws { try .init(revision:"E18.features-display-dotless.v2",digest:SHA256Digest("e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a")) }
-    }
     static func validateDisplay(_ intent: TableIntent, node: NotationNode, draft: NotationDraft, budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
         guard intent.environment.isDisplayEnvironment else {
-            guard intent.displayProvenance == nil, intent.ignoredDisplayBreaks.isEmpty else { throw ContractError.invalid("Legacy table prohibits new display metadata") }
+            guard intent.displayProvenance == nil else { throw ContractError.invalid("Legacy table prohibits new display metadata") }
             return
         }
-        let selections = try [displaySourceRegistry, displaySourceRegistryV2, FeatureContract.convergenceSourceRegistry]
         let w23 = draft.registry == (try W23Contract.sourceRegistry)
             && draft.sources.primary.profile == W23Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
         let w24 = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        guard (selections.contains(draft.registry) || w23 || w24), draft.atomContractRevision == FeatureContract.revision,
+        guard w23 || w24, draft.atomContractRevision == FeatureContract.revision,
               draft.mode == .display, let p = intent.displayProvenance else {
             throw ContractError.invalid("Display environment requires exact new selection, original display mode and provenance")
         }
@@ -51,7 +44,6 @@ extension TableContract {
               node.origin.spans.contains(where: { $0.source == source.key && $0.start <= p.beginCommand.start && $0.end >= p.endName.end }) else {
             throw ContractError.invalid("Display environment original names/order/owner differ")
         }
-        try validateIgnoredDisplayBreaks(intent, draft:draft, budgets:budgets, spanWork:&spanWork, expansionWork:&expansionWork)
         if intent.environment == .alignatStar {
             guard let a = p.alignmentPairArgument, !a.spans.isEmpty,
                   a.spans.count <= budgets.tokens, a.expansions.count <= budgets.expansionSteps,

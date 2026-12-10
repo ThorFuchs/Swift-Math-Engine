@@ -331,7 +331,6 @@ final class W25SourceDelimiterLayoutTests: XCTestCase {
                 for row in rows { for cell in row { XCTAssertFalse(try glyphs(within:cell,document:document,result:result).isEmpty) } }
                 if [5,6,8,9].contains(index) {
                     XCTAssertEqual(intent.environment,.alignStar); XCTAssertNotNil(intent.displayProvenance)
-                    XCTAssertTrue(intent.ignoredDisplayBreaks.isEmpty)
                     let first = try XCTUnwrap(glyphs(within:rows[0][1],document:document,result:result).first)
                     let second = try XCTUnwrap(glyphs(within:rows[1][1],document:document,result:result).first)
                     separations[index] = first.position.y.value-second.position.y.value

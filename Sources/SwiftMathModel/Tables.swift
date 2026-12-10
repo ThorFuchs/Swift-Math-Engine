@@ -41,26 +41,8 @@ package struct TableIntent: Codable, Hashable, Sendable {
     package let alignmentPairs: Int?
     package let authoring: TableAuthoringIntent?
     package let displayProvenance: DisplayEnvironmentProvenance?
-    package let ignoredDisplayBreaks: [IgnoredDisplayBreak]
-    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = []) {
-        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks
-    }
-    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks }
-    package init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(environment:try c.decode(TableEnvironment.self,forKey:.environment),
-            columnAlignments:try c.decode([TableColumnAlignment].self,forKey:.columnAlignments),
-            alignmentPairs:try c.decodeIfPresent(Int.self,forKey:.alignmentPairs),
-            authoring:try c.decodeIfPresent(TableAuthoringIntent.self,forKey:.authoring),
-            displayProvenance:try c.decodeIfPresent(DisplayEnvironmentProvenance.self,forKey:.displayProvenance),
-            ignoredDisplayBreaks:try c.decodeIfPresent([IgnoredDisplayBreak].self,forKey:.ignoredDisplayBreaks) ?? [])
-    }
-    package func encode(to encoder: any Encoder) throws {
-        var c = encoder.container(keyedBy:CodingKeys.self)
-        try c.encode(environment,forKey:.environment);try c.encode(columnAlignments,forKey:.columnAlignments)
-        try c.encodeIfPresent(alignmentPairs,forKey:.alignmentPairs);try c.encodeIfPresent(authoring,forKey:.authoring)
-        try c.encodeIfPresent(displayProvenance,forKey:.displayProvenance)
-        if !ignoredDisplayBreaks.isEmpty { try c.encode(ignoredDisplayBreaks,forKey:.ignoredDisplayBreaks) }
+    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil) {
+        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance
     }
     package var cellStyle: MathStyle { environment.cellStyle }
     package var resetsCellFont: Bool { true }

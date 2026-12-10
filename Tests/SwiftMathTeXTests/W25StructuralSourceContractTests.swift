@@ -194,7 +194,7 @@ final class W25StructuralSourceContractTests: XCTestCase {
             let table = try XCTUnwrap(document.draft.nodes.first { if case .table = $0.kind { return true }; return false })
             guard case .table(_, let config) = table.kind else { return XCTFail("Missing alignment table") }
             XCTAssertEqual(config.columnAlignments, [.right, .left])
-            XCTAssertEqual(config.cellStyle, .display); XCTAssertTrue(config.ignoredDisplayBreaks.isEmpty)
+            XCTAssertEqual(config.cellStyle, .display)
             let distance = try XCTUnwrap(config.authoring?.rowDistances.first)
             XCTAssertEqual(distance.row, 0); XCTAssertEqual(distance.length, .init(value: 1, unit: .pt))
             XCTAssertEqual(try document.draft.sources.primary.slice(XCTUnwrap(distance.origin.spans.first)), #"\\[1pt]"#)
