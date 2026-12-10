@@ -6,7 +6,6 @@ import SwiftMathFontData
 /// document/producer, then verify current token, card and preparation identity.
 /// No fonts, Apple handles, compiler or private prepared-metrics stand-in is used.
 package enum KaTeXEmptyFractionValidation {
-    package static let everydaySourceRevision = "W24.C.empty-fraction-everyday-validation.v1"
 
     /// Outside the finite semantic grammar returns false. An inconsistent actual
     /// result/profile/resource/metric contract throws. This never waives a bar

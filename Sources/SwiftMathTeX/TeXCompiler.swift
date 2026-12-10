@@ -10,12 +10,6 @@ import SwiftMathNotation
 package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
     /// Frozen legacy contexts keep their producer and serialized output contract.
     package static let revision = "W01.B.TeX.v2"
-    package static let greekRevision = "W07.B.TeX.greek.v2"
-    package static let symbolsRevision = "W08.B.TeX.symbols.v1"
-    package static let fontStyleRevision = "W09.B.TeX.fontstyle.v1"
-    package static let operatorDelimiterRevision = "W10.B.TeX.opdelim.v1"
-    package static let tablesRevision = "W13.B.TeX.tables.v1"
-    package static let tablesStretchRevision = "W13.B.TeX.tables.v2"
     package let registry: RegistrySnapshot
     let fontRecipes: [FontRecipeKey: FontAtomRecipe]
     package var producerRevision: String {

@@ -102,16 +102,6 @@ package struct FixtureLibrary: Sendable {
                         admissionData: bytes("fixture-library-features-admission"), preserving: loadReview())
     }
 
-    /// Additive reviewed data only. Per-row execution/admission stays separate;
-    /// new schema4 reports bind AdmittedNativeBinding rather than legacy fields.
-    package static func loadE18Profiles() throws -> Self {
-        func bytes(_ name: String) throws -> Data {
-            guard let url = Bundle.module.url(forResource:name,withExtension:"json") else { throw CatalogError.missingResource }
-            return try Data(contentsOf:url)
-        }
-        return try Self(snapshotData:bytes("fixtures-w19-e18-profiles"),outlineData:bytes("fixture-outline-w19-e18-profiles"),
-            admissionData:bytes("fixture-library-e18-profiles-admission"),preserving:loadFeatures())
-    }
 
 
     /// Exact association only; source acceptance, native availability and

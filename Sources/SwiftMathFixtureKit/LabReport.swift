@@ -52,24 +52,3 @@ package struct FixtureObservation: Codable, Sendable {
     }
 }
 
-package struct LabReport: Codable, Sendable {
-    package let schemaVersion: Int
-    package let evidenceKind: String
-    package let catalogVersion: String
-    package let groupID: String
-    package let host: String
-    package let createdAt: String
-    package let complete: Bool
-    package let observations: [FixtureObservation]
-
-    package init(catalog: FixtureCatalog, groupID: String, observations: [FixtureObservation]) {
-        schemaVersion = 1
-        evidenceKind = "lab-reference-smoke"
-        catalogVersion = catalog.catalogVersion
-        self.groupID = groupID
-        host = ProcessInfo.processInfo.operatingSystemVersionString
-        createdAt = ISO8601DateFormatter().string(from: Date())
-        self.observations = observations
-        complete = observations.allSatisfy { $0.reference.state != .pending }
-    }
-}

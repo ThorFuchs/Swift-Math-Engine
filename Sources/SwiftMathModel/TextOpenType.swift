@@ -25,7 +25,6 @@ package struct TextOpenTypeProjection: Sendable {
 /// scalar. Physical lookup must still report an absent glyph independently.
 package enum TextOpenTypeResourcePolicy {
     package static let revision = "E26.STIXTwoMath.text-resource.v1"
-    package static let projectionRevision = TextOpenTypeProjection.revision
     package static let fontSHA256 = OpenTypeMathContract.fontSHA256
     package static let mathSHA256 = OpenTypeMathContract.mathSHA256
     package static let textScalars: Set<UInt32> = Set(0x21...0x7e).union([0xa0])

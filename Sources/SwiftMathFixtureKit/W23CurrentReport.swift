@@ -5,16 +5,12 @@ import SwiftMathCatalog
 /// One fixture's actual, independently staged result. Saved decoding is
 /// inspection; it never authenticates a live token, resource owner or execution.
 package struct W23CurrentReport: Codable, Sendable {
-    package static let limitsRevision = "E24.CurrentReportLimits.v1"
     /// The existing Lab transport allows 32 MiB/PDF and 128 MiB/artifact set.
     /// Keep those bounds explicit here; the file bound includes base64 expansion,
     /// all model copies, diagnostics, reference and Presentation together.
     package static let maximumFileBytes = 128 * 1024 * 1024
     package static let maximumPDFBytes = 32 * 1024 * 1024
     package static let maximumMathMLBytes = 8_388_608
-    /// Messages have no smaller hidden per-message truncation. This is the
-    /// maximum total diagnostic data within the bounded complete report file.
-    package static let maximumDiagnosticBytes = maximumFileBytes
     package let revision: String
     package let identity: W23ReferenceRequestIdentity
     package let library: FixtureLibraryIdentity

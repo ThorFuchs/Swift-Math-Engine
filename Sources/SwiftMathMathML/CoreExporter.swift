@@ -23,9 +23,6 @@ package enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
 package struct CoreExporter: CoreExporting, TextCoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
     package static let revision = "W01.B.Core.direct.v1"
-    package static let greekRevision = "W07.B.Core.greek.v1"
-    package static let fontStyleRevision = "W09.B.Core.fontstyle.v2"
-    package static let operatorDelimiterRevision = "W10.B.Core.opdelim.v1"
     package static let featureTargetRevision = "W16.Core.features.target.v1"
     package static let featureDisplayTargetRevision = "W18.Core.features-display.target.v1"
     package static let maximumMarkupBytes = 8_388_608

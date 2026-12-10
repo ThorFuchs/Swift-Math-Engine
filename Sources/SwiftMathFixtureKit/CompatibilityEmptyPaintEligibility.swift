@@ -8,8 +8,6 @@ import SwiftMathLayout
 /// Old compatibility and OpenType evidence policies do not call this helper.
 package enum CompatibilityEmptyPaintEligibility {
     package static let revision = "W21.F.authenticated-empty-fraction.v2"
-    package static let commonSourceRevision = "E24.W23.authenticated-empty-fraction.v1"
-    package static let everydaySourceRevision = "E24.W24.authenticated-empty-fraction.v1"
 
     /// New source selection and producer, fresh public B compilation, exact whole
     /// document, and C's independently versioned W24 flat geometry proof.

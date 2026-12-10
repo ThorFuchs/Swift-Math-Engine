@@ -60,27 +60,8 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
     /// Explicit macro-symbol source and layout identity.
     case openTypeMacroSharedV15 = "RC1.S2.OpenType.macro.shared.v15"
     case katex019 = "KaTeXGeometry.v0_19_0"
-    /// Explicit W08 native quality policy; capability still requires a matching backend/context/card.
-    case rhoeTeXQualityV1 = "RhoeTeXQuality.v1"
-    case rhoeTeXFontStyleV1 = "RhoeTeXFontStyle.v1"
-    case rhoeTeXOperatorDelimiterV1 = "RhoeTeXOperatorDelimiter.v1"
-    // Explicit future geometry context; the admitted v1 producer/card stays frozen.
-    case rhoeTeXOperatorDelimiterV2 = "RhoeTeXOperatorDelimiter.v2"
-    /// Opt-in W12 classless-middle policy. Requires its own implemented context and admission.
-    case rhoeTeXOperatorDelimiterV3 = "RhoeTeXOperatorDelimiter.v3"
-    case rhoeTeXTableV1 = "RhoeTeXTable.v1"
-    case rhoeTeXTableV2 = "RhoeTeXTable.v2"
-    case rhoeTeXAuthoringV1 = "RhoeTeXAuthoring.v1"
-    case rhoeTeXAuthoringV2 = "RhoeTeXAuthoring.v2"
     /// Explicit W16 compatibility contexts; preparation alone is not native admission.
     case rhoeTeXFeaturesV1 = "RhoeTeXFeatures.v1"
-    case rhoeTeXFeaturesV2 = "RhoeTeXFeatures.v2"
-    case rhoeTeXFeaturesV3 = "RhoeTeXFeatures.v3"
-    case rhoeTeXFeaturesV4 = "RhoeTeXFeatures.v4"
-    case rhoeTeXFeaturesV5 = "RhoeTeXFeatures.v5"
-    case rhoeTeXFeaturesV6 = "RhoeTeXFeatures.v6"
-    /// Opt-in W20 zero-content ordinary-fraction repair; requires its own admission.
-    case rhoeTeXFeaturesV7 = "RhoeTeXFeatures.v7"
     case openTypeV1 = "OpenTypeMath.v1"
     /// W17 finite raw-glyph atoms/scripts; requires its own actual O0/O1 admission.
     case openTypeO1 = "OpenTypeMath.O1.v1"

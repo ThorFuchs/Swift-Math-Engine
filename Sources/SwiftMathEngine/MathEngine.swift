@@ -106,13 +106,6 @@ package final class MathEngine {
         return .completed(outcome)
     }
 
-    /// Inspection never transfers authority: reactivation recompiles the exact
-    /// current request using the installed frontend.
-    package func recompileTextInspection(_ inspection: TextCompilationInspection,
-                                        current request: TextCompileRequest) throws -> TextCompilationAvailability {
-        guard inspection.request == request else { throw ContractError.invalid("Text inspection belongs to another request") }
-        return try compileText(request)
-    }
     package func compile(_ request: CompileRequest) throws -> CompilationAvailability {
         guard let compiler else { return .unavailable([missing(.source)]) }
         let outcome = try compiler.compile(request)

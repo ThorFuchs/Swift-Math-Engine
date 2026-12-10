@@ -38,26 +38,4 @@ extension RegistrySnapshot {
         try family.validate(commands: manifest.commands)
         return .init(registry: identity, tier: family.tier)
     }
-    package static var featuresPrimaryDotlessIdentity: RegistryIdentity {
-        get throws { try .init(revision: "E16.features-primary-dotless.v1",
-            digest: SHA256Digest("cebd4fe1d6a8631ac0daa31597683a6358f765cf4f0a4e0d98d24bb7ef0e19f2")) }
-    }
-    package static var featuresStretchDotlessIdentity: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-stretch-dotless.v1", digest: SHA256Digest("913ddb25ef9441ee2ff35d200cc9e38e186009f4b8a14ea81664d0c8da7d41cc")) }
-    }
-    package static var featuresStretchDotlessV2Identity: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-stretch-dotless.v2", digest: SHA256Digest("8db1330b7a9ac43646ee44815e1ea59df0a90c2fe65d3630ed01de55156e40cb")) }
-    }
-    package static var featuresDisplayDotlessIdentity: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-display-dotless.v1", digest: SHA256Digest("f838c82d6e7e2e924f7c2999842649f0ff8e080ac16fc8cbcabcfc18e9a511b6")) }
-    }
-    package static var featuresDisplayDotlessV2Identity: RegistryIdentity {
-        get throws { try .init(revision: "E18.features-display-dotless.v2", digest: SHA256Digest("e727e3e79122373e1daedef5bb9d2d692b6dd5b096d7de9a1a1d602d51ee064a")) }
-    }
-    package static var featuresPrimaryIdentity: RegistryIdentity { get throws { try featureIdentity(tier: .primary) } }
-    package static var featuresStretchIdentity: RegistryIdentity { get throws { try featureIdentity(tier: .stretch) } }
-    package static func featureIdentity(tier: FeatureTier) throws -> RegistryIdentity {
-        try .init(revision: "E16.features-" + tier.rawValue + ".v1", digest: SHA256Digest(
-            tier == .primary ? "e80c9efe98db136298512a12597e6cb04a233af93817ddf8565750317a12b363" : "36b3a57e2f8cd4770533e283622bb718a88206dc486d586ffcbdbea07f1a8200"))
-    }
 }

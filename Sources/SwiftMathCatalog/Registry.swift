@@ -191,13 +191,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
     package func feature(_ id: String) -> FeatureRecord? { manifest.features.first { $0.id == id } }
     package func symbol(for input: String) -> SymbolDeclaration? { manifest.symbols.first { $0.input.utf8.elementsEqual(input.utf8) } }
 
-    package static var symbolsMainIdentity: RegistryIdentity {
-        get throws { try .init(revision: "E08.symbols-main.v1", digest: SHA256Digest("851f03ad0fcf499c4bac4c1fb9ff405cbb027d5b3f46c9185829a0c06792db7f")) }
-    }
 
-    package static var symbolsAMSIdentity: RegistryIdentity {
-        get throws { try .init(revision: "E08.symbols-ams.v1", digest: SHA256Digest("ed98add1962633b690dbf040121b38bc7f46fe5014dfbd7288767f5913a0b83e")) }
-    }
 
     package static var symbolsAllIdentity: RegistryIdentity {
         get throws { try .init(revision: "E08.symbols-all.v1", digest: SHA256Digest("0d45a89201300f34fa38e6926c70ec55d0db9d128940908fcdefcc6f942c03a7")) }
@@ -205,13 +199,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
 
     // Explicit E07 data contexts. A snapshot declares inputs; it does not
     // certify compiler/native implementation. Frozen helpers below do not move.
-    package static var greek95Identity: RegistryIdentity {
-        get throws { try .init(revision: "E07.greek95.v1", digest: SHA256Digest("e1461b8aa91f2803585643fa53acd20aec2a291796efe7975409b18b89e37808")) }
-    }
 
-    package static var greek98Identity: RegistryIdentity {
-        get throws { try .init(revision: "E07.greek98.v1", digest: SHA256Digest("5d6992e6a890a88910c15d6bac49d88d210cfc6c2b0c1ac024ab22b8e9749580")) }
-    }
 
     package static var greek123Identity: RegistryIdentity {
         get throws { try .init(revision: "E07.greek123.v1", digest: SHA256Digest("090903e77fa50344565d84debc1a91ac0b2b0614b7ae9fd6f32ac668048926a3")) }
@@ -224,12 +212,6 @@ package struct RegistrySnapshot: Hashable, Sendable {
         }
     }
 
-    package static var selectedIdentity: RegistryIdentity {
-        get throws {
-            try RegistryIdentity(revision: "E05.six-symbols.v1",
-                                 digest: SHA256Digest("b08902320b93f1f4376ba7c0406fcb785e3aad116bef8a586e45ca796122c298"))
-        }
-    }
 
     /// The resource bytes are checked against this admitted digest by the release validator.
     /// For externally supplied manifests, the caller must verify the supplied digest before construction.

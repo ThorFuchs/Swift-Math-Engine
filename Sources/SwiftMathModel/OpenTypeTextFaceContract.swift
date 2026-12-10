@@ -127,11 +127,3 @@ package enum OpenTypeTextFace: String, CaseIterable, Codable, Hashable, Sendable
     }
 }
 
-package enum OpenTypeTextFaceContract {
-    package static let revision = "E26.STIXTwoText.candidate.v1"
-    package static let upstreamCommit = "744a22a4dd626cd14d75728aef34fc8ad7c85db0"
-    package static let oflGitBlob = "11b7b8e8892a6ec8fbe709cc10fa7a12d53a4501"
-    /// IBM Plex Sans 3.006 and IBM Plex Mono 2.005 OTFs, unmodified, from
-    /// github.com/IBM/plex packages/plex-{sans,mono}/fonts/complete/otf.
-    package static let plexCommit = "ba3013d72a8419a22c758cc51c44e04ac7ea565b"
-}

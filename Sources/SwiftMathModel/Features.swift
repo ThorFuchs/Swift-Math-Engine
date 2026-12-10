@@ -48,8 +48,6 @@ package struct DecorationIntent: Codable, Hashable, Sendable {
         guard let count = wideSourceItems else { return nil }
         return count <= 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4
     }
-    /// Brace labels remain real children of the enclosing scripts node, never shared here.
-    package var permitsBraceLabel: Bool { kind.recipe == .brace }
 }
 
 package enum FeatureFractionCommand: String, Codable, Hashable, Sendable, CaseIterable {

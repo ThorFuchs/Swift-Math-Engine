@@ -26,7 +26,7 @@ private struct LibraryControl {
         card = try JSONSerialization.data(withJSONObject: [
             "implementationSHA": String(repeating: "a", count: 40), "operationCheckpointSHA": String(repeating: "b", count: 40),
             "catalogSHA256": admission.catalogSHA256, "registry": ["revision": "model-control", "digest": String(repeating: "1", count: 64)],
-            "budgets": try json(EngineBudgets()), "layoutProfile": "RhoeTeXAuthoring.v2",
+            "budgets": try json(EngineBudgets()), "layoutProfile": "RhoeTeX.W24.v1",
             "compilerProducer": "model-control", "providerProducer": "model-control", "layoutProducer": "model-control",
             "rendererRevision": "model-control", "resources": try json(closure)
         ], options: [.sortedKeys])

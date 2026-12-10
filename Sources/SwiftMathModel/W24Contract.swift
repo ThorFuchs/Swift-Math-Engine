@@ -20,7 +20,6 @@ package enum W24Contract {
     package static func admitsSelectedFontRecipe(_ recipe: FontAtomRecipe) -> Bool {
         W23Contract.admitsSelectedFontRecipe(recipe)
     }
-    package static let rc1Admitted = false
 }
 
 package struct W24SourceSelection: Codable, Hashable, Sendable {

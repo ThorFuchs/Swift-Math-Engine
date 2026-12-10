@@ -16,13 +16,6 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
         try layoutInternal(request, textSpace: nil)
     }
 
-    /// Explicit finite source-to-layout route. The legacy layout method remains closed to macro notation.
-    package func layoutMacro(_ compilation: AuthenticatedMacroCompilation, nominalSize: DrawingPoints,
-                            resources: FontClosure, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
-        let request = try LayoutRequest(notation: compilation.notation, profile: compilation.request.selection.kaTeXProfile,
-                                        nominalSize: nominalSize, resources: resources, overflow: overflow)
-        return try layoutInternal(request, textSpace: nil, authenticatedMacro: true)
-    }
 
     /// Bounded combined source route with the same prepared KaTeX text faces.
     package func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,

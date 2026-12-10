@@ -109,12 +109,6 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         return .prepared(try .init(request: request, providerRevision: producerRevision))
     }
 
-    /// Measure the actual NBSP glyph in the exact verified Main-Regular face.
-    /// The result is separately bound to this closure; historical preparation
-    /// sets and metrics are not changed or relabelled.
-    package func prepareTextSpace() throws -> PreparedTextSpace {
-        try measureTextSpace(face: .main)
-    }
 
     /// A separate style selection: each present face receives its own actual
     /// measured blank. Missing physical faces are never replaced by another.

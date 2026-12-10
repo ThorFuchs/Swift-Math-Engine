@@ -1744,59 +1744,6 @@ private struct OpenTypeWorker {
     }
 }
 
-/// Explicit plain-text route into the existing OpenType layout worker. It uses
-/// the separately issued live projection and measured text glyphs, while the
-/// old OpenTypeLayout initializer and request gate remain unchanged.
-package struct TextOpenTypeLayout: TextOpenTypeLayingOut {
-    package let metrics: PreparedOpenTypeMetrics
-    package let textResources: PreparedOpenTypeText
-    private let gate: OpenTypeRequestGate
-
-    package init(metrics: PreparedOpenTypeMetrics, textResources: PreparedOpenTypeText,
-                requestGate: OpenTypeRequestGate) throws {
-        guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
-              metrics.identity == (try OpenTypeMathResourceIdentity.w24(metrics.identity.face)),
-              metrics.ownerIdentity == requestGate.ownerIdentity,
-              textResources.ownerIdentity == metrics.ownerIdentity,
-              metrics.closure == requestGate.closure, textResources.closure == metrics.closure else {
-            throw ContractError.invalid("OpenType text owner, font or resource policy mismatch")
-        }
-        self.metrics = metrics; self.textResources = textResources; self.gate = requestGate
-    }
-
-    package func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
-        try gate.validate(request)
-        guard request.profile == .openTypeW24, request.resources == metrics.closure,
-              request.notation == projection.compilation.notation,
-              case .unbounded = request.overflow else {
-            throw ContractError.invalid("OpenType text requires its exact live request and owner")
-        }
-        let expectedPolicy = projection.compilation.request.selection == .inlineTextV2
-            ? TextOpenTypeUnicodeResourcePolicy.revision : TextOpenTypeResourcePolicy.revision
-        guard textResources.revision == expectedPolicy else {
-            throw ContractError.invalid("OpenType text source and resource selections differ")
-        }
-        let checked = try TextOpenTypeProjector().project(projection.compilation)
-        guard checked.atoms == projection.atoms else { throw ContractError.invalid("OpenType text projection differs from authenticated source") }
-        func diagnostic(_ code: Diagnostic.Code, _ message: String) -> Diagnostic {
-            .init(code: code, severity: .error, backend: .layout,
-                  sourceProfile: projection.compilation.request.compile.sources.primary.profile, message: message)
-        }
-        do {
-            var worker = try OpenTypeWorker(request: request, metrics: metrics,
-                                            textProjection: checked, textResources: textResources)
-            return .laidOut(try worker.run())
-        } catch let failure as Unsupported {
-            return .unsupported([diagnostic(.unsupportedFeature, failure.message)])
-        } catch OpenTypeDecodeFailure.missing(let message) {
-            return .unsupported([diagnostic(.missingGlyph, message)])
-        } catch OpenTypeDecodeFailure.unsupported(let message) {
-            return .unsupported([diagnostic(.unsupportedFeature, message)])
-        } catch ContractError.limitExceeded(let message) {
-            return .failed([diagnostic(.resourceExhausted, message)])
-        }
-    }
-}
 
 /// Explicit mixed STIX selection; delegates math geometry to the same bounded
 /// OpenType worker while consuming only live, owner-bound shaped text runs.
@@ -1812,17 +1759,6 @@ package struct OpenTypeMixedTextLayout {
     }
     package func layout(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> LayoutResult {
         try evaluate(prepared, projection: projection, captureClusters: false).layout
-    }
-    /// Creates an inspectable sidecar bound to this exact layout and source.
-    package func layoutWithSourceClusters(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> OpenTypeTextClusterArchive {
-        let evaluated = try evaluate(prepared, projection: projection, captureClusters: true)
-        return try OpenTypeTextClusterArchive(layout: evaluated.layout, clusters: evaluated.clusters)
-    }
-    /// Recompute under the live token; decoded sidecars are not authority.
-    package func verifySourceClusters(_ archive: OpenTypeTextClusterArchive, prepared: PreparedOpenTypeMixedText,
-                                     projection: TextOpenTypeStyledProjection) throws {
-        let actual = try layoutWithSourceClusters(prepared, projection: projection)
-        guard archive == actual else { throw ContractError.invalid("Cluster sidecar differs from live source and shaping") }
     }
     private func evaluate(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection,
                           captureClusters: Bool) throws -> (layout: LayoutResult, clusters: [OpenTypeTextClusterArchive.Cluster]) {

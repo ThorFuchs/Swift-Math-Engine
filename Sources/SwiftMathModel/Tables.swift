@@ -9,10 +9,6 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     case subarray, aligned, gathered, alignedat
     case alignStar = "align*", gatherStar = "gather*", alignatStar = "alignat*", equationStar = "equation*", split
 
-    /// Frozen W13 vocabulary in original order; old-profile controls remain23.
-    package static let legacyCases: [Self] = [.matrix,.pmatrix,.bmatrix,.Bmatrix,.vmatrix,.Vmatrix,.smallmatrix,
-        .array,.darray,.cases,.dcases,.rcases,.drcases,.matrixStar,.pmatrixStar,.bmatrixStar,
-        .BmatrixStar,.vmatrixStar,.VmatrixStar,.subarray,.aligned,.gathered,.alignedat]
     package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split]
     package var isDisplayEnvironment: Bool { Self.displayCases.contains(self) }
 

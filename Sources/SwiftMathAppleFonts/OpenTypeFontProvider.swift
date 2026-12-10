@@ -199,7 +199,6 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     /// inferred from scalar membership.
     package func prepareText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: false) }
 
-    package func prepareUnicodeText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: true) }
 
     private func prepareText(unicodeSelection: Bool) throws -> PreparedOpenTypeText {
         try face.checkThread()
