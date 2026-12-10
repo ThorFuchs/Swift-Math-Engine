@@ -444,7 +444,9 @@ public struct HeadlessEngine: Sendable {
             case .supplied(let supplied):
                 let role: HeadlessTextFace
                 switch face { case .regular: role = .regular; case .italic: role = .italic
-                case .bold: role = .bold; case .boldItalic: role = .boldItalic }
+                case .bold: role = .bold; case .boldItalic: role = .boldItalic
+                // Supplied resources replace the STIX faces only; Plex Sans and Mono stay packaged.
+                default: return try OpenTypeMathResources.stixTextData(face) }
                 guard let data = supplied.textFaces[role] else { throw HeadlessFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
                 return data
             }
