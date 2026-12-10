@@ -22,7 +22,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
             if let scope = node.textIntent?.scopeContent {
                 let effective = scope.effectiveStyle
                 guard effective.inheritedMathFont == nil,
-                      ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))) ? (effective.family == nil || effective.family == .roman)
+                      ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))) ? true
                        : (scope.command == .text && effective.family == nil && effective.weight == nil && effective.shape == nil)) else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id, message: "Only plain authored text is selected")
                 }

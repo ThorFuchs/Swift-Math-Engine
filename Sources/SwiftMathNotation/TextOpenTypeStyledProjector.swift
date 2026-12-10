@@ -42,9 +42,10 @@ package struct TextOpenTypeStyledProjector: Sendable {
             if case .scope(_, _, _, let effective) = node.textIntent { style = effective }
             if case .mathTransition = node.textIntent { style = nil }
             if case .leaf = node.textIntent, let style {
-                guard (style.family == nil || style.family == .roman), style.inheritedMathFont == nil else {
+                // Roman is STIX Two Text; sans and monospace are IBM Plex Sans and Mono.
+                guard style.inheritedMathFont == nil else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id,
-                        message: "Styled OpenType candidate currently selects only the verified roman text family")
+                        message: "Styled OpenType text does not select an inherited math alphabet")
                 }
                 styles[id] = style
             }

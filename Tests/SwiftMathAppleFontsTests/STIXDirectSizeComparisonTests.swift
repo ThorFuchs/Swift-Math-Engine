@@ -18,7 +18,7 @@ import SwiftMathOpenTypeResources
                           "y": $0.y, "advance": $0.advance, "inkX": $0.inkX, "inkY": $0.inkY,
                           "inkWidth": $0.inkWidth, "inkHeight": $0.inkHeight] }
     }
-    for face in OpenTypeTextFace.allCases {
+    for face in OpenTypeTextFace.allCases where face.family == .roman {
         let bytes = try OpenTypeMathResources.stixTextData(face)
         let base = try OpenTypeStyledTextShaper(data: bytes, face: face, pointSize: nominal.value)
         defer { try? base.close() }
