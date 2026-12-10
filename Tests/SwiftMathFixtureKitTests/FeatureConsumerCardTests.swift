@@ -5,7 +5,7 @@ import SwiftMathModel
 
 private func featureCardData() throws -> Data {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    return try Data(contentsOf: root.appendingPathComponent("Evidence/Admission/E17/Consumer/runtime-card.json"))
+    return try Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/Admission/E17_CONSUMER_RUNTIME_CARD.json"))
 }
 
 @Test func featureConsumerBindsActualEngineAndRefusesUnreleasedBytes() throws {

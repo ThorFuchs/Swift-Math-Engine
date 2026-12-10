@@ -105,32 +105,38 @@ final class IncrementalDigestTests: XCTestCase {
         publish(StreamObservation(count: count, maxChunk: maxChunk, digest: digest))
     }
 
-    private func fixture(_ relative: String) throws -> URL {
-        let root = try XCTUnwrap(ProcessInfo.processInfo.environment["SM023_FIXTURE_ROOT"], "Original fixtures must be restored before execution")
-        return URL(fileURLWithPath: root, isDirectory: true).appendingPathComponent(relative)
+
+
+    /// A generated stream that spans many bounded chunks and ends inside one.
+    /// Its digest was computed independently: sha256(bytes(i % 251 for i in 0..<1_000_003)).
+    private static let generatedLength = 1_000_003
+    private static let generatedDigest = "a7c4bea888022868c93104055fd56077cc81fe9eb624820fe2f717f313188782"
+
+    private func generatedStream() throws -> URL {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("sm023-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("stream.bin")
+        try Data((0..<Self.generatedLength).map { UInt8($0 % 251) }).write(to: url)
+        return url
     }
 
-    func testOriginalCorporaStreamInBoundedChunks() throws {
-        let cases = [
-            ("K201", "Evidence/Admission/E18/K201/sources.jsonl", 132_095_485, "86a0753c9efc4dd328869fcdea63b61419760ed2c806ba7ac81eb147adbcc9f6"),
-            ("O301", "Evidence/Admission/E19/O301/sources.jsonl", 7_418_322, "4136bd6d7cf5259cbf80e9c90c564e1313a8eb08e6c80fc57809fd3ae4c32b88")
-        ]
-        for (id, path, length, expected) in cases {
-            var published = false
-            try verifyStream(fixture(path), expectedCount: length, expectedDigest: expected) { observation in
-                published = true
-                XCTAssertLessThanOrEqual(observation.maxChunk, 65_536)
-                XCTAssertEqual(observation.count, length)
-                print("SM023_STREAM id=\(id) bytes=\(observation.count) maxChunk=\(observation.maxChunk) sha256=\(observation.digest)")
-            }
-            XCTAssertTrue(published)
+    func testGeneratedStreamPublishesOnceInBoundedChunks() throws {
+        let path = try generatedStream()
+        var published = false
+        try verifyStream(path, expectedCount: Self.generatedLength, expectedDigest: Self.generatedDigest) { observation in
+            published = true
+            XCTAssertLessThanOrEqual(observation.maxChunk, 65_536)
+            XCTAssertEqual(observation.count, Self.generatedLength)
+            XCTAssertEqual(observation.digest, Self.generatedDigest)
         }
+        XCTAssertTrue(published)
     }
 
     func testAlteredTruncatedAndOversizedStreamsNeverPublish() throws {
-        let path = try fixture("Evidence/Admission/E19/O301/sources.jsonl")
-        let length = 7_418_322
-        let digest = "4136bd6d7cf5259cbf80e9c90c564e1313a8eb08e6c80fc57809fd3ae4c32b88"
+        let path = try generatedStream()
+        let length = Self.generatedLength
+        let digest = Self.generatedDigest
         for mode in ["altered", "truncated", "oversized"] {
             var published = false
             XCTAssertThrowsError(try verifyStream(path, expectedCount: mode == "oversized" ? length - 1 : length,

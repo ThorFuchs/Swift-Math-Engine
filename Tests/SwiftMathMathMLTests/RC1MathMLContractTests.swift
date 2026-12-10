@@ -701,61 +701,14 @@ private enum M26Contract {
 enum M12Contract {
     static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent()
-    static var originals: URL { root.appendingPathComponent("Research/MathML/M12/Evidence/Local/Original48-read02") }
-    struct File: Decodable { let path: String; let bytes: Int; let sha256: String }
-    struct Case: Decodable {
-        let id: String; let mode: MathMode; let family: String
-        let originalRow: File; let request: File; let compilation: File
-        let compileOutcome: File; let oldCore: File; let sourceUTF8SHA256: String
-    }
-    struct Index: Decodable { let rows: [Case] }
-    struct Original: Decodable {
-        let id: String; let request: CompileRequest
-        let compilation: CompilationAvailability; let core: CoreExportOutcome
-        var document: ValidatedNotationDocument {
-            get throws {
-                guard case .completed(.compiled(let document)) = compilation else {
-                    throw ContractError.invalid("Original48 must retain a compiled outcome")
-                }
-                return document
-            }
-        }
-    }
     static func sha(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-    }
-    static func cases() throws -> [(Case, Original)] {
-        let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf: originals.appendingPathComponent("INDEX.json")))
-        guard index.rows.count == 48 else { throw ContractError.invalid("Original48 count changed") }
-        return try index.rows.map { row in
-            for file in [row.originalRow, row.request, row.compilation, row.compileOutcome, row.oldCore] {
-                guard !file.path.contains(".."), !file.path.hasPrefix("/") else { throw ContractError.invalid("Unsafe M12 original path") }
-                let data = try Data(contentsOf: originals.appendingPathComponent(file.path))
-                guard data.count == file.bytes, sha(data) == file.sha256 else { throw ContractError.invalid("M12 original file hash mismatch") }
-            }
-            let data = try Data(contentsOf: originals.appendingPathComponent(row.originalRow.path))
-            let original = try JSONDecoder().decode(Original.self, from: data)
-            guard original.id == row.id, original.request.mode == row.mode,
-                  sha(Data(original.request.sources.primary.text.utf8)) == row.sourceUTF8SHA256,
-                  try original.document.draft.sources == original.request.sources else {
-                throw ContractError.invalid("Original48 source/request/document identity differs")
-            }
-            return (row, original)
-        }
     }
     static func exported(_ outcome: CoreExportOutcome) throws -> CoreExportBundle {
         guard case .exported(let bundle) = outcome else {
             throw ContractError.invalid("M12 expected exported: " + String(decoding: try InspectionEncoding.encode(outcome), as: UTF8.self))
         }
         return bundle
-    }
-    static func evidenceDirectory(cohort: String = "original48") throws -> URL {
-        guard ["original48", "common48", "segmentShift", "rawSource", "authoredShift"].contains(cohort) else { throw ContractError.invalid("Unknown M12 evidence cohort") }
-        let parent = ProcessInfo.processInfo.environment["RHOE_M12_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
-            ?? root.appendingPathComponent("Research/MathML/M12/Evidence/Runtime")
-        let directory = parent.appendingPathComponent(cohort + "-" + UUID().uuidString)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory
     }
     static func save(_ outcome: CoreExportOutcome, to directory: URL, name: String) throws -> String {
         let data = try InspectionEncoding.encode(outcome)

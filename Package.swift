@@ -35,7 +35,6 @@ let nativeLayoutExcludes: [String] = [
     "OpenTypeTraversalSourceTests.swift",
     "OpenTypeW18LiveTests.swift",
     "OpenTypeW23LiveTests.swift",
-    "OperatorDelimiterLayoutTests.swift",
     "OrdinaryASCIITests.swift",
     "PreparedTransactionTests.swift",
     "RefinedDotlessConvergenceTests.swift",

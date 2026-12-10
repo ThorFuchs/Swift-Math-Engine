@@ -50,7 +50,7 @@ private enum K19 {
     struct Rational: Decodable { let numerator: UInt64; let denominator: UInt64 }
     struct Vector: Decodable { let value: Rational; let unit: FeatureLengthUnit; let style: MathStyle; let token: String }
     struct Vectors: Decodable { let cases: [Vector] }
-    let vectors = try JSONDecoder().decode(Vectors.self, from: Data(contentsOf: K19.root.appendingPathComponent("Evidence/Admission/E19/Owners/M/Policy/UNIT_POLICY_VECTORS.json")))
+    let vectors = try JSONDecoder().decode(Vectors.self, from: Data(contentsOf: K19.root.appendingPathComponent("Tests/Fixtures/Admission/E19_UNIT_POLICY_VECTORS.json")))
     #expect(vectors.cases.count == 240)
     for row in vectors.cases {
         let value = Double(row.value.numerator) / Double(row.value.denominator)
