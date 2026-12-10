@@ -418,8 +418,6 @@
 {"key": "e26.surface.5b11d647721b65784af9901f", "label": "macros \\angln", "status": "missing", "example": "\\angln"},
 {"key": "e26.surface.d0f3dcbaa2751ce82d6fa5bb", "label": "macros \\approxcolon", "status": "missing", "example": "\\approxcolon"},
 {"key": "e26.surface.b7fa659f662a4e1efe573cc2", "label": "macros \\approxcoloncolon", "status": "missing", "example": "\\approxcoloncolon"},
-
-coverage changed; record it with: python3 Tools/Coverage/native.py --update
 {"key": "e26.surface.62680b29e0844c4bfc7b8f2a", "label": "macros \\argmax", "status": "covered", "example": "\\argmax"},
 {"key": "e26.surface.d98155ace7e76c88b53837cc", "label": "macros \\argmin", "status": "covered", "example": "\\argmin"},
 {"key": "e26.surface.145d969da59a023e3358611e", "label": "macros \\bgroup", "status": "missing", "example": "\\bgroup x\\egroup"},

@@ -17,8 +17,6 @@
 {"key": "e26.surface.de528807ba689ed0d42a4fb0", "label": "environments \\begin{bmatrix}...\\end{bmatrix}", "status": "covered", "example": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}"},
 {"key": "e26.surface.09ec9fcb921805c91f2b46dc", "label": "environments \\begin{cases}...\\end{cases}", "status": "covered", "example": "\\begin{cases}a&b\\\\c&d\\end{cases}"},
 {"key": "e26.surface.f0ff09476012042ed97ae878", "label": "environments \\begin{darray}...\\end{darray}", "status": "covered", "example": "\\begin{darray}{cc}a&b\\\\c&d\\end{darray}"},
-
-coverage changed; record it with: python3 Tools/Coverage/native.py --update
 {"key": "e26.surface.3aa087a8fd753f83da057ed8", "label": "environments \\begin{dcases}...\\end{dcases}", "status": "covered", "example": "\\begin{dcases}a&b\\\\c&d\\end{dcases}"},
 {"key": "e26.surface.16c372ac3791134d35876fd1", "label": "environments \\begin{drcases}...\\end{drcases}", "status": "covered", "example": "\\begin{drcases}a&b\\\\c&d\\end{drcases}"},
 {"key": "e26.surface.f53ff1de432ae9a6ea1f2033", "label": "environments \\begin{equation*}...\\end{equation*}", "status": "covered", "example": "\\begin{equation*}a\\end{equation*}"},
@@ -3350,7 +3348,7 @@ coverage changed; record it with: python3 Tools/Coverage/native.py --update
 {"key": "docs/supported.md:482#3", "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`", "status": "covered", "example": "\\precsim"},
 {"key": "docs/supported.md:482#4", "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`", "status": "covered", "example": "\\triangleq"},
 {"key": "docs/supported.md:484#0", "label": "$\\colonsim$ `\\colonsim`", "status": "missing", "example": "\\colonsim"},
-﻿2026-12-10T20:27:48.2795020Z {"key": "docs/supported.md:484#1", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\gtrless"},
+{"key": "docs/supported.md:484#1", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\gtrless"},
 {"key": "docs/supported.md:484#2", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\risingdotseq"},
 {"key": "docs/supported.md:484#3", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\varpropto"},
 {"key": "docs/supported.md:599#page0", "label": "$\\colorbox{aqua}{$F=ma$}$ `\\colorbox{aqu", "status": "missing", "example": "\\colorbox{aqua}{$F=ma$}"},

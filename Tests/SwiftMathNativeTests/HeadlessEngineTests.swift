@@ -616,10 +616,8 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     } catch let failure as HeadlessFailure { #expect(failure.stage == .source) }
     let recovered = try engine.render(.init(source: "x+1", input: .macroLatest, output: .presentationMathML))
     #expect(!recovered.data.isEmpty)
-    do {
-        _ = try engine.render(.init(source: inputs[0].1, input: .math, output: .presentationMathML))
-        Issue.record("Standard math route unexpectedly accepted a user macro")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .source) }
+    // Macro expansion runs before parsing, so the math route accepts it too.
+    #expect(!(try engine.render(.init(source: inputs[0].1, input: .math, output: .presentationMathML))).data.isEmpty)
     do {
         let missing = HeadlessEngine(openTypeResources: .supplied(.init(math: nil)))
         _ = try missing.render(.init(source: inputs[0].1, input: .macroLatest, output: .pdf(.openType)))

@@ -178,7 +178,9 @@ final class TeXTextFrame: TeXParseFrame {
                     (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value)
                         || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value)
                 }
-                let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy { $0.value == 0x00a3 || SharedTextUnicodeV12.scalars.contains($0.value) }
+                let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy {
+                    [0x00a3, 0x00e9, 0x00fc, 0x03b1].contains($0.value) || SharedTextUnicodeV12.scalars.contains($0.value)
+                }
                 guard safeASCII || selectedUnicode else {
                     throw p.failure(.unsupportedFeature, "Text token is outside the bounded text selection")
                 }
