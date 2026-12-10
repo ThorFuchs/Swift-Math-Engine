@@ -17,20 +17,48 @@ final class TeXTextFrame: TeXParseFrame {
     private var pending: Pending?
     private var children: [NodeID] = []
 
-    init(command: TextStyleCommand, outerStyle: TextStyleIntent, depth: Int) {
+    /// An old font switch's style, which replaces the outer one; nil applies `command`.
+    let replacement: TextStyleIntent?
+    /// The scope is the rest of the enclosing text group, not a braced argument.
+    let remainder: Bool
+    /// A bare brace group in text: no command, the outer style, its own scope.
+    let group: Bool
+
+    init(command: TextStyleCommand, outerStyle: TextStyleIntent, depth: Int,
+         replacement: TextStyleIntent? = nil, remainder: Bool = false, group: Bool = false) {
         self.command = command; self.outerStyle = outerStyle; self.depth = depth
+        self.replacement = replacement; self.remainder = remainder; self.group = group
     }
+
+    /// KaTeX's old font switches in text (src/functions/font.ts): each selects
+    /// its whole font for the rest of the group, so \it\bf is bold, not bold italic.
+    static let oldTextSwitches: [String: TextStyleIntent] = [
+        "\\rm": .init(family: .roman), "\\bf": .init(family: .roman, weight: .bold),
+        "\\it": .init(family: .roman, shape: .italic), "\\sf": .init(family: .sans), "\\tt": .init(family: .monospace)
+    ]
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         let source = p.request.sources.primary
-        let style = outerStyle.applying(command)
+        let style = replacement ?? outerStyle.applying(command)
         if window == nil {
             try p.checkDepth(depth)
             guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Missing text command") }
-            commandRange = p.tokens[p.cursor].spellingRange
-            p.cursor += 1
-            window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
+            let commandToken = p.tokens[p.cursor].spellingRange
+            if group {
+                commandRange = commandToken.lowerBound..<commandToken.lowerBound
+                window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
+            } else if remainder {
+                commandRange = commandToken
+                p.cursor += 1
+                let start = p.cursor < p.limit ? p.tokens[p.cursor].range.lowerBound : commandToken.upperBound
+                let end = p.cursor < p.limit ? p.tokens[p.limit - 1].range.upperBound : start
+                window = TeXArgumentWindow(outerLimit: p.limit, after: p.limit, range: start..<end)
+            } else {
+                commandRange = commandToken
+                p.cursor += 1
+                window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
+            }
         }
         if let pending {
             let child = try m.takeNode()
@@ -70,6 +98,17 @@ final class TeXTextFrame: TeXParseFrame {
                     textIntent: .accent(command: accent, commandSpan: commandSpan, argumentSpan: argumentSpan))
                 try add(owner, parser: p)
                 continue
+            }
+            if spelling == "{" {
+                pending = .nested
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: style, depth: depth + 1, group: true))
+                return
+            }
+            if let replacement = Self.oldTextSwitches[spelling] {
+                pending = .nested
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: style, depth: depth + 1,
+                                                 replacement: replacement, remainder: true))
+                return
             }
             if let nested = TextStyleCommand(rawValue: spelling) {
                 pending = .nested

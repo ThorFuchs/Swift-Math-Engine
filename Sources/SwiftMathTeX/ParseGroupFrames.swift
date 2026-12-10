@@ -54,7 +54,7 @@ final class TeXGroupFrame: TeXParseFrame {
         }
         if let result = try p.w24RelationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
         if let result = try p.pinnedFontCompanionGroup(spelling: spelling, token: token) { m.finishNode(result); return }
-        if let command = p.registry.fontCommand(for: spelling) {
+        if let command = p.registry.fontCommand(for: spelling) ?? Self.oldFontSwitch(spelling, registry: p.registry) {
             try m.push(TeXFontFrame(command: command, token: token, depth: depth, primitive: primitive)); return
         }
         if let command = p.registry.styleCommand(for: spelling) {
@@ -65,6 +65,19 @@ final class TeXGroupFrame: TeXParseFrame {
         }
         if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
         throw p.failure(.unsupportedFeature, "Input is outside the released registry/implementation: " + spelling)
+    }
+}
+
+extension TeXGroupFrame {
+    /// KaTeX's old font switches (src/functions/font.ts): each sets its math
+    /// alphabet for the rest of the current group, as \mathrm and its kin do
+    /// for one argument. They are not allowed as a bare script argument.
+    static let oldFontSwitches = ["\\rm": "\\mathrm", "\\sf": "\\mathsf", "\\tt": "\\mathtt",
+                                  "\\bf": "\\mathbf", "\\it": "\\mathit", "\\cal": "\\mathcal"]
+    static func oldFontSwitch(_ spelling: String, registry: RegistrySnapshot) -> FontCommandDeclaration? {
+        guard let target = oldFontSwitches[spelling], let base = registry.fontCommand(for: target) else { return nil }
+        return FontCommandDeclaration(spelling: spelling, alphabet: base.alphabet, argumentKind: .remainder,
+                                      allowedInPrimitiveArgument: false)
     }
 }
 
