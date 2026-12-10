@@ -17,9 +17,8 @@ final class SharedV15GeneratedRelationTests: XCTestCase {
             (#"\def\f#1{#1}x\f{\notin}A"#, "∉")
         ]
         for (source, logical) in cases {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV14, output: .presentationMathML)))
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let execution = try engine.executeShared(.init(source: source, input: .sharedV15, output: .pdf(backend)))
+                let execution = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let inspection = execution.compilation.inspection
                 let node = try XCTUnwrap(inspection.draft.nodes.first { $0.negatedRelationIntent != nil }, source)
                 let provenance = try XCTUnwrap(node.origin.expansions.first?.generatedRelation, source)
@@ -39,11 +38,11 @@ final class SharedV15GeneratedRelationTests: XCTestCase {
     func testInheritedScopeBudgetsAndRecovery() throws {
         let engine = HeadlessEngine()
         let source = #"\def\f{\neq}x\f y"#
-        XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV15, output: .presentationMathML, budgets: .init(expansionSteps: 1))))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\def\not{x}\def\f{\neq}\f"#, input: .sharedV15, output: .presentationMathML)))
-        let recovered = try engine.executeShared(.init(source: source, input: .sharedV15, output: .presentationMathML))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .macroLatest, output: .presentationMathML, budgets: .init(expansionSteps: 1))))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\def\not{x}\def\f{\neq}\f"#, input: .macroLatest, output: .presentationMathML)))
+        let recovered = try engine.executeShared(.init(source: source, input: .macroLatest, output: .presentationMathML))
         XCTAssertTrue(String(decoding: recovered.result.data, as: UTF8.self).contains("≠"))
-        let scoped = try engine.executeShared(.init(source: #"{\def\neq{x}\neq}\neq"#, input: .sharedV15, output: .presentationMathML))
+        let scoped = try engine.executeShared(.init(source: #"{\def\neq{x}\neq}\neq"#, input: .macroLatest, output: .presentationMathML))
         let markup = String(decoding: scoped.result.data, as: UTF8.self)
         XCTAssertTrue(markup.contains(">x</mi>") && markup.contains("≠"))
     }

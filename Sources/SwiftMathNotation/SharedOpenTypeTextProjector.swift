@@ -7,9 +7,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
     package func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
         let doc = compilation.notation
         let selection = compilation.request.selection
-        let structural = selection == .sharedV3 || selection == .sharedV4 || selection == .sharedV5 || selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))))))
-        guard selection == .sharedV1 || structural,
-              doc.schemaVersion == selection.notationSchemaVersion,
+        guard doc.schemaVersion == selection.notationSchemaVersion,
               doc.draft.registry == (try W24Contract.sourceRegistry),
               doc.draft.producer == .compatibilityCompiler(revision: selection.compilerProducer) else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
@@ -21,9 +19,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
             var style = inherited
             if let scope = node.textIntent?.scopeContent {
                 let effective = scope.effectiveStyle
-                guard effective.inheritedMathFont == nil,
-                      ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))))))) ? true
-                       : (scope.command == .text && effective.family == nil && effective.weight == nil && effective.shape == nil)) else {
+                guard effective.inheritedMathFont == nil else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id, message: "Only plain authored text is selected")
                 }
                 style = effective
@@ -36,7 +32,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
         var atoms: [TextOpenTypeStyledProjection.Atom] = []
         var delimiters: [OpenTypeSemanticDelimiter] = []
         for node in doc.draft.nodes {
-            if structural, let intent = node.delimiterIntent {
+            if let intent = node.delimiterIntent {
                 guard remaining > 0, let definition = intent.definition,
                       definition.logicalText.unicodeScalars.count <= 1 else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared delimiter is outside the selected map")
@@ -52,7 +48,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 if let leaf = node.textIntent?.leafContent {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
-                          scalars.allSatisfy(((selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))) ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV12.scalars) : selection == .sharedV11 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV11.scalars) : selection == .sharedV10 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV10.scalars) : selection == .sharedV9 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV9.scalars) : selection == .sharedV8 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV8.scalars) : selection == .sharedV7 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV7.scalars) : selection == .sharedV6 ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars).contains), remaining >= scalars.count else {
+                          scalars.allSatisfy(TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV12.scalars).contains), remaining >= scalars.count else {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared text leaf outside selected resources")
                     }
                     remaining -= scalars.count
@@ -63,14 +59,10 @@ package struct SharedOpenTypeTextProjector: Sendable {
                     }
                 }
                 atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: cls, variant: variant, textStyle: styles[node.id]))
-            case .row, .group:
-                guard structural || (node.fenceIntent == nil && node.operatorIntent == nil && node.glueIntent == nil && node.spaceIntent == nil &&
-                      (node.decorationIntent == nil || node.decorationIntent?.kind.recipe == .brace)) else {
-                    throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared structural intent is outside the selected slice")
-                }
+            case .row, .group: break
             case .scripts, .fraction, .radical: break
-            case .table where structural: break
-            case .largeOperator where structural:
+            case .table: break
+            case .largeOperator:
                 guard let definition = node.operatorIntent?.definition else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Missing shared operator definition")
                 }

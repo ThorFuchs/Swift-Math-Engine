@@ -12,7 +12,7 @@ final class MacroPresentationTests: XCTestCase {
         for (index, text) in [#"\sum_{i=1}^{n}i"#, #"\left(x+y\right)"#, #"\begin{matrix}a&b\\c&d\end{matrix}"#, #"\hat{x}"#].enumerated() {
             let source = SourceDocument(key: .init(documentID: "shared-v2-\(index)", revision: 1), text: text, profile: W24Contract.sourceProfile)
             let compile = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline)
-            let request = try MacroCompileRequest(compile: compile, selection: .sharedV2)
+            let request = try MacroCompileRequest(compile: compile, selection: .latest)
             guard case .compiled(let result) = try TeXCompiler(registry: registry).compileMacro(request) else {
                 XCTFail("Shared v2 source rejected \(text)"); continue
             }
@@ -29,7 +29,7 @@ final class MacroPresentationTests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let source = SourceDocument(key: .init(documentID: "macro-mathml", revision: 1), text: "\\def\\f#1{#1+#1}\\f{x}", profile: W24Contract.sourceProfile)
         let compile = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline)
-        let request = try MacroCompileRequest(compile: compile, selection: .symbolsV1)
+        let request = try MacroCompileRequest(compile: compile, selection: .latest)
         guard case .compiled(let result) = try TeXCompiler(registry: registry).compileMacro(request) else { return XCTFail("Macro source rejected") }
         let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
         guard case .exported(let bundle) = try exporter.exportMacro(result) else { return XCTFail("Macro presentation failed") }

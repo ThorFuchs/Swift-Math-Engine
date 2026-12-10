@@ -31,7 +31,7 @@ final class StructuralTests: XCTestCase {
         let macroEngine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
         let macroSource = SourceDocument(key: .init(documentID: "macro", revision: 1), text: #"\def\f#1{#1+#1}\f{x}"#, profile: W24Contract.sourceProfile)
         let macroCompile = try CompileRequest(sources: .init(primary: macroSource), registry: registry.identity, mode: .inline)
-        let macroRequest = try MacroCompileRequest(compile: macroCompile, selection: .symbolsV1)
+        let macroRequest = try MacroCompileRequest(compile: macroCompile, selection: .latest)
         guard case .compiled(let macro) = try macroEngine.compileMacro(macroRequest) else { return XCTFail("macro rejected") }
         guard case .exported(let presentation) = try macroEngine.exportMacro(macro) else { return XCTFail("presentation rejected") }
         XCTAssertTrue(presentation.markup.contains(">x</mi>"))

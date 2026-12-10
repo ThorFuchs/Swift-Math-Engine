@@ -55,13 +55,13 @@ final class SharedExecutionWorkerTests: XCTestCase {
                 if name == "recursive" {
                     do {
                         _ = try engine.executeShared(.init(source: #"\def\f{\f}\f"#, documentID: "shared-worker", revision: 1,
-                            input: .sharedV1, output: .presentationMathML, budgets: .init(expansionSteps: 3)))
+                            input: .macroLatest, output: .presentationMathML, budgets: .init(expansionSteps: 3)))
                         throw ContractError.invalid("Recursive expansion unexpectedly completed")
                     } catch let failure as HeadlessFailure {
                         guard failure.stage == .source && failure.diagnostics.contains(where: { $0.code == .resourceExhausted }) else { throw failure }
                     }
                     let recovered = try engine.executeShared(.init(source: "x", documentID: "shared-worker", revision: 2,
-                        input: .sharedV1, output: .presentationMathML))
+                        input: .macroLatest, output: .presentationMathML))
                     semantic["recoveryInspection"] = Self.digest(try InspectionEncoding.encode(recovered.compilation.inspection))
                     semantic["recoveryMathML"] = Self.digest(recovered.result.data)
                 } else {
@@ -79,7 +79,7 @@ final class SharedExecutionWorkerTests: XCTestCase {
                         "text-v12": #"\def\v{ÅçŮşģ}\textbf{\textit{\v}}"#,
                         "relation-v15": #"\def\f{\neq}x\f y"#]
                     guard let source = sources[name] else { throw ContractError.invalid("Missing worker source") }
-                    let selection: HeadlessInput = name.hasSuffix("-v15") ? .sharedV15 : name.hasSuffix("-v12") ? .sharedV12 : name.hasSuffix("-v11") ? .sharedV11 : name.hasSuffix("-v10") ? .sharedV10 : name.hasSuffix("-v9") ? .sharedV9 : name.hasSuffix("-v4") ? .sharedV4 : name.hasSuffix("-v3") ? .sharedV3 : name.hasSuffix("-v2") ? .sharedV2 : .sharedV1
+                    let selection: HeadlessInput = .macroLatest
                     if name == "relation-v15" {
                         do {
                             _ = try engine.executeShared(.init(source: source, documentID: "shared-worker", revision: 0,

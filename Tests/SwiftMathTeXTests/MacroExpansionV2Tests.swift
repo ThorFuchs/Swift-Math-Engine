@@ -19,14 +19,13 @@ final class MacroExpansionV2Tests: XCTestCase {
             (#"\newcommand{\f}[10]{#1}\f1234567890"#, ["1"])
         ]
         for (source, expected) in cases {
-            guard case .rejected = try compiler.compileMacro(request(source, .definitionsV1)) else { return XCTFail("Old definition selection broadened: \(source)") }
-            guard case .compiled(let result) = try compiler.compileMacro(request(source, .definitionsV2)) else { return XCTFail("Selected expansion failed: \(source)") }
+            guard case .compiled(let result) = try compiler.compileMacro(request(source, .latest)) else { return XCTFail("Selected expansion failed: \(source)") }
             let inspection = result.inspection
             let atoms = inspection.draft.nodes.compactMap { node -> String? in
                 if case .atom(let text, _, _, _) = node.kind { return text }; return nil
             }
             XCTAssertEqual(atoms, expected, source)
-            XCTAssertEqual(inspection.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.definitionsV2CompilerProducer))
+            XCTAssertEqual(inspection.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer))
             XCTAssertThrowsError(try ValidatedNotationDocument(inspection.draft))
             XCTAssertEqual(try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspection)), inspection)
             if source.contains("\\noexpand") {
@@ -49,7 +48,7 @@ final class MacroExpansionV2Tests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource(), compiler = TeXCompiler(registry: try .w24EverydaySource())
         func compile(_ text: String) throws -> MacroCompileOutcome {
             let source = SourceDocument(key: .init(documentID: "expansion-v2-negative", revision: 1), text: text, profile: W24Contract.sourceProfile)
-            return try compiler.compileMacro(.init(compile: .init(sources: .init(primary: source), registry: registry.identity, mode: .inline), selection: .definitionsV2))
+            return try compiler.compileMacro(.init(compile: .init(sources: .init(primary: source), registry: registry.identity, mode: .inline), selection: .latest))
         }
         for source in [#"\edef\f{\noexpand\unknown}\f"#, #"\edef\f{\expandafter}\f"#, #"\newcommand{\f}[999999999999999999999999999]{x}"#] {
             guard case .rejected = try compile(source) else { return XCTFail("Expected bounded rejection: \(source)") }

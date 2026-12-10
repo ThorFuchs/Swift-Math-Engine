@@ -80,11 +80,8 @@ final class KaTeXFonts {
     }
 
     /// As KaTeXFontProvider.prepareStyledTextSpaces.
-    func sharedSpaces(_ selection: MacroSelection) throws -> PreparedStyledTextSpaces {
-        let v12 = [MacroSelection.sharedV12, .sharedV13, .sharedV14, .sharedV15, .latest].contains(selection)
-        let v11 = v12 || selection == .sharedV11
-        let v9 = v11 || selection == .sharedV9 || selection == .sharedV10
-        let v8 = selection == .sharedV8
+    func sharedSpaces() throws -> PreparedStyledTextSpaces {
+        let v12 = true, v11 = true, v9 = true, v8 = false
         let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic, .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
         var spaces: [FontID: PreparedTextSpace] = [:], all: [FontID: [UInt32: PreparedStyledTextGlyph]] = [:]
         for face in candidates where closure.fonts.contains(where: { $0.id == face.fontID }) {
@@ -150,10 +147,7 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
 
 // As HeadlessInput.latestOrder (without the text routes, which this probe does not reproduce).
 let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "latest"]
-let macroSelections: [String: MacroSelection] = ["latest": .latest, "sharedV15": .sharedV15, "sharedV14": .sharedV14, "sharedV13": .sharedV13, "sharedV12": .sharedV12,
-    "sharedV11": .sharedV11, "sharedV10": .sharedV10, "sharedV9": .sharedV9, "sharedV8": .sharedV8, "sharedV7": .sharedV7, "sharedV6": .sharedV6,
-    "sharedV5": .sharedV5, "sharedV4": .sharedV4, "sharedV3": .sharedV3, "sharedV2": .sharedV2, "sharedV1": .sharedV1, "builtinsV1": .builtinsV1,
-    "definitionsV2": .definitionsV2, "definitionsV1": .definitionsV1, "structuresV2": .structuresV2]
+let macroSelections: [String: MacroSelection] = ["latest": .latest]
 
 struct Engine {
     let dump: Dump, registry: RegistrySnapshot, compiler: TeXCompiler, katex: KaTeXFonts
@@ -200,13 +194,9 @@ struct Engine {
             case .rejected: throw Failure(stage: "source", message: "rejected")
             }
         } catch let f as Failure { throw f } catch { throw Failure(stage: "source", message: "\(error)") }
-        let shared = name.hasPrefix("shared")
         if let face {
-            if shared && selection != .sharedV2 && compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
                 throw Failure(stage: "skipped", message: "shared OpenType text route is not reproduced")
-            }
-            if selection == .sharedV2, compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-                throw Failure(stage: "projection", message: "Shared v2 mixed-text OpenType is not yet connected")
             }
             let projection: OpenTypeSemanticProjection
             do { projection = try OpenTypeSemanticProjector().projectMacro(compilation) } catch { throw Failure(stage: "projection", message: "\(error)") }
@@ -219,8 +209,7 @@ struct Engine {
             catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
         } else {
             do {
-                if shared { return try require(KaTeXLayout(metrics: katex.metrics).layoutSharedMacro(compilation, spaces: katex.sharedSpaces(selection), nominalSize: size)) }
-                return try require(KaTeXLayout(metrics: katex.metrics).layoutMacro(compilation, nominalSize: size, resources: katex.closure))
+                return try require(KaTeXLayout(metrics: katex.metrics).layoutSharedMacro(compilation, spaces: katex.sharedSpaces(), nominalSize: size))
             } catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
         }
     }

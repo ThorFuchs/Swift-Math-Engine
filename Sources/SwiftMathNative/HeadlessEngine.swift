@@ -57,7 +57,7 @@ public struct HeadlessEngine: Sendable {
 
     public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
         if request.input == .latest { return try renderLatest(request) }
-        if request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || (request.input == .sharedV15 || request.input == .macroLatest))))))))))) { return try executeShared(request).result }
+        if request.input == .macroLatest { return try executeShared(request).result }
         return try renderImpl(request)
     }
 
@@ -101,7 +101,7 @@ public struct HeadlessEngine: Sendable {
     /// Execute the selected shared frontend and output exactly once, retaining
     /// the actual authenticated compilation for another package consumer.
     package func executeShared(_ request: HeadlessRequest) throws -> SharedEngineExecution {
-        guard request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || (request.input == .sharedV15 || request.input == .macroLatest))))))))))) else {
+        guard request.input == .macroLatest else {
             throw HeadlessFailure(.request, "Shared execution requires the explicit shared source selection")
         }
         var actual: AuthenticatedMacroCompilation?
@@ -115,9 +115,6 @@ public struct HeadlessEngine: Sendable {
     package func exportSharedPresentation(_ execution: SharedEngineExecution) throws -> HeadlessResult {
         try cancelled()
         let compilation = execution.compilation
-        guard compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15)))))))))) else {
-            throw HeadlessFailure(.source, "Presentation requires the shared live compilation")
-        }
         let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
         guard compilation.request.compile.registry == registry.identity,
               execution.result.sourceDocument == compilation.request.compile.sources.primary else {
@@ -140,7 +137,7 @@ public struct HeadlessEngine: Sendable {
               (1...67_108_864).contains(request.maxPixels) else {
             throw HeadlessFailure(.request, "Invalid document identity, size, color, padding or pixel limit")
         }
-        if request.input != .math && request.input != .macroStructuresV2 && request.input != .macroDefinitionsV1 && request.input != .macroDefinitionsV2 && request.input != .macroBuiltinsV1 && request.input != .sharedV1 && request.input != .sharedV2 && request.input != .sharedV3 && request.input != .sharedV4 && request.input != .sharedV5 && request.input != .sharedV6 && request.input != .sharedV7 && request.input != .sharedV8 && (request.input != .sharedV9 && (request.input != .sharedV10 && (request.input != .sharedV11 && (request.input != .sharedV12 && (request.input != .sharedV13 && (request.input != .sharedV14 && (request.input != .sharedV15 && request.input != .macroLatest))))))) && request.mode != .inline {
+        if request.input != .math && request.input != .macroLatest && request.mode != .inline {
             throw HeadlessFailure(.request, "The selected mixed-text profile is inline only")
         }
         if request.openTypeMathSelection != .established && (request.input != .math || mathFace(request.output) == nil) {
@@ -155,7 +152,7 @@ public struct HeadlessEngine: Sendable {
         try stage(.request) { try request.budgets.validate() }
         let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
         let profile: SourceProfile = switch request.input {
-        case .latest, .math, .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14, .macroLatest: .katex0191
+        case .latest, .math, .macroLatest: .katex0191
         case .mixedText: .katex0191TextV3
         case .mixedTextUnicode, .mixedTextUnicodeComposition: .katex0191TextV4
         }
@@ -192,8 +189,8 @@ public struct HeadlessEngine: Sendable {
             case .openType, .ibmPlex: return try mathOpenType(document, request, registry, compiler.producerRevision)
             case nil: throw HeadlessFailure(.request, "Native backend was not selected")
             }
-        case .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14, .macroLatest:
-            let selection: MacroSelection = request.input == .macroLatest ? .latest : request.input == .sharedV15 ? .sharedV15 : (request.input == .sharedV14 || (request.input == .sharedV15 || request.input == .macroLatest)) ? .sharedV14 : request.input == .sharedV13 ? .sharedV13 : request.input == .sharedV12 ? .sharedV12 : request.input == .sharedV11 ? .sharedV11 : request.input == .sharedV10 ? .sharedV10 : request.input == .sharedV9 ? .sharedV9 : request.input == .sharedV8 ? .sharedV8 : request.input == .sharedV7 ? .sharedV7 : request.input == .sharedV6 ? .sharedV6 : request.input == .sharedV5 ? .sharedV5 : request.input == .sharedV4 ? .sharedV4 : request.input == .sharedV3 ? .sharedV3 : request.input == .sharedV2 ? .sharedV2 : request.input == .sharedV1 ? .sharedV1 : request.input == .macroBuiltinsV1 ? .builtinsV1 : request.input == .macroDefinitionsV2 ? .definitionsV2 : request.input == .macroDefinitionsV1 ? .definitionsV1 : .structuresV2
+        case .macroLatest:
+            let selection: MacroSelection = .latest
             let selected = try stage(.source) { try MacroCompileRequest(compile: compileRequest, selection: selection) }
             let outcome = try stage(.source) { try compiler.compileMacro(selected) }
             let compilation: AuthenticatedMacroCompilation
@@ -201,7 +198,7 @@ public struct HeadlessEngine: Sendable {
             case .compiled(let value): compilation = value
             case .rejected(let diagnostics): throw HeadlessFailure(.source, "Macro source compilation failed", diagnostics: diagnostics)
             }
-            if request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || (request.input == .sharedV15 || request.input == .macroLatest))))))))))) { onSharedCompilation?(compilation) }
+            if request.input == .macroLatest { onSharedCompilation?(compilation) }
             try cancelled()
             let producer = selected.selection.compilerProducer
             if case .presentationMathML = request.output {
@@ -305,14 +302,9 @@ public struct HeadlessEngine: Sendable {
         let owner = try stage(.resources) { try kaTeXOwner(registry) }
         return try withHeadlessResource({
             try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) })
-            let sharedSpaces = try (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15)))))))))))
-                ? stage(.resources) { try (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))) ? owner.prepareSharedV12TextSpaces() : compilation.request.selection == .sharedV11 ? owner.prepareSharedV11TextSpaces() : compilation.request.selection == .sharedV10 ? owner.prepareSharedV10TextSpaces() : compilation.request.selection == .sharedV9 ? owner.prepareSharedV9TextSpaces() : compilation.request.selection == .sharedV8 ? owner.prepareSharedV8TextSpaces() : owner.prepareUnicodeTextSpaces() } : nil
+            let sharedSpaces = try stage(.resources) { try owner.prepareSharedV12TextSpaces() }
             let layout = try requireLayout(stage(.layout) {
-                let layouter = KaTeXLayout(metrics: owner.metrics)
-                if let sharedSpaces {
-                    return try layouter.layoutSharedMacro(compilation, spaces: sharedSpaces, nominalSize: DrawingPoints(request.pointSize))
-                }
-                return try layouter.layoutMacro(compilation, nominalSize: DrawingPoints(request.pointSize), resources: owner.closure)
+                try KaTeXLayout(metrics: owner.metrics).layoutSharedMacro(compilation, spaces: sharedSpaces, nominalSize: DrawingPoints(request.pointSize))
             })
             try cancelled()
             return try nativeResult(layout, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
@@ -321,21 +313,17 @@ public struct HeadlessEngine: Sendable {
 
     private func macroOpenType(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                                _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
+        if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
             return try sharedOpenTypeText(compilation, request, registry, producer)
         }
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
-        let shared = compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))))))))))
-        if compilation.request.selection == .sharedV2, compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            throw HeadlessFailure(.projection, "Shared v2 mixed-text OpenType is not yet connected")
-        }
         let face = try requireMathFace(request.output)
-        let data = try openTypeMathData(structural: shared, face: face)
+        let data = try openTypeMathData(structural: true, face: face)
         let selected = compilation.request.selection.openTypeProfile
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try shared ? .w26Dotless(face) : .w24(face)
-            let accents = try shared ? OpenTypeMathResources.accentRolesData(face) : nil
-            let decorations = try shared ? OpenTypeMathResources.decorationRolesData(face) : nil
+            let identity: OpenTypeMathResourceIdentity = try .w26Dotless(face)
+            let accents = try OpenTypeMathResources.accentRolesData(face)
+            let decorations = try OpenTypeMathResources.decorationRolesData(face)
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
                                             physicalRoleData: accents, decorationRoleData: decorations)
         }

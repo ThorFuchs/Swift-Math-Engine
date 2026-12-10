@@ -31,10 +31,6 @@ final class HeadlessLatestProfileTests: XCTestCase {
         let shared = try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML))
         XCTAssertEqual(latest.data, shared.data)
         XCTAssertEqual(latest.compilerProducer, shared.compilerProducer)
-        // The evolving grammar draws what the frozen sharedV15 draws.
-        let frozen = try engine.render(HeadlessRequest(source: tex, input: .sharedV15, output: .presentationMathML))
-        XCTAssertEqual(latest.data, frozen.data)
-        XCTAssertNotEqual(latest.compilerProducer, frozen.compilerProducer)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("≠"))
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
             let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))

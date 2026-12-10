@@ -16,7 +16,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         ]
         for (source, kaTeXFace, stixFace) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV12, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 XCTAssertEqual(nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined(), letters, source)
                 for node in nodes where node.textIntent?.leafContent != nil {
@@ -37,10 +37,9 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 for scalar in letters.unicodeScalars { XCTAssertTrue(markup.contains(String(scalar)), markup) }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{ç}"#, input: .sharedV11, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{☃}"#, input: .sharedV12, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV12, output: .presentationMathML)))
-        let placement = try engine.executeShared(.init(source: #"\text{Åģ}"#, input: .sharedV12, output: .pdf(.kaTeXFonts)))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{☃}"#, input: .macroLatest, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
+        let placement = try engine.executeShared(.init(source: #"\text{Åģ}"#, input: .macroLatest, output: .pdf(.kaTeXFonts)))
         let placementRuns = try XCTUnwrap(placement.result.nativeLayout).displayList.operations.compactMap { op -> GlyphRun? in
             if case .glyphs(let run) = op { return run }; return nil
         }
@@ -80,7 +79,6 @@ final class HeadlessSharedSourceTests: XCTestCase {
             }
         }
         XCTAssertNil(SharedTextUnicodeV12.kaTeXRecipe(for: 0x2603))
-        XCTAssertThrowsError(try HeadlessEngine().executeShared(.init(source: #"\text{ç}"#, input: .sharedV11, output: .presentationMathML)))
     }
     func testSharedV11DotlessTextAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -93,7 +91,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         ]
         for (source, style, kaTeXFace, stixFace) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV11, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 XCTAssertEqual(nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined(), letters, source)
                 for node in nodes where node.textIntent?.leafContent != nil {
@@ -120,15 +118,13 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 if style.contains("italic") { XCTAssertTrue(markup.contains("font-style:italic"), markup) }
             }
         }
-        let italic = try engine.executeShared(.init(source: #"\textit{í}"#, input: .sharedV11, output: .pdf(.kaTeXFonts)))
+        let italic = try engine.executeShared(.init(source: #"\textit{í}"#, input: .macroLatest, output: .pdf(.kaTeXFonts)))
         // Pinned Main-Italic glyph advance is physical; the M fallback supplies height.
         XCTAssertEqual(try XCTUnwrap(italic.result.nativeLayout).displayList.metrics.advance.value, 0.307 * 20, accuracy: 0.00001)
-        let direct = try engine.executeShared(.init(source: #"\textit{ı}"#, input: .sharedV11, output: .pdf(.kaTeXFonts)))
+        let direct = try engine.executeShared(.init(source: #"\textit{ı}"#, input: .macroLatest, output: .pdf(.kaTeXFonts)))
         XCTAssertEqual(try XCTUnwrap(direct.result.nativeLayout).displayList.metrics.advance.value, 0.307 * 20, accuracy: 0.00001)
         XCTAssertEqual(try XCTUnwrap(direct.result.nativeLayout).displayList.metrics.ascent.value, 0.68333 * 20, accuracy: 0.00001)
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{í}"#, input: .sharedV10, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{ç}"#, input: .sharedV11, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV11, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV10AboveAccentTextAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -141,7 +137,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         ]
         for (source, style, kaTeXFace, stixFace) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV10, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 XCTAssertEqual(nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined(), letters, source)
                 for node in nodes where node.textIntent?.leafContent != nil {
@@ -166,9 +162,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 if style.contains("italic") { XCTAssertTrue(markup.contains("font-style:italic"), markup) }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{Í}"#, input: .sharedV9, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{í}"#, input: .sharedV10, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV10, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV9TildeCircumflexTextAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -181,7 +175,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         ]
         for (source, style, kaTeXFace, stixFace) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV9, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 XCTAssertEqual(nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined(), letters, source)
                 for node in nodes where node.textIntent?.leafContent != nil {
@@ -206,9 +200,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 if style.contains("italic") { XCTAssertTrue(markup.contains("font-style:italic"), markup) }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{ñ}"#, input: .sharedV8, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{í}"#, input: .sharedV9, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV9, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV8StyledPrecomposedTextAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -221,7 +213,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         ]
         for (source, style, kaTeXFace, stixFace) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV8, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 let text = nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined()
                 XCTAssertEqual(text, letters, source)
@@ -247,10 +239,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 if style.contains("italic") { XCTAssertTrue(markup.contains("font-style:italic"), markup) }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{à}"#, input: .sharedV7, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\textbf{é}"#, input: .sharedV7, output: .pdf(.kaTeXFonts))))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{ñ}"#, input: .sharedV8, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV8, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV7PrecomposedTextAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -259,7 +248,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                      (#"x+\text{é ü}"#, "é ü")]
         for (source, expected) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV7, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let nodes = live.compilation.inspection.draft.nodes
                 let text = nodes.compactMap { $0.textIntent?.leafContent?.logicalText }.joined()
                     .replacingOccurrences(of: "\u{00a0}", with: " ")
@@ -283,11 +272,8 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 }
             }
         }
-        for source in [#"\text{café}"#, #"\text{über}"#] {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV6, output: .presentationMathML)))
-        }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{😀}"#, input: .sharedV7, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV7, output: .presentationMathML)))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{😀}"#, input: .macroLatest, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV6GeneratedTextCommandsStyledUnicodeAndProvenance() throws {
         let engine = HeadlessEngine()
@@ -298,7 +284,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                      (#"\def\p{£}\textbf{\p}"#, "£")]
         for (source, expected) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV6, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let draft = live.compilation.inspection.draft
                 let content = draft.nodes.compactMap { $0.textIntent?.leafContent?.logicalText }
                     .joined().replacingOccurrences(of: "\u{00a0}", with: " ")
@@ -335,11 +321,8 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 }
             }
         }
-        for source in [#"\def\t{\text}\t{hi}"#, #"\textbf{bold}"#, #"\text{£}"#] {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV5, output: .presentationMathML)))
-        }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{😀}"#, input: .sharedV6, output: .presentationMathML)))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .sharedV6, output: .presentationMathML)))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\text{😀}"#, input: .macroLatest, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\text{ok}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV5GeneratedTextCarriesActualContributorsAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -351,7 +334,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                      (#"\def\f#1{#1#1}\text{\f{a}}"#, "aa", "aa")]
         for (source, expectedGeneratedText, expectedFullText) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV5, output: .pdf(backend)))
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                 let inspection = live.compilation.inspection
                 let generated = Set(inspection.trace.generated.map(\.id))
                 let leaves = inspection.draft.nodes.compactMap { node -> (NodeID, UInt32, [SourceSpan], String)? in
@@ -376,12 +359,11 @@ final class HeadlessSharedSourceTests: XCTestCase {
             }
         }
         let generated = #"\def\f{hi}\text{\f}"#
-        XCTAssertThrowsError(try engine.executeShared(.init(source: generated, input: .sharedV4, output: .presentationMathML)))
         for invalid in [#"\text{\unknown}"#, #"\text{\TextOrMath{x}{y}}"#, #"\def\f{\f}\text{\f}"#] {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: invalid, input: .sharedV5,
+            XCTAssertThrowsError(try engine.executeShared(.init(source: invalid, input: .macroLatest,
                 output: .presentationMathML, budgets: .init(expansionSteps: 8))), invalid)
         }
-        XCTAssertNoThrow(try engine.executeShared(.init(source: generated, input: .sharedV5, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: generated, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV4GroupedFixedDelimiterProvenanceAndOutputs() throws {
         let engine = HeadlessEngine()
@@ -390,8 +372,8 @@ final class HeadlessSharedSourceTests: XCTestCase {
                      #"\big{ ( }+\text{hi}"#]
         for source in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let live = try engine.executeShared(.init(source: source, input: .sharedV4, output: .pdf(backend)))
-                XCTAssertEqual(live.compilation.request.selection, .sharedV4)
+                let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
+                XCTAssertEqual(live.compilation.request.selection, .latest)
                 let trace = live.compilation.inspection.trace
                 let tokens = Set(trace.originals.map(\.id) + trace.generated.map(\.id))
                 let bindings = trace.events.compactMap { event -> (NodeID, UInt32, UInt32, UInt32, UInt32)? in
@@ -422,12 +404,11 @@ final class HeadlessSharedSourceTests: XCTestCase {
             }
         }
         for source in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#] {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV4, output: .presentationMathML)), source)
+            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .macroLatest, output: .presentationMathML)), source)
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\big{(}"#, input: .sharedV3, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\big{(}"#, input: .sharedV4,
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\big{(}"#, input: .macroLatest,
             output: .presentationMathML, budgets: .init(tokens: 1))))
-        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\big{(}"#, input: .sharedV4, output: .presentationMathML)))
+        XCTAssertNoThrow(try engine.executeShared(.init(source: #"\big{(}"#, input: .macroLatest, output: .presentationMathML)))
     }
     func testSharedV3MixedTextAndStructuralOutputsStayOnOneCompilation() throws {
         let engine = HeadlessEngine()
@@ -437,16 +418,15 @@ final class HeadlessSharedSourceTests: XCTestCase {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 do {
                     let live = try engine.executeShared(.init(source: source, documentID: "shared-v3-mixed-\(index)",
-                        input: .sharedV3, output: .pdf(backend)))
-                    XCTAssertEqual(live.result.layoutProfile, backend == .kaTeXFonts ? .rhoeTeXMacroSharedV3 : .openTypeMacroSharedV3)
-                    XCTAssertEqual(live.result.compilerProducer, MacroCompilationContract.sharedV3CompilerProducer)
+                        input: .macroLatest, output: .pdf(backend)))
+                    XCTAssertEqual(live.result.layoutProfile, backend == .kaTeXFonts ? MacroSelection.latest.kaTeXProfile : MacroSelection.latest.openTypeProfile)
+                    XCTAssertEqual(live.result.compilerProducer, MacroCompilationContract.latestCompilerProducer)
                     XCTAssertTrue(live.compilation.inspection.draft.nodes.contains { $0.textIntent != nil })
                     XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: live.result.data as CFData)))).numberOfPages, 1)
                     XCTAssertTrue(String(decoding: try engine.exportSharedPresentation(live).data, as: UTF8.self).contains("<mtext"))
                 } catch { XCTFail("Shared v3 mixed case \(source), backend \(backend): \(error)") }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"x+\text{hi}"#, input: .sharedV2, output: .pdf(.openType))))
     }
     func testSharedV3ExplicitOperatorControlsAcrossOutputs() throws {
         let engine = HeadlessEngine()
@@ -454,7 +434,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
                        #"\def\op{\sum\limits}\op_{i}^{n}i"#] {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 do {
-                    let live = try engine.executeShared(.init(source: source, input: .sharedV3, output: .pdf(backend)))
+                    let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                     XCTAssertTrue(live.compilation.inspection.trace.events.contains { if case .limitControl = $0 { true } else { false } })
                     let expected: OperatorLimitControlKind = source.contains(#"\nolimits"#) ? .nolimits : .limits
                     XCTAssertEqual(live.compilation.notation.draft.nodes.compactMap(\.operatorIntent).first?.controls.last?.kind, expected)
@@ -464,7 +444,6 @@ final class HeadlessSharedSourceTests: XCTestCase {
                 } catch { XCTFail("Shared v3 limit case \(source), backend \(backend): \(error)") }
             }
         }
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\sum\limits_i"#, input: .sharedV2, output: .presentationMathML)))
     }
     func testSharedV3FixedDelimitersWideAccentsAndFlexibleMatrices() throws {
         let engine = HeadlessEngine()
@@ -478,22 +457,19 @@ final class HeadlessSharedSourceTests: XCTestCase {
         for source in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 do {
-                    let live = try engine.executeShared(.init(source: source, input: .sharedV3, output: .pdf(backend)))
+                    let live = try engine.executeShared(.init(source: source, input: .macroLatest, output: .pdf(backend)))
                     XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: live.result.data as CFData)))).numberOfPages, 1)
                     XCTAssertTrue(String(decoding: try engine.exportSharedPresentation(live).data, as: UTF8.self).contains("<math"))
                 } catch { XCTFail("Shared v3 structural case \(source), backend \(backend): \(error)") }
             }
         }
-        for source in cases {
-            XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV2, output: .presentationMathML)))
-        }
         // The STIX arrow's repeated extenders have a zero-length connector and
         // abut; the arrow draws on every backend.
         let arrow = #"\overrightarrow{xy}"#
-        let katex = try engine.executeShared(.init(source: arrow, input: .sharedV3, output: .pdf(.kaTeXFonts)))
+        let katex = try engine.executeShared(.init(source: arrow, input: .macroLatest, output: .pdf(.kaTeXFonts)))
         XCTAssertTrue(String(decoding: try engine.exportSharedPresentation(katex).data, as: UTF8.self).contains("<math"))
         for backend in [HeadlessBackend.openType, .ibmPlex] {
-            XCTAssertNotNil(try engine.executeShared(.init(source: arrow, input: .sharedV3, output: .pdf(backend))).result.nativePDF)
+            XCTAssertNotNil(try engine.executeShared(.init(source: arrow, input: .macroLatest, output: .pdf(backend))).result.nativePDF)
         }
     }
     func testSharedV2StructuralCasesDrawBothBackendsAndExportSameCompilation() throws {
@@ -501,9 +477,9 @@ final class HeadlessSharedSourceTests: XCTestCase {
         for (index, source) in [#"\sum_{i=1}^{n}i"#, #"\left(x+y\right)"#, #"\begin{matrix}a&b\\c&d\end{matrix}"#, #"\hat{x}"#].enumerated() {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 let execution = try engine.executeShared(.init(source: source, documentID: "shared-v2-\(index)",
-                    input: .sharedV2, output: .pdf(backend)))
-                XCTAssertEqual(execution.result.layoutProfile, backend == .kaTeXFonts ? .rhoeTeXMacroSharedV2 : .openTypeMacroSharedV2)
-                XCTAssertEqual(execution.result.compilerProducer, MacroCompilationContract.sharedV2CompilerProducer)
+                    input: .macroLatest, output: .pdf(backend)))
+                XCTAssertEqual(execution.result.layoutProfile, backend == .kaTeXFonts ? MacroSelection.latest.kaTeXProfile : MacroSelection.latest.openTypeProfile)
+                XCTAssertEqual(execution.result.compilerProducer, MacroCompilationContract.latestCompilerProducer)
                 XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: execution.result.data as CFData)))).numberOfPages, 1)
                 XCTAssertTrue(String(decoding: try engine.exportSharedPresentation(execution).data, as: UTF8.self).contains("<math"))
             }
@@ -518,7 +494,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 do {
                     let live = try engine.executeShared(.init(source: source, documentID: "shared-v2-generated-\(index)",
-                        input: .sharedV2, output: .pdf(backend)))
+                        input: .macroLatest, output: .pdf(backend)))
                     XCTAssertFalse(live.compilation.inspection.trace.generated.isEmpty, source)
                     XCTAssertEqual(live.compilation.inspection.request.compile.sources.primary.text, source)
                     XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: live.result.data as CFData)))).numberOfPages, 1)
@@ -533,7 +509,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
         let source = #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
             let execution = try engine.executeShared(.init(source: source, documentID: "shared-seam", revision: 7,
-                input: .sharedV1, mode: .display, output: .pdf(backend)))
+                input: .macroLatest, mode: .display, output: .pdf(backend)))
             let document = execution.compilation.inspection
             let layout = try XCTUnwrap(execution.result.nativeLayout)
             let pdf = try XCTUnwrap(execution.result.nativePDF)
@@ -550,12 +526,12 @@ final class HeadlessSharedSourceTests: XCTestCase {
             XCTAssertEqual(presentation.mathMLTarget, .presentationW23)
             XCTAssertTrue(String(decoding: presentation.data, as: UTF8.self).contains("⋯"))
         }
-        let mathML = try engine.executeShared(.init(source: source, input: .sharedV1, output: .presentationMathML))
+        let mathML = try engine.executeShared(.init(source: source, input: .macroLatest, output: .presentationMathML))
         XCTAssertNil(mathML.result.nativeLayout)
         XCTAssertNil(mathML.result.nativePDF)
         XCTAssertEqual(mathML.compilation.inspection.request.compile.sources.primary.text, source)
         XCTAssertThrowsError(try engine.executeShared(.init(source: "x", output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\cdots,"#, input: .sharedV1, output: .presentationMathML)))
+        XCTAssertThrowsError(try engine.executeShared(.init(source: #"\cdots,"#, input: .macroLatest, output: .presentationMathML)))
     }
     private func retain(_ result: HeadlessResult, _ name: String) throws {
         guard let path = ProcessInfo.processInfo.environment["RHOE_SHARED_OUTPUT_DIR"] else { return }
@@ -565,43 +541,43 @@ final class HeadlessSharedSourceTests: XCTestCase {
         let engine = HeadlessEngine()
         for source in [#"\underbrace{x_1+\cdots+x_n}_{S}"#, #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#] {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-                let result = try engine.render(.init(source: source, input: .sharedV1, mode: .inline, output: .pdf(backend)))
+                let result = try engine.render(.init(source: source, input: .macroLatest, mode: .inline, output: .pdf(backend)))
                 XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: result.data as CFData)))).numberOfPages, 1)
             }
-            let markup = try engine.render(.init(source: source, input: .sharedV1, mode: .inline, output: .presentationMathML))
+            let markup = try engine.render(.init(source: source, input: .macroLatest, mode: .inline, output: .presentationMathML))
             XCTAssertTrue(String(decoding: markup.data, as: UTF8.self).contains("⋯"))
         }
-        XCTAssertThrowsError(try engine.render(.init(source: #"\cdots,"#, input: .sharedV1, output: .presentationMathML))) { error in
+        XCTAssertThrowsError(try engine.render(.init(source: #"\cdots,"#, input: .macroLatest, output: .presentationMathML))) { error in
             XCTAssertEqual((error as? HeadlessFailure)?.stage, .source)
         }
-        let recovered = try engine.render(.init(source: "x", input: .sharedV1, output: .presentationMathML))
-        XCTAssertEqual(recovered.compilerProducer, MacroCompilationContract.sharedCompilerProducer)
+        let recovered = try engine.render(.init(source: "x", input: .macroLatest, output: .presentationMathML))
+        XCTAssertEqual(recovered.compilerProducer, MacroCompilationContract.latestCompilerProducer)
     }
     func testSharedMathAndAuthoredTextDrawWithExplicitOpenTypeOwner() throws {
         let engine = HeadlessEngine()
         let source = #"\underbrace{x_1+\cdots+x_n}_{S}"#
-        let output = try engine.render(.init(source: source, input: .sharedV1, mode: .display, output: .pdf(.openType)))
-        XCTAssertEqual(output.layoutProfile, .openTypeMacroSharedV1)
+        let output = try engine.render(.init(source: source, input: .macroLatest, mode: .display, output: .pdf(.openType)))
+        XCTAssertEqual(output.layoutProfile, MacroSelection.latest.openTypeProfile)
         XCTAssertEqual(output.sourceDocument.text, source)
         XCTAssertEqual(output.fontResources.first?.binarySHA256.hex, "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c")
         XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: output.data as CFData)))).numberOfPages, 1)
         try retain(output, "underbrace-opentype.pdf")
         let text = try engine.render(.init(source: #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#,
-            input: .sharedV1, mode: .display, output: .pdf(.openType)))
-        XCTAssertEqual(text.layoutProfile, .openTypeMacroSharedV1)
+            input: .macroLatest, mode: .display, output: .pdf(.openType)))
+        XCTAssertEqual(text.layoutProfile, MacroSelection.latest.openTypeProfile)
         // STIX Two Math plus the twelve text faces (STIX Two Text, IBM Plex Sans and Mono).
         XCTAssertEqual(text.fontResources.count, 1 + OpenTypeMathFace.stixTwo.textFaces.count)
         XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: text.data as CFData)))).numberOfPages, 1)
         try retain(text, "overbrace-text-opentype.pdf")
-        let recovered = try engine.render(.init(source: source, input: .sharedV1, mode: .display, output: .pdf(.openType)))
-        XCTAssertEqual(recovered.layoutProfile, .openTypeMacroSharedV1)
+        let recovered = try engine.render(.init(source: source, input: .macroLatest, mode: .display, output: .pdf(.openType)))
+        XCTAssertEqual(recovered.layoutProfile, MacroSelection.latest.openTypeProfile)
     }
     func testSharedSourceDrawsKaTeXFontPDFForRealLabExpressions() throws {
         let engine = HeadlessEngine()
         for (index, source) in [#"\underbrace{x_1+\cdots+x_n}_{S}"#, #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#].enumerated() {
-            let output = try engine.render(.init(source: source, input: .sharedV1, mode: .display, output: .pdf(.kaTeXFonts)))
-            XCTAssertEqual(output.layoutProfile, .rhoeTeXMacroSharedV1)
-            XCTAssertEqual(output.compilerProducer, MacroCompilationContract.sharedCompilerProducer)
+            let output = try engine.render(.init(source: source, input: .macroLatest, mode: .display, output: .pdf(.kaTeXFonts)))
+            XCTAssertEqual(output.layoutProfile, MacroSelection.latest.kaTeXProfile)
+            XCTAssertEqual(output.compilerProducer, MacroCompilationContract.latestCompilerProducer)
             XCTAssertEqual(output.sourceDocument.text, source)
             XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: output.data as CFData)))).numberOfPages, 1)
             try retain(output, index == 0 ? "underbrace-katex.pdf" : "overbrace-text-katex.pdf")
@@ -610,10 +586,10 @@ final class HeadlessSharedSourceTests: XCTestCase {
     func testSharedSourceEmitsPresentationForRealLabExpressions() throws {
         let engine = HeadlessEngine()
         for (index, source) in [#"\underbrace{x_1+\cdots+x_n}_{S}"#, #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#].enumerated() {
-            let output = try engine.render(.init(source: source, input: .sharedV1, mode: .display, output: .presentationMathML))
+            let output = try engine.render(.init(source: source, input: .macroLatest, mode: .display, output: .presentationMathML))
             let markup = String(decoding: output.data, as: UTF8.self)
             XCTAssertEqual(output.sourceDocument.text, source)
-            XCTAssertEqual(output.compilerProducer, MacroCompilationContract.sharedCompilerProducer)
+            XCTAssertEqual(output.compilerProducer, MacroCompilationContract.latestCompilerProducer)
             XCTAssertTrue(markup.contains("<munder") || markup.contains("<mover"), markup)
             XCTAssertTrue(markup.contains("⋯"), markup)
             if source.contains(#"\text"#) { XCTAssertTrue(markup.contains("terms") || markup.contains("<mtext"), markup) }

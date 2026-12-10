@@ -8,30 +8,7 @@ package enum HeadlessInput: String, Sendable {
     /// standard grammar rejects the source.
     case latest
     case math, mixedText
-    /// Explicit finite user-macro structure selection; the default math route is unchanged.
-    case macroStructuresV2
-    case macroDefinitionsV1
-    case macroDefinitionsV2
-    case macroBuiltinsV1
-    /// Bounded shared macro, brace, centered-dots and authored text source.
-    case sharedV1
-    /// Explicit structural successor; v1 remains frozen.
-    case sharedV2
-    case sharedV3
-    case sharedV4
-    case sharedV5
-    case sharedV6
-    case sharedV7
-    case sharedV8
-    case sharedV9
-    case sharedV10
-    case sharedV11
-    case sharedV12
-    case sharedV13
-    case sharedV15
-    case sharedV14
-    /// The evolving grammar (F2): what sharedV15 accepts, plus every surface
-    /// added since. It replaces sharedV15 in `latest`.
+    /// The one macro grammar (ADR 0001).
     case macroLatest
     /// V4 inline text adds a finite set of Unicode witnesses. Its native
     /// selection currently supports OpenType; KaTeX-font drawing is unavailable.

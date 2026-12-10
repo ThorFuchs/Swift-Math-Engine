@@ -1,92 +1,13 @@
-/// Explicit, bounded macro source selection. Other source routes remain frozen.
+/// The macro source grammar. Since ADR 0001 there is one, `latest`: it
+/// accepts what the frozen sharedV15 selection accepted and grows with the
+/// package. It keeps the sharedV15 layout profiles.
 package enum MacroSelection: String, Codable, Hashable, Sendable {
-    case symbolsV1 = "RC1.S2.macro.symbols.v1"
-    /// Additive script-capable source selection; symbol-only behavior remains frozen.
-    case symbolsAndScriptsV1 = "RC1.S2.macro.symbols-scripts.v1"
-    /// Explicit fraction and unindexed radical source subset.
-    case structuresV1 = "RC1.S2.macro.structures.v1"
-    case structuresV2 = "RC1.S2.macro.structures.v2"
-    /// Literal-arity command declarations and bounded expanded definitions.
-    case definitionsV1 = "RC1.S2.macro.definitions.v1"
-    /// Expanded-definition controls and bounded larger declaration arities.
-    case definitionsV2 = "RC1.S2.macro.definitions.v2"
-    /// Selected argument-choosing builtins and iterative expandafter.
-    case builtinsV1 = "RC1.S2.macro.builtins.v1"
-    /// Bounded combined source route; native and MathML capabilities remain separate.
-    case sharedV1 = "RC1.S2.macro.shared.v1"
-    /// New structural cursor selection; the v1 source and layout remain frozen.
-    case sharedV2 = "RC1.S2.macro.shared.v2"
-    /// Additive successor; earlier shared profiles remain frozen.
-    case sharedV3 = "RC1.S2.macro.shared.v3"
-    /// Grouped fixed-delimiter arguments with authenticated brace provenance.
-    case sharedV4 = "RC1.S2.macro.shared.v4"
-    /// Authenticated generated text leaves in authored text scopes.
-    case sharedV5 = "RC1.S2.macro.shared.v5"
-    case sharedV6 = "RC1.S2.macro.shared.v6"
-    case sharedV7 = "RC1.S2.macro.shared.v7"
-    case sharedV8 = "RC1.S2.macro.shared.v8"
-    case sharedV9 = "RC1.S2.macro.shared.v9"
-    case sharedV10 = "RC1.S2.macro.shared.v10"
-    case sharedV11 = "RC1.S2.macro.shared.v11"
-    case sharedV12 = "RC1.S2.macro.shared.v12"
-    case sharedV13 = "RC1.S2.macro.shared.v13"
-    case sharedV15 = "RC1.S2.macro.shared.v15"
-    case sharedV14 = "RC1.S2.macro.shared.v14"
-    /// The one evolving grammar (F2). It accepts what sharedV15 accepts and
-    /// grows from release to release; the versions above stay frozen as
-    /// regression oracles. Every check that admits sharedV15 also admits it,
-    /// through `isSharedV15`; checks for new surfaces name it alone.
     case latest = "SM.macro.latest"
-    /// sharedV15 or the evolving grammar that extends it.
-    package var isSharedV15: Bool { self == .sharedV15 || self == .latest }
-    package var compilerProducer: String {
-        switch self { case .symbolsV1: MacroCompilationContract.compilerProducer
-        case .symbolsAndScriptsV1: MacroCompilationContract.scriptsCompilerProducer
-        case .structuresV1: MacroCompilationContract.structuresCompilerProducer
-        case .structuresV2: MacroCompilationContract.structuresV2CompilerProducer
-        case .definitionsV1: MacroCompilationContract.definitionsCompilerProducer
-        case .definitionsV2: MacroCompilationContract.definitionsV2CompilerProducer
-        case .builtinsV1: MacroCompilationContract.builtinsCompilerProducer
-        case .sharedV1: MacroCompilationContract.sharedCompilerProducer
-        case .sharedV2: MacroCompilationContract.sharedV2CompilerProducer
-        case .sharedV3: MacroCompilationContract.sharedV3CompilerProducer
-        case .sharedV4: MacroCompilationContract.sharedV4CompilerProducer
-        case .sharedV5: MacroCompilationContract.sharedV5CompilerProducer
-        case .sharedV6: MacroCompilationContract.sharedV6CompilerProducer
-        case .sharedV7: MacroCompilationContract.sharedV7CompilerProducer
-        case .sharedV8: MacroCompilationContract.sharedV8CompilerProducer
-        case .sharedV9: MacroCompilationContract.sharedV9CompilerProducer
-        case .sharedV10: MacroCompilationContract.sharedV10CompilerProducer
-        case .latest: MacroCompilationContract.latestCompilerProducer
-        case .sharedV15: MacroCompilationContract.sharedV15CompilerProducer; case .sharedV14: MacroCompilationContract.sharedV14CompilerProducer; case .sharedV13: MacroCompilationContract.sharedV13CompilerProducer; case .sharedV12: MacroCompilationContract.sharedV12CompilerProducer; case .sharedV11: MacroCompilationContract.sharedV11CompilerProducer }
-    }
-    package var notationSchemaVersion: Int {
-        switch self { case .symbolsV1: MacroCompilationContract.notationSchemaVersion
-        case .symbolsAndScriptsV1: MacroCompilationContract.scriptsNotationSchemaVersion
-        case .structuresV1: MacroCompilationContract.structuresNotationSchemaVersion
-        case .structuresV2: MacroCompilationContract.structuresV2NotationSchemaVersion
-        case .definitionsV1: MacroCompilationContract.definitionsNotationSchemaVersion
-        case .definitionsV2: MacroCompilationContract.definitionsV2NotationSchemaVersion
-        case .builtinsV1: MacroCompilationContract.builtinsNotationSchemaVersion
-        case .sharedV1: MacroCompilationContract.sharedNotationSchemaVersion
-        case .sharedV2: MacroCompilationContract.sharedV2NotationSchemaVersion
-        case .sharedV3: MacroCompilationContract.sharedV3NotationSchemaVersion
-        case .sharedV4: MacroCompilationContract.sharedV4NotationSchemaVersion
-        case .sharedV5: MacroCompilationContract.sharedV5NotationSchemaVersion
-        case .sharedV6: MacroCompilationContract.sharedV6NotationSchemaVersion
-        case .sharedV7: MacroCompilationContract.sharedV7NotationSchemaVersion
-        case .sharedV8: MacroCompilationContract.sharedV8NotationSchemaVersion
-        case .sharedV9: MacroCompilationContract.sharedV9NotationSchemaVersion
-        case .sharedV10: MacroCompilationContract.sharedV10NotationSchemaVersion
-        case .latest: MacroCompilationContract.latestNotationSchemaVersion
-        case .sharedV15: MacroCompilationContract.sharedV15NotationSchemaVersion; case .sharedV14: MacroCompilationContract.sharedV14NotationSchemaVersion; case .sharedV13: MacroCompilationContract.sharedV13NotationSchemaVersion; case .sharedV12: MacroCompilationContract.sharedV12NotationSchemaVersion; case .sharedV11: MacroCompilationContract.sharedV11NotationSchemaVersion }
-    }
-    package var kaTeXProfile: LayoutProfile {
-        switch self { case .symbolsV1: .rhoeTeXMacroSymbolsV1; case .symbolsAndScriptsV1: .rhoeTeXMacroScriptsV1; case .structuresV1: .rhoeTeXMacroStructuresV1; case .structuresV2: .rhoeTeXMacroStructuresV2; case .definitionsV1: .rhoeTeXMacroDefinitionsV1; case .definitionsV2: .rhoeTeXMacroDefinitionsV2; case .builtinsV1: .rhoeTeXMacroBuiltinsV1; case .sharedV1: .rhoeTeXMacroSharedV1; case .sharedV2: .rhoeTeXMacroSharedV2; case .sharedV3: .rhoeTeXMacroSharedV3; case .sharedV4: .rhoeTeXMacroSharedV4; case .sharedV5: .rhoeTeXMacroSharedV5; case .sharedV6: .rhoeTeXMacroSharedV6; case .sharedV7: .rhoeTeXMacroSharedV7; case .sharedV8: .rhoeTeXMacroSharedV8; case .sharedV9: .rhoeTeXMacroSharedV9; case .sharedV10: .rhoeTeXMacroSharedV10; case .sharedV15, .latest: .rhoeTeXMacroSharedV15; case .sharedV14: .rhoeTeXMacroSharedV14; case .sharedV13: .rhoeTeXMacroSharedV13; case .sharedV12: .rhoeTeXMacroSharedV12; case .sharedV11: .rhoeTeXMacroSharedV11 }
-    }
-    package var openTypeProfile: LayoutProfile {
-        switch self { case .symbolsV1: .openTypeMacroSymbolsV1; case .symbolsAndScriptsV1: .openTypeMacroScriptsV1; case .structuresV1: .openTypeMacroStructuresV1; case .structuresV2: .openTypeMacroStructuresV2; case .definitionsV1: .openTypeMacroDefinitionsV1; case .definitionsV2: .openTypeMacroDefinitionsV2; case .builtinsV1: .openTypeMacroBuiltinsV1; case .sharedV1: .openTypeMacroSharedV1; case .sharedV2: .openTypeMacroSharedV2; case .sharedV3: .openTypeMacroSharedV3; case .sharedV4: .openTypeMacroSharedV4; case .sharedV5: .openTypeMacroSharedV5; case .sharedV6: .openTypeMacroSharedV6; case .sharedV7: .openTypeMacroSharedV7; case .sharedV8: .openTypeMacroSharedV8; case .sharedV9: .openTypeMacroSharedV9; case .sharedV10: .openTypeMacroSharedV10; case .sharedV15, .latest: .openTypeMacroSharedV15; case .sharedV14: .openTypeMacroSharedV14; case .sharedV13: .openTypeMacroSharedV13; case .sharedV12: .openTypeMacroSharedV12; case .sharedV11: .openTypeMacroSharedV11 }
-    }
+    package var isSharedV15: Bool { true }
+    package var compilerProducer: String { MacroCompilationContract.latestCompilerProducer }
+    package var notationSchemaVersion: Int { MacroCompilationContract.latestNotationSchemaVersion }
+    package var kaTeXProfile: LayoutProfile { .rhoeTeXMacroSharedV15 }
+    package var openTypeProfile: LayoutProfile { .openTypeMacroSharedV15 }
 }
 
 package enum MacroCompilationContract {
@@ -255,7 +176,7 @@ package struct AuthenticatedMacroCompilation: Sendable {
         }
         self.request = request; self.trace = trace
         self.notation = try ValidatedNotationDocument(draft, budgets: request.compile.budgets,
-            authenticatedText: request.selection == .sharedV1 || request.selection == .sharedV2 || request.selection == .sharedV3 || request.selection == .sharedV4 || request.selection == .sharedV5 || request.selection == .sharedV6 || request.selection == .sharedV7 || request.selection == .sharedV8 || (request.selection == .sharedV9 || (request.selection == .sharedV10 || (request.selection == .sharedV11 || (request.selection == .sharedV12 || (request.selection == .sharedV13 || (request.selection == .sharedV14 || request.selection.isSharedV15)))))), authenticatedMacro: true)
+            authenticatedText: true, authenticatedMacro: true)
     }
 }
 package enum MacroCompileOutcome: Sendable { case compiled(AuthenticatedMacroCompilation); case rejected([Diagnostic]) }

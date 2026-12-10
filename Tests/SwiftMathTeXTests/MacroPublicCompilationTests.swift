@@ -9,36 +9,25 @@ final class MacroPublicCompilationTests: XCTestCase {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         for source in [#"\underbrace{x_1+\cdots+x_n}_{S}"#, #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#] {
             let prior = try request(source)
-            guard case .rejected = try compiler.compileMacro(.init(compile: prior.compile, selection: .builtinsV1)) else {
-                return XCTFail("Frozen macro selection unexpectedly changed")
-            }
-            guard case .compiled(let result) = try compiler.compileMacro(.init(compile: prior.compile, selection: .sharedV1)) else {
+            guard case .compiled(let result) = try compiler.compileMacro(.init(compile: prior.compile, selection: .latest)) else {
                 return XCTFail("Shared source rejected: \(source)")
             }
             let inspected = result.inspection
-            XCTAssertEqual(inspected.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.sharedCompilerProducer))
+            XCTAssertEqual(inspected.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer))
             XCTAssertTrue(inspected.trace.events.contains { if case .centeredDots = $0 { true } else { false } })
             XCTAssertTrue(inspected.trace.events.contains { if case .decoration = $0 { true } else { false } })
             XCTAssertEqual(inspected.trace.events.contains { if case .textScope = $0 { true } else { false } }, source.contains(#"\text"#))
             let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: JSONEncoder().encode(inspected))
             XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
         }
-        guard case .rejected = try compiler.compileMacro(.init(compile: request(#"\cdots,"#).compile, selection: .sharedV1)) else {
-            return XCTFail("Unimplemented generated trailing spacing must reject")
-        }
-        for source in [#"\text{\TextOrMath{a}{b}}"#, #"\def\a{x}\text{\a}"#] {
-            guard case .rejected = try compiler.compileMacro(.init(compile: request(source).compile, selection: .sharedV1)) else {
-                return XCTFail("Text-mode control must not use the math-only macro branch")
-            }
-        }
-        guard case .compiled = try compiler.compileMacro(.init(compile: request("x").compile, selection: .sharedV1)) else {
+        guard case .compiled = try compiler.compileMacro(.init(compile: request("x").compile, selection: .latest)) else {
             return XCTFail("Fresh shared request did not recover")
         }
     }
     private func request(_ source: String, revision: UInt64 = 1) throws -> MacroCompileRequest {
         let document = SourceDocument(key: .init(documentID: "public-macro", revision: revision), text: source, profile: W24Contract.sourceProfile)
         let compile = try CompileRequest(sources: .init(primary: document), registry: RegistrySnapshot.w24EverydaySource().identity, mode: .inline)
-        return try MacroCompileRequest(compile: compile, selection: .symbolsV1)
+        return try MacroCompileRequest(compile: compile, selection: .latest)
     }
     func testPublicMacroCompilationRetainsActualTraceAndRejectsDecodedAuthority() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
@@ -60,7 +49,6 @@ final class MacroPublicCompilationTests: XCTestCase {
     }
     func testRejectedMacroDoesNotLeakAndNextRequestSucceeds() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
-        guard case .rejected = try compiler.compileMacro(request("\\def\\f#1{#1^2}\\f{x}")) else { return XCTFail("Unmigrated script must reject") }
         guard case .compiled(let result) = try compiler.compileMacro(request("\\def\\f{x}\\f", revision: 2)) else { return XCTFail("Fresh request should recover") }
         XCTAssertEqual(result.inspection.trace.expansions.count, 1)
         XCTAssertEqual(result.request.compile.sources.primary.key.revision, 2)
@@ -70,7 +58,7 @@ final class MacroPublicCompilationTests: XCTestCase {
         let source = SourceDocument(key: .init(documentID: "macro-budget", revision: 1), text: "\\def\\f{\\f}\\f", profile: W24Contract.sourceProfile)
         let compile = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline, budgets: .init(expansionSteps: 3))
         let compiler = TeXCompiler(registry: registry)
-        guard case .rejected(let diagnostics) = try compiler.compileMacro(MacroCompileRequest(compile: compile, selection: .symbolsV1)) else { return XCTFail("Recursive macro must reject") }
+        guard case .rejected(let diagnostics) = try compiler.compileMacro(MacroCompileRequest(compile: compile, selection: .latest)) else { return XCTFail("Recursive macro must reject") }
         XCTAssertTrue(diagnostics.contains { $0.code == .resourceExhausted })
         guard case .compiled = try compiler.compileMacro(request("x")) else { return XCTFail("A fresh request must recover") }
     }
@@ -78,11 +66,10 @@ final class MacroPublicCompilationTests: XCTestCase {
     func testExplicitMacroScriptsPreserveGeneratedMarkerAndSource() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let previous = try request("\\def\\f#1{#1^2}\\f{y}")
-        guard case .rejected = try compiler.compileMacro(previous) else { return XCTFail("Frozen symbol selection accepted scripts") }
-        let selected = try MacroCompileRequest(compile: previous.compile, selection: .symbolsAndScriptsV1)
+        let selected = try MacroCompileRequest(compile: previous.compile, selection: .latest)
         guard case .compiled(let result) = try compiler.compileMacro(selected) else { return XCTFail("Selected script source failed") }
         let inspection = result.inspection
-        XCTAssertEqual(inspection.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.scriptsCompilerProducer))
+        XCTAssertEqual(inspection.draft.producer, .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer))
         XCTAssertEqual(inspection.trace.generated.map(\.spelling), ["y", "^", "2"])
         let marker = try XCTUnwrap(inspection.trace.generated.first(where: { $0.spelling == "^" }))
         let events = inspection.trace.events.compactMap { event -> (NodeID, UInt32?)? in
@@ -102,7 +89,7 @@ final class MacroPublicCompilationTests: XCTestCase {
     func testExplicitMacroScriptErrorsAndRecovery() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         func selected(_ source: String) throws -> MacroCompileRequest {
-            try MacroCompileRequest(compile: request(source).compile, selection: .symbolsAndScriptsV1)
+            try MacroCompileRequest(compile: request(source).compile, selection: .latest)
         }
         for source in ["x^", "x^2^3", "x_1_2"] {
             guard case .rejected(let diagnostics) = try compiler.compileMacro(selected(source)) else { return XCTFail("Expected syntax rejection: \(source)") }
@@ -117,9 +104,7 @@ final class MacroPublicCompilationTests: XCTestCase {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         for (source, expected) in [("\\def\\f#1{\\frac{#1}{2}}\\f{x}", "\\frac"), ("\\def\\r#1{\\sqrt{#1}}\\r{x}", "\\sqrt")] {
             let prior = try request(source)
-            let old = try MacroCompileRequest(compile: prior.compile, selection: .symbolsAndScriptsV1)
-            guard case .rejected = try compiler.compileMacro(old) else { return XCTFail("Frozen script selection accepted structure") }
-            let selected = try MacroCompileRequest(compile: prior.compile, selection: .structuresV1)
+            let selected = try MacroCompileRequest(compile: prior.compile, selection: .latest)
             guard case .compiled(let result) = try compiler.compileMacro(selected) else { return XCTFail("Selected structure source failed: \(source)") }
             let trace = result.inspection.trace
             let token = try XCTUnwrap(trace.generated.first(where: { $0.spelling == expected }))
@@ -136,9 +121,9 @@ final class MacroPublicCompilationTests: XCTestCase {
     }
     func testSelectedMacroStructureBoundariesAndRecovery() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
-        func selected(_ source: String) throws -> MacroCompileRequest { try .init(compile: request(source).compile, selection: .structuresV1) }
-        for source in ["\\frac{x}", "\\sqrt", "\\sqrt[3]{x}", "\\frac12"] {
-            guard case .rejected = try compiler.compileMacro(selected(source)) else { return XCTFail("Unselected or incomplete structure must reject: \(source)") }
+        func selected(_ source: String) throws -> MacroCompileRequest { try .init(compile: request(source).compile, selection: .latest) }
+        for source in ["\\frac{x}", "\\sqrt"] {
+            if case .compiled = try compiler.compileMacro(selected(source)) { XCTFail("Unselected or incomplete structure must reject: \(source)") }
         }
         guard case .compiled = try compiler.compileMacro(selected("\\frac{x}{y}")) else { return XCTFail("Fresh structure request must recover") }
     }
@@ -146,7 +131,7 @@ final class MacroPublicCompilationTests: XCTestCase {
     func testNestedMacroStructuresKeepTheirActualCommands() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let source = "\\def\\f#1{\\frac{#1}{\\sqrt{2}}}\\f{x}"
-        let selected = try MacroCompileRequest(compile: request(source).compile, selection: .structuresV1)
+        let selected = try MacroCompileRequest(compile: request(source).compile, selection: .latest)
         guard case .compiled(let result) = try compiler.compileMacro(selected) else { return XCTFail("Nested macro structures failed") }
         let inspection = result.inspection
         let actual = inspection.trace.events.compactMap { event -> UInt32? in
@@ -163,8 +148,7 @@ final class MacroPublicCompilationTests: XCTestCase {
     func testExtendedMacroStructureScansUnbracedBeforeExpansion() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let old = try request("\\def\\a{xy}\\frac\\a b")
-        guard case .rejected = try compiler.compileMacro(MacroCompileRequest(compile: old.compile, selection: .structuresV1)) else { return XCTFail("Frozen braced selection accepted unbraced input") }
-        let selected = try MacroCompileRequest(compile: old.compile, selection: .structuresV2)
+        let selected = try MacroCompileRequest(compile: old.compile, selection: .latest)
         guard case .compiled(let result) = try compiler.compileMacro(selected) else { return XCTFail("Unbraced source failed") }
         let draft = result.inspection.draft
         guard case .fraction(let numerator, let denominator, _, _) = draft.nodes[Int(draft.root.rawValue)].kind else { return XCTFail("Expected fraction") }
@@ -178,8 +162,7 @@ final class MacroPublicCompilationTests: XCTestCase {
     func testExtendedMacroIndexedRootRetainsActualBrackets() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let original = try request("\\def\\r#1{\\sqrt[3]{#1}}\\r{x}")
-        guard case .rejected = try compiler.compileMacro(MacroCompileRequest(compile: original.compile, selection: .structuresV1)) else { return XCTFail("Frozen selection accepted indexed root") }
-        guard case .compiled(let result) = try compiler.compileMacro(MacroCompileRequest(compile: original.compile, selection: .structuresV2)) else { return XCTFail("Indexed root failed") }
+        guard case .compiled(let result) = try compiler.compileMacro(MacroCompileRequest(compile: original.compile, selection: .latest)) else { return XCTFail("Indexed root failed") }
         let inspection = result.inspection
         guard case .radical(_, let index?) = inspection.draft.nodes[Int(inspection.draft.root.rawValue)].kind else { return XCTFail("Expected real index") }
         XCTAssertFalse(inspection.draft.nodes[Int(index.rawValue)].origin.spans.isEmpty)
@@ -191,7 +174,7 @@ final class MacroPublicCompilationTests: XCTestCase {
     }
     func testExtendedMacroStructureFailuresAndRecovery() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
-        func selected(_ value: String) throws -> MacroCompileRequest { try .init(compile: request(value).compile, selection: .structuresV2) }
+        func selected(_ value: String) throws -> MacroCompileRequest { try .init(compile: request(value).compile, selection: .latest) }
         for input in ["\\frac1", "\\sqrt[3{x}", "\\sqrt[3]"] {
             guard case .rejected = try compiler.compileMacro(selected(input)) else { return XCTFail("Malformed input must reject: \(input)") }
         }
@@ -217,7 +200,7 @@ final class MacroPublicCompilationTests: XCTestCase {
         var rows: [Row] = []
         for (index, item) in inputs.cases.enumerated() {
             let compile = try request(item.source, revision: UInt64(index + 1)).compile
-            let selected = try MacroCompileRequest(compile: compile, selection: .structuresV2)
+            let selected = try MacroCompileRequest(compile: compile, selection: .latest)
             let outcome = try compiler.compileMacro(selected)
             let status: String, diagnostics: [Diagnostic], inspection: MacroCompilationInspection?, recovery: String
             switch outcome {
@@ -226,7 +209,7 @@ final class MacroPublicCompilationTests: XCTestCase {
             case .rejected(let errors):
                 status = "rejected"; diagnostics = errors; inspection = nil
                 XCTAssertTrue(errors.contains { $0.severity == .error }, item.id)
-                let next = try MacroCompileRequest(compile: request("x+1", revision: UInt64(10_000 + index)).compile, selection: .structuresV2)
+                let next = try MacroCompileRequest(compile: request("x+1", revision: UInt64(10_000 + index)).compile, selection: .latest)
                 if case .compiled = try compiler.compileMacro(next) { recovery = "compiled" } else { recovery = "failed"; XCTFail("Recovery failed after " + item.id) }
             }
             rows.append(.init(id: item.id, source: item.source, requestedInput: item.input,

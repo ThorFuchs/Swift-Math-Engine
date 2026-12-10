@@ -38,7 +38,7 @@ final class HeadlessStructuralMathTests: XCTestCase {
         let engine = HeadlessEngine()
         for request in [HeadlessRequest(source: "x", output: .pdf(.kaTeXFonts), openTypeMathSelection: .structural),
                         HeadlessRequest(source: "x", output: .presentationMathML, openTypeMathSelection: .structural),
-                        HeadlessRequest(source: "x", input: .macroBuiltinsV1, output: .pdf(.openType), openTypeMathSelection: .structural)] {
+                        HeadlessRequest(source: "x", input: .macroLatest, output: .pdf(.openType), openTypeMathSelection: .structural)] {
             XCTAssertThrowsError(try engine.render(request)) { error in
                 XCTAssertEqual((error as? HeadlessFailure)?.stage, .request)
             }

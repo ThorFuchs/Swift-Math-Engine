@@ -213,22 +213,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
 
     /// Explicit live macro route; a decoded inspection cannot select it.
     package func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
-        let sharedV11 = compilation.request.selection == .sharedV11
-        let sharedV15 = compilation.request.selection.isSharedV15
-        let sharedV14 = compilation.request.selection == .sharedV14
-        let sharedV13 = compilation.request.selection == .sharedV13
-        let sharedV12 = compilation.request.selection == .sharedV12
-        let sharedV10 = compilation.request.selection == .sharedV10
-        let sharedV9 = compilation.request.selection == .sharedV9
-        let sharedV8 = compilation.request.selection == .sharedV8
-        let sharedV7 = compilation.request.selection == .sharedV7
-        let sharedV6 = compilation.request.selection == .sharedV6
-        let sharedV5 = compilation.request.selection == .sharedV5
-        let sharedV4 = compilation.request.selection == .sharedV4
-        let sharedV3 = compilation.request.selection == .sharedV3
-        let sharedV2 = compilation.request.selection == .sharedV2 || sharedV3 || sharedV4 || sharedV5 || sharedV6 || sharedV7 || sharedV8 || sharedV9 || sharedV10 || sharedV11 || sharedV12 || sharedV13 || sharedV14 || sharedV15
-        let shared = compilation.request.selection == .sharedV1 || sharedV2
-        return try exportInternal(compilation.notation, target: target, authenticatedText: shared, authenticatedMacro: true, macroScripts: compilation.request.selection == .symbolsAndScriptsV1, macroStructures: compilation.request.selection == .structuresV1, macroExtendedStructures: compilation.request.selection == .structuresV2 || compilation.request.selection == .definitionsV1 || compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroDefinitions: compilation.request.selection == .definitionsV1 || compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroDefinitionsV2: compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroBuiltins: compilation.request.selection == .builtinsV1 || shared, macroShared: shared, macroSharedV2: sharedV2, macroSharedV3: sharedV3, macroSharedV4: sharedV4, macroSharedV5: sharedV5, macroSharedV6: sharedV6, macroSharedV7: sharedV7, macroSharedV8: sharedV8, macroSharedV9: sharedV9, macroSharedV10: sharedV10, macroSharedV11: sharedV11, macroSharedV12: sharedV12, macroSharedV13: sharedV13, macroSharedV14: sharedV14, macroSharedV15: sharedV15)
+        return try exportInternal(compilation.notation, target: target, authenticatedText: true, authenticatedMacro: true, macroScripts: false, macroStructures: false, macroExtendedStructures: true, macroDefinitions: true, macroDefinitionsV2: true, macroBuiltins: true, macroShared: true, macroSharedV2: true, macroSharedV3: false, macroSharedV4: false, macroSharedV5: false, macroSharedV6: false, macroSharedV7: false, macroSharedV8: false, macroSharedV9: false, macroSharedV10: false, macroSharedV11: false, macroSharedV12: false, macroSharedV13: false, macroSharedV14: false, macroSharedV15: true)
     }
 
     private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget,

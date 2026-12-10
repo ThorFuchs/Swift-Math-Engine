@@ -24,7 +24,7 @@ final class MacroDifferentialAuditTests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource(), compiler = TeXCompiler(registry: registry)
         func request(_ source: String, id: String, revision: UInt64) throws -> MacroCompileRequest {
             let doc = SourceDocument(key: .init(documentID: "macro-audit-" + id, revision: revision), text: source, profile: W24Contract.sourceProfile)
-            return try .init(compile: .init(sources: .init(primary: doc), registry: registry.identity, mode: .inline), selection: .builtinsV1)
+            return try .init(compile: .init(sources: .init(primary: doc), registry: registry.identity, mode: .inline), selection: .latest)
         }
         var rows: [Row] = []
         for (index, item) in input.cases.enumerated() {

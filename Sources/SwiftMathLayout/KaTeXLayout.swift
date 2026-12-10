@@ -47,12 +47,12 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     /// Bounded combined source route with the same prepared KaTeX text faces.
     package func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
                                   nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
-        guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))))))), metrics.context == .w24EverydaySource,
+        guard metrics.context == .w24EverydaySource,
               spaces.resources == metrics.closure, spaces.unicodeSelection,
-              spaces.sharedV8Accents == (compilation.request.selection == .sharedV8),
-              spaces.sharedV9Accents == (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15)))))),
-              spaces.sharedV11Dotless == ((compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))))),
-              spaces.sharedV12Accents == ((compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15)))),
+              spaces.sharedV8Accents == false,
+              spaces.sharedV9Accents == true,
+              spaces.sharedV11Dotless == true,
+              spaces.sharedV12Accents == true,
               let mainSpace = spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Shared macro text requires its exact prepared KaTeX closure", sourceProfile: .katex0191)])
         }
