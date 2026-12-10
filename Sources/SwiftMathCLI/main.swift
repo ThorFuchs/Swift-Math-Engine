@@ -1,0 +1,158 @@
+import Foundation
+import SwiftMathNative
+
+// swift-math: check KaTeX input, or render it as MathML, SVG, PNG or PDF.
+// The same HeadlessEngine draws with Core Text on Apple platforms and with
+// FreeType, HarfBuzz and Cairo on Linux.
+
+let usage = """
+usage: swift-math check [FILE|-] [--display]
+       swift-math render [FILE|-] --format mathml|svg|png|pdf [options]
+       swift-math version
+
+  --display            display style instead of inline
+  --backend NAME       katex, stix (default) or plex
+  --size POINTS        nominal size, 1 to 512 (default 20)
+  --padding POINTS     space around the formula (default 2)
+  --scale N            PNG pixels per point, up to 8 (default 2)
+  --color RRGGBB[AA]   foreground colour (default 000000)
+  --background RRGGBB[AA]  PNG and SVG background (default transparent)
+  -o, --output PATH    write here instead of standard output
+  --stylesheet PATH    save the stylesheet that goes with MathML
+
+Exit status: 0 success, 2 usage or source error, 3 unsupported input,
+4 input limit, 70 drawing or output failure.
+"""
+
+func fail(_ message: String, code: Int32) -> Never {
+    FileHandle.standardError.write(Data((message + "\n").utf8))
+    exit(code)
+}
+func report(_ diagnostics: [Diagnostic]) {
+    for d in diagnostics {
+        let at = d.spans.first.map { " at \($0.start)..<\($0.end)" } ?? ""
+        FileHandle.standardError.write(Data("\(d.severity.rawValue): \(d.code.rawValue)\(at): \(d.message)\n".utf8))
+    }
+}
+func color(_ text: String, option: String) -> HeadlessColor {
+    let hex = text.hasPrefix("#") ? String(text.dropFirst()) : text
+    guard hex.count == 6 || hex.count == 8, let value = UInt64(hex, radix: 16) else { fail("invalid \(option): \(text)", code: 2) }
+    let v = hex.count == 6 ? value << 8 | 0xff : value
+    func c(_ shift: UInt64) -> Double { Double((v >> shift) & 0xff) / 255 }
+    return HeadlessColor(red: c(24), green: c(16), blue: c(8), alpha: c(0))
+}
+func number(_ text: String, option: String) -> Double {
+    guard let value = Double(text), value.isFinite else { fail("invalid \(option): \(text)", code: 2) }
+    return value
+}
+
+let args = Array(CommandLine.arguments.dropFirst())
+guard let command = args.first else { fail(usage, code: 2) }
+switch command {
+case "version":
+    guard args.count == 1 else { fail("version takes no arguments", code: 2) }
+    print("swift-math 0.2.0-dev (KaTeX 0.19.1 input)")
+    exit(0)
+case "help", "--help", "-h":
+    print(usage); exit(0)
+case "check", "render": break
+default: fail("unknown command: \(command)\n\n\(usage)", code: 2)
+}
+
+var input: String?, output: String?, format: String?, stylesheet: String?
+var display = false, backend = HeadlessBackend.openType, size = 20.0, padding = 2.0, scale = 2.0
+var foreground = HeadlessColor.black, background = HeadlessColor.clear
+var renderOptions = Set<String>()
+var index = 1
+while index < args.count {
+    let arg = args[index]
+    func value() -> String {
+        index += 1
+        guard index < args.count else { fail("missing value for \(arg)", code: 2) }
+        guard renderOptions.insert(arg == "-o" ? "--output" : arg).inserted else { fail("duplicate \(arg)", code: 2) }
+        return args[index]
+    }
+    switch arg {
+    case "--display": display = true
+    case "--format": format = value()
+    case "-o", "--output": output = value()
+    case "--stylesheet": stylesheet = value()
+    case "--backend":
+        switch value() {
+        case "katex": backend = .kaTeXFonts
+        case "stix", "opentype": backend = .openType
+        case "plex", "ibm-plex": backend = .ibmPlex
+        case let other: fail("unknown backend: \(other)", code: 2)
+        }
+    case "--size": size = number(value(), option: arg)
+    case "--padding": padding = number(value(), option: arg)
+    case "--scale": scale = number(value(), option: arg)
+    case "--color": foreground = color(value(), option: arg)
+    case "--background": background = color(value(), option: arg)
+    default:
+        if arg.hasPrefix("-") && arg != "-" { fail("unknown option: \(arg)", code: 2) }
+        guard input == nil else { fail("multiple input files", code: 2) }
+        input = arg
+    }
+    index += 1
+}
+
+if command == "check" && !renderOptions.isEmpty { fail("check takes only an input and --display", code: 2) }
+if command == "render" {
+    guard let format else { fail("render requires --format mathml, svg, png or pdf", code: 2) }
+    guard ["mathml", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
+    if format != "mathml" && stylesheet != nil { fail("--stylesheet is only available for MathML", code: 2) }
+    if format == "mathml" && !renderOptions.isDisjoint(with: ["--backend", "--size", "--padding", "--scale", "--color", "--background"]) {
+        fail("drawing options do not apply to MathML", code: 2)
+    }
+    if format != "png" && renderOptions.contains("--scale") { fail("--scale is only available for PNG", code: 2) }
+    if format == "pdf" && renderOptions.contains("--background") { fail("PDF output has no background", code: 2) }
+    if let output, output != "-", let stylesheet,
+       URL(fileURLWithPath: output).standardizedFileURL == URL(fileURLWithPath: stylesheet).standardizedFileURL {
+        fail("output and stylesheet must have different paths", code: 2)
+    }
+}
+
+let source: String
+do {
+    let handle: FileHandle
+    if let input, input != "-" { handle = try FileHandle(forReadingFrom: URL(fileURLWithPath: input)) }
+    else { handle = .standardInput }
+    var data = Data()
+    while let chunk = try handle.read(upToCount: 8192), !chunk.isEmpty {
+        guard chunk.count <= 65_536 - data.count else { fail("source byte limit exceeded (64 KiB)", code: 4) }
+        data.append(chunk)
+    }
+    if handle !== FileHandle.standardInput { try handle.close() }
+    guard let text = String(data: data, encoding: .utf8) else { fail("input is not valid UTF-8", code: 2) }
+    // A trailing newline from a file or echo is not part of the formula.
+    source = text.hasSuffix("\n") ? String(text.dropLast()) : text
+} catch { fail("cannot read input: \(error)", code: 2) }
+
+let headlessOutput: HeadlessOutput
+switch command == "check" ? "mathml" : format! {
+case "svg": headlessOutput = .svg(backend)
+case "png": headlessOutput = .png(backend, pixelsPerPoint: scale)
+case "pdf": headlessOutput = .pdf(backend)
+default: headlessOutput = .presentationMathML
+}
+let request = HeadlessRequest(tex: source, mode: display ? .display : .inline, output: headlessOutput,
+                              pointSize: size, padding: padding, foreground: foreground, background: background,
+                              documentID: input ?? "stdin")
+do {
+    let result = try HeadlessEngine().render(request)
+    if command == "check" { exit(0) }
+    if let stylesheet, let css = result.stylesheet {
+        try Data(css.utf8).write(to: URL(fileURLWithPath: stylesheet), options: .atomic)
+    }
+    if let output, output != "-" { try result.data.write(to: URL(fileURLWithPath: output), options: .atomic) }
+    else { try FileHandle.standardOutput.write(contentsOf: result.data) }
+} catch let failure as HeadlessFailure {
+    report(failure.diagnostics)
+    switch failure.stage {
+    case .request: fail(failure.message, code: 2)
+    case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(2)
+    case .projection, .layout, .resources, .mathML: fail(failure.message, code: 3)
+    case .drawing, .output, .cancelled: fail(failure.message, code: 70)
+    }
+} catch { fail("cannot write output: \(error)", code: 70) }

@@ -82,7 +82,8 @@ let package = Package(
 #if os(macOS)
 package.products += [
     .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
-    .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"])
+    .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"]),
+    .executable(name: "swift-math", targets: ["SwiftMathCLI"])
 ]
 package.targets += [
     .target(name: "SwiftMathNativeContracts", dependencies: ["SwiftMathModel"]),
@@ -95,6 +96,8 @@ package.targets += [
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
     // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
@@ -106,9 +109,12 @@ package.targets += [
 // and Cairo PNG/PDF. Apple platforms use Core Text and Quartz instead.
 #if os(Linux)
 package.products += [
-    .library(name: "SwiftMathNative", targets: ["SwiftMathNative"])
+    .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
+    .executable(name: "swift-math", targets: ["SwiftMathCLI"])
 ]
 package.targets += [
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
     // The same public HeadlessEngine as on Apple platforms, drawn with FreeType.
     .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX",
         "SwiftMathMathML", "SwiftMathFreeType"]),
