@@ -49,6 +49,8 @@ jobs:
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh
+      - name: Native goldens on FreeType, HarfBuzz and Cairo
+        run: bash Tools/Coverage/freetype.sh
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
     runs-on: xcode-27

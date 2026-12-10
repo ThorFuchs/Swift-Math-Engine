@@ -21,6 +21,8 @@ package final class FreeTypeOutlineFont {
     private var storage: UnsafeMutablePointer<UInt8>?
     private let owner = pthread_self()
     private let resource: FontResource
+    /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
+    private let storedBoxes: [GlyphID: FT_BBox]?
 
     package init(bytes: Data, resource: FontResource) throws {
         guard !bytes.isEmpty, bytes.count <= 64 * 1024 * 1024, resource.faceIndex == 0,
@@ -29,6 +31,7 @@ package final class FreeTypeOutlineFont {
             throw ContractError.invalid("FreeType font bytes or configuration do not match the admitted resource")
         }
         self.resource = resource
+        storedBoxes = storedGlyphBoxes(bytes)
         let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
         bytes.copyBytes(to: copy, count: bytes.count)
         storage = copy
@@ -77,8 +80,13 @@ package final class FreeTypeOutlineFont {
             throw ContractError.invalid("FreeType could not load a vector glyph outline")
         }
         var outline = slot.pointee.outline
+        // Ink follows CoreText: the stored `glyf` header for TrueType, the control box otherwise.
         var box = FT_BBox()
-        guard FT_Outline_Get_BBox(&outline, &box) == 0 else { throw ContractError.invalid("Invalid glyph bounds") }
+        if let storedBoxes {
+            box = storedBoxes[glyph] ?? FT_BBox()
+        } else {
+            FT_Outline_Get_CBox(&outline, &box)
+        }
         let collector = OutlineCollector(scale: pointSize.value / Double(resource.unitsPerEm))
         var functions = FT_Outline_Funcs(move_to: outlineMove, line_to: outlineLine,
                                          conic_to: outlineConic, cubic_to: outlineCubic, shift: 0, delta: 0)
@@ -99,6 +107,36 @@ package final class FreeTypeOutlineFont {
         if let library { FT_Done_FreeType(library); self.library = nil }
         storage?.deallocate(); storage = nil
     }
+}
+
+/// Reads every glyph's stored bounding box from the `glyf` table, or nil for faces without one.
+private func storedGlyphBoxes(_ bytes: Data) -> [GlyphID: FT_BBox]? {
+    let b = [UInt8](bytes)
+    func u16(_ o: Int) -> Int? { o >= 0 && o + 2 <= b.count ? Int(b[o]) << 8 | Int(b[o + 1]) : nil }
+    func i16(_ o: Int) -> Int? { u16(o).map { Int(Int16(bitPattern: UInt16($0))) } }
+    func u32(_ o: Int) -> Int? {
+        guard let h = u16(o), let l = u16(o + 2) else { return nil }
+        return h << 16 | l
+    }
+    guard let count = u16(4) else { return nil }
+    var tables: [String: (Int, Int)] = [:]
+    for i in 0..<count {
+        let r = 12 + 16 * i
+        guard r + 16 <= b.count, let offset = u32(r + 8), let length = u32(r + 12) else { return nil }
+        tables[String(decoding: b[r..<r + 4], as: UTF8.self)] = (offset, length)
+    }
+    guard let glyf = tables["glyf"], let loca = tables["loca"], let head = tables["head"],
+          let maxp = tables["maxp"], let glyphs = u16(maxp.0 + 4), let format = i16(head.0 + 50) else { return nil }
+    func location(_ i: Int) -> Int? { format == 0 ? u16(loca.0 + 2 * i).map { $0 * 2 } : u32(loca.0 + 4 * i) }
+    var boxes: [GlyphID: FT_BBox] = [:]
+    for g in 0..<min(glyphs, Int(UInt16.max)) {
+        guard let start = location(g), let end = location(g + 1) else { return nil }
+        guard end > start else { continue }
+        let o = glyf.0 + start
+        guard let x0 = i16(o + 2), let y0 = i16(o + 4), let x1 = i16(o + 6), let y1 = i16(o + 8) else { return nil }
+        boxes[GlyphID(rawValue: UInt16(g))] = FT_BBox(xMin: FT_Pos(x0), yMin: FT_Pos(y0), xMax: FT_Pos(x1), yMax: FT_Pos(y1))
+    }
+    return boxes
 }
 
 private final class OutlineCollector {

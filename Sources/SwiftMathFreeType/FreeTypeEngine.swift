@@ -1,0 +1,261 @@
+import Foundation
+import SwiftMathModel
+import SwiftMathFontData
+import SwiftMathCatalog
+import SwiftMathTeX
+import SwiftMathNotation
+import SwiftMathLayout
+import SwiftMathOpenTypeResources
+import SwiftMathSVG
+import SwiftMathEngine
+
+/// The one grammar's native route on FreeType, HarfBuzz and Cairo. It follows
+/// HeadlessEngine's latest profile: the same compiler, layouts and route order,
+/// with FreeType in place of Core Text and Cairo in place of Quartz.
+///
+/// The engine keeps its font owners between calls and is bound to the thread
+/// that created it.
+package final class FreeTypeEngine {
+    package enum Backend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
+    package enum Output: Sendable { case svg, pdf, png(pixelsPerPoint: Double) }
+    package enum Stage: String, Sendable { case request, source, projection, resources, layout, drawing }
+    package struct Failure: Error, Sendable {
+        package let stage: Stage
+        package let message: String
+        package let diagnostics: [Diagnostic]
+        init(_ stage: Stage, _ message: String, diagnostics: [Diagnostic] = []) {
+            self.stage = stage; self.message = message; self.diagnostics = diagnostics
+        }
+    }
+    package struct Rendered: Sendable {
+        package let data: Data
+        package let mediaType: String
+        package let width, height, baseline: Double
+        package let fonts: [FontResource]
+    }
+
+    private let registry: RegistrySnapshot
+    private let compiler: TeXCompiler
+    private var kaTeX: FreeTypeKaTeXFonts?
+    private var kaTeXSpaces: PreparedStyledTextSpaces?
+    private var openType: [String: FreeTypeOpenTypeMath] = [:]
+    private var textFaces: [String: HarfBuzzTextFace] = [:]
+
+    package init() throws {
+        registry = try RegistrySnapshot.w24EverydaySourceShared()
+        compiler = TeXCompiler(registry: registry)
+    }
+
+    deinit { try? close() }
+
+    package func close() throws {
+        var first: (any Error)?
+        func attempt(_ body: () throws -> Void) { do { try body() } catch { if first == nil { first = error } } }
+        if let kaTeX { attempt { try kaTeX.close() } }
+        for owner in openType.values { attempt { try owner.close() } }
+        for face in textFaces.values { attempt { try face.close() } }
+        kaTeX = nil; kaTeXSpaces = nil; openType.removeAll(); textFaces.removeAll()
+        if let first { throw first }
+    }
+
+    /// Compiles, lays out and draws one source into each requested output.
+    package func render(_ source: String, mode: MathMode = .inline, backend: Backend, outputs: [Output],
+                        pointSize: Double = 20, padding: Double = 2,
+                        color: (Double, Double, Double, Double) = (0, 0, 0, 1), maxPixels: Int = 16_777_216) throws -> [Rendered] {
+        guard padding.isFinite, (0...1024).contains(padding), !outputs.isEmpty, outputs.count <= 8,
+              [color.0, color.1, color.2, color.3].allSatisfy({ $0.isFinite && (0...1).contains($0) }),
+              (1...67_108_864).contains(maxPixels) else {
+            throw Failure(.request, "Invalid padding, color, output list or pixel limit")
+        }
+        for output in outputs {
+            if case .png(let scale) = output, !scale.isFinite || scale <= 0 || scale > 8 {
+                throw Failure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
+            }
+        }
+        return try layout(source, mode: mode, backend: backend, pointSize: pointSize) { layout, outline in
+            try draw(layout.displayList, padding: padding, color: color, outputs: outputs, maxPixels: maxPixels, outline: outline)
+        }
+    }
+
+    /// Compiles and lays out one source, as HeadlessEngine.renderLatest does.
+    package func layout(_ source: String, mode: MathMode = .inline, backend: Backend, pointSize: Double = 20) throws -> LayoutResult {
+        try layout(source, mode: mode, backend: backend, pointSize: pointSize) { layout, _ in layout }
+    }
+
+    private typealias Outline = (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]
+
+    private func layout<T>(_ source: String, mode: MathMode, backend: Backend, pointSize: Double,
+                           body: (LayoutResult, Outline) throws -> T) throws -> T {
+        guard pointSize.isFinite, (1...512).contains(pointSize) else { throw Failure(.request, "Invalid point size") }
+        let size = try DrawingPoints(pointSize)
+        let document = try compile(source, mode: mode)
+        switch backend {
+        case .kaTeXFonts:
+            let fonts = try kaTeXFonts()
+            let outcome: NativeOutcome
+            if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
+                let spaces = try stage(.resources) { try kaTeXTextSpaces(fonts) }
+                outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layoutWithText(document, spaces: spaces, nominalSize: size) }
+            } else {
+                let request = try stage(.layout) { try LayoutRequest(notation: document, profile: .rhoeTeXW24, nominalSize: size, resources: fonts.closure) }
+                outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layout(request) }
+            }
+            return try body(requireLayout(outcome), fonts.outline)
+        case .openType, .ibmPlex:
+            let face: OpenTypeMathFace = backend == .openType ? .stixTwo : .ibmPlex
+            if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
+                return try sharedText(document, face: face, size: size, body: body)
+            }
+            // The established layout first, then the structural, brace-label and
+            // shared layouts; a projection or layout failure hands over to the next.
+            var later: Failure?
+            for profile in [LayoutProfile.openTypeW24, .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeSharedText] {
+                do { return try openTypeMath(document, face: face, profile: profile, size: size, body: body) }
+                catch let failure as Failure where [.projection, .layout].contains(failure.stage) {
+                    if later == nil { later = failure }
+                }
+            }
+            throw later ?? Failure(.layout, "Layout did not complete")
+        }
+    }
+
+    private func compile(_ source: String, mode: MathMode) throws -> ValidatedNotationDocument {
+        let document = SourceDocument(key: .init(documentID: "math", revision: 0), text: source, profile: .katex0191)
+        let request = try stage(.source) {
+            try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: .init())
+        }
+        let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(request) }
+        switch availability {
+        case .completed(.compiled(let value)): return value
+        case .completed(.rejected(let diagnostics)), .unavailable(let diagnostics):
+            throw Failure(.source, "Source compilation failed", diagnostics: diagnostics)
+        case .completed(.notRun): throw Failure(.source, "Compiler did not run")
+        }
+    }
+
+    private func openTypeMath<T>(_ document: ValidatedNotationDocument, face: OpenTypeMathFace, profile: LayoutProfile,
+                                 size: DrawingPoints, body: (LayoutResult, Outline) throws -> T) throws -> T {
+        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: profile) }
+        let owner = try openTypeMath(face, profile)
+        let request = try stage(.layout) { try LayoutRequest(notation: document, profile: profile, nominalSize: size, resources: owner.closure) }
+        let gate = try stage(.resources) { try owner.renewGate() }
+        try stage(.resources) { try gate.begin(token: .init(id: "math", generation: 0), request: request) }
+        defer { try? gate.end() }
+        let layout = try stage(.layout) { try OpenTypeLayout(metrics: owner.metrics, projection: projection, requestGate: gate) }
+        let outcome = try stage(.layout) {
+            try profile == .openTypeSharedText ? layout.layout(request) : layout.layoutWithSelections(request).outcome
+        }
+        return try body(requireLayout(outcome), owner.outline)
+    }
+
+    private func sharedText<T>(_ document: ValidatedNotationDocument, face mathFace: OpenTypeMathFace, size: DrawingPoints,
+                               body: (LayoutResult, Outline) throws -> T) throws -> T {
+        let profile = LayoutProfile.openTypeSharedText
+        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(document, profile: profile) }
+        let math = try openTypeMath(mathFace, profile)
+        var faces: [OpenTypeTextFace: HarfBuzzTextFace] = [:]
+        for face in mathFace.textFaces { faces[face] = try textFace(face, size: size) }
+        let closure = try stage(.resources) {
+            try FontClosure(resolution: .openTypeSharedMathText(math.metrics.identity),
+                            fonts: [math.metrics.identity.font] + mathFace.textFaces.map { try $0.resource() }, stage: .observed)
+        }
+        let token = RequestToken(id: "math", generation: 0)
+        let mathRequest = try stage(.layout) { try LayoutRequest(notation: document, profile: profile, nominalSize: size, resources: math.closure) }
+        let request = try stage(.layout) { try LayoutRequest(notation: document, profile: profile, nominalSize: size, resources: closure) }
+        let gate = try stage(.resources) { try math.renewGate() }
+        try stage(.resources) { try gate.begin(token: token, request: mathRequest) }
+        defer { try? gate.end() }
+        let prepared = try stage(.projection) {
+            try SharedTextRunPreparer.prepare(projection, request: request, mathRequest: mathRequest, token: token,
+                                              math: math.metrics, mathFace: mathFace, size: size) { face, text in
+                guard let shaper = faces[face] else { throw ContractError.invalid("Missing selected shared text face") }
+                return try shaper.shape(text)
+            }
+        }
+        let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: math.metrics, requestGate: gate) }
+        let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }
+        return try body(result) { resource, pointSize, glyph in
+            if resource == math.metrics.identity.font { return try math.outline(resource, pointSize, glyph) }
+            for (face, shaper) in faces where try face.resource() == resource { return try shaper.outline(size: pointSize, glyph: glyph) }
+            throw ContractError.invalid("Unknown combined font identity")
+        }
+    }
+
+    // MARK: Owners
+
+    private func kaTeXFonts() throws -> FreeTypeKaTeXFonts {
+        if let kaTeX { return kaTeX }
+        let fonts = try stage(.resources) { try FreeTypeKaTeXFonts(selections: RegistrySnapshot.w24EverydayOwnerSelectionsShared()) }
+        kaTeX = fonts
+        return fonts
+    }
+    private func kaTeXTextSpaces(_ fonts: FreeTypeKaTeXFonts) throws -> PreparedStyledTextSpaces {
+        if let kaTeXSpaces { return kaTeXSpaces }
+        let spaces = try fonts.sharedTextSpaces()
+        kaTeXSpaces = spaces
+        return spaces
+    }
+    private func openTypeMath(_ face: OpenTypeMathFace, _ profile: LayoutProfile) throws -> FreeTypeOpenTypeMath {
+        let key = face.rawValue + "/" + profile.rawValue
+        if let owner = openType[key] { return owner }
+        let owner = try stage(.resources) { try FreeTypeOpenTypeMath(face: face, profile: profile) }
+        openType[key] = owner
+        return owner
+    }
+    private func textFace(_ face: OpenTypeTextFace, size: DrawingPoints) throws -> HarfBuzzTextFace {
+        let key = face.rawValue + "@" + String(size.value)
+        if let shaper = textFaces[key] { return shaper }
+        let shaper = try stage(.resources) { try HarfBuzzTextFace(bytes: OpenTypeMathResources.textData(face), face: face, size: size) }
+        textFaces[key] = shaper
+        return shaper
+    }
+
+    // MARK: Output
+
+    private func draw(_ list: DisplayList, padding: Double, color: (Double, Double, Double, Double),
+                      outputs: [Output], maxPixels: Int, outline: Outline) throws -> [Rendered] {
+        let frame = try stage(.drawing) { try FormulaViewportGeometry(metrics: list.metrics, padding: padding) }
+        guard frame.width > 0, frame.height > 0, frame.width <= 65_536, frame.height <= 65_536 else {
+            throw Failure(.drawing, "Invalid output frame")
+        }
+        return try outputs.map { output in
+            let data: Data, mediaType: String
+            switch output {
+            case .svg:
+                data = try stage(.drawing) {
+                    try SVGRenderer.render(list, viewport: .init(width: frame.width, height: frame.height,
+                                                                 baselineX: frame.baselineX, baselineY: frame.baselineY),
+                                           foreground: .init(red: color.0, green: color.1, blue: color.2, alpha: color.3),
+                                           background: .init(red: 0, green: 0, blue: 0, alpha: 0), outline: outline)
+                }
+                mediaType = "image/svg+xml"
+            case .pdf:
+                data = try stage(.drawing) {
+                    try CairoDisplayListRenderer.render(list, frame: frame, color: color, format: .pdf, maxPixels: maxPixels, outline: outline)
+                }
+                mediaType = "application/pdf"
+            case .png(let scale):
+                data = try stage(.drawing) {
+                    try CairoDisplayListRenderer.render(list, frame: frame, color: color, format: .png(pixelsPerPoint: scale),
+                                                        maxPixels: maxPixels, outline: outline)
+                }
+                mediaType = "image/png"
+            }
+            return Rendered(data: data, mediaType: mediaType, width: frame.width, height: frame.height,
+                            baseline: frame.baselineY, fonts: list.resources.fonts)
+        }
+    }
+
+    private func requireLayout(_ outcome: NativeOutcome) throws -> LayoutResult {
+        switch outcome {
+        case .laidOut(let value): return value
+        case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d):
+            throw Failure(.layout, "Layout did not complete", diagnostics: d)
+        case .notImplemented: throw Failure(.layout, "Layout is not implemented for this input")
+        }
+    }
+    private func stage<T>(_ stage: Stage, _ body: () throws -> T) throws -> T {
+        do { return try body() } catch let failure as Failure { throw failure }
+        catch { throw Failure(stage, String(describing: error)) }
+    }
+}

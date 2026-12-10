@@ -111,8 +111,11 @@ package.targets += [
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),
     .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
         "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
-        "SwiftMathSVG", "SwiftMathDigest"]),
+        "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine"]),
     .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",
-        "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathCatalog", "SwiftMathContractFixtures"])
+        "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathCatalog", "SwiftMathContractFixtures"]),
+    // Linux native coverage against the golden corpus (Tools/Coverage/freetype.sh). Not a product.
+    .executableTarget(name: "FreeTypeCoverageProbe", dependencies: ["SwiftMathFreeType", "SwiftMathModel", "SwiftMathDigest"],
+                      path: "Tools/Coverage/FreeTypeProbe")
 ]
 #endif
