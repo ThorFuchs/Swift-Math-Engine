@@ -200,7 +200,7 @@ private final class OpenTypeNativeFaceCache: @unchecked Sendable {
     private struct GlyphKey: Hashable { let resource: FontResource; let glyph: GlyphID }
     private let lock = NSLock()
     private var faces: [FaceKey: (OpenTypeFontData, CGFont, CTFont)] = [:]
-    private var verifiedMath: [SwiftMathModel.SHA256Digest: Data] = [:]
+    private var verifiedMath: [SwiftMathModel.SHA256Digest: [UInt8]] = [:]
     private var glyphs: [GlyphKey: OpenTypeGlyphMeasurement] = [:]
     private var receipts: [FontResource: FontUseReceipt] = [:]
 
@@ -216,13 +216,16 @@ private final class OpenTypeNativeFaceCache: @unchecked Sendable {
     }
 
     /// The MATH table bytes are hashed once; later readbacks must equal them.
+    /// The table data Core Text returns may not own its bytes (they can belong
+    /// to a font that is later freed), so an owned copy is kept.
     func isVerifiedMath(_ math: Data, _ expected: SwiftMathModel.SHA256Digest, digest: (Data) -> String) -> Bool {
         lock.lock()
         let known = verifiedMath[expected]
         lock.unlock()
-        if let known { return known == math }
-        guard digest(math) == expected.hex else { return false }
-        lock.lock(); verifiedMath[expected] = math; lock.unlock()
+        if let known { return math.elementsEqual(known) }
+        let owned = [UInt8](math)
+        guard digest(Data(owned)) == expected.hex else { return false }
+        lock.lock(); verifiedMath[expected] = owned; lock.unlock()
         return true
     }
 
