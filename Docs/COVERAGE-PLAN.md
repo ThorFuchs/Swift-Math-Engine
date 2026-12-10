@@ -23,18 +23,19 @@ The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,245 
 
 Every internal route feeds `latest`, so no gap is left that only internal selections could close. All 1,043 missing surfaces need new engine work.
 
-Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json), [OpenType](Coverage/ledger-native-opentype.json)):
+Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json), [OpenType with STIX Two](Coverage/ledger-native-opentype.json), [IBM Plex](Coverage/ledger-native-ibm-plex.json)):
 
-| | KaTeX fonts | OpenType |
-| --- | ---: | ---: |
-| Command surfaces | 1,881 (64.1 %) | 1,891 (64.5 %) |
-| KaTeX documentation examples | 814 (65.4 %) | 810 (65.1 %) |
-| Fixture catalogue | 199 (91.7 %) | 191 (88.0 %) |
+| | KaTeX fonts | OpenType (STIX Two) | IBM Plex |
+| --- | ---: | ---: | ---: |
+| Command surfaces | 1,881 (64.1 %) | 1,891 (64.5 %) | 1,891 (64.5 %) |
+| KaTeX documentation examples | 814 (65.4 %) | 810 (65.1 %) | 804 (64.6 %) |
+| Fixture catalogue | 199 (91.7 %) | 191 (88.0 %) | 190 (87.6 %) |
 
 Everything drawn natively also exports as MathML. The other way round, MathML covers more:
 
 - **KaTeX fonts (20 inputs):** the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled` (V4 text has no KaTeX-font layout yet) and a formula that is only negative space. The ordinary delimiters (`\lceil`, `\lfloor`, `\lvert`, `\lgroup`, `\lmoustache`, …) draw since WP6.
 - **OpenType (143 inputs):** math alphabets over characters without a mathematical alphanumeric, wide decorations over long text, and a formula that is only negative space. `\textsf` and `\texttt` draw in IBM Plex Sans and Mono (from IBM/plex, next to STIX Two). The structures (generalized fractions, matrix and display environments, `cases` variants, table rules, `\substack`, `\imath`, `\jmath`) draw since WP6 through the structural OpenType layout.
+- **IBM Plex (224 inputs):** the same projection gaps as OpenType with STIX Two, plus layout gaps of its own: standalone fixed-size delimiters (`\Bigl|`, `\Bigm|`, `\biggr`, …; 54 inputs) and more wide arrows over long text (`\overrightarrow`, `\overleftharpoon`, `\underleftarrow`, …; 105 instead of 78 inputs). Both depend on the size variants and constructions that IBM Plex Math provides.
 
 ### Progress
 
@@ -49,6 +50,7 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-10 | WP6: native, KaTeX fonts (ordinary delimiters) | 1,881 of 2,934 | 814 | 199 |
 | 2026-12-10 | WP6: native, OpenType (structural fallback) | 1,889 of 2,934 | 806 | 191 |
 | 2026-12-10 | Native OpenType: `\textsf`/`\texttt` in IBM Plex Sans/Mono | 1,891 of 2,934 | 810 | 191 |
+| 2026-12-10 | Native IBM Plex profile (Plex Math, Serif, Sans, Mono) | 1,891 of 2,934 | 804 | 190 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
