@@ -199,9 +199,6 @@ private struct OpenTypeWorkerAtom {
     init(_ atom: OpenTypeSemanticAtom) {
         nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
     }
-    init(_ atom: TextOpenTypeProjection.Atom) {
-        nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
-    }
     init(_ atom: TextOpenTypeStyledProjection.Atom) {
         nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
     }
@@ -212,12 +209,10 @@ private struct OpenTypeWorker {
     let metrics: PreparedOpenTypeMetrics
     let nodes: [NodeID: NotationNode]
     let atoms: [NodeID: OpenTypeWorkerAtom]
-    let textResources: PreparedOpenTypeText?
     let mixedRuns: [NodeID: PreparedOpenTypeMixedText.Run]
     let mixedCovered: Set<NodeID>
     let mixedExpanded: Bool
     let hasMixed: Bool
-    let mixedScope: TextOpenTypeStyledScope
     let captureClusters: Bool
     let delimiters: [NodeID: OpenTypeSemanticDelimiter]
     var selections: [OpenTypeDelimiterSelection] = []
@@ -256,7 +251,7 @@ private struct OpenTypeWorker {
             guard atom.scalars.count <= cap - count else { throw ContractError.limitExceeded("O1 aggregate output glyph budget") }
             count += atom.scalars.count
         }
-        self.request = request; self.metrics = metrics; self.textResources = nil; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.mixedScope = .legacy; self.captureClusters = false
+        self.request = request; self.metrics = metrics; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.captureClusters = false
         self.collectAccounting = collectAccounting; outputLimit = cap; reservedProjectionScalars = count
         remainingRules = cap - count
         nodes = Dictionary(uniqueKeysWithValues:request.notation.draft.nodes.map { ($0.id,$0) })
@@ -264,44 +259,15 @@ private struct OpenTypeWorker {
         delimiters = Dictionary(uniqueKeysWithValues:projection.delimiters.map { ($0.nodeID,$0) })
     }
 
-    init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, textProjection: TextOpenTypeProjection,
-         textResources: PreparedOpenTypeText) throws {
-        let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
-        var count = 0
-        for atom in textProjection.atoms {
-            guard atom.scalars.count <= cap - count else { throw ContractError.limitExceeded("OpenType text glyph budget") }
-            count += atom.scalars.count
-        }
-        self.request = request; self.metrics = metrics; self.textResources = textResources; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.mixedScope = .legacy; self.captureClusters = false
-        collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap - count
-        nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
-        atoms = Dictionary(uniqueKeysWithValues: textProjection.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
-        delimiters = [:]
-    }
-
-    init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, projection: TextOpenTypeStyledProjection,
-         mixed: PreparedOpenTypeMixedText, captureClusters: Bool = false) throws {
-        let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
-        let count = projection.atoms.reduce(0) { $0 + $1.scalars.count }
-        guard count <= cap, mixed.runs.count <= request.notation.budgets.nodes else { throw ContractError.limitExceeded("Mixed projection budget") }
-        self.request = request; self.metrics = metrics; self.textResources = nil
-        self.mixedRuns = Dictionary(uniqueKeysWithValues: mixed.runs.map { ($0.owner, $0) })
-        self.mixedCovered = Set(mixed.runs.flatMap(\.covered)); self.mixedExpanded = mixed.expanded; self.hasMixed = true; self.mixedScope = mixed.scope; self.captureClusters = captureClusters
-        collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap-count
-        nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
-        atoms = Dictionary(uniqueKeysWithValues: projection.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
-        delimiters = [:]
-    }
-
     init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, shared: SharedOpenTypeTextProjection,
          prepared: PreparedOpenTypeSharedText) throws {
         let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
         let count = shared.atoms.reduce(0) { $0 + $1.scalars.count } + shared.delimiters.count
         guard count <= cap, prepared.runs.count <= request.notation.budgets.nodes else { throw ContractError.limitExceeded("Shared mixed projection budget") }
-        self.request = request; self.metrics = metrics; self.textResources = nil
+        self.request = request; self.metrics = metrics
         self.mixedRuns = Dictionary(uniqueKeysWithValues: prepared.runs.map { ($0.owner, $0) })
         self.mixedCovered = Set(prepared.runs.flatMap(\.covered)); self.mixedExpanded = true
-        self.hasMixed = true; self.mixedScope = .legacy; self.captureClusters = false
+        self.hasMixed = true; self.captureClusters = false
         collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap - count
         nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
         atoms = Dictionary(uniqueKeysWithValues: shared.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
@@ -349,7 +315,7 @@ private struct OpenTypeWorker {
             mathAxis:metrics.data.points(metrics.data.length(.axisHeight),at:axisSize),
             inkBounds:.init(origin:.init(x:DrawingPoints(ink.minX),y:DrawingPoints(ink.minY)),width:DrawingPoints(ink.maxX-ink.minX),height:DrawingPoints(ink.maxY-ink.minY)))
         let list = try DisplayList(profile:request.profile,resources:hasMixed ? request.resources : metrics.closure,metrics:formula,
-            producer:.layoutEngine(revision:hasMixed ? (request.profile == .openTypeMacroSharedV15 ? "RC1.S2.C.opentype-layout.shared-text.v15" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v14" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v13" : (request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v12" : mixedScope == .expandedRuledFractionsAndEmptyV1 ? "S2.C.STIX-unicode-fraction.v1" : mixedScope == .ruledFractionsAndEmptyV1 ? "S1.C.STIX-mixed-fraction.v1" : mixedExpanded ? "E26.C.STIX-mixed-text.v2" : "E26.C.STIX-mixed-text.v1") : textResources == nil ? OpenTypeLayout.revision(for:request.profile) : textResources?.revision == TextOpenTypeUnicodeResourcePolicy.revision ? "E26.C.opentype-unicode-text.v2" : "E26.C.opentype-text-layout.v1"),operations:operations,budgets:request.notation.budgets,
+            producer:.layoutEngine(revision:hasMixed ? "RC1.S2.C.opentype-layout.shared-text.v15" : OpenTypeLayout.revision(for:request.profile)),operations:operations,budgets:request.notation.budgets,
             knownNodes:Set(nodes.keys))
         selections = box.selections
         constructionSelections = box.constructionSelections
@@ -629,7 +595,7 @@ private struct OpenTypeWorker {
                 if node.atomClassOverride != nil || node.operatorIntent != nil {
                     box.fragments = nil; box.isExplicitGlue = false
                 }
-                if (textResources != nil || hasMixed), node.textIntent?.scopeContent != nil {
+                if hasMixed, node.textIntent?.scopeContent != nil {
                     box.fragments = nil; box.isExplicitGlue = false; box.atomClass = .ordinary
                 }
                 if node.operatorIntent?.definition?.kind == .operatorNameBody {
@@ -670,8 +636,7 @@ private struct OpenTypeWorker {
         var box = OpenTypeBox(); box.atomClass = atom.atomClass
         for scalar in atom.scalars {
             try charge(1)
-            let textLeaf = nodes[id]?.textIntent != nil && textResources != nil
-            let original = try textLeaf ? textResources!.glyph(for: scalar) : metrics.glyph(for: scalar)
+            let original = try metrics.glyph(for: scalar)
             let glyph: OpenTypeGlyphMeasurement
             if structural, atom.scalars.count == 1, let owner = dotlessOwner,
                let accent = nodes[owner], let intent = accent.decorationIntent,
@@ -691,9 +656,7 @@ private struct OpenTypeWorker {
                 let ink = Ink(minX:box.width+x,minY:y,maxX:box.width+x+w,maxY:y+h)
                 box.ink = box.ink.map { $0.union(ink) } ?? ink
             }
-            if !(textLeaf && scalar == 0xa0 && glyph.inkWidth.value == 0 && glyph.inkHeight.value == 0) {
-                box.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
-            }
+            box.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
             box.width += try p(glyph.advance)
             if atom.scalars.count == 1 { box.anchor = .init(glyph:glyph.glyph,size:size.value) }
         }
@@ -1676,47 +1639,6 @@ private struct OpenTypeWorker {
     }
 }
 
-
-/// Explicit mixed STIX selection; delegates math geometry to the same bounded
-/// OpenType worker while consuming only live, owner-bound shaped text runs.
-package struct OpenTypeMixedTextLayout {
-    package let metrics: PreparedOpenTypeMetrics
-    private let gate: OpenTypeRequestGate
-    package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
-        guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
-              metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
-            throw ContractError.invalid("Mixed STIX layout owner mismatch")
-        }
-        self.metrics = metrics; self.gate = requestGate
-    }
-    package func layout(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> LayoutResult {
-        try evaluate(prepared, projection: projection, captureClusters: false).layout
-    }
-    private func evaluate(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection,
-                          captureClusters: Bool) throws -> (layout: LayoutResult, clusters: [OpenTypeTextClusterArchive.Cluster]) {
-        try gate.validate(prepared.mathRequest, token: prepared.token)
-        let request = prepared.request
-        guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
-              prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
-              projection.compilation.notation == request.notation, request.profile == .openTypeW24,
-              request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed,
-              case .openTypeMathText(let identity) = request.resources.resolution, identity == metrics.identity else {
-            throw ContractError.invalid("Mixed STIX source, owner or resource mismatch")
-        }
-        let projector = TextOpenTypeStyledProjector()
-        guard prepared.scope == projection.scope else { throw ContractError.invalid("Mixed projection scope differs from preparation") }
-        let checked = try prepared.scope == .expandedRuledFractionsAndEmptyV1 ? projector.projectExpandedWithRuledFractions(prepared.compilation)
-            : prepared.scope == .ruledFractionsAndEmptyV1 ? projector.projectAccentsWithRuledFractions(prepared.compilation)
-            : prepared.expanded ? projector.projectExpanded(prepared.compilation)
-            : prepared.compilation.request.selection == .inlineTextV3
-                ? projector.projectAccents(prepared.compilation) : projector.project(prepared.compilation)
-        guard checked.scope == projection.scope, checked.atoms == projection.atoms else { throw ContractError.invalid("Mixed projection differs from its source") }
-        var worker = try OpenTypeWorker(request: request, metrics: metrics, projection: checked, mixed: prepared,
-                                        captureClusters: captureClusters)
-        let result = try worker.run()
-        return (result, worker.outputClusters)
-    }
-}
 
 /// Live shared-source mixed layout using the same bounded OpenType worker.
 package struct OpenTypeSharedTextLayout {

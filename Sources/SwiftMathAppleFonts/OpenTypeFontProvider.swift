@@ -114,67 +114,6 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         return try perform(token: token, request: request) { current in try body(current, request) }
     }
 
-    /// A separately authenticated text operation uses the same thread, token,
-    /// resource and close discipline without opening the old source gate.
-    package func performText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
-        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
-        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
-        try face.checkThread()
-        guard !performing else { throw ContractError.invalid("Reentrant OpenType text perform") }
-        let request = try LayoutRequest(notation: compilation.notation, profile: .openTypeW24,
-                                        nominalSize: nominalSize, resources: closure, overflow: overflow)
-        do {
-            try requestGate.beginText(token: token, request: request, compilation: compilation)
-            performing = true
-            let value = try body(self, request)
-            try requestGate.end(); performing = false
-            return value
-        } catch {
-            performing = false
-            try invalidate(); throw error
-        }
-    }
-
-    /// Explicit V3 source route; the historical text gate is unchanged.
-    package func performAccentText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
-        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
-        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
-        try face.checkThread()
-        guard !performing else { throw ContractError.invalid("Reentrant OpenType accent perform") }
-        let request = try LayoutRequest(notation: compilation.notation, profile: .openTypeW24,
-                                        nominalSize: nominalSize, resources: closure, overflow: overflow)
-        do {
-            try requestGate.beginAccentText(token: token, request: request, compilation: compilation)
-            performing = true
-            let value = try body(self, request)
-            try requestGate.end(); performing = false
-            return value
-        } catch {
-            performing = false
-            try invalidate(); throw error
-        }
-    }
-
-    /// Explicit V4 Unicode source operation.
-    package func performExpandedText<Value: Sendable>(token: RequestToken, compilation: AuthenticatedTextCompilation,
-        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
-        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
-        try face.checkThread()
-        guard !performing else { throw ContractError.invalid("Reentrant OpenType expanded perform") }
-        let request = try LayoutRequest(notation: compilation.notation, profile: .openTypeW24,
-                                        nominalSize: nominalSize, resources: closure, overflow: overflow)
-        do {
-            try requestGate.beginExpandedText(token: token, request: request, compilation: compilation)
-            performing = true
-            let value = try body(self, request)
-            try requestGate.end(); performing = false
-            return value
-        } catch {
-            performing = false
-            try invalidate(); throw error
-        }
-    }
-
     /// Observe the separately selected finite plain-text repertoire from this
     /// exact STIX owner. No system fallback, replacement glyph or shaping is
     /// inferred from scalar membership.

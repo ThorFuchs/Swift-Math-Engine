@@ -20,7 +20,7 @@ package enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
 /// Direct logical MathML recipes, independent of native layout. Historical Core
 /// policies stay frozen; explicit W23 Presentation output requires its exact CSS.
 /// No exact-font or browser-rendering fidelity is implied by structural export.
-package struct CoreExporter: CoreExporting, TextCoreExporting {
+package struct CoreExporter: CoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
     package static let revision = "W01.B.Core.direct.v1"
     package static let featureTargetRevision = "W16.Core.features.target.v1"
@@ -90,10 +90,6 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
 
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         try exportInternal(notation, target: target, authenticatedText: true, macroShared: presentationPolicy == .structuralW26, unified: true)
-    }
-
-    package func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome {
-        try exportInternal(compilation.notation, target: target, authenticatedText: true)
     }
 
     /// Explicit live macro route; a decoded inspection cannot select it.

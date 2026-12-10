@@ -3,7 +3,7 @@ import SwiftMathFontData
 
 /// Bounded compatibility geometry from validated notation and immutable prepared data.
 /// No source parsing, native font lookup, UI measurement or browser dependency.
-package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLayingOut, TextKaTeXUnicodeLayingOut, TextKaTeXAccentLayingOut {
+package struct KaTeXLayout: MathLayingOut {
     package static let revision = "W01.C.katex-layout.v2"
     package static let w24Revision = "W24.C.katex-layout.everyday.v1"
     package let metrics: PreparedKaTeXMetrics
@@ -44,53 +44,6 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
         let request = try LayoutRequest(notation: notation, profile: .rhoeTeXMacroSharedV15,
                                         nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
         return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, accentText: true, authenticatedMacro: true, unified: true)
-    }
-
-    package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
-        guard request.space.resources == metrics.closure,
-              request.space.font == KaTeXFace.main.fontID else {
-            return .unsupported([diagnostic(.resourceMismatch, "Text layout requires its exact pinned Main-Regular closure", sourceProfile: .katex0191TextV1)])
-        }
-        for node in request.compilation.notation.draft.nodes {
-            if case .scope(let command, _, _, _) = node.textIntent, command != .text {
-                return .unsupported([diagnostic(.unsupportedFeature, "Styled text faces are not selected for this native slice", sourceProfile: .katex0191TextV1)])
-            }
-        }
-        let underlying = try LayoutRequest(notation: request.compilation.notation, profile: .rhoeTeXW24,
-            nominalSize: request.nominalSize, resources: request.space.resources, overflow: request.overflow)
-        return try layoutInternal(underlying, textSpace: request.space)
-    }
-
-    package func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard !request.spaces.unicodeSelection, request.spaces.resources == metrics.closure,
-              let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
-            return .unsupported([diagnostic(.resourceMismatch, "Styled text requires the exact prepared W24 font closure", sourceProfile: .katex0191TextV1)])
-        }
-        let underlying = try LayoutRequest(notation: request.compilation.notation, profile: .rhoeTeXW24,
-            nominalSize: request.nominalSize, resources: request.spaces.resources, overflow: request.overflow)
-        return try layoutInternal(underlying, textSpace: mainSpace, styledSpaces: request.spaces)
-    }
-
-    package func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard request.spaces.unicodeSelection,
-              request.compilation.request.selection == .inlineTextV2, request.spaces.resources == metrics.closure,
-              let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
-            return .unsupported([diagnostic(.resourceMismatch, "Unicode text requires its exact prepared selection", sourceProfile: .katex0191TextV2)])
-        }
-        let underlying = try LayoutRequest(notation: request.compilation.notation, profile: .rhoeTeXW24,
-            nominalSize: request.nominalSize, resources: request.spaces.resources, overflow: request.overflow)
-        return try layoutInternal(underlying, textSpace: mainSpace, styledSpaces: request.spaces, unicodeText: true)
-    }
-
-    package func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard request.spaces.unicodeSelection,
-              request.compilation.request.selection == .inlineTextV3, request.spaces.resources == metrics.closure,
-              let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
-            return .unsupported([diagnostic(.resourceMismatch, "Text accents require their exact V3 source and prepared closure", sourceProfile: .katex0191TextV3)])
-        }
-        let underlying = try LayoutRequest(notation: request.compilation.notation, profile: .rhoeTeXW24,
-            nominalSize: request.nominalSize, resources: request.spaces.resources, overflow: request.overflow)
-        return try layoutInternal(underlying, textSpace: mainSpace, styledSpaces: request.spaces, unicodeText: true, accentText: true)
     }
 
     private func layoutInternal(_ request: LayoutRequest, textSpace: PreparedTextSpace?,

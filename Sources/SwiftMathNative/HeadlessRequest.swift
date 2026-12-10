@@ -4,17 +4,10 @@ import SwiftMathModel
 
 /// Explicit finite source routes; none claims complete KaTeX support.
 package enum HeadlessInput: String, Sendable {
-    /// The single public profile: `math` first, then `macroLatest` when the
-    /// standard grammar rejects the source.
+    /// The single public profile: the one grammar (ADR 0001).
     case latest
-    case math, mixedText
-    /// The one macro grammar (ADR 0001).
-    case macroLatest
-    /// V4 inline text adds a finite set of Unicode witnesses. Its native
-    /// selection currently supports OpenType; KaTeX-font drawing is unavailable.
-    case mixedTextUnicode
-    /// Separate V4 selection for ordinary ruled fractions and empty text.
-    case mixedTextUnicodeComposition
+    /// The one grammar with an explicit OpenType selection.
+    case math
 }
 extension HeadlessInput {
     /// The route behind `latest`: macro expansion runs before parsing, and the
@@ -162,14 +155,3 @@ public struct HeadlessResult: Sendable {
     public let nativePDF: QuartzPDFArtifact?
 }
 
-/// One successful shared-source execution. The compilation is live authority;
-/// its inspection is data and decoding that data does not recreate authority.
-/// A failed operation throws its real `HeadlessFailure` instead of this value.
-package struct SharedEngineExecution: Sendable {
-    package let compilation: AuthenticatedMacroCompilation
-    package let result: HeadlessResult
-    package init(compilation: AuthenticatedMacroCompilation, result: HeadlessResult) {
-        self.compilation = compilation
-        self.result = result
-    }
-}

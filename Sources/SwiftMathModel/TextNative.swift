@@ -14,26 +14,6 @@ package struct PreparedTextSpace: Sendable {
     }
 }
 
-/// Explicit live text-native request; inspection/decoded drafts cannot create
-/// the authenticated compilation it contains. The resource closure remains
-/// the exact observed pinned compatibility-font closure.
-package struct TextKaTeXLayoutRequest: Sendable {
-    package let compilation: AuthenticatedTextCompilation
-    package let space: PreparedTextSpace
-    package let nominalSize: DrawingPoints
-    package let overflow: OverflowPolicy
-    package init(compilation: AuthenticatedTextCompilation, space: PreparedTextSpace,
-                nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws {
-        guard nominalSize.value > 0 else { throw ContractError.invalid("Nominal text size must be positive") }
-        try overflow.validate()
-        self.compilation = compilation; self.space = space; self.nominalSize = nominalSize; self.overflow = overflow
-    }
-}
-
-package protocol TextKaTeXLayingOut {
-    func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome
-}
-
 /// Additional, explicitly selected text-style preparation. Each blank is
 /// measured in its actual font; unavailable faces remain unavailable.
 /// One native observation from an exact selected text face. This is not a
@@ -83,30 +63,4 @@ package struct PreparedStyledTextSpaces: Sendable {
     }
     package func space(for font: FontID) -> PreparedTextSpace? { spaces[font] }
     package func glyph(_ scalar: UInt32, for font: FontID) -> PreparedStyledTextGlyph? { glyphs[font]?[scalar] }
-}
-
-package struct TextKaTeXStyledRequest: Sendable {
-    package let compilation: AuthenticatedTextCompilation
-    package let spaces: PreparedStyledTextSpaces
-    package let nominalSize: DrawingPoints
-    package let overflow: OverflowPolicy
-    package init(compilation: AuthenticatedTextCompilation, spaces: PreparedStyledTextSpaces,
-                nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws {
-        guard nominalSize.value > 0 else { throw ContractError.invalid("Nominal text size must be positive") }
-        try overflow.validate()
-        self.compilation = compilation; self.spaces = spaces; self.nominalSize = nominalSize; self.overflow = overflow
-    }
-}
-
-package protocol TextKaTeXStyledLayingOut {
-    func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
-}
-
-package protocol TextKaTeXUnicodeLayingOut {
-    func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
-}
-
-/// Explicit V3 text-accent route; older text selections remain unchanged.
-package protocol TextKaTeXAccentLayingOut {
-    func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome
 }

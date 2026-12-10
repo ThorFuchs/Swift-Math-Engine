@@ -112,7 +112,6 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
 
     /// A separate style selection: each present face receives its own actual
     /// measured blank. Missing physical faces are never replaced by another.
-    package func prepareUnicodeTextSpaces() throws -> PreparedStyledTextSpaces { try prepareStyledTextSpaces(unicodeSelection: true) }
 
     package func prepareSharedV12TextSpaces() throws -> PreparedStyledTextSpaces {
         try prepareStyledTextSpaces(unicodeSelection: true, sharedV9Accents: true, sharedV11Dotless: true, sharedV12Accents: true)

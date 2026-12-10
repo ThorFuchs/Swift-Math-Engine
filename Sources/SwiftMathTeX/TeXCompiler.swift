@@ -7,7 +7,7 @@ import SwiftMathNotation
 /// The released first-slice compatibility subset, with isolated state per call.
 /// No author macro or package loader is installed. Registry capability declarations
 /// are not treated as proof that an algorithm has been implemented.
-package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
+package struct TeXCompiler: CompatibilityCompiling {
     /// Frozen legacy contexts keep their producer and serialized output contract.
     package static let revision = "W01.B.TeX.v2"
     package let registry: RegistrySnapshot
@@ -68,38 +68,6 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
         } catch ContractError.invalid(let message) {
             return .rejected([.init(code: .invalidNotation, severity: .error, backend: .notation,
                 sourceProfile: source.profile, spans: [], message: message)])
-        }
-    }
-
-    /// Explicit text source entry. This bounded selection does not enable user
-    /// macro definitions, native layout, or any historical source profile.
-    package func compileText(_ request: TextCompileRequest) throws -> TextCompileOutcome {
-        let compile = request.compile, source = compile.sources.primary
-        func reject(_ code: Diagnostic.Code, _ message: String, _ range: Range<Int>) -> TextCompileOutcome {
-            .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,
-                spans: [.init(source: source.key, start: range.lowerBound, end: range.upperBound)], message: message)])
-        }
-        guard registry.isW24EverydaySource, compile.registry == registry.identity else {
-            return reject(.resourceMismatch, "Text compilation requires the exact W24 base registry", 0..<0)
-        }
-        var parser: CompatibilityParser?
-        do {
-            try compile.sources.validate(budgets: compile.budgets)
-            parser = try CompatibilityParser(request: compile, registry: registry,
-                lexer: .init(bytes: Array(source.text.utf8), tokenBudget: compile.budgets.tokens),
-                compilerRevision: request.selection.compilerProducer, fontRecipes: fontRecipes,
-                textConstructionEnabled: true)
-            let root = try TeXParseMachine(parser!).run()
-            let draft = try parser!.builder.draft(root: root, compilerRevision: request.selection.compilerProducer,
-                                                 atomContractRevision: parser!.atomContractRevision)
-            return .compiled(try AuthenticatedTextCompilation(request: request, draft: draft))
-        } catch let failure as TeXFailure {
-            return reject(failure.code, failure.message, failure.range)
-        } catch ContractError.limitExceeded(let budget) {
-            return reject(.resourceExhausted, "Text/source budget exhausted: " + budget, parser?.currentRange ?? 0..<0)
-        } catch ContractError.invalid(let message) {
-            return .rejected([.init(code: .invalidNotation, severity: .error, backend: .notation,
-                                    sourceProfile: source.profile, spans: [], message: message)])
         }
     }
 }

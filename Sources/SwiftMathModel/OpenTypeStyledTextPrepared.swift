@@ -1,8 +1,7 @@
 import Foundation
 
-/// Live, source-bound text shaping evidence. Construction is restricted to
-/// the package's physical owner; decoded data cannot activate this path.
-package struct PreparedOpenTypeStyledText: Sendable {
+/// Text shaping evidence for one glyph.
+package enum PreparedOpenTypeStyledText {
     package struct Glyph: Sendable {
         package let glyph: GlyphID
         package let font: FontID?
@@ -16,23 +15,10 @@ package struct PreparedOpenTypeStyledText: Sendable {
             self.inkWidth = inkWidth; self.inkHeight = inkHeight; self.nodes = nodes; self.spans = spans
         }
     }
-    package let compilation: AuthenticatedTextCompilation
-    package let mathRequest: LayoutRequest
-    package let request: LayoutRequest
-    package let token: RequestToken
-    package let owner: UUID
-    package let face: FontID
-    package let glyphs: [Glyph]
-    package let advance: Double
-    package init(compilation: AuthenticatedTextCompilation, mathRequest: LayoutRequest, request: LayoutRequest,
-                 token: RequestToken, owner: UUID, face: FontID, glyphs: [Glyph], advance: Double) {
-        self.compilation = compilation; self.mathRequest = mathRequest; self.request = request
-        self.token = token; self.owner = owner; self.face = face; self.glyphs = glyphs; self.advance = advance
-    }
 }
 
-/// Finite mixed-source plan, issued only inside the active combined owner.
-package struct PreparedOpenTypeMixedText: Sendable {
+/// A shaped text run, issued only inside the active combined owner.
+package enum PreparedOpenTypeMixedText {
     package struct Run: Sendable {
         package let owner: NodeID
         package let covered: [NodeID]
@@ -43,18 +29,6 @@ package struct PreparedOpenTypeMixedText: Sendable {
                      glyphs: [PreparedOpenTypeStyledText.Glyph], advance: Double) {
             self.owner = owner; self.covered = covered; self.face = face; self.glyphs = glyphs; self.advance = advance
         }
-    }
-    package let compilation: AuthenticatedTextCompilation
-    package let mathRequest, request: LayoutRequest
-    package let token: RequestToken
-    package let owner: UUID
-    package let runs: [Run]
-    package let expanded: Bool
-    package let scope: TextOpenTypeStyledScope
-    package init(compilation: AuthenticatedTextCompilation, mathRequest: LayoutRequest, request: LayoutRequest,
-                 token: RequestToken, owner: UUID, runs: [Run], expanded: Bool = false, scope: TextOpenTypeStyledScope = .legacy) {
-        self.compilation = compilation; self.mathRequest = mathRequest; self.request = request
-        self.token = token; self.owner = owner; self.runs = runs; self.expanded = expanded; self.scope = scope
     }
 }
 
