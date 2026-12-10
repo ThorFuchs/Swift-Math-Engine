@@ -63,8 +63,8 @@ extension Worker {
                 let converted: Double
                 switch distance.length.unit {
                 case .pt: converted = try ExplicitSpaceGeometry.texPoints(distance.length.value, nominal: nominal)
-                case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal)
-                case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal)
+                case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal, style: style)
+                case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal, style: style)
                 }
                 if distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")

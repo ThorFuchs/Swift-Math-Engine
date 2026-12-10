@@ -60,6 +60,9 @@ final class TeXGroupFrame: TeXParseFrame {
         if let command = p.registry.styleCommand(for: spelling) {
             try m.push(TeXStyleFrame(command: command, token: token, depth: depth, primitive: primitive)); return
         }
+        if let size = MathSize(command: spelling) {
+            try m.push(TeXSizeFrame(size: size, token: token, depth: depth, primitive: primitive)); return
+        }
         if let command = p.commands[spelling] {
             try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
         }
@@ -147,6 +150,30 @@ final class TeXStyleFrame: TeXParseFrame {
         let body = try m.takeNode()
         m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],
             recipeID: "style:" + command.spelling), mathStyle: command.style))
+    }
+}
+
+/// KaTeX's sizing commands (src/functions/sizing.js): the size holds for the
+/// rest of the current group and, like a style switch, is not a script argument.
+final class TeXSizeFrame: TeXParseFrame {
+    let size: MathSize
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var waiting = false
+    init(size: MathSize, token: TeXToken, depth: Int, primitive: Bool) {
+        self.size = size; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if !waiting {
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + size.command + " requires braces as a primitive/script argument") }
+            p.cursor += 1; waiting = true
+            try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.featureContext)); return
+        }
+        let body = try m.takeNode()
+        m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],
+            recipeID: "size:" + size.command), mathSize: size))
     }
 }
 

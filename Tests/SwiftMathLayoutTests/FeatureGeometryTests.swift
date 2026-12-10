@@ -11,7 +11,7 @@ final class FeatureGeometryTests: XCTestCase {
                           numerator: Box? = nil, denominator: Box? = nil) throws -> FeatureGeometry.Fraction {
         try FeatureGeometry.fraction(numerator: numerator ?? box(12,6,2), denominator: denominator ?? box(9,8,2),
             intent: .init(command: continued ? .cfrac : .genfrac, style: .inherited, thickness: thickness),
-            nominal: 20, style: .explicit(display ? .display : .text))
+            nominal: 20, style: Style(level: 1, cramped: false).explicit(display ? .display : .text))
     }
     func testLinesKeepThreeRuleGapAndSeparateInvisibleOuterKern() throws {
         let over = try FeatureGeometry.line(above: true, height: 10, depth: 4, em: 20, theta: 0.8)
@@ -52,7 +52,7 @@ final class FeatureGeometryTests: XCTestCase {
     }
     func testFifteenUnitsConvertOnceAndStyleQuadIsNotTextQuad() throws {
         XCTAssertEqual(FeatureLengthUnit.allCases.count,15)
-        let text = Style.explicit(.text), script = Style.explicit(.script)
+        let text = Style(level: 1, cramped: false).explicit(.text), script = Style(level: 1, cramped: false).explicit(.script)
         XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:0.5,unit:.pt),nominal:20,style:script),1)
         XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.em),nominal:20,style:script),20)
         XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.ex),nominal:20,style:script),8.62,accuracy:1e-12)

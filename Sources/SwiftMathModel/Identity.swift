@@ -54,6 +54,41 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
 
 public enum MathMode: String, Codable, Hashable, Sendable { case inline, display }
 package enum MathStyle: String, Codable, Hashable, Sendable { case display, text, script, scriptScript }
+
+/// KaTeX's sizing commands (src/functions/sizing.js, src/Options.js): eleven
+/// sizes from \tiny to \Huge, where \normalsize is 6.
+package enum MathSize: Int, Codable, Hashable, Sendable, CaseIterable {
+    case tiny = 1, sixptsize, scriptsize, footnotesize, small, normalsize, large, Large, LARGE, huge, Huge
+
+    package static let commands = ["\\tiny", "\\sixptsize", "\\scriptsize", "\\footnotesize", "\\small",
+                                   "\\normalsize", "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge"]
+    private static let multipliers = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.2, 1.44, 1.728, 2.074, 2.488]
+    /// sizeStyleMap: the size of script and scriptscript style at each text size.
+    private static let scriptSizes = [(1, 1), (1, 1), (1, 1), (2, 1), (2, 1), (3, 1), (4, 2), (6, 3), (7, 6), (8, 7), (10, 9)]
+
+    package init?(command: String) {
+        guard let index = Self.commands.firstIndex(of: command) else { return nil }
+        self.init(rawValue: index + 1)
+    }
+    package var command: String { Self.commands[rawValue - 1] }
+    /// The font size relative to \normalsize.
+    package var multiplier: Double { Self.multipliers[rawValue - 1] }
+    /// The MathML `mathsize` value, spelled as KaTeX spells the multiplier.
+    package var mathMLSize: String {
+        ["0.5em", "0.6em", "0.7em", "0.8em", "0.9em", "1em", "1.2em", "1.44em", "1.728em", "2.074em", "2.488em"][rawValue - 1]
+    }
+    /// The size that `style` takes at this text size (KaTeX's sizeAtStyle).
+    package func atStyle(_ style: MathStyle) -> MathSize {
+        let scripts = Self.scriptSizes[rawValue - 1]
+        switch style {
+        case .display, .text: return self
+        case .script: return MathSize(rawValue: scripts.0)!
+        case .scriptScript: return MathSize(rawValue: scripts.1)!
+        }
+    }
+    /// The style whose font-metric set KaTeX uses at this size (getGlobalMetrics).
+    package var metricStyle: MathStyle { rawValue >= 5 ? .text : rawValue >= 3 ? .script : .scriptScript }
+}
 public enum Backend: String, Codable, Hashable, Sendable { case source, notation, resources, layout, quartz, core }
 package enum CapabilityState: String, Codable, Hashable, Sendable {
     case notImplemented, supported, unsupported, unverified, requiresCSS

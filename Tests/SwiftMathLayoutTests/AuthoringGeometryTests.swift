@@ -24,29 +24,54 @@ final class AuthoringGeometryTests: XCTestCase {
                      maximumRulesPerBoundary: perBoundary, maximumCells: 256, maximumOperations: ops)
     }
 
+    func testSizingFollowsKaTeXSizeStyleMapAndMetricSets() throws {
+        let text = Style(level: 1, cramped: false)
+        // \Huge: script 10 (2.074), scriptscript 9 (1.728); both keep text metrics.
+        let huge = text.sized(.Huge)
+        XCTAssertEqual(huge.multiplier, 2.488)
+        XCTAssertEqual(huge.sup.multiplier, 2.074)
+        XCTAssertEqual(huge.sup.sup.multiplier, 1.728)
+        XCTAssertEqual(huge.sup.parameters.sup1, 0.413)
+        // \tiny: every style is size 1 with scriptscript metrics.
+        let tiny = text.sized(.tiny)
+        XCTAssertEqual(tiny.multiplier, 0.5)
+        XCTAssertEqual(tiny.sup.multiplier, 0.5)
+        XCTAssertEqual(tiny.parameters.quad, 1.472)
+        // havingSize lifts script styles to text and keeps display and cramping.
+        XCTAssertEqual(text.sup.sized(.large).level, 1)
+        XCTAssertEqual(text.explicit(.display).sized(.large).level, 0)
+        XCTAssertTrue(text.sub.sized(.large).cramped)
+        // A style switch keeps the size.
+        XCTAssertEqual(huge.explicit(.scriptScript).multiplier, 1.728)
+        // units.ts: em is the text quad at the current size, absolute pt is not scaled.
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: huge.sup), 2.488 * 20, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: tiny), 1.472 * 0.5 * 20, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.texPoints(10, nominal: 20), 20)
+    }
+
     func testMuUsesCurrentScriptQuadWhileFixedEmUsesTextOptions() throws {
         let expected = [10.0 / 3, 2.7323333333333335, 2.453333333333333]
         for (i, style) in [MathStyle.text, .script, .scriptScript].enumerated() {
-            let s = Style.explicit(style)
+            let s = Style(level: 1, cramped: false).explicit(style)
             XCTAssertEqual(try ExplicitSpaceGeometry.mu(3, nominal: 20, style: s), expected[i], accuracy: 1e-12)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20), 20)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(0.5, nominal: 20), 10)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(2, nominal: 20), 40)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: s), 20)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(0.5, nominal: 20, style: s), 10)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(2, nominal: 20, style: s), 40)
         }
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(4, nominal: 20, style: .explicit(.script)),
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(4, nominal: 20, style: Style(level: 1, cramped: false).explicit(.script)),
                        3.643111111111111, accuracy: 1e-12)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(5, nominal: 20, style: .explicit(.scriptScript)),
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(5, nominal: 20, style: Style(level: 1, cramped: false).explicit(.scriptScript)),
                        4.088888888888889, accuracy: 1e-12)
     }
 
     func testPtExZeroAndSignedNumericalConversionsAreFiniteWithoutClamping() throws {
         XCTAssertEqual(try ExplicitSpaceGeometry.texPoints(2, nominal: 20), 4)
-        XCTAssertEqual(try ExplicitSpaceGeometry.textEx(0.5, nominal: 20), 4.31, accuracy: 1e-12)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(0, nominal: 20, style: .explicit(.script)), 0)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(-3, nominal: 20, style: .explicit(.text)), -10.0 / 3, accuracy: 1e-12)
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.infinity, nominal: 20))
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(1, nominal: 0))
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.greatestFiniteMagnitude, nominal: 40))
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEx(0.5, nominal: 20, style: Style(level: 1, cramped: false)), 4.31, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(0, nominal: 20, style: Style(level: 1, cramped: false).explicit(.script)), 0)
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(-3, nominal: 20, style: Style(level: 1, cramped: false).explicit(.text)), -10.0 / 3, accuracy: 1e-12)
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.infinity, nominal: 20, style: Style(level: 1, cramped: false)))
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(1, nominal: 0, style: Style(level: 1, cramped: false)))
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.greatestFiniteMagnitude, nominal: 40, style: Style(level: 1, cramped: false)))
     }
 
     func testArrayRuleMetricIsDistinctFromScriptFractionThickness() {

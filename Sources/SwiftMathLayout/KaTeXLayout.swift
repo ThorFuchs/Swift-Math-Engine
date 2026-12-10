@@ -93,22 +93,27 @@ struct Unsupported: Error { let message: String; let spans: [SourceSpan] }
 struct Style {
     let level: Int // display, text, script, scriptscript
     let cramped: Bool
-    var multiplier: Double { level < 2 ? 1 : (level == 2 ? 0.7 : 0.5) }
+    /// KaTeX's text size (Options.size); script styles derive theirs from it.
+    var size: MathSize = .normalsize
     var math: MathStyle { [.display, .text, .script, .scriptScript][level] }
-    var parameters: KaTeXParameters { .init(style: math) }
-    var sup: Self { .init(level: min(3, max(2, level + 1)), cramped: cramped) }
-    var sub: Self { .init(level: min(3, max(2, level + 1)), cramped: true) }
-    var numerator: Self { .init(level: min(3, level + 1), cramped: cramped) }
-    var denominator: Self { .init(level: min(3, level + 1), cramped: true) }
-    var cramp: Self { .init(level: level, cramped: true) }
-    static func explicit(_ value: MathStyle) -> Self {
-        switch value {
-        case .display: .init(level: 0, cramped: false)
-        case .text: .init(level: 1, cramped: false)
-        case .script: .init(level: 2, cramped: false)
-        case .scriptScript: .init(level: 3, cramped: false)
-        }
+    /// KaTeX sizeMultiplier: sizeAtStyle(size, style).
+    var multiplier: Double { size.atStyle(math).multiplier }
+    /// KaTeX getGlobalMetrics: the metric set is chosen by the effective size.
+    var parameters: KaTeXParameters { .init(style: size.atStyle(math).metricStyle) }
+    var sup: Self { .init(level: min(3, max(2, level + 1)), cramped: cramped, size: size) }
+    var sub: Self { .init(level: min(3, max(2, level + 1)), cramped: true, size: size) }
+    var numerator: Self { .init(level: min(3, level + 1), cramped: cramped, size: size) }
+    var denominator: Self { .init(level: min(3, level + 1), cramped: true, size: size) }
+    var cramp: Self { .init(level: level, cramped: true, size: size) }
+    /// havingStyle: a style switch keeps the current size.
+    func explicit(_ value: MathStyle) -> Self {
+        let level = switch value { case .display: 0; case .text: 1; case .script: 2; case .scriptScript: 3 }
+        return .init(level: level, cramped: false, size: size)
     }
+    /// units.ts: the options that em and ex are measured in.
+    var textUnits: Self { level >= 2 ? .init(level: 1, cramped: false, size: size) : self }
+    /// havingSize: script styles become text; display and crampedness stay.
+    func sized(_ value: MathSize) -> Self { .init(level: min(level, 1), cramped: cramped, size: value) }
 }
 
 struct Ink {
@@ -229,10 +234,11 @@ struct Worker {
             let alphabet = node.fontScope ?? inheritedAlphabet
             nameScopes[id] = .init(alphabet: alphabet)
             var style = inherited
-            if let explicit = node.mathStyle { style = .explicit(explicit) }
+            if let explicit = node.mathStyle { style = style.explicit(explicit) }
+            if let size = node.mathSize { style = style.sized(size) }
             if case .fraction(_, _, let override, _) = node.kind {
-                if override == .display { style = .init(level: 0, cramped: false) }
-                if override == .text { style = .init(level: 1, cramped: false) }
+                if override == .display { style = style.explicit(.display) }
+                if override == .text { style = style.explicit(.text) }
             }
             if let fraction = node.generalizedFractionIntent {
                 style = FeatureGeometry.style(fraction, inherited: inherited)
@@ -244,12 +250,12 @@ struct Worker {
                 switch node.kind {
                 case .fraction(let numerator, _, _, _): next = child == numerator ? style.numerator : style.denominator
                 // Pinned sqrt.ts: cramped radicand; degree always uncramped SCRIPTSCRIPT.
-                case .radical(let radicand, _): next = child == radicand ? style.cramp : .init(level: 3, cramped: false)
+                case .radical(let radicand, _): next = child == radicand ? style.cramp : style.explicit(.scriptScript)
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
-                case .table(_, let intent): next = .explicit(intent.cellStyle)
+                case .table(_, let intent): next = style.explicit(intent.cellStyle)
                 case .group where node.decorationIntent != nil:
                     let kind = node.decorationIntent!.kind
-                    next = kind.recipe == .brace ? .explicit(.display)
+                    next = kind.recipe == .brace ? style.explicit(.display)
                         : (kind.placement == .below) || kind == .underline ? style : style.cramp
                 default: next = style
                 }

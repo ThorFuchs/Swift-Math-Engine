@@ -42,6 +42,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let coreText: String?
     package let fontScope: MathAlphabet?
     package let mathStyle: MathStyle?
+    /// A sizing command's size for this row and everything inside it.
+    package let mathSize: MathSize?
     package let atomClassOverride: AtomClass?
     package let fontRecipe: FontAtomRecipe?
     package let operatorIntent: OperatorIntent?
@@ -62,7 +64,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil) {
+                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil) {
+        self.mathSize = mathSize
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -156,8 +159,14 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     throw ContractError.invalid("Invalid explicit compatibility atom face")
                 }
             }
-            guard fonts || (node.fontScope == nil && node.mathStyle == nil && node.atomClassOverride == nil && node.fontRecipe == nil) else {
+            guard fonts || (node.fontScope == nil && node.mathStyle == nil && node.mathSize == nil
+                            && node.atomClassOverride == nil && node.fontRecipe == nil) else {
                 throw ContractError.invalid("Font/style metadata requires schema4")
+            }
+            if node.mathSize != nil {
+                guard case .row = node.kind, node.mathStyle == nil else {
+                    throw ContractError.invalid("A size applies to a row without its own style")
+                }
             }
             if node.fontScope != nil {
                 switch node.kind {

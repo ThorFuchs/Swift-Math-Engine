@@ -401,6 +401,9 @@ private struct OpenTypeWorker {
         }
         // Explicit declarations remain noncramped. Keep this size read
         // before kind dispatch, including unsupported-node failures.
+        if node.mathSize != nil {
+            throw Unsupported(message:"Sizing commands are not selected on OpenType math faces",spans:node.origin.spans)
+        }
         let style = node.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? inherited
         let size = try metrics.size(for:style.math,nominal:request.nominalSize)
         let first = values.count

@@ -97,11 +97,11 @@ package enum KaTeXEmptyFractionValidation {
                           node.atomClassOverride == nil, node.fontRecipe == nil, node.operatorIntent == nil,
                           node.delimiterIntent == nil, node.fenceIntent == nil, node.operatorNameAtom == nil,
                           node.glueIntent == nil, node.spaceIntent == nil, node.decorationIntent == nil,
-                          node.generalizedFractionIntent == nil else { throw Outside.grammar }
-                    var style = node.mathStyle.map(Style.explicit) ?? inherited
+                          node.generalizedFractionIntent == nil, node.mathSize == nil else { throw Outside.grammar }
+                    var style = node.mathStyle.map(inherited.explicit) ?? inherited
                     if case .fraction(_,_,let forced,_) = node.kind {
-                        if forced == .display { style = .explicit(.display) }
-                        if forced == .text { style = .explicit(.text) }
+                        if forced == .display { style = style.explicit(.display) }
+                        if forced == .text { style = style.explicit(.text) }
                     }
                     if depth == 1 { rootStyle = style }
                     let first = values.count

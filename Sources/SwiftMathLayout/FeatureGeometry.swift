@@ -56,10 +56,10 @@ enum FeatureGeometry {
     static func style(_ intent: GeneralizedFractionIntent, inherited: Style) -> Style {
         switch intent.style {
         case .inherited: inherited
-        case .display: .explicit(.display)
-        case .text: .explicit(.text)
-        case .script: .explicit(.script)
-        case .scriptScript: .explicit(.scriptScript)
+        case .display: inherited.explicit(.display)
+        case .text: inherited.explicit(.text)
+        case .script: inherited.explicit(.script)
+        case .scriptScript: inherited.explicit(.scriptScript)
         }
     }
 
@@ -72,8 +72,8 @@ enum FeatureGeometry {
         }
         let factor: Double
         switch length.unit {
-        case .em: factor = KaTeXParameters(style: .text).quad
-        case .ex: factor = KaTeXParameters(style: .text).xHeight
+        case .em: factor = style.textUnits.parameters.quad * style.textUnits.multiplier
+        case .ex: factor = style.textUnits.parameters.xHeight * style.textUnits.multiplier
         case .mu: factor = style.parameters.quad * style.multiplier / 18
         case .pt: factor = 0.1
         case .mm: factor = (7227.0 / 2540) / 10
