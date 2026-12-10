@@ -401,14 +401,13 @@ private struct OpenTypeWorker {
         }
         // Explicit declarations remain noncramped. Keep this size read
         // before kind dispatch, including unsupported-node failures.
-        if node.mathSize != nil {
-            throw Unsupported(message:"Sizing commands are not selected on OpenType math faces",spans:node.origin.spans)
-        }
-        let style = node.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? inherited
-        let size = try metrics.size(for:style.math,nominal:request.nominalSize)
+        var style = node.mathStyle.map { inherited.explicit($0) } ?? inherited
+        if let textSize = node.mathSize { style = style.sized(textSize) }
+        let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let first = values.count
         if let run = mixedRuns[id] {
             guard mixedExpanded || size == request.nominalSize else { throw Unsupported(message:"Styled text at a scaled math size is not selected",spans:node.origin.spans) }
+            guard style.size == .normalsize else { throw Unsupported(message:"Styled text under a sizing command is not selected",spans:node.origin.spans) }
             let scale = size.value / request.nominalSize.value
             guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable text scale") }
             var box = OpenTypeBox(); box.width = run.advance * scale; box.atomClass = .ordinary
@@ -439,7 +438,8 @@ private struct OpenTypeWorker {
             if let glue = node.glueIntent {
                 box.width = try OpenTypeExplicitSpaceGeometry.advance(glue,localSize:size)
             } else if let space = node.spaceIntent {
-                box.width = try OpenTypeExplicitSpaceGeometry.advance(space,localSize:size,nominalSize:request.nominalSize)
+                box.width = try OpenTypeExplicitSpaceGeometry.advance(space,localSize:size,
+                    nominalSize:metrics.size(for:.text,at:style.size,nominal:request.nominalSize))
             }
             values.append(box); return
         }
@@ -472,11 +472,11 @@ private struct OpenTypeWorker {
             pending.append(.finish(node,style,size,first,1))
             let childStyle: OpenTypeStyle
             if isAdditionalDecoration, node.decorationIntent?.kind.recipe == .brace {
-                childStyle = .init(math:.display,cramped:false)
+                childStyle = style.explicit(.display)
             } else {
                 childStyle = (isRuleDecoration && node.decorationIntent?.kind == .overline)
                     || ((isAccentDecoration || isSegmentDecoration || isAdditionalDecoration) && node.decorationIntent?.kind.placement == .above)
-                    ? OpenTypeStyle(math:style.math,cramped:true):style
+                    ? OpenTypeStyle(math:style.math,cramped:true,size:style.size):style
             }
             let eligible: NodeID?
             if structural, isAccentDecoration, let intent = node.decorationIntent,
@@ -510,8 +510,8 @@ private struct OpenTypeWorker {
             pending.append(.enter(numerator,local.numerator,depth+1,nil))
         case .radical(let body, let index):
             pending.append(.finish(node,style,size,first,index == nil ? 1:2))
-            if let index { pending.append(.enter(index,.init(math:.scriptScript,cramped:false),depth+1,nil)) }
-            pending.append(.enter(body,.init(math:style.math,cramped:true),depth+1,nil))
+            if let index { pending.append(.enter(index,style.explicit(.scriptScript),depth+1,nil)) }
+            pending.append(.enter(body,.init(math:style.math,cramped:true,size:style.size),depth+1,nil))
         case .table(let rows, let intent) where structural:
             try TableContract.validate(rows:rows,intent:intent,budgets:request.notation.budgets)
             if !structural, let authoring = intent.authoring,
@@ -524,7 +524,7 @@ private struct OpenTypeWorker {
                 count += row.count
             }
             pending.append(.finish(node,style,size,first,count))
-            let cellStyle = OpenTypeStyle(math:intent.cellStyle,cramped:false)
+            let cellStyle = style.explicit(intent.cellStyle)
             for row in rows.reversed() { for cell in row.reversed() {
                 pending.append(.enter(cell,cellStyle,depth+1,nil))
             } }
@@ -616,7 +616,7 @@ private struct OpenTypeWorker {
         case .radical(_, let index):
             result = try radical(node,body:children[0],degree:index == nil ? nil:children[1],style:style,size:size)
         case .table(let rows, let intent) where structural:
-            result = try table(node,rows:rows,intent:intent,children:children,ownerSize:size)
+            result = try table(node,rows:rows,intent:intent,children:children,ownerSize:size,textSize:style.size)
         case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
@@ -703,8 +703,8 @@ private struct OpenTypeWorker {
     }
 
     private mutating func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
-                               children: [OpenTypeBox], ownerSize: DrawingPoints) throws -> OpenTypeBox {
-        let cellSize = try metrics.size(for:intent.cellStyle,nominal:request.nominalSize)
+                               children: [OpenTypeBox], ownerSize: DrawingPoints, textSize: MathSize) throws -> OpenTypeBox {
+        let cellSize = try metrics.size(for:intent.cellStyle,at:textSize,nominal:request.nominalSize)
         let nominal = request.nominalSize
         // Implicit array metrics are em constants in the enclosing options,
         // unlike authored absolute lengths, which explicitly unscale that frame.
@@ -1004,7 +1004,7 @@ private struct OpenTypeWorker {
                                             denominator: OpenTypeBox, style: OpenTypeStyle) throws -> OpenTypeBox {
         guard case .fraction(_,_,_,let bar) = node.kind else { throw ContractError.invalid("Missing original fraction kind") }
         guard numerator.width >= 0, denominator.width >= 0 else { throw Unsupported(message:"Negative intrinsic fraction child advance is outside native metrics",spans:node.origin.spans) }
-        let size = try metrics.size(for:style.math,nominal:request.nominalSize)
+        let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let intent = node.generalizedFractionIntent
         var numerator = numerator
         if intent?.isContinued == true {
@@ -1075,7 +1075,7 @@ private struct OpenTypeWorker {
 
     private mutating func fraction(_ id: NodeID, numerator: OpenTypeBox, denominator: OpenTypeBox,
                                style: OpenTypeStyle, thicknessOverride: Double? = nil) throws -> OpenTypeBox {
-        let localSize = try metrics.size(for:style.math,nominal:request.nominalSize)
+        let localSize = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let base = try OpenTypeFractionParameters(data:metrics.data,size:localSize,display:style.math == .display)
         let parameters: OpenTypeFractionParameters
         if let thicknessOverride {
@@ -1396,7 +1396,7 @@ private struct OpenTypeWorker {
         let target = try OpenTypeFixedDelimiterPlanner.target(sizeIndex:index,unitsPerEm:metrics.identity.font.unitsPerEm)
         var box = OpenTypeBox(); box.atomClass = projected.intent.atomClass
         box.spacingStyle = style.math
-        box.spacingSize = try metrics.size(for:style.math,nominal:request.nominalSize)
+        box.spacingSize = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         box.isClasslessMiddle = hiddenMiddleOwner != nil
         let geometry: OpenTypeFixedDelimiterPlacement.Geometry
         let physical: OpenTypeStretchPlan?
@@ -1499,8 +1499,8 @@ private struct OpenTypeWorker {
         }
         func local(_ id: NodeID) throws -> (OpenTypeStyle,DrawingPoints) {
             guard let endpoint = nodes[id] else { throw ContractError.invalid("Missing original fence endpoint") }
-            let resolved = endpoint.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? style
-            return (resolved,try metrics.size(for:resolved.math,nominal:request.nominalSize))
+            let resolved = endpoint.mathStyle.map { style.explicit($0) } ?? style
+            return (resolved,try metrics.size(for:resolved.math,at:resolved.size,nominal:request.nominalSize))
         }
         let (ls,lz) = try local(fence.left), (rs,rz) = try local(fence.right)
         let lt = try structuralFenceTarget(body:body,style:ls,size:lz)

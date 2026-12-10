@@ -26,6 +26,18 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testSizingScalesTheTextSizeOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func advance(_ tex: String) throws -> Double {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
+            }
+            let normal = try advance("x")
+            XCTAssertEqual(try advance(#"\Huge x"#) / normal, 2.488, accuracy: 1e-9, "\(backend)")
+            XCTAssertEqual(try advance(#"\tiny x"#) / normal, 0.5, accuracy: 1e-9, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

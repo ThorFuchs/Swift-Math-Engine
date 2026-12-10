@@ -125,7 +125,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         let request = try requestGate.activeRequest()
         do {
             guard id == metrics.identity.font.id else { throw ContractError.invalid("Unknown current OpenType font") }
-            let allowed = try [MathStyle.text,.script,.scriptScript].map { try metrics.size(for:$0,nominal:request.nominalSize) }
+            let allowed = try metrics.sizeEnvelope(nominal:request.nominalSize)
             guard allowed.contains(pointSize) else { throw ContractError.invalid("Font size outside exact current OpenType style envelope") }
             return try face.withFont(pointSize:pointSize,providerRevision:providerRevision,body:body)
         } catch {

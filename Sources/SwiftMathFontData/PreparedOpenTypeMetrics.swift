@@ -168,6 +168,19 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     /// Every level uses the same nominal text size. Deep scripts never multiply
     /// script percentages recursively (STIX70/55, independent of compatibility).
+    /// The point size of `style` at a KaTeX text size: the text size scales the
+    /// nominal size, and the MATH table's script percentages apply from there.
+    package func size(for style: MathStyle, at textSize: MathSize, nominal: DrawingPoints) throws -> DrawingPoints {
+        try size(for: style, nominal: textSize == .normalsize ? nominal : DrawingPoints(nominal.value * textSize.multiplier))
+    }
+
+    /// Every point size a layout at `nominal` may request.
+    package func sizeEnvelope(nominal: DrawingPoints) throws -> [DrawingPoints] {
+        try MathSize.allCases.flatMap { textSize in
+            try [MathStyle.text, .script, .scriptScript].map { try size(for: $0, at: textSize, nominal: nominal) }
+        }
+    }
+
     package func size(for style: MathStyle, nominal: DrawingPoints) throws -> DrawingPoints {
         let result: DrawingPoints
         switch style {
