@@ -951,20 +951,13 @@ struct Worker {
                     }
                     break
                 }
-                // The pinned ordinary angle delimiters are Main-Regular symbols.
+                // The pinned non-ASCII ordinary delimiters are Main-Regular symbols.
                 // Their source records predate compatibilityFace metadata; require
                 // the exact selected recipe and prepared physical tuple here.
-                if (request.profile == .rhoeTeXMacroSharedV13 || (request.profile == .rhoeTeXMacroSharedV14 || request.profile == .rhoeTeXMacroSharedV15)),
-                   role == .symbol, variant == .normal, text.unicodeScalars.count == 1,
+                if role == .symbol, variant == .normal, text.unicodeScalars.count == 1,
                    let scalar = text.unicodeScalars.first?.value, let recipe = node.origin.recipeID,
-                   (scalar == 0x27E8 && atomClass == .open && [
-                       "symbol:a17-ordinary-delimiter-437de0b3cc0e5a5f",
-                       "symbol:a17-ordinary-delimiter-1f80fa4f229b632b"
-                   ].contains(recipe)) ||
-                   (scalar == 0x27E9 && atomClass == .close && [
-                       "symbol:a17-ordinary-delimiter-7b52d298f1764e49",
-                       "symbol:a17-ordinary-delimiter-f7cc043ee779acf0"
-                   ].contains(recipe)) {
+                   let expected = KaTeXLayout.ordinaryDelimiterRecipes[recipe],
+                   expected.scalar == scalar, expected.atom == atomClass {
                     box = try operatorGlyph(scalar, face: .mainRegular, em: em, atom: atomClass, node: node)
                     break
                 }

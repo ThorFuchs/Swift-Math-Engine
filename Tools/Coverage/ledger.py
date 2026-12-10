@@ -100,6 +100,8 @@ def main():
             print('  ' + item)
     if 'REGRESSED' in changes:
         sys.exit('\ncoverage regressed; fix the regression, or update the ledger if the loss is intended')
+    # Print the new ledger too, so that a CI run without a local toolchain can be recorded.
+    print(f'----- BEGIN {name_} -----\n{text}----- END {name_} -----')
     tool = 'run.sh' if target == 'mathml' else 'native.py'
     sys.exit(f'\ncoverage changed; record it with: {"bash" if tool == "run.sh" else "python3"} Tools/Coverage/{tool} --update')
 

@@ -137,11 +137,11 @@ public struct HeadlessRequest: Sendable {
     }
 
     /// The same request on another internal source route.
-    func selecting(_ input: HeadlessInput) -> HeadlessRequest {
+    func selecting(_ input: HeadlessInput, openTypeMathSelection: HeadlessOpenTypeMathSelection? = nil) -> HeadlessRequest {
         HeadlessRequest(source: source, documentID: documentID, revision: revision, input: input, mode: mode,
                         output: output, pointSize: pointSize, padding: padding, foreground: foreground,
                         background: background, maxPixels: maxPixels, budgets: budgets,
-                        openTypeMathSelection: openTypeMathSelection)
+                        openTypeMathSelection: openTypeMathSelection ?? self.openTypeMathSelection)
     }
 }
 

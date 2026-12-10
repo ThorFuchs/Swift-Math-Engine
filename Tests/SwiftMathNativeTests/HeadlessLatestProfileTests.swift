@@ -63,6 +63,30 @@ final class HeadlessLatestProfileTests: XCTestCase {
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="rhoe-w26-gap-rows""#))
     }
 
+    // WP6: the established W24 OpenType layout has no generalized fractions or
+    // tables; latest reaches them through the structural OpenType selection.
+    func testOpenTypeMathFallsBackToTheStructuralLayout() throws {
+        let engine = HeadlessEngine()
+        for tex in [#"\binom{n}{k}"#, #"\begin{aligned}a&=b\\c&=d\end{aligned}"#, #"\substack{a\\b}"#] {
+            XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .pdf(.openType))),
+                                 "fixture no longer exercises the structural fallback: \(tex)")
+            let structural = try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .pdf(.openType),
+                                                               openTypeMathSelection: .structural))
+            let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .pdf(.openType)))
+            XCTAssertNotNil(latest.nativePDF, tex)
+            XCTAssertEqual(latest.viewport?.width, structural.viewport?.width, tex)
+        }
+    }
+
+    // WP6: lone ordinary delimiters such as \lceil are Main-Regular glyphs.
+    func testOrdinaryDelimitersDrawWithKaTeXFonts() throws {
+        for tex in [#"\lceil x\rceil"#, #"\lfloor x\rfloor"#, #"\lvert x\rvert"#, #"\lVert x\rVert"#,
+                    #"\lgroup x\rgroup"#, #"\lmoustache x\rmoustache"#, "⌈x⌉"] {
+            let pdf = try HeadlessEngine().render(HeadlessRequest(tex: tex, output: .pdf(.kaTeXFonts)))
+            XCTAssertNotNil(pdf.nativePDF, tex)
+        }
+    }
+
     func testSourceRejectedByBothRoutesReportsBoth() {
         XCTAssertThrowsError(try HeadlessEngine().render(HeadlessRequest(tex: #"\frac{"#, output: .presentationMathML))) { error in
             guard let failure = error as? HeadlessFailure else { return XCTFail("unexpected error \(error)") }

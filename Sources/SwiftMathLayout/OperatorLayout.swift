@@ -172,3 +172,34 @@ extension Worker {
         return box
     }
 }
+
+extension KaTeXLayout {
+    /// Exact source recipes of the pinned non-ASCII ordinary delimiters (KaTeX `symbols.ts`,
+    /// Main-Regular). A lone `\lceil` is an ordinary open atom, not a sized delimiter.
+    static let ordinaryDelimiterRecipes: [String: (scalar: UInt32, atom: AtomClass)] = [
+        "symbol:a17-ordinary-delimiter-316e91d8c0b468a8": (0x230A, .open),  // \lfloor
+        "symbol:a17-ordinary-delimiter-452acf9313788e80": (0x230B, .close), // \rfloor
+        "symbol:a17-ordinary-delimiter-707c81367e475ee1": (0x230A, .open),  // U+230A
+        "symbol:a17-ordinary-delimiter-4fb6624e2ae8b407": (0x230B, .close), // U+230B
+        "symbol:a17-ordinary-delimiter-abd805d5765e70d2": (0x2308, .open),  // \lceil
+        "symbol:a17-ordinary-delimiter-87db0642ef898b44": (0x2309, .close), // \rceil
+        "symbol:a17-ordinary-delimiter-980d4dedf261b0e2": (0x2308, .open),  // U+2308
+        "symbol:a17-ordinary-delimiter-c5b2c9e7fd7dba73": (0x2309, .close), // U+2309
+        "symbol:a17-ordinary-delimiter-437de0b3cc0e5a5f": (0x27E8, .open),  // \langle
+        "symbol:a17-ordinary-delimiter-1f80fa4f229b632b": (0x27E8, .open),  // U+27E8
+        "symbol:a17-ordinary-delimiter-7b52d298f1764e49": (0x27E9, .close), // \rangle
+        "symbol:a17-ordinary-delimiter-f7cc043ee779acf0": (0x27E9, .close), // U+27E9
+        "symbol:a17-ordinary-delimiter-1633dfbf62528f10": (0x2223, .open),  // \lvert
+        "symbol:a17-ordinary-delimiter-226626f51f7539ed": (0x2223, .close), // \rvert
+        "symbol:a17-ordinary-delimiter-25d467671d09a670": (0x2225, .open),  // \lVert
+        "symbol:a17-ordinary-delimiter-61f9609b70de73a0": (0x2225, .close), // \rVert
+        "symbol:a17-ordinary-delimiter-ac09819ae6166977": (0x27EE, .open),  // \lgroup
+        "symbol:a17-ordinary-delimiter-ae2d255a419bcd7f": (0x27EF, .close), // \rgroup
+        "symbol:a17-ordinary-delimiter-8b2ba8a655a74630": (0x27EE, .open),  // U+27EE
+        "symbol:a17-ordinary-delimiter-daaf53cbe0c63969": (0x27EF, .close), // U+27EF
+        "symbol:a17-ordinary-delimiter-72c2e0741752dca1": (0x23B0, .open),  // \lmoustache
+        "symbol:a17-ordinary-delimiter-37cfdca225b2f044": (0x23B1, .close), // \rmoustache
+        "symbol:a17-ordinary-delimiter-8f46a69e2c375768": (0x23B0, .open),  // U+23B0
+        "symbol:a17-ordinary-delimiter-6cc9ffb7c82ec695": (0x23B1, .close), // U+23B1
+    ]
+}

@@ -141,7 +141,7 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile) throws -> (PreparedOpen
     return (metrics, gate, closure)
 }
 
-let latestOrder: [String] = ["math", "sharedV15", "sharedV14", "sharedV13", "sharedV12", "sharedV11", "sharedV10", "sharedV9", "sharedV8",
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "sharedV15", "sharedV14", "sharedV13", "sharedV12", "sharedV11", "sharedV10", "sharedV9", "sharedV8",
     "sharedV7", "sharedV6", "sharedV5", "sharedV4", "sharedV3", "sharedV2", "sharedV1", "builtinsV1", "definitionsV2", "definitionsV1", "structuresV2"]
 let macroSelections: [String: MacroSelection] = ["sharedV15": .sharedV15, "sharedV14": .sharedV14, "sharedV13": .sharedV13, "sharedV12": .sharedV12,
     "sharedV11": .sharedV11, "sharedV10": .sharedV10, "sharedV9": .sharedV9, "sharedV8": .sharedV8, "sharedV7": .sharedV7, "sharedV6": .sharedV6,
@@ -163,15 +163,18 @@ struct Engine {
         do { request = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode == "display" ? .display : .inline, budgets: .init()) }
         catch { throw Failure(stage: "source", message: "\(error)") }
         let size = try DrawingPoints(20)
-        if name == "math" {
+        if name.hasPrefix("math") {
             let availability: CompilationAvailability
             do { availability = try MathEngine(compiler: compiler).compile(request) } catch { throw Failure(stage: "source", message: "\(error)") }
             guard case .completed(.compiled(let notation)) = availability else { throw Failure(stage: "source", message: "rejected") }
+            if ProcessInfo.processInfo.environment["PROBE_NODES"] != nil { Swift.dump(notation, maxDepth: 12) }
             if openType {
-                let (metrics, gate, closure) = try openTypeOwner(dump, profile: .openTypeW24)
+                // As HeadlessEngine.mathOpenType for each HeadlessOpenTypeMathSelection.
+                let selected: LayoutProfile = name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
+                let (metrics, gate, closure) = try openTypeOwner(dump, profile: selected)
                 let projection: OpenTypeSemanticProjection
-                do { projection = try OpenTypeSemanticProjector().project(notation, profile: .openTypeW24) } catch { throw Failure(stage: "projection", message: "\(error)") }
-                let layoutRequest = try LayoutRequest(notation: notation, profile: .openTypeW24, nominalSize: size, resources: closure)
+                do { projection = try OpenTypeSemanticProjector().project(notation, profile: selected) } catch { throw Failure(stage: "projection", message: "\(error)") }
+                let layoutRequest = try LayoutRequest(notation: notation, profile: selected, nominalSize: size, resources: closure)
                 try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
                 defer { try? gate.end() }
                 do { _ = try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layoutWithSelections(layoutRequest).outcome) }
@@ -220,7 +223,7 @@ struct Engine {
     /// later-stage failure is reported in preference to source rejections.
     func latest(_ source: String, _ mode: String, openType: Bool) -> (ok: Bool, route: String?, stage: String, message: String, trace: [String]) {
         var later: (String, Failure)?, trace: [String] = []
-        for name in latestOrder {
+        for name in latestOrder where openType || !name.hasPrefix("math") || name == "math" {
             do { try route(name, source, mode, openType: openType); return (true, name, "", "", trace) }
             catch let f as Failure {
                 trace.append("\(name): [\(f.stage)] \(f.message)")

@@ -71,13 +71,21 @@ public struct HeadlessEngine: Sendable {
         var sourceDiagnostics: [Diagnostic] = []
         var later: HeadlessFailure?
         for input in HeadlessInput.latestOrder(request.mode) {
-            do {
-                return try render(request.selecting(input))
-            } catch let failure as HeadlessFailure where fallible.contains(failure.stage) {
-                if failure.stage == .source {
-                    if HeadlessInput.latestReported.contains(input) { sourceDiagnostics += failure.diagnostics }
-                } else if later == nil {
-                    later = failure
+            // Ordinary math on OpenType tries the established W24 layout first, then the
+            // structural W26 contract (generalized fractions, tables, decorations), then
+            // the brace-label layout. A source rejection is final for all three.
+            let selections: [HeadlessOpenTypeMathSelection] = input == .math && backend(request.output) == .openType
+                ? [.established, .structural, .braceLabels] : [.established]
+            selection: for selection in selections {
+                do {
+                    return try render(request.selecting(input, openTypeMathSelection: selection))
+                } catch let failure as HeadlessFailure where fallible.contains(failure.stage) {
+                    if failure.stage == .source {
+                        if HeadlessInput.latestReported.contains(input) { sourceDiagnostics += failure.diagnostics }
+                        break selection
+                    } else if later == nil {
+                        later = failure
+                    }
                 }
             }
         }
