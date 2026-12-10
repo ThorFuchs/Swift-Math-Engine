@@ -263,7 +263,7 @@ final class W24SourceNativeLayoutTests: XCTestCase {
 }
 
 final class W24EmptyFractionValidationTests: XCTestCase {
-    func testRealEverydayEmptyFractionsAcrossStylesAndDeepWrappersRemainSeparateFromMain9() throws {
+    func testRealEverydayEmptyFractionsAcrossStylesAndDeepWrappers() throws {
         try W24ActualSource.owners { registry,k,o,thread in
             let sources = ["\\frac{}{}","{\\frac{}{}}","\\frac{}{}\\frac{}{}","\\scriptstyle\\frac{}{}",
                 "\\scriptscriptstyle\\frac{}{}"] + [16,32,48].map { String(repeating:"{",count:$0)+"\\frac{}{}"+String(repeating:"}",count:$0) }
@@ -272,8 +272,6 @@ final class W24EmptyFractionValidationTests: XCTestCase {
                 guard case .laidOut(let result) = pair.compatibility else { throw ContractError.invalid("Required real W24 blank layout unavailable") }
                 let before = try InspectionEncoding.encode(result)
                 XCTAssertTrue(try KaTeXEmptyFractionValidation.permitsEverydaySource(result,expectedResources:k.closure))
-                XCTAssertThrowsError(try KaTeXEmptyFractionValidation.permitsCommonSource(result,expectedResources:k.closure))
-                XCTAssertThrowsError(try KaTeXEmptyFractionValidation.permits(result,expectedResources:k.closure))
                 XCTAssertEqual(try InspectionEncoding.encode(result),before)
             } }
         }

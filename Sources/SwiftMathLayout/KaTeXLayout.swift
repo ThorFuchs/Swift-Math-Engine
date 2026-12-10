@@ -6,9 +6,6 @@ import SwiftMathFontData
 package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLayingOut, TextKaTeXUnicodeLayingOut, TextKaTeXAccentLayingOut {
     package static let revision = "W01.C.katex-layout.v2"
     package static let w24Revision = "W24.C.katex-layout.everyday.v1"
-    package static let w23Revision = "W23.C.katex-layout.common.v1"
-    package static let fontStylesRevision = "W09.C.katex-layout.v6"
-    package static let emptyFractionsRevision = "W20.C.katex-layout.empty-fractions.v2"
     package let metrics: PreparedKaTeXMetrics
     package var producerRevision: String {
         Self.w24Revision
