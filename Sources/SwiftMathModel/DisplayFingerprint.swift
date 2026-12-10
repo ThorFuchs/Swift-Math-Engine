@@ -16,6 +16,7 @@ extension DisplayList {
             switch operation {
             case .pushState: out.append("push")
             case .popState: out.append("pop")
+            case .setFillColor(let c): out.append("k \(c.red),\(c.green),\(c.blue),\(c.alpha)")
             case .transform(let t): out.append("t " + [t.a, t.b, t.c, t.d].map(n).joined(separator: ",") + " " + p(t.translation))
             case .clip(let rect): out.append("c " + r(rect))
             case .glyphs(let run):

@@ -17,9 +17,19 @@ package struct GlyphRun: Codable, Hashable, Sendable {
 package enum PathElement: Codable, Hashable, Sendable {
     case move(MathPoint), line(MathPoint), cubic(control1: MathPoint, control2: MathPoint, end: MathPoint), close
 }
+/// Resolved sRGB paint. Source color syntax is kept separately from this
+/// physical representation; a missing paint continues to mean caller foreground.
+package struct DisplayColor: Codable, Hashable, Sendable {
+    package let red, green, blue, alpha: UInt8
+    package init(red: UInt8, green: UInt8, blue: UInt8, alpha: UInt8 = 255) {
+        self.red = red; self.green = green; self.blue = blue; self.alpha = alpha
+    }
+}
+
 package enum DisplayOperation: Codable, Hashable, Sendable {
     case pushState
     case popState
+    case setFillColor(DisplayColor)
     case transform(AffineTransform)
     case clip(MathRect)
     case glyphs(GlyphRun)
@@ -92,7 +102,7 @@ package struct DisplayList: Codable, Hashable, Sendable {
                         guard started else { throw ContractError.invalid("Path has no initial move") }
                     }
                 }
-            case .transform, .clip: break
+            case .setFillColor, .transform, .clip: break
             }
         }
         guard states == 0 else { throw ContractError.invalid("Unbalanced draw-state push") }

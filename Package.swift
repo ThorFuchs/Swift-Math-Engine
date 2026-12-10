@@ -51,6 +51,9 @@ let package = Package(
         .target(name: "SwiftMathKaTeXResources", resources: [.copy("Resources")]),
         .target(name: "SwiftMathOpenTypeResources", dependencies: ["SwiftMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "SwiftMathLayout", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNotation"]),
+        // Portable SVG serialization of a laid-out display list.
+        .target(name: "SwiftMathSVG", dependencies: ["SwiftMathModel"]),
+        .testTarget(name: "SwiftMathSVGTests", dependencies: ["SwiftMathSVG", "SwiftMathModel", "SwiftMathContractFixtures"]),
         .target(name: "SwiftMathFixtureKit", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation", "SwiftMathTeX", "SwiftMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "SwiftMathContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathFixtureKit", "SwiftMathDigest"]),
         .testTarget(name: "SwiftMathFixtureKitTests", dependencies: ["SwiftMathFixtureKit", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML"]),
@@ -96,5 +99,20 @@ package.targets += [
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
     // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
     .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathDigest", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
+]
+#endif
+
+// Linux physical output: FreeType outlines and metrics, HarfBuzz text shaping
+// and Cairo PNG/PDF. Apple platforms use Core Text and Quartz instead.
+#if os(Linux)
+package.targets += [
+    .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
+    .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
+    .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
+        "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
+        "SwiftMathSVG", "SwiftMathDigest"]),
+    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",
+        "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathCatalog", "SwiftMathContractFixtures"])
 ]
 #endif

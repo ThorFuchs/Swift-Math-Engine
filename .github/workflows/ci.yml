@@ -23,7 +23,8 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          if ! command -v python3 >/dev/null; then apt-get update && apt-get install -y python3; fi
+          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
           swift --version
           python3 --version
       - name: Build and test
@@ -43,7 +44,8 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          if ! command -v python3 >/dev/null; then apt-get update && apt-get install -y python3; fi
+          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh
