@@ -55,42 +55,31 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     }
 }
 
-@Test func headlessUnicodeCompositionSelectsFractionsAndEmptyWithoutChangingV4Legacy() throws {
+@Test func headlessUnicodeTextWithFractionsAndEmptyText() throws {
     let source = #"\text{é ü £ $\frac{x}{y}$}"#
     let engine = HeadlessEngine()
-    do {
-        _ = try engine.render(.init(source: source, input: .mixedTextUnicode, output: .pdf(.openType)))
-        Issue.record("Frozen V4 projection unexpectedly admitted fractions")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .projection) }
-
-    let pdf = try engine.render(.init(source: source, documentID: "s2-unicode-composition", revision: 1,
-                                      input: .mixedTextUnicodeComposition, output: .pdf(.openType)))
-    let png = try engine.render(.init(source: source, documentID: "s2-unicode-composition", revision: 1,
-                                      input: .mixedTextUnicodeComposition, output: .png(.openType, pixelsPerPoint: 2)))
-    let mathML = try engine.render(.init(source: source, documentID: "s2-unicode-composition", revision: 1,
-                                         input: .mixedTextUnicodeComposition, output: .presentationMathML))
+    let pdf = try engine.render(.init(tex: source, output: .pdf(.openType), documentID: "s2-unicode-composition", revision: 1))
+    let png = try engine.render(.init(tex: source, output: .png(.openType, pixelsPerPoint: 2), documentID: "s2-unicode-composition", revision: 1))
+    let mathML = try engine.render(.init(tex: source, output: .presentationMathML, documentID: "s2-unicode-composition", revision: 1))
     #expect(pdf.sourceDocument.text.utf8.elementsEqual(source.utf8))
-    #expect(pdf.sourceProfile == .katex0191TextV4 && pdf.compilerProducer == "E26.B.TeX.text.inline.v4")
-    #expect(pdf.layoutProducer == .layoutEngine(revision: "S2.C.STIX-unicode-fraction.v1"))
     #expect(CGDataProvider(data: pdf.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
     #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
     #expect(pdf.metrics == png.metrics && pdf.fontResources == png.fontResources)
     let markup = String(decoding: mathML.data, as: UTF8.self)
     #expect(markup.contains("<mfrac") && markup.contains("é") && markup.contains("ü"))
-    #expect(mathML.sourceProfile == pdf.sourceProfile && mathML.compilerProducer == pdf.compilerProducer)
-    let blank = try engine.render(.init(source: #"\text{ }"#, input: .mixedTextUnicodeComposition, output: .pdf(.openType)))
+    #expect(mathML.compilerProducer == pdf.compilerProducer)
+    let blank = try engine.render(.init(tex: #"\text{ }"#, output: .pdf(.openType)))
     #expect((blank.metrics?.advance.value ?? 0) > 0 && blank.metrics?.inkBounds.width.value == 0)
-    let empty = try engine.render(.init(source: #"\text{}"#, input: .mixedTextUnicodeComposition, output: .pdf(.openType)))
+    let empty = try engine.render(.init(tex: #"\text{}"#, output: .pdf(.openType)))
     #expect(empty.metrics?.advance.value == 0)
     do {
-        _ = try engine.render(.init(source: #"\text{}"#, input: .mixedTextUnicodeComposition, output: .pdf(.openType), padding: 0))
+        _ = try engine.render(.init(tex: #"\text{}"#, output: .pdf(.openType), padding: 0))
         Issue.record("A zero-size output frame unexpectedly succeeded")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .output) }
-    do {
-        _ = try engine.render(.init(source: #"\text{é $\binom{x}{y}$}"#, input: .mixedTextUnicodeComposition, output: .pdf(.openType)))
-        Issue.record("The new ruled-fraction selection unexpectedly admitted a barless fraction")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .projection) }
+    // The one grammar reads a barless fraction inside text as well.
+    #expect(CGDataProvider(data: try engine.render(.init(tex: #"\text{é $\binom{x}{y}$}"#, output: .pdf(.openType))).data as CFData)
+        .flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     if let path = ProcessInfo.processInfo.environment["RHOE_S2_COMPOSITION_ARTIFACT_DIR"] {
         let directory = URL(fileURLWithPath: path, isDirectory: true)
         try pdf.data.write(to: directory.appendingPathComponent("opentype.pdf"), options: .withoutOverwriting)
@@ -113,25 +102,21 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     }
 }
 
-@Test func headlessExplicitUnicodeTextUsesV4OpenTypeAndMathML() throws {
+@Test func headlessUnicodeTextOnOpenTypeAndMathML() throws {
     let source = #"\text{é ü £ $x$}"#
     let engine = HeadlessEngine()
-    let pdf = try engine.render(.init(source: source, documentID: "s2-unicode", revision: 1,
-                                      input: .mixedTextUnicode, output: .pdf(.openType)))
+    let pdf = try engine.render(.init(tex: source, output: .pdf(.openType), documentID: "s2-unicode", revision: 1))
     #expect(pdf.sourceDocument.text.utf8.elementsEqual(source.utf8))
-    #expect(pdf.sourceProfile.rawValue == "KaTeXCompatibility.v0_19_1.text.v4")
-    #expect(pdf.compilerProducer == "E26.B.TeX.text.inline.v4")
     #expect(pdf.backend == .openType && !pdf.fontResources.isEmpty)
     #expect(CGDataProvider(data: pdf.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-    let png = try engine.render(.init(source: source, input: .mixedTextUnicode, output: .png(.openType, pixelsPerPoint: 2)))
+    let png = try engine.render(.init(tex: source, output: .png(.openType, pixelsPerPoint: 2)))
     let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
     #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
     #expect(pdf.metrics == png.metrics)
-    let mathML = try engine.render(.init(source: source, input: .mixedTextUnicode, output: .presentationMathML))
+    let mathML = try engine.render(.init(tex: source, output: .presentationMathML))
     let xml = String(decoding: mathML.data, as: UTF8.self)
     for scalar in ["é", "ü", "£", "x"] { #expect(xml.contains(scalar)) }
-    #expect(mathML.sourceProfile == pdf.sourceProfile && mathML.compilerProducer == pdf.compilerProducer)
-    #expect(mathML.mathMLProducer == "E26.M.presentation.text.expanded.v1")
+    #expect(mathML.compilerProducer == pdf.compilerProducer)
     if let path = ProcessInfo.processInfo.environment["RHOE_S2_UNICODE_ARTIFACT_DIR"] {
         let directory = URL(fileURLWithPath: path, isDirectory: true)
         try pdf.data.write(to: directory.appendingPathComponent("opentype.pdf"), options: .withoutOverwriting)
@@ -152,21 +137,12 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
         try JSONSerialization.data(withJSONObject: metadata, options: [.prettyPrinted, .sortedKeys])
             .write(to: directory.appendingPathComponent("metadata.json"), options: .withoutOverwriting)
     }
-    let alpha = try engine.render(.init(source: #"\text{α}"#, input: .mixedTextUnicode, output: .pdf(.openType)))
+    let alpha = try engine.render(.init(tex: #"\text{α}"#, output: .pdf(.openType)))
     #expect(CGDataProvider(data: alpha.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-
     do {
-        _ = try engine.render(.init(source: source, input: .mixedTextUnicode, output: .pdf(.kaTeXFonts)))
-        Issue.record("V4 Unicode unexpectedly selected a KaTeX-font fallback")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .layout) }
-    do {
-        _ = try engine.render(.init(source: #"\text{Ж}"#, input: .mixedTextUnicode, output: .presentationMathML))
+        _ = try engine.render(.init(tex: #"\text{Ж}"#, output: .presentationMathML))
         Issue.record("Unselected Unicode unexpectedly compiled")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .source) }
-    do {
-        _ = try engine.render(.init(source: source, input: .mixedTextUnicode, mode: .display, output: .presentationMathML))
-        Issue.record("V4 display text unexpectedly compiled")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .request) }
 }
 
 @Test func headlessRealDrawingFailureClosesAndDoesNotPublish() throws {
@@ -231,10 +207,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
             #expect(CGDataProvider(data: second.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
         }
     }
-    do {
-        _ = try engine.render(.init(source: #"\text{x}"#, input: .mixedText, mode: .display, output: .presentationMathML))
-        Issue.record("Display mixed text unexpectedly accepted")
-    } catch let failure as HeadlessFailure { #expect(failure.stage == .request) }
+    #expect(!(try engine.render(.init(tex: #"\text{x}"#, mode: .display, output: .presentationMathML))).data.isEmpty)
 }
 
 @Test func headlessDrawBudgetPropagatesAndRecovers() throws {
@@ -386,17 +359,15 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     #expect(mathML.metrics == nil && mathML.viewport == nil)
 }
 
-@Test func headlessMixedStyledAccentUsesBothRealNativeBackendsAndMathML() throws {
+@Test func headlessStyledTextWithMathAndAccentOnBothBackendsAndMathML() throws {
     let engine = HeadlessEngine()
     let source = #"\text{speed \textbf{fast} $x$ \'{a}}"#
     for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-        let result = try engine.render(.init(source: source, input: .mixedText, output: .pdf(backend)))
-        #expect(result.sourceProfile.rawValue == "KaTeXCompatibility.v0_19_1.text.v3")
-        #expect(result.compilerProducer == "E26.B.TeX.text.inline.v3")
+        let result = try engine.render(.init(tex: source, output: .pdf(backend)))
         #expect(!result.fontResources.isEmpty)
         #expect(CGDataProvider(data: result.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     }
-    let result = try engine.render(.init(source: source, input: .mixedText, output: .presentationMathML))
+    let result = try engine.render(.init(tex: source, output: .presentationMathML))
     let xml = String(decoding: result.data, as: UTF8.self)
     #expect(xml.contains("<mover") && xml.contains("<mtext"))
     #expect(result.mathMLTarget?.rawValue == "urn:rhoe:mathml-presentation:w23:v1")
@@ -428,7 +399,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 
 @Test func headlessReportsBlankAdvanceAndBoundedRasterFailures() throws {
     let engine = HeadlessEngine()
-    let blank = try engine.render(.init(source: #"\text{ }"#, input: .mixedText, output: .pdf(.kaTeXFonts)))
+    let blank = try engine.render(.init(tex: #"\text{ }"#, output: .pdf(.kaTeXFonts)))
     #expect((blank.metrics?.advance.value ?? 0) > 0)
     #expect(blank.metrics?.inkBounds.width.value == 0)
     do {
@@ -447,28 +418,28 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 @Test func headlessMixedFractionStyledAccentRendersInOneRequest() throws {
     let source = #"\text{rate \textbf{fast} \'{a} $\frac{x}{y}$}"#
     for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-        let result = try HeadlessEngine().render(.init(source: source, input: .mixedText, output: .pdf(backend)))
+        let result = try HeadlessEngine().render(.init(tex: source, output: .pdf(backend)))
         #expect(result.sourceDocument.text == source)
         #expect(CGDataProvider(data: result.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-        let png = try HeadlessEngine().render(.init(source: source, input: .mixedText, output: .png(backend, pixelsPerPoint: 2)))
+        let png = try HeadlessEngine().render(.init(tex: source, output: .png(backend, pixelsPerPoint: 2)))
         let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
         #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
         #expect(png.metrics == result.metrics && png.sourceDocument.text == source)
     }
-    let mathML = try HeadlessEngine().render(.init(source: source, input: .mixedText, output: .presentationMathML))
+    let mathML = try HeadlessEngine().render(.init(tex: source, output: .presentationMathML))
     let xml = String(decoding: mathML.data, as: UTF8.self)
     #expect(xml.contains("<mfrac") && xml.contains("<mover") && xml.contains("<mtext"))
 }
 
 @Test func headlessBlankTextBehavesExplicitlyOnBothBackends() throws {
     for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-        let result = try HeadlessEngine().render(.init(source: #"\text{ }"#, input: .mixedText, output: .png(backend, pixelsPerPoint: 2)))
+        let result = try HeadlessEngine().render(.init(tex: #"\text{ }"#, output: .png(backend, pixelsPerPoint: 2)))
         #expect((result.metrics?.advance.value ?? 0) > 0)
         #expect(result.metrics?.inkBounds.width.value == 0 && result.metrics?.inkBounds.height.value == 0)
-        let blank = try HeadlessEngine().render(.init(source: #"\text{}"#, input: .mixedText, output: .pdf(backend)))
+        let blank = try HeadlessEngine().render(.init(tex: #"\text{}"#, output: .pdf(backend)))
         #expect(blank.metrics?.advance.value == 0)
         do {
-            _ = try HeadlessEngine().render(.init(source: #"\text{}"#, input: .mixedText, output: .pdf(backend), padding: 0))
+            _ = try HeadlessEngine().render(.init(tex: #"\text{}"#, output: .pdf(backend), padding: 0))
             Issue.record("Zero-sized frame should fail explicitly")
         } catch let failure as HeadlessFailure { #expect(failure.stage == .output) }
     }
@@ -491,7 +462,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 @Test func headlessPNGHonorsTransparentAndOpaqueBackgrounds() throws {
     let engine = HeadlessEngine()
     func pixels(_ color: HeadlessColor) throws -> [UInt8] {
-        let result = try engine.render(.init(source: #"\text{ }"#, input: .mixedText,
+        let result = try engine.render(.init(tex: #"\text{ }"#,
             output: .png(.kaTeXFonts, pixelsPerPoint: 1), background: color))
         let image = try #require(CGImageSourceCreateWithData(result.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
         var bytes = [UInt8](repeating: 0, count: image.width * image.height * 4)
@@ -532,7 +503,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     let packaged = try HeadlessEngine().render(.init(source: "x", output: .pdf(.openType)))
     #expect(supplied.fontResources == packaged.fontResources)
     do {
-        _ = try engine.render(.init(source: #"\text{a}"#, input: .mixedText, output: .pdf(.openType)))
+        _ = try engine.render(.init(tex: #"\text{a}"#, output: .pdf(.openType)))
         Issue.record("Missing supplied text faces were silently replaced")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .resources) }
 }
@@ -548,8 +519,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         ("formula.mathml", .presentationMathML)
     ]
     for (name, output) in requests {
-        let result = try engine.render(.init(source: source, documentID: "s1-mixed", revision: 1,
-                                             input: .mixedText, output: output))
+        let result = try engine.render(.init(tex: source, output: output, documentID: "s1-mixed", revision: 1))
         #expect(!result.data.isEmpty && result.sourceDocument.text == source)
         if let directory {
             try result.data.write(to: directory.appendingPathComponent(name), options: .withoutOverwriting)
@@ -574,7 +544,8 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     if let directory { try data.write(to: directory.appendingPathComponent("metadata.json"), options: .withoutOverwriting) }
 }
 
-@Test func headlessMacroLatestRendersBothBackendsAndMathML() throws {
+/// Macro expansion runs before parsing (ADR 0001).
+@Test func headlessUserMacrosRenderOnBothBackendsAndMathML() throws {
     let inputs = [("unbraced", #"\def\a{xy}\frac\a b"#, "<mfrac"),
                   ("indexed-root", #"\def\r#1{\sqrt[3]{#1}}\r{x}"#, "<mroot"),
                   ("newcommand", #"\newcommand{\f}[1]{#1^2}\f{x}"#, "<msup"),
@@ -589,34 +560,27 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     let engine = HeadlessEngine()
     for (name, source, element) in inputs {
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
-            let pdf = try engine.render(.init(source: source, documentID: "headless-macro-" + name, revision: 1,
-                                              input: .macroLatest, output: .pdf(backend)))
+            let pdf = try engine.render(.init(tex: source, output: .pdf(backend), documentID: "headless-macro-" + name, revision: 1))
             #expect(pdf.sourceDocument.text.utf8.elementsEqual(source.utf8))
-            #expect(pdf.compilerProducer == MacroCompilationContract.latestCompilerProducer)
-            #expect(pdf.layoutProfile == (backend == .kaTeXFonts ? MacroSelection.latest.kaTeXProfile : MacroSelection.latest.openTypeProfile))
             #expect(CGDataProvider(data: pdf.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-            let png = try engine.render(.init(source: source, documentID: "headless-macro-" + name, revision: 1,
-                                               input: .macroLatest, output: .png(backend, pixelsPerPoint: 2)))
+            let png = try engine.render(.init(tex: source, output: .png(backend, pixelsPerPoint: 2), documentID: "headless-macro-" + name, revision: 1))
             let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
             #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
             #expect(pdf.metrics == png.metrics && pdf.fontResources == png.fontResources)
         }
-        let mathML = try engine.render(.init(source: source, documentID: "headless-macro-" + name, revision: 1,
-                                              input: .macroLatest, output: .presentationMathML))
+        let mathML = try engine.render(.init(tex: source, output: .presentationMathML, documentID: "headless-macro-" + name, revision: 1))
         #expect(String(decoding: mathML.data, as: UTF8.self).contains(element), "\(name)")
         #expect(mathML.mathMLTarget == .presentationW23)
     }
     do {
-        _ = try engine.render(.init(source: #"\sqrt[3]"#, input: .macroLatest, output: .presentationMathML))
+        _ = try engine.render(.init(tex: #"\sqrt[3]"#, output: .presentationMathML))
         Issue.record("Incomplete macro root unexpectedly compiled")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .source) }
-    let recovered = try engine.render(.init(source: "x+1", input: .macroLatest, output: .presentationMathML))
+    let recovered = try engine.render(.init(tex: "x+1", output: .presentationMathML))
     #expect(!recovered.data.isEmpty)
-    // Macro expansion runs before parsing, so the math route accepts it too.
-    #expect(!(try engine.render(.init(source: inputs[0].1, input: .math, output: .presentationMathML))).data.isEmpty)
     do {
         let missing = HeadlessEngine(openTypeResources: .supplied(.init(math: nil)))
-        _ = try missing.render(.init(source: inputs[0].1, input: .macroLatest, output: .pdf(.openType)))
+        _ = try missing.render(.init(tex: inputs[0].1, output: .pdf(.openType)))
         Issue.record("Missing STIX font unexpectedly succeeded")
     } catch let failure as HeadlessFailure { #expect(failure.stage == .resources) }
 }

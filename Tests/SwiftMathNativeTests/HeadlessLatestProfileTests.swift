@@ -42,10 +42,8 @@ final class HeadlessLatestProfileTests: XCTestCase {
         // Text is part of the one grammar, so the math route accepts it.
         XCTAssertTrue(String(decoding: try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)).data,
                              as: UTF8.self).contains("<mover"))
-        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML)))
         let mathML = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))
-        // V4 text has no KaTeX-font layout, so that backend reaches the V3 text route.
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
             let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))
             XCTAssertNotNil(pdf.nativePDF, "\(backend)")

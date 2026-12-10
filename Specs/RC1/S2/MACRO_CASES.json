@@ -65,8 +65,8 @@
     {
       "id": "text-mode",
       "source": "\\text{\\def\\f{x}\\f}",
-      "input": "mixed",
-      "expectedCurrentHeadless": "rejected"
+      "input": "math",
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "recursive-limit",

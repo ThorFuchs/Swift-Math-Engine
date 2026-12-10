@@ -4,6 +4,9 @@ import SwiftMathModel
 /// text spans and math meaning; no font fallback or caller-supplied map.
 package struct SharedOpenTypeTextProjector: Sendable {
     package init() {}
+    /// The text scalars the one grammar admits (ParseTextFrame).
+    private static let textScalars = TextOpenTypeUnicodeResourcePolicy.textScalars
+        .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1])
     package func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
         let doc = compilation.notation
         let selection = compilation.request.selection
@@ -55,7 +58,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 if let leaf = node.textIntent?.leafContent {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
-                          scalars.allSatisfy(TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV12.scalars).contains), remaining >= scalars.count else {
+                          scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared text leaf outside selected resources")
                     }
                     remaining -= scalars.count

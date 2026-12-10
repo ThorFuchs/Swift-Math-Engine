@@ -76,7 +76,7 @@ package final class OpenTypeStyledTextShaper {
 
     /// Shared selection with an explicit finite precomposed repertoire.
     package func shapeSharedV12Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false, sharedV12: true)
+        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true, sharedV12: true)
     }
 
     private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV12: Bool = false) throws -> Run {

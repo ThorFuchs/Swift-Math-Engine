@@ -16,9 +16,8 @@ private struct MacroProbeFile: Decodable {
     let engine = HeadlessEngine()
     var rows: [[String: Any]] = []
     for item in cases {
-        let input: HeadlessInput = item.input == "mixed" ? .mixedText : .math
-        let request = HeadlessRequest(source: item.source, documentID: "s2-macro-" + item.id,
-                                      revision: 1, input: input, output: .presentationMathML)
+        let request = HeadlessRequest(tex: item.source, output: .presentationMathML,
+                                      documentID: "s2-macro-" + item.id, revision: 1)
         do {
             let result = try engine.render(request)
             #expect(item.expectedCurrentHeadless == "compiled", "Unexpectedly compiled \(item.id)")
