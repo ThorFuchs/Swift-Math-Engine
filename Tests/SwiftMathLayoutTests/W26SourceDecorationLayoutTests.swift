@@ -98,7 +98,7 @@ final class W26SourceDecorationLayoutTests: XCTestCase {
     }
 
     func testLargeOriginalsRetainGroupCeilingsBadJointsAndSameOwnerRecovery() throws {
-        let held: Set<DecorationKind> = [.overgroup,.undergroup,.overrightarrow,.underrightarrow,.overleftrightarrow,.underleftrightarrow]
+        let held: Set<DecorationKind> = [.overgroup,.undergroup]
         try owners { owner,registry in
             for mode in [MathMode.inline,.display] {
                 let controlKey = SourceKey(documentID:"C26.v4.large.control."+mode.rawValue,revision:1)
@@ -109,9 +109,7 @@ final class W26SourceDecorationLayoutTests: XCTestCase {
                     if held.contains(kind) {
                         guard case .unsupported(let diagnostics) = evaluation.outcome else { return XCTFail("Expected original finite/joint hold") }
                         XCTAssertFalse(diagnostics.isEmpty)
-                        if kind == .overgroup || kind == .undergroup {
-                            XCTAssertTrue(diagnostics.contains { $0.message.contains("finite original horizontal construction") })
-                        } else { XCTAssertTrue(diagnostics.contains { $0.message.contains("active joint below minimum overlap") }) }
+                        XCTAssertTrue(diagnostics.contains { $0.message.contains("finite original horizontal construction") })
                     } else {
                         guard case .laidOut = evaluation.outcome else { return XCTFail("Required valid original assembly unavailable") }
                         XCTAssertEqual(evaluation.constructionSelections.first { $0.kind == .horizontalDecoration }?.plan.kind,.assembly)

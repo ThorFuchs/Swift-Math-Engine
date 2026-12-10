@@ -29,17 +29,13 @@ final class OpenTypeW26DecorationRoleInventoryTests: XCTestCase {
         for (kind,construction) in roles.constructions {
             do {
                 let plan = try OpenTypeStretchPlanner.planHorizontal(construction:construction,target:.init(4000))
-                XCTAssertFalse([DecorationKind.overgroup,.undergroup,.overrightarrow,.underrightarrow,.overleftrightarrow,.underleftrightarrow].contains(kind))
+                XCTAssertFalse([DecorationKind.overgroup,.undergroup].contains(kind))
                 XCTAssertEqual(plan.kind,.assembly)
                 XCTAssertGreaterThanOrEqual(plan.extent.value,4000)
                 XCTAssertLessThanOrEqual(plan.glyphs.count,OpenTypeStretchLimits.maximumParts)
             } catch {
-                if [DecorationKind.overgroup,.undergroup].contains(kind) {
-                    XCTAssertEqual(error as? OpenTypeStretchFailure,.insufficientConstruction)
-                } else {
-                    XCTAssertTrue([DecorationKind.overrightarrow,.underrightarrow,.overleftrightarrow,.underleftrightarrow].contains(kind))
-                    XCTAssertEqual(error as? OpenTypeStretchFailure,.invalidConstruction("active joint below minimum overlap"))
-                }
+                XCTAssertTrue([DecorationKind.overgroup,.undergroup].contains(kind))
+                XCTAssertEqual(error as? OpenTypeStretchFailure,.insufficientConstruction)
             }
             XCTAssertEqual(try OpenTypeStretchPlanner.planHorizontal(construction:construction,target:.init(200)).kind,.variant)
         }

@@ -34,9 +34,9 @@ struct OpenTypeFiniteAccentPolicyTests {
         let font = try data()
         let arrowCandidate = try font.construction(of: font.glyph(for: 0x2192), direction: .horizontal)
         let arrow = try #require(arrowCandidate)
-        #expect(throws: OpenTypeStretchFailure.invalidConstruction("active joint below minimum overlap")) {
-            try OpenTypeStretchPlanner.planHorizontalFiniteVariant(construction: arrow, target: .init(5000))
-        }
+        // The arrow's repeated extenders have a zero-length connector; they abut.
+        let arrowPlan = try OpenTypeStretchPlanner.planHorizontalFiniteVariant(construction: arrow, target: .init(5000))
+        #expect(arrowPlan.kind == .assembly && arrowPlan.extent.value >= 5000)
         let hatCandidate = try font.construction(of: font.glyph(for: 0x302), direction: .horizontal)
         let hat = try #require(hatCandidate)
         #expect(throws: OpenTypeStretchFailure.budget("work")) {

@@ -487,15 +487,13 @@ final class HeadlessSharedSourceTests: XCTestCase {
         for source in cases {
             XCTAssertThrowsError(try engine.executeShared(.init(source: source, input: .sharedV2, output: .presentationMathML)))
         }
-        // Preserve the pinned W26 construction failure: a generated PDF or
-        // altered overlap policy would not prove this physical joint is valid.
+        // The STIX arrow's repeated extenders have a zero-length connector and
+        // abut; the arrow draws on every backend.
         let arrow = #"\overrightarrow{xy}"#
         let katex = try engine.executeShared(.init(source: arrow, input: .sharedV3, output: .pdf(.kaTeXFonts)))
         XCTAssertTrue(String(decoding: try engine.exportSharedPresentation(katex).data, as: UTF8.self).contains("<math"))
-        XCTAssertThrowsError(try engine.executeShared(.init(source: arrow, input: .sharedV3, output: .pdf(.openType)))) { error in
-            guard let failure = error as? HeadlessFailure else { return XCTFail("Expected native layout failure") }
-            XCTAssertEqual(failure.stage, .layout)
-            XCTAssertTrue(failure.diagnostics.contains { $0.message.contains("active joint below minimum overlap") })
+        for backend in [HeadlessBackend.openType, .ibmPlex] {
+            XCTAssertNotNil(try engine.executeShared(.init(source: arrow, input: .sharedV3, output: .pdf(backend))).result.nativePDF)
         }
     }
     func testSharedV2StructuralCasesDrawBothBackendsAndExportSameCompilation() throws {

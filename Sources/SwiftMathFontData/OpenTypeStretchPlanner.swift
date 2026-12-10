@@ -197,21 +197,24 @@ package enum OpenTypeStretchPlanner {
             if count == 0 { continue }
             // Skipping extenders can expose a non-joinable adjacency at r=0. It
             // does not invalidate a feasible r=1 sequence. Later joins are stable.
-            if count > 1, cap < minimum {
-                if repeatCount == 0, extenders > 0 { continue }
-                throw OpenTypeStretchFailure.invalidConstruction("active joint below minimum overlap")
-            }
+            if count > 1, cap < minimum, repeatCount == 0, extenders > 0 { continue }
+            // A joint whose connectors are shorter than MinConnectorOverlap
+            // overlaps by its connector length only, as in HarfBuzz and the TeX
+            // engines: the font promises no more. IBM Plex Math gives every
+            // extender one zero-length connector, and its ink reaches that edge,
+            // so the copies abut.
+            let floor = count > 1 ? min(minimum, cap) : minimum
             let joints = count - 1
-            let upper = sum - Double(joints) * minimum
+            let upper = sum - Double(joints) * floor
             let lower = joints == 0 ? sum : sum - Double(joints) * cap
             guard upper.isFinite, lower.isFinite, lower > 0, upper >= lower else {
                 throw OpenTypeStretchFailure.invalidConstruction("nonpositive assembly extent")
             }
             if upper >= target.value {
-                var overlap = joints == 0 ? 0 : min(cap, max(minimum, (sum - target.value) / Double(joints)))
+                var overlap = joints == 0 ? 0 : min(cap, max(floor, (sum - target.value) / Double(joints)))
                 var extent = sum - Double(joints) * overlap
                 // Directed rounding, not an epsilon fit: never underfill a target.
-                if extent < target.value, joints > 0, overlap.nextDown >= minimum {
+                if extent < target.value, joints > 0, overlap.nextDown >= floor {
                     overlap = overlap.nextDown; extent = sum - Double(joints) * overlap
                 }
                 guard extent.isFinite, extent >= target.value else { throw OpenTypeStretchFailure.unrepresentable }

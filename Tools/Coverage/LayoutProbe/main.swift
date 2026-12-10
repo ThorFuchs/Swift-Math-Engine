@@ -4,7 +4,7 @@
 // profile route by route up to layout; drawing is not reproduced, and
 // neither are the mixed-text routes.
 //
-// Usage: LayoutProbe <measurements.json> <katex|opentype> <inline|display> <source>
+// Usage: LayoutProbe <measurements.json> <katex|opentype|ibmplex> <inline|display> <source>
 //        LayoutProbe <measurements.json> --batch <inputs.jsonl> <results.jsonl>
 //   inputs.jsonl rows: {"source": …, "mode": …}; results add backend, ok, route, stage, message.
 import Foundation
@@ -19,7 +19,11 @@ import SwiftMathKaTeXResources
 import SwiftMathOpenTypeResources
 
 struct Observation: Decodable { let s: UInt32?; let g: UInt16; let a: Double; let i: [Double]? }
-struct Dump: Decodable { let katex: [String: [Observation]]; let opentype: [String: [Observation]] }
+struct Dump: Decodable {
+    let katex: [String: [Observation]]; let opentype: [String: [Observation]]
+    /// IBM Plex Math ink, from Tools/Coverage/plex_measurements.py (fontTools bounds).
+    let ibmplex: [String: [Observation]]?
+}
 struct Inventory: Decodable {
     let files: [Entry]
     struct Entry: Decodable { let path: String; let bytes: Int; let sha256: String }
@@ -107,12 +111,14 @@ final class KaTeXFonts {
 }
 
 /// OpenType metrics as OpenTypeFontProvider prepares them, from observations.
-func openTypeOwner(_ dump: Dump, profile: LayoutProfile) throws -> (PreparedOpenTypeMetrics, OpenTypeRequestGate, FontClosure) {
+func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace) throws -> (PreparedOpenTypeMetrics, OpenTypeRequestGate, FontClosure) {
     let structural = profile != .openTypeW24 && !profile.rawValue.contains("macro.symbols") && ![LayoutProfile.openTypeMacroSymbolsV1, .openTypeMacroScriptsV1, .openTypeMacroStructuresV1, .openTypeMacroStructuresV2, .openTypeMacroDefinitionsV1, .openTypeMacroDefinitionsV2, .openTypeMacroBuiltinsV1].contains(profile)
-    let identity: OpenTypeMathResourceIdentity = try structural ? OpenTypeW26DotlessContract.resources : .stixW24()
-    let bytes = try structural ? OpenTypeMathResources.stixW26DotlessData() : OpenTypeMathResources.stixW24Data()
+    let identity: OpenTypeMathResourceIdentity = try structural ? .w26Dotless(face) : .w24(face)
+    let bytes = try OpenTypeMathResources.mathData(face, structural ? .dotless : .w24)
     let data = try OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)
-    let ink = Dictionary((dump.opentype["math"] ?? []).map { ($0.g, $0) }, uniquingKeysWith: { a, _ in a })
+    let observed = face == .stixTwo ? dump.opentype["math"] : dump.ibmplex?["math"]
+    guard let observed else { throw Failure(stage: "resources", message: "no measurements for \(face)") }
+    let ink = Dictionary(observed.map { ($0.g, $0) }, uniquingKeysWith: { a, _ in a })
     func measure(_ glyph: GlyphID) throws -> OpenTypeGlyphMeasurement {
         guard let o = ink[glyph.rawValue], let r = o.i else { throw Failure(stage: "resources", message: "no observation for glyph \(glyph.rawValue)") }
         return try .init(glyph: glyph, advance: data.advance(of: glyph), inkX: FontDesignUnits(r[0]), inkY: FontDesignUnits(r[1]),
@@ -122,8 +128,8 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile) throws -> (PreparedOpen
     let physicalGlyphs: [GlyphID], scalars: [OpenTypeW23FontInventory.Scalar]
     if structural {
         let inventory = try OpenTypeW25FontInventory(data: data, profile: .openTypeW25V5)
-        accentRoles = try .init(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: OpenTypeMathResources.w26AccentRolesData())
-        decorationRoles = try .init(data: data, rolesData: OpenTypeMathResources.w26DecorationRolesData())
+        accentRoles = try .init(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: OpenTypeMathResources.accentRolesData(face))
+        decorationRoles = try .init(data: data, rolesData: OpenTypeMathResources.decorationRolesData(face))
         physicalGlyphs = Set(inventory.physicalGlyphs + accentRoles!.physicalGlyphs + decorationRoles!.physicalGlyphs).sorted { $0.rawValue < $1.rawValue }
         scalars = inventory.scalars
     } else {
@@ -157,7 +163,7 @@ struct Engine {
         katex = try KaTeXFonts(dump, RegistrySnapshot.w24EverydayOwnerSelectionsShared())
     }
 
-    func route(_ name: String, _ source: String, _ mode: String, openType: Bool) throws {
+    func route(_ name: String, _ source: String, _ mode: String, face: OpenTypeMathFace?) throws {
         let document = SourceDocument(key: .init(documentID: "probe", revision: 0), text: source, profile: .katex0191)
         let request: CompileRequest
         do { request = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode == "display" ? .display : .inline, budgets: .init()) }
@@ -168,10 +174,10 @@ struct Engine {
             do { availability = try MathEngine(compiler: compiler).compile(request) } catch { throw Failure(stage: "source", message: "\(error)") }
             guard case .completed(.compiled(let notation)) = availability else { throw Failure(stage: "source", message: "rejected") }
             if ProcessInfo.processInfo.environment["PROBE_NODES"] != nil { Swift.dump(notation, maxDepth: 12) }
-            if openType {
+            if let face {
                 // As HeadlessEngine.mathOpenType for each HeadlessOpenTypeMathSelection.
                 let selected: LayoutProfile = name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
-                let (metrics, gate, closure) = try openTypeOwner(dump, profile: selected)
+                let (metrics, gate, closure) = try openTypeOwner(dump, profile: selected, face: face)
                 let projection: OpenTypeSemanticProjection
                 do { projection = try OpenTypeSemanticProjector().project(notation, profile: selected) } catch { throw Failure(stage: "projection", message: "\(error)") }
                 let layoutRequest = try LayoutRequest(notation: notation, profile: selected, nominalSize: size, resources: closure)
@@ -195,7 +201,7 @@ struct Engine {
             }
         } catch let f as Failure { throw f } catch { throw Failure(stage: "source", message: "\(error)") }
         let shared = name.hasPrefix("shared")
-        if openType {
+        if let face {
             if shared && selection != .sharedV2 && compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
                 throw Failure(stage: "skipped", message: "shared OpenType text route is not reproduced")
             }
@@ -205,7 +211,7 @@ struct Engine {
             let projection: OpenTypeSemanticProjection
             do { projection = try OpenTypeSemanticProjector().projectMacro(compilation) } catch { throw Failure(stage: "projection", message: "\(error)") }
             let profile = selection.openTypeProfile
-            let (metrics, gate, closure) = try openTypeOwner(dump, profile: profile)
+            let (metrics, gate, closure) = try openTypeOwner(dump, profile: profile, face: face)
             let layoutRequest = try LayoutRequest(notation: compilation.notation, profile: profile, nominalSize: size, resources: closure)
             try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
             defer { try? gate.end() }
@@ -221,10 +227,10 @@ struct Engine {
 
     /// As HeadlessEngine.renderLatest: the first route that lays out wins; a
     /// later-stage failure is reported in preference to source rejections.
-    func latest(_ source: String, _ mode: String, openType: Bool) -> (ok: Bool, route: String?, stage: String, message: String, trace: [String]) {
+    func latest(_ source: String, _ mode: String, face: OpenTypeMathFace?) -> (ok: Bool, route: String?, stage: String, message: String, trace: [String]) {
         var later: (String, Failure)?, trace: [String] = []
-        for name in latestOrder where openType || !name.hasPrefix("math") || name == "math" {
-            do { try route(name, source, mode, openType: openType); return (true, name, "", "", trace) }
+        for name in latestOrder where face != nil || !name.hasPrefix("math") || name == "math" {
+            do { try route(name, source, mode, face: face); return (true, name, "", "", trace) }
             catch let f as Failure {
                 trace.append("\(name): [\(f.stage)] \(f.message)")
                 if f.stage != "source" && later == nil { later = (name, f) }
@@ -238,7 +244,7 @@ struct Engine {
 let args = CommandLine.arguments
 if args.count == 5, args[2] != "--batch" {
     let engine = try Engine(args[1])
-    let r = engine.latest(args[4], args[3], openType: args[2] == "opentype")
+    let r = engine.latest(args[4], args[3], face: args[2] == "opentype" ? .stixTwo : args[2] == "ibmplex" ? .ibmPlex : nil)
     for line in r.trace { print("  " + line) }
     print(r.ok ? "OK via \(r.route!)" : "FAILED [\(r.stage)] via \(r.route ?? "-"): \(r.message)")
 } else if args.count == 5 {
@@ -249,14 +255,15 @@ if args.count == 5, args[2] != "--batch" {
     var out = Data()
     for line in try String(contentsOfFile: args[3], encoding: .utf8).split(separator: "\n") {
         let input = try JSONDecoder().decode(Input.self, from: Data(line.utf8))
-        for (backend, openType) in [("kaTeXFonts", false), ("openType", true)] {
-            let r = engine.latest(input.source, input.mode, openType: openType)
+        let backends: [(String, OpenTypeMathFace?)] = [("kaTeXFonts", nil), ("openType", .stixTwo)] + (engine.dump.ibmplex == nil ? [] : [("ibmPlex", .ibmPlex)])
+        for (backend, face) in backends {
+            let r = engine.latest(input.source, input.mode, face: face)
             out += try encoder.encode(Row(source: input.source, mode: input.mode, backend: backend, ok: r.ok, route: r.route, stage: r.stage, message: r.message))
             out += Data("\n".utf8)
         }
     }
     try out.write(to: URL(fileURLWithPath: args[4]))
 } else {
-    FileHandle.standardError.write(Data("usage: LayoutProbe <measurements.json> <katex|opentype> <inline|display> <source>\n       LayoutProbe <measurements.json> --batch <inputs.jsonl> <results.jsonl>\n".utf8))
+    FileHandle.standardError.write(Data("usage: LayoutProbe <measurements.json> <katex|opentype|ibmplex> <inline|display> <source>\n       LayoutProbe <measurements.json> --batch <inputs.jsonl> <results.jsonl>\n".utf8))
     exit(2)
 }

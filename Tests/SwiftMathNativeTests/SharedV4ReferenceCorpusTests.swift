@@ -83,16 +83,12 @@ final class SharedV4ReferenceCorpusTests: XCTestCase {
                         XCTFail("\(item.id) \(label) MathML failed after native drawing: \(error)")
                     }
                     outputs[label] = stages
-                    if item.id == "arrow" && label == "openType" { XCTFail("Previously refused arrow now draws; review its construction") }
                 } catch let failure as HeadlessFailure {
                     outputs[label] = ["sourceStage": failure.stage == .request ? "notRun" : failure.stage == .source ? "failed" : "compiled",
                         "native":"notDrawn", "failedStage":failure.stage.rawValue, "message":failure.message,
                         "diagnostics":failure.diagnostics.map { $0.message }, "mathML":"notRun"]
                     if expectedSourceGaps.contains(item.id) {
                         XCTAssertEqual(failure.stage, .source, item.id)
-                    } else if item.id == "arrow" && label == "openType" {
-                        XCTAssertEqual(failure.stage, .layout)
-                        XCTAssertTrue(failure.diagnostics.contains { $0.message.contains("active joint below minimum overlap") })
                     } else { XCTFail("\(item.id) \(label): \(failure)") }
                 }
             }

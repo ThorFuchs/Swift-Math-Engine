@@ -115,10 +115,15 @@ private func syntheticConstruction(parts: [(Double,Double,Double,Bool)], minimum
     let unusedZero = try syntheticConstruction(parts: [(0,250,1000,false),(250,0,1000,false)])
     let p = try OpenTypeStretchPlanner.plan(construction: unusedZero, target: FontDesignUnits(1600))
     #expect(p.extent.value == 1750 && p.overlaps.first?.value == 250)
+    // A joint shorter than MinConnectorOverlap overlaps by its connector only.
     let shortJoint = try syntheticConstruction(parts: [(0,50,1000,false),(250,0,1000,false)])
-    #expect(throws: OpenTypeStretchFailure.invalidConstruction("active joint below minimum overlap")) {
-        _ = try OpenTypeStretchPlanner.plan(construction: shortJoint, target: FontDesignUnits(1600))
-    }
+    let short = try OpenTypeStretchPlanner.plan(construction: shortJoint, target: FontDesignUnits(1600))
+    #expect(short.extent.value == 1950 && short.overlaps.map(\.value) == [50])
+    // Zero-length connectors between repeated extenders abut.
+    let abutting = try syntheticConstruction(parts: [(0,630,630,true),(370,0,630,false)], minimum: 50)
+    let abut = try OpenTypeStretchPlanner.plan(construction: abutting, target: FontDesignUnits(2000))
+    #expect(abut.kind == .assembly && abut.extent.value >= 2000)
+    #expect(abut.overlaps.allSatisfy { $0.value == 0 })
     let oversized = try syntheticConstruction(parts: [(0,1200,1000,false)])
     #expect(throws: OpenTypeStretchFailure.invalidConstruction("part glyph/advance/connectors")) {
         _ = try OpenTypeStretchPlanner.plan(construction: oversized, target: FontDesignUnits(1000))
