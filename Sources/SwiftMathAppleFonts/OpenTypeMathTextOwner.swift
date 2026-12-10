@@ -23,8 +23,8 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     /// Explicit combined owner for the shared macro source and pinned W26 roles.
     package convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
-                            sharedProfile: LayoutProfile = .openTypeMacroSharedV15, face: OpenTypeMathFace = .stixTwo) throws {
-        guard (sharedProfile == .openTypeMacroSharedV15) else { throw ContractError.invalid("Unselected shared math/text profile") }
+                            sharedProfile: LayoutProfile = .openTypeSharedText, face: OpenTypeMathFace = .stixTwo) throws {
+        guard (sharedProfile == .openTypeSharedText) else { throw ContractError.invalid("Unselected shared math/text profile") }
         try self.init(mathData: sharedMathData, textData: textData, nominalSize: nominalSize,
                       profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData, face: face)
     }
@@ -35,7 +35,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
             throw ContractError.invalid("Combined owner requires the math face's exact text faces and a positive size")
         }
         self.mathFace = mathFace
-        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeMacroSharedV15) ? OpenTypeMathResourceIdentity.w26Dotless(mathFace) : .w24(mathFace)
+        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeSharedText) ? OpenTypeMathResourceIdentity.w26Dotless(mathFace) : .w24(mathFace)
         let mathOwner = try OpenTypeFontProvider(data: mathData, identity: identity, profile: profile,
                                                 physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
         do {
@@ -43,7 +43,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
             for face in mathFace.textFaces {
                 selected[face] = try OpenTypeStyledTextShaper(data: textData[face]!, face: face, pointSize: nominalSize.value)
             }
-            closure = try FontClosure(resolution: (profile == .openTypeMacroSharedV15) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity),
+            closure = try FontClosure(resolution: (profile == .openTypeSharedText) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity),
                 fonts: [identity.font] + mathFace.textFaces.map { try $0.resource() }, stage: .observed)
             math = mathOwner; shapers = selected; size = nominalSize; thread = pthread_self()
         } catch { try? mathOwner.close(); throw error }
@@ -67,7 +67,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     package func prepareShared(_ projection: SharedOpenTypeTextProjection) throws -> PreparedOpenTypeSharedText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
-              (math.profile == .openTypeMacroSharedV15),
+              (math.profile == .openTypeSharedText),
               projection.profile == math.profile, projection.notation == request.notation else {
             throw ContractError.invalid("Shared shaping requires its current authenticated source and owner")
         }

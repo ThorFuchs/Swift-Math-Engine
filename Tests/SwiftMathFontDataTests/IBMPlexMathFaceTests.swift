@@ -24,7 +24,7 @@ final class IBMPlexMathFaceTests: XCTestCase {
         }
         XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeW24, face: .ibmPlex),
                        try .w24(.ibmPlex))
-        XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeMacroSharedV15, face: .ibmPlex),
+        XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeSharedText, face: .ibmPlex),
                        try .w26Dotless(.ibmPlex))
         XCTAssertThrowsError(try OpenTypeMathResourceIdentity.selected(for: .katex019, face: .ibmPlex))
         XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeW24, face: .stixTwo), try .stixW24())

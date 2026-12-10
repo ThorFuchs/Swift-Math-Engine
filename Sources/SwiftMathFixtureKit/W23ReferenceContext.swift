@@ -70,7 +70,7 @@ package struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
         // an admitted W24 binding; the Lab must independently keep its live
         // shared job current before accepting any reference observation.
         let sharedV15 = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXMacroSharedV15, .openTypeMacroSharedV15].contains(nativeProfile)
+            && [.kaTeXSharedText, .openTypeSharedText].contains(nativeProfile)
         guard referenceContext == (try W23ReferenceContext.current()),
               everyday || sharedV15,
               request.sources.primary.profile == W23Contract.sourceProfile, request.sources.definitions.isEmpty,

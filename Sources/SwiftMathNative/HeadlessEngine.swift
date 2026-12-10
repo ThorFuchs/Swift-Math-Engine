@@ -193,7 +193,7 @@ public struct HeadlessEngine: Sendable {
                               _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
         if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
             // Text in the one grammar uses the shared math and text faces.
-            return try sharedOpenTypeText(document, profile: .openTypeMacroSharedV15, request, registry, producer)
+            return try sharedOpenTypeText(document, profile: .openTypeSharedText, request, registry, producer)
         }
         if request.openTypeMathSelection == .shared { return try sharedOpenTypeMath(document, request, registry, producer) }
         let structural = request.openTypeMathSelection != .established
@@ -225,7 +225,7 @@ public struct HeadlessEngine: Sendable {
     /// The shared math layout over the one grammar's notation.
     private func sharedOpenTypeMath(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let selected: LayoutProfile = .openTypeMacroSharedV15
+        let selected: LayoutProfile = .openTypeSharedText
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
         let face = try requireMathFace(request.output)
         let data = try openTypeMathData(structural: true, face: face)

@@ -25,7 +25,7 @@ package enum OpenTypeMathContract {
     package static func projectionProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeW24: W24Contract.openTypeProjectionProducer
-        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
+        case .openTypeSharedText: "RC1.S2.B.opentype.macro.shared.v15"
         case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw ContractError.invalid("Unadmitted OpenType projection profile")
         }
@@ -33,7 +33,7 @@ package enum OpenTypeMathContract {
     package static func metricsRevision(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeW24: OpenTypeW24Contract.metricsRevision
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: OpenTypeW26DotlessContract.metricsRevision
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeSharedText: OpenTypeW26DotlessContract.metricsRevision
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
@@ -42,7 +42,7 @@ package enum OpenTypeMathContract {
         case .openTypeW24: OpenTypeW24Contract.layoutPolicy
         case .openTypeW25V5: OpenTypeW26DotlessContract.layoutPolicy
         case .openTypeRC1BraceLabelsV1: "RC1.C.opentype.brace-labels.v1"
-        case .openTypeMacroSharedV15: "RC1.S2.C.opentype.macro.shared.v15"
+        case .openTypeSharedText: "RC1.S2.C.opentype.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }

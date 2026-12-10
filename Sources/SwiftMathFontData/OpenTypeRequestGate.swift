@@ -37,7 +37,7 @@ package final class OpenTypeRequestGate {
         try checkThread()
         guard !closed, current == nil else { throw ContractError.invalid("Closed/reentrant OpenType request") }
         let validSource: Bool
-        if (profile == .openTypeMacroSharedV15) {
+        if (profile == .openTypeSharedText) {
             let registry = try W24Contract.sourceRegistry
             // One grammar (ADR 0001): the compiler's tuple names the expanded source.
             validSource = request.notation.schemaVersion == W24Contract.notationSchemaVersion

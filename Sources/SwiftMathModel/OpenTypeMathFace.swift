@@ -151,7 +151,7 @@ extension OpenTypeMathResourceIdentity {
     /// The one resource identity a layout profile is prepared with, for a face.
     package static func selected(for profile: LayoutProfile, face: OpenTypeMathFace) throws -> Self {
         switch profile {
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: return try w26Dotless(face)
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeSharedText: return try w26Dotless(face)
         case .openTypeW24: return try w24(face)
         default: throw ContractError.invalid("Unadmitted OpenType resource profile")
         }

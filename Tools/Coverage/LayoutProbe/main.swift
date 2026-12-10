@@ -179,7 +179,7 @@ struct Engine {
                     throw Failure(stage: "skipped", message: "shared OpenType text route is not reproduced")
                 }
                 let shared = name == "mathShared"
-                let selected: LayoutProfile = shared ? .openTypeMacroSharedV15 : name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
+                let selected: LayoutProfile = shared ? .openTypeSharedText : name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
                 let (metrics, gate, closure) = try openTypeOwner(dump, profile: selected, face: face)
                 let projection: OpenTypeSemanticProjection
                 do { projection = try OpenTypeSemanticProjector().project(notation, profile: selected) } catch { throw Failure(stage: "projection", message: "\(error)") }

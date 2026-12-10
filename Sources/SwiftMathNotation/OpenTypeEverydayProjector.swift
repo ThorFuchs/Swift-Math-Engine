@@ -5,7 +5,7 @@ import SwiftMathModel
 extension OpenTypeSemanticProjector {
     func projectEveryday(_ document: ValidatedNotationDocument,
                          profile: LayoutProfile = .openTypeW24) throws -> OpenTypeSemanticProjection {
-        if (profile == .openTypeMacroSharedV15), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
+        if (profile == .openTypeSharedText), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: text.id,
                 message: "Shared OpenType text requires an explicit combined math/text owner")
         }
@@ -44,7 +44,7 @@ extension OpenTypeSemanticProjector {
                 }
                 // The shared layout, tried last, draws such a scalar in the
                 // regular face, as the earlier text route did.
-                if profile != .openTypeMacroSharedV15 { try requireCommonEncodedFontStyle(recipe, node: node) }
+                if profile != .openTypeSharedText { try requireCommonEncodedFontStyle(recipe, node: node) }
             }
             if let intent = node.delimiterIntent {
                 guard case .atom(let text, .symbol, let cls, .normal) = node.kind,
@@ -120,7 +120,7 @@ extension OpenTypeSemanticProjector {
     private func everydayProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
         case .openTypeW24: W24Contract.openTypeProjectionProducer
-        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
+        case .openTypeSharedText: "RC1.S2.B.opentype.macro.shared.v15"
         case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw OpenTypeProjectionFailure(code: .resourceMismatch,
             message: "Unadmitted everyday source projection profile")

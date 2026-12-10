@@ -36,7 +36,7 @@ func runProfile() throws {
     }
     let w26 = try OpenTypeMathResources.stixW26DotlessData(), w26ID = try OpenTypeW26DotlessContract.resources
     time("OpenType owner W26 shared") {
-        let owner = try OpenTypeFontProvider(data: w26, identity: w26ID, profile: .openTypeMacroSharedV15,
+        let owner = try OpenTypeFontProvider(data: w26, identity: w26ID, profile: .openTypeSharedText,
             physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData())
         try owner.close()
     }

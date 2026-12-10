@@ -42,11 +42,11 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
     /// Explicit experimental layout; historical W25 profiles remain frozen.
     case openTypeRC1BraceLabelsV1 = "OpenTypeMath.RC1.brace-labels.v1"
     case rhoeTeXW24 = "RhoeTeX.W24.v1"
-    /// Explicit finite macro-symbol geometry; W24 resource bytes are reused.
-    case rhoeTeXMacroSharedV15 = "RC1.S2.RhoeTeX.macro.shared.v15"
+    /// The one grammar's KaTeX layout with text; W24 resource bytes are reused.
+    case kaTeXSharedText = "RC1.S2.RhoeTeX.macro.shared.v15"
     case openTypeW24 = "OpenTypeMath.W24.v1"
-    /// Explicit macro-symbol source and layout identity.
-    case openTypeMacroSharedV15 = "RC1.S2.OpenType.macro.shared.v15"
+    /// The one grammar's OpenType layout with text and structures.
+    case openTypeSharedText = "RC1.S2.OpenType.macro.shared.v15"
     case katex019 = "KaTeXGeometry.v0_19_0"
     /// Explicit W16 compatibility contexts; preparation alone is not native admission.
     case rhoeTeXFeaturesV1 = "RhoeTeXFeatures.v1"

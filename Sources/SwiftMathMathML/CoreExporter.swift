@@ -93,8 +93,6 @@ package struct CoreExporter: CoreExporting {
     }
 
     private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
-        // The one grammar: text and macro expansion are part of every source.
-        let authenticatedText = true, macroShared = presentationPolicy == .structuralW26
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
             .init(code: code, severity: .error, backend: .core,
                   sourceProfile: notation.draft.sources.primary.profile,
@@ -104,11 +102,11 @@ package struct CoreExporter: CoreExporting {
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
         }
-        guard let historicalProducer = producerRevision(for: target) else {
+        guard let outputProducer = producerRevision(for: target) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])
         }
-        let styledText = presentationPolicy == .textStylesV2 || macroShared
-        let accentText = true, unicodeText = false, outputProducer = historicalProducer
+        // The one grammar: text and macro expansion are part of every source.
+        let styledText = presentationPolicy == .textStylesV2 || presentationPolicy == .structuralW26
         let w26Presentation = presentationPolicy == .structuralW26 || styledText
         let w25Presentation = presentationPolicy == .structuralW25 || w26Presentation
         if supportsW24Source {
@@ -237,7 +235,7 @@ package struct CoreExporter: CoreExporting {
         func atomClass(_ id: NodeID) -> AtomClass {
             var current = id
             while let node = nodes[current] {
-                if authenticatedText, node.textIntent?.scopeContent != nil { return .ordinary }
+                if node.textIntent?.scopeContent != nil { return .ordinary }
                 if featureContext, let decoration = node.decorationIntent {
                     return decoration.kind.recipe == .brace ? .inner : .ordinary
                 }
@@ -259,7 +257,7 @@ package struct CoreExporter: CoreExporting {
             guard fontContext, node.atomClassOverride == nil, node.operatorIntent == nil,
                   node.fenceIntent == nil, node.glueIntent == nil, node.spaceIntent == nil,
                   node.decorationIntent == nil, node.generalizedFractionIntent == nil,
-                  !(authenticatedText && node.textIntent != nil) else { return false }
+                  node.textIntent == nil else { return false }
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
             // introduce a group barrier or change body class/style/spacing.
@@ -481,7 +479,7 @@ package struct CoreExporter: CoreExporting {
                             break
                         }
                         let selectedTextLeaf: Bool
-                        if authenticatedText, node.textIntent?.leafContent != nil { selectedTextLeaf = true }
+                        if node.textIntent?.leafContent != nil { selectedTextLeaf = true }
                         else { selectedTextLeaf = false }
                         if symbolContext && !selectedTextLeaf {
                             guard selectedRelation || registry.manifest.symbols.contains(where: {
@@ -616,7 +614,7 @@ package struct CoreExporter: CoreExporting {
                         }
                     case .group(let body):
                         if case .accent(let command, _, _) = node.textIntent {
-                            guard accentText, let scalar = UnicodeScalar(command.presentationScalar) else {
+                            guard let scalar = UnicodeScalar(command.presentationScalar) else {
                                 throw CoreFailure.unsupported("Text accent needs its exact selected source and logical mark")
                             }
                             elementCount += 1

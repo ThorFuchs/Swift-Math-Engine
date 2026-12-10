@@ -11,7 +11,7 @@ package struct OpenTypeLayout: MathLayingOut {
         case .openTypeW24: "W24.C.opentype-layout.everyday.v1"
         case .openTypeW25V5: OpenTypeW26DotlessContract.layoutProducer
         case .openTypeRC1BraceLabelsV1: "RC1.C.opentype-layout.brace-labels.v1"
-        case .openTypeMacroSharedV15: "RC1.S2.C.opentype-layout.macro.shared.v15"
+        case .openTypeSharedText: "RC1.S2.C.opentype-layout.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
@@ -527,7 +527,7 @@ private struct OpenTypeWorker {
             } }
         case .scripts(let base, let lower, let upper, let placement):
             if structural, placement == .limits, let side = try braceBasePlacement(base) {
-                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV15)) else {
+                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeSharedText)) else {
                     throw Unsupported(message:"W26 brace/bracket label limits remain explicitly unimplemented; original children retained",spans:node.origin.spans)
                 }
                 guard (side == .above && upper != nil && lower == nil) || (side == .below && lower != nil && upper == nil) else {
@@ -617,7 +617,7 @@ private struct OpenTypeWorker {
         case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
-            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV15)), placement == .limits,
+            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeSharedText)), placement == .limits,
                let side = try braceBasePlacement(base), let label = side == .above ? above : below {
                 result = try braceLabel(base:children[0],label:label,placement:side,size:size)
             } else if try usesLimits(base:base,placement:placement,style:style.math) {
@@ -1645,7 +1645,7 @@ package struct OpenTypeSharedTextLayout {
     package let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
     package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
-        guard (metrics.profile == .openTypeMacroSharedV15), requestGate.profile == metrics.profile,
+        guard (metrics.profile == .openTypeSharedText), requestGate.profile == metrics.profile,
               metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
             throw ContractError.invalid("Shared text layout owner mismatch")
         }

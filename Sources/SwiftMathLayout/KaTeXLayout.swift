@@ -26,7 +26,7 @@ package struct KaTeXLayout: MathLayingOut {
               let mainSpace = spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Text layout requires its exact prepared KaTeX closure", sourceProfile: .katex0191)])
         }
-        let request = try LayoutRequest(notation: notation, profile: .rhoeTeXMacroSharedV15,
+        let request = try LayoutRequest(notation: notation, profile: .kaTeXSharedText,
                                         nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
         return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces)
     }
@@ -65,7 +65,7 @@ package struct KaTeXLayout: MathLayingOut {
         guard request.notation.draft.registry == (try W24Contract.sourceRegistry), sharedText || oldMatch else {
             return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
         }
-        guard (request.profile == metrics.context.layoutProfile || (sharedText && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
+        guard (request.profile == metrics.context.layoutProfile || (sharedText && request.profile == .kaTeXSharedText)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
         guard request.notation.draft.atomContractRevision == FeatureContract.revision,
@@ -641,7 +641,7 @@ struct Worker {
                     break
                 }
                 if let relation = node.negatedRelationIntent {
-                    guard request.profile == .rhoeTeXW24 || (request.profile == .rhoeTeXMacroSharedV15) else {
+                    guard request.profile == .rhoeTeXW24 || (request.profile == .kaTeXSharedText) else {
                         throw unsupported(node, "Negated relation requires the exact new everyday profile")
                     }
                     let alphabet = nameScopes[id]?.alphabet
@@ -728,7 +728,7 @@ struct Worker {
                         guard text.unicodeScalars.count == 1, let scalar = text.unicodeScalars.first else {
                             throw unsupported(node, "Text token needs one selected Unicode scalar")
                         }
-                        if (request.profile == .rhoeTeXMacroSharedV15),
+                        if (request.profile == .kaTeXSharedText),
                            let decomposed = SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) }) {
                             guard [.main, .mainBold, .mainItalic, .mainBoldItalic].contains(face),
                                   let styledSpaces, styledSpaces.sharedV9Accents else {
@@ -738,7 +738,7 @@ struct Worker {
                             let accent = try styledTextGlyph(decomposed.accent, face: face, em: em, node: node, resources: styledSpaces)
                             try preflightCombination([base, accent], additionalOperations: 0)
                             let x = (base.width - accent.width) / 2 + base.featureSkew
-                            let placement: SharedTextUnicodeV12.Placement = (request.profile == .rhoeTeXMacroSharedV15) ? (SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value)?.placement ?? .above) : .above
+                            let placement: SharedTextUnicodeV12.Placement = (request.profile == .kaTeXSharedText) ? (SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value)?.placement ?? .above) : .above
                             let y = sharedTextAccentBaseline(placement: placement, baseHeight: base.height,
                                 baseDepth: base.depth, accentDepth: accent.depth, xHeight: style.parameters.xHeight * em)
                             var result = Box(); result.width = base.width
@@ -746,7 +746,7 @@ struct Worker {
                             box = result; break
                         }
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
-                                || ((request.profile == .rhoeTeXMacroSharedV15) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
+                                || ((request.profile == .kaTeXSharedText) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }
                         if let styledSpaces {
