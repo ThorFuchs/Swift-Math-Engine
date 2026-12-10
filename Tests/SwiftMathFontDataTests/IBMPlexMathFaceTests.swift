@@ -26,15 +26,15 @@ final class IBMPlexMathFaceTests: XCTestCase {
                        try .w24(.ibmPlex))
         XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeMacroSharedV15, face: .ibmPlex),
                        try .w26Dotless(.ibmPlex))
-        XCTAssertThrowsError(try OpenTypeMathResourceIdentity.selected(for: .openTypeW23, face: .ibmPlex))
+        XCTAssertThrowsError(try OpenTypeMathResourceIdentity.selected(for: .katex019, face: .ibmPlex))
         XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeW24, face: .stixTwo), try .stixW24())
     }
 
-    func testPlexDecodesWithTheW24AndW25Inventories() throws {
+    func testPlexDecodesWithTheW24AndStructuralInventories() throws {
         let (w24, _) = try data(.w24)
         XCTAssertNoThrow(try OpenTypeW24FontInventory(data: w24))
-        let (w25, _) = try data(.w25)
-        XCTAssertNoThrow(try OpenTypeW25FontInventory(data: w25))
+        let (dotless, _) = try data(.dotless)
+        XCTAssertNoThrow(try OpenTypeW25FontInventory(data: dotless, profile: .openTypeW25V5))
     }
 
     func testPlexAccentRolesAreDotlessOnlyAndFlattenedAccentsStayAbsent() throws {

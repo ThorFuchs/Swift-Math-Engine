@@ -26,7 +26,7 @@ import SwiftMathContractFixtures
     #expect(throws: ContractError.self) { try MathEngine(compiler: ManualCompiler(value: notation)).compile(request) }
     struct WrongPreparer: MathResourcePreparing {
         func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
-            .prepared(try .init(request: .init(profile: .openTypeV1, resources: request.resources), providerRevision: "test-only-mismatch"))
+            .prepared(try .init(request: .init(profile: .openTypeW24, resources: request.resources), providerRevision: "test-only-mismatch"))
         }
     }
     #expect(throws: ContractError.self) {

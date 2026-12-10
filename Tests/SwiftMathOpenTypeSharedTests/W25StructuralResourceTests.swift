@@ -44,7 +44,6 @@ import SwiftMathOpenTypeResources
             semanticMap: forged)
     }
     #expect(try OpenTypeMathContract.semanticMapIdentity(for: .openTypeW24) == old.semanticMap)
-    #expect(try OpenTypeMathContract.semanticMapIdentity(for: .openTypeW25) == value.semanticMap)
 }
 
 @Test func w25LogicalAccentEnvelopeDoesNotWidenOldSelectionOrAdmitPrivateGlyphs() throws {

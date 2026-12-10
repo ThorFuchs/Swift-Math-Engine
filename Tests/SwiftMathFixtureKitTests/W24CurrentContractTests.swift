@@ -54,7 +54,7 @@ final class W24CurrentContractTests:XCTestCase {
             try .init(referenceContext:.current(),request:request,token:.init(id:"E24.current",generation:1),
                 instanceID:"E24.instance",fixtureID:"w23-canonical-a22-f01",sourceEpoch:1,nativeProfile:profile,fontSizeCSSPixels:20,dark:false)
         }
-        XCTAssertThrowsError(try key(.openTypeW23))
+        XCTAssertThrowsError(try key(.katex019))
         let identity=try key(.openTypeW24)
         guard case .compiled(let document)=try TeXCompiler(registry:registry).compile(request) else {
             return XCTFail("Required actual everyday source did not compile")

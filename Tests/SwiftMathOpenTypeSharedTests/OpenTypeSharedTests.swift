@@ -27,8 +27,6 @@ import SwiftMathOpenTypeResources
     let old: ResourceResolution = try .katexCompatibility(commit: EngineContract.katexCommit, inventorySHA256: SHA256Digest(String(repeating: "3", count: 64)))
     let oldObject = try #require(JSONSerialization.jsonObject(with: encoder.encode(old)) as? [String: Any])
     #expect(Set(oldObject.keys) == ["katexCompatibility"])
-    #expect(LayoutProfile.openTypeV1.rawValue == "OpenTypeMath.v1")
-    #expect(LayoutProfile.openTypeO1 != .openTypeV1)
     let bytes = try OpenTypeMathResources.stixData()
     #expect(bytes.count == 838_652)
     #expect(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == OpenTypeMathContract.fontSHA256)

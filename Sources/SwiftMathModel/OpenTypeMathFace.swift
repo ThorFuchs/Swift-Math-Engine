@@ -146,26 +146,14 @@ extension OpenTypeMathResourceIdentity {
 
     package static func w24(_ face: OpenTypeMathFace) throws -> Self { try selection(.w24, face: face) }
     package static func w25(_ face: OpenTypeMathFace) throws -> Self { try selection(.w25, face: face) }
-    package static func w26Accents(_ face: OpenTypeMathFace) throws -> Self { try selection(.accents, face: face) }
-    package static func w26Decorations(_ face: OpenTypeMathFace) throws -> Self { try selection(.decorations, face: face) }
     package static func w26Dotless(_ face: OpenTypeMathFace) throws -> Self { try selection(.dotless, face: face) }
 
     /// The one resource identity a layout profile is prepared with, for a face.
-    /// The O1/O3/W23 selections exist only for STIX Two Math.
     package static func selected(for profile: LayoutProfile, face: OpenTypeMathFace) throws -> Self {
         switch profile {
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1,
-             .openTypeMacroSharedV15:
-            return try w26Dotless(face)
-        case .openTypeW25V4: return try w26Decorations(face)
-        case .openTypeW25V3: return try w26Accents(face)
-        case .openTypeW25V2, .openTypeW25: return try w25(face)
-        case .openTypeW24:
-            return try w24(face)
-        default:
-            guard face == .stixTwo else { throw ContractError.invalid("Profile is selected only for STIX Two Math") }
-            if profile == .openTypeW23 { return try .stixW23() }
-            return try profile == .openTypeO3 ? .stixO3() : .stixO1()
+        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: return try w26Dotless(face)
+        case .openTypeW24: return try w24(face)
+        default: throw ContractError.invalid("Unadmitted OpenType resource profile")
         }
     }
 }

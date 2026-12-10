@@ -23,54 +23,25 @@ package enum OpenTypeMathContract {
     package static let layoutPolicy = "W17.C.opentype-scripts.v1"
     package static let devicePolicy = "W17.design-units-no-device.v1"
     package static let projectionProducer = "W17.B.OpenType.semantic.v1"
-    package static let fractionProjectionProducer = "W18.B.OpenType.fractions.v1"
-    package static let correctedMetricsRevision = "W18.C.opentype-metrics.root-axis.v2"
-    package static let correctedScriptPolicy = "W18.C.opentype-scripts.root-axis.v2"
-    package static let fractionPolicy = "W18.C.opentype-fractions.v1"
     /// Finite structural capability, separate from unchanged font/map identities.
     package static func projectionProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeO1, .openTypeO1V2: projectionProducer
-        case .openTypeO2: fractionProjectionProducer
-        case .openTypeO3: "W19.B.OpenType.delimiters.v1"
-        case .openTypeW23: W23Contract.openTypeProjectionProducer
         case .openTypeW24: W24Contract.openTypeProjectionProducer
         case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
-        case .openTypeW25: OpenTypeW25Contract.projectionProducer
-        case .openTypeW25V2: OpenTypeW26Contract.projectionProducer
-        case .openTypeW25V3: OpenTypeW26AccentContract.projectionProducer
-        case .openTypeW25V4: OpenTypeW26DecorationContract.projectionProducer
         case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw ContractError.invalid("Unadmitted OpenType projection profile")
         }
     }
     package static func metricsRevision(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeO1: metricsRevision
-        case .openTypeO1V2, .openTypeO2: correctedMetricsRevision
-        case .openTypeO3: "W19.C.opentype-metrics.delimiters.v1"
-        case .openTypeW23: OpenTypeW23Contract.metricsRevision
         case .openTypeW24: OpenTypeW24Contract.metricsRevision
-        case .openTypeW25: OpenTypeW25Contract.metricsRevision
-        case .openTypeW25V2: OpenTypeW26Contract.metricsRevision
-        case .openTypeW25V3: OpenTypeW26AccentContract.metricsRevision
-        case .openTypeW25V4: OpenTypeW26DecorationContract.metricsRevision
         case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: OpenTypeW26DotlessContract.metricsRevision
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
     package static func layoutPolicy(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeO1: layoutPolicy
-        case .openTypeO1V2: correctedScriptPolicy
-        case .openTypeO2: fractionPolicy
-        case .openTypeO3: "W19.C.opentype-delimiters.v1"
-        case .openTypeW23: OpenTypeW23Contract.layoutPolicy
         case .openTypeW24: OpenTypeW24Contract.layoutPolicy
-        case .openTypeW25: OpenTypeW25Contract.layoutPolicy
-        case .openTypeW25V2: OpenTypeW26Contract.layoutPolicy
-        case .openTypeW25V3: OpenTypeW26AccentContract.layoutPolicy
-        case .openTypeW25V4: OpenTypeW26DecorationContract.layoutPolicy
         case .openTypeW25V5: OpenTypeW26DotlessContract.layoutPolicy
         case .openTypeRC1BraceLabelsV1: "RC1.C.opentype.brace-labels.v1"
         case .openTypeMacroSharedV15: "RC1.S2.C.opentype.macro.shared.v15"
@@ -90,14 +61,8 @@ package enum OpenTypeMathContract {
     }
     package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
-        if profile == .openTypeW23 { return try OpenTypeW23Contract.logicalMapIdentity }
         if profile == .openTypeW24 { return try OpenTypeW24Contract.logicalMapIdentity }
-        if profile == .openTypeW25 { return try OpenTypeW25Contract.logicalMapIdentity }
-        if profile == .openTypeW25V2 { return try OpenTypeW26Contract.logicalMapIdentity }
-        if profile == .openTypeW25V3 { return try OpenTypeW26AccentContract.logicalMapIdentity }
-        if profile == .openTypeW25V4 { return try OpenTypeW26DecorationContract.logicalMapIdentity }
-        if profile == .openTypeW25V5 || profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15) { return try OpenTypeW26DotlessContract.logicalMapIdentity }
-        return try profile == .openTypeO3 ? delimiterSemanticMapIdentity : semanticMapIdentity
+        return try OpenTypeW26DotlessContract.logicalMapIdentity
     }
     /// Logical delimiter meanings stay separate from physical construction lookup.
     package static let delimiterSemanticScalars: Set<UInt32> = [40, 41, 91, 93, 123, 125, 8739, 8741, 8968, 8969, 8970, 8971, 10216, 10217]
@@ -358,59 +323,40 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
     package let profile: LayoutProfile
     package let delimiters: [OpenTypeSemanticDelimiter]
     package init(document: ValidatedNotationDocument, semanticMap: RegistryIdentity, producer: String, atoms: [OpenTypeSemanticAtom],
-                profile: LayoutProfile = .openTypeO1, delimiters: [OpenTypeSemanticDelimiter] = []) throws {
-        let w24 = profile == .openTypeW24 || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))
-        let w23 = profile == .openTypeW23
-        let common = w23 || w24
+                profile: LayoutProfile, delimiters: [OpenTypeSemanticDelimiter] = []) throws {
         guard semanticMap == (try OpenTypeMathContract.semanticMapIdentity(for: profile)),
               producer == (try OpenTypeMathContract.projectionProducer(for: profile)) else {
-            throw ContractError.invalid("Foreign O1 semantic/source binding")
+            throw ContractError.invalid("Foreign OpenType semantic/source binding")
         }
-        if w24 {
-            let macroSharedV15 = profile == .openTypeMacroSharedV15
-            guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.latestNotationSchemaVersion : W24Contract.notationSchemaVersion),
-                  document.draft.atomContractRevision == FeatureContract.revision,
-                  document.draft.registry == (try W24Contract.sourceRegistry),
-                  document.draft.sources.primary.profile == W24Contract.sourceProfile,
-                  document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.latestCompilerProducer : W24Contract.compilerProducer) else {
-                throw ContractError.invalid("Foreign W24 semantic/source binding")
-            }
-        } else if w23 {
-            guard document.schemaVersion == FeatureContract.schemaVersion,
-                  document.draft.atomContractRevision == FeatureContract.revision,
-                  document.draft.registry == (try W23Contract.sourceRegistry),
-                  document.draft.sources.primary.profile == W23Contract.sourceProfile,
-                  document.draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer) else {
-                throw ContractError.invalid("Foreign W23 common semantic/source binding")
-            }
-        } else {
-            guard document.draft.registry == (try OpenTypeMathContract.sourceRegistry),
-                  document.draft.producer == .compatibilityCompiler(revision: "W16.B.TeX.features-dotless.v1") else {
-                throw ContractError.invalid("Foreign O1 semantic/source binding")
-            }
+        let macroSharedV15 = profile == .openTypeMacroSharedV15
+        guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.latestNotationSchemaVersion : W24Contract.notationSchemaVersion),
+              document.draft.atomContractRevision == FeatureContract.revision,
+              document.draft.registry == (try W24Contract.sourceRegistry),
+              document.draft.sources.primary.profile == W24Contract.sourceProfile,
+              document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.latestCompilerProducer : W24Contract.compilerProducer) else {
+            throw ContractError.invalid("Foreign W24 semantic/source binding")
         }
-        guard atoms.count <= document.budgets.nodes else { throw ContractError.limitExceeded("O1 projection nodes") }
-        guard profile == .openTypeO3 || common || delimiters.isEmpty else { throw ContractError.invalid("Delimiter payload requires O3") }
+        guard atoms.count <= document.budgets.nodes else { throw ContractError.limitExceeded("OpenType projection nodes") }
         var expected: [NodeID: NotationNode] = [:], expectedDelimiters: [NodeID: NotationNode] = [:]
         for n in document.draft.nodes {
             if case .atom = n.kind {
-                if (profile == .openTypeO3 || common) && n.delimiterIntent != nil { expectedDelimiters[n.id] = n }
+                if n.delimiterIntent != nil { expectedDelimiters[n.id] = n }
                 else { expected[n.id] = n }
-            } else if common, case .largeOperator = n.kind { expected[n.id] = n }
+            } else if case .largeOperator = n.kind { expected[n.id] = n }
         }
         var seen = Set<NodeID>(), count = 0
         let cap = min(document.budgets.tokens, document.budgets.drawOperations)
         for atom in atoms {
             guard seen.insert(atom.nodeID).inserted, let n = expected[atom.nodeID],
-                  (common ? atom.selection == semanticMap : atom.selection == nil) else {
+                  atom.selection == semanticMap else {
                 throw ContractError.invalid("O1 atom identity/class/variant mismatch")
             }
             switch n.kind {
             case .atom(_, let role, let cls, let variant):
-                guard (role != .text || (w24 && n.operatorNameAtom != nil)), atom.atomClass == cls, atom.variant == variant else {
+                guard (role != .text || n.operatorNameAtom != nil), atom.atomClass == cls, atom.variant == variant else {
                     throw ContractError.invalid("O1 atom identity/class/variant mismatch")
                 }
-            case .largeOperator where common:
+            case .largeOperator:
                 guard atom.atomClass == .operator, atom.variant == .normal else {
                     throw ContractError.invalid("W23 symbolic operator intent mismatch")
                 }
@@ -424,13 +370,8 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
             guard seenDelimiters.insert(delimiter.nodeID).inserted,
                   let node = expectedDelimiters[delimiter.nodeID], let intent = node.delimiterIntent,
                   let definition = intent.definition, delimiter.intent == intent,
-                  (common ? delimiter.selection == semanticMap : delimiter.selection == nil) else {
+                  delimiter.selection == semanticMap else {
                 throw ContractError.invalid("Foreign O3 delimiter node/intent")
-            }
-            if !common {
-                guard intent.side == .left || intent.side == .right, case .automatic = intent.size else {
-                    throw ContractError.invalid("Foreign O3 delimiter node/intent")
-                }
             }
             let logical = definition.logicalText.unicodeScalars.map(\.value)
             guard logical.count <= 1, delimiter.logicalScalar == logical.first else { throw ContractError.invalid("O3 delimiter meaning mismatch") }
@@ -442,12 +383,10 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
             throw ContractError.invalid("Incomplete or reordered O3 delimiters")
         }
         guard seen == Set(expected.keys) else { throw ContractError.invalid("Incomplete O1 semantic atom coverage") }
-        if profile != .openTypeO1 {
-            let originalOrder = document.draft.nodes.compactMap { n -> NodeID? in
-                if expected[n.id] != nil { return n.id }; return nil
-            }
-            guard atoms.map(\.nodeID) == originalOrder else { throw ContractError.invalid("OpenType atom order differs from original document") }
+        let originalOrder = document.draft.nodes.compactMap { n -> NodeID? in
+            if expected[n.id] != nil { return n.id }; return nil
         }
+        guard atoms.map(\.nodeID) == originalOrder else { throw ContractError.invalid("OpenType atom order differs from original document") }
         self.document = document; self.semanticMap = semanticMap; self.producer = producer; self.atoms = atoms
         self.profile = profile; self.delimiters = delimiters
     }
@@ -456,15 +395,14 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(document: c.decode(ValidatedNotationDocument.self, forKey: .document), semanticMap: c.decode(RegistryIdentity.self, forKey: .semanticMap),
             producer: c.decode(String.self, forKey: .producer), atoms: c.decode([OpenTypeSemanticAtom].self, forKey: .atoms),
-            profile: c.decodeIfPresent(LayoutProfile.self, forKey: .profile) ?? .openTypeO1,
+            profile: c.decode(LayoutProfile.self, forKey: .profile),
             delimiters: c.decodeIfPresent([OpenTypeSemanticDelimiter].self, forKey: .delimiters) ?? [])
     }
     package func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(document, forKey: .document); try c.encode(semanticMap, forKey: .semanticMap)
         try c.encode(producer, forKey: .producer); try c.encode(atoms, forKey: .atoms)
-        // Old O1 wire bytes/decoder meaning remain frozen; new profiles are explicit.
-        if profile != .openTypeO1 { try c.encode(profile, forKey: .profile) }
+        try c.encode(profile, forKey: .profile)
         if !delimiters.isEmpty { try c.encode(delimiters, forKey: .delimiters) }
     }
 }

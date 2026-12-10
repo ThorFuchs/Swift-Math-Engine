@@ -14,7 +14,7 @@ import SwiftMathFixtureKit
         registry: registry.identity, mode: .display)
     let key = try W23ReferenceRequestIdentity(referenceContext: .current(), request: request,
         token: .init(id: "E25.actual-policy", generation: 1), instanceID: "E25.window",
-        fixtureID: "E25.policy", sourceEpoch: 1, nativeProfile: .openTypeW25,
+        fixtureID: "E25.policy", sourceEpoch: 1, nativeProfile: .openTypeW25V5,
         fontSizeCSSPixels: 20, dark: false)
     guard case .compiled(let document) = try TeXCompiler(registry: registry).compile(request) else {
         throw ContractError.invalid("Required public structural source did not compile")

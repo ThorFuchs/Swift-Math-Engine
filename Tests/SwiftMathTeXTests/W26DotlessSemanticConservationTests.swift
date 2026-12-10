@@ -68,7 +68,7 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
         let selectedWire = try XCTUnwrap(JSONSerialization.jsonObject(
             with: InspectionEncoding.encode(selected)) as? [String: Any])
         let compatible = try b25Compiled(#"\left(\hat{i}+j\right)_j^2"#)
-        for oldProfile in [LayoutProfile.openTypeW25, .openTypeW25V2, .openTypeW25V3, .openTypeW25V4] {
+        for oldProfile in [LayoutProfile.openTypeW24] {
             let old = try projector.project(compatible, profile: oldProfile)
             let oldMapWire = try JSONSerialization.jsonObject(with: InspectionEncoding.encode(old.semanticMap))
             for (key, value) in [("profile", oldProfile.rawValue as Any), ("producer", old.producer as Any), ("semanticMap", oldMapWire)] {

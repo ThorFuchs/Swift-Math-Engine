@@ -14,8 +14,6 @@ package struct PreparedOpenTypeMetrics: Sendable {
     package let data: OpenTypeFontData
     package let scriptPercentage, scriptScriptPercentage: MathPercentage
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
-    package let constructionInventory: OpenTypeConstructionInventory?
-    package let commonInventory: OpenTypeW23FontInventory?
     package let everydayInventory: OpenTypeW24FontInventory?
     package let structuralInventory: OpenTypeW25FontInventory?
     package let physicalAccentRoles: OpenTypeAccentRoleInventory?
@@ -25,19 +23,19 @@ package struct PreparedOpenTypeMetrics: Sendable {
     private let horizontalConstructions: [GlyphID: OpenTypeGlyphConstruction]
 
     package init(identity: OpenTypeMathResourceIdentity, closure: FontClosure, data: OpenTypeFontData, ownerIdentity: UUID,
-                 glyphs: [UInt32: OpenTypeGlyphMeasurement], profile: LayoutProfile = .openTypeO1,
+                 glyphs: [UInt32: OpenTypeGlyphMeasurement], profile: LayoutProfile,
                  physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement] = [:], accentRoles: OpenTypeAccentRoleInventory? = nil,
                  decorationRoles: OpenTypeDecorationRoleInventory? = nil) throws {
         metricsRevision = try OpenTypeMathContract.metricsRevision(for:profile)
         layoutPolicy = try OpenTypeMathContract.layoutPolicy(for:profile)
         self.profile = profile
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
-        let common = try profile == .openTypeW23 ? OpenTypeW23FontInventory(data:data) : nil
-        let everyday = try (profile == .openTypeW24) ? OpenTypeW24FontInventory(data:data) : nil
-        let structural = try (profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) ? OpenTypeW25FontInventory(data:data,profile:(profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) ? .openTypeW25V5:.openTypeW25) : nil
-        let selectedScalars = common?.scalars ?? everyday?.scalars ?? structural?.scalars
-        let expectedScalars = selectedScalars.map { Set($0.filter { $0.glyph != nil }.map(\.logicalScalar)) }
-            ?? OpenTypeMathContract.semanticScalars
+        // The W24 envelope and the structural W26 envelope (W25V5, brace labels, macros).
+        let isStructural = profile != .openTypeW24
+        let everyday = try isStructural ? nil : OpenTypeW24FontInventory(data:data)
+        let structural = try isStructural ? OpenTypeW25FontInventory(data:data,profile:.openTypeW25V5) : nil
+        let selectedScalars = everyday?.scalars ?? structural?.scalars ?? []
+        let expectedScalars = Set(selectedScalars.filter { $0.glyph != nil }.map(\.logicalScalar))
         guard identity == selected, closure.resolution == .openTypeMath(identity),
               closure.fonts == [identity.font], closure.stage == .observed,
               data.resource == identity.font, data.mathSHA256 == identity.mathSHA256,
@@ -47,8 +45,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
               data.rawMath.devicePolicy == "decodedRawUnappliedDesignUnits",
               data.devicePolicy == identity.devicePolicy,
               Set(glyphs.keys) == expectedScalars,
-              (profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (accentRoles != nil),
-              (profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (decorationRoles != nil) else {
+              isStructural == (accentRoles != nil),
+              isStructural == (decorationRoles != nil) else {
             throw ContractError.invalid("OpenType prepared snapshot identity/closure/coverage mismatch")
         }
         for (scalar, measurement) in glyphs {
@@ -57,22 +55,14 @@ package struct PreparedOpenTypeMetrics: Sendable {
                 throw ContractError.invalid("OpenType prepared glyph/data identity mismatch")
             }
         }
-        let inventory = try profile == .openTypeO3 ? OpenTypeConstructionInventory(data: data) : nil
-        if let inventory {
-            var expected = Set(inventory.glyphs); expected.formUnion(glyphs.values.map(\.glyph))
-            guard Set(physicalGlyphs.keys) == expected else { throw ContractError.invalid("O3 physical closure mismatch") }
-            for (id, measurement) in physicalGlyphs {
-                guard measurement.glyph == id, measurement.advance == (try data.advance(of: id)) else {
-                    throw ContractError.invalid("O3 physical measurement identity mismatch")
-                }
-            }
-        } else if let expectedPhysical = common?.physicalGlyphs ?? everyday?.physicalGlyphs ?? structural?.physicalGlyphs {
+        do {
+            let expectedPhysical = everyday?.physicalGlyphs ?? structural?.physicalGlyphs ?? []
             guard Set(physicalGlyphs.keys) == Set(expectedPhysical+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? [])) else {
-                throw ContractError.invalid("W23 physical closure mismatch")
+                throw ContractError.invalid("Physical closure mismatch")
             }
             for (id, measurement) in physicalGlyphs {
                 guard measurement.glyph == id, measurement.advance == (try data.advance(of:id)) else {
-                    throw ContractError.invalid("W23 physical measurement identity mismatch")
+                    throw ContractError.invalid("Physical measurement identity mismatch")
                 }
             }
             for measurement in glyphs.values {
@@ -80,20 +70,19 @@ package struct PreparedOpenTypeMetrics: Sendable {
                       physical.advance == measurement.advance, physical.inkX == measurement.inkX,
                       physical.inkY == measurement.inkY, physical.inkWidth == measurement.inkWidth,
                       physical.inkHeight == measurement.inkHeight else {
-                    throw ContractError.invalid("W23 semantic/physical observation mismatch")
+                    throw ContractError.invalid("Semantic/physical observation mismatch")
                 }
             }
-        } else if !physicalGlyphs.isEmpty { throw ContractError.invalid("Physical construction payload in old profile") }
+        }
         scriptPercentage = try data.percentage(.script)
         scriptScriptPercentage = try data.percentage(.scriptScript)
         self.identity = identity; self.closure = closure; self.data = data; self.glyphs = glyphs; self.ownerIdentity = ownerIdentity
-        constructionInventory = inventory; self.physicalGlyphs = physicalGlyphs
+        self.physicalGlyphs = physicalGlyphs
         physicalAccentRoles = accentRoles
         self.decorationRoles = decorationRoles
-        commonInventory = common
         everydayInventory = everyday
         structuralInventory = structural
-        commonConstructions = Dictionary(uniqueKeysWithValues:(common?.verticalConstructions ?? everyday?.verticalConstructions ?? structural?.verticalConstructions ?? []).map { ($0.key.baseGlyph,$0) })
+        commonConstructions = Dictionary(uniqueKeysWithValues:(everyday?.verticalConstructions ?? structural?.verticalConstructions ?? []).map { ($0.key.baseGlyph,$0) })
         var horizontal = Dictionary(uniqueKeysWithValues:(structural?.horizontalConstructions ?? []).map { ($0.key.baseGlyph,$0) })
         if let decorationRoles {
             for construction in decorationRoles.constructions.values { horizontal[construction.key.baseGlyph] = construction }
@@ -102,74 +91,34 @@ package struct PreparedOpenTypeMetrics: Sendable {
     }
 
     package func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
-        if profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
-            let selected = (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) ? OpenTypeW26DotlessContract.logicalScalars
-                : profile == .openTypeW25V4 ? OpenTypeW26DecorationContract.logicalScalars
-                : profile == .openTypeW25V3 ? OpenTypeW26AccentContract.logicalScalars
-                : profile == .openTypeW25V2 ? OpenTypeW26Contract.logicalScalars : OpenTypeW25Contract.logicalScalars
-            guard selected.contains(scalar) else {
-                throw OpenTypeDecodeFailure.unsupported("Scalar outside exact W25 logical source envelope")
-            }
-            guard let glyph = glyphs[scalar] else {
-                throw OpenTypeDecodeFailure.missing("Selected W25 logical scalar absent from the pinned font")
-            }
-            return glyph
+        let selected = profile == .openTypeW24 ? OpenTypeW24Contract.logicalScalars : OpenTypeW26DotlessContract.logicalScalars
+        guard selected.contains(scalar) else {
+            throw OpenTypeDecodeFailure.unsupported("Scalar outside the exact logical source envelope")
         }
-        if (profile == .openTypeW24) {
-            guard OpenTypeW24Contract.logicalScalars.contains(scalar) else {
-                throw OpenTypeDecodeFailure.unsupported("Scalar outside exact W24 logical source envelope")
-            }
-            guard let glyph = glyphs[scalar] else {
-                throw OpenTypeDecodeFailure.missing("Selected W24 logical scalar absent from the pinned font")
-            }
-            return glyph
+        guard let glyph = glyphs[scalar] else {
+            throw OpenTypeDecodeFailure.missing("Selected logical scalar absent from the pinned font")
         }
-        if profile == .openTypeW23 {
-            guard OpenTypeW23Contract.logicalScalars.contains(scalar) else {
-                throw OpenTypeDecodeFailure.unsupported("Scalar outside exact W23 logical source envelope")
-            }
-            guard let glyph = glyphs[scalar] else {
-                throw OpenTypeDecodeFailure.missing("Selected W23 logical scalar absent from the pinned font")
-            }
-            return glyph
-        }
-        guard let glyph = glyphs[scalar] else { throw OpenTypeDecodeFailure.unsupported("Scalar outside prepared O1 semantic set") }
         return glyph
     }
 
     package var preparedPhysicalGlyphs: [GlyphID] {
-        (constructionInventory == nil && commonInventory == nil && everydayInventory == nil && structuralInventory == nil ? Set(glyphs.values.map(\.glyph)) : Set(physicalGlyphs.keys))
-            .sorted { $0.rawValue < $1.rawValue }
+        Set(physicalGlyphs.keys).sorted { $0.rawValue < $1.rawValue }
     }
 
     package func construction(for logicalScalar: UInt32) throws -> OpenTypeGlyphConstruction {
-        if profile == .openTypeW23 || (profile == .openTypeW24) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
-            // Automatic fence routing is separate from ordinary cmap meaning.
-            if let c = commonInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
-            if let c = everydayInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
-            if let c = structuralInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
-            return try verticalConstruction(for:logicalScalar)
-        }
-        guard profile == .openTypeO3, let c = constructionInventory?.constructions[logicalScalar] else {
-            throw OpenTypeDecodeFailure.unsupported("Delimiter outside exact prepared O3 semantic closure")
-        }
-        return c
+        // Automatic fence routing is separate from ordinary cmap meaning.
+        if let c = everydayInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
+        if let c = structuralInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
+        return try verticalConstruction(for:logicalScalar)
     }
 
     package func glyph(_ glyph: GlyphID, in construction: OpenTypeConstructionKey) throws -> OpenTypeGlyphMeasurement {
-        if profile == .openTypeW23 || (profile == .openTypeW24) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
-            let candidates = construction.direction == .horizontal ? horizontalConstructions : commonConstructions
-            guard let c = candidates[construction.baseGlyph], c.key == construction,
-                  glyph == c.key.baseGlyph || c.variants.contains(where:{ $0.glyph == glyph })
-                    || c.assembly?.parts.contains(where:{ $0.glyph == glyph }) == true,
-                  let value = physicalGlyphs[glyph] else {
-                throw OpenTypeDecodeFailure.unsupported("Glyph outside exact prepared W23 construction")
-            }
-            return value
-        }
-        guard profile == .openTypeO3, constructionInventory?.contains(glyph, in: construction) == true,
+        let candidates = construction.direction == .horizontal ? horizontalConstructions : commonConstructions
+        guard let c = candidates[construction.baseGlyph], c.key == construction,
+              glyph == c.key.baseGlyph || c.variants.contains(where:{ $0.glyph == glyph })
+                || c.assembly?.parts.contains(where:{ $0.glyph == glyph }) == true,
               let value = physicalGlyphs[glyph] else {
-            throw OpenTypeDecodeFailure.unsupported("Glyph outside exact prepared O3 construction")
+            throw OpenTypeDecodeFailure.unsupported("Glyph outside the exact prepared construction")
         }
         return value
     }
@@ -177,19 +126,16 @@ package struct PreparedOpenTypeMetrics: Sendable {
     /// Direct logical cmap construction for radicals/operators. This deliberately
     /// does not apply the inherited automatic-bar delimiter routing.
     package func verticalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
-        guard profile == .openTypeW23 || (profile == .openTypeW24) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) else {
-            throw OpenTypeDecodeFailure.unsupported("Direct vertical construction requires W23")
-        }
         let glyph = try glyph(for:scalar).glyph
         guard let construction = commonConstructions[glyph] else {
-            throw OpenTypeDecodeFailure.missing("No selected W23 vertical MATH construction")
+            throw OpenTypeDecodeFailure.missing("No selected vertical MATH construction")
         }
         return construction
     }
 
     /// Only the actual E-selected accent meanings may use horizontal closure.
     package func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
-        guard profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))), OpenTypeW25Contract.accentScalars.contains(scalar) else {
+        guard profile != .openTypeW24, OpenTypeW25Contract.accentScalars.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside exact W25 accent selection")
         }
         let glyph = try glyph(for:scalar).glyph
@@ -202,7 +148,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
     /// Typed role lookup only within the exact prepared v3 physical closure.
     /// Nil is the selected uncovered-glyph policy, not an inherited metric.
     package func physicalSubstitution(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) throws -> OpenTypeGlyphMeasurement? {
-        guard profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))), let roles = physicalAccentRoles else {
+        guard let roles = physicalAccentRoles else {
             throw ContractError.invalid("Physical accent substitution requires exact v3 preparation")
         }
         guard let substitute = roles.substitute(for:glyph,role:role) else { return nil }
@@ -214,7 +160,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     /// Finite physical role authority, independent of atom logical-scalar lookup.
     package func decorationConstruction(for kind: DecorationKind) throws -> OpenTypeGlyphConstruction {
-        guard profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))), let construction = decorationRoles?.constructions[kind] else {
+        guard let construction = decorationRoles?.constructions[kind] else {
             throw OpenTypeDecodeFailure.unsupported("Decoration outside exact prepared v4 physical roles")
         }
         return construction

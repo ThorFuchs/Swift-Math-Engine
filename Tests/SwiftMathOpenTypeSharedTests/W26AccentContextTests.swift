@@ -17,7 +17,6 @@ import SwiftMathOpenTypeResources
             mathSHA256: new.mathSHA256, manifestSHA256: new.manifestSHA256,
             decoderRevision: new.decoderRevision, devicePolicy: new.devicePolicy, semanticMap: new.semanticMap)
     }
-    #expect(try OpenTypeMathContract.projectionProducer(for: .openTypeW25V3) != OpenTypeMathContract.projectionProducer(for: .openTypeW25V2))
 }
 
 @Test func w26AccentRoleBytesPreserveActualAbsenceAndOriginalConstruction() throws {

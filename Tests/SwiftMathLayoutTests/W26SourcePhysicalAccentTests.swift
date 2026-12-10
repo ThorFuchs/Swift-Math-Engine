@@ -16,11 +16,11 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
     private func run(_ source: String, key: String, mode: MathMode, owner: OpenTypeFontProvider,
                      registry: RegistrySnapshot) throws -> (ValidatedNotationDocument, OpenTypeLayoutEvaluation) {
         let profile = owner.profile
-        guard profile == .openTypeW25V3 || profile == .openTypeW25V5 else {
-            throw ContractError.invalid("Accent test requires its exact v3 or explicit dotless successor owner")
+        guard profile == .openTypeW25V5 else {
+            throw ContractError.invalid("Accent test requires the structural dotless owner")
         }
-        let providerProducer = profile == .openTypeW25V5 ? OpenTypeW26DotlessContract.providerProducer:OpenTypeW26AccentContract.providerProducer
-        let layoutProducer = profile == .openTypeW25V5 ? OpenTypeW26DotlessContract.layoutProducer:OpenTypeW26AccentContract.layoutProducer
+        let providerProducer = OpenTypeW26DotlessContract.providerProducer
+        let layoutProducer = OpenTypeW26DotlessContract.layoutProducer
         let input = try CompileRequest(sources:.init(primary:.init(key:.init(documentID:key,revision:1),
             text:source,profile:W24Contract.sourceProfile)),registry:registry.identity,mode:mode)
         guard case .compiled(let document) = try TeXCompiler(registry:registry).compile(input) else {
@@ -50,19 +50,18 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
         XCTAssertEqual(layout.displayList.producer,.layoutEngine(revision:layoutProducer))
         let nodes = Dictionary(uniqueKeysWithValues:document.draft.nodes.map { ($0.id,$0) })
         XCTAssertEqual(Set(layout.displayList.knownNodes),Set(nodes.keys))
-        if profile == .openTypeW25V5 {
-            for atom in projection.atoms {
-                for scalar in atom.scalars where [UInt32(0x1D6A4),UInt32(0x1D6A5)].contains(scalar) {
-                    let direct = try owner.metrics.glyph(for:scalar)
-                    XCTAssertTrue(layout.displayList.operations.contains {
-                        if case .glyphs(let run) = $0, run.node == atom.nodeID {
-                            return run.glyphs.contains { $0.glyph == direct.glyph }
-                        }
-                        return false
-                    })
-                }
+        for atom in projection.atoms {
+            for scalar in atom.scalars where [UInt32(0x1D6A4),UInt32(0x1D6A5)].contains(scalar) {
+                let direct = try owner.metrics.glyph(for:scalar)
+                XCTAssertTrue(layout.displayList.operations.contains {
+                    if case .glyphs(let run) = $0, run.node == atom.nodeID {
+                        return run.glyphs.contains { $0.glyph == direct.glyph }
+                    }
+                    return false
+                })
             }
         }
+    
         for record in evaluation.physicalAccentSelections {
             let node = try XCTUnwrap(nodes[record.nodeID]), accent = try XCTUnwrap(nodes[record.accentOwner])
             let intent = try XCTUnwrap(accent.decorationIntent)
@@ -97,7 +96,7 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
             let directory = URL(fileURLWithPath:path,isDirectory:true)
             try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
             let file = directory.appendingPathComponent(key+".json")
-            guard !FileManager.default.fileExists(atPath:file.path) else { throw ContractError.invalid("Preserve original v3 evidence") }
+            guard !FileManager.default.fileExists(atPath:file.path) else { throw ContractError.invalid("Preserve original accent evidence") }
             try encoder.encode(Record(input:input,projection:projection,request:request,evaluation:evaluation,
                 owner:owner.metrics.ownerIdentity,physicalThread:physical)).write(to:file,options:.atomic)
         }
@@ -139,46 +138,15 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
         }
     }
 
-    func testFrozenV3StillRefusesDotlessMathScalarsAndRecoversWithOriginalControl() throws {
-        let registry = try RegistrySnapshot.w24EverydaySource()
-        let compiler = TeXCompiler(registry:registry)
-        var ordinal = 0
-        for mode in [MathMode.inline,.display] {
-            for prefix in ["",#"\scriptstyle "#] {
-                for source in [#"\hat{\imath}"#,#"\hat{\jmath}"#] {
-                    let key = SourceKey(documentID:"C26.v3.frozen-dotless-refusal.\(ordinal)",revision:1)
-                    ordinal += 1
-                    let input = try CompileRequest(sources:.init(primary:.init(key:key,text:"{"+prefix+source+"}",
-                        profile:W24Contract.sourceProfile)),registry:registry.identity,mode:mode)
-                    guard case .compiled(let document) = try compiler.compile(input) else { return XCTFail("Original source must still compile") }
-                    let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-                    let before = try encoder.encode(document)
-                    XCTAssertThrowsError(try OpenTypeSemanticProjector().project(document,profile:.openTypeW25V3)) { error in
-                        guard let failure = error as? OpenTypeProjectionFailure else { return XCTFail("Expected the original typed projection refusal") }
-                        XCTAssertEqual(failure.code,.unsupportedFeature)
-                        if let id = failure.nodeID { XCTAssertTrue(document.draft.nodes.contains { $0.id == id }) }
-                        else { XCTFail("Original rejected node identity must remain available") }
-                    }
-                    XCTAssertEqual(try encoder.encode(document),before)
-                }
-            }
-        }
-        let control = try CompileRequest(sources:.init(primary:.init(key:.init(documentID:"C26.v3.frozen-dotless-recovery",revision:1),
-            text:"x_i^2",profile:W24Contract.sourceProfile)),registry:registry.identity,mode:.inline)
-        guard case .compiled(let document) = try compiler.compile(control) else { return XCTFail("Original compiler recovery failed") }
-        let projected = try OpenTypeSemanticProjector().project(document,profile:.openTypeW25V3)
-        XCTAssertEqual(projected.document,document)
-        XCTAssertEqual(projected.producer,OpenTypeW26AccentContract.projectionProducer)
-    }
-
     func testFlatteningPreservesOriginalWidthPlanAndLeavesLargeUncoveredVariantAndEmptyInkControl() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let sources = [#"\widehat{\hat{i}}"#,#"\widehat{\hat{AB}}"#,#"\widehat{\frac{}{}}"#,#"\widehat{}"#]
-        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26AccentsData(),identity:.stixW26Accents(),
-            profile:.openTypeW25V3,maximumRequests:8,physicalRoleData:OpenTypeMathResources.w26AccentRolesData()) { owner in
+        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26DotlessData(),identity:OpenTypeW26DotlessContract.resources,
+            profile:.openTypeW25V5,maximumRequests:8,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
+            decorationRoleData:OpenTypeMathResources.w26DecorationRolesData()) { owner in
             for mode in [MathMode.inline,.display] {
                 for (ordinal,source) in sources.enumerated() {
-                    let (document,result) = try run(source,key:"C26.v3.flatten.\(mode.rawValue).\(ordinal)",mode:mode,owner:owner,registry:registry)
+                    let (document,result) = try run(source,key:"C26.v5.flatten.\(mode.rawValue).\(ordinal)",mode:mode,owner:owner,registry:registry)
                     let outer = try XCTUnwrap(document.draft.nodes.first { $0.decorationIntent?.kind == .widehat })
                     let changes = result.physicalAccentSelections.filter { $0.accentOwner == outer.id && $0.role == .flattenedAboveAccentChosenMark }
                     if ordinal == 0 {

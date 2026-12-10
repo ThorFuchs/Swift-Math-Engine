@@ -5,21 +5,16 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 final class OpenTypeW26DotlessFontInventoryTests: XCTestCase {
-    func testSuccessorAddsExactlyTwoCmapMeaningsWithoutChangingHistoricalSelections() throws {
+    func testDotlessEnvelopeAddsExactlyTwoCmapMeaningsToTheStructuralScalars() throws {
         let resource = try OpenTypeW26DotlessContract.resources
         let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW26DotlessData()),
             resource:resource.font,mathSHA256:resource.mathSHA256)
-        let old = try OpenTypeW25FontInventory(data:data)
         let successor = try OpenTypeW25FontInventory(data:data,profile:.openTypeW25V5)
         let added: Set<UInt32> = [0x1D6A4,0x1D6A5]
-        XCTAssertEqual(Set(successor.scalars.map(\.logicalScalar)).subtracting(old.scalars.map(\.logicalScalar)),added)
-        XCTAssertEqual(successor.scalars.count,old.scalars.count+2)
-        XCTAssertEqual(old.logicalMap,try OpenTypeW25Contract.logicalMapIdentity)
+        XCTAssertEqual(Set(successor.scalars.map(\.logicalScalar)).subtracting(OpenTypeW25Contract.logicalScalars),added)
+        XCTAssertEqual(successor.scalars.count,OpenTypeW25Contract.logicalScalars.count+2)
         XCTAssertEqual(successor.logicalMap,try OpenTypeW26DotlessContract.logicalMapIdentity)
-        for selection in [OpenTypeW25Contract.logicalScalars,OpenTypeW26Contract.logicalScalars,
-                          OpenTypeW26AccentContract.logicalScalars,OpenTypeW26DecorationContract.logicalScalars] {
-            XCTAssertTrue(selection.isDisjoint(with:added))
-        }
+        XCTAssertTrue(OpenTypeW25Contract.logicalScalars.isDisjoint(with:added))
         for (scalar,expected,bmp) in [(UInt32(0x1D6A4),UInt16(3929),UInt32(0x131)),
                                       (UInt32(0x1D6A5),UInt16(3930),UInt32(0x237))] {
             let glyph = try data.glyph(for:scalar)

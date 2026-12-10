@@ -17,7 +17,7 @@ package final class OpenTypeRequestGate {
     private var closed = false
 
     package init(closure: FontClosure, ownerIdentity: UUID, maximumRequests: Int,
-                 profile: LayoutProfile = .openTypeO1, assertContext: @escaping () throws -> Void) throws {
+                 profile: LayoutProfile, assertContext: @escaping () throws -> Void) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         guard case .openTypeMath(let closureIdentity) = closure.resolution else {
             throw ContractError.invalid("Invalid bounded OpenType owner/resource gate")
@@ -44,24 +44,13 @@ package final class OpenTypeRequestGate {
                 && request.notation.draft.registry == registry
                 && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
                 && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
-        } else if profile == .openTypeW24 || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || profile == .openTypeW25V5 || profile == .openTypeRC1BraceLabelsV1 {
+        } else {
             let registry = try W24Contract.sourceRegistry
             validSource = request.notation.schemaVersion == W24Contract.notationSchemaVersion
                 && request.notation.draft.atomContractRevision == FeatureContract.revision
                 && request.notation.draft.registry == registry
                 && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
                 && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
-        } else if profile == .openTypeW23 {
-            let registry = try W23Contract.sourceRegistry
-            validSource = request.notation.schemaVersion == FeatureContract.schemaVersion
-                && request.notation.draft.registry == registry
-                && request.notation.draft.sources.primary.profile == W23Contract.sourceProfile
-                && request.notation.draft.producer == .compatibilityCompiler(revision:W23Contract.compilerProducer)
-        } else {
-            let registry = try OpenTypeMathContract.sourceRegistry
-            validSource = request.notation.schemaVersion == 8
-                && request.notation.draft.registry == registry
-                && request.notation.draft.producer == .compatibilityCompiler(revision:"W16.B.TeX.features-dotless.v1")
         }
         guard !token.id.isEmpty, token.id.utf8.count <= 1024, !tokens.contains(token), tokens.count < maximumRequests,
               latestGeneration[token.id].map({ token.generation > $0 }) ?? true,

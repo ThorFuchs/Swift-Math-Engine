@@ -64,17 +64,15 @@ package struct W23ReferenceRequestIdentity: Codable, Hashable, Sendable {
     package init(referenceContext: W23ReferenceContext, request: CompileRequest, token: RequestToken,
                 instanceID: String, fixtureID: String, sourceEpoch: UInt64, nativeProfile: LayoutProfile,
                 fontSizeCSSPixels: Double, dark: Bool) throws {
-        let common = request.registry == (try W23Contract.sourceRegistry)
-            && [.rhoeTeXW23,.openTypeW23].contains(nativeProfile)
         let everyday = request.registry == (try W24Contract.sourceRegistry)
-            && [.rhoeTeXW24,.openTypeW24,.openTypeW25,.openTypeW25V5,.openTypeRC1BraceLabelsV1].contains(nativeProfile)
+            && [.rhoeTeXW24,.openTypeW24,.openTypeW25V5,.openTypeRC1BraceLabelsV1].contains(nativeProfile)
         // An explicit shared candidate has its own layout identity. It is not
         // an admitted W24 binding; the Lab must independently keep its live
         // shared job current before accepting any reference observation.
         let sharedV15 = request.registry == (try W24Contract.sourceRegistry)
             && [.rhoeTeXMacroSharedV15, .openTypeMacroSharedV15].contains(nativeProfile)
         guard referenceContext == (try W23ReferenceContext.current()),
-              common || everyday || sharedV15,
+              everyday || sharedV15,
               request.sources.primary.profile == W23Contract.sourceProfile, request.sources.definitions.isEmpty,
               request.sources.primary.text.utf8.count <= 65_536,
               !token.id.isEmpty, !instanceID.isEmpty, !fixtureID.isEmpty,

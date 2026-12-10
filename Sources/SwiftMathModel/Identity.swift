@@ -43,12 +43,6 @@ package enum SourceProfile: String, Codable, Hashable, Sendable {
 }
 
 package enum LayoutProfile: String, Codable, Hashable, Sendable {
-    /// Additive structural selection; backend implementation/admission is separate.
-    case openTypeW25 = "OpenTypeMath.W25.v1"
-    /// Additive signed-table/rule context; implementation and native admission are separate.
-    case openTypeW25V2 = "OpenTypeMath.W25.v2"
-    case openTypeW25V3 = "OpenTypeMath.W25.v3"
-    case openTypeW25V4 = "OpenTypeMath.W25.v4"
     /// Explicit two-scalar additive context; old profiles and defaults stay frozen.
     case openTypeW25V5 = "OpenTypeMath.W25.v5"
     /// Explicit experimental layout; historical W25 profiles remain frozen.
@@ -62,18 +56,6 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
     case katex019 = "KaTeXGeometry.v0_19_0"
     /// Explicit W16 compatibility contexts; preparation alone is not native admission.
     case rhoeTeXFeaturesV1 = "RhoeTeXFeatures.v1"
-    case openTypeV1 = "OpenTypeMath.v1"
-    /// W17 finite raw-glyph atoms/scripts; requires its own actual O0/O1 admission.
-    case openTypeO1 = "OpenTypeMath.O1.v1"
-    /// Explicit corrected effective-root-axis policy; historical O1 stays addressable.
-    case openTypeO1V2 = "OpenTypeMath.O1.v2"
-    /// Finite ordinary-fraction extension; requires actual B/C provider/layout admission.
-    case openTypeO2 = "OpenTypeMath.O2.v1"
-    /// Explicit W19 delimiters; runtime admission requires its own checked card.
-    case openTypeO3 = "OpenTypeMath.O3.v1"
-    /// Candidate common-source contexts; require new checked resources/producers/cards.
-    case rhoeTeXW23 = "RhoeTeX.W23.v1"
-    case openTypeW23 = "OpenTypeMath.W23.v1"
 }
 
 public enum MathMode: String, Codable, Hashable, Sendable { case inline, display }

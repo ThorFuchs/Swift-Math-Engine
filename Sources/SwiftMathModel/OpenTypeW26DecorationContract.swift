@@ -1,6 +1,5 @@
 /// Separate finite decoration role declaration; no native admission or atom-map expansion.
 package enum OpenTypeW26DecorationContract {
-    package static let profile: LayoutProfile = .openTypeW25V4
     package static let projectionProducer = "W26.B.OpenType.decorations.v1"
     package static let providerProducer = "W26.C.opentype-provider.decorations.v1"
     package static let metricsRevision = "W26.C.opentype-metrics.decorations.v1"

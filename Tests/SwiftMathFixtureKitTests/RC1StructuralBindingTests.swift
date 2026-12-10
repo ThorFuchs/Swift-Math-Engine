@@ -57,7 +57,7 @@ final class RC1StructuralBindingTests: XCTestCase {
             fontSizeCSSPixels: 20, dark: false)
         XCTAssertEqual(key.nativeProfile, .openTypeW25V5)
         XCTAssertThrowsError(try W23ReferenceRequestIdentity(referenceContext: context, request: request, token: token,
-            instanceID: "page", fixtureID: "g05-f08", sourceEpoch: 1, nativeProfile: .openTypeW25V4,
+            instanceID: "page", fixtureID: "g05-f08", sourceEpoch: 1, nativeProfile: .katex019,
             fontSizeCSSPixels: 20, dark: false))
     }
 }

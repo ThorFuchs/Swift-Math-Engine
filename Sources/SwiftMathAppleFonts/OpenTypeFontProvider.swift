@@ -15,28 +15,21 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     package var profile: LayoutProfile { metrics.profile }
     package var providerRevision: String {
         switch profile {
-        case .openTypeO1: Self.revision
-        case .openTypeO3: "W19.C.opentype-provider.v3"
-        case .openTypeW23: "W23.C.opentype-provider.common.v1"
         case .openTypeW24: "W24.C.opentype-provider.everyday.v1"
-        case .openTypeW25: OpenTypeW25Contract.providerProducer
-        case .openTypeW25V2: OpenTypeW26Contract.providerProducer
-        case .openTypeW25V3: OpenTypeW26AccentContract.providerProducer
-        case .openTypeW25V4: OpenTypeW26DecorationContract.providerProducer
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeMacroSharedV15: OpenTypeW26DotlessContract.providerProducer
-        default: "W18.C.opentype-provider.v2"
+        default: OpenTypeW26DotlessContract.providerProducer
         }
     }
     private let face: OpenTypeNativeFace
     private var performing = false
 
-    package init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1,
+    package init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile, maximumRequests: Int = 1,
                 limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
+        // The structural W26 envelope (W25V5, brace labels, macros) carries physical roles; W24 does not.
+        let isStructural = profile != .openTypeW24
         guard identity == selected, (1...16_384).contains(maximumRequests),
-              (profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (physicalRoleData != nil),
-              (profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15)))) == (decorationRoleData != nil) else {
+              isStructural == (physicalRoleData != nil), isStructural == (decorationRoleData != nil) else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")
         }
         let native = try OpenTypeNativeFace(bytes:data,resource:identity.font,mathSHA256:identity.mathSHA256,limits:limits)
@@ -49,43 +42,24 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
             let decorationRoles = try decorationRoleData.map { try OpenTypeDecorationRoleInventory(data:native.data,rolesData:$0) }
             var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
             var physical: [GlyphID: OpenTypeGlyphMeasurement] = [:]
-            if profile == .openTypeW23 || (profile == .openTypeW24) || profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
-                let physicalGlyphs: [GlyphID]
-                let scalars: [OpenTypeW23FontInventory.Scalar]
-                if profile == .openTypeW25 || profile == .openTypeW25V2 || profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) {
-                    let inventory = try OpenTypeW25FontInventory(data:native.data,profile:(profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV15))) ? .openTypeW25V5:.openTypeW25)
-                    if let accentRoles {
-                        physicalGlyphs = Set(inventory.physicalGlyphs+accentRoles.physicalGlyphs+(decorationRoles?.physicalGlyphs ?? [])).sorted { $0.rawValue < $1.rawValue }
-                    } else { physicalGlyphs = inventory.physicalGlyphs }
-                    scalars = inventory.scalars
-                } else if (profile == .openTypeW24) {
-                    let inventory = try OpenTypeW24FontInventory(data:native.data)
-                    physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
-                } else {
-                    let inventory = try OpenTypeW23FontInventory(data:native.data)
-                    physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
-                }
-                let batch = try native.measureBatch(physicalGlyphs)
-                physical = Dictionary(uniqueKeysWithValues:batch.measurements.map { ($0.glyph,$0) })
-                for record in scalars {
-                    if let id = record.glyph {
-                        guard let measurement = physical[id] else { throw ContractError.invalid("Missing W23 batch observation") }
-                        glyphs[record.logicalScalar] = measurement
-                    }
-                }
+            let physicalGlyphs: [GlyphID]
+            let scalars: [OpenTypeW23FontInventory.Scalar]
+            if isStructural {
+                let inventory = try OpenTypeW25FontInventory(data:native.data,profile:.openTypeW25V5)
+                physicalGlyphs = Set(inventory.physicalGlyphs+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? []))
+                    .sorted { $0.rawValue < $1.rawValue }
+                scalars = inventory.scalars
             } else {
-            // Fixed admitted69 scalar set; no request-driven unbounded glyph prefetch.
-            guard OpenTypeMathContract.semanticScalars.count == 69 else { throw ContractError.invalid("Changed O1 semantic preparation scope") }
-            for scalar in OpenTypeMathContract.semanticScalars.sorted() {
-                glyphs[scalar] = try native.measure(native.data.glyph(for:scalar))
+                let inventory = try OpenTypeW24FontInventory(data:native.data)
+                physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
             }
-            if profile == .openTypeO3 {
-                for value in glyphs.values { physical[value.glyph] = value }
-                let inventory = try OpenTypeConstructionInventory(data: native.data)
-                for glyph in inventory.glyphs where physical[glyph] == nil {
-                    physical[glyph] = try native.measure(glyph)
+            let batch = try native.measureBatch(physicalGlyphs)
+            physical = Dictionary(uniqueKeysWithValues:batch.measurements.map { ($0.glyph,$0) })
+            for record in scalars {
+                if let id = record.glyph {
+                    guard let measurement = physical[id] else { throw ContractError.invalid("Missing batch observation") }
+                    glyphs[record.logicalScalar] = measurement
                 }
-            }
             }
             let resources = try FontClosure(resolution:.openTypeMath(identity),fonts:[identity.font],stage:.observed)
             metrics = try .init(identity:identity,closure:resources,data:native.data,ownerIdentity:native.ownerIdentity,
@@ -98,7 +72,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     }
 
     package static func withOwner<Value: Sendable>(data: Data, identity: OpenTypeMathResourceIdentity,
-        profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1, limits: OpenTypeDecodeLimits = .init(),
+        profile: LayoutProfile, maximumRequests: Int = 1, limits: OpenTypeDecodeLimits = .init(),
         physicalRoleData: Data? = nil, decorationRoleData: Data? = nil, body: (OpenTypeFontProvider) throws -> Value) throws -> Value {
         let owner = try Self(data:data,identity:identity,profile:profile,maximumRequests:maximumRequests,limits:limits,
             physicalRoleData:physicalRoleData,decorationRoleData:decorationRoleData)

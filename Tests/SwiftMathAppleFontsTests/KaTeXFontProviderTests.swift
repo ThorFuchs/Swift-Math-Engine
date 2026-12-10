@@ -47,7 +47,7 @@ final class KaTeXFontProviderTests: XCTestCase {
         let request = ResourcePreparationRequest(profile: provider.context.layoutProfile, resources: provider.closure)
         guard case .prepared(let receipt) = try provider.prepare(request) else { return XCTFail("Missing real preparation") }
         XCTAssertEqual(receipt.request, request)
-        guard case .unsupported = try provider.prepare(.init(profile: .openTypeV1, resources: provider.closure)) else { return XCTFail("OpenType must stay gated") }
+        guard case .unsupported = try provider.prepare(.init(profile: .openTypeW24, resources: provider.closure)) else { return XCTFail("OpenType must stay gated") }
         XCTAssertThrowsError(try PreparedKaTeXMetrics(closure: provider.closure, glyphs: [:], context: .w24EverydaySource))
     }
 

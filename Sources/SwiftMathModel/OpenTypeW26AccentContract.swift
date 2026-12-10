@@ -2,7 +2,6 @@
 /// Global FontResource.features stays empty; C performs explicit authenticated
 /// substitutions, retaining logical text and the original source/IR/Core.
 package enum OpenTypeW26AccentContract {
-    package static let profile: LayoutProfile = .openTypeW25V3
     package static let projectionProducer = "W26.B.OpenType.accents.v1"
     package static let providerProducer = "W26.C.opentype-provider.accents.v1"
     package static let metricsRevision = "W26.C.opentype-metrics.accents.v1"

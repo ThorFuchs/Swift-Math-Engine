@@ -30,7 +30,7 @@ final class E25CurrentNativeBindingTests: XCTestCase {
             let binding=try AdmittedNativeBinding(selection), data=try InspectionEncoding.encode(binding)
             XCTAssertEqual(try JSONDecoder().decode(AdmittedNativeBinding.self,from:data),binding)
             var object=try XCTUnwrap(JSONSerialization.jsonObject(with:data) as? [String:Any])
-            object["profile"]=LayoutProfile.openTypeW25.rawValue
+            object["profile"]=LayoutProfile.openTypeW25V5.rawValue
             XCTAssertThrowsError(try JSONDecoder().decode(AdmittedNativeBinding.self,
                 from:JSONSerialization.data(withJSONObject:object)))
             var card=try binding.admissionCardData();card.append(10)

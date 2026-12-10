@@ -120,10 +120,6 @@ extension OpenTypeSemanticProjector {
         switch profile {
         case .openTypeW24: W24Contract.openTypeProjectionProducer
         case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"
-        case .openTypeW25: OpenTypeW25Contract.projectionProducer
-        case .openTypeW25V2: OpenTypeW26Contract.projectionProducer
-        case .openTypeW25V3: OpenTypeW26AccentContract.projectionProducer
-        case .openTypeW25V4: OpenTypeW26DecorationContract.projectionProducer
         case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw OpenTypeProjectionFailure(code: .resourceMismatch,
             message: "Unadmitted everyday source projection profile")
@@ -141,6 +137,35 @@ extension OpenTypeSemanticProjector {
         }
     }
     private func everydayUnsupported(_ node: NotationNode, _ message: String) -> OpenTypeProjectionFailure {
+        .init(code: .unsupportedFeature, nodeID: node.id, message: message)
+    }
+
+    /// The logical scalar must carry resolved alphabet intent in the one STIX
+    /// face. Retaining a bold nonalphabetic recipe on the tree does not make a
+    /// plain '+' glyph bold. No synthetic weight/slant or font fallback exists.
+    /// Default/regular resolutions may deliberately ignore an alphabet request;
+    /// those stay governed by their exact selected recipe, not the wrapper name.
+    func requireCommonEncodedFontStyle(_ recipe: FontAtomRecipe, node: NotationNode) throws {
+        switch recipe.physicalFace {
+        case .mainRegular, .mathItalic, .amsRegular, .size1, .size2, .size3, .size4:
+            return
+        default: break
+        }
+        // Unicode mathematical alphanumerics and their finite BMP letter
+        // companions encode the resolved family/style. A selected styled face
+        // with any other logical scalar requires a separate reviewed STIX
+        // representation, e.g. boldsymbol{+}, mathit{0}, mathfrak{0}.
+        guard recipe.logicalText.unicodeScalars.allSatisfy({
+            (0x1D400...0x1D7FF).contains($0.value) || Self.commonBMPAlphabetLetters.contains($0.value)
+        }) else {
+            throw commonUnsupported(node, "Resolved font style has no selected single-STIX logical scalar representation: " + recipe.id)
+        }
+    }
+
+    private static let commonBMPAlphabetLetters: Set<UInt32> = [0x2102, 0x210A, 0x210B, 0x210C, 0x210D, 0x210E,
+        0x2110, 0x2111, 0x2112, 0x2113, 0x2115, 0x2119, 0x211A, 0x211B, 0x211C, 0x211D,
+        0x2124, 0x2128, 0x212C, 0x212D, 0x212F, 0x2130, 0x2131, 0x2133, 0x2134]
+    private func commonUnsupported(_ node: NotationNode, _ message: String) -> OpenTypeProjectionFailure {
         .init(code: .unsupportedFeature, nodeID: node.id, message: message)
     }
 }

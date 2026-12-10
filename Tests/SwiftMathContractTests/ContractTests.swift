@@ -216,7 +216,7 @@ private func changed(_ document: ValidatedNotationDocument, root: NodeID? = nil,
     let result = try LayoutResult(request: request, displayList: linked)
     let bytes = try InspectionEncoding.encode(result)
     #expect(try JSONDecoder().decode(LayoutResult.self, from: bytes) == result)
-    let differentProfile = try LayoutRequest(notation: notation, profile: .openTypeV1,
+    let differentProfile = try LayoutRequest(notation: notation, profile: .openTypeW24,
         nominalSize: DrawingPoints(20), resources: fixed.resources)
     #expect(throws: ContractError.self) { try LayoutResult(request: differentProfile, displayList: linked) }
     #expect(throws: ContractError.self) { try LayoutResult(request: request, displayList: fixed) }

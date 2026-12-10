@@ -3,10 +3,10 @@ import Testing
 import SwiftMathModel
 import SwiftMathFixtureKit
 
-private func referenceKey(epoch: UInt64 = 1, backend: LayoutProfile = .rhoeTeXW23,
+private func referenceKey(epoch: UInt64 = 1, backend: LayoutProfile = .openTypeW24,
                           sourceProfile: SourceProfile = .katex0191) throws -> W23ReferenceRequestIdentity {
     let source = SourceDocument(key: .init(documentID: "W23.reference.guard", revision: 1), text: "x+y", profile: sourceProfile)
-    let request = try CompileRequest(sources: .init(primary: source), registry: W23Contract.sourceRegistry, mode: .inline)
+    let request = try CompileRequest(sources: .init(primary: source), registry: W24Contract.sourceRegistry, mode: .inline)
     return try .init(referenceContext: W23ReferenceContext.current(), request: request,
         token: .init(id: "current-reference-request", generation: 1), instanceID: "new-window-instance", fixtureID: "current-fixture",
         sourceEpoch: epoch, nativeProfile: backend, fontSizeCSSPixels: 20, dark: false)

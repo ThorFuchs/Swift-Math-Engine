@@ -15,11 +15,7 @@ let nativeLayoutExcludes: [String] = [
     "TableGeometryTests.swift",
     "TableRuleExtentRegressionTests.swift",
     "W24SourceNativeLayoutTests.swift",
-    "W25SourceDelimiterLayoutTests.swift",
-    "W26SourceDecorationLayoutTests.swift",
     "W26SourcePhysicalAccentTests.swift",
-    "W26SourceResourceAccountingTests.swift",
-    "W26SourceTableLayoutTests.swift",
 ]
 #endif
 

@@ -26,10 +26,6 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
     package let physicalGlyphs: [GlyphID]
     package let workEntries: Int
 
-    package init(data: OpenTypeFontData) throws {
-        try self.init(data:data,profile:.openTypeW23)
-    }
-
     /// Shared physical traversal; only package code chooses an exact E envelope.
     /// No caller-authored scalar set/map/coverage payload is accepted.
     package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
@@ -43,17 +39,9 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
         let selected: Set<UInt32>
         let selectedMap, selectedRegistry: RegistryIdentity
         switch profile {
-        case .openTypeW23:
-            selected = OpenTypeW23Contract.logicalScalars
-            selectedMap = try OpenTypeW23Contract.logicalMapIdentity
-            selectedRegistry = try W23Contract.sourceRegistry
         case .openTypeW24:
             selected = OpenTypeW24Contract.logicalScalars
             selectedMap = try OpenTypeW24Contract.logicalMapIdentity
-            selectedRegistry = try W24Contract.sourceRegistry
-        case .openTypeW25:
-            selected = OpenTypeW25Contract.logicalScalars
-            selectedMap = try OpenTypeW25Contract.logicalMapIdentity
             selectedRegistry = try W24Contract.sourceRegistry
         case .openTypeW25V5:
             selected = OpenTypeW26DotlessContract.logicalScalars
@@ -61,9 +49,9 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
             selectedRegistry = try W24Contract.sourceRegistry
         default: throw ContractError.invalid("Raw source inventory requires its exact selected profile")
         }
-        // W23 itself is STIX-only; the W24-W26 envelopes also admit IBM Plex Math.
-        guard let face = OpenTypeMathFace.of(data.resource), profile != .openTypeW23 || face == .stixTwo else {
-            throw ContractError.invalid("W23 raw inventory requires the exact pinned STIX font/MATH identity")
+        // The W24 and W26 envelopes admit STIX Two Math and IBM Plex Math.
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("Raw inventory requires an exact pinned math font/MATH identity")
         }
         let pinned = try face.font()
         guard data.resource == pinned, data.mathSHA256.hex == face.mathSHA256,
