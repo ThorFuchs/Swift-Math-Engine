@@ -76,14 +76,16 @@ These come first, because every work package depends on them.
 
 Today every extension is a new frozen selection (`sharedV1`–`V15`, text V1–V4) with its own digest-pinned registry. Adding the remaining 1,044 surfaces that way would produce dozens more versions, and `latest` would try them all in turn.
 
-Instead:
-- Keep **one** `latest` grammar and one registry that change from release to release. Each release pins its registry digest, so a release stays reproducible.
-- The existing versions stay frozen and package-internal, as regression oracles for their tests.
-- Over time, fold the standard, shared and text routes into the one grammar. When one route covers everything, `latest` stops trying routes in turn, and a rejection costs one compile instead of up to 27.
+Decision: [ADR 0001](ADR-0001-ONE-GRAMMAR.md). There is one grammar, `latest`, and one registry. Both change with the package version (SemVer), not as named selections. Profiles exist only for output and backend: MathML, and native with the KaTeX fonts, OpenType or IBM Plex. A golden corpus of MathML and native hashes replaces the frozen selections as the regression oracle. Once it guards every change, the frozen selections are folded into `latest` and deleted:
+
+1. Golden corpus, gated in CI.
+2. Remove the `latest` routes that win no input.
+3. Fold the text routes, the structural and brace-label OpenType layouts, and the KaTeX-font sharedV14 gap into `latest`.
+4. Delete the frozen selections and the tests that pin them.
 
 This is the main architectural decision in this plan. Without it, every work package below costs more.
 
-Status (2026-12-10): step 1 is done. `MacroSelection.latest` (producer `SM.TeX.macro.latest`, notation schema 36) is the evolving grammar. It accepts what sharedV15 accepts and replaces sharedV15 at the head of the `latest` routes in both engines; sharedV15 stays as a frozen oracle. Every check that admitted sharedV15 admits `latest` through `isSharedV15`, and checks that pin a schema or producer per profile read a `latest` value as sharedV15's (`v15Normalized`), so frozen selections are untouched. On the corpus, `latest` and sharedV15 accept and export the same inputs, and the MathML and native ledgers did not change. Next: a `latest` registry (W24 plus appended rows, its own pinned digest), then the first WP2 symbols and the WP3 library macros, each gated on `latest` alone.
+Status (2026-12-10): `MacroSelection.latest` (producer `SM.TeX.macro.latest`, notation schema 36) exists. It accepts what sharedV15 accepts and replaces sharedV15 at the head of the `latest` routes in both engines. On the corpus, `latest` and sharedV15 accept and export the same inputs, and the MathML and native ledgers did not change. The planned second registry next to W24 is dropped: the W24 registry becomes the one registry and grows.
 
 ### F3: render options
 
@@ -128,7 +130,7 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 
 | Release | Content | Expected surfaces |
 | --- | --- | ---: |
-| 0.2 | F0 (done), WP1 (done), WP4k (already covered), F1 (done), F2 decision and skeleton, WP2, WP4e, WP4i | about 1,935 (66 %) |
+| 0.2 | F0 (done), WP1 (done), WP4k (already covered), F1 (done), F2 (one grammar, golden corpus, consolidation), WP2, WP4e, WP4i | about 1,935 (66 %) |
 | 0.3 | WP3, WP4a, WP4g | about 2,140 (73 %) |
 | 0.4 | WP5, WP4b | about 2,840 (97 %) |
 | 0.5 | WP4c, WP4d, F3, WP4j | about 2,880 (99 %) |
@@ -140,6 +142,6 @@ The order puts the most-used commands early. The factorial `!`, the dots, `\iff`
 ## Risks
 
 - **Native fonts.** KaTeX's fonts do not contain every text character. KaTeX relies on the browser's fallback fonts there. A native renderer needs an explicit fallback rule; the current resource model pins every font, so this is a design question for WP5.
-- **Frozen evidence.** Many tests compare against digest-pinned outputs of the historical selections. F2 keeps those selections, so the tests keep their oracle. But new behaviour on `latest` needs its own tests, not edits to frozen evidence.
+- **Frozen evidence.** Many tests compare against digest-pinned outputs of the historical selections. F2 replaces that oracle with the golden corpus before it deletes the selections; tests that check behaviour rather than a version move to `latest`.
 - **Lossy fallbacks.** Before WP1, `latest` covered arrays with row distances by falling back to a shared macro grammar, and that grammar printed `[2pt]` as text in the next cell. The gate counts what exports, not what is right. Any surface that `latest` covers only through a fallback route deserves a check of its output; F2 removes this class of error.
 - **Measuring with probes.** A generated probe shows that one form of a command works, not every form. The documentation examples and hand-written probes in F0 reduce this risk. Visual quality is outside this plan.
