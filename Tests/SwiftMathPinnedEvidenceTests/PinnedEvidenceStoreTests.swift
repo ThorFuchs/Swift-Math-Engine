@@ -14,7 +14,7 @@ private enum EvidenceReaderControl {
 }
 
 @Test func pinnedEvidenceGitDataAndTwoPassStreamKeepExactOriginalBytes() throws {
-    let expected = try Data(contentsOf: EvidenceReaderControl.root.appendingPathComponent("Sources/SwiftMathCatalog/Resources/Admissions/E21_COMPATIBILITY_FRACTIONS_CARD.json"))
+    let expected = try Data(contentsOf: EvidenceReaderControl.root.appendingPathComponent("Tests/Fixtures/PinnedEvidence/E21_COMPATIBILITY_FRACTIONS_CARD.json"))
     let record = try EvidenceReaderControl.record()
     let actual = try PinnedEvidenceStore.read(record, root: EvidenceReaderControl.root)
     #expect(actual == expected)

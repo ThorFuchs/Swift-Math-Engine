@@ -58,79 +58,8 @@ private func machineParser(_ text: String, budgets: EngineBudgets = .init()) thr
     #expect(parser.tokens[0].spellingRange == 0..<4)
 }
 
-@Test func parseMachineCleansNestedScopesAndCellsBeforeRethrow() throws {
-    let registry = try RegistrySnapshot.featuresConvergenceDotless()
-    let texts = [
-        #"\left(\mathbf{\begin{matrix}\operatorname{\left[x\end{matrix}}\right)"#,
-        #"\left(\begin{matrix}\mathbf{\operatorname{\left[}}\end{matrix}\right)"#
-    ]
-    for text in texts {
-        let request = try machineRequest(text, registry: registry)
-        // Failure occurs before any atom recipe lookup: one control during
-        // planning, the other inside a real cell/name/font/fence chain.
-        let parser = try CompatibilityParser(request: request, registry: registry,
-            lexer: .init(bytes: Array(text.utf8), tokenBudget: request.budgets.tokens),
-            compilerRevision: TeXCompiler.featuresConvergenceRevision, fontRecipes: [:])
-        do { _ = try TeXParseMachine(parser).run(); Issue.record("Malformed nested fence control accepted") }
-        catch let failure as TeXFailure {
-            #expect(failure.code == .invalidSyntax)
-        }
-        #expect(parser.alphabet == nil)
-        #expect(parser.fences.isEmpty)
-        #expect(parser.environmentStack.isEmpty)
-        #expect(parser.ignoredDisplayBreakOwners.isEmpty)
-    }
-}
 
-@Test func parseMachinePreservesFullValidOutcomeAfterIndependentBudgetAndSyntaxFailures() throws {
-    let registry = try RegistrySnapshot.featuresConvergenceDotless(), compiler = TeXCompiler(registry: registry)
-    let valid = try machineRequest(#"\left(\genfrac{(}{)}{0pt}{0}{x}{y}\right)_1"#, registry: registry, id: "B21.recovery.valid")
-    let before = try InspectionEncoding.encode(compiler.compile(valid))
-    guard case .compiled = try compiler.compile(valid) else { Issue.record("Valid scoped recovery control rejected"); return }
-    let controls: [(String, EngineBudgets, Diagnostic.Code)] = [
-        (#"\frac{x}{y}"#, .init(tokens: 2), .resourceExhausted),
-        (#"\frac{x}{y}"#, .init(nodes: 2), .resourceExhausted),
-        (#"\hat{x}"#, .init(nodes: 1), .resourceExhausted),
-        (#"\hat{\hat{x}}"#, .init(expansionSteps: 1), .resourceExhausted),
-        (#"\begin{array}{|c|}x\end{array}"#, .init(drawOperations: 1), .resourceExhausted),
-        (#"\frac{\frac{x}{x}}{x}"#, .init(depth: 2), .resourceExhausted),
-        (#"\left(\mathbf{x}"#, .init(), .invalidSyntax),
-        (#"\operatorname{\left[x}"#, .init(), .invalidSyntax),
-        (#"\begin{matrix}\left(x\end{matrix}"#, .init(), .invalidSyntax),
-        (#"\genfrac{(}{)}{0pt}{0}{x}"#, .init(), .invalidSyntax),
-        (#"x^1^2"#, .init(), .invalidSyntax),
-        (#"\sqrt[x"#, .init(), .invalidSyntax)
-    ]
-    for (index, control) in controls.enumerated() {
-        let input = try machineRequest(control.0, registry: registry, id: "B21.recovery.\(index)", budgets: control.1)
-        guard case .rejected(let diagnostics) = try compiler.compile(input) else { Issue.record("Negative control accepted: \(index)"); continue }
-        #expect(diagnostics.first?.code == control.2)
-        for diagnostic in diagnostics { for span in diagnostic.spans { try input.sources.primary.validate(span) } }
-        #expect(try InspectionEncoding.encode(compiler.compile(valid)) == before)
-    }
-    // Source-byte rejection is performed by the existing request/archive seam.
-    #expect(throws: ContractError.limitExceeded("sourceBytes")) {
-        try machineRequest("xx", registry: registry, budgets: .init(sourceBytes: 1))
-    }
-}
 
-@Test func parseMachineIndependentImmutableCompilerValuesKeepInterleavedOutcomes() async throws {
-    let registry = try RegistrySnapshot.featuresConvergenceDotless(), compiler = TeXCompiler(registry: registry)
-    let requests = try [#"\mathbf{x}_1"#, #"\sqrt[3]{x}"#, #"\begin{matrix}x&y\\z&w\end{matrix}"#,
-                        #"\operatorname{lim}_1"#, #"\hat{x}^2"#, #"\left(x\right)"#, #"\frac{x}"#]
-        .enumerated().map { try machineRequest($0.element, registry: registry, id: "B21.independent.\($0.offset)") }
-    let baseline = try requests.map { try InspectionEncoding.encode(compiler.compile($0)) }
-    let first = requests[0], last = requests[requests.count - 1]
-    // Each child constructs its own non-Sendable compiler from Sendable inputs.
-    async let a = InspectionEncoding.encode(TeXCompiler(registry: registry).compile(first))
-    async let b = InspectionEncoding.encode(TeXCompiler(registry: registry).compile(last))
-    let (actualFirst, actualLast) = try await (a, b)
-    #expect(actualFirst == baseline[0])
-    #expect(actualLast == baseline[baseline.count - 1])
-    for index in requests.indices.reversed() {
-        #expect(try InspectionEncoding.encode(compiler.compile(requests[index])) == baseline[index])
-    }
-}
 
 @Test func parseMachinePendingStorageTracksNestingRatherThanFlatWidth() throws {
     var flatPeak: Int?

@@ -12,20 +12,6 @@ private func greekDraft(_ text: String = "Γ", face: KaTeXAtomFace = .mainRegula
                       origin: .init(spans: [try source.span(0..<text.utf8.count)]), compatibilityFace: face)])
 }
 
-@Test func greekFaceSchemaIsExplicitAndLegacyRegistryBytesStayFrozen() throws {
-    for registry in [try RegistrySnapshot.firstSlice(), try .selected(), try .ordinaryASCII()] {
-        #expect(registry.manifest.schemaVersion == 1 && registry.manifest.atomContractRevision == nil)
-        #expect(registry.manifest.symbols.allSatisfy { $0.compatibilityFace == nil && $0.builtinAlias == nil })
-        let encoded = try InspectionEncoding.encode(registry.manifest)
-        #expect(!String(decoding: encoded, as: UTF8.self).contains("compatibilityFace"))
-    }
-    let document = try ValidatedNotationDocument(greekDraft())
-    #expect(document.schemaVersion == 2)
-    #expect(try JSONDecoder().decode(ValidatedNotationDocument.self, from: InspectionEncoding.encode(document)) == document)
-    var json = try #require(JSONSerialization.jsonObject(with: InspectionEncoding.encode(document)) as? [String: Any])
-    json["schemaVersion"] = 1
-    #expect(throws: (any Error).self) { try JSONDecoder().decode(ValidatedNotationDocument.self, from: JSONSerialization.data(withJSONObject: json)) }
-}
 
 @Test func greekFaceAdmissionKeepsFiniteScalarsVariantsAndAtomRoles() throws {
     #expect(KaTeXAtomFace.mathItalic.admits(text: "ϵ", role: .identifier, atomClass: .ordinary, variant: .italic))
@@ -111,29 +97,3 @@ private func aliasDraft(_ count: Int) throws -> NotationDraft {
     #expect(try ValidatedNotationDocument(two).schemaVersion == 2)
 }
 
-@Test func extendedRegistryRequiresMatchingVersionFaceAliasAndTarget() throws {
-    var json = try #require(JSONSerialization.jsonObject(with: RegistrySnapshot.ordinaryASCIIManifestData()) as? [String: Any])
-    var symbols = try #require(json["symbols"] as? [[String: Any]])
-    var gamma = try #require(symbols.first { $0["input"] as? String == "A" })
-    gamma["id"] = "E07.manual.Gamma"; gamma["input"] = "\\Gamma"; gamma["text"] = "Γ"
-    gamma["variant"] = "normal"; gamma["compatibilityFace"] = "Main-Regular"
-    symbols.append(gamma)
-    var alias = gamma
-    let definition = try PinnedBuiltinDefinition(macroName: "\\varGamma")
-    alias["id"] = "E07.manual.varGamma"; alias["input"] = definition.macroName; alias["variant"] = "italic"
-    alias["compatibilityFace"] = "Main-Italic"; alias["evidencePath"] = definition.path; alias["evidenceBlobSHA"] = definition.blobSHA
-    alias["builtinAlias"] = try JSONSerialization.jsonObject(with: InspectionEncoding.encode(definition))
-    symbols.append(alias); json["symbols"] = symbols
-    json["schemaVersion"] = 2; json["atomContractRevision"] = GreekAtomContract.revision; json["revision"] = "E07.manual.registry-contract"
-    func snapshot(_ value: [String: Any]) throws -> RegistrySnapshot {
-        let manifest = try JSONDecoder().decode(RegistryManifest.self, from: JSONSerialization.data(withJSONObject: value))
-        return try .init(identity: .init(revision: manifest.revision, digest: RegistrySnapshot.ordinaryASCIIIdentity.digest), manifest: manifest)
-    }
-    #expect(try snapshot(json).symbol(for: "\\varGamma")?.builtinAlias == definition)
-    var oldVersion = json; oldVersion["schemaVersion"] = 1
-    #expect(throws: (any Error).self) { try snapshot(oldVersion) }
-    var missingTarget = json; missingTarget["symbols"] = symbols.filter { $0["input"] as? String != "\\Gamma" }
-    #expect(throws: (any Error).self) { try snapshot(missingTarget) }
-    var wrongFace = json; symbols[symbols.count - 1]["compatibilityFace"] = "Math-Italic"; wrongFace["symbols"] = symbols
-    #expect(throws: (any Error).self) { try snapshot(wrongFace) }
-}

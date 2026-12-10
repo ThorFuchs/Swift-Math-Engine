@@ -3,18 +3,6 @@ import Testing
 import SwiftMathModel
 import SwiftMathCatalog
 
-@Test func w19ConvergenceManifestPreservesAllOldDataAndMakesTargetExplicit() throws {
-    let old = try RegistrySnapshot.featuresDisplayDotlessV2ManifestData()
-    let new = try RegistrySnapshot.featuresConvergenceDotlessManifestData()
-    var a = try #require(JSONSerialization.jsonObject(with: old) as? [String: Any])
-    var b = try #require(JSONSerialization.jsonObject(with: new) as? [String: Any])
-    #expect(a.removeValue(forKey: "revision") as? String == "E18.features-display-dotless.v2")
-    #expect(b.removeValue(forKey: "revision") as? String == "E19.features-display-dotless.v1")
-    #expect(try JSONSerialization.data(withJSONObject: a, options: .sortedKeys) == JSONSerialization.data(withJSONObject: b, options: .sortedKeys))
-    #expect(try RegistrySnapshot.featuresConvergenceDotless().identity == FeatureContract.convergenceSourceRegistry)
-    #expect(try RegistrySnapshot.featuresDisplayDotlessV2().identity != FeatureContract.convergenceSourceRegistry)
-    #expect(CoreTarget.convergenceW19 != .candidate2025)
-}
 
 @Test func w19IgnoredBreakWireKeepsOriginalCommandAndOptionalSizeWithoutChangingOldTables() throws {
     let key = SourceKey(documentID: "E19.shared.ignored", revision: 1)

@@ -45,30 +45,3 @@ import SwiftMathOpenTypeResources
     #expect(throws: (any Error).self) { try OpenTypeMathContract.points(FontDesignUnits(Double.greatestFiniteMagnitude), pointSize: DrawingPoints(40), unitsPerEm: 1000) }
 }
 
-@Test func projectionRetainsRealCompiledDocumentAndRejectsIncompleteForeignOrPhysicalPayload() throws {
-    let registry = try RegistrySnapshot.featuresPrimaryDotless()
-    let req = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "shared-o1-real-source", revision: 1), text: "x^2", profile: .katex019)), registry: registry.identity, mode: .inline)
-    guard case .completed(.compiled(let doc)) = try MathEngine(compiler: TeXCompiler(registry: registry)).compile(req) else {
-        Issue.record("Real source compiler rejected x^2"); return
-    }
-    let atoms = try doc.draft.nodes.compactMap { n -> OpenTypeSemanticAtom? in
-        guard case .atom(let text, _, let cls, let variant) = n.kind else { return nil }
-        let scalar: UInt32 = text == "x" ? 0x1D465 : 0x32
-        return try OpenTypeSemanticAtom(nodeID: n.id, scalars: [scalar], atomClass: cls, variant: variant)
-    }
-    func projection(_ values: [OpenTypeSemanticAtom], map: RegistryIdentity? = nil) throws -> OpenTypeSemanticProjection {
-        try .init(document: doc, semanticMap: map ?? OpenTypeMathContract.semanticMapIdentity,
-                  producer: OpenTypeMathContract.projectionProducer, atoms: values)
-    }
-    let result = try projection(atoms)
-    #expect(result.document == doc)
-    #expect(try JSONDecoder().decode(OpenTypeSemanticProjection.self, from: JSONEncoder().encode(result)) == result)
-    #expect(throws: (any Error).self) { try projection(Array(atoms.dropLast())) }
-    #expect(throws: (any Error).self) { try projection(atoms + [atoms[0]]) }
-    #expect(throws: (any Error).self) { try projection(atoms, map: .init(revision: "foreign", digest: SHA256Digest(String(repeating: "4", count: 64)))) }
-    #expect(throws: (any Error).self) { try OpenTypeSemanticAtom(nodeID: atoms[0].nodeID, scalars: [0xE131], atomClass: .ordinary, variant: .italic) }
-    #expect(throws: (any Error).self) { try OpenTypeSemanticAtom(nodeID: atoms[0].nodeID, scalars: [], atomClass: .ordinary, variant: .italic) }
-    var excessive = atoms
-    excessive[0] = try .init(nodeID: atoms[0].nodeID, scalars: Array(repeating: 0x1D465, count: doc.budgets.tokens), atomClass: atoms[0].atomClass, variant: atoms[0].variant)
-    #expect(throws: (any Error).self) { try projection(excessive) }
-}

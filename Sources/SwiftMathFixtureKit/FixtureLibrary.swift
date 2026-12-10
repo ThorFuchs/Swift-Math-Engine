@@ -113,22 +113,6 @@ package struct FixtureLibrary: Sendable {
             admissionData:bytes("fixture-library-e18-profiles-admission"),preserving:loadFeatures())
     }
 
-    /// The same frozen 227 objects/outline with an explicit additional O3 card
-    /// association. This authorizes that profile's attempt, not row success.
-    /// The historical loader and descriptor keep their original card map.
-    package static func loadE19OpenTypeProfiles() throws -> Self {
-        func bytes(_ name: String) throws -> Data {
-            guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
-                throw CatalogError.missingResource
-            }
-            return try Data(contentsOf: url)
-        }
-        let library = try Self(snapshotData: bytes("fixtures-w19-e18-profiles"),
-            outlineData: bytes("fixture-outline-w19-e18-profiles"),
-            admissionData: bytes("fixture-library-e19-opentype-profiles-admission"), preserving: loadFeatures())
-        try library.validateNativeAssociation(AdmittedNativeBinding(.e19OpenTypeDelimiters))
-        return library
-    }
 
     /// Exact association only; source acceptance, native availability and
     /// comparison are still independent observations for each current request.
@@ -138,8 +122,10 @@ package struct FixtureLibrary: Sendable {
         }
     }
 
-    /// Same frozen objects/outline, with a separately versioned F association.
-    /// Loading it authorizes an explicit attempt, never an individual row pass.
+
+    /// The fixture data lineage of the W24 canonical library: the frozen
+    /// objects/outline with their E21 association. The E21 native admission
+    /// itself was retired (ADR 0001 step 4); this loads data only.
     package static func loadE21FractionProfiles() throws -> Self {
         func bytes(_ name: String) throws -> Data {
             guard let url = Bundle.module.url(forResource: name, withExtension: "json") else {
@@ -147,11 +133,9 @@ package struct FixtureLibrary: Sendable {
             }
             return try Data(contentsOf: url)
         }
-        let library = try Self(snapshotData: bytes("fixtures-w19-e18-profiles"),
+        return try Self(snapshotData: bytes("fixtures-w19-e18-profiles"),
             outlineData: bytes("fixture-outline-w19-e18-profiles"),
             admissionData: bytes("fixture-library-e21-fraction-profiles-admission"), preserving: loadFeatures())
-        try library.validateNativeAssociation(AdmittedNativeBinding(.e21CompatibilityFractions))
-        return library
     }
 
     /// A child release must explicitly provide its validated immutable parent.

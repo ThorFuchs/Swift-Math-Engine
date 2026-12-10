@@ -58,43 +58,4 @@ final class AuthoringDistanceUnderflowRegressionTests: XCTestCase {
         guard case .failed(let diagnostics) = result else { return XCTFail("Nonzero row distance silently converted to zero", file: file, line: line) }
         XCTAssertEqual(diagnostics.first?.code, .resourceExhausted, file: file, line: line)
     }
-    func testRealBPositiveNonzeroDistanceThatRoundsToZeroFailsResourceExhausted() throws {
-        let registry = try RegistrySnapshot.authoringStretch(), p = try owner(registry, stretch: true)
-        defer { try? p.close() }
-        XCTAssertGreaterThan(0.02 * tinyNominal, 0) // Existing physical-style guard admits the probe.
-        let doc = try compiled(#"\begin{matrix}\quad\\[.000001pt]\end{matrix}"#, registry: registry)
-        resourceExhausted(try outcome(doc, nominal: tinyNominal, owner: p))
-    }
-    func testRealBNegativeNonzeroDistanceThatRoundsToZeroFailsResourceExhausted() throws {
-        let registry = try RegistrySnapshot.authoringStretch(), p = try owner(registry, stretch: true)
-        defer { try? p.close() }
-        let doc = try compiled(#"\begin{matrix}\quad\\[-.000001pt]\end{matrix}"#, registry: registry)
-        resourceExhausted(try outcome(doc, nominal: tinyNominal, owner: p))
-    }
-    func testTypedPtAndExUnderflowFailsOnlyInStretchPreservingPrimaryAssociation() throws {
-        let registry = try RegistrySnapshot.authoringStretch(), primary = try RegistrySnapshot.authoringPrimary()
-        let p = try owner(registry, stretch: true), q = try owner(primary, stretch: false)
-        defer { try? p.close(); try? q.close() }
-        for unit in [TableLengthUnit.pt, .ex] {
-            resourceExhausted(try outcome(manual(Double.leastNonzeroMagnitude, unit: unit, registry: registry), nominal: 20, owner: p, manual: true))
-            guard case .laidOut(let old) = try outcome(manual(Double.leastNonzeroMagnitude, unit: unit, registry: primary),
-                nominal: 20, owner: q, manual: true) else { return XCTFail("Historical primary arithmetic changed") }
-            XCTAssertTrue(old.displayList.operations.isEmpty)
-        }
-    }
-    func testExplicitZeroAndRepresentableUnitControlsRemainAvailable() throws {
-        let registry = try RegistrySnapshot.authoringStretch(), p = try owner(registry, stretch: true)
-        defer { try? p.close() }
-        let sourceZero = try compiled(#"\begin{matrix}\quad\\[0pt]\end{matrix}"#, registry: registry)
-        guard case .laidOut(let zero) = try outcome(sourceZero, nominal: tinyNominal, owner: p) else { return XCTFail("Explicit zero was rejected") }
-        XCTAssertTrue(zero.displayList.operations.isEmpty)
-        for unit in [TableLengthUnit.pt, .em, .ex] {
-            for value in [0.0, 0.000001] {
-                guard case .laidOut(let result) = try outcome(manual(value, unit: unit, registry: registry), nominal: 20, owner: p, manual: true) else {
-                    return XCTFail("Zero or representable row distance rejected")
-                }
-                XCTAssertTrue(result.displayList.operations.isEmpty)
-            }
-        }
-    }
 }

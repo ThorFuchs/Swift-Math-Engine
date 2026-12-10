@@ -18,42 +18,6 @@ final class OperatorDelimiterLayoutTests: XCTestCase {
         XCTAssertEqual(digest, combined ? "9d74c0e0e05767e6898bee321ecf92a26a03d7db0c2ba91f7ae023c0efdc428d" : "6eaa739bee268170371bde3ff4ec23097828d44e9f51dcc8c8846488c35e6d42")
         return try .init(identity: .init(revision: manifest.revision, digest: SHA256Digest(digest)), manifest: manifest)
     }
-    func testSelectedOperatorPlanesAndExactNativeCmap() throws {
-        let registry = try Self.registry(), selection = try registry.operatorDelimiterSelection()
-        XCTAssertEqual(selection.glyphRecipeIDs.count, 331)
-        let provider = try KaTeXFontProvider(context: .operatorsAndDelimiters, operatorSelection: selection)
-        defer { try? provider.close() }
-        XCTAssertEqual(provider.producerRevision, KaTeXFontProvider.operatorDelimiterRevision)
-        XCTAssertEqual(provider.metrics.producerRevision, KaTeXMetrics.operatorDelimiterRevision)
-        var observed = Set<String>()
-        for recipe in selection.glyphRecipes {
-            let effective = try KaTeXMetrics.operatorCharacter(recipe)
-            let face = KaTeXFace(fontFace: recipe.physicalFace)
-            let prepared = try XCTUnwrap(provider.metrics.glyph(recipe.physicalScalar, face: face))
-            let expected = try XCTUnwrap(KaTeXMetrics.physicalAdvance(recipe.physicalScalar, face: face))
-            if recipe.metricPolicy == .multipleIntegralPhysicalAdvance { XCTAssertEqual(effective.advance, expected) }
-            if recipe.metricPolicy == .operatorNameSubstitution {
-                XCTAssertEqual(effective, KaTeXMetrics.character(recipe.physicalScalar, face: face))
-            }
-            let key = face.rawValue+"/"+String(recipe.physicalScalar)
-            if observed.insert(key).inserted {
-                _ = try provider.withVerifiedFont(face.fontID, pointSize: DrawingPoints(40)) { font in
-                    var character = UniChar(recipe.physicalScalar), glyph = CGGlyph(0), advance = CGSize.zero
-                    XCTAssertTrue(CTFontGetGlyphsForCharacters(font, &character, &glyph, 1))
-                    XCTAssertEqual(glyph, prepared.glyph.rawValue)
-                    CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
-                    XCTAssertEqual(advance.width / 40, expected, accuracy: 0.000001)
-                }
-            }
-        }
-        XCTAssertEqual(observed.count, 321)
-        XCTAssertThrowsError(try KaTeXFontProvider(context: .fontStyles, operatorSelection: selection))
-        XCTAssertThrowsError(try KaTeXFontProvider(context: .operatorsAndDelimiters, selection: registry.fontStyleSelection()))
-        XCTAssertThrowsError(try KaTeXFontProvider(context: .operatorsAndDelimiters, selection: RegistrySnapshot.fontsF2Dotless().fontStyleSelection(), operatorSelection: selection))
-        let oldProvider = try KaTeXFontProvider(context: .fontStyles, selection: RegistrySnapshot.fontsF2Dotless().fontStyleSelection())
-        defer { try? oldProvider.close() }
-        XCTAssertNil(oldProvider.metrics.glyph(0x222c, face: .size2))
-    }
 
     func testAll38RealSymbolSpellingsAndOrderedLimitsThroughActualBAndC() throws {
         let registry = try Self.registry(combined: false)

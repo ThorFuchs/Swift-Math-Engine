@@ -205,20 +205,3 @@ private func relationNode(_ document: ValidatedNotationDocument) throws -> Notat
     }
 }
 
-@Test func w24BindingDoesNotBroadenOldSelectorsOrAcceptForeignRequests() throws {
-    for old in [try RegistrySnapshot.w23CommonSource(), try .w23RawDataLiteral(), try .featuresConvergenceDotless()] {
-        let compiler = TeXCompiler(registry: old)
-        for text in [#"\neq"#, #"\notin"#, "𝛼"] {
-            guard case .rejected(let diagnostics) = try compiler.compile(everydayRequest(text, registry: old)) else {
-                Issue.record("Frozen selector gained W24 source"); continue
-            }
-            #expect(diagnostics.map(\.code) == [.unsupportedFeature])
-        }
-    }
-    let compiler = TeXCompiler(registry: try .w24EverydaySource())
-    let foreign = try everydayRequest("x", registry: .w23CommonSource())
-    guard case .rejected(let diagnostics) = try compiler.compile(foreign) else {
-        throw ContractError.invalid("Everyday compiler accepted a foreign source request")
-    }
-    #expect(diagnostics.map(\.code) == [.resourceMismatch])
-}

@@ -68,63 +68,6 @@ final class W23CompatibilityContextTests: XCTestCase {
         XCTAssertEqual(KaTeXPreparationContext.legacy.layoutProfile,.katex019)
     }
 
-    func testCurrentAndFrozenOwnersKeepIdenticalPhysicalInventoryWithDistinctProducers() throws {
-        let selected = try RegistrySnapshot.w23CommonSource(), frozen = try RegistrySnapshot.featuresConvergenceDotless()
-        let thread = pthread_self()
-        let current = try owner(selected,context:.w23CommonSource), old = try owner(frozen,context:.featuresEmptyFractions)
-        defer { try? current.close(); try? old.close() }
-        XCTAssertEqual(current.closure,old.closure)
-        guard case .katexCompatibility(let commit,let inventory) = current.closure.resolution else {
-            return XCTFail("Physical origin was relabelled")
-        }
-        XCTAssertEqual(commit,EngineContract.katexCommit)
-        XCTAssertEqual(inventory.hex,"58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc")
-        XCTAssertEqual(current.metrics.faces,old.metrics.faces)
-        for face in current.metrics.faces {
-            XCTAssertEqual(current.metrics.preparationScalars(face:face),old.metrics.preparationScalars(face:face))
-        }
-        XCTAssertEqual(current.metrics.producerRevision,KaTeXMetrics.w23Revision)
-        XCTAssertEqual(current.producerRevision,KaTeXFontProvider.w23Revision)
-        XCTAssertNotEqual(current.metrics.producerRevision,old.metrics.producerRevision)
-        XCTAssertNotEqual(pthread_equal(thread,pthread_self()),0)
-    }
 
-    func testActualCommonBSourceConservesF02GeometryAndItsOwnOriginalDocuments() throws {
-        let selected = try RegistrySnapshot.w23CommonSource(), frozen = try RegistrySnapshot.featuresConvergenceDotless()
-        let current = try owner(selected,context:.w23CommonSource), old = try owner(frozen,context:.featuresEmptyFractions)
-        defer { try? current.close(); try? old.close() }
-        let texts = [#"\frac{x}{y}"#,#"\frac{}{}"#,#"\left(\frac{x}{y}\right)"#,#"\textstyle x_i^2"#]
-        var sequence = 0
-        for mode in [MathMode.inline,.display] {
-            for text in texts {
-                sequence += 1
-                let doc = try compile(text,registry:selected,mode:mode,key:"C22.W23.current.\(sequence)")
-                let control = try compile(text,registry:frozen,mode:mode,key:"C22.W23.frozen.\(sequence)")
-                XCTAssertEqual(doc.draft.producer,.compatibilityCompiler(revision:W23Contract.compilerProducer))
-                XCTAssertEqual(doc.draft.sources.primary.profile,W23Contract.sourceProfile)
-                for size in [20.0,40] {
-                    let result = try layout(doc,owner:current,size:size), baseline = try layout(control,owner:old,size:size)
-                    XCTAssertEqual(try InspectionEncoding.encode(result.displayList.metrics),try InspectionEncoding.encode(baseline.displayList.metrics))
-                    XCTAssertEqual(geometry(result.displayList.operations),geometry(baseline.displayList.operations))
-                    XCTAssertEqual(result.displayList.profile,.rhoeTeXW23)
-                    XCTAssertEqual(result.displayList.producer,.layoutEngine(revision:KaTeXLayout.w23Revision))
-                    XCTAssertEqual(baseline.displayList.profile,.rhoeTeXFeaturesV7)
-                }
-            }
-        }
-    }
 
-    func testActualOldSourceCannotBeStampedAsTheCurrentLayoutAndKeepsDiagnosticSourceIdentity() throws {
-        let selected = try RegistrySnapshot.w23CommonSource(), old = try RegistrySnapshot.featuresConvergenceDotless()
-        let current = try owner(selected,context:.w23CommonSource); defer { try? current.close() }
-        let document = try compile("x",registry:old,mode:.inline,key:"C22.W23.foreign-original")
-        let request = try LayoutRequest(notation:document,profile:.rhoeTeXW23,nominalSize:DrawingPoints(20),resources:current.closure)
-        guard case .unsupported(let diagnostics) = try KaTeXLayout(metrics:current.metrics).layout(request) else {
-            return XCTFail("Old original source crossed the new exact source/profile/producer boundary")
-        }
-        XCTAssertEqual(diagnostics.count,1)
-        XCTAssertEqual(diagnostics.first?.code,.resourceMismatch)
-        XCTAssertEqual(diagnostics.first?.sourceProfile,.katex019)
-        XCTAssertEqual(diagnostics.first?.message,"W23 layout requires its exact common source/profile/producer")
-    }
 }

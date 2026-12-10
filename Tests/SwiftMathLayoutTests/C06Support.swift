@@ -46,16 +46,6 @@ enum C06Support {
         }
         return value
     }
-    static func registry(_ context: KaTeXPreparationContext) throws -> RegistrySnapshot {
-        switch context {
-        case .legacy: try .ordinaryASCII()
-        case .greek95: try .greek95()
-        case .greek98: try .greek98()
-        case .greek123: try .greek123()
-        case .symbolsMain, .symbolsAMS, .symbolsAll, .fontStyles, .operatorsAndDelimiters, .operatorsAndDelimitersV2, .operatorsAndDelimitersV3, .tablesPrimary, .tablesStretch, .authoringPrimary, .authoringStretch, .featuresPrimary, .featuresPrimaryDotless, .featuresStretchDotless, .featuresDisplayDotless, .featuresStretchDotlessV2, .featuresDisplayDotlessV2, .featuresConvergenceDotless, .featuresEmptyFractions, .w23CommonSource, .w23RawDataLiteral, .w24EverydaySource:
-            throw ContractError.invalid("C06 controls require their frozen Greek context")
-        }
-    }
     static func entries(_ reference: Reference, context: KaTeXPreparationContext) -> [Expected] {
         reference.records.filter { entry in
             switch context {

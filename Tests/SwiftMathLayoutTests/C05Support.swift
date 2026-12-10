@@ -49,9 +49,6 @@ enum C05Support {
         return try .init(identity: .init(revision: "A04.ordinary-ascii.candidate.v1", digest: SHA256Digest(hash)),
                          manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
     }
-    static func contexts() throws -> [(String, RegistrySnapshot)] {
-        [("candidate", try candidate()), ("E06-input", try RegistrySnapshot.ordinaryASCII())]
-    }
     static func write<T: Encodable>(_ value: T, named name: String) throws {
         guard let path = ProcessInfo.processInfo.environment["RHOE_C05_EVIDENCE_DIR"] else { return }
         let url = URL(fileURLWithPath: path)

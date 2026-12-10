@@ -73,15 +73,6 @@ final class SymbolLayoutTests: XCTestCase {
         let expected: C07Support.Expected
         let outcome: NativeOutcome
     }
-    func testAll202MainSpellingsAgainstIndependentRawCmapNativeAdvanceAndHeaderBounds() throws {
-        try audit(context: .symbolsMain, registry: RegistrySnapshot.symbolsMain(), reference: C07Support.reference(), count: 202, name: "main")
-    }
-    func testBulk540AMSSpellingsAgainstIndependentGlyphAndMetricData() throws {
-        try audit(context: .symbolsAMS, registry: RegistrySnapshot.symbolsAMS(), reference: C07Support.reference("symbols-ams"), count: 540, name: "ams")
-    }
-    func testBulk675FullSpellingsPreservePhysicalAndLogicalTextFaceIntent() throws {
-        try audit(context: .symbolsAll, registry: RegistrySnapshot.symbolsAll(), reference: C07Support.reference("symbols-all"), count: 675, name: "all")
-    }
     private func audit(context: KaTeXPreparationContext, registry: RegistrySnapshot, reference: C07Support.Reference, count: Int, name: String) throws {
         XCTAssertEqual(registry.identity.digest.hex, reference.manifestSHA256)
         XCTAssertEqual(reference.records.count, count)
@@ -159,70 +150,7 @@ final class SymbolLayoutTests: XCTestCase {
         try C07Support.write(gaps,"fixed-"+name+"-unprepared.json")
     }
 
-    func testSpacingCancellationRelationsPunctuationOperatorsGroupingAndTightStyles() throws {
-        let owner = try KaTeXFontProvider(context: .symbolsMain); defer { try? owner.close() }
-        // Explicit expected mu from TeX noad cancellation and pinned spacingData.ts;
-        // these cases are independent of the production spacing/cancellation code.
-        let controls: [([AtomClass], [Double], [Double])] = [
-            ([.ordinary,.ordinary], [0], [0]),
-            ([.ordinary,.binary,.ordinary], [4,4], [0,0]),
-            ([.binary,.ordinary], [0], [0]),
-            ([.ordinary,.binary], [0], [0]),
-            ([.open,.binary,.ordinary,.close], [0,0,0], [0,0,0]),
-            ([.ordinary,.binary,.relation,.ordinary], [0,5,5], [0,0,0]),
-            ([.ordinary,.binary,.binary,.ordinary], [4,4,0], [0,0,0]),
-            ([.ordinary,.punctuation,.relation,.ordinary], [0,5,5], [0,0,0]),
-            ([.ordinary,.punctuation,.binary,.ordinary], [0,3,0], [0,0,0]),
-            ([.ordinary,.relation,.relation,.ordinary], [5,0,5], [0,0,0]),
-            ([.ordinary,.operator,.ordinary], [3,3], [3,3]),
-            ([.ordinary,.inner,.ordinary], [3,3], [0,0])]
-        let registry = try RegistrySnapshot.symbolsMain().identity
-        for (classes, normal, tight) in controls {
-            for mode in [MathMode.inline, .display] {
-                for size in [20.0, 40.0] {
-                    for scripted in [false, true] {
-                        let notation = try fixedRow(classes, registry: registry, mode: mode, scripted: scripted)
-                        let result = try C07Support.layout(notation, owner: owner, size: size)
-                        let em = size * (scripted ? 0.7 : 1), mu = scripted ? tight : normal
-                        let quad = scripted ? 1.171 : 1.0
-                        for i in classes.indices.dropFirst() {
-                            let a = try C04Support.glyph(.init(rawValue: UInt32(800+(i-1)*13)), in: result)
-                            let b = try C04Support.glyph(.init(rawValue: UInt32(800+i*13)), in: result)
-                            XCTAssertEqual(b.glyphs[0].position.x.value-a.glyphs[0].position.x.value,
-                                (0.75+mu[i-1]/18*quad)*em, accuracy: 1e-10, "\(classes), script=\(scripted)")
-                        }
-                    }
-                }
-            }
-        }
-        // Explicit group preserves ordinary class even if its body is binary.
-        let grouped = try fixedRow([.ordinary,.binary,.ordinary], registry: registry, mode: .display, scripted: false, grouped: true)
-        let result = try C07Support.layout(grouped, owner: owner, size: 20)
-        XCTAssertEqual(result.displayList.metrics.advance.value, 45, accuracy: 1e-10)
-    }
 
-    func testProfileSchemaStageAndHistoricalPreparationDoNotDrift() throws {
-        let owner = try KaTeXFontProvider(context: .symbolsMain), old = try KaTeXFontProvider(context: .greek123)
-        defer { try? owner.close(); try? old.close() }
-        XCTAssertEqual(old.producerRevision, KaTeXFontProvider.greekRevision)
-        XCTAssertEqual(old.context.layoutProfile, .katex019)
-        XCTAssertNil(old.metrics.glyph(0x00d7, face: .main))
-        let expected = try XCTUnwrap(C07Support.reference().records.first { $0.input == "\\times" })
-        let n = try C07Support.manual(expected, registry: RegistrySnapshot.symbolsMain().identity, mode: .display)
-        guard case .unsupported = try owner.prepare(.init(profile: .katex019, resources: owner.closure)) else {
-            return XCTFail("New context accepted historical profile")
-        }
-        guard case .unsupported = try old.prepare(.init(profile: .rhoeTeXQualityV1, resources: old.closure)) else {
-            return XCTFail("Historical context accepted new profile")
-        }
-        let wrong = try LayoutRequest(notation: n, profile: .katex019, nominalSize: DrawingPoints(20), resources: owner.closure)
-        guard case .unsupported = try KaTeXLayout(metrics: owner.metrics).layout(wrong) else { return XCTFail("Wrong profile accepted") }
-        let oldRequest = try LayoutRequest(notation: n, profile: .katex019, nominalSize: DrawingPoints(20), resources: old.closure)
-        guard case .unsupported = try KaTeXLayout(metrics: old.metrics).layout(oldRequest) else { return XCTFail("Schema3 entered frozen backend") }
-        XCTAssertFalse(KaTeXPreparationContext.greek123.usesSymbolContract)
-        XCTAssertEqual(KaTeXMetrics.character(0x393, face: .mainItalic)?.italic, 0.13305)
-        XCTAssertNil(owner.metrics.glyph(0x229e, face: .ams)) // Data table is not an admitted tuple.
-    }
 
     private func fixedRow(_ classes: [AtomClass], registry: RegistryIdentity, mode: MathMode,
                           scripted: Bool, grouped: Bool = false) throws -> ValidatedNotationDocument {

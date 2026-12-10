@@ -33,17 +33,3 @@ private func symbolContractDraft(revision: String? = SymbolAtomContract.revision
     #expect(throws: (any Error).self) { try JSONDecoder().decode(ValidatedNotationDocument.self, from: JSONSerialization.data(withJSONObject: json)) }
 }
 
-@Test func symbolRegistryRequiresExactContractFaceAndSemanticTuple() throws {
-    var json = try #require(JSONSerialization.jsonObject(with: RegistrySnapshot.greek123ManifestData()) as? [String: Any])
-    json["schemaVersion"] = 3;json["atomContractRevision"] = SymbolAtomContract.revision
-    var rows = try #require(json["symbols"] as? [[String: Any]])
-    rows.append(["id":"E08.contract.leq","input":"\\leq","text":"≤","role":"symbol","atomClass":"relation","variant":"normal",
-        "compatibilityFace":"Main-Regular","evidencePath":"src/symbols.ts","evidenceBlobSHA":"d6a02c26778cbe9169fbe6bbf65af49dbf9a4add"])
-    json["symbols"] = rows
-    let registry = try RegistrySnapshot(identity: RegistrySnapshot.greek123Identity,
-        manifest: JSONDecoder().decode(RegistryManifest.self, from: JSONSerialization.data(withJSONObject: json)))
-    #expect(registry.symbol(for: "\\leq")?.atomClass == .relation)
-    rows[rows.count-1]["compatibilityFace"] = "AMS-Regular";json["symbols"] = rows
-    #expect(throws: (any Error).self) { try RegistrySnapshot(identity: RegistrySnapshot.greek123Identity,
-        manifest: JSONDecoder().decode(RegistryManifest.self, from: JSONSerialization.data(withJSONObject: json))) }
-}

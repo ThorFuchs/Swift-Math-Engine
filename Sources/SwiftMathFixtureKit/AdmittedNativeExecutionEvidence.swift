@@ -108,13 +108,6 @@ package struct AdmittedNativeExecutionEvidence: Codable, Hashable, Sendable {
                   result.displayList.producer == .layoutEngine(revision: binding.layoutProducer) else {
                 throw ContractError.invalid("Admitted layout/profile/producer mismatch")
             }
-            if binding.selection == .e21CompatibilityFractions,
-               result.displayList.operations.isEmpty {
-                guard try CompatibilityEmptyPaintEligibility.permits(result, request: request,
-                    expectedResources: resources) else {
-                    throw ContractError.invalid("F empty paint is not authenticated by its actual source and geometry")
-                }
-            }
             if binding.selection == .e24CompatibilityEveryday,
                result.displayList.operations.isEmpty, case .drawn = drawing {
                 guard try CompatibilityEmptyPaintEligibility.permitsEverydaySource(result,

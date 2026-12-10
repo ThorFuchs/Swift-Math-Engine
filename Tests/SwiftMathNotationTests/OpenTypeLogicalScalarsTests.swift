@@ -86,24 +86,3 @@ private func logicalAtom(_ text: String, role: AtomRole = .identifier, cls: Atom
     #expect(remaining == 9)
 }
 
-@Test func logicalProjectionAccountsForEveryCurrentSelectedSymbolDeclaration() throws {
-    // Candidate scalar-lowering evidence only: these nodes are synthetic unit
-    // inputs, not a source/compiler/native sweep or new registry admission.
-    let registry = try RegistrySnapshot.featuresConvergenceDotless()
-    for symbol in registry.manifest.symbols {
-        var remaining = 16_384
-        if let limits = symbol.limits {
-            let node = NotationNode(id: .init(rawValue: 1), kind: .largeOperator(symbolID: symbol.id, text: symbol.text, limits: limits), origin: .init(spans: []))
-            #expect(try OpenTypeLogicalScalars.largeOperator(node, remaining: &remaining) == symbol.text.unicodeScalars.map(\.value))
-        } else {
-            let recipe = symbol.fontRecipeID.flatMap { FontStyleContract.recipe(id: $0) }
-            if symbol.fontRecipeID != nil { #expect(recipe != nil) }
-            let node = NotationNode(id: .init(rawValue: 1), kind: .atom(text: symbol.text, role: symbol.role,
-                atomClass: symbol.atomClass, variant: symbol.variant), origin: .init(spans: []), coreText: symbol.coreText, fontRecipe: recipe)
-            let values = try OpenTypeLogicalScalars.atom(node, remaining: &remaining)
-            #expect(!values.isEmpty && remaining == 16_384 - values.count)
-            if let recipe { #expect(values == recipe.logicalText.unicodeScalars.map(\.value)) }
-            else if symbol.variant == .normal { #expect(values == (symbol.coreText ?? symbol.text).unicodeScalars.map(\.value)) }
-        }
-    }
-}

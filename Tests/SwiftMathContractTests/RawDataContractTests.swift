@@ -22,21 +22,6 @@ private func rawGuardDraft(attributes: [RawDataAttribute]? = nil, value: String 
         nodes: [body, wrapper], atomContractRevision: FeatureContract.revision)
 }
 
-@Test func rawDataRegistryAndTransparentCarrierAreSeparateFromMainAndOldWire() throws {
-    let main = try RegistrySnapshot.w23CommonSource(), pilot = try RegistrySnapshot.w23RawDataLiteral()
-    #expect(main.manifest.rawDataPilot == nil && !main.isW23RawDataLiteral)
-    #expect(pilot.isW23RawDataLiteral && !pilot.isW23CommonSource)
-    #expect(pilot.manifest.rawDataPilot == RawDataContract.declaration)
-    #expect(pilot.manifest.commands == main.manifest.commands && pilot.manifest.symbols == main.manifest.symbols)
-    #expect(try pilot.featureSelection().registry == RawDataContract.sourceRegistry)
-    let draft = try rawGuardDraft(), doc = try ValidatedNotationDocument( draft)
-    #expect(doc.schemaVersion == FeatureContract.schemaVersion)
-    #expect(doc.draft.nodes.last?.kind == .row([.init(rawValue: 1)]))
-    let old = NotationNode(id: .init(rawValue: 3), kind: .row([]), origin: draft.nodes[0].origin)
-    let json = try #require(JSONSerialization.jsonObject(with: InspectionEncoding.encode(old)) as? [String: Any])
-    #expect(json["rawDataAnnotation"] == nil)
-    #expect(try JSONDecoder().decode(NotationNode.self, from: InspectionEncoding.encode(old)) == old)
-}
 
 @Test func rawDataOutputKeysRemainByteDistinctAndUnsafeDOMNamesAreRefused() throws {
     let a = try RawDataAttribute(name: "data-é", value: "one")

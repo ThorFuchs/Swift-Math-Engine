@@ -18,25 +18,6 @@ private func tableDocument(rows: [[NodeID]], intent: TableIntent,
         root: table.id, nodes: [table] + cells + extras, atomContractRevision: revision), budgets: budgets)
 }
 
-@Test func tablesRequireExplicitSchemaAndRoundTripWithoutChangingOldSelection() throws {
-    let old = try RegistrySnapshot.operatorsAndDelimiters(), new = try RegistrySnapshot.tablesPrimary()
-    #expect(old.manifest.schemaVersion == 5 && new.manifest.schemaVersion == 6)
-    #expect(old.identity.digest.hex == "53d37d78be3be138bc3710e928828a7fb3be89a3e6ccb6a270ecf73d8d194e2f")
-    #expect(old.manifest.symbols == new.manifest.symbols && old.manifest.fontStyle == new.manifest.fontStyle)
-    #expect(old.manifest.operatorDelimiter == new.manifest.operatorDelimiter)
-    #expect(new.manifest.table?.environments == TableEnvironment.primary)
-    #expect(new.tableEnvironment(named: "pmatrix") == .pmatrix && new.tableEnvironment(named: "matrix*") == nil)
-    #expect(throws: (any Error).self) { try old.tableSelection() }
-    #expect(try new.tableSelection().registry == new.identity)
-    #expect(try new.operatorDelimiterSelection().registry == new.identity)
-    let doc = try tableDocument(rows: [[.init(rawValue: 1), .init(rawValue: 2)]],
-        intent: .init(environment: .matrix, columnAlignments: [.center, .center]))
-    #expect(doc.schemaVersion == 6)
-    #expect(try JSONDecoder().decode(ValidatedNotationDocument.self, from: InspectionEncoding.encode(doc)) == doc)
-    #expect(throws: (any Error).self) {
-        try tableDocument(rows: [], intent: .init(environment: .matrix, columnAlignments: []), revision: OperatorDelimiterContract.revision)
-    }
-}
 
 @Test func tableValidationRejectsSharedPaddingRaggednessAndDimensionExhaustion() throws {
     let a = NodeID(rawValue: 1), b = NodeID(rawValue: 2)

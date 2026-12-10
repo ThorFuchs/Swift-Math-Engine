@@ -77,8 +77,11 @@ package struct RegistrySnapshot: Hashable, Sendable {
         let modernSource = manifest.schemaVersion == W23Contract.schemaVersion
             || manifest.schemaVersion == RawDataContract.registrySchemaVersion || manifest.schemaVersion == W24Contract.schemaVersion
         if modernSource {
-            if manifest.schemaVersion == W24Contract.schemaVersion { try Self.validateW24Manifest(identity:identity,manifest:manifest) }
-            else { try Self.validateW23Manifest(identity: identity, manifest: manifest) }
+            // The W23 source selections were retired with their registries (ADR 0001 step 4).
+            guard manifest.schemaVersion == W24Contract.schemaVersion else {
+                throw ContractError.invalid("W23 source registries are no longer shipped")
+            }
+            try Self.validateW24Manifest(identity:identity,manifest:manifest)
         }
         guard (modernSource || manifest.schemaVersion == EngineContract.schemaVersion || manifest.schemaVersion == GreekAtomContract.schemaVersion
                 || manifest.schemaVersion == SymbolAtomContract.schemaVersion || manifest.schemaVersion == FontStyleContract.schemaVersion
@@ -192,154 +195,44 @@ package struct RegistrySnapshot: Hashable, Sendable {
     package func feature(_ id: String) -> FeatureRecord? { manifest.features.first { $0.id == id } }
     package func symbol(for input: String) -> SymbolDeclaration? { manifest.symbols.first { $0.input.utf8.elementsEqual(input.utf8) } }
 
-    /// Explicit E08 data snapshot. Actual execution requires matching new C context/profile/card.
-    package static func symbolsMain() throws -> Self {
-        let data = try symbolsMainManifestData(), identity = try symbolsMainIdentity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("SymbolsMain registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var symbolsMainIdentity: RegistryIdentity {
         get throws { try .init(revision: "E08.symbols-main.v1", digest: SHA256Digest("851f03ad0fcf499c4bac4c1fb9ff405cbb027d5b3f46c9185829a0c06792db7f")) }
     }
-    package static func symbolsMainManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e08-symbols-main", withExtension: "json") else {
-            throw ContractError.invalid("Missing E08 SymbolsMain registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    /// Explicit E08 data snapshot. Actual execution requires matching new C context/profile/card.
-    package static func symbolsAMS() throws -> Self {
-        let data = try symbolsAMSManifestData(), identity = try symbolsAMSIdentity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("SymbolsAMS registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var symbolsAMSIdentity: RegistryIdentity {
         get throws { try .init(revision: "E08.symbols-ams.v1", digest: SHA256Digest("ed98add1962633b690dbf040121b38bc7f46fe5014dfbd7288767f5913a0b83e")) }
     }
-    package static func symbolsAMSManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e08-symbols-ams", withExtension: "json") else {
-            throw ContractError.invalid("Missing E08 SymbolsAMS registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    /// Explicit E08 data snapshot. Actual execution requires matching new C context/profile/card.
-    package static func symbolsAll() throws -> Self {
-        let data = try symbolsAllManifestData(), identity = try symbolsAllIdentity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("SymbolsAll registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var symbolsAllIdentity: RegistryIdentity {
         get throws { try .init(revision: "E08.symbols-all.v1", digest: SHA256Digest("0d45a89201300f34fa38e6926c70ec55d0db9d128940908fcdefcc6f942c03a7")) }
-    }
-    package static func symbolsAllManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e08-symbols-all", withExtension: "json") else {
-            throw ContractError.invalid("Missing E08 SymbolsAll registry")
-        }
-        return try Data(contentsOf: url)
     }
 
     // Explicit E07 data contexts. A snapshot declares inputs; it does not
     // certify compiler/native implementation. Frozen helpers below do not move.
-    package static func greek95() throws -> Self {
-        let data = try greek95ManifestData(), identity = try greek95Identity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("Greek95 registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var greek95Identity: RegistryIdentity {
         get throws { try .init(revision: "E07.greek95.v1", digest: SHA256Digest("e1461b8aa91f2803585643fa53acd20aec2a291796efe7975409b18b89e37808")) }
     }
-    package static func greek95ManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e07-greek95", withExtension: "json") else {
-            throw ContractError.invalid("Missing E07 Greek95 registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    package static func greek98() throws -> Self {
-        let data = try greek98ManifestData(), identity = try greek98Identity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("Greek98 registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var greek98Identity: RegistryIdentity {
         get throws { try .init(revision: "E07.greek98.v1", digest: SHA256Digest("5d6992e6a890a88910c15d6bac49d88d210cfc6c2b0c1ac024ab22b8e9749580")) }
     }
-    package static func greek98ManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e07-greek98", withExtension: "json") else {
-            throw ContractError.invalid("Missing E07 Greek98 registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    package static func greek123() throws -> Self {
-        let data = try greek123ManifestData(), identity = try greek123Identity
-        guard Digest.hex(Digest.sha256(data)) == identity.digest.hex else {
-            throw ContractError.invalid("Greek123 registry bytes mismatch")
-        }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var greek123Identity: RegistryIdentity {
         get throws { try .init(revision: "E07.greek123.v1", digest: SHA256Digest("090903e77fa50344565d84debc1a91ac0b2b0614b7ae9fd6f32ac668048926a3")) }
     }
-    package static func greek123ManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e07-greek123", withExtension: "json") else {
-            throw ContractError.invalid("Missing E07 Greek123 registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    /// E06's explicit ordinary-ASCII selection. selected() remains the frozen E05
-    /// context consumed by B/L/P; callers opt in together with E06's actual cards.
-    package static func ordinaryASCII() throws -> Self {
-        let data = try ordinaryASCIIManifestData(), identity = try ordinaryASCIIIdentity
-        let digest = Digest.hex(Digest.sha256(data))
-        guard digest == identity.digest.hex else { throw ContractError.invalid("ASCII registry bytes mismatch") }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var ordinaryASCIIIdentity: RegistryIdentity {
         get throws {
             try RegistryIdentity(revision: "E06.ordinary-ascii.v1",
                 digest: SHA256Digest("153637c3d02575521cf851fdb55ae62f48bca8975f825cc0908dbb52d26de0a3"))
         }
     }
-    package static func ordinaryASCIIManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e06-ascii", withExtension: "json") else {
-            throw ContractError.invalid("Missing E06 ASCII registry")
-        }
-        return try Data(contentsOf: url)
-    }
 
-    /// E-selected additive registry. Historical firstSlice APIs deliberately remain frozen
-    /// for E03/E04 reports and P03 reproduction; callers opt in with this exact identity.
-    package static func selected() throws -> Self {
-        let data = try selectedManifestData()
-        let identity = try selectedIdentity
-        let digest = Digest.hex(Digest.sha256(data))
-        guard digest == identity.digest.hex else { throw ContractError.invalid("Selected registry bytes mismatch") }
-        return try Self(identity: identity, manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
-    }
     package static var selectedIdentity: RegistryIdentity {
         get throws {
             try RegistryIdentity(revision: "E05.six-symbols.v1",
                                  digest: SHA256Digest("b08902320b93f1f4376ba7c0406fcb785e3aad116bef8a586e45ca796122c298"))
         }
-    }
-    package static func selectedManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource: "e05-symbols", withExtension: "json") else {
-            throw ContractError.invalid("Missing E05 selected registry")
-        }
-        return try Data(contentsOf: url)
     }
 
     /// The resource bytes are checked against this admitted digest by the release validator.

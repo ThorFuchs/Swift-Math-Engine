@@ -53,7 +53,7 @@ The plan changes as follows.
 
    Afterwards `latest` is one compile and one layout per backend, with no route list.
 4. **Delete the frozen selections.** This removes their producers, schemas, layout profiles, gate chains and the tests that pin them. Tests that check behaviour, not a version, move to `latest`.
-   Progress: the selection enums are down to `latest` (2026-12-10); producers, schemas, layout profiles and historical registries follow.
+   Progress (2026-12-10): the selection enums are down to `latest`; the per-version macro producers, schemas and layout profiles are gone; the historical source registries e05–e23 and the E18, E19 and E21 native admissions are deleted with the tests that loaded them. The runtime reads only the W24 everyday registry. Still open: the compiler flags that are now always on, the dead text-shaping versions, and the archived RC1 test fixtures.
 5. **Grow the one grammar.** WP2, WP3, WP4 and WP5 then add commands to the one grammar and registry. The coverage ledgers and the golden corpus record each step.
 
 F2 step 1 (`MacroSelection.latest`) stays: it becomes the one grammar. The planned second registry next to W24 is dropped.

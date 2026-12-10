@@ -6,11 +6,11 @@ import SwiftMathNotation
 import SwiftMathCatalog
 
 @Test func catalogBundleAndFrozenDigestAreConserved() throws {
-    let data = try RegistrySnapshot.operatorsAndFunctionsManifestData()
-    let expected = "8c655283b67e9f8e1e52e939b0815f22e23cf5a6f8ac6cdc2ce098db6598fd59"
+    let data = try RegistrySnapshot.w24EverydaySourceManifestData()
+    let identity = try W24Contract.sourceRegistry
+    let expected = identity.digest.hex
     #expect(Digest.hex(Digest.sha256(data)) == expected)
-    let registry = try RegistrySnapshot.operatorsAndFunctions()
-    let identity = try RegistrySnapshot.operatorsAndFunctionsIdentity
+    let registry = try RegistrySnapshot.w24EverydaySource()
     #expect(registry.identity == identity)
     #expect(registry.identity.digest.hex == expected)
     var changed = data
@@ -19,13 +19,13 @@ import SwiftMathCatalog
 }
 
 @Test func admissionCardRejectsChangedBytesAndForeignIdentity() throws {
-    let binding = try AdmittedNativeBinding(.e18Compatibility)
+    let binding = try AdmittedNativeBinding(.e24CompatibilityEveryday)
     let data = try binding.admissionCardData()
     _ = try binding.validateAdmissionCard(data)
     var changed = data
     changed.append(0)
     #expect(throws: (any Error).self) { try binding.validateAdmissionCard(changed) }
-    let foreign = try AdmittedNativeBinding(.e18OpenTypeScripts)
+    let foreign = try AdmittedNativeBinding(.e24OpenTypeEveryday)
     #expect(throws: (any Error).self) { try binding.validateAdmissionCard(foreign.admissionCardData()) }
 }
 

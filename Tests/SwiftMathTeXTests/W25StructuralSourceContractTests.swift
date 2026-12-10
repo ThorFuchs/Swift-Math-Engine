@@ -46,54 +46,6 @@ func b25ConserveTreeAndProjection(_ document: ValidatedNotationDocument,
 }
 
 final class W25StructuralSourceContractTests: XCTestCase {
-    func testExplicitW25ProjectionRetainsW24MeaningAndRefusesCrossContextWires() throws {
-        let source = #"\Bigl(\binom{n}{k}\Bigr)+\left.\widehat{ABC}\middle|x\right)+\begin{matrix}a&\hat{b}\end{matrix}"#
-        for mode in [MathMode.inline, .display] {
-            let document = try b25Compiled(source, mode: mode)
-            let old = try b25ConserveTreeAndProjection(document, profile: .openTypeW24)
-            let selected = try b25ConserveTreeAndProjection(document)
-            XCTAssertEqual(selected.profile, .openTypeW25)
-            XCTAssertEqual(selected.producer, OpenTypeW25Contract.projectionProducer)
-            XCTAssertEqual(selected.semanticMap, try OpenTypeW25Contract.logicalMapIdentity)
-            XCTAssertNotEqual(selected.semanticMap, old.semanticMap)
-            XCTAssertEqual(old.producer, W24Contract.openTypeProjectionProducer)
-            XCTAssertEqual(selected.document, old.document)
-            XCTAssertEqual(selected.atoms.map(\.nodeID), old.atoms.map(\.nodeID))
-            XCTAssertEqual(selected.atoms.map(\.scalars), old.atoms.map(\.scalars))
-            XCTAssertEqual(selected.atoms.map(\.atomClass), old.atoms.map(\.atomClass))
-            XCTAssertEqual(selected.atoms.map(\.variant), old.atoms.map(\.variant))
-            XCTAssertEqual(selected.delimiters.map(\.nodeID), old.delimiters.map(\.nodeID))
-            XCTAssertEqual(selected.delimiters.map(\.logicalScalar), old.delimiters.map(\.logicalScalar))
-            XCTAssertEqual(selected.delimiters.map(\.intent), old.delimiters.map(\.intent))
-            XCTAssertTrue(selected.atoms.allSatisfy { $0.selection == selected.semanticMap })
-            XCTAssertTrue(selected.delimiters.allSatisfy { $0.selection == selected.semanticMap })
-            // A new layout profile cannot relabel a frozen old projection wire.
-            var oldWire = try XCTUnwrap(JSONSerialization.jsonObject(with: InspectionEncoding.encode(old)) as? [String: Any])
-            oldWire["profile"] = LayoutProfile.openTypeW25.rawValue
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: oldWire)))
-            // A valid selected scalar still needs recomputation against the original node.
-            let first = try XCTUnwrap(selected.atoms.first)
-            let replacement: [UInt32] = first.scalars == [0x31] ? [0x32] : [0x31]
-            var changed = selected.atoms
-            changed[0] = try .init(nodeID: first.nodeID, scalars: replacement,
-                atomClass: first.atomClass, variant: first.variant, selection: selected.semanticMap)
-            let forged = try OpenTypeSemanticProjection(document: document, semanticMap: selected.semanticMap,
-                producer: selected.producer, atoms: changed, profile: .openTypeW25, delimiters: selected.delimiters)
-            XCTAssertThrowsError(try OpenTypeSemanticProjector().validate(forged)) { error in
-                XCTAssertEqual((error as? OpenTypeProjectionFailure)?.code, .resourceMismatch)
-            }
-        }
-        let registry = try RegistrySnapshot.w23CommonSource()
-        let request = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "B25.foreign", revision: 1),
-            text: "x", profile: W23Contract.sourceProfile)), registry: registry.identity, mode: .display)
-        guard case .compiled(let foreign) = try TeXCompiler(registry: registry).compile(request) else {
-            return XCTFail("Missing independent W23 source control")
-        }
-        XCTAssertThrowsError(try OpenTypeSemanticProjector().project(foreign, profile: .openTypeW25)) { error in
-            XCTAssertEqual((error as? OpenTypeProjectionFailure)?.code, .resourceMismatch)
-        }
-    }
 
     func testFixedSizesAndClassesRemainOriginalEndpointRecords() throws {
         let text = #"\bigl(x\bigr)+\Bigl(x\Bigr)+\biggl(x\biggr)+\Biggl(x\Biggr)"#
