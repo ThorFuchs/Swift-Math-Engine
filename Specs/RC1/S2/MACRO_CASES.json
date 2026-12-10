@@ -6,61 +6,61 @@
       "id": "direct",
       "source": "\\def\\f{x}\\f",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "parameter",
       "source": "\\def\\f#1{#1^2}\\f{y}",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "repeated-argument",
       "source": "\\def\\f#1{#1+#1}\\f{a}",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "nested-expansion",
       "source": "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "local-scope",
       "source": "\\def\\f{x}{\\def\\f{y}\\f}\\f",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "global-scope",
       "source": "{\\gdef\\f{x}}\\f",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "delimited-argument",
       "source": "\\def\\f#1,#2;{#2+#1}\\f a,b;",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "newcommand",
       "source": "\\newcommand{\\f}[1]{#1^2}\\f{x}",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "renewcommand",
       "source": "\\newcommand{\\f}{x}\\renewcommand{\\f}{y}\\f",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "expanded-definition",
       "source": "\\edef\\f{x}\\f",
       "input": "math",
-      "expectedCurrentHeadless": "rejected"
+      "expectedCurrentHeadless": "compiled"
     },
     {
       "id": "text-mode",

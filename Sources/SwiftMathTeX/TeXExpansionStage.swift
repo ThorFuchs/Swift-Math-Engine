@@ -18,8 +18,25 @@ enum TeXExpansionStage {
         !tape.spellings.contains { definitionPrimitives.contains($0) || expandedControls.contains($0) }
     }
 
+    /// Expansion failures are source failures at the token being expanded.
     static func expand(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets) throws -> TeXParserTokenTape {
         if isIdentity(tape) { return tape }
+        var position = 0..<0
+        do {
+            return try expand(tape, source: source, budgets: budgets, position: &position)
+        } catch let failure as TeXFailure {
+            throw failure
+        } catch let failure as TextMacroWorkBudget.Failure {
+            throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: \(failure.dimension)", range: position)
+        } catch ContractError.limitExceeded(let budget) {
+            throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: " + budget, range: position)
+        } catch {
+            throw TeXFailure(code: .invalidSyntax, message: "Macro expansion failed: \(error)", range: position)
+        }
+    }
+
+    private static func expand(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets,
+                               position: inout Range<Int>) throws -> TeXParserTokenTape {
         let state = try TextMacroFrontendState(source: source, budgets: budgets, parserTape: tape)
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
@@ -32,11 +49,12 @@ enum TeXExpansionStage {
             guard tokens.count < budgets.tokens else {
                 throw ContractError.limitExceeded("expanded tokens")
             }
-            tokens.append(try state.parserToken(for: reference))
+            tokens.append(monotone(try state.parserToken(for: reference), after: tokens.last))
             spellings.append(spelling ?? reference.spelling)
         }
         while true {
             let inText = (groups.last ?? false) && !textMath
+            if let next = stream.peek() { position = try state.parserToken(for: next).spellingRange }
             guard let head = try state.expandedHead(in: &stream, builtinControls: !inText) else { break }
             if definitionPrimitives.contains(head.spelling) {
                 guard let command = try state.pop(from: &stream) else { break }
@@ -81,6 +99,18 @@ enum TeXExpansionStage {
             }
         }
         return tape.replacing(tokens: tokens, spellings: spellings)
+    }
+
+    /// Expansion can reorder tokens (swapped arguments, `\\expandafter`). The
+    /// parser derives spans from the first and last token of a construct, so
+    /// a token never starts before the token emitted ahead of it.
+    static func monotone(_ token: TeXToken, after previous: TeXToken?) -> TeXToken {
+        guard let floor = previous?.spellingRange.lowerBound, token.spellingRange.lowerBound < floor else { return token }
+        func clamp(_ range: Range<Int>) -> Range<Int> {
+            let lower = max(range.lowerBound, floor)
+            return lower..<max(range.upperBound, lower)
+        }
+        return TeXToken(range: clamp(token.range), spellingRange: clamp(token.spellingRange), isSpace: token.isSpace)
     }
 }
 

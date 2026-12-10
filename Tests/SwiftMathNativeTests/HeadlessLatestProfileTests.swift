@@ -38,10 +38,12 @@ final class HeadlessLatestProfileTests: XCTestCase {
         }
     }
 
-    func testTextOnlySourceFallsBackToTheTextRoutes() throws {
+    func testTextSourceRendersOnEveryBackend() throws {
         let engine = HeadlessEngine()
         let tex = #"\text{\'{a}}"#
-        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)))
+        // Text is part of the one grammar, so the math route accepts it.
+        XCTAssertTrue(String(decoding: try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)).data,
+                             as: UTF8.self).contains("<mover"))
         XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML)))
         let mathML = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))

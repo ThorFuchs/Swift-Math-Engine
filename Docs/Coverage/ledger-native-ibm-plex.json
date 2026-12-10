@@ -1,5 +1,5 @@
 {
-"summary": {"surfaces": {"covered": 1891, "total": 2934}, "docs": {"covered": 912, "total": 1456}, "fixtures": {"covered": 193, "total": 217}},
+"summary": {"surfaces": {"covered": 1891, "total": 2934}, "docs": {"covered": 914, "total": 1456}, "fixtures": {"covered": 193, "total": 217}},
 "surfaces": [
 {"key": "e26.surface.51a7cafb6a2474e39bb47086", "label": "environments \\begin{Bmatrix*}...\\end{Bmatrix*}", "status": "covered", "example": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}"},
 {"key": "e26.surface.db8079737540b2140de8b1d6", "label": "environments \\begin{Bmatrix}...\\end{Bmatrix}", "status": "covered", "example": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"},
@@ -418,6 +418,8 @@
 {"key": "e26.surface.5b11d647721b65784af9901f", "label": "macros \\angln", "status": "missing", "example": "\\angln"},
 {"key": "e26.surface.d0f3dcbaa2751ce82d6fa5bb", "label": "macros \\approxcolon", "status": "missing", "example": "\\approxcolon"},
 {"key": "e26.surface.b7fa659f662a4e1efe573cc2", "label": "macros \\approxcoloncolon", "status": "missing", "example": "\\approxcoloncolon"},
+
+coverage changed; record it with: python3 Tools/Coverage/native.py --update
 {"key": "e26.surface.62680b29e0844c4bfc7b8f2a", "label": "macros \\argmax", "status": "covered", "example": "\\argmax"},
 {"key": "e26.surface.d98155ace7e76c88b53837cc", "label": "macros \\argmin", "status": "covered", "example": "\\argmin"},
 {"key": "e26.surface.145d969da59a023e3358611e", "label": "macros \\bgroup", "status": "missing", "example": "\\bgroup x\\egroup"},
@@ -3222,9 +3224,9 @@
 {"key": "docs/supported.md:242#1", "label": "$\\bcancel{5}$ `\\bcancel{5}`", "status": "covered", "example": "\\underbrace{a+b+c}_{\\text{note}}"},
 {"key": "docs/supported.md:88#4", "label": "$\\begin{Bmatrix} a & b \\ c & d \\end{Bmatrix}$", "status": "covered", "example": "\\def\\arraystretch{1.5}"},
 {"key": "docs/supported.md:88#page0", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}"},
-{"key": "docs/supported.md:88#page14", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "missing", "example": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}"},
+{"key": "docs/supported.md:88#page14", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}"},
 {"key": "docs/supported.md:88#page5", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\begin{Bmatrix}\na & b \\\\\nc & d\n\\end{Bmatrix}"},
-{"key": "docs/supported.md:88#page6", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "missing", "example": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}"},
+{"key": "docs/supported.md:88#page6", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}"},
 {"key": "docs/supported.md:85#page0", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}"},
 {"key": "docs/supported.md:85#page5", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{matrix}\na & b \\\\\nc & d\n\\end{matrix}"},
 {"key": "docs/supported.md:85#page6", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{array}{cc}a & b\\\\c & d\\end{array}"},

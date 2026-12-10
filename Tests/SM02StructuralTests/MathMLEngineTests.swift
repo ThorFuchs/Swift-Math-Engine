@@ -44,6 +44,16 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertTrue(document.markup.contains(">x</mi>"))
     }
 
+    // Expansion can reorder tokens; their source ranges must still run forwards.
+    func testReorderedExpansionKeepsValidSourceRanges() throws {
+        for tex in [#"\def\f#1,#2;{#2+#1}\f a,b;"#, #"\def\x{a}\expandafter\frac\x b"#, #"\def\sqr#1{#1^2}\sqr{y}"#] {
+            XCTAssertTrue(try MathMLEngine().render(tex).markup.contains("<math"), tex)
+        }
+        XCTAssertThrowsError(try MathMLEngine().render(#"\def\f{\f}\f"#)) { error in
+            XCTAssertFalse((error as? MathMLFailure)?.diagnostics.isEmpty ?? true)
+        }
+    }
+
     func testTextIsPartOfTheOneGrammarInBothModes() throws {
         let tex = #"\text{\'{a}}"#
         let (engine, request) = try standardRoute(tex, mode: .inline)

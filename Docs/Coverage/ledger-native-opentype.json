@@ -1,5 +1,5 @@
 {
-"summary": {"surfaces": {"covered": 1891, "total": 2934}, "docs": {"covered": 912, "total": 1456}, "fixtures": {"covered": 193, "total": 217}},
+"summary": {"surfaces": {"covered": 1891, "total": 2934}, "docs": {"covered": 914, "total": 1456}, "fixtures": {"covered": 193, "total": 217}},
 "surfaces": [
 {"key": "e26.surface.51a7cafb6a2474e39bb47086", "label": "environments \\begin{Bmatrix*}...\\end{Bmatrix*}", "status": "covered", "example": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}"},
 {"key": "e26.surface.db8079737540b2140de8b1d6", "label": "environments \\begin{Bmatrix}...\\end{Bmatrix}", "status": "covered", "example": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"},
@@ -17,6 +17,8 @@
 {"key": "e26.surface.de528807ba689ed0d42a4fb0", "label": "environments \\begin{bmatrix}...\\end{bmatrix}", "status": "covered", "example": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}"},
 {"key": "e26.surface.09ec9fcb921805c91f2b46dc", "label": "environments \\begin{cases}...\\end{cases}", "status": "covered", "example": "\\begin{cases}a&b\\\\c&d\\end{cases}"},
 {"key": "e26.surface.f0ff09476012042ed97ae878", "label": "environments \\begin{darray}...\\end{darray}", "status": "covered", "example": "\\begin{darray}{cc}a&b\\\\c&d\\end{darray}"},
+
+coverage changed; record it with: python3 Tools/Coverage/native.py --update
 {"key": "e26.surface.3aa087a8fd753f83da057ed8", "label": "environments \\begin{dcases}...\\end{dcases}", "status": "covered", "example": "\\begin{dcases}a&b\\\\c&d\\end{dcases}"},
 {"key": "e26.surface.16c372ac3791134d35876fd1", "label": "environments \\begin{drcases}...\\end{drcases}", "status": "covered", "example": "\\begin{drcases}a&b\\\\c&d\\end{drcases}"},
 {"key": "e26.surface.f53ff1de432ae9a6ea1f2033", "label": "environments \\begin{equation*}...\\end{equation*}", "status": "covered", "example": "\\begin{equation*}a\\end{equation*}"},
@@ -3222,9 +3224,9 @@
 {"key": "docs/supported.md:242#1", "label": "$\\bcancel{5}$ `\\bcancel{5}`", "status": "covered", "example": "\\underbrace{a+b+c}_{\\text{note}}"},
 {"key": "docs/supported.md:88#4", "label": "$\\begin{Bmatrix} a & b \\ c & d \\end{Bmatrix}$", "status": "covered", "example": "\\def\\arraystretch{1.5}"},
 {"key": "docs/supported.md:88#page0", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}"},
-{"key": "docs/supported.md:88#page14", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "missing", "example": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}"},
+{"key": "docs/supported.md:88#page14", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}"},
 {"key": "docs/supported.md:88#page5", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\begin{Bmatrix}\na & b \\\\\nc & d\n\\end{Bmatrix}"},
-{"key": "docs/supported.md:88#page6", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "missing", "example": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}"},
+{"key": "docs/supported.md:88#page6", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "status": "covered", "example": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}"},
 {"key": "docs/supported.md:85#page0", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}"},
 {"key": "docs/supported.md:85#page5", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{matrix}\na & b \\\\\nc & d\n\\end{matrix}"},
 {"key": "docs/supported.md:85#page6", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "status": "covered", "example": "\\begin{array}{cc}a & b\\\\c & d\\end{array}"},
@@ -3348,7 +3350,7 @@
 {"key": "docs/supported.md:482#3", "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`", "status": "covered", "example": "\\precsim"},
 {"key": "docs/supported.md:482#4", "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`", "status": "covered", "example": "\\triangleq"},
 {"key": "docs/supported.md:484#0", "label": "$\\colonsim$ `\\colonsim`", "status": "missing", "example": "\\colonsim"},
-{"key": "docs/supported.md:484#1", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\gtrless"},
+﻿2026-12-10T20:27:48.2795020Z {"key": "docs/supported.md:484#1", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\gtrless"},
 {"key": "docs/supported.md:484#2", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\risingdotseq"},
 {"key": "docs/supported.md:484#3", "label": "$\\colonsim$ `\\colonsim`", "status": "covered", "example": "\\varpropto"},
 {"key": "docs/supported.md:599#page0", "label": "$\\colorbox{aqua}{$F=ma$}$ `\\colorbox{aqu", "status": "missing", "example": "\\colorbox{aqua}{$F=ma$}"},
