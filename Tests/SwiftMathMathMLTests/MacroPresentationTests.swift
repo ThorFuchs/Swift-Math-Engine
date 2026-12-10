@@ -42,7 +42,6 @@ final class MacroPresentationTests: XCTestCase {
             try Data(bundle.markup.utf8).write(to: URL(fileURLWithPath: directory).appendingPathComponent("public-macro-presentation.mathml"))
             try Data(bundle.css.utf8).write(to: URL(fileURLWithPath: directory).appendingPathComponent("public-macro-presentation.css"))
         }
-        guard case .unsupported = try exporter.export(result.notation, target: .presentationW23) else { return XCTFail("Legacy route must reject macro producer") }
         guard case .unsupported = try exporter.exportMacro(result, target: .candidate2025) else { return XCTFail("Wrong target must reject") }
     }
 }

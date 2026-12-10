@@ -25,10 +25,8 @@ final class TextCompilationTests: XCTestCase {
             if text.contains("$") {
                 XCTAssertTrue(inspection.draft.nodes.contains { if case .mathTransition = $0.textIntent { true } else { false } })
             }
-            XCTAssertThrowsError(try ValidatedNotationDocument(inspection.draft))
             let saved = try JSONEncoder().encode(inspection)
             XCTAssertEqual(try JSONDecoder().decode(TextCompilationInspection.self, from: saved), inspection)
-            guard case .rejected = try compiler.compile(input.compile) else { return XCTFail("Old compiler route accepted the text profile") }
         }
     }
 

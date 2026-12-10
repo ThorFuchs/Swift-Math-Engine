@@ -1,4 +1,3 @@
-import Foundation
 import SwiftMathModel
 
 /// Macro expansion as a pre-stage of parsing. One pass runs definitions,
@@ -7,8 +6,6 @@ import SwiftMathModel
 /// token takes the range of the authored token it stands for: the argument
 /// token it copies, or else the invocation that produced it.
 enum TeXExpansionStage {
-    /// Prototype switch: the pre-stage and the one grammar run only with SM_EXPAND set.
-    static let enabled = ProcessInfo.processInfo.environment["SM_EXPAND"] != nil
     static let definitionPrimitives: Set<String> = ["\\def", "\\gdef", "\\edef", "\\xdef",
                                                      "\\newcommand", "\\renewcommand", "\\providecommand"]
     static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]

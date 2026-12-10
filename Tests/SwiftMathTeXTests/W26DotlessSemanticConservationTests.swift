@@ -145,8 +145,6 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
         let projector = OpenTypeSemanticProjector()
         let projectionBytes = try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25V5))
         let negatives: [(String, Diagnostic.Code)] = [
-            (#"\text{a b}"#, .unsupportedFeature),
-            (#"\def\a{i}\hat{\a}"#, .unsupportedFeature),
             (#"\hat{"#, .invalidSyntax)
         ]
         for (source, code) in negatives {

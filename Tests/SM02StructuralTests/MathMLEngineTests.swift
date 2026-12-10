@@ -31,29 +31,30 @@ final class MathMLEngineTests: XCTestCase {
         }
     }
 
-    func testSourceRejectedByTheStandardGrammarFallsBackToTheMacroGrammar() throws {
+    // Macro expansion runs before parsing, so the one grammar reads the
+    // expanded tokens of an authored definition.
+    func testAuthoredMacroExpandsBeforeTheOneGrammar() throws {
         let tex = #"\def\f#1{#1+#1}\f{x}"#
         let (engine, request) = try standardRoute(tex, mode: .inline)
-        guard case .rejected = try engine.compile(request) else {
-            return XCTFail("fixture no longer exercises the fallback: the standard grammar accepts it")
+        guard case .compiled = try engine.compile(request) else {
+            return XCTFail("the one grammar rejected an expanded definition")
         }
         let document = try MathMLEngine().render(tex)
         XCTAssertTrue(document.markup.contains("<math"))
         XCTAssertTrue(document.markup.contains(">x</mi>"))
     }
 
-    func testTextOnlySourceFallsBackToTheTextGrammar() throws {
+    func testTextIsPartOfTheOneGrammarInBothModes() throws {
         let tex = #"\text{\'{a}}"#
         let (engine, request) = try standardRoute(tex, mode: .inline)
-        guard case .rejected = try engine.compile(request) else {
-            return XCTFail("fixture no longer exercises the text fallback")
+        guard case .compiled = try engine.compile(request) else {
+            return XCTFail("the one grammar rejected text")
         }
         let document = try MathMLEngine().render(tex)
         XCTAssertTrue(document.markup.contains("<math"))
         XCTAssertTrue(document.markup.contains("<mover"), document.markup)
         XCTAssertTrue(document.markup.contains("ˊ"), document.markup)
-        // The text grammars are inline only.
-        XCTAssertThrowsError(try MathMLEngine().render(tex, mode: .display))
+        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display).markup.contains("ˊ"))
     }
 
     // Until WP1 the standard route refused row distances outside the display

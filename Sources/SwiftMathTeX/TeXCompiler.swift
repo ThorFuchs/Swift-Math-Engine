@@ -59,7 +59,7 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
             let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens)
             parser = try CompatibilityParser(request: request, registry: registry, lexer: lexer,
                                               compilerRevision: producerRevision, fontRecipes: fontRecipes,
-                                              textConstructionEnabled: TeXExpansionStage.enabled)
+                                              textConstructionEnabled: true, expandMacros: true)
             return .compiled(try parser!.run())
         } catch let failure as TeXFailure {
             return reject(failure.code, failure.message, failure.range)
@@ -187,7 +187,8 @@ final class CompatibilityParser {
     var eofOffset: Int { limit < tokens.count ? tokens[limit].range.lowerBound : lexer.bytes.count }
 
     init(request: CompileRequest, registry: RegistrySnapshot, lexer: TeXLexer, compilerRevision: String,
-         fontRecipes: [FontRecipeKey: FontAtomRecipe], textConstructionEnabled: Bool = false) throws {
+         fontRecipes: [FontRecipeKey: FontAtomRecipe], textConstructionEnabled: Bool = false,
+         expandMacros: Bool = false) throws {
         self.request = request; self.lexer = lexer
         self.registry = registry; self.fontRecipes = fontRecipes
         self.textConstructionEnabled = textConstructionEnabled
@@ -199,7 +200,7 @@ final class CompatibilityParser {
         self.remainingDefinitionBytes = request.budgets.sourceBytes
             - ([request.sources.primary] + request.sources.definitions).reduce(0) { $0 + $1.text.utf8.count }
         let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
-        let tape = !TeXExpansionStage.enabled ? authored
+        let tape = !expandMacros ? authored
             : try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })

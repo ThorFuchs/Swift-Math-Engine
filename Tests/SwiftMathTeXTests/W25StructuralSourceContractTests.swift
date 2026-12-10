@@ -211,8 +211,7 @@ final class W25StructuralSourceContractTests: XCTestCase {
         for (source, mode, code) in [(#"\binom{n}"#, MathMode.display, Diagnostic.Code.invalidSyntax),
                                     (#"\middle|x"#, .display, .invalidSyntax),
                                     (#"\begin{align*}a&=b\end{align*}"#, .inline, .invalidSyntax),
-                                    (#"\mathit{\lim}\limits_i"#, .display, .invalidSyntax),
-                                    (#"\text{hello}"#, .display, .unsupportedFeature)] {
+                                    (#"\mathit{\lim}\limits_i"#, .display, .invalidSyntax)] {
             guard case .rejected(let diagnostics) = try compiler.compile(b25Request(source, mode: mode)) else {
                 XCTFail("Expected a distinct structural source refusal"); continue
             }

@@ -122,7 +122,7 @@ final class TeXTextFrame: TeXParseFrame {
         }
         while p.cursor < p.limit {
             let index = p.cursor, token = p.tokens[index], spelling = p.text(at: index)
-            if (TeXExpansionStage.enabled || source.profile == .katex0191TextV3 || source.profile == .katex0191TextV4), let accent = TextAccentCommand(rawValue: spelling) {
+            if let accent = TextAccentCommand(rawValue: spelling) {
                 let commandRange = token.spellingRange
                 p.cursor += 1
                 let argument = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
@@ -178,10 +178,8 @@ final class TeXTextFrame: TeXParseFrame {
                     (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value)
                         || [33,40,41,43,44,45,46,47,58,59,61,63,91,93].contains($0.value)
                 }
-                let pairedDash = !TeXExpansionStage.enabled && spelling == "-" && index + 1 < p.limit && p.text(at: index + 1) == "-"
-                let selectedUnicode = TeXExpansionStage.enabled ? spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy { $0.value == 0x00a3 || SharedTextUnicodeV12.scalars.contains($0.value) }
-                    : ((source.profile == .katex0191TextV2 || source.profile == .katex0191TextV3 || source.profile == .katex0191TextV4) && spelling == "£") || (source.profile == .katex0191TextV4 && ["é", "ü", "α"].contains(spelling))
-                guard (safeASCII && !pairedDash) || selectedUnicode else {
+                let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy { $0.value == 0x00a3 || SharedTextUnicodeV12.scalars.contains($0.value) }
+                guard safeASCII || selectedUnicode else {
                     throw p.failure(.unsupportedFeature, "Text token is outside the bounded text selection")
                 }
                 logical = spelling; kind = .ordinary

@@ -194,9 +194,7 @@ private func relationNode(_ document: ValidatedNotationDocument) throws -> Notat
     for (text, code) in [(#"x_\sqrt x"#, Diagnostic.Code.invalidSyntax),
                          (#"\neq\limits_i"#, .invalidSyntax),
                          (#"\operatorname{\neq}"#, .unsupportedFeature),
-                         (#"\operatorname{{\notin}}"#, .unsupportedFeature),
-                         (#"\text{hello}"#, .unsupportedFeature),
-                         (#"\def\foo{x}\foo"#, .unsupportedFeature)] {
+                         (#"\operatorname{{\notin}}"#, .unsupportedFeature)] {
         guard case .rejected(let diagnostics) = try compiler.compile(everydayRequest(text)) else {
             Issue.record("Expected an explicit unsupported/syntax outcome"); continue
         }

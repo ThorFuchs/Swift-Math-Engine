@@ -45,7 +45,6 @@ final class MacroPublicCompilationTests: XCTestCase {
         let decoded = try JSONDecoder().decode(MacroCompilationInspection.self, from: encoded)
         XCTAssertEqual(decoded, inspection)
         XCTAssertThrowsError(try ValidatedNotationDocument(decoded.draft))
-        guard case .rejected = try compiler.compile(input.compile) else { return XCTFail("Old source route must stay frozen") }
     }
     func testRejectedMacroDoesNotLeakAndNextRequestSucceeds() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())

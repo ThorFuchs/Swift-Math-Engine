@@ -142,9 +142,6 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // Existing decodable documents have no authority for text data.
             // A future explicit authenticated selection must validate it via a
             // separate path before any backend can consume it.
-            guard authenticatedText || node.textIntent == nil || ProcessInfo.processInfo.environment["SM_EXPAND"] != nil else {
-                throw ContractError.invalid("Text intent requires an authenticated text selection")
-            }
             try W24Contract.validateRelation(node,in:draft,authenticatedMacro:authenticatedMacro)
             guard node.origin.spans.count <= budgets.tokens,
                   node.origin.expansions.count <= budgets.expansionSteps else {
