@@ -46,6 +46,17 @@ enum C06Support {
         }
         return value
     }
+    /// The pinned identity of each frozen Greek context; the registries
+    /// themselves were retired with ADR 0001 step 4.
+    static func identity(_ context: KaTeXPreparationContext) throws -> RegistryIdentity {
+        switch context {
+        case .legacy: try RegistrySnapshot.ordinaryASCIIIdentity
+        case .greek95: try RegistrySnapshot.greek95Identity
+        case .greek98: try RegistrySnapshot.greek98Identity
+        case .greek123: try RegistrySnapshot.greek123Identity
+        default: throw ContractError.invalid("C06 controls require their frozen Greek context")
+        }
+    }
     static func entries(_ reference: Reference, context: KaTeXPreparationContext) -> [Expected] {
         reference.records.filter { entry in
             switch context {
@@ -66,7 +77,7 @@ enum C06Support {
         let node = NotationNode(id: .init(rawValue: id), kind: .atom(text: expected.text, role: .identifier,
             atomClass: .ordinary, variant: expected.variant), origin: origin,
             compatibilityFace: try XCTUnwrap(KaTeXAtomFace(rawValue: expected.face)))
-        return try .init(.init(sources: .init(primary: source), registry: registry(context).identity, mode: mode,
+        return try .init(.init(sources: .init(primary: source), registry: identity(context), mode: mode,
             producer: .manualContractFixture(id: "C06.explicit-Greek-direct-notation"), root: node.id, nodes: [node]), budgets: budgets)
     }
     static func write<T: Encodable>(_ value: T, name: String) throws {
