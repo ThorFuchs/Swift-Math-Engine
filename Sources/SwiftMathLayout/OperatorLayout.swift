@@ -46,7 +46,7 @@ extension Worker {
     func symbolOperator(_ intent: OperatorIntent, style: Style, node: NotationNode, nameScope: BuiltinNameScope) throws -> Box {
         if intent.definition?.kind == .builtInName {
             return try builtinName(intent, style: style, node: node, scope: nameScope,
-                correction: metrics.context.usesScopedBuiltinNameCorrection ? .explicitTextItalic : .frozenV7)
+                correction: .explicitTextItalic)
         }
         guard metrics.operatorSelection?.operatorIDs.contains(intent.definitionID) == true,
               let definition = intent.definition, definition.kind == .symbol,

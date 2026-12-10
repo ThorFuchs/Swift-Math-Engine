@@ -20,8 +20,7 @@ enum CompatibilityDisplayLayout {
 extension Worker {
     func compatibilityDisplayPolicy(_ node: NotationNode, intent: TableIntent) throws -> CompatibilityDisplayLayout.Policy? {
         guard intent.environment.isDisplayEnvironment else { return nil }
-        guard metrics.context.usesCompatibilityDisplayContract,
-              metrics.featureSelection?.tier == .stretch,
+        guard metrics.featureSelection?.tier == .stretch,
               request.notation.draft.mode == .display,
               intent.displayProvenance != nil else {
             throw unsupported(node, "Display environment requires the exact display context, request mode and original provenance")

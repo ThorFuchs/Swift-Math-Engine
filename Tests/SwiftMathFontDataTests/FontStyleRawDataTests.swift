@@ -25,10 +25,8 @@ final class FontStyleRawDataTests: XCTestCase {
         XCTAssertEqual(count, 2038)
         XCTAssertNil(KaTeXMetrics.character(65, face: .frakturBold))
         XCTAssertNil(KaTeXMetrics.character(65, face: .caligraphicBold))
-        XCTAssertEqual(KaTeXPreparationContext.legacy.faces.count, 6)
-        XCTAssertEqual(KaTeXPreparationContext.symbolsAll.faces.count, 8)
-        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold).isEmpty)
-        XCTAssertEqual(KaTeXMetrics.preparationGap(scalar: 176, face: .main, context: .symbolsAll),
-            "Unresolved pinned degree: raw TeX advance 0.75em differs from exact Main-Regular native hmtx 0.5em")
+        XCTAssertEqual(KaTeXPreparationContext.w24EverydaySource.faces.count, 8)
+        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold, context: .w24EverydaySource,
+                                                      selection: nil, operatorSelection: nil).isEmpty)
     }
 }

@@ -27,8 +27,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     package static let emptyFractionsRevision = "W20.C.katex-layout.empty-fractions.v2"
     package let metrics: PreparedKaTeXMetrics
     package var producerRevision: String {
-        metrics.context == .w24EverydaySource ? Self.w24Revision : metrics.context == .w23RawDataLiteral ? Self.w23RawDataRevision : metrics.context == .w23CommonSource ? Self.w23Revision : metrics.context == .featuresEmptyFractions ? Self.emptyFractionsRevision : metrics.context == .featuresConvergenceDotless ? "W19.E.katex-layout.convergence.v1" : metrics.context == .featuresDisplayDotlessV2 ? Self.featuresDisplayDotlessV2Revision : metrics.context == .featuresStretchDotlessV2 ? Self.featuresStretchDotlessV2Revision : metrics.context.usesCompatibilityDisplayContract ? Self.featuresDisplayDotlessRevision : metrics.context.usesCompatibilityStretchContract ? Self.featuresStretchDotlessRevision : metrics.context.usesFeatureDotlessContract ? Self.featuresDotlessRevision : metrics.context.usesFeatureContract ? Self.featuresRevision : metrics.context.usesAuthoringStretchContract ? Self.authoringStretchRevision : metrics.context.usesAuthoringContract ? Self.authoringRevision : metrics.context.usesTableStretchContract ? Self.tableStretchRevision : metrics.context.usesTableContract ? Self.tableRevision : metrics.context.usesClasslessMiddlePolicy ? Self.classlessMiddleRevision : metrics.context.usesScopedBuiltinNameCorrection ? Self.scopedBuiltinNameRevision : metrics.context.usesOperatorDelimiterContract ? Self.operatorDelimiterRevision : metrics.context.usesFontStyleContract ? Self.fontStylesRevision : metrics.context.usesSymbolContract ? Self.symbolsRevision :
-            (metrics.context == .legacy ? Self.revision : Self.greekRevision)
+        Self.w24Revision
     }
     package init(metrics: PreparedKaTeXMetrics) { self.metrics = metrics }
 
@@ -47,8 +46,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     /// Bounded combined source route with the same prepared KaTeX text faces.
     package func layoutSharedMacro(_ compilation: AuthenticatedMacroCompilation, spaces: PreparedStyledTextSpaces,
                                   nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
-        guard metrics.context == .w24EverydaySource,
-              spaces.resources == metrics.closure, spaces.unicodeSelection,
+        guard spaces.resources == metrics.closure, spaces.unicodeSelection,
               spaces.sharedV9Accents == true,
               spaces.sharedV11Dotless == true,
               spaces.sharedV12Accents == true,
@@ -61,7 +59,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     }
 
     package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {
-        guard metrics.context == .w24EverydaySource, request.space.resources == metrics.closure,
+        guard request.space.resources == metrics.closure,
               request.space.font == KaTeXFace.main.fontID else {
             return .unsupported([diagnostic(.resourceMismatch, "Text layout requires its exact pinned Main-Regular closure", sourceProfile: .katex0191TextV1)])
         }
@@ -76,7 +74,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     }
 
     package func layoutStyledTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard metrics.context == .w24EverydaySource, !request.spaces.unicodeSelection, request.spaces.resources == metrics.closure,
+        guard !request.spaces.unicodeSelection, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Styled text requires the exact prepared W24 font closure", sourceProfile: .katex0191TextV1)])
         }
@@ -86,7 +84,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     }
 
     package func layoutUnicodeTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard metrics.context == .w24EverydaySource, request.spaces.unicodeSelection,
+        guard request.spaces.unicodeSelection,
               request.compilation.request.selection == .inlineTextV2, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Unicode text requires its exact prepared selection", sourceProfile: .katex0191TextV2)])
@@ -97,7 +95,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     }
 
     package func layoutAccentTextKaTeX(_ request: TextKaTeXStyledRequest) throws -> NativeOutcome {
-        guard metrics.context == .w24EverydaySource, request.spaces.unicodeSelection,
+        guard request.spaces.unicodeSelection,
               request.compilation.request.selection == .inlineTextV3, request.spaces.resources == metrics.closure,
               let mainSpace = request.spaces.space(for: KaTeXFace.main.fontID) else {
             return .unsupported([diagnostic(.resourceMismatch, "Text accents require their exact V3 source and prepared closure", sourceProfile: .katex0191TextV3)])
@@ -114,20 +112,17 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
             return rejection
         }
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
-            self.diagnostic(code,message,spans:spans,sourceProfile:metrics.context == .w23CommonSource || metrics.context == .w23RawDataLiteral || metrics.context == .w24EverydaySource
-                ? request.notation.draft.sources.primary.profile : .katex019)
+            self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
         do {
             return .laidOut(try Worker(request: request, metrics: metrics, textSpace: textSpace, styledSpaces: styledSpaces, unicodeText: unicodeText, accentText: accentText, authenticatedMacro: authenticatedMacro).run())
         } catch let failure as EmptyFractionGeometry.Failure {
-            guard metrics.context.usesEmptyFractionPolicy else { throw failure }
             return .failed([diagnostic(failure.code, failure.message, spans: failure.spans)])
         } catch let failure as Unsupported {
             return .unsupported([diagnostic(.unsupportedFeature, failure.message, spans: failure.spans)])
         } catch ContractError.limitExceeded(let message) {
             return .failed([diagnostic(.resourceExhausted, message)])
         } catch ContractError.invalid(let message) {
-            guard metrics.context.usesEmptyFractionPolicy else { throw ContractError.invalid(message) }
             return .failed([diagnostic(.invalidNotation, message)])
         }
     }
@@ -138,74 +133,41 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
     private func validateLayoutRequest(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
                                        unicodeText: Bool, accentText: Bool, authenticatedMacro: Bool) throws -> NativeOutcome? {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
-            self.diagnostic(code,message,spans:spans,sourceProfile:metrics.context == .w23CommonSource || metrics.context == .w23RawDataLiteral || metrics.context == .w24EverydaySource
-                ? request.notation.draft.sources.primary.profile : .katex019)
+            self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
-        if metrics.context == .w23RawDataLiteral {
-            guard request.notation.draft.registry == (try RawDataContract.sourceRegistry),
-                  request.notation.draft.sources.primary.profile == RawDataContract.sourceProfile,
-                  request.notation.draft.producer == .compatibilityCompiler(revision:RawDataContract.compilerProducer) else {
-                return .unsupported([diagnostic(.resourceMismatch,"Raw literal layout requires its exact pilot source/profile/producer")])
-            }
-        } else if request.notation.draft.nodes.contains(where:{ $0.rawDataAnnotation != nil }) {
+        if request.notation.draft.nodes.contains(where:{ $0.rawDataAnnotation != nil }) {
             return .unsupported([diagnostic(.resourceMismatch,"Raw data metadata requires its separate literal preparation context")])
         }
-        if metrics.context == .w24EverydaySource {
-            let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-                && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
-            let textMatch = textSpace != nil && (accentText
-                ? request.notation.draft.sources.primary.profile == .katex0191TextV3 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.accentCompilerProducer)
-                : unicodeText
-                ? request.notation.draft.sources.primary.profile == .katex0191TextV2 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.unicodeCompilerProducer)
-                : request.notation.draft.sources.primary.profile == .katex0191TextV1 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.compilerProducer))
-            let macroSharedV15 = request.profile == .rhoeTeXMacroSharedV15
-            let macroMatch = authenticatedMacro && (macroSharedV15 ? textSpace != nil : textSpace == nil) && (macroSharedV15)
-                && request.notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
-                && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-                && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
-            guard request.notation.draft.registry == (try W24Contract.sourceRegistry), oldMatch || textMatch || macroMatch else {
-                return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
-            }
-        } else if request.notation.draft.nodes.contains(where: { $0.negatedRelationIntent != nil }) {
-            return .unsupported([diagnostic(.resourceMismatch,"Relation composition requires its explicit W24 preparation context")])
+        let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
+            && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
+        let textMatch = textSpace != nil && (accentText
+            ? request.notation.draft.sources.primary.profile == .katex0191TextV3 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.accentCompilerProducer)
+            : unicodeText
+            ? request.notation.draft.sources.primary.profile == .katex0191TextV2 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.unicodeCompilerProducer)
+            : request.notation.draft.sources.primary.profile == .katex0191TextV1 && request.notation.draft.producer == .compatibilityCompiler(revision:TextCompilationContract.compilerProducer))
+        let macroSharedV15 = request.profile == .rhoeTeXMacroSharedV15
+        let macroMatch = authenticatedMacro && (macroSharedV15 ? textSpace != nil : textSpace == nil) && (macroSharedV15)
+            && request.notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
+            && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
+            && request.notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
+        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), oldMatch || textMatch || macroMatch else {
+            return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
         }
-        if metrics.context == .w23CommonSource {
-            guard request.notation.draft.registry == (try W23Contract.sourceRegistry),
-                  request.notation.draft.sources.primary.profile == W23Contract.sourceProfile,
-                  request.notation.draft.producer == .compatibilityCompiler(revision:W23Contract.compilerProducer) else {
-                return .unsupported([diagnostic(.resourceMismatch,"W23 layout requires its exact common source/profile/producer")])
-            }
-        }
-        guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && metrics.context == .w24EverydaySource && (request.profile == .rhoeTeXMacroSharedV15))), request.resources == metrics.closure else {
+        guard (request.profile == metrics.context.layoutProfile || (authenticatedMacro && request.profile == .rhoeTeXMacroSharedV15)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
         }
-        let expectedContract = metrics.context.usesFeatureContract ? FeatureContract.revision : metrics.context.usesAuthoringContract ? AuthoringContract.revision : metrics.context.usesTableContract ? TableContract.revision : metrics.context.usesOperatorDelimiterContract ? OperatorDelimiterContract.revision : metrics.context.usesFontStyleContract ? FontStyleContract.revision :
-            (metrics.context.usesSymbolContract ? SymbolAtomContract.revision : nil)
-        guard request.notation.draft.atomContractRevision == expectedContract,
-              (!metrics.context.usesSymbolContract || request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
-                  ? metrics.context.notationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion)) else {
+        guard request.notation.draft.atomContractRevision == FeatureContract.revision,
+              request.notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : textSpace == nil
+                  ? metrics.context.notationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) else {
             return .unsupported([diagnostic(.resourceMismatch, "Notation requires its explicit preparation context/schema; historical contexts stay frozen")])
         }
-        if metrics.context.usesFontStyleContract && request.notation.draft.registry != metrics.selection?.registry {
+        if request.notation.draft.registry != metrics.selection?.registry {
             return .unsupported([diagnostic(.resourceMismatch, "Font layout requires its selected registry identity")])
-        }
-        if !metrics.context.usesFeatureDotlessContract {
-            // The additive shared enum is decodable in schema8. Historical
-            // contexts still reject its new provenance even in a manual DTO
-            // carrying an old registry identity; physical target glyphs remain
-            // available through their original, separately admitted tuples.
-            for node in request.notation.draft.nodes {
-                if let expansion = node.origin.expansions.first(where: { $0.pinnedDefinition?.recipe == .dualOutputDotless }) {
-                    return .unsupported([diagnostic(.resourceMismatch,
-                        "Dual-output dotless provenance requires its explicit dotless preparation context",
-                        spans: [expansion.invocation])])
-                }
-            }
         }
         guard request.nominalSize.value <= 4096, request.notation.draft.nodes.count <= 16_384 else {
             return .unsupported([diagnostic(.resourceExhausted, "First-slice size/node limit exceeded")])
         }
-        if metrics.context.usesAuthoringStretchContract && !(0.02 * request.nominalSize.value > 0) {
+        if !(0.02 * request.nominalSize.value > 0) {
             return .failed([diagnostic(.resourceExhausted, "Unrepresentable stretch physical style scale")])
         }
         return nil
@@ -356,12 +318,12 @@ struct Worker {
             let alphabet = node.fontScope ?? inheritedAlphabet
             nameScopes[id] = .init(alphabet: alphabet)
             var style = inherited
-            if metrics.context.usesFontStyleContract, let explicit = node.mathStyle { style = .explicit(explicit) }
+            if let explicit = node.mathStyle { style = .explicit(explicit) }
             if case .fraction(_, _, let override, _) = node.kind {
                 if override == .display { style = .init(level: 0, cramped: false) }
                 if override == .text { style = .init(level: 1, cramped: false) }
             }
-            if metrics.context.usesFeatureContract, let fraction = node.generalizedFractionIntent {
+            if let fraction = node.generalizedFractionIntent {
                 style = FeatureGeometry.style(fraction, inherited: inherited)
             }
             styles[id] = style; order.append(id)
@@ -374,10 +336,10 @@ struct Worker {
                 case .radical(let radicand, _): next = child == radicand ? style.cramp : .init(level: 3, cramped: false)
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
                 case .table(_, let intent): next = .explicit(intent.cellStyle)
-                case .group where metrics.context.usesFeatureContract && node.decorationIntent != nil:
+                case .group where node.decorationIntent != nil:
                     let kind = node.decorationIntent!.kind
                     next = kind.recipe == .brace ? .explicit(.display)
-                        : (metrics.context.usesCompatibilityStretchContract && kind.placement == .below) || kind == .underline ? style : style.cramp
+                        : (kind.placement == .below) || kind == .underline ? style : style.cramp
                 default: next = style
                 }
                 if case .table(_, let intent) = node.kind, intent.resetsCellFont { nextAlphabet = nil }
@@ -409,63 +371,24 @@ struct Worker {
                     box = try authoringSpace(space, node: node, style: style)
                     break
                 }
-                if metrics.context.usesOperatorDelimiterContract, let glue = node.glueIntent {
-                    if metrics.context == .authoringPrimary && glue.mu < 0 {
-                        throw unsupported(node, "Negative legacy glue is reserved and unselected in authoring primary")
-                    }
+                if let glue = node.glueIntent {
                     box = Box(); box.width = glue.mu / 18 * style.parameters.quad * em; box.isGlue = true
                     break
                 }
-                if metrics.context.usesOperatorDelimiterContract, node.fenceIntent != nil {
+                if node.fenceIntent != nil {
                     box = try fence(node, nodes: nodes, styles: styles, boxes: boxes)
                     break
                 }
-                if metrics.context.usesFontStyleContract {
-                    let values = try ids.map(child)
-                    try preflightCombination(values)
-                    box = try fontStyleRow(values, fallback: style)
-                    // A real text owner is one ordinary math atom. Its
-                    // internal letters and math transitions must not leak
-                    // as fragments into the enclosing math list.
-                    if textSpace != nil, node.textIntent?.scopeContent != nil {
-                        box.fragments = nil; box.atom = .ordinary; box.isSymbol = false
-                        box.correctionFamily = nil; box.followingFamily = nil; box.italic = 0
-                    }
-                    break
+                let values = try ids.map(child)
+                try preflightCombination(values)
+                box = try fontStyleRow(values, fallback: style)
+                // A real text owner is one ordinary math atom. Its
+                // internal letters and math transitions must not leak
+                // as fragments into the enclosing math list.
+                if textSpace != nil, node.textIntent?.scopeContent != nil {
+                    box.fragments = nil; box.atom = .ordinary; box.isSymbol = false
+                    box.correctionFamily = nil; box.followingFamily = nil; box.italic = 0
                 }
-                var children = try ids.map(child)
-                if metrics.context.usesSymbolContract && children.count > 1 {
-                    // TeX make_ord/conversion: an unscripted text-font character
-                    // before a same-family character loses only its effective IC.
-                    // The current closed mathit semantics come from a validated
-                    // pinned recipe, never a font filename or source-string scan.
-                    for i in 0..<(children.count - 1) {
-                        if let scalar = textItalicCapital(ids[i], nodes: nodes, allowScripts: false),
-                           textItalicCapital(ids[i + 1], nodes: nodes, allowScripts: true) != nil,
-                           let metric = KaTeXMetrics.character(scalar, face: .mainItalic) {
-                            children[i].width -= metric.italic * em
-                            children[i].italic = 0
-                        }
-                    }
-                }
-                // Pinned buildHTML.ts bin cancellation; mutate only spacing classes.
-                for i in children.indices {
-                    if children[i].atom == .binary {
-                        let left = i == 0 ? nil : children[i - 1].atom
-                        let right = i + 1 == children.count ? nil : children[i + 1].atom
-                        if left == nil || [.binary, .open, .relation, .operator, .punctuation].contains(left!) ||
-                            right == nil || [.relation, .close, .punctuation].contains(right!) { children[i].atom = .ordinary }
-                    }
-                }
-                var row = Box()
-                for i in children.indices {
-                    if i > 0 {
-                        row.width += spacing(children[i - 1].atom, children[i].atom, tight: style.level >= 2,
-                            symbols: metrics.context.usesSymbolContract) * style.parameters.quad * em
-                    }
-                    row.add(children[i], x: row.width, y: 0); row.width += children[i].width
-                }
-                box = row
             case .fraction:
                 box = try layoutSeparated_fraction(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
             case .radical:
@@ -475,28 +398,24 @@ struct Worker {
             case .largeOperator:
                 box = try layoutSeparated_largeOperator(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
             }
-            if metrics.context.usesOperatorDelimiterContract, let intent = node.operatorIntent,
+            if let intent = node.operatorIntent,
                intent.definition?.kind != .symbol {
                 if let character = mathopCharacter(node, nodes: nodes, boxes: boxes) { box = character }
                 box = try sealOperator(box, intent: intent, style: style, node: node)
             }
-            if metrics.context.usesFontStyleContract {
-                box.localStyle = style
-                if let override = node.atomClassOverride { box.atom = override; box.fragments = nil; box.isClasslessMiddle = false }
-            }
-            if metrics.context.usesFeatureContract {
-                try preflightCombination([box])
-            }
+            box.localStyle = style
+            if let override = node.atomClassOverride { box.atom = override; box.fragments = nil; box.isClasslessMiddle = false }
+            try preflightCombination([box])
             guard box.primitives.count <= request.notation.budgets.drawOperations else {
                 throw ContractError.limitExceeded("C layout primitive budget")
             }
             boxes[id] = box
         }
         guard let root = boxes[draft.root] else { throw ContractError.invalid("Missing root layout") }
-        if metrics.context.usesAuthoringContract && root.width < 0, let node = nodes[draft.root] {
+        if root.width < 0, let node = nodes[draft.root] {
             throw unsupported(node, "Signed root advance cannot be represented by the public formula metrics")
         }
-        if metrics.context.usesFeatureContract { try preflightFeatureOutput(root.primitives) }
+        try preflightFeatureOutput(root.primitives)
         var operations: [DisplayOperation] = []
         for primitive in root.primitives {
             switch primitive {
@@ -516,20 +435,9 @@ struct Worker {
                 operations.append(.fillPath(try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top), node: node))
             }
         }
-        let ink = root.ink ?? .init(minX: 0, minY: 0, maxX: 0, maxY: 0)
-        let publicInk: MathRect
-        if metrics.context.usesEmptyFractionPolicy {
-            guard let rootNode = nodes[draft.root] else { throw ContractError.invalid("Missing F0 ink root") }
-            publicInk = try EmptyFractionInkBounds.rect(for: root, root: rootNode, nodes: nodes)
-        } else {
-            publicInk = try rect(ink.minX, ink.minY, ink.maxX - ink.minX, ink.maxY - ink.minY)
-        }
-        let rootAxisMultiplier: Double
-        if metrics.context == .w23RawDataLiteral {
-            rootAxisMultiplier = try rawLiteralRootAxisStyle(root: draft.root, nodes: nodes, styles: styles).multiplier
-        } else {
-            rootAxisMultiplier = metrics.context.usesFontStyleContract ? (styles[draft.root]?.multiplier ?? 1) : 1
-        }
+        guard let rootNode = nodes[draft.root] else { throw ContractError.invalid("Missing F0 ink root") }
+        let publicInk = try EmptyFractionInkBounds.rect(for: root, root: rootNode, nodes: nodes)
+        let rootAxisMultiplier = styles[draft.root]?.multiplier ?? 1
         let formula = try FormulaMetrics(advance: DrawingPoints(root.width), ascent: DrawingPoints(max(0, root.height)),
             descent: DrawingPoints(max(0, root.depth)), mathAxis: DrawingPoints(nominal * 0.25 *
                 rootAxisMultiplier),
@@ -538,31 +446,6 @@ struct Worker {
             producer: .layoutEngine(revision: authenticatedMacro ? (request.profile == .rhoeTeXMacroSharedV15 ? "RC1.S2.C.katex.macro.shared.v15" : "RC1.S2.C.katex.macro.symbols.v1") : accentText ? "E26.C.katex-accent-text.v1" : unicodeText ? "E26.C.katex-unicode-text.v1" : styledSpaces != nil ? "E26.C.katex-styled-text.v2" : textSpace == nil ? KaTeXLayout(metrics: metrics).producerRevision : "E26.C.katex-text.v1"), operations: operations,
             budgets: request.notation.budgets, knownNodes: Set(draft.nodes.map(\.id)))
         return try LayoutResult(request: request, displayList: list)
-    }
-
-    /// Only the explicit literal pilot has metadata wrappers. Their original
-    /// one-body row must be transparent to public root-axis style as well as
-    /// glyph/spacing geometry. Real groups and other atomic boundaries stop the
-    /// search. Ordinary singleton rows do not change the old root style; only
-    /// crossing an authenticated metadata wrapper selects its actual body style.
-    private func rawLiteralRootAxisStyle(root: NodeID, nodes: [NodeID: NotationNode],
-                                         styles: [NodeID: Style]) throws -> Style {
-        guard var result = styles[root] else { throw ContractError.invalid("Missing raw literal root style") }
-        var id = root
-        for _ in 0..<128 {
-            guard let node = nodes[id] else { throw ContractError.invalid("Missing raw literal axis node") }
-            guard case .row(let children) = node.kind, children.count == 1,
-                  node.atomClassOverride == nil, node.operatorIntent == nil, node.fenceIntent == nil,
-                  node.spaceIntent == nil, node.glueIntent == nil, node.decorationIntent == nil,
-                  node.generalizedFractionIntent == nil else { return result }
-            let child = children[0]
-            if node.rawDataAnnotation != nil {
-                guard let bodyStyle = styles[child] else { throw ContractError.invalid("Missing original raw body style") }
-                result = bodyStyle
-            }
-            id = child
-        }
-        throw ContractError.limitExceeded("Raw literal root-axis depth limit 128")
     }
 
     private func fontGlyph(_ recipe: FontAtomRecipe, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
@@ -651,20 +534,18 @@ struct Worker {
                     }
                     box = result; break
                 }
-                if metrics.context.usesFeatureContract, node.decorationIntent != nil {
+                if node.decorationIntent != nil {
                     box = try decoration(node, base: child(body), style: style, scope: nameScopes[id] ?? .init(alphabet: nil), work: &featureBudget)
                     break
                 }
                 var value = try child(body); value.atom = .ordinary; value.italic = 0
-                if metrics.context.usesFeatureContract { value.featureScriptAnchor = nil }
+                value.featureScriptAnchor = nil
                 value.isClasslessMiddle = false
                 value.isSymbol = false
-                if metrics.context.usesFontStyleContract {
-                    if let fragments = value.fragments, fragments.count != 1 {
-                        value.correctionFamily = nil; value.followingFamily = nil
-                    }
-                    value.fragments = nil
+                if let fragments = value.fragments, fragments.count != 1 {
+                    value.correctionFamily = nil; value.followingFamily = nil
                 }
+                value.fragments = nil
                 box = value
         default: throw ContractError.invalid("Unexpected separated layout node")
         }
@@ -676,7 +557,6 @@ struct Worker {
                                 boxes: [NodeID: Box], textStyles: [NodeID: TextStyleIntent],
                                 nameScopes: [NodeID: BuiltinNameScope]) throws -> Box {
         let id = node.id
-        let em = nominal * style.multiplier
         func child(_ id: NodeID) throws -> Box {
             guard let value = boxes[id] else { throw ContractError.invalid("Missing child layout") }
             return value
@@ -684,38 +564,15 @@ struct Worker {
         var box: Box
         switch node.kind {
             case .fraction(let numerator, let denominator, _, let bar):
-                let n = try child(numerator), d = try child(denominator), p = style.parameters
-                if metrics.context.usesFeatureContract, node.generalizedFractionIntent != nil {
+                let n = try child(numerator), d = try child(denominator)
+                if node.generalizedFractionIntent != nil {
                     box = try featureFraction(node, numerator: n, denominator: d, style: style)
                     break
                 }
-                if metrics.context.usesEmptyFractionPolicy {
-                    let plan = try EmptyFractionGeometry.plan(numerator: n, denominator: d, style: style,
-                                                              nominal: nominal, bar: bar, node: node)
-                    try preflightCombination([n, d], additionalOperations: plan.paintsRule ? 1 : 0)
-                    box = plan.box(numerator: n, denominator: d, node: id)
-                    break
-                }
-                if let actual = nodes[numerator] { try requireNonnegativeIntrinsic(n, node: actual) }
-                if let actual = nodes[denominator] { try requireNonnegativeIntrinsic(d, node: actual) }
-                try preflightCombination([n, d], additionalOperations: bar ? 1 : 0)
-                let rule = bar ? p.rule * em : 0
-                let clearance = p.rule * em * (style.level == 0 ? (bar ? 3 : 7) : (bar ? 1 : 3))
-                var up = (style.level == 0 ? p.num1 : (bar ? p.num2 : p.num3)) * em
-                var down = (style.level == 0 ? p.denom1 : p.denom2) * em
-                if bar {
-                    up = max(up, n.depth + p.axis * em + rule / 2 + clearance)
-                    down = max(down, d.height - p.axis * em + rule / 2 + clearance)
-                } else {
-                    let adjustment = max(0, (clearance - (up - n.depth - d.height + down)) / 2)
-                    up += adjustment; down += adjustment
-                }
-                let width = max(n.width, d.width), padding = 0.12 * (metrics.context.usesFontStyleContract ? em : nominal)
-                var fraction = Box(); fraction.width = width + 2 * padding
-                fraction.add(n, x: padding + (width - n.width) / 2, y: up)
-                fraction.add(d, x: padding + (width - d.width) / 2, y: -down)
-                if bar { fraction.addRule(x: padding, y: p.axis * em - rule / 2, width: width, height: rule, node: id) }
-                box = fraction
+                let plan = try EmptyFractionGeometry.plan(numerator: n, denominator: d, style: style,
+                                                          nominal: nominal, bar: bar, node: node)
+                try preflightCombination([n, d], additionalOperations: plan.paintsRule ? 1 : 0)
+                box = plan.box(numerator: n, denominator: d, node: id)
         default: throw ContractError.invalid("Unexpected separated layout node")
         }
         return box
@@ -734,9 +591,6 @@ struct Worker {
         var box: Box
         switch node.kind {
             case .radical(let radicand, let index):
-                guard style.level < 2 || metrics.context.usesFontStyleContract else {
-                    throw unsupported(node, "Roots in script styles are not implemented")
-                }
                 let inner = try child(radicand), p = style.parameters, theta = p.rule * em
                 if let actual = nodes[radicand] { try requireNonnegativeIntrinsic(inner, node: actual) }
                 if let index, let actual = nodes[index] {
@@ -796,7 +650,6 @@ struct Worker {
     func layoutSeparated_scripts(_ node: NotationNode, style: Style, nodes: [NodeID: NotationNode],
                                 boxes: [NodeID: Box], textStyles: [NodeID: TextStyleIntent],
                                 nameScopes: [NodeID: BuiltinNameScope]) throws -> Box {
-        let em = nominal * style.multiplier
         func child(_ id: NodeID) throws -> Box {
             guard let value = boxes[id] else { throw ContractError.invalid("Missing child layout") }
             return value
@@ -811,13 +664,13 @@ struct Worker {
                 if let upper, let hi, let actual = nodes[upper] { try requireNonnegativeIntrinsic(hi, node: actual) }
                 try preflightCombination([base] + [lo, hi].compactMap { $0 })
                 guard let baseNode = nodes[baseID] else { throw ContractError.invalid("Missing script base") }
-                if metrics.context.usesFeatureContract, let decoration = baseNode.decorationIntent,
+                if let decoration = baseNode.decorationIntent,
                    decoration.kind.recipe == .brace, placement == .limits {
                     box = try braceLabel(node, base: base, lower: lo, upper: hi, kind: decoration.kind, style: style)
                     break
                 }
                 let useLimits: Bool
-                if metrics.context.usesOperatorDelimiterContract, let intent = typedOperator(baseNode, nodes: nodes) {
+                if let intent = typedOperator(baseNode, nodes: nodes) {
                     guard metrics.operatorSelection?.operatorIDs.contains(intent.definitionID) == true else {
                         throw unsupported(baseNode, "Unselected finite operator intent")
                     }
@@ -828,10 +681,9 @@ struct Worker {
                     guard placement == .side else { throw unsupported(node, "Limits require a supported large operator") }
                     useLimits = false
                 }
-                box = useLimits ? (metrics.context.usesOperatorDelimiterContract
-                    ? operatorLimits(base: base, lower: lo, upper: hi, style: style)
-                    : limits(base: base, lower: lo, upper: hi, style: style)) :
-                    scripts(base: base, lower: lo, upper: hi, style: style, character: metrics.context.usesFeatureContract ? FeatureContract.nucleus(of: baseID, nodes: nodes) == .character || base.featureScriptAnchor != nil : isCharacter(baseID, nodes: nodes))
+                box = useLimits ? operatorLimits(base: base, lower: lo, upper: hi, style: style) :
+                    scripts(base: base, lower: lo, upper: hi, style: style,
+                            character: FeatureContract.nucleus(of: baseID, nodes: nodes) == .character || base.featureScriptAnchor != nil)
         default: throw ContractError.invalid("Unexpected separated layout node")
         }
         return box
@@ -850,7 +702,7 @@ struct Worker {
         var box: Box
         switch node.kind {
             case .largeOperator(let symbolID, let text, _):
-                if metrics.context.usesOperatorDelimiterContract, let intent = node.operatorIntent {
+                if let intent = node.operatorIntent {
                     box = try symbolOperator(intent, style: style, node: node, nameScope: nameScopes[id] ?? .init(alphabet: nil))
                     break
                 }
@@ -898,33 +750,30 @@ struct Worker {
                     }
                     break
                 }
-                if metrics.context.usesOperatorDelimiterContract, let name = node.operatorNameAtom {
+                if let name = node.operatorNameAtom {
                     guard let recipe = OperatorDelimiterContract.glyphRecipe(id: name.glyphRecipeID) else {
                         throw unsupported(node, "Unknown finite operator-name glyph")
                     }
                     box = try selectedGlyph(recipe, em: em, atom: .ordinary, node: node)
                     break
                 }
-                if metrics.context.usesOperatorDelimiterContract, node.delimiterIntent != nil {
+                if node.delimiterIntent != nil {
                     box = try delimiter(node, style: style, target: nil)
                     break
                 }
-                if metrics.context.usesFontStyleContract, let recipe = node.fontRecipe {
+                if let recipe = node.fontRecipe {
                     box = try fontGlyph(recipe, em: em, atom: atomClass, node: node)
                     break
                 }
                 if let intent = node.compatibilityFace {
-                    let admitted = metrics.context.usesSymbolContract
-                        ? metrics.context.admits(.init(text: text, role: role, atomClass: atomClass, variant: variant,
-                            compatibilityFace: intent, coreText: node.coreText))
-                        : metrics.context != .legacy && intent.admits(text: text, role: role, atomClass: atomClass, variant: variant)
+                    let admitted = metrics.context.admits(.init(text: text, role: role, atomClass: atomClass, variant: variant,
+                        compatibilityFace: intent, coreText: node.coreText))
                     guard admitted, text.unicodeScalars.count == 1,
                           let scalar = text.unicodeScalars.first else {
                         throw unsupported(node, "Explicit atom requires its admitted preparation stage and closed face tuple")
                     }
                     box = try glyph(scalar.value, face: KaTeXFace(intent: intent), em: em, atom: atomClass, node: node)
-                    if metrics.context.usesFontStyleContract,
-                       textItalicCapital(node.id, nodes: nodes, allowScripts: false) != nil {
+                    if textItalicCapital(node.id, nodes: nodes, allowScripts: false) != nil {
                         box.correctionFamily = .mainItalic; box.followingFamily = .mainItalic
                     }
                     break
@@ -1011,37 +860,23 @@ struct Worker {
             }
         }
         for i in children.indices where children[i].atom == .binary {
-            if metrics.context.usesClasslessMiddlePolicy {
-                let left = children[..<i].last(where: { !$0.isGlue })
-                let right = children[(i+1)...].first(where: { !$0.isGlue })
-                // A classless existing neighbor is not the list endpoint. It
-                // blocks class lookup without triggering relation cancellation.
-                let cancelLeft = left == nil || left.map { !$0.isClasslessMiddle &&
-                    [.binary,.open,.relation,.operator,.punctuation].contains($0.atom) } == true
-                let cancelRight = right == nil || right.map { !$0.isClasslessMiddle &&
-                    [.relation,.close,.punctuation].contains($0.atom) } == true
-                if cancelLeft || cancelRight { children[i].atom = .ordinary }
-                continue
-            }
-            let left: AtomClass?
-            let right: AtomClass?
-            if metrics.context.usesOperatorDelimiterContract {
-                left = children[..<i].last(where: { !$0.isGlue })?.atom
-                right = children[(i+1)...].first(where: { !$0.isGlue })?.atom
-            } else {
-                left = i == 0 ? nil : children[i - 1].atom
-                right = i + 1 == children.count ? nil : children[i + 1].atom
-            }
-            if left == nil || [.binary, .open, .relation, .operator, .punctuation].contains(left!) ||
-                right == nil || [.relation, .close, .punctuation].contains(right!) { children[i].atom = .ordinary }
+            let left = children[..<i].last(where: { !$0.isGlue })
+            let right = children[(i+1)...].first(where: { !$0.isGlue })
+            // A classless existing neighbor is not the list endpoint. It
+            // blocks class lookup without triggering relation cancellation.
+            let cancelLeft = left == nil || left.map { !$0.isClasslessMiddle &&
+                [.binary,.open,.relation,.operator,.punctuation].contains($0.atom) } == true
+            let cancelRight = right == nil || right.map { !$0.isClasslessMiddle &&
+                [.relation,.close,.punctuation].contains($0.atom) } == true
+            if cancelLeft || cancelRight { children[i].atom = .ordinary }
         }
         var row = Box()
         for i in children.indices {
-            if i > 0 && !(metrics.context.usesOperatorDelimiterContract && children[i].isGlue) {
+            if i > 0 && !children[i].isGlue {
                 let local = children[i].localStyle ?? fallback
-                let previous = metrics.context.usesOperatorDelimiterContract ? children[..<i].last(where: { !$0.isGlue }) : children[i-1]
+                let previous = children[..<i].last(where: { !$0.isGlue })
                 if let previous, !previous.isClasslessMiddle, !children[i].isClasslessMiddle {
-                    row.width += spacing(previous.atom,children[i].atom,tight:local.level >= 2,symbols:true)
+                    row.width += spacing(previous.atom,children[i].atom,tight:local.level >= 2)
                         * local.parameters.quad * nominal * local.multiplier
                 }
             }
@@ -1052,7 +887,7 @@ struct Worker {
             row.featureSkew = only.featureSkew
             row.correctionFamily = only.correctionFamily; row.followingFamily = only.followingFamily
             row.isClasslessMiddle = only.isClasslessMiddle
-            if metrics.context.usesOperatorDelimiterContract { row.isSymbol = only.isSymbol; row.italic = only.italic }
+            row.isSymbol = only.isSymbol; row.italic = only.italic
         }
         return row
     }
@@ -1096,9 +931,6 @@ struct Worker {
     }
 
     private func glyph(_ scalar: UInt32, face: KaTeXFace, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
-        if let gap = KaTeXMetrics.preparationGap(scalar: scalar, face: face, context: metrics.context) {
-            throw unsupported(node, gap)
-        }
         guard let m = KaTeXMetrics.character(scalar, face: face), let prepared = metrics.glyph(scalar, face: face) else {
             throw unsupported(node, "No exact prepared glyph for \(face.rawValue)/\(scalar)")
         }
@@ -1117,7 +949,7 @@ struct Worker {
     private func scripts(base: Box, lower: Box?, upper: Box?, style: Style, character: Bool) -> Box {
         let em = nominal * style.multiplier, p = style.parameters
         var attachment = base
-        if metrics.context.usesFeatureContract, let anchor = base.featureScriptAnchor {
+        if let anchor = base.featureScriptAnchor {
             attachment.width = anchor.width; attachment.height = anchor.height
             attachment.depth = anchor.depth; attachment.italic = anchor.italic
         }
@@ -1141,54 +973,23 @@ struct Worker {
         }
         if let upper { box.add(upper, x: attachment.width, y: up); extra = max(extra, upper.width) }
         box.width = attachment.width + extra + 0.05 * nominal
-        if metrics.context.usesFontStyleContract { box.followingFamily = base.followingFamily }
+        box.followingFamily = base.followingFamily
         return box
     }
 
-    private func limits(base: Box, lower: Box?, upper: Box?, style: Style) -> Box {
-        let em = nominal * style.multiplier, p = style.parameters
-        let width = max(base.width, lower?.width ?? 0, upper?.width ?? 0)
-        var box = Box(); box.width = width; box.atom = .operator
-        box.add(base, x: (width - base.width) / 2, y: 0)
-        if let upper {
-            let gap = max(0.111 * em, 0.2 * em - upper.depth)
-            box.add(upper, x: (width - upper.width + base.italic) / 2, y: base.height + gap + upper.depth)
-            box.height += p.bigOp5 * em
-        }
-        if let lower {
-            let gap = max(0.166 * em, p.bigOp4 * em - lower.height)
-            box.add(lower, x: (width - lower.width - base.italic) / 2, y: -base.depth - gap - lower.height)
-            box.depth += p.bigOp5 * em
-        }
-        return box
-    }
 
     private func operatorPolicy(_ node: NotationNode, nodes: [NodeID: NotationNode]) -> LimitsPolicy? {
         var current = node
         for _ in 0..<128 {
             switch current.kind {
             case .largeOperator(_, _, let policy): return policy
-            case .row(let ids) where metrics.context.usesFontStyleContract && current.atomClassOverride == nil:
+            case .row(let ids) where current.atomClassOverride == nil:
                 guard ids.count == 1, let id = ids.first, let next = nodes[id] else { return nil }
                 current = next
             default: return nil
             }
         }
         return nil
-    }
-    private func isCharacter(_ id: NodeID, nodes: [NodeID: NotationNode]) -> Bool {
-        var current = id
-        for _ in 0..<128 {
-            switch nodes[current]?.kind {
-            case .atom: return true
-            case .group(let child): current = child
-            case .row(let children) where metrics.context.usesFontStyleContract:
-                guard children.count == 1, let child = children.first else { return false }
-                current = child
-            default: return false
-            }
-        }
-        return false
     }
     /// TeX collapses a single-character group, while an empty/multiple-node
     /// group remains a boundary. Only the measured finite mathit alias family
@@ -1233,7 +1034,7 @@ private func rect(_ x: Double, _ y: Double, _ width: Double, _ height: Double) t
 }
 
 // Pinned spacingData.ts, with mu converted at the current mathematical style.
-private func spacing(_ left: AtomClass, _ right: AtomClass, tight: Bool, symbols: Bool) -> Double {
+private func spacing(_ left: AtomClass, _ right: AtomClass, tight: Bool) -> Double {
     if tight {
         return ((left == .ordinary || left == .close || left == .inner) && right == .operator) ||
             (left == .operator && (right == .ordinary || right == .operator)) ? 3.0 / 18 : 0
@@ -1247,7 +1048,7 @@ private func spacing(_ left: AtomClass, _ right: AtomClass, tight: Bool, symbols
     case .relation: return [.ordinary, .operator, .open, .inner].contains(right) ? 5.0 / 18 : 0
     case .open: return 0
     case .punctuation:
-        if symbols && right == .relation { return 5.0 / 18 }
+        if right == .relation { return 5.0 / 18 }
         return right == .binary ? 0 : 3.0 / 18
     case .inner:
         switch right { case .binary: return 4.0 / 18; case .relation: return 5.0 / 18; case .close: return 0; default: return 3.0 / 18 }

@@ -98,8 +98,7 @@ enum CompatibilityStretchGeometry {
 extension Worker {
     func compatibilityDecoration(_ node: NotationNode, intent: DecorationIntent, base: Box,
                                  style: Style, work: inout FeatureWorkBudget) throws -> Box {
-        guard metrics.context.usesCompatibilityStretchContract,
-              metrics.featureSelection?.tier == .stretch,
+        guard metrics.featureSelection?.tier == .stretch,
               metrics.featureSelection?.admits(intent.kind) == true else {
             throw unsupported(node, "Stretch decoration requires its exact compatibility context")
         }

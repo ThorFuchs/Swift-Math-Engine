@@ -49,128 +49,39 @@ package enum KaTeXFace: String, CaseIterable, Sendable {
 }
 
 /// Explicit prepared scope. Adding an enum face never expands the legacy closure.
+/// The one KaTeX preparation context. The historical W01–W23 contexts were
+/// retired with their registries (ADR 0001 step 4); the raw value is kept.
 package enum KaTeXPreparationContext: String, Codable, CaseIterable, Hashable, Sendable {
-    case legacy = "W01.C.legacy.v1"
-    case greek95 = "W07.C.greek95.v1"
-    case greek98 = "W07.C.greek98.v1"
-    case greek123 = "W07.C.greek123.v1"
-    case symbolsMain = "W08.C.symbolsMain.v1"
-    case symbolsAMS = "W08.C.symbolsAMS.v1"
-    case symbolsAll = "W08.C.symbolsAll.v1"
-
-    case fontStyles = "W09.C.fontStyles.v1"
-    case operatorsAndDelimiters = "W10.C.operatorsAndDelimiters.v1"
-    case operatorsAndDelimitersV2 = "W10.C.operatorsAndDelimiters.v2"
-    case operatorsAndDelimitersV3 = "W12.C.operatorsAndDelimiters.v3"
-    case tablesPrimary = "W13.C.tables-primary.v1"
-    case tablesStretch = "W13.C.tables-stretch.v1"
-    case authoringPrimary = "W14.C.authoring-primary.v1"
-    case authoringStretch = "W14.C.authoring-stretch.v1"
-    case featuresPrimary = "W16.C.features-primary.v1"
-    case featuresPrimaryDotless = "W16.C.features-primary-dotless.v1"
-    case featuresStretchDotless = "W18.C.features-stretch-dotless.v1"
-    case featuresDisplayDotless = "W18.C.features-display-dotless.v1"
-    case featuresStretchDotlessV2 = "W18.C.features-stretch-dotless.v2"
-    case featuresDisplayDotlessV2 = "W18.C.features-display-dotless.v2"
-    case featuresConvergenceDotless = "W19.E.features-convergence-dotless.v1"
-    /// Same finite source/resources as convergence; explicit repaired layout policy.
-    case featuresEmptyFractions = "W20.E.features-empty-fractions.v1"
-    /// Explicit new source binding with the frozen physical KaTeX inventory.
-    case w23CommonSource = "W23.C.katex-common.v1"
-    case w23RawDataLiteral = "W23.C.katex-raw-data-literal.v1"
     case w24EverydaySource = "W24.C.katex-everyday.v1"
-    package var usesEmptyFractionPolicy: Bool { self == .featuresEmptyFractions || self == .w23CommonSource || self == .w23RawDataLiteral || self == .w24EverydaySource }
-    package var sourceProfile: SourceProfile { self == .w24EverydaySource ? W24Contract.sourceProfile : self == .w23RawDataLiteral ? RawDataContract.sourceProfile : self == .w23CommonSource ? W23Contract.sourceProfile : .katex019 }
-    package var usesCompatibilityRegistrationContract: Bool { self == .featuresStretchDotlessV2 || self == .featuresDisplayDotlessV2 || self == .featuresConvergenceDotless || self == .featuresEmptyFractions || self == .w23CommonSource || self == .w23RawDataLiteral || self == .w24EverydaySource }
-    package var usesCompatibilityDisplayContract: Bool { self == .featuresDisplayDotless || self == .featuresDisplayDotlessV2 || self == .featuresConvergenceDotless || self == .featuresEmptyFractions || self == .w23CommonSource || self == .w23RawDataLiteral || self == .w24EverydaySource }
-    package var usesCompatibilityStretchContract: Bool { self == .featuresStretchDotless || self == .featuresStretchDotlessV2 || usesCompatibilityDisplayContract }
-    package var usesFeatureDotlessContract: Bool { self == .featuresPrimaryDotless || usesCompatibilityStretchContract }
-    package var usesFeatureContract: Bool { self == .featuresPrimary || usesFeatureDotlessContract }
-    package var usesAuthoringStretchContract: Bool { self == .authoringStretch || usesFeatureContract }
-    package var usesAuthoringContract: Bool { self == .authoringPrimary || usesAuthoringStretchContract }
-    package var usesTableStretchContract: Bool { self == .tablesStretch }
-    package var usesTableContract: Bool { self == .tablesPrimary || usesTableStretchContract || usesAuthoringContract }
+    package var sourceProfile: SourceProfile { W24Contract.sourceProfile }
+    package var layoutProfile: LayoutProfile { .rhoeTeXW24 }
+    package var notationSchemaVersion: Int { W24Contract.notationSchemaVersion }
     package func admitsTableEnvironment(_ environment: TableEnvironment) -> Bool {
-        guard usesTableContract else { return false }
-        if environment.isDisplayEnvironment { return usesCompatibilityDisplayContract }
-        if TableEnvironment.primary.contains(environment) { return true }
-        guard usesTableStretchContract || usesAuthoringContract else { return false }
-        // Finite activated W13 tier, not implicit admission of future enum cases.
+        if environment.isDisplayEnvironment || TableEnvironment.primary.contains(environment) { return true }
+        // Finite activated tier, not implicit admission of future enum cases.
         return [TableEnvironment.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar,
                 .VmatrixStar, .subarray, .aligned, .gathered, .alignedat].contains(environment)
     }
-    package var usesClasslessMiddlePolicy: Bool { self == .operatorsAndDelimitersV3 || usesTableContract }
-    package var usesScopedBuiltinNameCorrection: Bool { self == .operatorsAndDelimitersV2 || usesClasslessMiddlePolicy }
-    package var usesOperatorDelimiterContract: Bool { self == .operatorsAndDelimiters || usesScopedBuiltinNameCorrection }
-    package var usesFontStyleContract: Bool { self == .fontStyles || usesOperatorDelimiterContract }
-    package var notationSchemaVersion: Int {
-        if self == .w24EverydaySource { return W24Contract.notationSchemaVersion }
-        if usesFeatureContract { return FeatureContract.schemaVersion }
-        if usesAuthoringContract { return AuthoringContract.schemaVersion }
-        if usesTableContract { return TableContract.schemaVersion }
-        if usesOperatorDelimiterContract { return OperatorDelimiterContract.schemaVersion }
-        return usesFontStyleContract ? FontStyleContract.schemaVersion : (usesSymbolContract ? SymbolAtomContract.schemaVersion : (self == .legacy ? 1 : 2))
-    }
-    package var usesSymbolContract: Bool {
-        switch self {
-        case .symbolsMain, .symbolsAMS, .symbolsAll, .fontStyles, .operatorsAndDelimiters, .operatorsAndDelimitersV2, .operatorsAndDelimitersV3, .tablesPrimary, .tablesStretch, .authoringPrimary, .authoringStretch, .featuresPrimary, .featuresPrimaryDotless, .featuresStretchDotless, .featuresDisplayDotless, .featuresStretchDotlessV2, .featuresDisplayDotlessV2, .featuresConvergenceDotless, .featuresEmptyFractions, .w23CommonSource, .w23RawDataLiteral, .w24EverydaySource: true
-        default: false
-        }
-    }
-    package var layoutProfile: LayoutProfile { self == .w24EverydaySource ? .rhoeTeXW24 : self == .w23RawDataLiteral ? .rhoeTeXW23RawDataLiteralV1 : self == .w23CommonSource ? .rhoeTeXW23 : self == .featuresEmptyFractions ? .rhoeTeXFeaturesV7 : self == .featuresConvergenceDotless ? .rhoeTeXFeaturesV6 : self == .featuresDisplayDotlessV2 ? .rhoeTeXFeaturesV5 : self == .featuresStretchDotlessV2 ? .rhoeTeXFeaturesV4 : usesCompatibilityDisplayContract ? .rhoeTeXFeaturesV3 : usesCompatibilityStretchContract ? .rhoeTeXFeaturesV2 : usesFeatureContract ? .rhoeTeXFeaturesV1 : usesAuthoringStretchContract ? .rhoeTeXAuthoringV2 : usesAuthoringContract ? .rhoeTeXAuthoringV1 : usesTableStretchContract ? .rhoeTeXTableV2 : usesTableContract ? .rhoeTeXTableV1 : usesClasslessMiddlePolicy ? .rhoeTeXOperatorDelimiterV3 : usesScopedBuiltinNameCorrection ? .rhoeTeXOperatorDelimiterV2 : (usesOperatorDelimiterContract ? .rhoeTeXOperatorDelimiterV1 : (usesFontStyleContract ? .rhoeTeXFontStyleV1 : (usesSymbolContract ? .rhoeTeXQualityV1 : .katex019))) }
 
     /// Exact independent authority, checked before font loading and again when
-    /// freezing portable metrics. Old contexts prohibit the new selection.
+    /// freezing portable metrics.
     package func validateAuthoringSelection(_ selection: AuthoringSelection?, registry: RegistryIdentity?) throws {
-        guard usesAuthoringContract == (selection != nil) else {
-            throw ContractError.invalid("Authoring preparation requires its explicit selection; old contexts prohibit it")
-        }
-        if let selection {
-            if usesFeatureContract {
-                guard selection.tier == .stretch, selection.registry == registry else {
-                    throw ContractError.invalid("Feature inherited authoring selection mismatch")
-                }
-                return
-            }
-            let tier: AuthoringTier = usesAuthoringStretchContract ? .stretch : .primary
-            let revision = usesAuthoringStretchContract ? "E14.authoring-stretch.v1" : "E14.authoring-primary.v1"
-            let digest = usesAuthoringStretchContract
-                ? "327393461765387aba5b49499b5b38b8c6a6a3caf91cf2cf4a1953bbd2e39231"
-                : "4d2fc525df96125b79a0e26985c965deeea4cb79dee7aefa17e2137551eb7fcb"
-            guard selection.tier == tier, selection.registry == registry,
-                  selection.registry.revision == revision, selection.registry.digest.hex == digest else {
-                throw ContractError.invalid("Authoring preparation requires the exact released registry/tier")
-            }
+        guard let selection, selection.tier == .stretch, selection.registry == registry else {
+            throw ContractError.invalid("Authoring preparation requires its explicit inherited stretch selection")
         }
     }
 
-    /// Preparation stage is independent of registry spelling/dispatch. Greek tuples
-    /// remain available in each additive stage; new tuples require the E contract.
+    /// Greek tuples are always available; the others need the E contract.
     package func admits(_ tuple: SymbolAtomTuple) -> Bool {
-        guard usesSymbolContract else { return false }
         if tuple.coreText == nil && tuple.compatibilityFace.admits(text: tuple.text, role: tuple.role,
             atomClass: tuple.atomClass, variant: tuple.variant) { return true }
-        guard SymbolAtomContract.admits(text: tuple.text, role: tuple.role,
+        return SymbolAtomContract.admits(text: tuple.text, role: tuple.role,
             atomClass: tuple.atomClass, variant: tuple.variant, compatibilityFace: tuple.compatibilityFace,
-            coreText: tuple.coreText) else { return false }
-        switch self {
-        case .symbolsMain: return tuple.compatibilityFace == .mainRegular && [.binary, .relation, .punctuation].contains(tuple.atomClass)
-        case .symbolsAMS: return [.mainRegular, .amsRegular].contains(tuple.compatibilityFace)
-            && [.binary, .relation, .punctuation].contains(tuple.atomClass)
-        case .symbolsAll, .fontStyles, .operatorsAndDelimiters, .operatorsAndDelimitersV2, .operatorsAndDelimitersV3, .tablesPrimary, .tablesStretch, .authoringPrimary, .authoringStretch, .featuresPrimary, .featuresPrimaryDotless, .featuresStretchDotless, .featuresDisplayDotless, .featuresStretchDotlessV2, .featuresDisplayDotlessV2, .featuresConvergenceDotless, .featuresEmptyFractions, .w23CommonSource, .w23RawDataLiteral, .w24EverydaySource: return true
-        default: return false
-        }
+            coreText: tuple.coreText)
     }
 
-    package var faces: [KaTeXFace] {
-        let historical: [KaTeXFace] = [.main, .mathItalic, .size1, .size2, .size3, .size4]
-        switch self {
-        case .legacy, .greek95: return historical
-        case .greek98: return historical + [.ams]
-        case .greek123, .symbolsMain, .symbolsAMS, .symbolsAll: return historical + [.ams, .mainItalic]
-        case .fontStyles, .operatorsAndDelimiters, .operatorsAndDelimitersV2, .operatorsAndDelimitersV3, .tablesPrimary, .tablesStretch, .authoringPrimary, .authoringStretch, .featuresPrimary, .featuresPrimaryDotless, .featuresStretchDotless, .featuresDisplayDotless, .featuresStretchDotlessV2, .featuresDisplayDotlessV2, .featuresConvergenceDotless, .featuresEmptyFractions, .w23CommonSource, .w23RawDataLiteral, .w24EverydaySource: return historical + [.ams, .mainItalic] // Base only; selected faces require instance selection.
-        }
-    }
+    /// Base faces only; selected faces require instance selection.
+    package var faces: [KaTeXFace] { [.main, .mathItalic, .size1, .size2, .size3, .size4, .ams, .mainItalic] }
 }
 
 /// TeX em dimensions, deliberately distinct from native ink and drawing points.
@@ -183,38 +94,13 @@ package struct KaTeXCharacterMetrics: Hashable, Sendable {
 }
 
 package enum KaTeXMetrics {
-    package static let revision = "W01.C.katex-metrics.v1"
     package static let w24Revision = "W24.C.katex-metrics.everyday.v1"
-    package static let w23Revision = "W23.C.katex-metrics.common.v1"
-    package static let w23RawDataRevision = "W23.C.katex-metrics.raw-data-literal.v1"
-    package static let greekRevision = "W07.C.katex-metrics.v2"
-    package static let symbolsRevision = "W08.C.katex-metrics.v3"
-    package static let fontStylesRevision = "W09.C.katex-metrics.v4"
-    package static let operatorDelimiterRevision = "W10.C.katex-metrics.v5"
-    package static let tableRevision = "W13.C.katex-metrics.tables.v1"
-    package static let tableStretchRevision = "W13.C.katex-metrics.tables.v2"
-    package static let authoringRevision = "W14.C.katex-metrics.authoring.v1"
-    package static let authoringStretchRevision = "W14.C.katex-metrics.authoring-stretch.v1"
-    package static let featuresRevision = "W16.C.katex-metrics.features.v1"
-    package static let featuresDotlessRevision = "W16.C.katex-metrics.features-dotless.v1"
-    package static let featuresStretchDotlessRevision = "W18.C.katex-metrics.features-stretch-dotless.v1"
-    package static let featuresStretchDotlessV2Revision = "W18.C.katex-metrics.features-stretch-dotless.v2"
-    package static let featuresDisplayDotlessRevision = "W18.C.katex-metrics.features-display-dotless.v1"
-    package static let featuresDisplayDotlessV2Revision = "W18.C.katex-metrics.features-display-dotless.v2"
-    /// Explicit unresolved pinned-data mismatch, not fallback or a relaxed
-    /// hmtx guard. The other finite tuples can prepare; this exact glyph cannot.
-    package static func preparationGap(scalar: UInt32, face: KaTeXFace, context: KaTeXPreparationContext) -> String? {
-        if context == .symbolsAll && face == .main && scalar == 0x00b0 {
-            return "Unresolved pinned degree: raw TeX advance 0.75em differs from exact Main-Regular native hmtx 0.5em"
-        }
-        return nil
-    }
     package static func character(_ scalar: UInt32, face: KaTeXFace) -> KaTeXCharacterMetrics? {
         tables[face]?[scalar] ?? greekTables[face]?[scalar] ?? symbolTables[face]?[scalar] ?? fontStyleTables[face]?[scalar]
     }
     package static func preparationFaces(context: KaTeXPreparationContext, selection: FontStyleSelection? = nil,
                                         operatorSelection: OperatorDelimiterSelection? = nil) -> [KaTeXFace] {
-        guard context.usesFontStyleContract, let selection else { return context.faces }
+        guard let selection else { return context.faces }
         let used = Set(selection.recipes.filter { $0.nativeGap == nil }.flatMap {
             [KaTeXFace(fontFace: $0.physicalFace), KaTeXFace(fontFace: $0.metricFace)] } +
             (operatorSelection?.glyphRecipes.flatMap { [KaTeXFace(fontFace: $0.physicalFace), KaTeXFace(fontFace: $0.metricFace)] } ?? []))
@@ -295,24 +181,12 @@ package enum KaTeXMetrics {
             return effective
         }
     }
-    /// A bounded first slice: ASCII mathematical atoms and the sum operator.
-    /// Text shaping, Unicode alias resolution and fallback belong to other stages.
-    package static func preparationScalars(face: KaTeXFace, context: KaTeXPreparationContext = .legacy,
-        selection: FontStyleSelection? = nil, operatorSelection: OperatorDelimiterSelection? = nil) -> [UInt32] {
-        if context.usesFontStyleContract {
-            guard let selection else { return [] }
-            let old = preparationScalars(face: face, context: .symbolsAll)
-            let explicit = selection.recipes.filter { $0.nativeGap == nil && KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar)
-            let operators = operatorSelection?.glyphRecipes.filter { KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar) ?? []
-            let accents = context.usesFeatureContract ? KaTeXFeatureMetrics.scalars(face: face) : []
-            // Only this explicit new source context prepares the pinned Main slash.
-            // Geometry and logical zero advance remain C-owned; raw metrics are unchanged.
-            let relation: [UInt32] = context == .w24EverydaySource && [.main,.mainBold].contains(face) ? [0xE020] : []
-            return Array(Set(old + explicit + operators + accents + relation)).sorted()
-        }
-        guard context.faces.contains(face), let table = tables[face] ?? greekTables[face] else { return [] }
+    /// The finite base set: ASCII and Greek atoms of the base faces, the sum
+    /// operator and the admitted symbol tuples. The pinned Main-Regular degree
+    /// stays out: its raw TeX advance 0.75em differs from the native hmtx 0.5em.
+    private static func baseScalars(face: KaTeXFace) -> [UInt32] {
+        guard KaTeXPreparationContext.w24EverydaySource.faces.contains(face), let table = tables[face] ?? greekTables[face] else { return [] }
         let historical = table.keys.filter { (33...126).contains($0) || $0 == 0x2211 }
-        guard context != .legacy else { return historical.sorted() }
         let intent: KaTeXAtomFace
         switch face {
         case .main: intent = .mainRegular
@@ -326,15 +200,23 @@ package enum KaTeXMetrics {
             guard let scalar = UnicodeScalar($0) else { return false }
             return intent.admits(text: String(scalar), role: .identifier, atomClass: .ordinary, variant: variant)
         }
-        let symbols = context.usesSymbolContract ? SymbolAtomContract.additionalTuples.filter {
-            $0.compatibilityFace == intent && context.admits($0)
+        let symbols = SymbolAtomContract.additionalTuples.filter {
+            $0.compatibilityFace == intent && KaTeXPreparationContext.w24EverydaySource.admits($0)
         }.compactMap { tuple -> UInt32? in
             guard tuple.text.unicodeScalars.count == 1 else { return nil }
             return tuple.text.unicodeScalars.first?.value
-        } : []
-        return Set(historical + explicit + symbols).filter {
-            preparationGap(scalar: $0, face: face, context: context) == nil
-        }.sorted()
+        }
+        return Set(historical + explicit + symbols).filter { !(face == .main && $0 == 0x00b0) }.sorted()
+    }
+    package static func preparationScalars(face: KaTeXFace, context: KaTeXPreparationContext,
+        selection: FontStyleSelection? = nil, operatorSelection: OperatorDelimiterSelection? = nil) -> [UInt32] {
+        guard let selection else { return [] }
+        let explicit = selection.recipes.filter { $0.nativeGap == nil && KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar)
+        let operators = operatorSelection?.glyphRecipes.filter { KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar) ?? []
+        // The pinned Main slash for negated relations. Geometry and logical
+        // zero advance remain C-owned; raw metrics are unchanged.
+        let relation: [UInt32] = [.main, .mainBold].contains(face) ? [0xE020] : []
+        return Array(Set(baseScalars(face: face) + explicit + operators + KaTeXFeatureMetrics.scalars(face: face) + relation)).sorted()
     }
 }
 
@@ -392,10 +274,7 @@ package struct PreparedKaTeXMetrics: Sendable {
     package func preparationScalars(face: KaTeXFace) -> [UInt32] {
         KaTeXMetrics.preparationScalars(face: face, context: context, selection: selection, operatorSelection: operatorSelection)
     }
-    package var producerRevision: String {
-        context == .w24EverydaySource ? KaTeXMetrics.w24Revision : context == .w23RawDataLiteral ? KaTeXMetrics.w23RawDataRevision : context == .w23CommonSource ? KaTeXMetrics.w23Revision : (context == .featuresConvergenceDotless || context == .featuresEmptyFractions) ? "W19.E.katex-metrics.convergence.v1" : context == .featuresDisplayDotlessV2 ? KaTeXMetrics.featuresDisplayDotlessV2Revision : context == .featuresStretchDotlessV2 ? KaTeXMetrics.featuresStretchDotlessV2Revision : context.usesCompatibilityDisplayContract ? KaTeXMetrics.featuresDisplayDotlessRevision : context.usesCompatibilityStretchContract ? KaTeXMetrics.featuresStretchDotlessRevision : context.usesFeatureDotlessContract ? KaTeXMetrics.featuresDotlessRevision : context.usesFeatureContract ? KaTeXMetrics.featuresRevision : context.usesAuthoringStretchContract ? KaTeXMetrics.authoringStretchRevision : context.usesAuthoringContract ? KaTeXMetrics.authoringRevision : context.usesTableStretchContract ? KaTeXMetrics.tableStretchRevision : context.usesTableContract ? KaTeXMetrics.tableRevision : context.usesOperatorDelimiterContract ? KaTeXMetrics.operatorDelimiterRevision : context.usesFontStyleContract ? KaTeXMetrics.fontStylesRevision : context.usesSymbolContract ? KaTeXMetrics.symbolsRevision :
-            (context == .legacy ? KaTeXMetrics.revision : KaTeXMetrics.greekRevision)
-    }
+    package var producerRevision: String { KaTeXMetrics.w24Revision }
     private let glyphs: [KaTeXFace: [UInt32: PreparedKaTeXGlyph]]
     // Immutable bounded indexes over exactly the selected E-owned records.
     // They retain portable values only, never notation, layout results or Apple handles.
@@ -403,23 +282,21 @@ package struct PreparedKaTeXMetrics: Sendable {
     private let operatorByPhysical: [OperatorKey: OperatorGlyphRecipe]
     private let operatorMetrics: [String: KaTeXCharacterMetrics]
     package init(closure: FontClosure, glyphs: [KaTeXFace: [UInt32: PreparedKaTeXGlyph]],
-                context: KaTeXPreparationContext = .legacy, selection: FontStyleSelection? = nil,
+                context: KaTeXPreparationContext, selection: FontStyleSelection? = nil,
                 operatorSelection: OperatorDelimiterSelection? = nil, tableSelection: TableSelection? = nil,
                 authoringSelection: AuthoringSelection? = nil, featureSelection: FeatureSelection? = nil) throws {
-        guard context.usesFontStyleContract == (selection != nil) else {
-            throw ContractError.invalid("Font metrics require exact explicit selection; old contexts prohibit it")
+        guard selection != nil else {
+            throw ContractError.invalid("Font metrics require their exact explicit selection")
         }
-        guard context.usesOperatorDelimiterContract == (operatorSelection != nil),
-              operatorSelection == nil || operatorSelection?.fontStyle == selection else {
+        guard operatorSelection != nil, operatorSelection?.fontStyle == selection else {
             throw ContractError.invalid("Prepared operator metrics require exact matching explicit selection")
         }
-        guard context.usesTableContract == (tableSelection != nil),
-              tableSelection == nil || (tableSelection?.registry == operatorSelection?.registry &&
-                tableSelection?.environments.allSatisfy({ context.admitsTableEnvironment($0) }) == true) else {
+        guard let tableSelection, tableSelection.registry == operatorSelection?.registry,
+              tableSelection.environments.allSatisfy({ context.admitsTableEnvironment($0) }) else {
             throw ContractError.invalid("Prepared table metrics require their matching finite selection")
         }
-        try context.validateFeatureSelection(featureSelection, registry: tableSelection?.registry)
-        try context.validateAuthoringSelection(authoringSelection, registry: tableSelection?.registry)
+        try context.validateFeatureSelection(featureSelection, registry: tableSelection.registry)
+        try context.validateAuthoringSelection(authoringSelection, registry: tableSelection.registry)
         let faces = KaTeXMetrics.preparationFaces(context: context, selection: selection, operatorSelection: operatorSelection)
         guard case .katexCompatibility(let commit, let inventory) = closure.resolution,
               commit == EngineContract.katexCommit,

@@ -2,11 +2,8 @@ import SwiftMathModel
 
 extension Worker {
     func authoringSpace(_ intent: ExplicitSpaceIntent, node: NotationNode, style: Style) throws -> Box {
-        guard metrics.context.usesAuthoringContract, metrics.authoringSelection != nil else {
+        guard metrics.authoringSelection != nil else {
             throw unsupported(node, "Explicit space requires its matching released authoring selection")
-        }
-        guard !intent.isNegative || metrics.context.usesAuthoringStretchContract || request.profile == .rhoeTeXW24 else {
-            throw unsupported(node, "Negative explicit space is reserved and unselected in authoring primary")
         }
         var box = Box()
         switch intent.unit {

@@ -65,7 +65,7 @@ final class KaTeXFonts {
                 postScriptName: "KaTeX_" + face.rawValue, glyphCount: UInt32(sfnt.glyphCount), unitsPerEm: sfnt.unitsPerEm))
             var glyphs: [UInt32: PreparedKaTeXGlyph] = [:]
             for scalar in KaTeXMetrics.preparationScalars(face: face, context: context, selection: selection, operatorSelection: op) {
-                let expected = context.usesFontStyleContract ? KaTeXMetrics.physicalAdvance(scalar, face: face) : KaTeXMetrics.character(scalar, face: face)?.advance
+                let expected = KaTeXMetrics.physicalAdvance(scalar, face: face)
                 guard let expected, let o = observed[face]?[scalar], o.g != 0 else { throw Failure(stage: "resources", message: "Unprepared scalar \(face.rawValue)/\(scalar)") }
                 guard abs(o.a / 1000 - expected) <= 0.000001 else { throw Failure(stage: "resources", message: "advance mismatch \(face.rawValue)/\(scalar)") }
                 let ink = o.i ?? [0, 0, 0, 0]

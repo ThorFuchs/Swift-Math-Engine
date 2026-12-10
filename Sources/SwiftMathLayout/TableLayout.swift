@@ -6,8 +6,7 @@ extension Worker {
     func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
                style: Style, boxes: [NodeID: Box], nodes: [NodeID: NotationNode],
                decorationBudget: inout TableDecorationBudget) throws -> Box {
-        guard metrics.context.usesTableContract,
-              metrics.tableSelection?.environments.contains(intent.environment) == true,
+        guard metrics.tableSelection?.environments.contains(intent.environment) == true,
               metrics.context.admitsTableEnvironment(intent.environment) else {
             throw unsupported(node, "Table environment requires its matching explicit finite preparation selection")
         }
@@ -52,41 +51,31 @@ extension Worker {
             }
         }
         var rowGaps: [Double] = [], horizontal: [Int] = [], vertical: [Int] = []
-        let stretchAuthoring = metrics.context.usesAuthoringStretchContract
         var horizontalDashed: [Bool] = [], verticalDashed: [Bool] = []
         if let authoring = intent.authoring {
-            guard metrics.context.usesAuthoringContract, metrics.authoringSelection != nil else {
+            guard metrics.authoringSelection != nil else {
                 throw unsupported(node, "Table authoring requires its exact released selection")
             }
             rowGaps = Array(repeating: 0, count: rows.count)
             horizontal = Array(repeating: 0, count: rows.count + 1)
             vertical = Array(repeating: 0, count: columns + 1)
             for distance in authoring.rowDistances {
-                guard distance.length.value >= 0 || stretchAuthoring else {
-                    throw Unsupported(message: "Negative row distance is reserved in authoring primary", spans: distance.origin.spans)
-                }
                 let converted: Double
                 switch distance.length.unit {
                 case .pt: converted = try ExplicitSpaceGeometry.texPoints(distance.length.value, nominal: nominal)
                 case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal)
                 case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal)
                 }
-                if stretchAuthoring && distance.length.value != 0 && converted == 0 {
+                if distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")
                 }
                 rowGaps[distance.row] = converted
             }
             for rule in authoring.horizontalRules {
-                guard stretchAuthoring || (rule.style == .solid && horizontal[rule.boundary] == 0) else {
-                    throw Unsupported(message: "Dashed/repeated horizontal rules are reserved in authoring primary", spans: rule.origin.spans)
-                }
                 horizontal[rule.boundary] += 1
                 horizontalDashed.append(rule.style == .dashed)
             }
             for rule in authoring.verticalRules {
-                guard stretchAuthoring || (rule.style == .solid && vertical[rule.boundary] == 0) else {
-                    throw Unsupported(message: "Dashed/repeated vertical rules are reserved in authoring primary", spans: rule.origin.spans)
-                }
                 vertical[rule.boundary] += 1
                 verticalDashed.append(rule.style == .dashed)
             }
@@ -97,20 +86,19 @@ extension Worker {
                 axis: style.parameters.axis * em,
                 interRowDepth: (intent.isAlignment || intent.environment == .gathered || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
                 rowGaps: rowGaps, horizontalRuleCounts: horizontal, verticalRuleCounts: vertical,
-                ruleThickness: metrics.context.usesAuthoringContract
-                    ? max(style.parameters.arrayRuleWidth, AuthoringContract.minimumRuleThickness) * em : 0,
-                repeatedHorizontalSeparation: metrics.context.usesAuthoringContract ? 0.25 * em : 0,
-                repeatedVerticalSeparation: metrics.context.usesAuthoringContract ? style.parameters.doubleRuleSep * em : 0,
+                ruleThickness: max(style.parameters.arrayRuleWidth, AuthoringContract.minimumRuleThickness) * em,
+                repeatedHorizontalSeparation: 0.25 * em,
+                repeatedVerticalSeparation: style.parameters.doubleRuleSep * em,
                 tableNode: node.id,
-                maximumRules: metrics.context.usesAuthoringContract ? AuthoringContract.maximumRuleRecords : 0,
-                maximumRulesPerBoundary: metrics.context.usesAuthoringContract ? AuthoringContract.maximumRulesPerBoundary : 0,
-                horizontalDashed: stretchAuthoring ? horizontalDashed : [],
-                verticalDashed: stretchAuthoring ? verticalDashed : [],
-                endpointDash: stretchAuthoring ? ExplicitSpaceGeometry.texPoints(4, nominal: nominal) : 0,
-                remainingDecorationOperations: stretchAuthoring ? decorationBudget.remaining : nil,
+                maximumRules: AuthoringContract.maximumRuleRecords,
+                maximumRulesPerBoundary: AuthoringContract.maximumRulesPerBoundary,
+                horizontalDashed: horizontalDashed,
+                verticalDashed: verticalDashed,
+                endpointDash: ExplicitSpaceGeometry.texPoints(4, nominal: nominal),
+                remainingDecorationOperations: decorationBudget.remaining,
                 maximumCells: min(TableContract.maximumCells, request.notation.budgets.nodes),
                 maximumOperations: request.notation.budgets.drawOperations)
-            if stretchAuthoring { try decorationBudget.charge(geometry.decorationOperations) }
+            try decorationBudget.charge(geometry.decorationOperations)
             return geometry.box
         } catch TableLayoutGeometry.Unavailable.zeroRuleExtent {
             let spans = (intent.authoring?.horizontalRules ?? []).flatMap { $0.origin.spans }

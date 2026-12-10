@@ -24,8 +24,7 @@ extension Worker {
     }
     func decoration(_ node: NotationNode, base: Box, style: Style, scope: BuiltinNameScope,
                     work: inout FeatureWorkBudget) throws -> Box {
-        guard let intent = node.decorationIntent, metrics.featureSelection?.admits(intent.kind) == true,
-              intent.kind.isPrimary || metrics.context.usesCompatibilityStretchContract else {
+        guard let intent = node.decorationIntent, metrics.featureSelection?.admits(intent.kind) == true else {
             throw unsupported(node, "Unimplemented or unselected finite decoration")
         }
         try requireNonnegativeIntrinsic(base, node: node)
@@ -110,7 +109,7 @@ extension Worker {
                 result.height = max(result.height, bottom + height)
             }
             try work.charge(paths, limit: request.notation.budgets.drawOperations,
-                            enforcePartLimit: metrics.context.usesCompatibilityStretchContract)
+                            enforcePartLimit: true)
             try preflightCombination([base], additionalOperations: paths.count * 4)
             for path in paths {
                 result.primitives.append(.featurePath(path, node.id))
@@ -128,8 +127,7 @@ extension Worker {
     }
 
     func featureFraction(_ node: NotationNode, numerator: Box, denominator: Box, style: Style) throws -> Box {
-        guard let intent = node.generalizedFractionIntent, metrics.featureSelection?.admits(intent.command) == true,
-              intent.command.isPrimary || metrics.context.usesCompatibilityStretchContract else {
+        guard let intent = node.generalizedFractionIntent, metrics.featureSelection?.admits(intent.command) == true else {
             throw unsupported(node, "Unimplemented or unselected finite fraction")
         }
         let plan = try FeatureGeometry.fraction(numerator: numerator, denominator: denominator,

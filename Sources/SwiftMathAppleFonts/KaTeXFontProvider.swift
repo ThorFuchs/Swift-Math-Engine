@@ -11,27 +11,10 @@ import SwiftMathKaTeXResources
 /// Serial, creating-thread owner. Never registers fonts or resolves a system name.
 /// Retains verified graphics fonts; transient CTFonts remain inside synchronous callbacks.
 package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
-    package static let revision = "W01.C.katex-provider.v1"
     package static let w24Revision = "W24.C.katex-provider.everyday.v1"
-    package static let w23Revision = "W23.C.katex-provider.common.v1"
-    package static let w23RawDataRevision = "W23.C.katex-provider.raw-data-literal.v1"
-    package static let greekRevision = "W07.C.katex-provider.v2"
-    package static let symbolsRevision = "W08.C.katex-provider.v3"
-    package static let fontStylesRevision = "W09.C.katex-provider.v4"
-    package static let operatorDelimiterRevision = "W10.C.katex-provider.v5"
-    package static let tableRevision = "W13.C.katex-provider.tables.v1"
-    package static let tableStretchRevision = "W13.C.katex-provider.tables.v2"
-    package static let authoringRevision = "W14.C.katex-provider.authoring.v1"
-    package static let authoringStretchRevision = "W14.C.katex-provider.authoring-stretch.v1"
-    package static let featuresRevision = "W16.C.katex-provider.features.v1"
-    package static let featuresDotlessRevision = "W16.C.katex-provider.features-dotless.v1"
-    package static let featuresStretchDotlessRevision = "W18.C.katex-provider.features-stretch-dotless.v1"
-    package static let featuresStretchDotlessV2Revision = "W18.C.katex-provider.features-stretch-dotless.v2"
-    package static let featuresDisplayDotlessRevision = "W18.C.katex-provider.features-display-dotless.v1"
-    package static let featuresDisplayDotlessV2Revision = "W18.C.katex-provider.features-display-dotless.v2"
     package let context: KaTeXPreparationContext
     package var producerRevision: String {
-        context == .w24EverydaySource ? Self.w24Revision : context == .w23RawDataLiteral ? Self.w23RawDataRevision : context == .w23CommonSource ? Self.w23Revision : (context == .featuresConvergenceDotless || context == .featuresEmptyFractions) ? "W19.E.katex-provider.convergence.v1" : context == .featuresDisplayDotlessV2 ? Self.featuresDisplayDotlessV2Revision : context == .featuresStretchDotlessV2 ? Self.featuresStretchDotlessV2Revision : context.usesCompatibilityDisplayContract ? Self.featuresDisplayDotlessRevision : context.usesCompatibilityStretchContract ? Self.featuresStretchDotlessRevision : context.usesFeatureDotlessContract ? Self.featuresDotlessRevision : context.usesFeatureContract ? Self.featuresRevision : context.usesAuthoringStretchContract ? Self.authoringStretchRevision : context.usesAuthoringContract ? Self.authoringRevision : context.usesTableStretchContract ? Self.tableStretchRevision : context.usesTableContract ? Self.tableRevision : context.usesOperatorDelimiterContract ? Self.operatorDelimiterRevision : context.usesFontStyleContract ? Self.fontStylesRevision : context.usesSymbolContract ? Self.symbolsRevision : (context == .legacy ? Self.revision : Self.greekRevision)
+        Self.w24Revision
     }
     package let closure: FontClosure
     package let metrics: PreparedKaTeXMetrics
@@ -47,7 +30,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         struct Entry: Decodable { let path: String; let bytes: Int; let sha256: String }
     }
 
-    package init(context: KaTeXPreparationContext = .legacy, selection suppliedSelection: FontStyleSelection? = nil,
+    package init(context: KaTeXPreparationContext, selection suppliedSelection: FontStyleSelection? = nil,
                 operatorSelection: OperatorDelimiterSelection? = nil, tableSelection: TableSelection? = nil,
                 authoringSelection: AuthoringSelection? = nil, featureSelection: FeatureSelection? = nil) throws {
         self.context = context
@@ -61,28 +44,22 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             return
         }
         let selection = suppliedSelection ?? operatorSelection?.fontStyle
-        guard context.usesOperatorDelimiterContract == (operatorSelection != nil),
-              operatorSelection == nil || operatorSelection?.fontStyle == selection else {
+        guard let operatorSelection, operatorSelection.fontStyle == selection else {
             throw ContractError.invalid("Operator preparation requires its matching explicit finite selection")
         }
-        guard context.usesFontStyleContract == (selection != nil) else {
-            throw ContractError.invalid("Font preparation requires exact explicit selection; old contexts prohibit it")
+        guard let selection else {
+            throw ContractError.invalid("Font preparation requires exact explicit selection
         }
-        guard context.usesTableContract == (tableSelection != nil),
-              tableSelection == nil || (tableSelection?.registry == operatorSelection?.registry &&
-                tableSelection?.environments.allSatisfy({ context.admitsTableEnvironment($0) }) == true) else {
+        guard let tableSelection, tableSelection.registry == operatorSelection.registry,
+              tableSelection.environments.allSatisfy({ context.admitsTableEnvironment($0) }) else {
             throw ContractError.invalid("Table preparation requires matching finite table/operator authority")
         }
-        try context.validateFeatureSelection(featureSelection, registry: tableSelection?.registry)
-        try context.validateAuthoringSelection(authoringSelection, registry: tableSelection?.registry)
-        if let selection {
-            guard !selection.recipes.isEmpty else { throw ContractError.invalid("Font preparation needs selected finite recipes") }
-            for recipe in selection.recipes where recipe.nativeGap == nil { _ = try KaTeXMetrics.fontStyleCharacter(recipe) }
-        }
-        if let operatorSelection {
-            guard !operatorSelection.glyphRecipes.isEmpty else { throw ContractError.invalid("Operator preparation needs E-selected glyph recipes") }
-            for recipe in operatorSelection.glyphRecipes { _ = try KaTeXMetrics.operatorCharacter(recipe) }
-        }
+        try context.validateFeatureSelection(featureSelection, registry: tableSelection.registry)
+        try context.validateAuthoringSelection(authoringSelection, registry: tableSelection.registry)
+        guard !selection.recipes.isEmpty else { throw ContractError.invalid("Font preparation needs selected finite recipes") }
+        for recipe in selection.recipes where recipe.nativeGap == nil { _ = try KaTeXMetrics.fontStyleCharacter(recipe) }
+        guard !operatorSelection.glyphRecipes.isEmpty else { throw ContractError.invalid("Operator preparation needs E-selected glyph recipes") }
+        for recipe in operatorSelection.glyphRecipes { _ = try KaTeXMetrics.operatorCharacter(recipe) }
         let faces = KaTeXMetrics.preparationFaces(context: context, selection: selection, operatorSelection: operatorSelection)
         // Verified bytes, graphics fonts and CoreText observations are immutable
         // per pinned face and are shared by every owner in the process. Each
@@ -99,16 +76,14 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
             let observed = try cache.observations(face, scalars: scalars.filter { $0 <= 0xffff })
             var glyphs: [UInt32: PreparedKaTeXGlyph] = [:]
             for scalar in scalars {
-                let expectedAdvance = context.usesFontStyleContract
-                    ? KaTeXMetrics.physicalAdvance(scalar, face: face)
-                    : KaTeXMetrics.character(scalar, face: face)?.advance
+                let expectedAdvance = KaTeXMetrics.physicalAdvance(scalar, face: face)
                 guard scalar <= 0xffff, let expectedAdvance, let observation = observed[scalar] else {
                     throw ContractError.invalid("Unprepared scalar")
                 }
                 guard observation.glyph != 0 else {
                     throw ContractError.invalid("Pinned font has missing glyph")
                 }
-                guard abs(observation.advance.width / 1000 - expectedAdvance) <= (context.usesFontStyleContract ? 0.000001 : 0.0011) else {
+                guard abs(observation.advance.width / 1000 - expectedAdvance) <= 0.000001 else {
                     throw ContractError.invalid("Pinned TeX/native advance mismatch: \(face.rawValue)/\(scalar)")
                 }
                 let ink = observation.ink
@@ -129,7 +104,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         guard !closed, !active else { throw ContractError.invalid("Closed/reentrant KaTeX preparation") }
         guard request.profile == context.layoutProfile, request.resources == closure else {
             return .unsupported([.init(code: .resourceMismatch, severity: .error, backend: .resources,
-                sourceProfile: context == .w24EverydaySource ? context.sourceProfile : .katex019, message: "Provider requires its explicit preparation context/profile and exact observed closure")])
+                sourceProfile: context.sourceProfile, message: "Provider requires its explicit preparation context/profile and exact observed closure")])
         }
         return .prepared(try .init(request: request, providerRevision: producerRevision))
     }
@@ -138,10 +113,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     /// The result is separately bound to this closure; historical preparation
     /// sets and metrics are not changed or relabelled.
     package func prepareTextSpace() throws -> PreparedTextSpace {
-        guard context == .w24EverydaySource else {
-            throw ContractError.invalid("Text space requires the explicit W24 pinned font closure")
-        }
-        return try measureTextSpace(face: .main)
+        try measureTextSpace(face: .main)
     }
 
     /// A separate style selection: each present face receives its own actual
@@ -153,9 +125,6 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
     }
 
     private func prepareStyledTextSpaces(unicodeSelection: Bool, sharedV9Accents: Bool = false, sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false) throws -> PreparedStyledTextSpaces {
-        guard context == .w24EverydaySource else {
-            throw ContractError.invalid("Styled text needs the exact W24 font owner")
-        }
         let candidates: [KaTeXFace] = [.main, .mainBold, .mainItalic, .mainBoldItalic,
                                        .sansSerif, .sansSerifBold, .sansSerifItalic, .typewriter]
         var spaces: [FontID: PreparedTextSpace] = [:]
