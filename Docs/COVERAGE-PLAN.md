@@ -11,14 +11,14 @@ A KaTeX surface counts as covered when an input that KaTeX 0.19.1 accepts and th
 3. **Native:** `latest` draws it as PDF with the KaTeX fonts and with OpenType. Measured on macOS since F1, with one ledger per backend.
 4. **Visual:** the output matches KaTeX within a stated tolerance. This step comes after 1.0 at the earliest, because no calibrated comparison exists.
 
-The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,245 accepted documentation examples. The census has 2,949 surfaces. The 14 settings (`trust`, `macros`, `leqno`, …) count as API options, covered by F3, and `\]` is excluded because KaTeX rejects every input that uses it.
+The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,456 accepted documentation examples. The census has 2,949 surfaces. The 14 settings (`trust`, `macros`, `leqno`, …) count as API options, covered by F3, and `\]` is excluded because KaTeX rejects every input that uses it.
 
 ## Where we stand
 
 | | Covered by `latest` | Missing |
 | --- | ---: | ---: |
 | Command surfaces | 1,891 of 2,934 (64.5 %) | 1,043 |
-| KaTeX documentation examples | 823 of 1,245 (66.1 %) | 422 |
+| KaTeX documentation examples | 924 of 1,456 (63.5 %) | 532 |
 | Fixture catalogue | 199 of 217 (91.7 %) | 18 |
 
 Every internal route feeds `latest`, so no gap is left that only internal selections could close. All 1,043 missing surfaces need new engine work.
@@ -52,8 +52,11 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-10 | Native OpenType: `\textsf`/`\texttt` in IBM Plex Sans/Mono | 1,891 of 2,934 | 810 | 191 |
 | 2026-12-10 | Native IBM Plex profile (Plex Math, Serif, Sans, Mono) | 1,891 of 2,934 | 804 | 190 |
 | 2026-12-10 | Native OpenType and IBM Plex: short assembly joints overlap by their connector length | 1,891 of 2,934 | 819 | 193 |
+| 2026-12-10 | Corpus: every example on KaTeX's two documentation pages (MathML) | 1,891 of 2,934 | 924 of 1,456 | 199 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
+
+On 2026-12-10 the corpus was checked against katex.org. KaTeX 0.19.1 is the latest release, and the two documentation pages on KaTeX's `main` branch (`supported.md`, `support_table.md`) are byte-identical to those at tag `v0.19.1`. Every command and environment that they list as supported is a census surface and has a probe in the corpus. The exceptions are `\ce` and `\pu`, which belong to the mhchem extension and are not part of KaTeX itself, and the delimiters `\(`, `\)`, `\[`, `\]` of auto-render. However, the documentation examples came only from the 1,476 rows of the census's `DOCUMENTED_FORMS`, which leave out many examples on those pages. Both pages are now pinned in [ThirdParty/KaTeX-0.19.1/Docs](../ThirdParty/KaTeX-0.19.1/Docs/README.md), and `build_corpus.py` adds every example on them that KaTeX accepts: 211 more inputs. Among the 110 of them that `latest` does not yet cover are the numbered environments (`equation`, `align`, `gather`, `alignat`, WP4h), `\tag`, `CD`, the colon relations (`\coloneq`, `\Colonsim`, …), `\rule`, `\kern`, `\colorbox`, `\Set` and `\braket`, and the Unicode alphabets inside `\text`. The native ledgers have not recorded these inputs yet.
 
 ## Foundations
 

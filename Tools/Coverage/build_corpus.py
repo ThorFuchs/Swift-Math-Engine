@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Regenerate Tools/Coverage/corpus.jsonl from the census, the fixtures and the hand probes.
+"""Regenerate Tools/Coverage/corpus.jsonl from the census, the documentation, the fixtures
+and the hand probes.
 
 Needs node. Every input is checked against the pinned KaTeX 0.19.1 distribution, and
 only inputs that KaTeX accepts are kept, each with the modes in which it is accepted.
@@ -8,7 +9,7 @@ the gate itself (run.sh) uses the committed corpus and needs no node.
 
 Usage: python3 Tools/Coverage/build_corpus.py
 """
-import collections, glob, gzip, json, os, re, subprocess, sys, tempfile
+import collections, glob, gzip, hashlib, html, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -26,6 +27,35 @@ def documented_forms():
             if not s or ('\\' not in s and not re.search(r'[\^_{}]', s) and r['path'].endswith('supported.md')):
                 continue
             yield dict(group='doc', key=f'{key}#{i}', label=r.get('normalizedLabel') or r['raw'][:40], source=s)
+
+DOC_PAGES = {'supported.md': 'c288894ea2422cd6e1b1cec7ced0adac3b00ae3f8795e203a10ace4a82effc69',
+             'support_table.md': 'c96f4387c87b00fd85da08772cbd7c2f9b5e7860188045c5562490001b1fcf16'}
+
+def page_examples():
+    """Every example on the pinned documentation pages: code spans, <code> blocks,
+    code spans joined by <br> (one multi-line example) and the rendered $...$ forms.
+    Inputs that KaTeX rejects (fragments, unsupported commands) are dropped later."""
+    for name, sha in DOC_PAGES.items():
+        path = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Docs', name)
+        data = open(path, 'rb').read()
+        if hashlib.sha256(data).hexdigest() != sha:
+            sys.exit(f'{path} does not match its pinned SHA-256')
+        for n, line in enumerate(data.decode().split('\n'), 1):
+            found = []
+            for cell in line.split('|') if line.startswith('|') else [line]:
+                spans = re.findall(r'`([^`]+)`', cell)
+                found += spans
+                if len(spans) > 1 and '<br>' in cell:
+                    found.append('\n'.join(spans))
+                for code in re.findall(r'<code>(.*?)</code>', cell):
+                    # Markdown keeps a backslash escape before a backtick inside <code>.
+                    found.append(html.unescape(re.sub(r'<br>', '\n', code).replace('&nbsp;', ' ')).replace('\\\\`', '\\`'))
+                found += re.findall(r'\$\$(.+?)\$\$', cell)
+                found += re.findall(r'(?<!\$)\$([^$]+)\$(?!\$)', cell)
+            label = line.strip('| ')[:40]
+            for i, s in enumerate(dict.fromkeys(f.strip() for f in found)):
+                if s and ('\\' in s or re.search(r'[\^_{}]', s)) and not re.fullmatch(r'\.[a-z_]+', s):  # not CSS class names
+                    yield dict(group='doc', key=f'docs/{name}:{n}#page{i}', label=label, source=s)
 
 def fixtures():
     seen = set()
@@ -114,7 +144,12 @@ def main():
                 cases.append(dict(group='surface', key=r['surface_id'], label=label, source=p, generated=True))
         for p in hand['probes'].get(label, []):
             cases.append(dict(group='surface', key=r['surface_id'], label=label, source=p, generated=False))
-    cases += list(documented_forms()) + list(fixtures())
+    docs = list(documented_forms())
+    known = {c['source'] for c in docs}
+    for c in page_examples():
+        if c['source'] not in known:
+            known.add(c['source']); docs.append(c)
+    cases += docs + list(fixtures())
     katex_accepts(cases)
     for c in cases:
         if c['group'] == 'surface' and not c['generated'] and len(c['modes']) == 0:

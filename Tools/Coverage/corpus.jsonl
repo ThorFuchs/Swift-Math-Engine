@@ -21716,6 +21716,217 @@
 {"group": "doc", "key": "docs/supported.md:692#0", "label": "$\\text{\\textcircled a}$ `\\text{\\textcircled a}`", "source": "\\text{\\textcircled a}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/supported.md:692#1", "label": "$\\text{\\textcircled a}$ `\\text{\\textcircled a}`", "source": "\\maltese", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/supported.md:692#2", "label": "$\\text{\\textcircled a}$ `\\text{\\textcircled a}`", "source": "\\minuso", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:45#page1", "label": "$\\text{\\`{a}}$ <code>\\\\`{a}</code>|$\\tex", "source": "\\`{a}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:45#page2", "label": "$\\text{\\`{a}}$ <code>\\\\`{a}</code>|$\\tex", "source": "\\text{\\`{a}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:54#page4", "label": "$(~)$ `( )` |$\\lparen~\\rparen$ `\\lparen`", "source": "\\lparen\n\\rparen", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:54#page5", "label": "$(~)$ `( )` |$\\lparen~\\rparen$ `\\lparen`", "source": "\\lparen~\\rparen", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:54#page11", "label": "$(~)$ `( )` |$\\lparen~\\rparen$ `\\lparen`", "source": "\\lceil\n\\rceil", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:54#page12", "label": "$(~)$ `( )` |$\\lparen~\\rparen$ `\\lparen`", "source": "\\lceil~\\rceil", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:55#page4", "label": "$[~]$ `[ ]` |$\\lbrack~\\rbrack$ `\\lbrack`", "source": "\\lbrack\n\\rbrack", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:55#page5", "label": "$[~]$ `[ ]` |$\\lbrack~\\rbrack$ `\\lbrack`", "source": "\\lbrack~\\rbrack", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:55#page11", "label": "$[~]$ `[ ]` |$\\lbrack~\\rbrack$ `\\lbrack`", "source": "\\lfloor\n\\rfloor", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:55#page12", "label": "$[~]$ `[ ]` |$\\lbrack~\\rbrack$ `\\lbrack`", "source": "\\lfloor~\\rfloor", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:56#page3", "label": "$\\{ \\}$ `\\{ \\}`|$\\lbrace \\rbrace$ `\\lbra", "source": "\\lbrace\n\\rbrace", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:56#page4", "label": "$\\{ \\}$ `\\{ \\}`|$\\lbrace \\rbrace$ `\\lbra", "source": "\\lbrace \\rbrace", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:56#page9", "label": "$\\{ \\}$ `\\{ \\}`|$\\lbrace \\rbrace$ `\\lbra", "source": "\\lmoustache\n\\rmoustache", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:56#page10", "label": "$\\{ \\}$ `\\{ \\}`|$\\lbrace \\rbrace$ `\\lbra", "source": "\\lmoustache \\rmoustache", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:57#page4", "label": "$⟨~⟩$ `⟨ ⟩` |$\\langle~\\rangle$ `\\langle`", "source": "\\langle\n\\rangle", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:57#page5", "label": "$⟨~⟩$ `⟨ ⟩` |$\\langle~\\rangle$ `\\langle`", "source": "\\langle~\\rangle", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:57#page11", "label": "$⟨~⟩$ `⟨ ⟩` |$\\langle~\\rangle$ `\\langle`", "source": "\\lgroup\n\\rgroup", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:57#page12", "label": "$⟨~⟩$ `⟨ ⟩` |$\\langle~\\rangle$ `\\langle`", "source": "\\lgroup~\\rgroup", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:58#page5", "label": "$\\vert$ <code>&#124;</code> |$\\vert$ `\\v", "source": "\\ulcorner\n\\urcorner", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:58#page6", "label": "$\\vert$ <code>&#124;</code> |$\\vert$ `\\v", "source": "\\ulcorner \\urcorner", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:59#page0", "label": "$\\Vert$ <code>&#92;&#124;</code> |$\\Vert", "source": "\\|", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:59#page5", "label": "$\\Vert$ <code>&#92;&#124;</code> |$\\Vert", "source": "\\llcorner\n\\lrcorner", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:59#page6", "label": "$\\Vert$ <code>&#92;&#124;</code> |$\\Vert", "source": "\\llcorner \\lrcorner", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:60#page2", "label": "$\\lvert~\\rvert$ `\\lvert`<br>$~~~~$`\\rver", "source": "\\lvert\n\\rvert", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:60#page3", "label": "$\\lvert~\\rvert$ `\\lvert`<br>$~~~~$`\\rver", "source": "\\lvert~\\rvert", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:60#page7", "label": "$\\lvert~\\rvert$ `\\lvert`<br>$~~~~$`\\rver", "source": "\\lVert\n\\rVert", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:60#page8", "label": "$\\lvert~\\rvert$ `\\lvert`<br>$~~~~$`\\rver", "source": "\\lVert~\\rVert", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:61#page2", "label": "$\\lang~\\rang$ `\\lang`<br>$~~~~$`\\rang`|$", "source": "\\lang\n\\rang", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:61#page3", "label": "$\\lang~\\rang$ `\\lang`<br>$~~~~$`\\rang`|$", "source": "\\lang~\\rang", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:61#page6", "label": "$\\lang~\\rang$ `\\lang`<br>$~~~~$`\\rang`|$", "source": "\\left\\lt~\\right\\gt", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:61#page11", "label": "$\\lang~\\rang$ `\\lang`<br>$~~~~$`\\rang`|$", "source": "\\llbracket\n\\rrbracket", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:61#page12", "label": "$\\lang~\\rang$ `\\lang`<br>$~~~~$`\\rang`|$", "source": "\\llbracket~\\rrbracket", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:62#page1", "label": "$\\lBrace~\\rBrace$ `\\lBrace \\rBrace`", "source": "\\lBrace~\\rBrace", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:66#page0", "label": "$\\left(\\LARGE{AB}\\right)$ `\\left(\\LARGE{", "source": "\\left(\\LARGE{AB}\\right)", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:68#page0", "label": "$( \\big( \\Big( \\bigg( \\Bigg($ `( \\big( \\", "source": "( \\big( \\Big( \\bigg( \\Bigg(", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:85#page0", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "source": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:85#page5", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "source": "\\begin{matrix}\na & b \\\\\nc & d\n\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:85#page6", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "source": "\\begin{array}{cc}a & b\\\\c & d\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:85#page9", "label": "$\\begin{matrix} a & b \\\\ c & d \\end{matr", "source": "\\begin{array}{cc}\na & b \\\\\nc & d\n\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:86#page0", "label": "$\\begin{pmatrix} a & b \\\\ c & d \\end{pma", "source": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:86#page5", "label": "$\\begin{pmatrix} a & b \\\\ c & d \\end{pma", "source": "\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:86#page6", "label": "$\\begin{pmatrix} a & b \\\\ c & d \\end{pma", "source": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:86#page9", "label": "$\\begin{pmatrix} a & b \\\\ c & d \\end{pma", "source": "\\begin{bmatrix}\na & b \\\\\nc & d\n\\end{bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:87#page0", "label": "$\\begin{vmatrix} a & b \\\\ c & d \\end{vma", "source": "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:87#page5", "label": "$\\begin{vmatrix} a & b \\\\ c & d \\end{vma", "source": "\\begin{vmatrix}\na & b \\\\\nc & d\n\\end{vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:87#page6", "label": "$\\begin{vmatrix} a & b \\\\ c & d \\end{vma", "source": "\\begin{Vmatrix} a & b \\\\ c & d \\end{Vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:87#page9", "label": "$\\begin{vmatrix} a & b \\\\ c & d \\end{vma", "source": "\\begin{Vmatrix}\na & b \\\\\nc & d\n\\end{Vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:88#page0", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "source": "\\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:88#page5", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "source": "\\begin{Bmatrix}\na & b \\\\\nc & d\n\\end{Bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:88#page6", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "source": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:88#page14", "label": "$\\begin{Bmatrix} a & b \\\\ c & d \\end{Bma", "source": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:89#page0", "label": "$x = \\begin{cases} a &\\text{if } b \\\\ c ", "source": "x = \\begin{cases} a &\\text{if } b \\\\ c &\\text{if } d \\end{cases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:89#page5", "label": "$x = \\begin{cases} a &\\text{if } b \\\\ c ", "source": "x = \\begin{cases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{cases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:89#page6", "label": "$x = \\begin{cases} a &\\text{if } b \\\\ c ", "source": "\\begin{rcases} a &\\text{if } b \\\\ c &\\text{if } d \\end{rcases}⇒…", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:89#page9", "label": "$x = \\begin{cases} a &\\text{if } b \\\\ c ", "source": "\\begin{rcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{rcases}⇒…", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:90#page0", "label": "$\\begin{smallmatrix} a & b \\\\ c & d \\end", "source": "\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:90#page5", "label": "$\\begin{smallmatrix} a & b \\\\ c & d \\end", "source": "\\begin{smallmatrix}\na & b \\\\\nc & d\n\\end{smallmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:90#page6", "label": "$\\begin{smallmatrix} a & b \\\\ c & d \\end", "source": "\\sum_{\\begin{subarray}{l} i\\in\\Lambda\\\\  0<j<n\\end{subarray}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:90#page12", "label": "$\\begin{smallmatrix} a & b \\\\ c & d \\end", "source": "\\sum_{\n\\begin{subarray}{l}\ni\\in\\Lambda\\\\\n0<j<n\n\\end{subarray}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:102#page0", "label": "$$\\begin{equation}\\begin{split}a &=b+c\\\\", "source": "\\begin{equation}\\begin{split}a &=b+c\\\\&=e+f\\end{split}\\end{equation}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:102#page7", "label": "$$\\begin{equation}\\begin{split}a &=b+c\\\\", "source": "\\begin{equation}\n\\begin{split}\na &=b+c\\\\\n&=e+f\n\\end{split}\n\\end{equation}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:102#page8", "label": "$$\\begin{equation}\\begin{split}a &=b+c\\\\", "source": "\\begin{align} a&=b+c \\\\ d+e&=f \\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:102#page13", "label": "$$\\begin{equation}\\begin{split}a &=b+c\\\\", "source": "\\begin{align}\na&=b+c \\\\\nd+e&=f\n\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:103#page0", "label": "$$\\begin{gather} a=b \\\\ e=b+c \\end{gathe", "source": "\\begin{gather} a=b \\\\ e=b+c \\end{gather}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:103#page5", "label": "$$\\begin{gather} a=b \\\\ e=b+c \\end{gathe", "source": "\\begin{gather}\na=b \\\\ \ne=b+c\n\\end{gather}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:103#page6", "label": "$$\\begin{gather} a=b \\\\ e=b+c \\end{gathe", "source": "\\begin{alignat}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignat}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:103#page11", "label": "$$\\begin{gather} a=b \\\\ e=b+c \\end{gathe", "source": "\\begin{alignat}{2}\n10&x+&3&y=2\\\\\n3&x+&13&y=4\n\\end{alignat}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:104#page0", "label": "$$\\begin{CD}A @>a>> B \\\\@VbVV @AAcA\\\\C @", "source": "\\begin{CD}A @>a>> B \\\\@VbVV @AAcA\\\\C @= D\\end{CD}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:104#page6", "label": "$$\\begin{CD}A @>a>> B \\\\@VbVV @AAcA\\\\C @", "source": "\\begin{CD}\nA  @>a>>  B  \\\\\n@VbVV    @AAcA \\\\\nC  @=   D\n\\end{CD}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:117#page0", "label": "Acceptable line separators include: `\\\\`", "source": "\\\\", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:156#page0", "label": "Direct Input: $Α Β Γ Δ Ε Ζ Η Θ Ι \\allowb", "source": "Α Β Γ Δ Ε Ζ Η Θ Ι \\allowbreak Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ Ψ Ω", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:157#page0", "label": "$\\allowbreak α β γ δ ϵ ζ η θ ι κ λ μ ν ξ", "source": "\\allowbreak α β γ δ ϵ ζ η θ ι κ λ μ ν ξ o π \\allowbreak ρ σ τ υ ϕ χ ψ ω ε ϑ ϖ ϱ ς φ ϝ", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:198#page1", "label": "Math-mode Unicode (sub|super)script char", "source": "A^{2+3}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:210#page0", "label": "Bold        | $\\text{𝐀-𝐙 𝐚-𝐳 𝟎-𝟗}$  | Do", "source": "\\text{𝐀-𝐙 𝐚-𝐳 𝟎-𝟗}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:210#page1", "label": "Bold        | $\\text{𝐀-𝐙 𝐚-𝐳 𝟎-𝟗}$  | Do", "source": "\\text{𝔸-}ℤ\\ 𝕜", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:211#page0", "label": "Italic      | $\\text{𝐴-𝑍 𝑎-𝑧}$      | Sa", "source": "\\text{𝐴-𝑍 𝑎-𝑧}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:211#page1", "label": "Italic      | $\\text{𝐴-𝑍 𝑎-𝑧}$      | Sa", "source": "\\text{𝖠-𝖹 𝖺-𝗓 𝟢-𝟫}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:212#page0", "label": "Bold Italic | $\\text{𝑨-𝒁 𝒂-𝒛}$      | Sa", "source": "\\text{𝑨-𝒁 𝒂-𝒛}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:212#page1", "label": "Bold Italic | $\\text{𝑨-𝒁 𝒂-𝒛}$      | Sa", "source": "\\text{𝗔-𝗭 𝗮-𝘇 𝟬-𝟵}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:213#page0", "label": "Script      | $\\text{𝒜-𝒵}$         | San", "source": "\\text{𝒜-𝒵}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:213#page1", "label": "Script      | $\\text{𝒜-𝒵}$         | San", "source": "\\text{𝘈-𝘡 𝘢-𝘻}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:214#page4", "label": "Fraktur     | $\\text{$𝔄$-$ℨ$}\\text{ $𝔞$-", "source": "\\text{𝙰-𝚉 𝚊-𝚣 𝟶-𝟿}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:215#page0", "label": "Bold Fraktur | $\\text{𝕬-𝖅 𝖆-𝖟}$", "source": "\\text{𝕬-𝖅 𝖆-𝖟}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:245#page1", "label": "$a_{\\angl n}$ `$a_{\\angl n}`            ", "source": "a_{\\angl n}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:250#page0", "label": "`\\tag{hi} x+y^{2x}`", "source": "\\tag{hi} x+y^{2x}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:253#page0", "label": "`\\tag*{hi} x+y^{2x}`", "source": "\\tag*{hi} x+y^{2x}", "modes": ["display"]}
+{"group": "doc", "key": "docs/supported.md:258#page0", "label": "KaTeX 0.10.0+ will insert automatic line", "source": "\\nobreak", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:258#page1", "label": "KaTeX 0.10.0+ will insert automatic line", "source": "{F=ma}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:258#page2", "label": "KaTeX 0.10.0+ will insert automatic line", "source": "\\allowbreak", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:260#page1", "label": "Hard line breaks are `\\\\` and `\\newline`", "source": "\\newline", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:272#page4", "label": "$_u^o $ `_u^o `| $\\underset{!}{=}$ `\\und", "source": "\\frac{\\frac a b}c", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:288#page0", "label": "$\\displaystyle\\sum_{\\mathclap{1\\le i\\le ", "source": "\\sum_{\\mathclap{1\\le i\\le j\\le n}} x_{ij}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:288#page1", "label": "$\\displaystyle\\sum_{\\mathclap{1\\le i\\le ", "source": "\\displaystyle\\sum_{\\mathclap{1\\le i\\le j\\le n}} x_{ij}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:320#page4", "label": "`\\kern`, `\\mkern`, `\\mskip`, and `\\hspac", "source": "\\kern1em", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:328#page0", "label": "$\\gdef\\VERT{|}$", "source": "\\gdef\\VERT{|}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:339#page0", "label": "$\\Set{ x \\VERT x<\\frac 1 2 }$<br><code>\\", "source": "\\Set{ x | x<\\frac 1 2 }", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:339#page2", "label": "$\\Set{ x \\VERT x<\\frac 1 2 }$<br><code>\\", "source": "\\set{x|x<5}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:372#page7", "label": "`\\char` `\\mathchoice` `\\TextOrMath` `\\@i", "source": "\\relax", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:372#page8", "label": "`\\char` `\\mathchoice` `\\TextOrMath` `\\@i", "source": "\\expandafter", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:372#page9", "label": "`\\char` `\\mathchoice` `\\TextOrMath` `\\@i", "source": "\\noexpand", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:403#page3", "label": "$\\bmod$ `\\bmod`  | $\\curlyvee$ `\\curlyve", "source": "x \\mod a", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:412#page0", "label": "Direct Input: $+ - / * ⋅ ∘ ∙ ± × ÷ ∓ ∔ ∧", "source": "+ - / * ⋅ ∘ ∙ ± × ÷ ∓ ∔ ∧ ∨ ∩ ∪ ≀ ⊎ ⊓ ⊔ ⊕ ⊖ ⊗ ⊘ ⊙ ⊚ ⊛ ⊝ ◯ ∖ {}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:451#page0", "label": "$\\sqrt{x}$ `\\sqrt{x}`", "source": "\\sqrt{x}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:463#page3", "label": "$>$ `>` | $\\eqcolon$ `\\eqcolon` or<br>  ", "source": "\\eqcolon\n\\minuscolon", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:464#page3", "label": "$:$ `:` | $\\Eqcolon$ `\\Eqcolon` or<br>  ", "source": "\\Eqcolon\n\\minuscoloncolon", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:465#page3", "label": "$\\approx$ `\\approx` | $\\eqqcolon$ `\\eqqc", "source": "\\eqqcolon\n\\equalscolon", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:466#page3", "label": "$\\approxcolon$ `\\approxcolon` | $\\Eqqcol", "source": "\\Eqqcolon\n\\equalscoloncolon", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:479#page2", "label": "$\\Colonapprox$ `\\Colonapprox` or<br>    ", "source": "\\Colonapprox\n\\coloncolonapprox", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:480#page2", "label": "$\\coloneq$ `\\coloneq` or<br>    `\\colonm", "source": "\\coloneq\n\\colonminus", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:481#page2", "label": "$\\Coloneq$ `\\Coloneq` or<br>    `\\colonc", "source": "\\Coloneq\n\\coloncolonminus", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:482#page2", "label": "$\\coloneqq$ `\\coloneqq` or<br>   `\\colon", "source": "\\coloneqq\n\\colonequals", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:483#page2", "label": "$\\Coloneqq$ `\\Coloneqq` or<br>    `\\colo", "source": "\\Coloneqq\n\\coloncolonequals", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:485#page2", "label": "$\\Colonsim$ `\\Colonsim` or<br>    `\\colo", "source": "\\Colonsim\n\\coloncolonsim", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:488#page5", "label": "$\\curlyeqsucc$ `\\curlyeqsucc` | $\\Join$ ", "source": "\\vcentcolon\n\\ratio", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:490#page2", "label": "$\\dblcolon$ `\\dblcolon` or<br>   `\\colon", "source": "\\dblcolon\n\\coloncolon", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:581#page2", "label": "$\\bra{\\phi}$ `\\bra{\\phi}` |$\\ket{\\psi}$ ", "source": "\\braket{\\phi|\\psi}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:582#page2", "label": "$\\Bra{\\phi}$ `\\Bra{\\phi}` |$\\Ket{\\psi}$ ", "source": "\\Braket{ ϕ | \\frac{∂^2}{∂ t^2} | ψ }", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:593#page0", "label": "$\\color{blue} F=ma$  `\\color{blue} F=ma`", "source": "\\color{blue} F=ma", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:598#page0", "label": "$\\textcolor{#228B22}{F=ma}$ `\\textcolor{", "source": "\\textcolor{#228B22}{F=ma}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:599#page0", "label": "$\\colorbox{aqua}{$F=ma$}$ `\\colorbox{aqu", "source": "\\colorbox{aqua}{$F=ma$}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:600#page0", "label": "$\\fcolorbox{red}{aqua}{$F=ma$}$ `\\fcolor", "source": "\\fcolorbox{red}{aqua}{$F=ma$}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:622#page1", "label": "One can stack font family, font weight, ", "source": "\\textsf{\\textbf{H}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:622#page2", "label": "One can stack font family, font weight, ", "source": "\\mathsf{\\mathbf{H}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:649#page0", "label": "`\\text{…}` will accept nested `$…$` frag", "source": "\\text{…}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:732#page0", "label": "em or ex|$\\rule{1em}{1em}$  |$\\scriptscr", "source": "\\rule{1em}{1em}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:732#page1", "label": "em or ex|$\\rule{1em}{1em}$  |$\\scriptscr", "source": "\\scriptscriptstyle\\rule{1em}{1em}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:732#page2", "label": "em or ex|$\\rule{1em}{1em}$  |$\\scriptscr", "source": "\\huge\\rule{1em}{1em}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:733#page0", "label": "mu     |$\\rule{18mu}{18mu}$|$\\scriptscri", "source": "\\rule{18mu}{18mu}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:733#page1", "label": "mu     |$\\rule{18mu}{18mu}$|$\\scriptscri", "source": "\\scriptscriptstyle\\rule{18mu}{18mu}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:733#page2", "label": "mu     |$\\rule{18mu}{18mu}$|$\\scriptscri", "source": "\\huge\\rule{18mu}{18mu}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:734#page0", "label": "others |$\\rule{10pt}{10pt}$|$\\scriptscri", "source": "\\rule{10pt}{10pt}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:734#page1", "label": "others |$\\rule{10pt}{10pt}$|$\\scriptscri", "source": "\\scriptscriptstyle\\rule{10pt}{10pt}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/supported.md:734#page2", "label": "others |$\\rule{10pt}{10pt}$|$\\scriptscri", "source": "\\huge\\rule{10pt}{10pt}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:29#page0", "label": "&|$\\begin{matrix} a & b\\cr c & d \\end{ma", "source": "\\begin{matrix} a & b\\cr c & d \\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:42#page0", "label": "\\\\;|$a\\;\\;{b}$|a`\\;\\;{b}`", "source": "a\\;\\;{b}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:54#page0", "label": "\\\\{|$\\{$", "source": "\\{", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:55#page0", "label": "\\\\}|$\\}$", "source": "\\}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:60#page0", "label": "\\\\\\\\ |$\\begin{matrix} a & b\\\\ c & d\\end{", "source": "\\begin{matrix} a & b\\\\ c & d\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:78#page0", "label": "{align}|$$\\begin{align}a&=b+c\\\\d+e&=f\\en", "source": "\\begin{align}a&=b+c\\\\d+e&=f\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:79#page0", "label": "{align\\*}|$$\\begin{align*}a&=b+c\\\\d+e&=f", "source": "\\begin{align*}a&=b+c\\\\d+e&=f\\end{align*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:79#page5", "label": "{align\\*}|$$\\begin{align*}a&=b+c\\\\d+e&=f", "source": "\\begin{align*}\na&=b+c \\\\\nd+e&=f\n\\end{align*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:80#page0", "label": "{aligned}|$\\begin{aligned}a&=b+c\\\\d+e&=f", "source": "\\begin{aligned}a&=b+c\\\\d+e&=f\\end{aligned}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:80#page5", "label": "{aligned}|$\\begin{aligned}a&=b+c\\\\d+e&=f", "source": "\\begin{aligned}\na&=b+c \\\\\nd+e&=f\n\\end{aligned}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:81#page5", "label": "{alignat}|$$\\begin{alignat}{2}10&x+&3&y=", "source": "\\begin{alignat}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignat}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:82#page0", "label": "{alignat\\*}|$$\\begin{alignat*}{2}10&x+&3", "source": "\\begin{alignat*}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignat*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:82#page5", "label": "{alignat\\*}|$$\\begin{alignat*}{2}10&x+&3", "source": "\\begin{alignat*}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignat*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:83#page0", "label": "{alignedat}|$\\begin{alignedat}{2}10&x+&3", "source": "\\begin{alignedat}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignedat}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:83#page5", "label": "{alignedat}|$\\begin{alignedat}{2}10&x+&3", "source": "\\begin{alignedat}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignedat}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:106#page0", "label": "{array}|$\\begin{array}{cc}a&b\\\\c&d\\end{a", "source": "\\begin{array}{cc}a&b\\\\c&d\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:108#page0", "label": "\\arraystretch|$\\def\\arraystretch{1.5}\\be", "source": "\\def\\arraystretch{1.5}\\begin{array}{cc}a&b\\\\c&d\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:108#page6", "label": "\\arraystretch|$\\def\\arraystretch{1.5}\\be", "source": "\\def\\arraystretch{1.5}\n\\begin{array}{cc}\na & b \\\\\nc & d\n\\end{array}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:180#page0", "label": "{Bmatrix}|$\\begin{Bmatrix}a&b\\\\c&d\\end{B", "source": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:181#page0", "label": "{Bmatrix*}|$\\begin{Bmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{Bmatrix*}[r]0&-1\\\\-1&0\\end{Bmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:181#page5", "label": "{Bmatrix*}|$\\begin{Bmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{Bmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{Bmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:182#page0", "label": "{bmatrix}|$\\begin{bmatrix}a&b\\\\c&d\\end{b", "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:183#page0", "label": "{bmatrix*}|$\\begin{bmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{bmatrix*}[r]0&-1\\\\-1&0\\end{bmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:183#page5", "label": "{bmatrix*}|$\\begin{bmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{bmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{bmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:204#page0", "label": "\\bull|$\\bull$", "source": "\\bull", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:219#page0", "label": "{cases}|$\\begin{cases}a&\\text{if }b\\\\c&\\", "source": "\\begin{cases}a&\\text{if }b\\\\c&\\text{if }d\\end{cases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:219#page5", "label": "{cases}|$\\begin{cases}a&\\text{if }b\\\\c&\\", "source": "\\begin{cases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{cases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:221#page6", "label": "{CD}|$$\\begin{CD}A @>a>> B \\\\@VbVV @AAcA", "source": "\\begin{CD}\nA  @>a>>  B  \\\\\n@VbVV    @AAcA \\\\\nC  @=     D\n\\end{CD}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:225#page0", "label": "\\ce |${\\mathrm{C}{\\vphantom{X}}_{\\smash[", "source": "{\\mathrm{C}{\\vphantom{X}}_{\\smash[t]{6}}\\mathrm{H}{\\vphantom{X}}_{\\smash[t]{5}}{-}\\mathrm{CHO}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:283#page5", "label": "\\cr|$\\begin{matrix} a & b\\cr c & d \\end{", "source": "\\begin{matrix}\na & b \\cr\nc & d\n\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:308#page4", "label": "{darray}|$\\begin{darray}{cc}a&b\\\\c&d\\end", "source": "\\begin{darray}{cc}\na & b \\\\\nc & d\n\\end{darray}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:308#page5", "label": "{darray}|$\\begin{darray}{cc}a&b\\\\c&d\\end", "source": "\\begin{darray}{cc}a&b\\\\c&d\\end{darray}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:314#page0", "label": "{dcases}|$\\begin{dcases}a&\\text{if }b\\\\c", "source": "\\begin{dcases}a&\\text{if }b\\\\c&\\text{if }d\\end{dcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:314#page5", "label": "{dcases}|$\\begin{dcases}a&\\text{if }b\\\\c", "source": "\\begin{dcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{dcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:352#page0", "label": "\\dotsm|$x_1 x_2 \\dotsm x_n$|`$x_1 x_2 \\d", "source": "x_1 x_2 \\dotsm x_n", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:362#page0", "label": "{drcases}|$\\begin{drcases}a&\\text{if }b\\", "source": "\\begin{drcases}a&\\text{if }b\\\\c&\\text{if }d\\end{drcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:362#page5", "label": "{drcases}|$\\begin{drcases}a&\\text{if }b\\", "source": "\\begin{drcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{drcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:386#page0", "label": "{equation}|$$\\begin{equation}a = b + c\\e", "source": "\\begin{equation}a = b + c\\end{equation}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:386#page4", "label": "{equation}|$$\\begin{equation}a = b + c\\e", "source": "\\begin{equation}\na = b + c\n\\end{equation}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:387#page0", "label": "{equation*}|$$\\begin{equation*}a = b + c", "source": "\\begin{equation*}a = b + c\\end{equation*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:387#page4", "label": "{equation*}|$$\\begin{equation*}a = b + c", "source": "\\begin{equation*}\na = b + c\n\\end{equation*}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:431#page0", "label": "{gather}|$$\\begin{gather}a=b\\\\e=b+c\\end{", "source": "\\begin{gather}a=b\\\\e=b+c\\end{gather}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:432#page0", "label": "{gathered}|$\\begin{gathered}a=b\\\\e=b+c\\e", "source": "\\begin{gathered}a=b\\\\e=b+c\\end{gathered}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:432#page5", "label": "{gathered}|$\\begin{gathered}a=b\\\\e=b+c\\e", "source": "\\begin{gathered}\na=b \\\\ \ne=b+c\n\\end{gathered}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:473#page3", "label": "\\hbox|$\\hbox{$x^2$}$|`\\hbox{$x^2$}`", "source": "x^2", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:475#page0", "label": "\\hdashline|$\\begin{matrix}a&b\\\\ \\hdashli", "source": "\\begin{matrix}a&b\\\\ \\hdashline c &d\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:475#page6", "label": "\\hdashline|$\\begin{matrix}a&b\\\\ \\hdashli", "source": "\\begin{matrix}\na & b \\\\\n\\hdashline\nc & d\n\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:480#page0", "label": "\\hline|$\\begin{matrix}a&b\\\\ \\hline c &d\\", "source": "\\begin{matrix}a&b\\\\ \\hline c &d\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:480#page5", "label": "\\hline|$\\begin{matrix}a&b\\\\ \\hline c &d\\", "source": "\\begin{matrix}\na & b \\\\ \\hline\nc & d\n\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:517#page0", "label": "\\includegraphics|$\\includegraphics[heigh", "source": "\\includegraphics[height=0.8em, totalheight=0.9em, width=0.9em, alt=KA logo]{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:567#page0", "label": "\\lBrace|$\\lBrace$", "source": "\\lBrace", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:662#page0", "label": "\\mathclap|$\\displaystyle\\sum_{\\mathclap{", "source": "\\displaystyle\\sum_{\\mathclap{1\\le i\\le n}} x_{i}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:686#page0", "label": "{matrix}|$\\begin{matrix}a&b\\\\c&d\\end{mat", "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:687#page0", "label": "{matrix*}|$\\begin{matrix*}[r]0&-1\\\\-1&0\\", "source": "\\begin{matrix*}[r]0&-1\\\\-1&0\\end{matrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:687#page5", "label": "{matrix*}|$\\begin{matrix*}[r]0&-1\\\\-1&0\\", "source": "\\begin{matrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{matrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:756#page0", "label": "\\nonumber|$$\\begin{align}a&=b+c\\nonumber", "source": "\\begin{align}a&=b+c\\nonumber\\\\d+e&=f\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:756#page5", "label": "\\nonumber|$$\\begin{align}a&=b+c\\nonumber", "source": "\\begin{align}\na&=b+c \\nonumber\\\\\nd+e&=f\n\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:760#page0", "label": "\\notag|$$\\begin{align}a&=b+c\\notag\\\\d+e&", "source": "\\begin{align}a&=b+c\\notag\\\\d+e&=f\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:760#page5", "label": "\\notag|$$\\begin{align}a&=b+c\\notag\\\\d+e&", "source": "\\begin{align}\na&=b+c \\notag\\\\\nd+e&=f\n\\end{align}", "modes": ["display"]}
+{"group": "doc", "key": "docs/support_table.md:855#page0", "label": "{pmatrix}|$\\begin{pmatrix}a&b\\\\c&d\\end{p", "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:856#page0", "label": "{pmatrix*}|$\\begin{pmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{pmatrix*}[r]0&-1\\\\-1&0\\end{pmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:856#page5", "label": "{pmatrix*}|$\\begin{pmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{pmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{pmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:877#page0", "label": "\\pu |${123~\\mathchoice{\\textstyle\\frac{\\", "source": "{123~\\mathchoice{\\textstyle\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:889#page0", "label": "\\raisebox|$h\\raisebox{2pt}{ighe}r$|`h\\ra", "source": "h\\raisebox{2pt}{ighe}r", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:896#page0", "label": "\\rBrace|$\\rBrace$", "source": "\\rBrace", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:899#page0", "label": "{rcases}|$\\begin{rcases}a&\\text{if }b\\\\c", "source": "\\begin{rcases}a&\\text{if }b\\\\c&\\text{if }d\\end{rcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:899#page5", "label": "{rcases}|$\\begin{rcases}a&\\text{if }b\\\\c", "source": "\\begin{rcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{rcases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:908#page0", "label": "\\renewcommand|$\\def\\hail{Hi!}\\renewcomma", "source": "\\def\\hail{Hi!}\\renewcommand\\hail{\\text{Ahoy!}} \\hail", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:908#page1", "label": "\\renewcommand|$\\def\\hail{Hi!}\\renewcomma", "source": "\\def\\hail{Hi!}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:908#page4", "label": "\\renewcommand|$\\def\\hail{Hi!}\\renewcomma", "source": "\\def\\hail{Hi!}\n\\renewcommand\\hail{\\text{Ahoy!}}\n\\hail", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:963#page1", "label": "\\Set|$\\Set{ x \\VERT x<\\frac 1 2 }$ | <co", "source": "\\Set{ x | x<\\frac 1 2}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1165#page0", "label": "\\url|$\\footnotesize\\url{https://katex.or", "source": "\\footnotesize\\url{https://katex.org/}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1222#page0", "label": "{Vmatrix}|$\\begin{Vmatrix}a&b\\\\c&d\\end{V", "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1223#page0", "label": "{Vmatrix*}|$\\begin{Vmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{Vmatrix*}[r]0&-1\\\\-1&0\\end{Vmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1223#page5", "label": "{Vmatrix*}|$\\begin{Vmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{Vmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{Vmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1224#page0", "label": "{vmatrix}|$\\begin{vmatrix}a&b\\\\c&d\\end{v", "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1225#page0", "label": "{vmatrix*}|$\\begin{vmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{vmatrix*}[r]0&-1\\\\-1&0\\end{vmatrix*}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:1225#page5", "label": "{vmatrix*}|$\\begin{vmatrix*}[r]0&-1\\\\-1&", "source": "\\begin{vmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{vmatrix*}", "modes": ["inline", "display"]}
 {"group": "fixture", "key": "g00-f01", "label": "g00-f01", "source": "x", "modes": ["display"]}
 {"group": "fixture", "key": "g00-f02", "label": "g00-f02", "source": "a+b=c", "modes": ["display"]}
 {"group": "fixture", "key": "g00-f03", "label": "g00-f03", "source": "\\frac{1}{\\sqrt{1+x^2}}", "modes": ["display"]}

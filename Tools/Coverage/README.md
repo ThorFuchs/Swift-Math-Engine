@@ -7,7 +7,7 @@ This directory measures how much of KaTeX 0.19.1 the public `latest` profile cov
 The corpus, `corpus.jsonl`, holds every input that KaTeX 0.19.1 accepts, from three sources:
 
 - **Surfaces:** one or more probes for each of the 2,934 command surfaces in the [census](Census/README.md). The census lists 2,949 surfaces; the 14 render settings and `\]` are excluded (see `hand_probes.json`). Probes are generated from each surface's argument shape. A generated probe counts only if it contains the surface's spelling as a token. Surfaces that no generated probe can isolate have hand-written probes in `hand_probes.json`.
-- **Documentation examples:** every code example in KaTeX's documentation, 1,245 accepted.
+- **Documentation examples:** the documented forms of the census, and every example on KaTeX's two documentation pages ([pinned](../../ThirdParty/KaTeX-0.19.1/Docs/README.md)): code spans, `<code>` blocks and rendered `$…$` forms. 1,456 of them are accepted by KaTeX.
 - **Fixtures:** the 217 distinct inputs of the fixture catalogue in `Sources/SwiftMathFixtureKit`.
 
 Each case keeps the modes (inline, display) in which KaTeX accepts it. A case is covered when the public `MathMLEngine` renders it in at least one of those modes. The ledger, [Docs/Coverage/ledger.json](../../Docs/Coverage/ledger.json), records the status of every surface, example and fixture.
