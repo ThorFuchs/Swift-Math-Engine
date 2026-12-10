@@ -19,6 +19,11 @@ struct TeXParserTokenTape {
         self.spellings = tokens.map { lexer.spelling($0) }
     }
 
+    init(sourceKey: SourceKey, sourceProfile: SourceProfile, sourceBytes: [UInt8], tokens: [TeXToken], spellings: [String]) {
+        self.sourceKey = sourceKey; self.sourceProfile = sourceProfile
+        self.sourceBytes = sourceBytes; self.tokens = tokens; self.spellings = spellings
+    }
+
     static func scan(source: SourceDocument, lexer: TeXLexer,
                      beforeAppend: () throws -> Void = {}) throws -> Self {
         guard lexer.bytes.elementsEqual(source.text.utf8) else {

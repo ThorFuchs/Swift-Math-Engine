@@ -1,3 +1,4 @@
+import Foundation
 @_exported import SwiftMathModel
 import SwiftMathCatalog
 import SwiftMathTeX
@@ -86,6 +87,10 @@ public struct MathMLEngine: Sendable {
             case .notRun: return nil
             }
         }) { return document }
+        if ProcessInfo.processInfo.environment["SM_EXPAND"] != nil {
+            if let exportFailure { throw exportFailure }
+            throw MathMLFailure(.source, "Source compilation failed", diagnostics: reported)
+        }
 
         for selection in LatestRoutes.macro {
             if let document = attempt({

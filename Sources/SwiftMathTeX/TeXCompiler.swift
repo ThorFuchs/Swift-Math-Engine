@@ -58,7 +58,8 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
             try request.sources.validate(budgets: request.budgets)
             let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens)
             parser = try CompatibilityParser(request: request, registry: registry, lexer: lexer,
-                                              compilerRevision: producerRevision, fontRecipes: fontRecipes)
+                                              compilerRevision: producerRevision, fontRecipes: fontRecipes,
+                                              textConstructionEnabled: TeXExpansionStage.enabled)
             return .compiled(try parser!.run())
         } catch let failure as TeXFailure {
             return reject(failure.code, failure.message, failure.range)
@@ -197,7 +198,9 @@ final class CompatibilityParser {
             ? registry.manifest.atomContractRevision : nil
         self.remainingDefinitionBytes = request.budgets.sourceBytes
             - ([request.sources.primary] + request.sources.definitions).reduce(0) { $0 + $1.text.utf8.count }
-        let tape = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
+        let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
+        let tape = !TeXExpansionStage.enabled ? authored
+            : try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })

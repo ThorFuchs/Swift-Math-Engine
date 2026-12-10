@@ -89,7 +89,10 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
     package init() throws { self.init(registry: try .firstSlice()) }
 
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
-        try exportInternal(notation, target: target, authenticatedText: false)
+        if ProcessInfo.processInfo.environment["SM_EXPAND"] != nil {
+            return try exportInternal(notation, target: target, authenticatedText: true, macroShared: true, unified: true)
+        }
+        return try exportInternal(notation, target: target, authenticatedText: false)
     }
 
     package func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome {
@@ -102,7 +105,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
     }
 
     private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget,
-                                authenticatedText: Bool, authenticatedMacro: Bool = false, macroScripts: Bool = false, macroStructures: Bool = false, macroExtendedStructures: Bool = false, macroDefinitions: Bool = false, macroDefinitionsV2: Bool = false, macroBuiltins: Bool = false, macroShared: Bool = false, macroSharedV2: Bool = false, macroSharedV3: Bool = false, macroSharedV4: Bool = false, macroSharedV5: Bool = false, macroSharedV6: Bool = false, macroSharedV7: Bool = false, macroSharedV8: Bool = false, macroSharedV9: Bool = false, macroSharedV10: Bool = false, macroSharedV11: Bool = false, macroSharedV12: Bool = false, macroSharedV13: Bool = false, macroSharedV14: Bool = false, macroSharedV15: Bool = false) throws -> CoreExportOutcome {
+                                authenticatedText: Bool, authenticatedMacro: Bool = false, macroScripts: Bool = false, macroStructures: Bool = false, macroExtendedStructures: Bool = false, macroDefinitions: Bool = false, macroDefinitionsV2: Bool = false, macroBuiltins: Bool = false, macroShared: Bool = false, macroSharedV2: Bool = false, macroSharedV3: Bool = false, macroSharedV4: Bool = false, macroSharedV5: Bool = false, macroSharedV6: Bool = false, macroSharedV7: Bool = false, macroSharedV8: Bool = false, macroSharedV9: Bool = false, macroSharedV10: Bool = false, macroSharedV11: Bool = false, macroSharedV12: Bool = false, macroSharedV13: Bool = false, macroSharedV14: Bool = false, macroSharedV15: Bool = false, unified: Bool = false) throws -> CoreExportOutcome {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
             .init(code: code, severity: .error, backend: .core,
                   sourceProfile: notation.draft.sources.primary.profile,
@@ -119,7 +122,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         guard !styledText || authenticatedText else {
             return .unsupported([diagnostic(.resourceMismatch, "Text style policy requires a live authenticated text compilation")])
         }
-        let expandedText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV4
+        let expandedText = unified || authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV4
         let accentText = authenticatedText && (notation.draft.sources.primary.profile == .katex0191TextV3 || expandedText)
         let unicodeText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV2
         let outputProducer = authenticatedMacro ? (macroSharedV15 ? "RC1.S2.presentation.macro.shared.v15" : macroSharedV14 ? "RC1.S2.presentation.macro.shared.v14" : macroSharedV13 ? "RC1.S2.presentation.macro.shared.v13" : macroSharedV12 ? "RC1.S2.presentation.macro.shared.v12" : macroSharedV11 ? "RC1.S2.presentation.macro.shared.v11" : macroSharedV10 ? "RC1.S2.presentation.macro.shared.v10" : macroSharedV9 ? "RC1.S2.presentation.macro.shared.v9" : macroSharedV8 ? "RC1.S2.presentation.macro.shared.v8" : macroSharedV7 ? "RC1.S2.presentation.macro.shared.v7" : macroSharedV6 ? "RC1.S2.presentation.macro.shared.v6" : macroSharedV5 ? "RC1.S2.presentation.macro.shared.v5" : macroSharedV4 ? "RC1.S2.presentation.macro.shared.v4" : macroSharedV3 ? "RC1.S2.presentation.macro.shared.v3" : macroSharedV2 ? "RC1.S2.presentation.macro.shared.v2" : macroShared ? "RC1.S2.presentation.macro.shared.v1" : macroBuiltins ? "RC1.S2.presentation.macro.builtins.v1" : macroDefinitionsV2 ? "RC1.S2.presentation.macro.definitions.v2" : macroDefinitions ? "RC1.S2.presentation.macro.definitions.v1" : macroExtendedStructures ? "RC1.S2.presentation.macro.structures.v2" : macroStructures ? "RC1.S2.presentation.macro.structures.v1" : macroScripts ? "RC1.S2.presentation.macro.symbols-scripts.v1" : "RC1.S2.presentation.macro.symbols.v1") : authenticatedText ? (expandedText ? "E26.M.presentation.text.expanded.v1" : accentText ? "E26.M.presentation.text.accent.v1" : unicodeText ? "E26.M.presentation.text.unicode.v1" : styledText ? "E26.M.presentation.text.v2" : "E26.M.presentation.text.v1") : historicalProducer
@@ -145,7 +148,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             let macroMatch = authenticatedMacro && notation.schemaVersion == MacroCompilationContract.latestNotationSchemaVersion
                 && notation.draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.latestCompilerProducer)
                 && notation.draft.sources.primary.profile == W24Contract.sourceProfile && w26Presentation
-            guard target == .presentationW23, textMatch || oldMatch || macroMatch else {
+            guard target == .presentationW23, unified || textMatch || oldMatch || macroMatch else {
                 return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
             }
         }
@@ -169,7 +172,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         let symbolContext = fontContext || registry.manifest.atomContractRevision == SymbolAtomContract.revision
         guard notation.draft.atomContractRevision == (featureContext ? FeatureContract.revision : (authoringContext ? AuthoringContract.revision : (tableContext ? TableContract.revision : (operatorContext ? OperatorDelimiterContract.revision : (fontContext ? FontStyleContract.revision
             : (symbolContext ? SymbolAtomContract.revision : nil)))))),
-              !symbolContext || notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : authenticatedText ? (expandedText ? TextCompilationContract.expandedNotationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : supportsW24Source ? W24Contract.notationSchemaVersion : (featureContext ? FeatureContract.schemaVersion : (authoringContext ? AuthoringContract.schemaVersion : (tableContext ? TableContract.schemaVersion : (operatorContext ? OperatorDelimiterContract.schemaVersion : (fontContext ? FontStyleContract.schemaVersion : SymbolAtomContract.schemaVersion)))))) else {
+              unified || !symbolContext || notation.schemaVersion == (authenticatedMacro ? MacroCompilationContract.latestNotationSchemaVersion : authenticatedText ? (expandedText ? TextCompilationContract.expandedNotationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : supportsW24Source ? W24Contract.notationSchemaVersion : (featureContext ? FeatureContract.schemaVersion : (authoringContext ? AuthoringContract.schemaVersion : (tableContext ? TableContract.schemaVersion : (operatorContext ? OperatorDelimiterContract.schemaVersion : (fontContext ? FontStyleContract.schemaVersion : SymbolAtomContract.schemaVersion)))))) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core notation/registry atom contracts differ")])
         }
         if authenticatedText && !styledText {

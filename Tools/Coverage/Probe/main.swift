@@ -7,7 +7,7 @@ import SwiftMathDigest
 import SwiftMathStructural
 
 struct Case: Decodable { let source: String; let modes: [String] }
-struct Result: Encodable, Sendable { let source: String; let mode: String; let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int; var digest: String? = nil }
+struct Result: Encodable, Sendable { let source: String; let mode: String; let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int; var digest: String? = nil; var markup: String? = nil }
 
 let args = CommandLine.arguments
 guard args.count == 3 else {
@@ -38,7 +38,7 @@ func probe(_ inputs: [(String, String)]) -> [Result] {
         do {
             let document = try engine.render(source, mode: mode == "display" ? .display : .inline)
             let digest = Digest.hex(Digest.sha256(Data((document.markup + "\n\u{0}\n" + document.stylesheet).utf8)))
-            results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms(), digest: digest))
+            results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms(), digest: digest, markup: ProcessInfo.processInfo.environment["SM_DUMP"] == nil ? nil : document.markup))
         } catch let failure as MathMLFailure {
             results.set(i, Result(source: source, mode: mode, ok: false, stage: failure.stage.rawValue,
                                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms()))
