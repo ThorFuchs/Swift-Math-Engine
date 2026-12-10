@@ -40,7 +40,6 @@ package enum SourceProfile: String, Codable, Hashable, Sendable {
     case katex0191TextV2 = "KaTeXCompatibility.v0_19_1.text.v2"
     case katex0191TextV3 = "KaTeXCompatibility.v0_19_1.text.v3"
     case katex0191TextV4 = "KaTeXCompatibility.v0_19_1.text.v4"
-    case katex0191RawDataLiteralV1 = "KaTeXCompatibility.v0_19_1.htmlDataLiteral.v1"
 }
 
 package enum LayoutProfile: String, Codable, Hashable, Sendable {
@@ -93,7 +92,6 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
     case openTypeO3 = "OpenTypeMath.O3.v1"
     /// Candidate common-source contexts; require new checked resources/producers/cards.
     case rhoeTeXW23 = "RhoeTeX.W23.v1"
-    case rhoeTeXW23RawDataLiteralV1 = "RhoeTeX.W23.RawDataLiteral.v1"
     case openTypeW23 = "OpenTypeMath.W23.v1"
 }
 

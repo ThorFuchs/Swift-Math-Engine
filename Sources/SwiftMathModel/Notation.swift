@@ -52,7 +52,6 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let spaceIntent: ExplicitSpaceIntent?
     package let decorationIntent: DecorationIntent?
     package let generalizedFractionIntent: GeneralizedFractionIntent?
-    package let rawDataAnnotation: RawDataAnnotation?
     package let negatedRelationIntent: NegatedRelationIntent?
     package let textIntent: TextNodeIntent?
     package init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
@@ -62,7 +61,7 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 fenceIntent: FenceIntent? = nil, operatorNameAtom: OperatorNameAtomIntent? = nil,
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
-                rawDataAnnotation: RawDataAnnotation? = nil, negatedRelationIntent: NegatedRelationIntent? = nil,
+                negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil) {
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
@@ -71,7 +70,7 @@ package struct NotationNode: Codable, Hashable, Sendable {
         self.operatorIntent = operatorIntent; self.delimiterIntent = delimiterIntent; self.fenceIntent = fenceIntent
         self.operatorNameAtom = operatorNameAtom; self.glueIntent = glueIntent; self.spaceIntent = spaceIntent
         self.decorationIntent = decorationIntent; self.generalizedFractionIntent = generalizedFractionIntent
-        self.rawDataAnnotation = rawDataAnnotation; self.negatedRelationIntent = negatedRelationIntent
+        self.negatedRelationIntent = negatedRelationIntent
         self.textIntent = textIntent
     }
 }
@@ -268,7 +267,6 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         if tables { try TableContract.validate(draft, budgets: budgets) }
         try AuthoringContract.validate(draft, budgets: budgets)
         try FeatureContract.validate(draft, budgets: budgets)
-        try RawDataContract.validate(draft, budgets: budgets)
         let authoringOrigins: [NotationOrigin] = authoring ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard case .table(_, let intent) = node.kind else { return [] }
             let a = intent.authoring
@@ -287,12 +285,10 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         let helperSteps = invocations.reduce(0) { $0 + ($1.operatorDefinition?.helpers.count ?? 0) }
         let substackSteps = draft.nodes.filter { $0.origin.recipeID == AuthoringContract.substackRecipeID }.count
         let featureSteps = draft.nodes.filter { $0.decorationIntent != nil || $0.generalizedFractionIntent != nil }.count
-        guard invocations.count + helperSteps + substackSteps + featureSteps
-            + draft.nodes.filter({ $0.rawDataAnnotation != nil }).count <= budgets.expansionSteps else { throw ContractError.limitExceeded("built-in expansions") }
+        guard invocations.count + helperSteps + substackSteps + featureSteps <= budgets.expansionSteps else { throw ContractError.limitExceeded("built-in expansions") }
         // Each relation occurrence pays its full immutable closure; definition
         // bytes are deduplicated by independent canonical source key per call.
         let oldWork = invocations.count + helperSteps + substackSteps + featureSteps
-            + draft.nodes.filter({ $0.rawDataAnnotation != nil }).count
         var remainingRelationWork = budgets.expansionSteps - oldWork
         var relationSources: [SourceKey: SourceDocument] = [:]
         for relation in expansions.compactMap(\.relationDefinition) {

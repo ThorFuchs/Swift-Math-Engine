@@ -67,7 +67,6 @@ package struct RegistryManifest: Codable, Hashable, Sendable {
     package let table: TableRegistry?
     package let authoring: AuthoringRegistry?
     package let featureFamily: FeatureFamilyRegistry?
-    package let rawDataPilot: RawDataPilotDeclaration?
 }
 
 package struct RegistrySnapshot: Hashable, Sendable {
@@ -75,7 +74,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
     package let manifest: RegistryManifest
     package init(identity: RegistryIdentity, manifest: RegistryManifest) throws {
         let modernSource = manifest.schemaVersion == W23Contract.schemaVersion
-            || manifest.schemaVersion == RawDataContract.registrySchemaVersion || manifest.schemaVersion == W24Contract.schemaVersion
+            || manifest.schemaVersion == W24Contract.schemaVersion
         if modernSource {
             // The W23 source selections were retired with their registries (ADR 0001 step 4).
             guard manifest.schemaVersion == W24Contract.schemaVersion else {
@@ -90,9 +89,6 @@ package struct RegistrySnapshot: Hashable, Sendable {
               manifest.revision == identity.revision, !manifest.revision.isEmpty,
               (modernSource || (manifest.sourceProfile == .katex019 && manifest.upstreamCommit == EngineContract.katexCommit)) else {
             throw ContractError.invalid("Registry schema/revision/source pin mismatch")
-        }
-        guard manifest.schemaVersion == RawDataContract.registrySchemaVersion || manifest.rawDataPilot == nil else {
-            throw ContractError.invalid("Raw data declaration requires its exact separate pilot registry")
         }
         guard manifest.schemaVersion == W24Contract.schemaVersion || manifest.w24Practical == nil else { throw ContractError.invalid("W24 selection in historical registry") }
         let extended = manifest.symbols.contains { $0.compatibilityFace != nil || $0.builtinAlias != nil || $0.coreText != nil }

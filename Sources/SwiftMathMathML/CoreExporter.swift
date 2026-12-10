@@ -109,17 +109,11 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
             .init(code: code, severity: .error, backend: .core,
                   sourceProfile: notation.draft.sources.primary.profile,
-                  featureID: node?.rawDataAnnotation != nil ? "presentation-raw-data-literal"
-                    : registry.manifest.atomContractRevision == FeatureContract.revision ? "core-features" : "core-first-slice",
+                  featureID: registry.manifest.atomContractRevision == FeatureContract.revision ? "core-features" : "core-first-slice",
                   spans: spans ?? node?.origin.spans ?? [], message: message)
         }
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
-        }
-        // The raw-data literal selection is retired; its metadata is never dropped silently.
-        if let owner = notation.draft.nodes.first(where: { $0.rawDataAnnotation != nil }), let record = owner.rawDataAnnotation {
-            return .unsupported([diagnostic(.unsupportedFeature, "Raw data metadata is not exported",
-                node: owner, spans: [record.invocation, record.rawArgument, record.rawContent])])
         }
         guard let historicalProducer = producerRevision(for: target) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])

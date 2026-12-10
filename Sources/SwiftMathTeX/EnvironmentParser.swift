@@ -348,7 +348,7 @@ extension CompatibilityParser {
 
     func prepareTableLowering(_ spec: TeXEnvironmentPlan) throws -> TeXTableLowering {
         let environment = spec.environment, preamble = spec.preamble
-        let singleAlignment = spec.singleAlignment, alignmentPairs = spec.alignmentPairs
+        let alignmentPairs = spec.alignmentPairs
         let plan = spec.plan, start = spec.start
         let columns = plan.rows.map(\.count).max() ?? 0
         if let rule = plan.authoring?.verticalRules.first(where: { $0.boundary > columns }) {

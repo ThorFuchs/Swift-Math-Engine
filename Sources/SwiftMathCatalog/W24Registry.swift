@@ -25,7 +25,7 @@ extension RegistrySnapshot {
     }
     static func validateW24Manifest(identity:RegistryIdentity,manifest:RegistryManifest) throws {
         guard identity == (try W24Contract.sourceRegistry),manifest.schemaVersion == W24Contract.schemaVersion,
-              manifest.w24Practical == W24SourceSelection(),manifest.rawDataPilot == nil,
+              manifest.w24Practical == W24SourceSelection(),
               manifest.sourceProfile == W24Contract.sourceProfile,manifest.upstreamCommit == W24Contract.katexCommit else {
             throw ContractError.invalid("W24 registry/source/declaration mismatch")
         }

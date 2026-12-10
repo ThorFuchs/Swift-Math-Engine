@@ -27,7 +27,6 @@ package struct NotationBuilder {
                                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                                 decorationIntent: DecorationIntent? = nil,
                                 generalizedFractionIntent: GeneralizedFractionIntent? = nil,
-                                rawDataAnnotation: RawDataAnnotation? = nil,
                                 negatedRelationIntent: NegatedRelationIntent? = nil,
                                 textIntent: TextNodeIntent? = nil) throws -> NodeID {
         guard allocatedNodeWork < request.budgets.nodes, nodes.count < Int(UInt32.max) else {
@@ -40,7 +39,7 @@ package struct NotationBuilder {
                            operatorIntent: operatorIntent, delimiterIntent: delimiterIntent, fenceIntent: fenceIntent,
                            operatorNameAtom: operatorNameAtom, glueIntent: glueIntent, spaceIntent: spaceIntent,
                            decorationIntent: decorationIntent, generalizedFractionIntent: generalizedFractionIntent,
-                           rawDataAnnotation: rawDataAnnotation, negatedRelationIntent: negatedRelationIntent,
+                           negatedRelationIntent: negatedRelationIntent,
                            textIntent: textIntent))
         allocatedNodeWork += 1
         return id

@@ -98,7 +98,7 @@ package enum KaTeXEmptyFractionValidation {
                           node.atomClassOverride == nil, node.fontRecipe == nil, node.operatorIntent == nil,
                           node.delimiterIntent == nil, node.fenceIntent == nil, node.operatorNameAtom == nil,
                           node.glueIntent == nil, node.spaceIntent == nil, node.decorationIntent == nil,
-                          node.generalizedFractionIntent == nil, node.rawDataAnnotation == nil else { throw Outside.grammar }
+                          node.generalizedFractionIntent == nil else { throw Outside.grammar }
                     var style = node.mathStyle.map(Style.explicit) ?? inherited
                     if case .fraction(_,_,let forced,_) = node.kind {
                         if forced == .display { style = .explicit(.display) }

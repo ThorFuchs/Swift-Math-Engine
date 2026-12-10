@@ -110,7 +110,7 @@ extension W24Contract {
               node.compatibilityFace == nil,node.coreText == nil,node.fontRecipe == nil,
               node.operatorIntent == nil,node.delimiterIntent == nil,node.fenceIntent == nil,
               node.operatorNameAtom == nil,node.glueIntent == nil,node.spaceIntent == nil,
-              node.decorationIntent == nil,node.generalizedFractionIntent == nil,node.rawDataAnnotation == nil else {
+              node.decorationIntent == nil,node.generalizedFractionIntent == nil else {
             throw ContractError.invalid("Relation intent is outside exact W24 logical/source tuple")
         }
     }

@@ -27,13 +27,10 @@ extension TableContract {
         let w23 = draft.registry == (try W23Contract.sourceRegistry)
             && draft.sources.primary.profile == W23Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
-        let raw = draft.registry == (try RawDataContract.sourceRegistry)
-            && draft.sources.primary.profile == RawDataContract.sourceProfile
-            && draft.producer == .compatibilityCompiler(revision: RawDataContract.compilerProducer)
         let w24 = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        guard (selections.contains(draft.registry) || w23 || raw || w24), draft.atomContractRevision == FeatureContract.revision,
+        guard (selections.contains(draft.registry) || w23 || w24), draft.atomContractRevision == FeatureContract.revision,
               draft.mode == .display, let p = intent.displayProvenance else {
             throw ContractError.invalid("Display environment requires exact new selection, original display mode and provenance")
         }

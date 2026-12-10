@@ -43,7 +43,7 @@ final class TeXMacroAuthoredTextFrame: TeXParseFrame {
             if (MacroCompilationContract.isLatest(p.compilerRevision)) {
                 guard let expanded = try input.peekText() else { break }
                 if (MacroCompilationContract.isLatest(p.compilerRevision)),
-                   let style = TextStyleCommand(rawValue: expanded.spelling) {
+                   TextStyleCommand(rawValue: expanded.spelling) != nil {
                     guard let actual = try input.consume(), actual.id == expanded.id,
                           let owner = TextStyleCommand(rawValue: command.spelling), children.count < p.request.budgets.nodes else {
                         throw ContractError.invalid("Missing nested text command")

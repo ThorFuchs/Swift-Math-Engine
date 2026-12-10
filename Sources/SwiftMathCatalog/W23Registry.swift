@@ -13,12 +13,5 @@ extension RegistrySnapshot {
             && identity.digest.hex == W23Contract.registryDigest
     }
 
-    package var isW23RawDataLiteral: Bool {
-        manifest.schemaVersion == RawDataContract.registrySchemaVersion
-            && manifest.sourceProfile == RawDataContract.sourceProfile
-            && manifest.upstreamCommit == W23Contract.katexCommit
-            && identity.revision == RawDataContract.registryRevision
-            && identity.digest.hex == RawDataContract.registrySHA256
-    }
-    package var isW23SourceSelection: Bool { isW23CommonSource || isW23RawDataLiteral }
+    package var isW23SourceSelection: Bool { isW23CommonSource }
 }

@@ -116,9 +116,6 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
-        if request.notation.draft.nodes.contains(where:{ $0.rawDataAnnotation != nil }) {
-            return .unsupported([diagnostic(.resourceMismatch,"Raw data metadata requires its separate literal preparation context")])
-        }
         let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
             && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
         let textMatch = textSpace != nil && (accentText

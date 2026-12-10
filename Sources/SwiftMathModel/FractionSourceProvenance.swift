@@ -42,13 +42,10 @@ extension FeatureContract {
         let common = draft.registry == (try W23Contract.sourceRegistry)
             && draft.sources.primary.profile == W23Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
-        let raw = draft.registry == (try RawDataContract.sourceRegistry)
-            && draft.sources.primary.profile == RawDataContract.sourceProfile
-            && draft.producer == .compatibilityCompiler(revision: RawDataContract.compilerProducer)
         let everyday = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        let selected = selections.contains(draft.registry) || common || raw || everyday
+        let selected = selections.contains(draft.registry) || common || everyday
         guard let provenance = fraction.provenance else {
             guard !selected || fraction.command.isPrimary else {
                 throw ContractError.invalid("Selected extended fraction needs original argument provenance")
