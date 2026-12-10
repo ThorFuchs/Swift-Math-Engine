@@ -34,7 +34,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             // A new explicit selection: preserve the actual consumed/generated token and scope.
-            if (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer)),
+            if (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(p.compilerRevision))),
                let next = try input.peek(), let intent = p.registry.explicitSpace(for: next.spelling), !intent.isNegative {
                 guard let token = try input.consume() else { throw ContractError.invalid("Missing explicit spacing token") }
                 let spans = p.macroPilotSpans(token.location)
@@ -45,9 +45,9 @@ final class TeXGroupFrame: TeXParseFrame {
                 m.finishNode(node)
                 return
             }
-            if (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer),
+            if (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(p.compilerRevision)),
                let next = try input.peek(), p.registry.manifest.w24Practical?.relationInputs.contains(next.spelling) == true {
-                if case .generated = next.location, p.compilerRevision != MacroCompilationContract.sharedV15CompilerProducer {
+                if case .generated = next.location, !MacroCompilationContract.isSharedV15(p.compilerRevision) {
                     throw try p.macroPilotFailure("Generated negated relation requires a separate provenance selection", input: input)
                 }
                 let definition = try RelationBuiltinDefinition(macroName: next.spelling)
@@ -85,7 +85,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 case .authored:
                     expansion = .init(macroName: token.spelling, invocation: first, definition: nil, relationDefinition: definition)
                 case .generated(let id, let eventIndex, _, let contributors):
-                    guard p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer,
+                    guard MacroCompilationContract.isSharedV15(p.compilerRevision),
                           id == token.id, contributors == spans else {
                         throw ContractError.invalid("Generated relation token provenance mismatch")
                     }
@@ -117,7 +117,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 return
             }
             if let next = try input.peek(), p.macroAuthoredTextPilotEnabled,
-               next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV15CompilerProducer))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
+               next.spelling == "\\text" || ((p.compilerRevision == MacroCompilationContract.sharedV6CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV7CompilerProducer || p.compilerRevision == MacroCompilationContract.sharedV8CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV9CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV10CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV11CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV12CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV13CompilerProducer || (p.compilerRevision == MacroCompilationContract.sharedV14CompilerProducer || MacroCompilationContract.isSharedV15(p.compilerRevision)))))))) && TextStyleCommand(rawValue: next.spelling) != nil) {
                 guard !primitive, let command = try input.consume() else {
                     throw try p.macroPilotFailure("Text pilot requires a non-primitive authored command", input: input)
                 }

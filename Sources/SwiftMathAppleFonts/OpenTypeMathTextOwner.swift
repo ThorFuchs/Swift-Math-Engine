@@ -57,7 +57,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
 
     package func performShared<Value: Sendable>(token: RequestToken, compilation: AuthenticatedMacroCompilation,
         body: (OpenTypeMathTextOwner, LayoutRequest) throws -> Value) throws -> Value {
-        guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))), pthread_equal(thread, pthread_self()) != 0,
+        guard (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || compilation.request.selection == .sharedV5 || compilation.request.selection == .sharedV6 || compilation.request.selection == .sharedV7 || compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection.isSharedV15))))))), pthread_equal(thread, pthread_self()) != 0,
               !closed, active == nil, math.profile == compilation.request.selection.openTypeProfile else {
             throw ContractError.invalid("Shared combined owner requires its current source and physical thread")
         }
@@ -371,7 +371,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
                     }
                     let face = try OpenTypeTextFace.selecting(style, math: mathFace)
                     guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
-                    let shaped = try (projection.compilation.request.selection == .sharedV12 || (projection.compilation.request.selection == .sharedV13 || (projection.compilation.request.selection == .sharedV14 || projection.compilation.request.selection == .sharedV15)))
+                    let shaped = try (projection.compilation.request.selection == .sharedV12 || (projection.compilation.request.selection == .sharedV13 || (projection.compilation.request.selection == .sharedV14 || projection.compilation.request.selection.isSharedV15)))
                         ? shaper.shapeSharedV12Text(group.map(\.2).joined())
                         : projection.compilation.request.selection == .sharedV11
                         ? shaper.shapeSharedV11Text(group.map(\.2).joined())

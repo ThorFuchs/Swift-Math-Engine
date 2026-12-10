@@ -28,9 +28,13 @@ final class HeadlessLatestProfileTests: XCTestCase {
             XCTAssertEqual((error as? HeadlessFailure)?.stage, .source, "fixture no longer exercises the fallback")
         }
         let latest = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
-        let shared = try engine.render(HeadlessRequest(source: tex, input: .sharedV15, output: .presentationMathML))
+        let shared = try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML))
         XCTAssertEqual(latest.data, shared.data)
         XCTAssertEqual(latest.compilerProducer, shared.compilerProducer)
+        // The evolving grammar draws what the frozen sharedV15 draws.
+        let frozen = try engine.render(HeadlessRequest(source: tex, input: .sharedV15, output: .presentationMathML))
+        XCTAssertEqual(latest.data, frozen.data)
+        XCTAssertNotEqual(latest.compilerProducer, frozen.compilerProducer)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("≠"))
         for backend in [HeadlessBackend.kaTeXFonts, .openType] {
             let pdf = try engine.render(HeadlessRequest(tex: tex, output: .pdf(backend)))
@@ -42,7 +46,7 @@ final class HeadlessLatestProfileTests: XCTestCase {
         let engine = HeadlessEngine()
         let tex = #"\text{\'{a}}"#
         XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)))
-        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .sharedV15, output: .presentationMathML)))
+        XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .macroLatest, output: .presentationMathML)))
         let mathML = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))
         // V4 text has no KaTeX-font layout, so that backend reaches the V3 text route.

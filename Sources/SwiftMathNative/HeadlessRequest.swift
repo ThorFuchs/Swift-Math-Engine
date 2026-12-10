@@ -4,7 +4,7 @@ import SwiftMathModel
 
 /// Explicit finite source routes; none claims complete KaTeX support.
 package enum HeadlessInput: String, Sendable {
-    /// The single public profile: `math` first, then `sharedV15` when the
+    /// The single public profile: `math` first, then `macroLatest` when the
     /// standard grammar rejects the source.
     case latest
     case math, mixedText
@@ -30,6 +30,9 @@ package enum HeadlessInput: String, Sendable {
     case sharedV13
     case sharedV15
     case sharedV14
+    /// The evolving grammar (F2): what sharedV15 accepts, plus every surface
+    /// added since. It replaces sharedV15 in `latest`.
+    case macroLatest
     /// V4 inline text adds a finite set of Unicode witnesses. Its native
     /// selection currently supports OpenType; KaTeX-font drawing is unavailable.
     case mixedTextUnicode
@@ -40,14 +43,14 @@ extension HeadlessInput {
     /// The routes behind `latest`, in the order they are tried. The mixed-text
     /// routes are inline only.
     static func latestOrder(_ mode: HeadlessMode) -> [HeadlessInput] {
-        let routes: [HeadlessInput] = [.math, .sharedV15, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10,
+        let routes: [HeadlessInput] = [.math, .macroLatest, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10,
             .sharedV9, .sharedV8, .sharedV7, .sharedV6, .sharedV5, .sharedV4, .sharedV3, .sharedV2, .sharedV1,
             .macroBuiltinsV1, .macroDefinitionsV2, .macroDefinitionsV1, .macroStructuresV2]
         let text: [HeadlessInput] = [.mixedTextUnicodeComposition, .mixedTextUnicode, .mixedText]
         return mode == .inline ? routes + text : routes
     }
     /// The routes whose source diagnostics a total rejection reports.
-    static let latestReported: Set<HeadlessInput> = [.math, .sharedV15, .mixedTextUnicodeComposition]
+    static let latestReported: Set<HeadlessInput> = [.math, .macroLatest, .mixedTextUnicodeComposition]
 }
 
 public enum HeadlessMode: String, Sendable { case inline, display }

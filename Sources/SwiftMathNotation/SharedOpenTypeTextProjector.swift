@@ -7,7 +7,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
     package func project(_ compilation: AuthenticatedMacroCompilation) throws -> SharedOpenTypeTextProjection {
         let doc = compilation.notation
         let selection = compilation.request.selection
-        let structural = selection == .sharedV3 || selection == .sharedV4 || selection == .sharedV5 || selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))
+        let structural = selection == .sharedV3 || selection == .sharedV4 || selection == .sharedV5 || selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))))))
         guard selection == .sharedV1 || structural,
               doc.schemaVersion == selection.notationSchemaVersion,
               doc.draft.registry == (try W24Contract.sourceRegistry),
@@ -22,7 +22,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
             if let scope = node.textIntent?.scopeContent {
                 let effective = scope.effectiveStyle
                 guard effective.inheritedMathFont == nil,
-                      ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))))))) ? true
+                      ((selection == .sharedV6 || selection == .sharedV7 || selection == .sharedV8 || (selection == .sharedV9 || (selection == .sharedV10 || (selection == .sharedV11 || (selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))))))) ? true
                        : (scope.command == .text && effective.family == nil && effective.weight == nil && effective.shape == nil)) else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: id, message: "Only plain authored text is selected")
                 }
@@ -52,7 +52,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 if let leaf = node.textIntent?.leafContent {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
-                          scalars.allSatisfy(((selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection == .sharedV15))) ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV12.scalars) : selection == .sharedV11 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV11.scalars) : selection == .sharedV10 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV10.scalars) : selection == .sharedV9 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV9.scalars) : selection == .sharedV8 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV8.scalars) : selection == .sharedV7 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV7.scalars) : selection == .sharedV6 ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars).contains), remaining >= scalars.count else {
+                          scalars.allSatisfy(((selection == .sharedV12 || (selection == .sharedV13 || (selection == .sharedV14 || selection.isSharedV15))) ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV12.scalars) : selection == .sharedV11 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV11.scalars) : selection == .sharedV10 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV10.scalars) : selection == .sharedV9 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV9.scalars) : selection == .sharedV8 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV8.scalars) : selection == .sharedV7 ? TextOpenTypeUnicodeResourcePolicy.textScalars.union(SharedTextUnicodeV7.scalars) : selection == .sharedV6 ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars).contains), remaining >= scalars.count else {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared text leaf outside selected resources")
                     }
                     remaining -= scalars.count

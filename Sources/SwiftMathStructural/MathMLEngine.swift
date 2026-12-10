@@ -141,7 +141,7 @@ public struct MathMLEngine: Sendable {
 /// after the standard math grammar.
 package enum LatestRoutes {
     package static let macro: [MacroSelection] = [
-        .sharedV15, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10, .sharedV9, .sharedV8,
+        .latest, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10, .sharedV9, .sharedV8,
         .sharedV7, .sharedV6, .sharedV5, .sharedV4, .sharedV3, .sharedV2, .sharedV1,
         .builtinsV1, .definitionsV2, .definitionsV1, .structuresV2, .structuresV1, .symbolsAndScriptsV1, .symbolsV1
     ]

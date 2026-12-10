@@ -80,7 +80,7 @@ final class KaTeXFonts {
 
     /// As KaTeXFontProvider.prepareStyledTextSpaces.
     func sharedSpaces(_ selection: MacroSelection) throws -> PreparedStyledTextSpaces {
-        let v12 = [MacroSelection.sharedV12, .sharedV13, .sharedV14, .sharedV15].contains(selection)
+        let v12 = [MacroSelection.sharedV12, .sharedV13, .sharedV14, .sharedV15, .latest].contains(selection)
         let v11 = v12 || selection == .sharedV11
         let v9 = v11 || selection == .sharedV9 || selection == .sharedV10
         let v8 = selection == .sharedV8
@@ -147,9 +147,9 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
     return (metrics, gate, closure)
 }
 
-let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "sharedV15", "sharedV14", "sharedV13", "sharedV12", "sharedV11", "sharedV10", "sharedV9", "sharedV8",
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "latest", "sharedV14", "sharedV13", "sharedV12", "sharedV11", "sharedV10", "sharedV9", "sharedV8",
     "sharedV7", "sharedV6", "sharedV5", "sharedV4", "sharedV3", "sharedV2", "sharedV1", "builtinsV1", "definitionsV2", "definitionsV1", "structuresV2"]
-let macroSelections: [String: MacroSelection] = ["sharedV15": .sharedV15, "sharedV14": .sharedV14, "sharedV13": .sharedV13, "sharedV12": .sharedV12,
+let macroSelections: [String: MacroSelection] = ["latest": .latest, "sharedV15": .sharedV15, "sharedV14": .sharedV14, "sharedV13": .sharedV13, "sharedV12": .sharedV12,
     "sharedV11": .sharedV11, "sharedV10": .sharedV10, "sharedV9": .sharedV9, "sharedV8": .sharedV8, "sharedV7": .sharedV7, "sharedV6": .sharedV6,
     "sharedV5": .sharedV5, "sharedV4": .sharedV4, "sharedV3": .sharedV3, "sharedV2": .sharedV2, "sharedV1": .sharedV1, "builtinsV1": .builtinsV1,
     "definitionsV2": .definitionsV2, "definitionsV1": .definitionsV1, "structuresV2": .structuresV2]

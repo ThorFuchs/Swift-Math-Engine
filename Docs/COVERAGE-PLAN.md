@@ -83,6 +83,8 @@ Instead:
 
 This is the main architectural decision in this plan. Without it, every work package below costs more.
 
+Status (2026-12-10): step 1 is done. `MacroSelection.latest` (producer `SM.TeX.macro.latest`, notation schema 36) is the evolving grammar. It accepts what sharedV15 accepts and replaces sharedV15 at the head of the `latest` routes in both engines; sharedV15 stays as a frozen oracle. Every check that admitted sharedV15 admits `latest` through `isSharedV15`, and checks that pin a schema or producer per profile read a `latest` value as sharedV15's (`v15Normalized`), so frozen selections are untouched. On the corpus, `latest` and sharedV15 accept and export the same inputs, and the MathML and native ledgers did not change. Next: a `latest` registry (W24 plus appended rows, its own pinned digest), then the first WP2 symbols and the WP3 library macros, each gated on `latest` alone.
+
 ### F3: render options
 
 KaTeX's settings become one `RenderOptions` value that both public entry points accept:
