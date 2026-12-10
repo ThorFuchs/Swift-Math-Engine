@@ -3,7 +3,7 @@
 
 Usage: python3 Tools/Coverage/ledger.py <results.jsonl> [--target TARGET] [--update]
 
-TARGET is mathml (the default), native-katex-fonts or native-opentype. Each target has
+TARGET is mathml (the default), native-katex-fonts, native-opentype or native-ibm-plex. Each target has
 its own ledger in Docs/Coverage. A surface, documentation example or fixture is covered
 when, in at least one mode in which KaTeX 0.19.1 accepts one of its inputs, the target
 renders that input: the public MathMLEngine for mathml, the public HeadlessEngine as PDF
@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..', 'Docs', 'Coverage'))
 TARGETS = {'mathml': ('ledger.json', None),
            'native-katex-fonts': ('ledger-native-katex-fonts.json', 'kaTeXFonts'),
-           'native-opentype': ('ledger-native-opentype.json', 'openType')}
+           'native-opentype': ('ledger-native-opentype.json', 'openType'),
+           'native-ibm-plex': ('ledger-native-ibm-plex.json', 'ibmPlex')}
 GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
 
 def evaluate(results_path, backend):

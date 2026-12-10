@@ -51,7 +51,10 @@ extension HeadlessInput {
 }
 
 public enum HeadlessMode: String, Sendable { case inline, display }
-public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType }
+/// The native drawing backend. `openType` draws with STIX Two Math and STIX
+/// Two Text; `ibmPlex` draws the same OpenType layouts with IBM Plex Math and
+/// IBM Plex Serif. Both draw `\textsf` and `\texttt` with IBM Plex Sans and Mono.
+public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
 /// Selects a finite OpenType math capability without changing the source route.
 /// The established selection preserves the original W24 behavior; structural
 /// uses the later W26 resource and layout contract; full RC1 and visual

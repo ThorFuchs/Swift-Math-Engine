@@ -37,16 +37,20 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
     }
 
     private init(uncached data: OpenTypeFontData, rolesData: Data) throws {
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("Changed/missing exact E decoration role resource")
+        }
+        let contract = face.decorationRoles
         guard rolesData.count <= 2*1024*1024,
-              Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26DecorationContract.decorationRolesSHA256 else {
+              Digest.hex(Digest.sha256(rolesData)) == contract.sha256 else {
             throw ContractError.invalid("Changed/missing exact E decoration role resource")
         }
         let document = try JSONDecoder().decode(Document.self,from:rolesData)
-        guard document.revision == OpenTypeW26DecorationContract.decorationRolesRevision,
+        guard document.revision == contract.revision,
               document.fontSHA256 == data.resource.binarySHA256.hex,
-              data.resource == (try OpenTypeMathContract.stixFont()), data.mathSHA256.hex == OpenTypeMathContract.mathSHA256,
+              data.resource == (try face.font()), data.mathSHA256.hex == face.mathSHA256,
               document.roles.count == OpenTypeW26DecorationContract.decorationScalars.count,
-              document.physicalGlyphCount == OpenTypeW26DecorationContract.decorationPhysicalGlyphCount,
+              document.physicalGlyphCount == contract.physicalGlyphCount,
               document.physicalGlyphs.count == document.physicalGlyphCount else {
             throw ContractError.invalid("Decoration role font/count/revision mismatch")
         }

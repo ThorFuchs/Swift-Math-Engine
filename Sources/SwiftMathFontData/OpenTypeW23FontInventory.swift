@@ -61,13 +61,17 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
             selectedRegistry = try W24Contract.sourceRegistry
         default: throw ContractError.invalid("Raw source inventory requires its exact selected profile")
         }
-        let pinned = try OpenTypeMathResourceIdentity.stixO1()
-        guard data.resource == pinned.font, data.mathSHA256 == pinned.mathSHA256,
-              data.decoderRevision == pinned.decoderRevision, data.devicePolicy == pinned.devicePolicy,
+        // W23 itself is STIX-only; the W24-W26 envelopes also admit IBM Plex Math.
+        guard let face = OpenTypeMathFace.of(data.resource), profile != .openTypeW23 || face == .stixTwo else {
+            throw ContractError.invalid("W23 raw inventory requires the exact pinned STIX font/MATH identity")
+        }
+        let pinned = try face.font()
+        guard data.resource == pinned, data.mathSHA256.hex == face.mathSHA256,
+              data.decoderRevision == OpenTypeMathContract.decoderRevision, data.devicePolicy == OpenTypeMathContract.devicePolicy,
               data.rawDecoderRevision == OpenTypeMathDecoder.revision,
               data.rawMath.decoderRevision == data.rawDecoderRevision,
               data.rawMath.devicePolicy == "decodedRawUnappliedDesignUnits" else {
-            throw ContractError.invalid("W23 raw inventory requires the exact pinned STIX font/MATH identity")
+            throw ContractError.invalid("W23 raw inventory requires the exact pinned font/MATH identity")
         }
         guard !selected.isEmpty, selected.count <= 16_384 else {
             throw OpenTypeDecodeFailure.budget("W23 finite logical inventory")
@@ -99,7 +103,7 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
             physical.insert(c.key.baseGlyph)
             for v in c.variants { physical.insert(v.glyph) }
             for p in c.assembly?.parts ?? [] { physical.insert(p.glyph) }
-            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.font.glyphCount)) else {
+            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.glyphCount)) else {
                 throw OpenTypeDecodeFailure.budget("W23 selected physical glyph closure")
             }
         }

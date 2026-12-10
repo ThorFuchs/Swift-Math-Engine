@@ -74,7 +74,7 @@ public struct HeadlessEngine: Sendable {
             // Ordinary math on OpenType tries the established W24 layout first, then the
             // structural W26 contract (generalized fractions, tables, decorations), then
             // the brace-label layout. A source rejection is final for all three.
-            let selections: [HeadlessOpenTypeMathSelection] = input == .math && backend(request.output) == .openType
+            let selections: [HeadlessOpenTypeMathSelection] = input == .math && mathFace(request.output) != nil
                 ? [.established, .structural, .braceLabels] : [.established]
             selection: for selection in selections {
                 do {
@@ -139,7 +139,7 @@ public struct HeadlessEngine: Sendable {
         if request.input != .math && request.input != .macroStructuresV2 && request.input != .macroDefinitionsV1 && request.input != .macroDefinitionsV2 && request.input != .macroBuiltinsV1 && request.input != .sharedV1 && request.input != .sharedV2 && request.input != .sharedV3 && request.input != .sharedV4 && request.input != .sharedV5 && request.input != .sharedV6 && request.input != .sharedV7 && request.input != .sharedV8 && (request.input != .sharedV9 && (request.input != .sharedV10 && (request.input != .sharedV11 && (request.input != .sharedV12 && (request.input != .sharedV13 && (request.input != .sharedV14 && request.input != .sharedV15)))))) && request.mode != .inline {
             throw HeadlessFailure(.request, "The selected mixed-text profile is inline only")
         }
-        if request.openTypeMathSelection != .established && (request.input != .math || backend(request.output) != .openType) {
+        if request.openTypeMathSelection != .established && (request.input != .math || mathFace(request.output) == nil) {
             throw HeadlessFailure(.request, "The structural OpenType selection requires ordinary math and an OpenType output")
         }
         if case .pdf = request.output, request.background.alpha != 0 {
@@ -185,7 +185,7 @@ public struct HeadlessEngine: Sendable {
             }
             switch backend(request.output) {
             case .kaTeXFonts: return try mathKaTeX(document, request, registry, compiler.producerRevision)
-            case .openType: return try mathOpenType(document, request, registry, compiler.producerRevision)
+            case .openType, .ibmPlex: return try mathOpenType(document, request, registry, compiler.producerRevision)
             case nil: throw HeadlessFailure(.request, "Native backend was not selected")
             }
         case .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14:
@@ -209,7 +209,7 @@ public struct HeadlessEngine: Sendable {
             }
             switch backend(request.output) {
             case .kaTeXFonts: return try macroKaTeX(compilation, request, registry, producer)
-            case .openType: return try macroOpenType(compilation, request, registry, producer)
+            case .openType, .ibmPlex: return try macroOpenType(compilation, request, registry, producer)
             case nil: throw HeadlessFailure(.request, "Native backend was not selected")
             }
         case .mixedText, .mixedTextUnicode, .mixedTextUnicodeComposition:
@@ -237,7 +237,7 @@ public struct HeadlessEngine: Sendable {
                     throw HeadlessFailure(.layout, "The explicit V4 Unicode text selection has no KaTeX-font layout")
                 }
                 return try textKaTeX(compilation, request, registry, producer)
-            case .openType: return try textOpenType(compilation, request, registry, producer)
+            case .openType, .ibmPlex: return try textOpenType(compilation, request, registry, producer)
             case nil: throw HeadlessFailure(.request, "Native backend was not selected")
             }
         }
@@ -274,11 +274,12 @@ public struct HeadlessEngine: Sendable {
         let selected: LayoutProfile = request.openTypeMathSelection == .braceLabels ? .openTypeRC1BraceLabelsV1
             : structural ? .openTypeW25V5 : .openTypeW24
         let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
-        let data = try openTypeMathData(structural: structural)
+        let face = try requireMathFace(request.output)
+        let data = try openTypeMathData(structural: structural, face: face)
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try structural ? OpenTypeW26DotlessContract.resources : .stixW24()
-            let accentRoles = try structural ? OpenTypeMathResources.w26AccentRolesData() : nil
-            let decorationRoles = try structural ? OpenTypeMathResources.w26DecorationRolesData() : nil
+            let identity: OpenTypeMathResourceIdentity = try structural ? .w26Dotless(face) : .w24(face)
+            let accentRoles = try structural ? OpenTypeMathResources.accentRolesData(face) : nil
+            let decorationRoles = try structural ? OpenTypeMathResources.decorationRolesData(face) : nil
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
                 physicalRoleData: accentRoles, decorationRoleData: decorationRoles)
         }
@@ -324,12 +325,13 @@ public struct HeadlessEngine: Sendable {
         if compilation.request.selection == .sharedV2, compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
             throw HeadlessFailure(.projection, "Shared v2 mixed-text OpenType is not yet connected")
         }
-        let data = try openTypeMathData(structural: shared)
+        let face = try requireMathFace(request.output)
+        let data = try openTypeMathData(structural: shared, face: face)
         let selected = compilation.request.selection.openTypeProfile
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try shared ? OpenTypeW26DotlessContract.resources : .stixW24()
-            let accents = try shared ? OpenTypeMathResources.w26AccentRolesData() : nil
-            let decorations = try shared ? OpenTypeMathResources.w26DecorationRolesData() : nil
+            let identity: OpenTypeMathResourceIdentity = try shared ? .w26Dotless(face) : .w24(face)
+            let accents = try shared ? OpenTypeMathResources.accentRolesData(face) : nil
+            let decorations = try shared ? OpenTypeMathResources.decorationRolesData(face) : nil
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
                                             physicalRoleData: accents, decorationRoleData: decorations)
         }
@@ -348,13 +350,14 @@ public struct HeadlessEngine: Sendable {
     private func sharedOpenTypeText(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
         let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
-        let math = try openTypeMathData(structural: true)
+        let mathFace = try requireMathFace(request.output)
+        let math = try openTypeMathData(structural: true, face: mathFace)
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
+        for face in mathFace.textFaces { faces[face] = try openTypeTextData(face, math: mathFace) }
         let owner = try stage(.resources) {
             try OpenTypeMathTextOwner(sharedMathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize),
-                physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData(),
-                sharedProfile: compilation.request.selection.openTypeProfile)
+                physicalRoleData: OpenTypeMathResources.accentRolesData(mathFace), decorationRoleData: OpenTypeMathResources.decorationRolesData(mathFace),
+                sharedProfile: compilation.request.selection.openTypeProfile, face: mathFace)
         }
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
@@ -391,10 +394,11 @@ public struct HeadlessEngine: Sendable {
                 : expanded ? TextOpenTypeStyledProjector().projectExpanded(compilation)
                 : TextOpenTypeStyledProjector().projectAccentsWithRuledFractions(compilation)
         }
-        let math = try openTypeMathData()
+        let mathFace = try requireMathFace(request.output)
+        let math = try openTypeMathData(face: mathFace)
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
-        let owner = try stage(.resources) { try OpenTypeMathTextOwner(mathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize)) }
+        for face in mathFace.textFaces { faces[face] = try openTypeTextData(face, math: mathFace) }
+        let owner = try stage(.resources) { try OpenTypeMathTextOwner(mathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize), face: mathFace) }
         return try withHeadlessResource({
         let result = try stage(.layout) {
             func layout(_ current: OpenTypeMathTextOwner) throws -> HeadlessResult {
@@ -415,8 +419,10 @@ public struct HeadlessEngine: Sendable {
         }, close: { try closeOwner(owner) })
     }
 
-    private func openTypeMathData(structural: Bool = false) throws -> Data {
+    private func openTypeMathData(structural: Bool = false, face: OpenTypeMathFace) throws -> Data {
         try stage(.resources) {
+            // Supplied resources replace STIX Two only; IBM Plex is always packaged.
+            if face != .stixTwo { return try OpenTypeMathResources.mathData(face, structural ? .dotless : .w24) }
             switch openTypeResources {
             case .packaged: return try structural ? OpenTypeMathResources.stixW26DotlessData() : OpenTypeMathResources.stixW24Data()
             case .supplied(let supplied):
@@ -437,8 +443,9 @@ public struct HeadlessEngine: Sendable {
             }
         }
     }
-    private func openTypeTextData(_ face: OpenTypeTextFace) throws -> Data {
+    private func openTypeTextData(_ face: OpenTypeTextFace, math: OpenTypeMathFace) throws -> Data {
         try stage(.resources) {
+            if math != .stixTwo { return try OpenTypeMathResources.textData(face) }
             switch openTypeResources {
             case .packaged: return try OpenTypeMathResources.stixTextData(face)
             case .supplied(let supplied):
@@ -463,6 +470,14 @@ public struct HeadlessEngine: Sendable {
     }
     private func backend(_ output: HeadlessOutput) -> HeadlessBackend? {
         switch output { case .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
+    }
+    /// The OpenType math face an output draws with, or nil for KaTeX fonts and MathML.
+    private func mathFace(_ output: HeadlessOutput) -> OpenTypeMathFace? {
+        switch backend(output) { case .openType: .stixTwo; case .ibmPlex: .ibmPlex; case .kaTeXFonts, nil: nil }
+    }
+    private func requireMathFace(_ output: HeadlessOutput) throws -> OpenTypeMathFace {
+        guard let face = mathFace(output) else { throw HeadlessFailure(.request, "An OpenType backend was not selected") }
+        return face
     }
     private func requirePrepared(_ value: ResourcePreparationOutcome) throws {
         switch value { case .prepared: return

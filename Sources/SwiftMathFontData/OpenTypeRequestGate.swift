@@ -19,15 +19,10 @@ package final class OpenTypeRequestGate {
     package init(closure: FontClosure, ownerIdentity: UUID, maximumRequests: Int,
                  profile: LayoutProfile = .openTypeO1, assertContext: @escaping () throws -> Void) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
-        let selected: OpenTypeMathResourceIdentity
-        if (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) { selected = try OpenTypeW26DotlessContract.resources }
-        else if profile == .openTypeW25V4 { selected = try OpenTypeW26DecorationContract.resources }
-        else if profile == .openTypeW25V3 { selected = try OpenTypeW26AccentContract.resources }
-        else if profile == .openTypeW25V2 { selected = try OpenTypeW26Contract.resources }
-        else if profile == .openTypeW25 { selected = try .stixW25() }
-        else if profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1))) { selected = try .stixW24() }
-        else if profile == .openTypeW23 { selected = try .stixW23() }
-        else { selected = try profile == .openTypeO3 ? .stixO3() : .stixO1() }
+        guard case .openTypeMath(let closureIdentity) = closure.resolution else {
+            throw ContractError.invalid("Invalid bounded OpenType owner/resource gate")
+        }
+        let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: closureIdentity.face)
         guard (1...16_384).contains(maximumRequests), case .openTypeMath(let identity) = closure.resolution,
               identity == selected, closure.stage == .observed, closure.fonts == [identity.font] else {
             throw ContractError.invalid("Invalid bounded OpenType owner/resource gate")

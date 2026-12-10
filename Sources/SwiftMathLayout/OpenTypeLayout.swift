@@ -1773,7 +1773,7 @@ package struct TextOpenTypeLayout: TextOpenTypeLayingOut {
     package init(metrics: PreparedOpenTypeMetrics, textResources: PreparedOpenTypeText,
                 requestGate: OpenTypeRequestGate) throws {
         guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
-              metrics.identity == (try OpenTypeMathResourceIdentity.stixW24()),
+              metrics.identity == (try OpenTypeMathResourceIdentity.w24(metrics.identity.face)),
               metrics.ownerIdentity == requestGate.ownerIdentity,
               textResources.ownerIdentity == metrics.ownerIdentity,
               metrics.closure == requestGate.closure, textResources.closure == metrics.closure else {

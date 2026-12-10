@@ -215,8 +215,19 @@ package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
         let dotlessSelection = revision == OpenTypeW26DotlessContract.resourceRevision
             && manifestSHA256.hex == OpenTypeW26DotlessContract.manifestSHA256
             && semanticMap == dotlessMap
-        guard oldSelection || delimiterSelection || w23Selection || w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection, font == (try OpenTypeMathContract.stixFont()),
-              mathSHA256.hex == OpenTypeMathContract.mathSHA256,
+        // STIX Two Math keeps every historical selection. Another admitted face
+        // is selected only by its own W24-W26 manifests (OpenTypeMathFace).
+        let stix = oldSelection || delimiterSelection || w23Selection || w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection
+        let face = OpenTypeMathFace.of(font)
+        var faceSelection = false
+        if let face, face != .stixTwo {
+            for selection in OpenTypeMathFace.Selection.allCases where revision == face.revision(selection)
+                && manifestSHA256.hex == face.manifestSHA256(selection) {
+                let map = try OpenTypeMathFace.logicalMap(selection)
+                if semanticMap == map { faceSelection = true }
+            }
+        }
+        guard let face, face == .stixTwo ? stix : faceSelection, mathSHA256.hex == face.mathSHA256,
               decoderRevision == OpenTypeMathContract.decoderRevision, devicePolicy == OpenTypeMathContract.devicePolicy else {
             throw ContractError.invalid("Unadmitted OpenType resource selection")
         }

@@ -41,7 +41,7 @@ func runProfile() throws {
         try owner.close()
     }
     let engine = HeadlessEngine()
-    for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+    for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
         for (label, source) in [("x", "x"), ("fraction", "\\frac{a}{b}+\\sqrt{x}"), ("text fallback", "\\text{a}x"), ("rejected", "\\notacommand")] {
             time("render \(backend.rawValue) \(label)", 10) {
                 do { _ = try engine.render(HeadlessRequest(tex: source, output: .pdf(backend))) } catch is HeadlessFailure {}

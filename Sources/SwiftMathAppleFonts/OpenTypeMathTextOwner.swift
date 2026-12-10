@@ -12,6 +12,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     package let closure: FontClosure
     private let thread: pthread_t
     private let shapers: [OpenTypeTextFace: OpenTypeStyledTextShaper]
+    private let mathFace: OpenTypeMathFace
     private let size: DrawingPoints
     private var active: LayoutRequest?
     private var activeMath: LayoutRequest?
@@ -19,35 +20,37 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     private var expandedFonts = false
     private var closed = false
 
-    package convenience init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints) throws {
+    package convenience init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
+                            face: OpenTypeMathFace = .stixTwo) throws {
         try self.init(mathData: mathData, textData: textData, nominalSize: nominalSize,
-                      profile: .openTypeW24, physicalRoleData: nil, decorationRoleData: nil)
+                      profile: .openTypeW24, physicalRoleData: nil, decorationRoleData: nil, face: face)
     }
 
     /// Explicit combined owner for the shared macro source and pinned W26 roles.
     package convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
-                            sharedProfile: LayoutProfile = .openTypeMacroSharedV1) throws {
+                            sharedProfile: LayoutProfile = .openTypeMacroSharedV1, face: OpenTypeMathFace = .stixTwo) throws {
         guard sharedProfile == .openTypeMacroSharedV1 || sharedProfile == .openTypeMacroSharedV3 || sharedProfile == .openTypeMacroSharedV4 || sharedProfile == .openTypeMacroSharedV5 || sharedProfile == .openTypeMacroSharedV6 || sharedProfile == .openTypeMacroSharedV7 || sharedProfile == .openTypeMacroSharedV8 || (sharedProfile == .openTypeMacroSharedV9 || (sharedProfile == .openTypeMacroSharedV10 || (sharedProfile == .openTypeMacroSharedV11 || (sharedProfile == .openTypeMacroSharedV12 || (sharedProfile == .openTypeMacroSharedV13 || (sharedProfile == .openTypeMacroSharedV14 || sharedProfile == .openTypeMacroSharedV15)))))) else { throw ContractError.invalid("Unselected shared math/text profile") }
         try self.init(mathData: sharedMathData, textData: textData, nominalSize: nominalSize,
-                      profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
+                      profile: sharedProfile, physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData, face: face)
     }
 
     private init(mathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
-                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?) throws {
-        guard Set(textData.keys) == Set(OpenTypeTextFace.allCases), nominalSize.value > 0 else {
-            throw ContractError.invalid("Combined owner requires four exact text faces and a positive size")
+                 profile: LayoutProfile, physicalRoleData: Data?, decorationRoleData: Data?, face mathFace: OpenTypeMathFace) throws {
+        guard Set(textData.keys) == Set(mathFace.textFaces), nominalSize.value > 0 else {
+            throw ContractError.invalid("Combined owner requires the math face's exact text faces and a positive size")
         }
-        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? OpenTypeW26DotlessContract.resources : .stixW24()
+        self.mathFace = mathFace
+        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? OpenTypeMathResourceIdentity.w26Dotless(mathFace) : .w24(mathFace)
         let mathOwner = try OpenTypeFontProvider(data: mathData, identity: identity, profile: profile,
                                                 physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
         do {
             var selected: [OpenTypeTextFace: OpenTypeStyledTextShaper] = [:]
-            for face in OpenTypeTextFace.allCases {
+            for face in mathFace.textFaces {
                 selected[face] = try OpenTypeStyledTextShaper(data: textData[face]!, face: face, pointSize: nominalSize.value)
             }
             closure = try FontClosure(resolution: (profile == .openTypeMacroSharedV1 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))) ? .openTypeSharedMathText(identity) : .openTypeMathText(identity),
-                fonts: [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }, stage: .observed)
+                fonts: [identity.font] + mathFace.textFaces.map { try $0.resource() }, stage: .observed)
             math = mathOwner; shapers = selected; size = nominalSize; thread = pthread_self()
         } catch { try? mathOwner.close(); throw error }
     }
@@ -141,7 +144,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
               style.inheritedMathFont == nil else {
             throw ContractError.invalid("Text shaping requires one selected text style")
         }
-        let face = try OpenTypeTextFace.selecting(style)
+        let face = try OpenTypeTextFace.selecting(style, math: mathFace)
         guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected text face") }
         let run = try shaper.shape(leaves.map(\.2).joined())
         let starts = Array(Set(run.glyphs.map(\.utf16Index))).sorted()
@@ -196,7 +199,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         }
         guard let selected else { throw ContractError.invalid("No authenticated text accent") }
         let (accentID, baseID, commandSpan, argumentSpan, baseSpan, scalar, style, command) = selected
-        let face = try OpenTypeTextFace.selecting(style)
+        let face = try OpenTypeTextFace.selecting(style, math: mathFace)
         guard let shaper = shapers[face] else { throw ContractError.invalid("Missing accent text face") }
         let run = try shaper.shapeAccent(base: scalar, command: command)
         guard run.glyphs.count <= request.notation.budgets.drawOperations else { throw ContractError.limitExceeded("Accent glyph output") }
@@ -247,7 +250,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         var pending = [request.notation.draft.root], covered = Set<NodeID>()
         var runs: [PreparedOpenTypeMixedText.Run] = []
         func selectedFace(_ style: TextStyleIntent) throws -> OpenTypeTextFace {
-            try OpenTypeTextFace.selecting(style)
+            try OpenTypeTextFace.selecting(style, math: mathFace)
         }
         while let id = pending.popLast() {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing mixed source node") }
@@ -366,7 +369,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
                     guard let style = atoms[first]?.textStyle, style.inheritedMathFont == nil else {
                         throw ContractError.invalid("Unselected shared text family")
                     }
-                    let face = try OpenTypeTextFace.selecting(style)
+                    let face = try OpenTypeTextFace.selecting(style, math: mathFace)
                     guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
                     let shaped = try (projection.compilation.request.selection == .sharedV12 || (projection.compilation.request.selection == .sharedV13 || (projection.compilation.request.selection == .sharedV14 || projection.compilation.request.selection == .sharedV15)))
                         ? shaper.shapeSharedV12Text(group.map(\.2).joined())

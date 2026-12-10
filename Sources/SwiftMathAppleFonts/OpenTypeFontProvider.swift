@@ -40,15 +40,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     package init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile = .openTypeO1, maximumRequests: Int = 1,
                 limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
-        let selected: OpenTypeMathResourceIdentity
-        if (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))))) { selected = try OpenTypeW26DotlessContract.resources }
-        else if profile == .openTypeW25V4 { selected = try OpenTypeW26DecorationContract.resources }
-        else if profile == .openTypeW25V3 { selected = try OpenTypeW26AccentContract.resources }
-        else if profile == .openTypeW25V2 { selected = try OpenTypeW26Contract.resources }
-        else if profile == .openTypeW25 { selected = try .stixW25() }
-        else if (profile == .openTypeW24 || profile == .openTypeMacroSymbolsV1 || profile == .openTypeMacroScriptsV1 || profile == .openTypeMacroStructuresV1 || (profile == .openTypeMacroStructuresV2 || (profile == .openTypeMacroDefinitionsV1 || (profile == .openTypeMacroDefinitionsV2 || profile == .openTypeMacroBuiltinsV1)))) { selected = try .stixW24() }
-        else if profile == .openTypeW23 { selected = try .stixW23() }
-        else { selected = try profile == .openTypeO3 ? .stixO3() : .stixO1() }
+        let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
         guard identity == selected, (1...16_384).contains(maximumRequests),
               (profile == .openTypeW25V3 || profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15)))))))))))))))) == (physicalRoleData != nil),
               (profile == .openTypeW25V4 || (profile == .openTypeW25V5 || (profile == .openTypeRC1BraceLabelsV1 || (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15)))))))))))))))) == (decorationRoleData != nil) else {
@@ -218,7 +210,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
 
     private func prepareText(unicodeSelection: Bool) throws -> PreparedOpenTypeText {
         try face.checkThread()
-        guard !performing, profile == .openTypeW24, metrics.identity == (try OpenTypeMathResourceIdentity.stixW24()) else {
+        guard !performing, profile == .openTypeW24, metrics.identity == (try OpenTypeMathResourceIdentity.w24(metrics.identity.face)) else {
             throw ContractError.invalid("Text resources require the exact W24 STIX owner")
         }
         var selected: [UInt32: GlyphID] = [:], missing = Set<UInt32>()

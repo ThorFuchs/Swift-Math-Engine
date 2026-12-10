@@ -135,14 +135,14 @@ package struct FontClosure: Codable, Hashable, Sendable {
                 throw ContractError.invalid("Mixed or substituted OpenType font closure")
             }
         case .openTypeMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
-            guard identity == (try OpenTypeMathResourceIdentity.stixW24()),
+            let expected = try [identity.font] + identity.face.textFaces.map { try $0.resource() }
+            guard identity == (try OpenTypeMathResourceIdentity.w24(identity.face)),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected STIX math/text closure")
             }
         case .openTypeSharedMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
-            guard identity == (try OpenTypeW26DotlessContract.resources),
+            let expected = try [identity.font] + identity.face.textFaces.map { try $0.resource() }
+            guard identity == (try OpenTypeMathResourceIdentity.w26Dotless(identity.face)),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
             }

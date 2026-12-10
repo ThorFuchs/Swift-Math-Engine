@@ -4,7 +4,8 @@
 Usage: python3 Tools/Coverage/native.py [--update | --profile | --dump-measurements]
 
 Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
-the public HeadlessEngine as PDF with the KaTeX fonts and with OpenType, and compares
+the public HeadlessEngine as PDF with the KaTeX fonts, with OpenType (STIX Two) and
+with IBM Plex, and compares
 each backend with its ledger in Docs/Coverage (see ledger.py). With --update the ledgers
 are rewritten from this run. --profile only times the font owners and a few whole
 renders, to show where the time of a native render goes.
@@ -21,7 +22,7 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 CORPUS = os.path.join(HERE, 'corpus.jsonl')
 SHARD = 4000
 TIMEOUT = 1200
-BACKENDS = ('kaTeXFonts', 'openType')
+BACKENDS = ('kaTeXFonts', 'openType', 'ibmPlex')
 
 def inputs():
     seen, out = set(), []
@@ -128,7 +129,7 @@ def main():
             print(f'  #{i} {mode} {code}: {source}')
     report_gaps(results)
     failed = False
-    for target in ('native-katex-fonts', 'native-opentype'):
+    for target in ('native-katex-fonts', 'native-opentype', 'native-ibm-plex'):
         print()
         cmd = [sys.executable, os.path.join(HERE, 'ledger.py'), results, '--target', target] + (['--update'] if update else [])
         failed |= subprocess.run(cmd).returncode != 0

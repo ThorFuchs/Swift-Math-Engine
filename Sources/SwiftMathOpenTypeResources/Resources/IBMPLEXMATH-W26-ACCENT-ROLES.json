@@ -1,0 +1,839 @@
+{
+  "baseHeightPolicy": {
+    "comparison": "strictGreaterThan",
+    "revision": "W26.E.post-dtls-ink-top.v1",
+    "thresholdFontDesignUnits": 698
+  },
+  "fontSHA256": "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a",
+  "physicalClosure": [
+    {
+      "advance": 315,
+      "extendedShape": false,
+      "glyphID": 357,
+      "italicCorrection": null,
+      "leftSideBearing": 50,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 166
+      }
+    },
+    {
+      "advance": 315,
+      "extendedShape": false,
+      "glyphID": 358,
+      "italicCorrection": null,
+      "leftSideBearing": 50,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 166
+      }
+    },
+    {
+      "advance": 363,
+      "extendedShape": false,
+      "glyphID": 370,
+      "italicCorrection": null,
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 221
+      }
+    },
+    {
+      "advance": 363,
+      "extendedShape": false,
+      "glyphID": 371,
+      "italicCorrection": null,
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 221
+      }
+    },
+    {
+      "advance": 391,
+      "extendedShape": false,
+      "glyphID": 2145,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 201
+      }
+    },
+    {
+      "advance": 469,
+      "extendedShape": false,
+      "glyphID": 2146,
+      "italicCorrection": null,
+      "leftSideBearing": 25,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 285
+      }
+    },
+    {
+      "advance": 391,
+      "extendedShape": false,
+      "glyphID": 2163,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 201
+      }
+    },
+    {
+      "advance": 469,
+      "extendedShape": false,
+      "glyphID": 2164,
+      "italicCorrection": null,
+      "leftSideBearing": 25,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 285
+      }
+    },
+    {
+      "advance": 386,
+      "extendedShape": false,
+      "glyphID": 2195,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 71,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 333
+      }
+    },
+    {
+      "advance": 537,
+      "extendedShape": false,
+      "glyphID": 2196,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 64
+      },
+      "leftSideBearing": 25,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 498
+      }
+    },
+    {
+      "advance": 386,
+      "extendedShape": false,
+      "glyphID": 2197,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 71,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 263
+      }
+    },
+    {
+      "advance": 537,
+      "extendedShape": false,
+      "glyphID": 2198,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 64
+      },
+      "leftSideBearing": 25,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 441
+      }
+    },
+    {
+      "advance": 328,
+      "extendedShape": false,
+      "glyphID": 2207,
+      "italicCorrection": null,
+      "leftSideBearing": 52,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 153
+      }
+    },
+    {
+      "advance": 312,
+      "extendedShape": false,
+      "glyphID": 2208,
+      "italicCorrection": null,
+      "leftSideBearing": 15,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 153
+      }
+    },
+    {
+      "advance": 328,
+      "extendedShape": false,
+      "glyphID": 2225,
+      "italicCorrection": null,
+      "leftSideBearing": 52,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 153
+      }
+    },
+    {
+      "advance": 312,
+      "extendedShape": false,
+      "glyphID": 2226,
+      "italicCorrection": null,
+      "leftSideBearing": 15,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 153
+      }
+    },
+    {
+      "advance": 388,
+      "extendedShape": false,
+      "glyphID": 2263,
+      "italicCorrection": null,
+      "leftSideBearing": 21,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 180
+      }
+    },
+    {
+      "advance": 361,
+      "extendedShape": false,
+      "glyphID": 2264,
+      "italicCorrection": null,
+      "leftSideBearing": 24,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 183
+      }
+    },
+    {
+      "advance": 380,
+      "extendedShape": false,
+      "glyphID": 2281,
+      "italicCorrection": null,
+      "leftSideBearing": 21,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 176
+      }
+    },
+    {
+      "advance": 374,
+      "extendedShape": false,
+      "glyphID": 2282,
+      "italicCorrection": null,
+      "leftSideBearing": 24,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 189
+      }
+    },
+    {
+      "advance": 656,
+      "extendedShape": false,
+      "glyphID": 2643,
+      "italicCorrection": null,
+      "leftSideBearing": 138,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 359
+      }
+    },
+    {
+      "advance": 656,
+      "extendedShape": false,
+      "glyphID": 2644,
+      "italicCorrection": null,
+      "leftSideBearing": 112,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 429
+      }
+    },
+    {
+      "advance": 656,
+      "extendedShape": false,
+      "glyphID": 2661,
+      "italicCorrection": null,
+      "leftSideBearing": 138,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 359
+      }
+    },
+    {
+      "advance": 656,
+      "extendedShape": false,
+      "glyphID": 2662,
+      "italicCorrection": null,
+      "leftSideBearing": 112,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 299
+      }
+    },
+    {
+      "advance": 306,
+      "extendedShape": false,
+      "glyphID": 2701,
+      "italicCorrection": null,
+      "leftSideBearing": 104,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 155
+      }
+    },
+    {
+      "advance": 306,
+      "extendedShape": false,
+      "glyphID": 2702,
+      "italicCorrection": null,
+      "leftSideBearing": 29,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 155
+      }
+    },
+    {
+      "advance": 306,
+      "extendedShape": false,
+      "glyphID": 2719,
+      "italicCorrection": null,
+      "leftSideBearing": 113,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 155
+      }
+    },
+    {
+      "advance": 306,
+      "extendedShape": false,
+      "glyphID": 2720,
+      "italicCorrection": null,
+      "leftSideBearing": 29,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 155
+      }
+    },
+    {
+      "advance": 342,
+      "extendedShape": false,
+      "glyphID": 2759,
+      "italicCorrection": null,
+      "leftSideBearing": 85,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 171
+      }
+    },
+    {
+      "advance": 342,
+      "extendedShape": false,
+      "glyphID": 2760,
+      "italicCorrection": null,
+      "leftSideBearing": 19,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 171
+      }
+    },
+    {
+      "advance": 342,
+      "extendedShape": false,
+      "glyphID": 2777,
+      "italicCorrection": null,
+      "leftSideBearing": 97,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 171
+      }
+    },
+    {
+      "advance": 342,
+      "extendedShape": false,
+      "glyphID": 2778,
+      "italicCorrection": null,
+      "leftSideBearing": 19,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 171
+      }
+    },
+    {
+      "advance": 337,
+      "extendedShape": false,
+      "glyphID": 2817,
+      "italicCorrection": null,
+      "leftSideBearing": 60,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 281
+      }
+    },
+    {
+      "advance": 401,
+      "extendedShape": false,
+      "glyphID": 2818,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 54
+      },
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 350
+      }
+    },
+    {
+      "advance": 337,
+      "extendedShape": false,
+      "glyphID": 2835,
+      "italicCorrection": null,
+      "leftSideBearing": 60,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 241
+      }
+    },
+    {
+      "advance": 401,
+      "extendedShape": false,
+      "glyphID": 2836,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 310
+      }
+    },
+    {
+      "advance": 320,
+      "extendedShape": false,
+      "glyphID": 2875,
+      "italicCorrection": null,
+      "leftSideBearing": 79,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 263
+      }
+    },
+    {
+      "advance": 368,
+      "extendedShape": false,
+      "glyphID": 2876,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 322
+      }
+    },
+    {
+      "advance": 320,
+      "extendedShape": false,
+      "glyphID": 2893,
+      "italicCorrection": null,
+      "leftSideBearing": 79,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 213
+      }
+    },
+    {
+      "advance": 368,
+      "extendedShape": false,
+      "glyphID": 2894,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 282
+      }
+    },
+    {
+      "advance": 468,
+      "extendedShape": false,
+      "glyphID": 2933,
+      "italicCorrection": null,
+      "leftSideBearing": 48,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 401
+      }
+    },
+    {
+      "advance": 544,
+      "extendedShape": false,
+      "glyphID": 2934,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 55
+      },
+      "leftSideBearing": 10,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 526
+      }
+    },
+    {
+      "advance": 468,
+      "extendedShape": false,
+      "glyphID": 2951,
+      "italicCorrection": null,
+      "leftSideBearing": 48,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 337
+      }
+    },
+    {
+      "advance": 544,
+      "extendedShape": false,
+      "glyphID": 2952,
+      "italicCorrection": null,
+      "leftSideBearing": 10,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 466
+      }
+    },
+    {
+      "advance": 509,
+      "extendedShape": false,
+      "glyphID": 2989,
+      "italicCorrection": null,
+      "leftSideBearing": 26,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 415
+      }
+    },
+    {
+      "advance": 608,
+      "extendedShape": false,
+      "glyphID": 2990,
+      "italicCorrection": null,
+      "leftSideBearing": 10,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 530
+      }
+    },
+    {
+      "advance": 509,
+      "extendedShape": false,
+      "glyphID": 3007,
+      "italicCorrection": null,
+      "leftSideBearing": 26,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 355
+      }
+    },
+    {
+      "advance": 608,
+      "extendedShape": false,
+      "glyphID": 3008,
+      "italicCorrection": null,
+      "leftSideBearing": 10,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 480
+      }
+    },
+    {
+      "advance": 391,
+      "extendedShape": false,
+      "glyphID": 3045,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 191
+      }
+    },
+    {
+      "advance": 464,
+      "extendedShape": false,
+      "glyphID": 3046,
+      "italicCorrection": null,
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 277
+      }
+    },
+    {
+      "advance": 391,
+      "extendedShape": false,
+      "glyphID": 3063,
+      "italicCorrection": null,
+      "leftSideBearing": 65,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 191
+      }
+    },
+    {
+      "advance": 464,
+      "extendedShape": false,
+      "glyphID": 3064,
+      "italicCorrection": null,
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 277
+      }
+    },
+    {
+      "advance": 386,
+      "extendedShape": false,
+      "glyphID": 3103,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 71,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 300
+      }
+    },
+    {
+      "advance": 532,
+      "extendedShape": false,
+      "glyphID": 3104,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 473
+      }
+    },
+    {
+      "advance": 386,
+      "extendedShape": false,
+      "glyphID": 3121,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 71,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 300
+      }
+    },
+    {
+      "advance": 532,
+      "extendedShape": false,
+      "glyphID": 3122,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 453
+      }
+    },
+    {
+      "advance": 356,
+      "extendedShape": false,
+      "glyphID": 3162,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 82,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 300
+      }
+    },
+    {
+      "advance": 472,
+      "extendedShape": false,
+      "glyphID": 3163,
+      "italicCorrection": {
+        "deviceOffset": 0,
+        "value": 50
+      },
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 446
+      }
+    },
+    {
+      "advance": 356,
+      "extendedShape": false,
+      "glyphID": 3180,
+      "italicCorrection": null,
+      "leftSideBearing": 82,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 221
+      }
+    },
+    {
+      "advance": 472,
+      "extendedShape": false,
+      "glyphID": 3181,
+      "italicCorrection": null,
+      "leftSideBearing": 20,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 363
+      }
+    }
+  ],
+  "physicalClosureCount": 60,
+  "revision": "E26.IBMPlexMath.accent-roles.v1",
+  "roles": [
+    {
+      "featureIndex": 14,
+      "lookupIndex": 17,
+      "pairs": [
+        [
+          357,
+          358
+        ],
+        [
+          370,
+          371
+        ],
+        [
+          2145,
+          2163
+        ],
+        [
+          2146,
+          2164
+        ],
+        [
+          2195,
+          2197
+        ],
+        [
+          2196,
+          2198
+        ],
+        [
+          2207,
+          2225
+        ],
+        [
+          2208,
+          2226
+        ],
+        [
+          2263,
+          2281
+        ],
+        [
+          2264,
+          2282
+        ],
+        [
+          2643,
+          2661
+        ],
+        [
+          2644,
+          2662
+        ],
+        [
+          2701,
+          2719
+        ],
+        [
+          2702,
+          2720
+        ],
+        [
+          2759,
+          2777
+        ],
+        [
+          2760,
+          2778
+        ],
+        [
+          2817,
+          2835
+        ],
+        [
+          2818,
+          2836
+        ],
+        [
+          2875,
+          2893
+        ],
+        [
+          2876,
+          2894
+        ],
+        [
+          2933,
+          2951
+        ],
+        [
+          2934,
+          2952
+        ],
+        [
+          2989,
+          3007
+        ],
+        [
+          2990,
+          3008
+        ],
+        [
+          3045,
+          3063
+        ],
+        [
+          3046,
+          3064
+        ],
+        [
+          3103,
+          3121
+        ],
+        [
+          3104,
+          3122
+        ],
+        [
+          3162,
+          3180
+        ],
+        [
+          3163,
+          3181
+        ]
+      ],
+      "required": false,
+      "role": "aboveAccentDotlessBase",
+      "tag": "dtls"
+    }
+  ]
+}

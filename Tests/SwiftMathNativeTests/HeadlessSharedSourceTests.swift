@@ -592,7 +592,7 @@ final class HeadlessSharedSourceTests: XCTestCase {
             input: .sharedV1, mode: .display, output: .pdf(.openType)))
         XCTAssertEqual(text.layoutProfile, .openTypeMacroSharedV1)
         // STIX Two Math plus the twelve text faces (STIX Two Text, IBM Plex Sans and Mono).
-        XCTAssertEqual(text.fontResources.count, 1 + OpenTypeTextFace.allCases.count)
+        XCTAssertEqual(text.fontResources.count, 1 + OpenTypeMathFace.stixTwo.textFaces.count)
         XCTAssertEqual(try XCTUnwrap(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: text.data as CFData)))).numberOfPages, 1)
         try retain(text, "overbrace-text-opentype.pdf")
         let recovered = try engine.render(.init(source: source, input: .sharedV1, mode: .display, output: .pdf(.openType)))

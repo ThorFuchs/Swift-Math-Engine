@@ -1,5 +1,5 @@
 // Renders corpus inputs through the public HeadlessEngine as PDF, once with the
-// KaTeX fonts and once with OpenType, and writes one result line per
+// KaTeX fonts, once with OpenType (STIX Two) and once with IBM Plex, and writes one result line per
 // (source, mode, backend). macOS only; driven by Tools/Coverage/native.py.
 //
 // Usage: NativeCoverageProbe <corpus.jsonl> <results.jsonl> <start> <count> [--serial]
@@ -33,7 +33,7 @@ for line in try String(contentsOfFile: args[1], encoding: .utf8).split(separator
     for mode in c.modes where seen.insert(mode + "\u{0}" + c.source).inserted { all.append((c.source, mode)) }
 }
 let inputs = Array(all[min(start, all.count)..<min(start + count, all.count)])
-let backends: [HeadlessBackend] = [.kaTeXFonts, .openType]
+let backends: [HeadlessBackend] = [.kaTeXFonts, .openType, .ibmPlex]
 
 final class Results: @unchecked Sendable {
     private let lock = NSLock()

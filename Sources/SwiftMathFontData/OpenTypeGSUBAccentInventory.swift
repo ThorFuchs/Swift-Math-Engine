@@ -39,7 +39,10 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
     /// Reuse the owner's already verified immutable MATH snapshot; do not
     /// decode the full font/MATH twice during actual preparation.
     package init(data: OpenTypeFontData, table: [UInt8], limits: OpenTypeDecodeLimits = .init()) throws {
-        let selected = try OpenTypeMathResourceIdentity.stixW25()
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("GSUB inventory requires the exact verified font/MATH")
+        }
+        let selected = try OpenTypeMathResourceIdentity.w25(face)
         guard data.resource == selected.font, data.mathSHA256 == selected.mathSHA256,
               data.rawDecoderRevision == OpenTypeMathDecoder.revision else {
             throw ContractError.invalid("GSUB inventory requires the exact verified font/MATH")
@@ -116,8 +119,9 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
         var result: [Lookup] = [], seenFeatures = Set<String>()
         for featureIndex in 0..<featureCount {
             guard let feature = try Feature(rawValue:tag(featureList+2+6*featureIndex)) else { continue }
+            // Records for other scripts (Plex Math lists dtls once per script) are not the math default's.
+            guard active.contains(featureIndex) || required == featureIndex else { continue }
             try otRequire(seenFeatures.insert(feature.rawValue).inserted,"Duplicate GSUB accent feature")
-            try otRequire(active.contains(featureIndex) || required == featureIndex,"GSUB accent feature absent from math/default")
             let f = try r.child(featureList,field:6+6*featureIndex,minimum:2+6*featureCount)!
             try otRequire(try r.u16(f) == 0,"GSUB accent feature parameters")
             let count = try r.u16(f+2)
@@ -157,7 +161,7 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
                     requiredInMathDefault:required == featureIndex,pairs:pairs))
             }
         }
-        try otRequire(seenFeatures == Set(["dtls","flac"]),"Missing exact GSUB accent features")
+        try otRequire(seenFeatures == face.accentRoles.features,"Missing exact GSUB accent features")
         font = selected.font; mathSHA256 = selected.mathSHA256
         gsubSHA256 = try .init(Digest.hex(Digest.sha256(table)))
         lookups = result

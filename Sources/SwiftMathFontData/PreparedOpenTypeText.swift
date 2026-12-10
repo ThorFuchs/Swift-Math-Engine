@@ -16,7 +16,7 @@ package struct PreparedOpenTypeText: Sendable {
                  missing: Set<UInt32>, unicodeSelection: Bool = false) throws {
         let selected = unicodeSelection ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars
         guard metrics.profile == .openTypeW24,
-              metrics.identity == (try OpenTypeMathResourceIdentity.stixW24()),
+              metrics.identity == (try OpenTypeMathResourceIdentity.w24(metrics.identity.face)),
               Set(glyphs.keys).isDisjoint(with: missing),
               Set(glyphs.keys).union(missing) == selected else {
             throw ContractError.invalid("OpenType text resource identity/coverage mismatch")

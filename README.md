@@ -46,6 +46,14 @@ if let pdf = result.nativePDF {
 }
 ```
 
+Native output has three backends:
+
+- `.kaTeXFonts`: the KaTeX fonts.
+- `.openType`: STIX Two Math and STIX Two Text.
+- `.ibmPlex`: IBM Plex Math and IBM Plex Serif.
+
+Both OpenType backends draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex Mono. All fonts are packaged and pinned by hash. IBM Plex comes unmodified from [IBM/plex](https://github.com/IBM/plex) under the SIL Open Font License.
+
 ### Source profile
 
 There is one public source profile. It tries the engine's grammars in a fixed order: the standard math grammar first, then the macro grammars (`\def`, user macros, KaTeX's built-in macros, structures and symbols), and for inline formulas the text grammars. The first grammar that accepts the source and completes the output wins. If an accepted source fails in MathML export or, for native output, in projection or layout, the next grammar is tried. A source that every grammar rejects fails with the diagnostics of the standard, macro and text grammars. Errors in the request, the resources or drawing do not fall back.
