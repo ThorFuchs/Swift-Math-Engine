@@ -24,94 +24,16 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
     package static let revision = "W01.B.Core.direct.v1"
     package static let greekRevision = "W07.B.Core.greek.v1"
-    package static let symbolsRevision = "W08.B.Core.symbols.v2"
     package static let fontStyleRevision = "W09.B.Core.fontstyle.v2"
     package static let operatorDelimiterRevision = "W10.B.Core.opdelim.v1"
-    package static let classlessMiddleRevision = "W12.B.Core.middle.v2"
-    package static let tablesRevision = "W13.B.Core.tables.v1"
-    package static let tablesStretchRevision = "W13.B.Core.tables.v2"
-    package static let authoringRevision = "W14.B.Core.authoring.v1"
-    package static let authoringStretchRevision = "W14.B.Core.authoring.v2"
-    package static let featuresRevision = "W16.B.Core.features.v1"
-    package static let featuresStretchRevision = "W18.B.Core.features-stretch.v1"
-    package static let featuresDisplayRevision = "W18.B.Core.features-display.v1"
-    package static let featuresStretchV2Revision = "W18.B.Core.features-stretch.v2"
-    package static let featuresDisplayV2Revision = "W18.B.Core.features-display.v2"
-    package static let convergenceRevision = "W19.B.Core.convergence.v1"
     package static let featureTargetRevision = "W16.Core.features.target.v1"
-    package static let featureStretchTargetRevision = "W18.Core.features-stretch.target.v1"
     package static let featureDisplayTargetRevision = "W18.Core.features-display.target.v1"
-    package static let featureStretchV2TargetRevision = "W18.Core.features-stretch.target.v2"
-    package static let featureDisplayV2TargetRevision = "W18.Core.features-display.target.v2"
     package static let maximumMarkupBytes = 8_388_608
     package let registry: RegistrySnapshot
     package let middleSpacing: CoreMiddleSpacing
     package let presentationPolicy: CorePresentationPolicy
     private let selectedFontRecipes: [String: FontAtomRecipe]
     private let selectedDotlessDefinitions: Set<PinnedBuiltinDefinition>
-    private var supportsTablesPrimary: Bool {
-        guard let identity = try? RegistrySnapshot.tablesPrimaryIdentity else { return false }
-        return registry.identity == identity && registry.manifest.atomContractRevision == TableContract.revision
-            && registry.manifest.table?.contractRevision == TableContract.revision
-    }
-    private var supportsTablesStretch: Bool {
-        guard let identity = try? RegistrySnapshot.tablesStretchIdentity else { return false }
-        return registry.identity == identity && registry.manifest.atomContractRevision == TableContract.revision
-            && registry.manifest.table?.contractRevision == TableContract.revision
-    }
-    private var supportsAuthoringPrimary: Bool {
-        registry.identity == (try? RegistrySnapshot.authoringPrimaryIdentity)
-            && registry.manifest.atomContractRevision == AuthoringContract.revision
-            && registry.manifest.schemaVersion == AuthoringContract.schemaVersion
-            && registry.manifest.authoring?.tier == .primary
-    }
-    private var supportsAuthoringStretch: Bool {
-        registry.identity == (try? RegistrySnapshot.authoringStretchIdentity)
-            && registry.manifest.atomContractRevision == AuthoringContract.revision
-            && registry.manifest.schemaVersion == AuthoringContract.schemaVersion
-            && registry.manifest.authoring?.tier == .stretch
-    }
-    private var supportsFeatures: Bool {
-        guard registry.manifest.atomContractRevision == FeatureContract.revision,
-              (registry.manifest.schemaVersion == FeatureContract.schemaVersion || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source),
-              let selection = try? registry.featureSelection() else { return false }
-        return (selection.tier == .primary && (registry.identity == (try? RegistrySnapshot.featuresPrimaryIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity)))
-            || (selection.tier == .stretch && (registry.identity == (try? RegistrySnapshot.featuresStretchIdentity)
-                || supportsCompatibilityStretch))
-    }
-    private var supportsCompatibilityStretch: Bool {
-        (registry.identity == (try? RegistrySnapshot.featuresStretchDotlessIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) || supportsCompatibilityDisplay)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsCompatibilityDisplay: Bool {
-        (registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) || supportsConvergenceSource || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsConvergenceSource: Bool {
-        registry.identity == (try? RegistrySnapshot.featuresConvergenceDotlessIdentity)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.schemaVersion == FeatureContract.schemaVersion
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    /// RegistrySnapshot's E-owned constructor checks the canonical typed payload;
-    /// the explicit selector remains distinct from all historical schema8 sources.
-    private var supportsW23Source: Bool {
-        registry.isW23CommonSource
-            && registry.identity == (try? W23Contract.sourceRegistry)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsW23RawDataLiteral: Bool {
-        registry.isW23RawDataLiteral
-            && registry.identity == (try? RawDataContract.sourceRegistry)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
     private var supportsW24Source: Bool {
         registry.isW24EverydaySource
             && registry.identity == (try? W24Contract.sourceRegistry)
@@ -142,23 +64,9 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             return usesW25Presentation && target == .presentationW23 ? Self.presentationW25Revision : nil
         }
         switch target {
-        case .presentationW23:
-            if supportsW24Source { return Self.presentationW24Revision }
-            guard supportsW23RawDataLiteral || supportsW23Source || supportsConvergenceSource || (supportsCompatibilityDisplay
-                && registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity)) else { return nil }
-            return Self.presentationRevision
-        case .candidate2025: return supportsConvergenceSource || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source ? nil : producerRevision
-        case .convergenceW19:
-            guard !supportsW23Source && !supportsW23RawDataLiteral && !supportsW24Source else { return nil }
-            guard supportsConvergenceSource || (supportsCompatibilityDisplay
-                && registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity)) else { return nil }
-            return Self.convergenceRevision
+        case .presentationW23: return supportsW24Source ? Self.presentationW24Revision : nil
+        case .candidate2025: return supportsW24Source ? nil : producerRevision
         }
-    }
-    private var supportsClasslessMiddle: Bool {
-        guard let identity = try? RegistrySnapshot.operatorsAndDelimitersIdentity else { return false }
-        return (registry.identity == identity && registry.manifest.atomContractRevision == OperatorDelimiterContract.revision)
-            || supportsTablesPrimary || supportsTablesStretch || supportsAuthoringPrimary || supportsAuthoringStretch || supportsFeatures
     }
     package var producerRevision: String {
         if presentationPolicy == .textStylesV2 && supportsW24Source && middleSpacing == .classlessMiddle {
@@ -168,27 +76,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             return Self.presentationW26Revision
         }
         if usesW25Presentation { return Self.presentationW25Revision }
-        if supportsW24Source { return Self.presentationW24Revision }
-        if supportsW23Source || supportsW23RawDataLiteral { return Self.presentationRevision }
-        if supportsConvergenceSource { return Self.convergenceRevision }
-        if supportsCompatibilityDisplay, registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) {
-            return Self.featuresDisplayV2Revision
-        }
-        if supportsCompatibilityStretch, registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) {
-            return Self.featuresStretchV2Revision
-        }
-        if supportsCompatibilityDisplay { return Self.featuresDisplayRevision }
-        if supportsCompatibilityStretch { return Self.featuresStretchRevision }
-        if supportsFeatures { return Self.featuresRevision }
-        if supportsAuthoringStretch { return Self.authoringStretchRevision }
-        if supportsAuthoringPrimary { return Self.authoringRevision }
-        if supportsTablesStretch { return Self.tablesStretchRevision }
-        if supportsTablesPrimary { return Self.tablesRevision }
-        if middleSpacing == .classlessMiddle, supportsClasslessMiddle { return Self.classlessMiddleRevision }
-        if registry.manifest.atomContractRevision == OperatorDelimiterContract.revision { return Self.operatorDelimiterRevision }
-        if registry.manifest.atomContractRevision == FontStyleContract.revision { return Self.fontStyleRevision }
-        if registry.manifest.atomContractRevision == SymbolAtomContract.revision { return Self.symbolsRevision }
-        return registry.manifest.atomContractRevision == GreekAtomContract.revision ? Self.greekRevision : Self.revision
+        return supportsW24Source ? Self.presentationW24Revision : Self.revision
     }
 
     package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
@@ -228,9 +116,9 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
         }
-        if target != .presentationW23, notation.draft.sources.primary.profile == RawDataContract.sourceProfile,
-           let owner = notation.draft.nodes.first(where: { $0.rawDataAnnotation != nil }), let record = owner.rawDataAnnotation {
-            return .unsupported([diagnostic(.unsupportedFeature, "Raw data metadata requires the explicit Presentation target; historical Core targets do not drop it",
+        // The raw-data literal selection is retired; its metadata is never dropped silently.
+        if let owner = notation.draft.nodes.first(where: { $0.rawDataAnnotation != nil }), let record = owner.rawDataAnnotation {
+            return .unsupported([diagnostic(.unsupportedFeature, "Raw data metadata is not exported",
                 node: owner, spans: [record.invocation, record.rawArgument, record.rawContent])])
         }
         guard let historicalProducer = producerRevision(for: target) else {
@@ -269,43 +157,21 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             guard target == .presentationW23, textMatch || oldMatch || macroMatch else {
                 return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
             }
-        } else if supportsW23RawDataLiteral {
-            guard target == .presentationW23,
-                  notation.draft.producer == .compatibilityCompiler(revision: RawDataContract.compilerProducer),
-                  notation.draft.sources.primary.profile == RawDataContract.sourceProfile else {
-                return .unsupported([diagnostic(.resourceMismatch, "Raw data Presentation requires the exact literal pilot source, registry and compiler producer")])
-            }
-        } else if supportsW23Source {
-            guard target == .presentationW23,
-                  notation.draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer),
-                  notation.draft.sources.primary.profile == W23Contract.sourceProfile else {
-                return .unsupported([diagnostic(.resourceMismatch, "W23 Presentation requires the exact common-source profile, registry and compiler producer")])
-            }
-        } else if target == .convergenceW19 || target == .presentationW23 {
-            let sourceProducer = supportsConvergenceSource ? "W19.B.TeX.features-display.v1" : "W18.B.TeX.features-display.v2"
-            guard notation.draft.producer == .compatibilityCompiler(revision: sourceProducer),
-                  notation.draft.sources.primary.profile == .katex019 else {
-                return .unsupported([diagnostic(.resourceMismatch, target == .presentationW23 ? "W23 Presentation pilot requires its original exact source producer/profile" : "W19 Core target requires the original exact source producer/profile")])
-            }
         }
-        guard middleSpacing == .legacyRelations || supportsClasslessMiddle else {
+        guard middleSpacing == .legacyRelations || supportsW24Source else {
             return .unsupported([diagnostic(.resourceMismatch, "Classless middle Core policy requires the exact operator/delimiter selection")])
         }
         var presentationGaps: [NodeID: CoreW23DisplayGaps.Plan] = [:]
         var presentationRules: [NodeID: CoreW26TableRules.Plan] = [:]
         var usesW26GapRows = false, usesW26DoubleRules = false
         let featureContext = registry.manifest.atomContractRevision == FeatureContract.revision
-        guard !featureContext || (supportsFeatures && middleSpacing == .classlessMiddle) else {
+        guard !featureContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
             return .unsupported([diagnostic(.resourceMismatch, "Feature Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let authoringContext = registry.manifest.atomContractRevision == AuthoringContract.revision || featureContext
         let tableContext = registry.manifest.atomContractRevision == TableContract.revision || authoringContext
-        guard !tableContext || ((supportsTablesPrimary || supportsTablesStretch || supportsAuthoringPrimary || supportsAuthoringStretch || supportsFeatures) && middleSpacing == .classlessMiddle) else {
-            return .unsupported([diagnostic(.resourceMismatch, supportsAuthoringStretch
-                ? "Stretch authoring Core requires the exact stretch selection and explicit classlessMiddle policy"
-                : (supportsTablesStretch
-                    ? "Stretch table Core requires the exact stretch selection and explicit classlessMiddle policy"
-                    : "Table Core requires the exact primary table selection and explicit classlessMiddle policy"))])
+        guard !tableContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
+            return .unsupported([diagnostic(.resourceMismatch, "Table Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let operatorContext = tableContext || registry.manifest.atomContractRevision == OperatorDelimiterContract.revision
         let fontContext = operatorContext || registry.manifest.atomContractRevision == FontStyleContract.revision
@@ -326,19 +192,19 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             for node in notation.draft.nodes {
                 for expansion in node.origin.expansions {
                     if let definition = expansion.pinnedDefinition, definition.recipe == .dualOutputDotless {
-                        guard registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity) || supportsCompatibilityStretch,
+                        guard supportsW24Source,
                               selectedDotlessDefinitions.contains(definition) else {
                             return .unsupported([diagnostic(.resourceMismatch, "Dotless provenance is outside this exact Core selection", node: node)])
                         }
                     }
                 }
                 if let decoration = node.decorationIntent,
-                   !featureContext || (!decoration.kind.isPrimary && !supportsCompatibilityStretch)
+                   !featureContext || (!decoration.kind.isPrimary && !supportsW24Source)
                     || registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true {
                     return .unsupported([diagnostic(.unsupportedFeature, "Decoration is outside the implemented primary Core target", node: node)])
                 }
                 if let fraction = node.generalizedFractionIntent,
-                   !featureContext || (!fraction.command.isPrimary && !supportsCompatibilityStretch)
+                   !featureContext || (!fraction.command.isPrimary && !supportsW24Source)
                     || registry.manifest.featureFamily?.fractions.contains(fraction.command) != true {
                     return .unsupported([diagnostic(.unsupportedFeature, "Fraction is outside the implemented primary Core target", node: node)])
                 }
@@ -523,37 +389,13 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 + "\" data-source-profile=\"" + XMLWriter.escape(source.profile.rawValue)
                 + "\" data-registry=\"" + XMLWriter.escape(notation.draft.registry.revision)
                 + "\" data-registry-sha256=\"" + notation.draft.registry.digest.hex + "\"" + presentationAttributes + "><semantics>")
-            let rawOwners: [NodeID] = supportsW23RawDataLiteral
-                ? notation.draft.nodes.compactMap { $0.rawDataAnnotation == nil ? nil : $0.id } : []
             var events: [CoreEvent] = [.raw("</semantics></math>")]
-            events += rawOwners.reversed().map { .rawDataAnnotation($0) }
             events += [.raw("<annotation encoding=\"application/x-tex\">" + (try XMLWriter.escape(source.text)) + "</annotation>"),
                 .node(notation.draft.root, display ? .display : .text)]
             var elementCount = 3 // math, semantics, source annotation
             while let event = events.popLast() {
                 switch event {
                 case .raw(let text): try writer.append(text)
-                case .rawDataAnnotation(let id):
-                    guard target == .presentationW23, supportsW23RawDataLiteral,
-                          let owner = nodes[id], let record = owner.rawDataAnnotation else {
-                        throw CoreFailure.unsupported("Missing exact literal raw annotation owner/context")
-                    }
-                    current = owner
-                    elementCount += 1
-                    guard elementCount <= notation.budgets.drawOperations else {
-                        throw CoreFailure.exhausted("Raw JSON annotation element budget exhausted")
-                    }
-                    // Encode the public DTO directly. Attribute arrays retain
-                    // B's exact order and byte-distinct names/values. No source
-                    // normalization, HTML attributes, CSS or URLs are applied.
-                    let payload = try InspectionEncoding.encode(record)
-                    guard payload.count <= Self.maximumMarkupBytes else {
-                        throw CoreFailure.exhausted("Raw JSON annotation payload exceeds the markup ceiling")
-                    }
-                    try writer.append("<annotation encoding=\"" + (try XMLWriter.escape(RawDataContract.annotationEncoding))
-                        + "\" data-owner-node=\"\(id.rawValue)\">")
-                    try writer.append(try XMLWriter.escape(String(decoding: payload, as: UTF8.self)))
-                    try writer.append("</annotation>")
                 case .space(let mu):
                     elementCount += 1
                     guard elementCount <= notation.budgets.drawOperations else {
@@ -841,7 +683,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                     .raw("<mspace class=\"rhoe-w23-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
                             } else {
                                 guard featureContext, let carrier = CoreFeatureCarriers.text(for: decoration.kind) else {
-                                    throw CoreFailure.unsupported(supportsCompatibilityStretch
+                                    throw CoreFailure.unsupported(supportsW24Source
                                         ? "Decoration has no declared logical carrier in this finite Core policy"
                                         : "Decoration has no admitted primary logical carrier")
                                 }
@@ -894,7 +736,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             attributes += " data-rhoe-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
                         }
                         if intent.environment.isDisplayEnvironment {
-                            guard supportsCompatibilityDisplay, notation.draft.mode == .display, intent.displayProvenance != nil else {
+                            guard supportsW24Source, notation.draft.mode == .display, intent.displayProvenance != nil else {
                                 throw CoreFailure.unsupported("Authored display table requires its exact logical Core context")
                             }
                             attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.environment.rawValue)) + "\""
@@ -946,7 +788,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                     case .fraction(let numerator, let denominator, let fractionStyle, let bar):
                         let effective: MathStyle
                         var styleAttributes = ""
-                        if supportsCompatibilityStretch, let sourceFraction = node.generalizedFractionIntent {
+                        if supportsW24Source, let sourceFraction = node.generalizedFractionIntent {
                             switch sourceFraction.style {
                             case .inherited: effective = style
                             case .display: effective = .display; styleAttributes = " displaystyle=\"true\" scriptlevel=\"0\""
@@ -972,10 +814,10 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         var fractionAttributes = styleAttributes
                         if !bar { fractionAttributes += " linethickness=\"0\"" }
-                        else if supportsCompatibilityStretch, let fraction = node.generalizedFractionIntent,
+                        else if supportsW24Source, let fraction = node.generalizedFractionIntent,
                                 case .explicit(let length) = fraction.thickness {
                             let value: String
-                            if target == .convergenceW19 || target == .presentationW23 {
+                            if target == .presentationW23 {
                                 guard let origin = fraction.thicknessOrigin, !origin.spans.isEmpty,
                                       fraction.provenance != nil else {
                                     throw CoreFailure.unsupported("W19 fraction conversion requires its original numeric owner/provenance")
@@ -1004,7 +846,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         let childStyle: MathStyle = effective == .display ? .text : Self.scriptStyle(effective)
                         if let fraction = node.generalizedFractionIntent,
                            fraction.leftDelimiterID != nil || fraction.rightDelimiterID != nil {
-                            if supportsCompatibilityStretch {
+                            if supportsW24Source {
                                 let left = fraction.leftDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 let right = fraction.rightDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 guard fraction.leftDelimiterID == nil || left != nil,
@@ -1134,17 +976,6 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                     .init(code: .fidelityLoss, severity: .note, backend: .core, sourceProfile: source.profile,
                         message: structuralNote)
                 ]
-            if !rawOwners.isEmpty {
-                var spans: [SourceSpan] = []
-                for id in rawOwners {
-                    guard let record = nodes[id]?.rawDataAnnotation else { throw CoreFailure.unsupported("Missing raw diagnostic owner") }
-                    guard 3 <= notation.budgets.tokens - spans.count else { throw CoreFailure.exhausted("Raw diagnostic span budget exhausted") }
-                    spans += [record.invocation, record.rawArgument, record.rawContent]
-                }
-                notes.append(.init(code: .fidelityLoss, severity: .note, backend: .core, sourceProfile: source.profile,
-                    featureID: "presentation-raw-data-literal", spans: spans,
-                    message: "Literal raw data is retained as inert public-DTO JSON; no source HTML attributes, CSS or URLs are applied. Browser/native behavior and accessibility are not certified."))
-            }
             if target == .presentationW23 {
                 var spans: [SourceSpan] = []
                 for node in notation.draft.nodes {
@@ -1170,7 +1001,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                     featureID: "core-tables", message: "Logical table rows, cell styles and finite text alignment are exported; browser spacing, native geometry and accessibility are unverified."))
             }
-            if supportsCompatibilityDisplay {
+            if supportsW24Source {
                 var displaySpans: [SourceSpan] = []
                 for node in notation.draft.nodes {
                     guard case .table(_, let intent) = node.kind, intent.environment.isDisplayEnvironment else { continue }
@@ -1201,13 +1032,10 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 }
                 notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                     featureID: "core-features", spans: featureSpans,
-                    message: (target == .presentationW23 ? outputProducer : target == .convergenceW19 ? Self.convergenceRevision
-                        : registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) ? Self.featureDisplayV2TargetRevision
-                        : registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) ? Self.featureStretchV2TargetRevision
-                        : supportsCompatibilityDisplay ? Self.featureDisplayTargetRevision
-                        : supportsCompatibilityStretch ? Self.featureStretchTargetRevision : Self.featureTargetRevision)
+                    message: (target == .presentationW23 ? outputProducer
+                        : supportsW24Source ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
                         + " exports logical decorations, labels and fraction styles/fences; target fonts, stretch shape, skew/attachment, native/physical geometry, accessibility and browser rendering remain unverified."))
-                if supportsCompatibilityStretch, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
+                if supportsW24Source, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
                     notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                         featureID: "core-continued-fraction-strut", spans: featureSpans,
                         message: "cfrac remains a distinct display fraction; its pinned numerator strut is not encoded as native geometry in logical Core."))
@@ -1285,7 +1113,6 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
 
 private enum CoreEvent {
     case node(NodeID, MathStyle, effectiveClass: AtomClass? = nil, listContext: CoreListContext? = nil)
-    case rawDataAnnotation(NodeID)
     case raw(String), space(Int)
 }
 private struct CoreListContext {

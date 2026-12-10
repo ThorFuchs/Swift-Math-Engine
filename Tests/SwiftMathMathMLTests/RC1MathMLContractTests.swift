@@ -106,7 +106,6 @@ private enum M13Contract {
     #expect(M12Contract.sha(Data(exactCSS.utf8)) == M13Contract.cssSHA256)
     #expect(run.exporter.producerRevision == CoreExporter.presentationW24Revision)
     #expect(run.exporter.producerRevision(for: .candidate2025) == nil)
-    #expect(run.exporter.producerRevision(for: .convergenceW19) == nil)
     for (index, spelling) in RelationBuiltinDefinition.names.enumerated() {
         for mode in [MathMode.inline, .display] {
             let stem = "relation-\(index)-\(mode.rawValue)"
@@ -125,10 +124,8 @@ private enum M13Contract {
             #expect(token.sm02Attribute(forName: "data-rhoe-relation-kind")?.stringValue == definition.kind.rawValue)
             #expect(token.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(relation.origin), as: UTF8.self))
             #expect(!bundle.markup.contains("&#x338;"))
-            for target in [CoreTarget.candidate2025, .convergenceW19] {
-                guard case .unsupported = try run.export(document, target: target, stem: stem + "-" + target.classification.rawValue + "-" + (target == .candidate2025 ? "candidate" : "convergence")) else {
-                    throw ContractError.invalid("Old target accepted new W24 source")
-                }
+            guard case .unsupported = try run.export(document, target: .candidate2025, stem: stem + "-core-candidate") else {
+                throw ContractError.invalid("Old target accepted new W24 source")
             }
         }
     }

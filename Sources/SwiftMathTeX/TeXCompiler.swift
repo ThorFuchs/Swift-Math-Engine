@@ -16,15 +16,6 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
     package static let operatorDelimiterRevision = "W10.B.TeX.opdelim.v1"
     package static let tablesRevision = "W13.B.TeX.tables.v1"
     package static let tablesStretchRevision = "W13.B.TeX.tables.v2"
-    package static let authoringRevision = "W14.B.TeX.authoring.v1"
-    package static let authoringStretchRevision = "W14.B.TeX.authoring.v2"
-    package static let featuresRevision = "W16.B.TeX.features.v1"
-    package static let featuresDotlessRevision = "W16.B.TeX.features-dotless.v1"
-    package static let featuresStretchDotlessRevision = "W18.B.TeX.features-stretch.v1"
-    package static let featuresDisplayDotlessRevision = "W18.B.TeX.features-display.v1"
-    package static let featuresStretchDotlessV2Revision = "W18.B.TeX.features-stretch.v2"
-    package static let featuresDisplayDotlessV2Revision = "W18.B.TeX.features-display.v2"
-    package static let featuresConvergenceRevision = "W19.B.TeX.features-display.v1"
     package let registry: RegistrySnapshot
     let fontRecipes: [FontRecipeKey: FontAtomRecipe]
     package var producerRevision: String {

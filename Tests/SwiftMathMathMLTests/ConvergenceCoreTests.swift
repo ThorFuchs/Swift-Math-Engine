@@ -13,37 +13,6 @@ private enum K19 {
     static var root: URL {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
-    static func request(_ text: String, _ registry: RegistrySnapshot, mode: MathMode = .display,
-                        budgets: EngineBudgets = .init()) throws -> CompileRequest {
-        try .init(sources: .init(primary: .init(key: .init(documentID: "B18.K19", revision: 1), text: text, profile: .katex019)),
-            registry: registry.identity, mode: mode, budgets: budgets)
-    }
-    static func compile(_ text: String, _ registry: RegistrySnapshot, mode: MathMode = .display,
-                        budgets: EngineBudgets = .init()) throws -> ValidatedNotationDocument {
-        let outcome = try TeXCompiler(registry: registry).compile(request(text, registry, mode: mode, budgets: budgets))
-        guard case .compiled(let doc) = outcome else { throw ContractError.invalid("K19 source " + text + ": " + String(decoding: try InspectionEncoding.encode(outcome), as: UTF8.self)) }
-        return doc
-    }
-    static func core(_ doc: ValidatedNotationDocument, _ registry: RegistrySnapshot,
-                     target: CoreTarget = .convergenceW19) throws -> CoreExportOutcome {
-        try CoreExporter(registry: registry, middleSpacing: .classlessMiddle).export(doc, target: target)
-    }
-    static func exported(_ outcome: CoreExportOutcome) throws -> CoreExportBundle {
-        guard case .exported(let bundle) = outcome else { throw ContractError.invalid("K19 expected Core: " + String(decoding: try InspectionEncoding.encode(outcome), as: UTF8.self)) }
-        return bundle
-    }
-    static func ruleTokens(_ bundle: CoreExportBundle) throws -> [String] {
-        try XMLDocument(xmlString: bundle.markup).nodes(forXPath: "//*[local-name()='mfrac']/@linethickness").compactMap(\.stringValue)
-    }
-    static func original(_ bundle: CoreExportBundle, _ doc: ValidatedNotationDocument) throws {
-        #expect(bundle.notation == doc && bundle.css.isEmpty && bundle.resourceDependencies.isEmpty)
-        #expect(bundle.coreSnapshot == .convergenceW19 && bundle.stylesheetRevision == "W19.B.Core.convergence.v1")
-        let xml = try XMLDocument(xmlString: bundle.markup)
-        for node in doc.draft.nodes {
-            #expect(try xml.nodes(forXPath: "//*[@data-node='\(node.id.rawValue)']").count == 1)
-        }
-        #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue?.utf8.elementsEqual(doc.draft.sources.primary.text.utf8) == true)
-    }
 }
 
 @Test func k19Independent240RationalVectorsAndFiniteHalfEvenBoundaries() throws {
