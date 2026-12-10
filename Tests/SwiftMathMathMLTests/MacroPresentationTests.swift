@@ -16,11 +16,11 @@ final class MacroPresentationTests: XCTestCase {
             guard case .compiled(let result) = try TeXCompiler(registry: registry).compileMacro(request) else {
                 XCTFail("Shared v2 source rejected \(text)"); continue
             }
-            XCTAssertEqual(result.notation.schemaVersion, MacroCompilationContract.sharedV2NotationSchemaVersion)
+            XCTAssertEqual(result.notation.schemaVersion, MacroCompilationContract.latestNotationSchemaVersion)
             guard case .exported(let output) = try exporter.exportMacro(result) else {
                 XCTFail("Shared v2 Presentation rejected \(text)"); continue
             }
-            XCTAssertEqual(output.stylesheetRevision, "RC1.S2.presentation.macro.shared.v2")
+            XCTAssertEqual(output.stylesheetRevision, "RC1.S2.presentation.macro.shared.v15")
             XCTAssertTrue(output.markup.contains("<math"))
         }
     }
@@ -34,7 +34,7 @@ final class MacroPresentationTests: XCTestCase {
         let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
         guard case .exported(let bundle) = try exporter.exportMacro(result) else { return XCTFail("Macro presentation failed") }
         XCTAssertEqual(bundle.coreSnapshot, .presentationW23)
-        XCTAssertEqual(bundle.stylesheetRevision, "RC1.S2.presentation.macro.symbols.v1")
+        XCTAssertEqual(bundle.stylesheetRevision, "RC1.S2.presentation.macro.shared.v15")
         XCTAssertTrue(bundle.markup.contains(">x</mi>"))
         XCTAssertTrue(bundle.markup.contains(">+</mo>"))
         XCTAssertEqual(bundle.markup.components(separatedBy: ">x</mi>").count - 1, 2)
