@@ -149,7 +149,7 @@ final class ParserWorkerStackTests: XCTestCase {
     }
 
     func testBoundedWorkerMatchesLargeStackWithUnchangedBudgetAndFailedCallState() throws {
-        let registry = try RegistrySnapshot.featuresPrimaryDotless()
+        let registry = try RegistrySnapshot.w24EverydaySource()
         func request(_ source: String, id: String, budgets: EngineBudgets = .init()) throws -> CompileRequest {
             try .init(sources: .init(primary: .init(key: .init(documentID: id, revision: 1), text: source, profile: .katex019)),
                       registry: registry.identity, mode: .display, budgets: budgets)
