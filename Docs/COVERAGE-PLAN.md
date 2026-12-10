@@ -28,14 +28,14 @@ Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json
 | | KaTeX fonts | OpenType (STIX Two) | IBM Plex |
 | --- | ---: | ---: | ---: |
 | Command surfaces | 1,881 (64.1 %) | 1,891 (64.5 %) | 1,891 (64.5 %) |
-| KaTeX documentation examples | 814 (65.4 %) | 810 (65.1 %) | 804 (64.6 %) |
-| Fixture catalogue | 199 (91.7 %) | 191 (88.0 %) | 190 (87.6 %) |
+| KaTeX documentation examples | 814 (65.4 %) | 819 (65.8 %) | 819 (65.8 %) |
+| Fixture catalogue | 199 (91.7 %) | 193 (88.9 %) | 193 (88.9 %) |
 
 Everything drawn natively also exports as MathML. The other way round, MathML covers more:
 
 - **KaTeX fonts (20 inputs):** the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled` (V4 text has no KaTeX-font layout yet) and a formula that is only negative space. The ordinary delimiters (`\lceil`, `\lfloor`, `\lvert`, `\lgroup`, `\lmoustache`, …) draw since WP6.
-- **OpenType (143 inputs):** math alphabets over characters without a mathematical alphanumeric, wide decorations over long text, and a formula that is only negative space. `\textsf` and `\texttt` draw in IBM Plex Sans and Mono (from IBM/plex, next to STIX Two). The structures (generalized fractions, matrix and display environments, `cases` variants, table rules, `\substack`, `\imath`, `\jmath`) draw since WP6 through the structural OpenType layout.
-- **IBM Plex (224 inputs):** the same projection gaps as OpenType with STIX Two, plus layout gaps of its own: standalone fixed-size delimiters (`\Bigl|`, `\Bigm|`, `\biggr`, …; 54 inputs) and more wide arrows over long text (`\overrightarrow`, `\overleftharpoon`, `\underleftarrow`, …; 105 instead of 78 inputs). Both depend on the size variants and constructions that IBM Plex Math provides.
+- **OpenType (94 inputs):** math alphabets over characters without a mathematical alphanumeric, wide accents (`\widehat`, `\widetilde`, `\utilde`) and `\overgroup` over long text, and a formula that is only negative space. Since the joint fix, long arrows draw: a joint whose connectors are shorter than MinConnectorOverlap overlaps by its connector length, as in HarfBuzz and the TeX engines. `\textsf` and `\texttt` draw in IBM Plex Sans and Mono (from IBM/plex, next to STIX Two). The structures (generalized fractions, matrix and display environments, `cases` variants, table rules, `\substack`, `\imath`, `\jmath`) draw since WP6 through the structural OpenType layout.
+- **IBM Plex (86 inputs):** the same gaps as OpenType with STIX Two, except that `\overgroup` and `\undergroup` draw over long text, because IBM Plex Math builds them from parts. Every Plex extender has a zero-length connector; with the joint fix, arrows, bars and standalone `\big…` delimiters draw.
 
 ### Progress
 
@@ -51,6 +51,7 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-10 | WP6: native, OpenType (structural fallback) | 1,889 of 2,934 | 806 | 191 |
 | 2026-12-10 | Native OpenType: `\textsf`/`\texttt` in IBM Plex Sans/Mono | 1,891 of 2,934 | 810 | 191 |
 | 2026-12-10 | Native IBM Plex profile (Plex Math, Serif, Sans, Mono) | 1,891 of 2,934 | 804 | 190 |
+| 2026-12-10 | Native OpenType and IBM Plex: short assembly joints overlap by their connector length | 1,891 of 2,934 | 819 | 193 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
