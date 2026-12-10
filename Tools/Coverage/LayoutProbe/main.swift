@@ -146,7 +146,8 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
 }
 
 // As HeadlessInput.latestOrder (without the text routes, which this probe does not reproduce).
-let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "latest"]
+// LP_MATH_ONLY=1 drops the macro route, to measure what the math route alone lays out.
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels"] + (ProcessInfo.processInfo.environment["LP_MATH_ONLY"] == nil ? ["latest"] : [])
 let macroSelections: [String: MacroSelection] = ["latest": .latest]
 
 struct Engine {
