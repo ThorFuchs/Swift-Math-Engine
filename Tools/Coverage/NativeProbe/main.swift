@@ -20,6 +20,8 @@ struct Result: Encodable, Sendable {
     let source: String; let mode: String; let backend: String
     let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int
     var digest: String? = nil
+    /// The compiler producer of the route that drew the input.
+    var route: String? = nil
 }
 
 let args = CommandLine.arguments
@@ -56,7 +58,7 @@ func render(_ engine: HeadlessEngine, _ source: String, _ mode: String, _ backen
         let result = try engine.render(request)
         let digest = result.nativeLayout.map { Digest.hex(Digest.sha256(Data($0.displayList.drawingFingerprint.utf8))) }
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil,
-                      milliseconds: ms(), digest: digest)
+                      milliseconds: ms(), digest: digest, route: result.compilerProducer)
     } catch let failure as HeadlessFailure {
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: failure.stage.rawValue,
                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms())

@@ -148,8 +148,8 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
     return (metrics, gate, closure)
 }
 
-let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "latest", "sharedV14", "sharedV13", "sharedV12", "sharedV11", "sharedV10", "sharedV9", "sharedV8",
-    "sharedV7", "sharedV6", "sharedV5", "sharedV4", "sharedV3", "sharedV2", "sharedV1", "builtinsV1", "definitionsV2", "definitionsV1", "structuresV2"]
+// As HeadlessInput.latestOrder (without the text routes, which this probe does not reproduce).
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "latest", "sharedV14"]
 let macroSelections: [String: MacroSelection] = ["latest": .latest, "sharedV15": .sharedV15, "sharedV14": .sharedV14, "sharedV13": .sharedV13, "sharedV12": .sharedV12,
     "sharedV11": .sharedV11, "sharedV10": .sharedV10, "sharedV9": .sharedV9, "sharedV8": .sharedV8, "sharedV7": .sharedV7, "sharedV6": .sharedV6,
     "sharedV5": .sharedV5, "sharedV4": .sharedV4, "sharedV3": .sharedV3, "sharedV2": .sharedV2, "sharedV1": .sharedV1, "builtinsV1": .builtinsV1,

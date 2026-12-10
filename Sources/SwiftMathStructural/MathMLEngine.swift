@@ -138,13 +138,12 @@ public struct MathMLEngine: Sendable {
 }
 
 /// The internal routes behind the public profile, in the order they are tried
-/// after the standard math grammar.
+/// after the standard math grammar. On the coverage corpus the older macro
+/// selections (sharedV1–V14, builtins, definitions, structures, symbols) and
+/// text selections V1–V3 win no input that these do not already render the same
+/// way (golden corpus, ADR 0001), so they are no longer tried.
 package enum LatestRoutes {
-    package static let macro: [MacroSelection] = [
-        .latest, .sharedV14, .sharedV13, .sharedV12, .sharedV11, .sharedV10, .sharedV9, .sharedV8,
-        .sharedV7, .sharedV6, .sharedV5, .sharedV4, .sharedV3, .sharedV2, .sharedV1,
-        .builtinsV1, .definitionsV2, .definitionsV1, .structuresV2, .structuresV1, .symbolsAndScriptsV1, .symbolsV1
-    ]
+    package static let macro: [MacroSelection] = [.latest]
     /// Inline only.
-    package static let text: [TextSelection] = [.inlineTextV4, .inlineTextV3, .inlineTextV2, .inlineTextV1]
+    package static let text: [TextSelection] = [.inlineTextV4]
 }

@@ -71,6 +71,18 @@ def report_gaps(results):
             for _, mode, source in items[:3]:
                 print(f'      e.g. {mode}: {source}')
 
+def report_routes(results):
+    """How many inputs each internal route draws, per backend (ADR 0001: routes that
+    draw nothing can be removed from latest)."""
+    import collections
+    counts = {b: collections.Counter() for b in BACKENDS}
+    for line in open(results):
+        r = json.loads(line)
+        if r['ok']:
+            counts[r['backend']][r.get('route') or '?'] += 1
+    for backend in BACKENDS:
+        print(f'\nROUTES {backend}: ' + ', '.join(f'{route} {n}' for route, n in counts[backend].most_common()))
+
 def main():
     update = sys.argv[1:] == ['--update']
     if sys.argv[1:] not in ([], ['--update'], ['--profile'], ['--dump-measurements']):
@@ -128,6 +140,7 @@ def main():
         for i, source, mode, code in crashes:
             print(f'  #{i} {mode} {code}: {source}')
     report_gaps(results)
+    report_routes(results)
     failed = False
     for target in ('native-katex-fonts', 'native-opentype', 'native-ibm-plex'):
         print()

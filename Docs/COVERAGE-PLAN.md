@@ -91,6 +91,8 @@ This is the main architectural decision in this plan. Without it, every work pac
 
 Status (2026-12-10): `MacroSelection.latest` (producer `SM.TeX.macro.latest`, notation schema 36) exists. It accepts what sharedV15 accepts and replaces sharedV15 at the head of the `latest` routes in both engines. On the corpus, `latest` and sharedV15 accept and export the same inputs, and the MathML and native ledgers did not change. The planned second registry next to W24 is dropped: the W24 registry becomes the one registry and grows.
 
+Step 1 is done: [Docs/Coverage/golden](Coverage/golden) holds the output hashes for MathML and the three native backends, and CI checks them on every push. Step 2 is done for the macro routes: MathML tries only `latest` and the V4 text grammar after the standard grammar, and the native engine only `latest` and sharedV14 (the KaTeX-font gap), followed by the three mixed-text routes. Without the 21 older macro routes and text V1–V3, the MathML golden corpus did not change, and the native golden files gate the native side. The native text routes cannot be measured on Linux; the native gate now reports which route draws each input, and that decides which of them stay.
+
 ### F3: render options
 
 KaTeX's settings become one `RenderOptions` value that both public entry points accept:
