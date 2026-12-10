@@ -5,8 +5,8 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 private func constructionData() throws -> OpenTypeFontData {
-    let identity = try OpenTypeMathResourceIdentity.stixO3()
-    return try .init(bytes: Array(OpenTypeMathResources.stixO3Data()), resource: identity.font, mathSHA256: identity.mathSHA256)
+    let identity = try OpenTypeMathResourceIdentity.stixW24()
+    return try .init(bytes: Array(OpenTypeMathResources.stixW24Data()), resource: identity.font, mathSHA256: identity.mathSHA256)
 }
 
 @Test func openTypeConstructionActualSTIXIdentityDirectionAndPhysicalClosure() throws {
@@ -102,7 +102,7 @@ private func constructionData() throws -> OpenTypeFontData {
 
 private func syntheticConstruction(parts: [(Double,Double,Double,Bool)], minimum: Double = 100,
                                    direction: OpenTypeConstructionDirection = .vertical) throws -> OpenTypeGlyphConstruction {
-    let resource = try OpenTypeMathResourceIdentity.stixO3()
+    let resource = try OpenTypeMathResourceIdentity.stixW24()
     return try .init(key: .init(font: resource.font, mathSHA256: resource.mathSHA256,
         baseGlyph: GlyphID(rawValue: 1), direction: direction), minimumConnectorOverlap: FontDesignUnits(minimum), variants: [],
         assembly: .init(italicCorrection: .zero, parts: parts.enumerated().map { index, p in

@@ -46,8 +46,8 @@ import SwiftMathOpenTypeResources
     #expect(try OpenTypeMathContract.semanticMapIdentity(for: .openTypeW24) == old.semanticMap)
 }
 
-@Test func w25LogicalAccentEnvelopeDoesNotWidenOldSelectionOrAdmitPrivateGlyphs() throws {
-    let selected = try OpenTypeW25Contract.logicalMapIdentity
+@Test func structuralLogicalAccentEnvelopeStaysOutsideW24AndAdmitsNoPrivateGlyphs() throws {
+    let selected = try OpenTypeW26DotlessContract.logicalMapIdentity
     let id = NodeID(rawValue: 1)
     for scalar in OpenTypeW25Contract.accentScalars {
         let atom = try OpenTypeSemanticAtom(nodeID: id, scalars: [scalar], atomClass: .ordinary,

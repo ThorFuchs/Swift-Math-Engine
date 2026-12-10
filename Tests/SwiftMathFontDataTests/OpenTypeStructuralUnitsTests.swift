@@ -5,7 +5,7 @@ import SwiftMathFontData
 
 /// Actual pinned-byte raw snapshot; no Apple/native font owner or preparation.
 @Test func openTypeStructuralLengthsKeepSignedDegreeKernAndUnsignedOperatorHeightUnits() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixO1()
+    let identity = try OpenTypeMathResourceIdentity.stixW24()
     let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
     let after = try data.length(.radicalKernAfterDegree)
     #expect(after.value < 0)
@@ -22,7 +22,7 @@ import SwiftMathFontData
 }
 
 @Test func openTypeStructuralDegreePercentageRemainsDimensionlessAcrossPointSizes() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixO1()
+    let identity = try OpenTypeMathResourceIdentity.stixW24()
     let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
     let degree = try data.radicalDegreeBottomRaisePercentage()
     #expect(degree.value <= 100)

@@ -17,7 +17,7 @@ private final class OpenTypeThreadProbe {
 /// not source/projection/layout/D drawing or an inherited P15 probe result.
 final class OpenTypeNativeFaceTests: XCTestCase {
     private func face() throws -> OpenTypeNativeFace {
-        let id = try OpenTypeMathResourceIdentity.stixO1()
+        let id = try OpenTypeMathResourceIdentity.stixW24()
         return try .init(bytes:OpenTypeMathResources.stixData(),resource:id.font,mathSHA256:id.mathSHA256)
     }
     func testExactActualEnvelopeAndAdvanceThenRejectsAccessAfterClose() throws {

@@ -12,30 +12,6 @@ package enum OpenTypeMathResources {
         _ = try manifestData()
         return try bytes("STIXTwoMath-Regular", extension: "otf", sha256: OpenTypeMathContract.fontSHA256)
     }
-    package static func o3ManifestData() throws -> Data {
-        try bytes("O3-MANIFEST", extension: "json", sha256: OpenTypeMathContract.delimiterManifestSHA256)
-    }
-    package static func o3SemanticMapData() throws -> Data {
-        _ = try o3ManifestData()
-        return try bytes("O3-SEMANTIC-MAP", extension: "json", sha256: OpenTypeMathContract.delimiterSemanticMapIdentity.digest.hex)
-    }
-    package static func stixO3Data() throws -> Data {
-        _ = try o3SemanticMapData()
-        return try stixData()
-    }
-    /// Source-derived envelope only. This does not prepare a W23 font/provider
-    /// or confer native support on any scalar or syntax family.
-    package static func w23LogicalMapData() throws -> Data {
-        try bytes("W23-LOGICAL-MAP", extension: "json", sha256: OpenTypeW23Contract.logicalMapSHA256)
-    }
-    package static func w23ManifestData() throws -> Data {
-        try bytes("W23-MANIFEST", extension: "json", sha256: OpenTypeW23Contract.manifestSHA256)
-    }
-    package static func stixW23Data() throws -> Data {
-        _ = try w23ManifestData()
-        _ = try w23LogicalMapData()
-        return try stixData()
-    }
     package static func w24LogicalMapData() throws -> Data {
         try bytes("W24-LOGICAL-MAP",extension:"json",sha256:OpenTypeW24Contract.logicalMapSHA256)
     }

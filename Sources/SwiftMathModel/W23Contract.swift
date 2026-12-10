@@ -14,6 +14,4 @@ package enum W23Contract {
         get throws { try .init(revision: registryRevision, digest: SHA256Digest(registryDigest)) }
     }
     package static let compilerProducer = "W23.B.TeX.common.v1"
-    package static let openTypeProjectionProducer = "W23.B.OpenType.common.v1"
-    package static let mathMLTarget = CoreTarget.presentationW23
 }

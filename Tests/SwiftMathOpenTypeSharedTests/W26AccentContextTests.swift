@@ -4,7 +4,7 @@ import SwiftMathModel
 import SwiftMathOpenTypeResources
 
 @Test func w26AccentContextSeparatesPhysicalAuthorityFromLogicalMeaning() throws {
-    let old = try OpenTypeW26Contract.resources
+    let old = try OpenTypeMathResourceIdentity.stixW25()
     let new = try OpenTypeW26AccentContract.resources
     #expect(new != old)
     #expect(new.font == old.font)

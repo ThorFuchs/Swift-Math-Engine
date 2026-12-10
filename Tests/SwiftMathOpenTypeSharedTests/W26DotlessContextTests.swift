@@ -36,7 +36,7 @@ import SwiftMathOpenTypeResources
         #expect(atom.scalars == [scalar])
         #expect(throws: (any Error).self) {
             try OpenTypeSemanticAtom(nodeID: .init(rawValue: 0), scalars: [scalar],
-                atomClass: .ordinary, variant: .italic, selection: OpenTypeW25Contract.logicalMapIdentity)
+                atomClass: .ordinary, variant: .italic, selection: OpenTypeW24Contract.logicalMapIdentity)
         }
     }
     #expect(throws: (any Error).self) {

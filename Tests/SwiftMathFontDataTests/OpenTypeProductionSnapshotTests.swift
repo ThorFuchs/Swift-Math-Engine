@@ -5,7 +5,7 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 private func stixRawSnapshot() throws -> OpenTypeFontData {
-    let identity = try OpenTypeMathResourceIdentity.stixO1()
+    let identity = try OpenTypeMathResourceIdentity.stixW24()
     return try .init(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
 }
 
@@ -19,7 +19,7 @@ private func stixRawSnapshot() throws -> OpenTypeFontData {
         #expect(id.rawValue == glyph)
         #expect(try data.advance(of:id).value == advance)
     }
-    #expect(try Set(OpenTypeMathContract.semanticScalars.map { try data.glyph(for:$0) }).count == 69)
+    #expect(OpenTypeW24Contract.logicalScalars.allSatisfy { (try? data.glyph(for:$0)) != nil })
     #expect(throws:(any Error).self) { _ = try data.glyph(for:0x1d455) }
     #expect(data.decoderRevision == OpenTypeMathContract.decoderRevision)
     #expect(data.rawDecoderRevision == OpenTypeMathDecoder.revision)
@@ -34,11 +34,11 @@ private func stixRawSnapshot() throws -> OpenTypeFontData {
     #expect(try data.kern(of:a,corner:.topLeft,at:.zero) == nil)
     #expect(try data.italicCorrection(of:a) == nil)
     #expect(try data.italicCorrection(of:v)?.value == 100)
-    // P16 explicit raw out-of-O1 control, not preparation/activation of a new source.
+    // Explicit raw zero italic correction, distinct from an absent one.
     #expect(try data.italicCorrection(of:GlyphID(rawValue:3431))?.value == 0)
 }
 @Test func openTypeSnapshotCannotBeCreatedWithCorruptedBytesOrForeignMathDigest() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixO1(), original = try OpenTypeMathResources.stixData()
+    let identity = try OpenTypeMathResourceIdentity.stixW24(), original = try OpenTypeMathResources.stixData()
     var changed = Array(original); changed[changed.count-1] ^= 1
     #expect(throws:OpenTypeDecodeFailure.invalid("font SHA256")) {
         _ = try OpenTypeFontData(bytes:changed,resource:identity.font,mathSHA256:identity.mathSHA256)

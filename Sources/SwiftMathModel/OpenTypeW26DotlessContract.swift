@@ -1,7 +1,6 @@
 /// Explicit additive successor to v4; frozen contexts retain their own map.
 /// Logical dotless characters are not physical dtls substitutions or fallback.
 package enum OpenTypeW26DotlessContract {
-    package static let profile: LayoutProfile = .openTypeW25V5
     package static let projectionProducer = "W26.B.OpenType.dotless.v1"
     package static let providerProducer = "W26.C.opentype-provider.dotless.v1"
     package static let metricsRevision = "W26.C.opentype-metrics.dotless.v1"

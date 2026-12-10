@@ -17,12 +17,10 @@ package struct MathPercentage: Codable, Hashable, Sendable {
 }
 
 package enum OpenTypeMathContract {
-    package static let resourceRevision = "E17.STIXTwoMath.resource.v1"
     package static let decoderRevision = "W17.C.opentype-decoder.v1"
     package static let metricsRevision = "W17.C.opentype-metrics.v1"
     package static let layoutPolicy = "W17.C.opentype-scripts.v1"
     package static let devicePolicy = "W17.design-units-no-device.v1"
-    package static let projectionProducer = "W17.B.OpenType.semantic.v1"
     /// Finite structural capability, separate from unchanged font/map identities.
     package static func projectionProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
@@ -51,14 +49,6 @@ package enum OpenTypeMathContract {
     package static let fontSHA256 = "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c"
     package static let mathSHA256 = "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a"
     package static let manifestSHA256 = "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
-    package static var semanticMapIdentity: RegistryIdentity {
-        get throws { try RegistryIdentity(revision: "W17.O1.semantic69.v1", digest: SHA256Digest("4d0d9e0c35b6fe832a61bfc0bfe7f553b288c587a11fb0934c322ac435aaf6a2")) }
-    }
-    package static let delimiterResourceRevision = "E19.STIXTwoMath.delimiters.v1"
-    package static let delimiterManifestSHA256 = "b74f08771ce40c7dabaf424043dfefb5f6e36066e20f7d2c80d5297d6a1f522b"
-    package static var delimiterSemanticMapIdentity: RegistryIdentity {
-        get throws { try RegistryIdentity(revision: "W19.O3.semantic83.v1", digest: SHA256Digest("a08193e55eb5b1f89477278f459b0374d5ab1825e9ef139c3135444aa399921a")) }
-    }
     package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
         if profile == .openTypeW24 { return try OpenTypeW24Contract.logicalMapIdentity }
@@ -74,21 +64,10 @@ package enum OpenTypeMathContract {
         default: return logicalScalar
         }
     }
-    package static var sourceRegistry: RegistryIdentity {
-        get throws { try RegistryIdentity(revision: "E16.features-primary-dotless.v1", digest: SHA256Digest("cebd4fe1d6a8631ac0daa31597683a6358f765cf4f0a4e0d98d24bb7ef0e19f2")) }
-    }
     package static func stixFont() throws -> FontResource {
         try FontResource(id: FontID(rawValue: "stix-two-math/2.13b171/regular"), binarySHA256: SHA256Digest(fontSHA256),
             faceIndex: 0, postScriptName: "STIXTwoMath-Regular", glyphCount: 6760, unitsPerEm: 1000)
     }
-    /// Exactly the reviewed finite semantic scalar set. Variant is intent
-    /// metadata; these already styled Unicode scalars are not styled twice.
-    package static let semanticScalars: Set<UInt32> = {
-        var values = Set<UInt32>(0x1D434...0x1D44D)
-        values.formUnion(0x1D44E...0x1D467); values.remove(0x1D455); values.insert(0x210E)
-        values.formUnion(0x30...0x39); values.formUnion([0x2B, 0x2212, 0x3D, 0x1D6FC, 0x1D6FD, 0x1D6FE, 0x1D703])
-        return values
-    }()
     package static func points(_ length: FontDesignUnits, pointSize: DrawingPoints, unitsPerEm: UInt16) throws -> DrawingPoints {
         guard pointSize.value > 0, (16...16_384).contains(unitsPerEm) else { throw ContractError.invalid("Invalid MATH scale") }
         return try DrawingPoints(length.value * pointSize.value / Double(unitsPerEm))
@@ -107,18 +86,6 @@ package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
     package let semanticMap: RegistryIdentity
     package init(revision: String, font: FontResource, mathSHA256: SHA256Digest, manifestSHA256: SHA256Digest,
                 decoderRevision: String, devicePolicy: String, semanticMap: RegistryIdentity) throws {
-        let oldMap = try OpenTypeMathContract.semanticMapIdentity
-        let delimiterMap = try OpenTypeMathContract.delimiterSemanticMapIdentity
-        let oldSelection = revision == OpenTypeMathContract.resourceRevision
-            && manifestSHA256.hex == OpenTypeMathContract.manifestSHA256
-            && semanticMap == oldMap
-        let delimiterSelection = revision == OpenTypeMathContract.delimiterResourceRevision
-            && manifestSHA256.hex == OpenTypeMathContract.delimiterManifestSHA256
-            && semanticMap == delimiterMap
-        let w23Map = try OpenTypeW23Contract.logicalMapIdentity
-        let w23Selection = revision == OpenTypeW23Contract.resourceRevision
-            && manifestSHA256.hex == OpenTypeW23Contract.manifestSHA256
-            && semanticMap == w23Map
         let w24Map = try OpenTypeW24Contract.logicalMapIdentity
         let w24Selection = revision == OpenTypeW24Contract.resourceRevision
             && manifestSHA256.hex == OpenTypeW24Contract.manifestSHA256
@@ -137,9 +104,9 @@ package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
         let dotlessSelection = revision == OpenTypeW26DotlessContract.resourceRevision
             && manifestSHA256.hex == OpenTypeW26DotlessContract.manifestSHA256
             && semanticMap == dotlessMap
-        // STIX Two Math keeps every historical selection. Another admitted face
-        // is selected only by its own W24-W26 manifests (OpenTypeMathFace).
-        let stix = oldSelection || delimiterSelection || w23Selection || w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection
+        // Every admitted face, STIX Two Math included, is selected by its W24-W26
+        // manifests (OpenTypeMathFace lists the other faces' manifests).
+        let stix = w24Selection || w25Selection || accentSelection || decorationSelection || dotlessSelection
         let face = OpenTypeMathFace.of(font)
         var faceSelection = false
         if let face, face != .stixTwo {
@@ -155,24 +122,6 @@ package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
         }
         self.revision = revision; self.font = font; self.mathSHA256 = mathSHA256; self.manifestSHA256 = manifestSHA256
         self.decoderRevision = decoderRevision; self.devicePolicy = devicePolicy; self.semanticMap = semanticMap
-    }
-    package static func stixO1() throws -> Self {
-        try Self(revision: OpenTypeMathContract.resourceRevision, font: OpenTypeMathContract.stixFont(),
-            mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeMathContract.manifestSHA256),
-            decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
-            semanticMap: OpenTypeMathContract.semanticMapIdentity)
-    }
-    package static func stixO3() throws -> Self {
-        try Self(revision: OpenTypeMathContract.delimiterResourceRevision, font: OpenTypeMathContract.stixFont(),
-            mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeMathContract.delimiterManifestSHA256),
-            decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
-            semanticMap: OpenTypeMathContract.delimiterSemanticMapIdentity)
-    }
-    package static func stixW23() throws -> Self {
-        try Self(revision: OpenTypeW23Contract.resourceRevision, font: OpenTypeMathContract.stixFont(),
-            mathSHA256: SHA256Digest(OpenTypeMathContract.mathSHA256), manifestSHA256: SHA256Digest(OpenTypeW23Contract.manifestSHA256),
-            decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
-            semanticMap: OpenTypeW23Contract.logicalMapIdentity)
     }
     package static func stixW24() throws -> Self {
         try Self(revision:OpenTypeW24Contract.resourceRevision,font:OpenTypeMathContract.stixFont(),
@@ -219,32 +168,21 @@ package struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
     package let scalars: [UInt32]
     package let atomClass: AtomClass
     package let variant: MathVariant
-    /// Nil retains the historical constructor and omitted wire field.
-    package let selection: RegistryIdentity?
+    /// The logical map of the profile that produced the atom: W24 or W26 dotless.
+    package let selection: RegistryIdentity
     package init(nodeID: NodeID, scalars: [UInt32], atomClass: AtomClass, variant: MathVariant,
-                selection: RegistryIdentity? = nil) throws {
-        guard !scalars.isEmpty, scalars.count <= 16_384 else { throw ContractError.invalid("Unknown/empty O1 semantic scalar payload") }
-        if let selection, selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
-            guard scalars.allSatisfy({OpenTypeW26DotlessContract.logicalScalars.contains($0)}) else {
-                throw ContractError.invalid("Unselected W26 dotless logical scalar payload")
-            }
-        } else if let selection, selection == (try OpenTypeW25Contract.logicalMapIdentity) {
-            guard scalars.allSatisfy({OpenTypeW25Contract.logicalScalars.contains($0)}) else {
-                throw ContractError.invalid("Unselected W25 logical scalar payload")
-            }
-        } else if let selection, selection == (try OpenTypeW24Contract.logicalMapIdentity) {
-            guard !scalars.isEmpty,scalars.count <= 16_384,scalars.allSatisfy({OpenTypeW24Contract.logicalScalars.contains($0)}) else {
-                throw ContractError.invalid("Unselected W24 logical scalar payload")
-            }
-        } else if let selection {
-            guard selection == (try OpenTypeW23Contract.logicalMapIdentity),
-                  scalars.allSatisfy({ OpenTypeW23Contract.logicalScalars.contains($0) }) else {
-                throw ContractError.invalid("Unknown W23 selected logical scalar payload")
-            }
+                selection: RegistryIdentity) throws {
+        guard !scalars.isEmpty, scalars.count <= 16_384 else { throw ContractError.invalid("Empty or oversized semantic scalar payload") }
+        let admitted: Set<UInt32>
+        if selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
+            admitted = OpenTypeW26DotlessContract.logicalScalars
+        } else if selection == (try OpenTypeW24Contract.logicalMapIdentity) {
+            admitted = OpenTypeW24Contract.logicalScalars
         } else {
-            guard scalars.allSatisfy({ OpenTypeMathContract.semanticScalars.contains($0) }) else {
-                throw ContractError.invalid("Unknown/empty O1 semantic scalar payload")
-            }
+            throw ContractError.invalid("Unadmitted logical map selection")
+        }
+        guard scalars.allSatisfy({ admitted.contains($0) }) else {
+            throw ContractError.invalid("Unselected logical scalar payload")
         }
         self.nodeID = nodeID; self.scalars = scalars; self.atomClass = atomClass; self.variant = variant
         self.selection = selection
@@ -254,7 +192,7 @@ package struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(nodeID: c.decode(NodeID.self, forKey: .nodeID), scalars: c.decode([UInt32].self, forKey: .scalars),
             atomClass: c.decode(AtomClass.self, forKey: .atomClass), variant: c.decode(MathVariant.self, forKey: .variant),
-            selection: c.decodeIfPresent(RegistryIdentity.self, forKey: .selection))
+            selection: c.decode(RegistryIdentity.self, forKey: .selection))
     }
 }
 
@@ -264,43 +202,23 @@ package struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
     package let nodeID: NodeID
     package let logicalScalar: UInt32?
     package let intent: DelimiterIntent
-    package let selection: RegistryIdentity?
+    package let selection: RegistryIdentity
     package init(nodeID: NodeID, logicalScalar: UInt32?, intent: DelimiterIntent,
-                selection: RegistryIdentity? = nil) throws {
-        if let selection, selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
-            guard OpenTypeW26DotlessContract.delimiterIDs.contains(intent.definitionID),
-                  logicalScalar.map({OpenTypeW26DotlessContract.logicalScalars.contains($0)}) ?? true else {
-                throw ContractError.invalid("Unselected W26 dotless delimiter meaning")
-            }
-        } else if let selection, selection == (try OpenTypeW25Contract.logicalMapIdentity) {
-            guard OpenTypeW25Contract.delimiterIDs.contains(intent.definitionID),
-                  logicalScalar.map({OpenTypeW25Contract.logicalScalars.contains($0)}) ?? true else {
-                throw ContractError.invalid("Unselected W25 delimiter meaning")
-            }
-        } else if let selection, selection == (try OpenTypeW24Contract.logicalMapIdentity) {
-            guard OpenTypeW24Contract.delimiterIDs.contains(intent.definitionID),
-                  logicalScalar.map({OpenTypeW24Contract.logicalScalars.contains($0)}) ?? true else {
-                throw ContractError.invalid("Unselected W24 delimiter meaning")
-            }
-        } else if let selection {
-            guard selection == (try OpenTypeW23Contract.logicalMapIdentity),
-                  OpenTypeW23Contract.delimiterIDs.contains(intent.definitionID),
-                  logicalScalar.map({ OpenTypeW23Contract.logicalScalars.contains($0) }) ?? true else {
-                throw ContractError.invalid("Unselected W23 delimiter meaning")
-            }
+                selection: RegistryIdentity) throws {
+        let ids: Set<String>, scalars: Set<UInt32>
+        if selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) {
+            ids = OpenTypeW26DotlessContract.delimiterIDs; scalars = OpenTypeW26DotlessContract.logicalScalars
+        } else if selection == (try OpenTypeW24Contract.logicalMapIdentity) {
+            ids = OpenTypeW24Contract.delimiterIDs; scalars = OpenTypeW24Contract.logicalScalars
         } else {
-            if let logicalScalar {
-                guard OpenTypeMathContract.delimiterSemanticScalars.contains(logicalScalar) else {
-                    throw ContractError.invalid("Unselected O3 logical delimiter")
-                }
-            }
-            guard intent.side == .left || intent.side == .right, case .automatic = intent.size else {
-                throw ContractError.invalid("Unselected O3 endpoint intent/meaning")
-            }
+            throw ContractError.invalid("Unadmitted logical map selection")
+        }
+        guard ids.contains(intent.definitionID), logicalScalar.map({ scalars.contains($0) }) ?? true else {
+            throw ContractError.invalid("Unselected delimiter meaning")
         }
         guard let definition = intent.definition, definition.logicalText.unicodeScalars.count <= 1,
               logicalScalar == definition.logicalText.unicodeScalars.first?.value else {
-            throw ContractError.invalid("Unselected O3 endpoint intent/meaning")
+            throw ContractError.invalid("Delimiter meaning differs from its intent")
         }
         self.nodeID = nodeID; self.logicalScalar = logicalScalar; self.intent = intent; self.selection = selection
     }
@@ -308,7 +226,7 @@ package struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
     package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(nodeID: c.decode(NodeID.self, forKey: .nodeID), logicalScalar: c.decodeIfPresent(UInt32.self, forKey: .logicalScalar),
-            intent: c.decode(DelimiterIntent.self, forKey: .intent), selection: c.decodeIfPresent(RegistryIdentity.self, forKey: .selection))
+            intent: c.decode(DelimiterIntent.self, forKey: .intent), selection: c.decode(RegistryIdentity.self, forKey: .selection))
     }
 }
 
