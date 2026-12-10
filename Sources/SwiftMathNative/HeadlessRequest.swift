@@ -38,6 +38,9 @@ package enum HeadlessOpenTypeMathSelection: String, Sendable {
     case structural
     /// Explicit experimental brace-label layout; no historical profile changes.
     case braceLabels
+    /// The shared math layout, which also reads math alphabets over digits
+    /// and punctuation. Tried last.
+    case shared
 }
 public enum HeadlessOutput: Sendable {
     case pdf(HeadlessBackend)

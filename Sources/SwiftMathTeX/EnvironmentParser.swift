@@ -262,7 +262,7 @@ extension CompatibilityParser {
                 try finishCell(i)
                 var after = i + 1
                 if token == "\\\\" || token == "\\cr" {
-                    if token == "\\\\", i + 1 < limit, text(at: i + 1) == "[", tokens[i + 1].range.lowerBound == tokens[i].range.upperBound {
+                    if token == "\\\\", i + 1 < limit, text(at: i + 1) == "[" {
                         guard authoringContext else { throw environmentFailure(.unsupportedFeature, "Explicit table row distance is unselected", at: i + 1) }
                         let distance = try authoringDistance(after: i)
                         distances.append(.init(row: rows.count, length: distance.length, origin: distance.origin))

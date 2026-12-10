@@ -45,14 +45,14 @@ extension CompatibilityParser {
     /// Report adjacent brackets without consuming or inventing a distance record.
     func rejectBareCrBracket(at index: Int) throws {
         let next = index + 1
-        guard next < limit, text(at: next) == "[",
-              tokens[index].spellingRange.upperBound == tokens[next].range.lowerBound else { return }
+        guard next < limit, text(at: next) == "[" else { return }
         throw TeXFailure(code: .unsupportedFeature, message: "Bare cr has no selected optional row-distance production",
             range: tokens[index].spellingRange.lowerBound..<tokens[next].spellingRange.upperBound)
     }
 
-    /// Read the original bytes, not normalized lexer spellings: comments and
-    /// non-ASCII whitespace must not become an otherwise valid literal length.
+    /// Read the token spellings between the brackets, as the pinned
+    /// parseSizeGroup does: macro expansion runs before parsing (ADR 0001), so
+    /// the tokens may come from a definition. Spaces read as one ASCII space.
     func authoringDistance(after breakIndex: Int) throws -> (length: TableLength, after: Int, origin: NotationOrigin) {
         let open = breakIndex + 1
         var close = open + 1
@@ -62,9 +62,12 @@ extension CompatibilityParser {
             .init(code: code, message: message, range: range)
         }
         guard close < limit else { throw fail(.invalidSyntax, "Unterminated adjacent row distance") }
-        let bytes = lexer.bytes
-        let end = tokens[close].range.lowerBound
-        var i = tokens[open].range.upperBound
+        var bytes: [UInt8] = []
+        for index in (open + 1)..<close {
+            if tokens[index].isSpace { bytes.append(32) } else { bytes += Array(text(at: index).utf8) }
+        }
+        let end = bytes.count
+        var i = 0
         func spaces() { while i < end, bytes[i] == 32 { i += 1 } }
         func digit(_ at: Int) -> Bool { at < end && (48...57).contains(bytes[at]) }
         spaces()

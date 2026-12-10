@@ -235,14 +235,14 @@ package enum OperatorDelimiterContract {
                 var last: SourceSpan?
                 for control in op.controls {
                     guard let source = ([draft.sources.primary] + draft.sources.definitions).first(where: { $0.key == control.span.source }) else { throw ContractError.invalid("Missing limit-control source") }
-                    let text = try source.slice(control.span)
+                    // Macro expansion runs before parsing (ADR 0001): a generated
+                    // control spans its invocation, so only the span is checked.
+                    try source.validate(control.span)
                     if let id = control.definitionID {
                         guard id == definition.id, id == "\\plim", control.kind == .limits,
-                              definition.expansion?.contains("\\limits") == true, text == definition.input else { throw ContractError.invalid("Unauthenticated finite limit control") }
-                    } else {
-                        guard text == "\\" + control.kind.rawValue else { throw ContractError.invalid("Limit control lost authored bytes") }
+                              definition.expansion?.contains("\\limits") == true else { throw ContractError.invalid("Unauthenticated finite limit control") }
                     }
-                    if let last { guard last.source == control.span.source, last.end <= control.span.start else { throw ContractError.invalid("Reordered limit controls") } }
+                    if let last { guard last.source == control.span.source, last.start <= control.span.start else { throw ContractError.invalid("Reordered limit controls") } }
                     last = control.span
                 }
             }

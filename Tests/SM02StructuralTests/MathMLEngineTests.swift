@@ -54,6 +54,25 @@ final class MathMLEngineTests: XCTestCase {
         }
     }
 
+    /// A macro whose body is a formula renders as the formula itself. Only the
+    /// source positions differ, so they are left out of the comparison.
+    func testMacroWrappedFormulaRendersLikeTheFormula() throws {
+        func shape(_ markup: String) -> String {
+            var text = markup.replacingOccurrences(of: #"<annotation[^>]*>.*?</annotation>"#, with: "", options: .regularExpression)
+            for pattern in [#" data-(origin|node|row-distance-origin)="[^"]*""#, #"&quot;spans&quot;:\[.*?\]"#] {
+                text = text.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
+            }
+            return text
+        }
+        for tex in [#"{a \over b}"#, #"{n \choose k}"#, #"\plim_{x}"#, #"\sum\limits_{i}^{n}i"#, #"\cfrac{x}{y}"#,
+                    #"\begin{array}{l|r}a&b\\[1em]c&d\end{array}"#, #"\begin{matrix}a&b\\ \hline c&d\end{matrix}"#,
+                    #"\begin{array}{c|c}a&b\\[4pt]\hline c&d\end{array}"#] {
+            let plain = try MathMLEngine().render(tex).markup
+            let wrapped = try MathMLEngine().render(#"\def\zz{"# + tex + #"}\zz"#).markup
+            XCTAssertEqual(shape(wrapped), shape(plain), tex)
+        }
+    }
+
     func testTextIsPartOfTheOneGrammarInBothModes() throws {
         let tex = #"\text{\'{a}}"#
         let (engine, request) = try standardRoute(tex, mode: .inline)

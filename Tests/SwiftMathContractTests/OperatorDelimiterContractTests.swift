@@ -45,7 +45,9 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     for key in ["operatorIntent", "delimiterIntent", "fenceIntent", "operatorNameAtom", "glueIntent"] { #expect(fields[key] == nil) }
 }
 
-@Test func limitControlsAuthenticateSourceBytesAndCannotBeReordered() throws {
+/// Macro expansion runs before parsing (ADR 0001): a control may span its
+/// invocation, so its bytes are not compared, but its order still is.
+@Test func limitControlsCannotBeReordered() throws {
     func nodes(_ source: SourceDocument, swapped: Bool) throws -> [NotationNode] {
         let controls = [OperatorLimitControl(kind: .limits, span: try source.span(4..<11)),
             OperatorLimitControl(kind: .nolimits, span: try source.span(11..<20))]
@@ -54,7 +56,6 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     }
     _ = try operatorDocument("\\sum\\limits\\nolimits") { try nodes($0, swapped: false) }
     #expect(throws: (any Error).self) { try operatorDocument("\\sum\\limits\\nolimits") { try nodes($0, swapped: true) } }
-    #expect(throws: (any Error).self) { try operatorDocument("\\sum\\xxxxxx\\nolimits") { try nodes($0, swapped: false) } }
 }
 
 @Test func fenceMarkersRemainOwnedThroughGroupsAndRejectCrossFenceCapture() throws {

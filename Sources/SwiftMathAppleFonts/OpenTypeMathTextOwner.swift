@@ -357,6 +357,26 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         var pending = [request.notation.draft.root], covered = Set<NodeID>(), runs: [PreparedOpenTypeMixedText.Run] = []
         while let id = pending.popLast() {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing shared text source node") }
+            // A text accent shapes its one base letter with the combining mark,
+            // so the face positions the mark.
+            if case .accent(let command, _, _) = node.textIntent, case .group(let child) = node.kind,
+               let leaf = nodes[child], let content = leaf.textIntent?.leafContent, content.kind == .ordinary,
+               content.logicalText.unicodeScalars.count == 1, let base = content.logicalText.unicodeScalars.first?.value {
+                guard let style = atoms[child]?.textStyle, style.inheritedMathFont == nil else {
+                    throw ContractError.invalid("Unselected shared text family")
+                }
+                let face = try OpenTypeTextFace.selecting(style, math: mathFace)
+                guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
+                let shaped = try shaper.shapeExpandedAccent(base: base, command: command)
+                guard covered.insert(child).inserted, content.spans.count <= request.notation.budgets.drawOperations else {
+                    throw ContractError.invalid("Invalid shared text accent")
+                }
+                let glyphs = shaped.glyphs.map { item in
+                    PreparedOpenTypeStyledText.Glyph(glyph: item.id, x: item.x, y: item.y, inkX: item.inkX, inkY: item.inkY,
+                        inkWidth: item.inkWidth, inkHeight: item.inkHeight, nodes: [child], spans: content.spans)
+                }
+                runs.append(.init(owner: child, covered: [child], face: shaped.face.id, glyphs: glyphs, advance: shaped.width))
+            }
             if case .row(let children) = node.kind {
                 var offset = 0
                 while offset < children.count {
@@ -402,7 +422,9 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
             pending.append(contentsOf: node.kind.children.reversed())
         }
         let expected = Set(projection.atoms.filter { $0.textStyle != nil }.map(\.nodeID))
-        guard covered == expected, !runs.isEmpty, runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
+        // Text that holds only math, as in \text{$x$}, has no text run.
+        guard covered == expected, !runs.isEmpty || expected.isEmpty,
+              runs.reduce(0, { $0 + $1.glyphs.count }) <= request.notation.budgets.drawOperations else {
             throw ContractError.invalid("Incomplete shared text source preparation")
         }
         expandedFonts = true

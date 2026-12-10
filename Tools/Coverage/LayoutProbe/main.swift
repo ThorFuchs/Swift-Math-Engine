@@ -36,7 +36,11 @@ func failure(_ stage: String, _ diagnostics: [Diagnostic], _ message: String) ->
 }
 func require(_ outcome: NativeOutcome) throws -> LayoutResult {
     switch outcome {
-    case .laidOut(let value): return value
+    case .laidOut(let value):
+        if ProcessInfo.processInfo.environment["PROBE_GLYPHS"] != nil {
+            for case .glyphs(let run) in value.displayList.operations { print(run.font.rawValue, run.glyphs.map { "\($0.glyph) @\($0.position.x.value),\($0.position.y.value)" }) }
+        }
+        return value
     case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw failure("layout", d, "Layout did not complete")
     case .notImplemented: throw Failure(stage: "layout", message: "Layout is not implemented for this input")
     }
@@ -147,8 +151,7 @@ func openTypeOwner(_ dump: Dump, profile: LayoutProfile, face: OpenTypeMathFace)
 
 // As HeadlessEngine.renderLatest: the one grammar, then on OpenType the established,
 // structural and brace-label layouts. Text on OpenType is not reproduced.
-let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels"]
-let macroSelections: [String: MacroSelection] = ["latest": .latest]
+let latestOrder: [String] = ["math", "mathStructural", "mathBraceLabels", "mathShared"]
 
 struct Engine {
     let dump: Dump, registry: RegistrySnapshot, compiler: TeXCompiler, katex: KaTeXFonts
@@ -172,14 +175,21 @@ struct Engine {
             if ProcessInfo.processInfo.environment["PROBE_NODES"] != nil { Swift.dump(notation, maxDepth: 12) }
             if let face {
                 // As HeadlessEngine.mathOpenType for each HeadlessOpenTypeMathSelection.
-                let selected: LayoutProfile = name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
+                if notation.draft.nodes.contains(where: { $0.textIntent != nil }) {
+                    throw Failure(stage: "skipped", message: "shared OpenType text route is not reproduced")
+                }
+                let shared = name == "mathShared"
+                let selected: LayoutProfile = shared ? .openTypeMacroSharedV15 : name == "mathBraceLabels" ? .openTypeRC1BraceLabelsV1 : name == "mathStructural" ? .openTypeW25V5 : .openTypeW24
                 let (metrics, gate, closure) = try openTypeOwner(dump, profile: selected, face: face)
                 let projection: OpenTypeSemanticProjection
                 do { projection = try OpenTypeSemanticProjector().project(notation, profile: selected) } catch { throw Failure(stage: "projection", message: "\(error)") }
                 let layoutRequest = try LayoutRequest(notation: notation, profile: selected, nominalSize: size, resources: closure)
                 try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
                 defer { try? gate.end() }
-                do { return try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layoutWithSelections(layoutRequest).outcome) }
+                do {
+                    let layout = try OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate)
+                    return try require(shared ? layout.layout(layoutRequest) : layout.layoutWithSelections(layoutRequest).outcome)
+                }
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
             } else {
                 // As HeadlessEngine.mathKaTeX: text goes through the prepared text faces.
@@ -192,32 +202,7 @@ struct Engine {
                 catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
             }
         }
-        guard let selection = macroSelections[name] else { throw Failure(stage: "request", message: "unknown route") }
-        let compilation: AuthenticatedMacroCompilation
-        do {
-            switch try compiler.compileMacro(MacroCompileRequest(compile: request, selection: selection)) {
-            case .compiled(let value): compilation = value
-            case .rejected: throw Failure(stage: "source", message: "rejected")
-            }
-        } catch let f as Failure { throw f } catch { throw Failure(stage: "source", message: "\(error)") }
-        if let face {
-            if compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-                throw Failure(stage: "skipped", message: "shared OpenType text route is not reproduced")
-            }
-            let projection: OpenTypeSemanticProjection
-            do { projection = try OpenTypeSemanticProjector().projectMacro(compilation) } catch { throw Failure(stage: "projection", message: "\(error)") }
-            let profile = selection.openTypeProfile
-            let (metrics, gate, closure) = try openTypeOwner(dump, profile: profile, face: face)
-            let layoutRequest = try LayoutRequest(notation: compilation.notation, profile: profile, nominalSize: size, resources: closure)
-            try gate.begin(token: .init(id: "probe", generation: 0), request: layoutRequest)
-            defer { try? gate.end() }
-            do { return try require(OpenTypeLayout(metrics: metrics, projection: projection, requestGate: gate).layout(layoutRequest)) }
-            catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
-        } else {
-            do {
-                return try require(KaTeXLayout(metrics: katex.metrics).layoutSharedMacro(compilation, spaces: katex.sharedSpaces(), nominalSize: size))
-            } catch let f as Failure { throw f } catch { throw Failure(stage: "layout", message: "\(error)") }
-        }
+        throw Failure(stage: "request", message: "unknown route")
     }
 
     /// As HeadlessEngine.renderLatest: the first route that lays out wins; a

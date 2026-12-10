@@ -43,7 +43,9 @@ extension OpenTypeSemanticProjector {
                     throw OpenTypeProjectionFailure(code: .resourceMismatch, nodeID: node.id,
                         message: "Everyday font recipe differs from the exact selected source")
                 }
-                try requireCommonEncodedFontStyle(recipe, node: node)
+                // The shared layout, tried last, draws such a scalar in the
+                // regular face, as the earlier text route did.
+                if profile != .openTypeMacroSharedV15 { try requireCommonEncodedFontStyle(recipe, node: node) }
             }
             if let intent = node.delimiterIntent {
                 guard case .atom(let text, .symbol, let cls, .normal) = node.kind,

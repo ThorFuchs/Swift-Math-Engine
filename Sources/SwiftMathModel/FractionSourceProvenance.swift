@@ -56,9 +56,10 @@ extension FeatureContract {
             outer.source == inner.source && outer.start <= inner.start && outer.end >= inner.end
         }
         guard let source = ([draft.sources.primary] + draft.sources.definitions).first(where: { $0.key == provenance.command.source }),
-              contains(provenance.scope, provenance.command),
-              try source.slice(provenance.command).utf8.elementsEqual(fraction.command.command.utf8) else {
-            throw ContractError.invalid("Fraction command bytes or current expression scope differ")
+              contains(provenance.scope, provenance.command) else {
+            // Macro expansion runs before parsing (ADR 0001): a generated
+            // command spans its invocation, so only the scope is checked.
+            throw ContractError.invalid("Fraction command lies outside its current expression scope")
         }
         try source.validate(provenance.scope)
         guard spanWork <= budgets.tokens - 2 else { throw ContractError.limitExceeded("Fraction provenance aggregate spans") }

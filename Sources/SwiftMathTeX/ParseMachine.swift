@@ -159,7 +159,10 @@ final class TeXSequenceFrame: TeXParseFrame {
         }
         guard let start else { throw ContractError.invalid("Missing expression start") }
         if let infix {
-            m.finishNode(try p.finishFeatureInfix(infix, children: children, scope: start..<p.currentRange.lowerBound))
+            // Expanded tokens share their invocation's range, so the scope also
+            // reaches the last child and the command it already read.
+            let end = max(p.currentRange.lowerBound, infix.token.end, children.last.map { p.span(of: $0).end } ?? start)
+            m.finishNode(try p.finishFeatureInfix(infix, children: children, scope: start..<end))
         } else if children.count == 1 { m.finishNode(children[0]) }
         else {
             let end = children.last.map { p.span(of: $0).end } ?? start

@@ -43,7 +43,7 @@ package struct KaTeXLayout: MathLayingOut, TextKaTeXLayingOut, TextKaTeXStyledLa
         }
         let request = try LayoutRequest(notation: notation, profile: .rhoeTeXMacroSharedV15,
                                         nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
-        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, authenticatedMacro: true, unified: true)
+        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, unicodeText: true, accentText: true, authenticatedMacro: true, unified: true)
     }
 
     package func layoutTextKaTeX(_ request: TextKaTeXLayoutRequest) throws -> NativeOutcome {

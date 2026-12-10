@@ -77,7 +77,7 @@ public struct HeadlessEngine: Sendable {
             // structural W26 contract (generalized fractions, tables, decorations), then
             // the brace-label layout. A source rejection is final for all three.
             let selections: [HeadlessOpenTypeMathSelection] = input == .math && mathFace(request.output) != nil
-                ? [.established, .structural, .braceLabels] : [.established]
+                ? [.established, .structural, .braceLabels, .shared] : [.established]
             selection: for selection in selections {
                 do {
                     return try render(request.selecting(input, openTypeMathSelection: selection))
@@ -285,6 +285,7 @@ public struct HeadlessEngine: Sendable {
             // Text in the one grammar uses the shared math and text faces.
             return try sharedOpenTypeText(document, profile: .openTypeMacroSharedV15, request, registry, producer)
         }
+        if request.openTypeMathSelection == .shared { return try sharedOpenTypeMath(document, request, registry, producer) }
         let structural = request.openTypeMathSelection != .established
         let selected: LayoutProfile = request.openTypeMathSelection == .braceLabels ? .openTypeRC1BraceLabelsV1
             : structural ? .openTypeW25V5 : .openTypeW24
@@ -308,6 +309,32 @@ public struct HeadlessEngine: Sendable {
                     try cancelled()
                     return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
                 }
+        }, close: { try closeOwner(owner) })
+    }
+
+    /// The shared math layout over the one grammar's notation.
+    private func sharedOpenTypeMath(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
+                                    _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        let selected: LayoutProfile = .openTypeMacroSharedV15
+        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
+        let face = try requireMathFace(request.output)
+        let data = try openTypeMathData(structural: true, face: face)
+        let owner = try stage(.resources) {
+            let identity: OpenTypeMathResourceIdentity = try .w26Dotless(face)
+            let accents = try OpenTypeMathResources.accentRolesData(face)
+            let decorations = try OpenTypeMathResources.decorationRolesData(face)
+            return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
+                                            physicalRoleData: accents, decorationRoleData: decorations)
+        }
+        return try withHeadlessResource({
+            try owner.performNotation(token: .init(id: request.documentID, generation: request.revision), notation: document,
+                                      profile: selected, nominalSize: DrawingPoints(request.pointSize)) { current, layoutRequest in
+                let layout = try stage(.layout) { try OpenTypeLayout(metrics: current.metrics, projection: projection, requestGate: current.requestGate) }
+                try requirePrepared(stage(.resources) { try current.prepare(.init(profile: selected, resources: current.closure)) })
+                let result = try requireLayout(stage(.layout) { try layout.layout(layoutRequest) })
+                try cancelled()
+                return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+            }
         }, close: { try closeOwner(owner) })
     }
 
