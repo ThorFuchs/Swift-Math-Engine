@@ -45,7 +45,7 @@ extension CompatibilityParser {
     func tablePreamble() throws -> (alignments: [TableColumnAlignment], rules: [TableRule]) {
         skipSpaces()
         guard cursor < limit, text(at: cursor) == "{" else {
-            guard stretchTableContext else {
+            guard authoringContext else {
                 throw failure(.unsupportedFeature, "Primary array preamble must be braced l/c/r")
             }
             let unbracedAlignment = cursor < limit && ["l", "c", "r"].contains(text(at: cursor))
@@ -86,7 +86,7 @@ extension CompatibilityParser {
                     origin: .init(spans: [try request.sources.primary.span(tokens[cursor].spellingRange)], recipeID: "W14.authoring.vertical-rule.v1")))
             case "|", ":", "@", "*", "{", "\\hline", "\\hdashline":
                 throw failure(.unsupportedFeature, "Array rules, repetition and preamble modifiers are unselected")
-            case "p" where stretchTableContext:
+            case "p" where authoringContext:
                 throw failure(.unsupportedFeature, "Paragraph columns are unselected")
             default:
                 throw failure(token.hasPrefix("\\") ? .unsupportedFeature : .invalidSyntax, "Unknown array column alignment")
@@ -194,13 +194,6 @@ extension CompatibilityParser {
         while i < limit {
             let token = text(at: i)
             let exposed = names.count == rootLevel && braces == 0
-            if singleRow, convergenceContext, names.count == rootLevel, token == "\\\\" {
-                // A parsed display no-op is part of this one cell, including
-                // inside real groups. Do not split a row or expose size tokens
-                // as table separators. Actual lowering records/charges it once.
-                let size = try ignoredDisplaySize(after: i, depth: depth + braces)
-                i = size?.after ?? (i + 1); atRowBoundary = false; continue
-            }
             if token == "\\begin" {
                 if exposed { atRowBoundary = false }
                 let nested = try environmentName(at: i)
@@ -294,7 +287,7 @@ extension CompatibilityParser {
             throw failure(.unsupportedFeature, "Environment is outside the explicit primary selection: " + name.name)
         }
         if environment.isDisplayEnvironment {
-            guard compatibilityDisplayContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }
+            guard featureContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }
             guard request.mode == .display else { throw failure(.invalidSyntax, "This authored environment requires display mode") }
             guard try request.sources.primary.slice(request.sources.primary.span(name.nameRange)) == "{" + environment.rawValue + "}" else {
                 throw failure(.unsupportedFeature, "Nonliteral display environment name is outside the finite provenance contract")
@@ -409,8 +402,7 @@ extension CompatibilityParser {
         else if environment.isAlignment { alignments = (0..<columns).map { $0.isMultiple(of: 2) ? .right : .left } }
         else { alignments = Array(repeating: singleAlignment ?? (environment.isCases ? .left : .center), count: columns) }
         let table = try append(.table(rows: rows, intent: .init(environment: environment, columnAlignments: alignments,
-            alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance,
-            ignoredDisplayBreaks: convergenceContext ? (ignoredDisplayBreakOwners.last?.records ?? []) : [])),
+            alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance)),
             start..<plan.endOffset, recipe: rootRecipe)
         cursor = plan.afterEnd
         guard let owner, let delimiters else { return table }

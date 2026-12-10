@@ -45,7 +45,7 @@ extension CompatibilityParser {
         let expansions: [ExpansionOrigin]
         if let definition = symbol.builtinAlias {
             guard definition.recipe != .dualOutputDotless || (featureContext
-                && (registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity) || compatibilityStretchContext)) else {
+                && featureContext) else {
                 throw TeXFailure(code: .resourceMismatch, message: "Dotless alias requires its exact additive feature selection", range: token.spellingRange)
             }
             // Registry admission validated the exact finite definition/target.

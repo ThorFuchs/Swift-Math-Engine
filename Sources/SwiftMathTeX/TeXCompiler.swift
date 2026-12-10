@@ -28,27 +28,7 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
     package let registry: RegistrySnapshot
     let fontRecipes: [FontRecipeKey: FontAtomRecipe]
     package var producerRevision: String {
-        if registry.isW24EverydaySource { return W24Contract.compilerProducer }
-        if registry.isW23RawDataLiteral { return RawDataContract.compilerProducer }
-        if registry.isW23CommonSource { return W23Contract.compilerProducer }
-        return switch registry.manifest.atomContractRevision {
-        case FeatureContract.revision:
-            registry.identity == (try? RegistrySnapshot.featuresConvergenceDotlessIdentity) ? Self.featuresConvergenceRevision
-                : registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) ? Self.featuresDisplayDotlessV2Revision
-                : registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) ? Self.featuresStretchDotlessV2Revision
-                : registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessIdentity) ? Self.featuresDisplayDotlessRevision
-                : registry.identity == (try? RegistrySnapshot.featuresStretchDotlessIdentity) ? Self.featuresStretchDotlessRevision
-                : registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity) ? Self.featuresDotlessRevision : Self.featuresRevision
-        case AuthoringContract.revision:
-            registry.identity == (try? RegistrySnapshot.authoringStretchIdentity) ? Self.authoringStretchRevision : Self.authoringRevision
-        case TableContract.revision:
-            registry.identity == (try? RegistrySnapshot.tablesStretchIdentity) ? Self.tablesStretchRevision : Self.tablesRevision
-        case OperatorDelimiterContract.revision: Self.operatorDelimiterRevision
-        case FontStyleContract.revision: Self.fontStyleRevision
-        case SymbolAtomContract.revision: Self.symbolsRevision
-        case GreekAtomContract.revision: Self.greekRevision
-        default: Self.revision
-        }
+        registry.isW24EverydaySource ? W24Contract.compilerProducer : Self.revision
     }
 
     package init(registry: RegistrySnapshot) {
@@ -80,45 +60,13 @@ package struct TeXCompiler: CompatibilityCompiling, TextCompiling {
         guard request.registry == registry.identity, source.profile == registry.manifest.sourceProfile else {
             return reject(.resourceMismatch, "Compiler registry/source profile does not match the request", 0..<0)
         }
-        if registry.manifest.atomContractRevision == TableContract.revision,
-           registry.identity != (try? RegistrySnapshot.tablesPrimaryIdentity),
-           registry.identity != (try? RegistrySnapshot.tablesStretchIdentity) {
-            return reject(.resourceMismatch, "Table compiler requires the exact primary table selection", 0..<0)
+        // Only the W24 everyday registry and the original ordinary
+        // registries without an atom contract can still be loaded.
+        guard registry.isW24EverydaySource || registry.manifest.atomContractRevision == nil else {
+            return reject(.resourceMismatch, "Compiler requires the W24 everyday registry or an ordinary registry", 0..<0)
         }
         guard request.sources.definitions.isEmpty else {
             return reject(.unsupportedFeature, "Author macro-definition sources are not admitted by this slice", 0..<0)
-        }
-        if registry.manifest.atomContractRevision == AuthoringContract.revision {
-            let primary = registry.identity == (try? RegistrySnapshot.authoringPrimaryIdentity) && registry.manifest.authoring?.tier == .primary
-            let stretch = registry.identity == (try? RegistrySnapshot.authoringStretchIdentity) && registry.manifest.authoring?.tier == .stretch
-            guard registry.manifest.schemaVersion == AuthoringContract.schemaVersion, primary || stretch else {
-                return reject(.resourceMismatch, "Authoring compiler requires an exact released authoring selection", 0..<0)
-            }
-        }
-        if registry.manifest.atomContractRevision == FeatureContract.revision {
-            let primary = registry.identity == (try? RegistrySnapshot.featuresPrimaryIdentity)
-                && registry.manifest.featureFamily?.tier == .primary
-            let stretch = registry.identity == (try? RegistrySnapshot.featuresStretchIdentity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let dotless = registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity)
-                && registry.manifest.featureFamily?.tier == .primary
-            let stretchDotless = registry.identity == (try? RegistrySnapshot.featuresStretchDotlessIdentity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let displayDotless = registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessIdentity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let stretchDotlessV2 = registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let displayDotlessV2 = registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let convergence = registry.identity == (try? RegistrySnapshot.featuresConvergenceDotlessIdentity)
-                && registry.manifest.featureFamily?.tier == .stretch
-            let common = (registry.isW23SourceSelection || registry.isW24EverydaySource)
-                && registry.manifest.featureFamily?.tier == .stretch
-            guard (common || (registry.manifest.schemaVersion == FeatureContract.schemaVersion
-                  && (convergence || primary || stretch || dotless || stretchDotless || displayDotless || stretchDotlessV2 || displayDotlessV2))),
-                  (try? registry.featureSelection()) != nil else {
-                return reject(.resourceMismatch, "Feature compiler requires an exact released feature selection", 0..<0)
-            }
         }
         var parser: CompatibilityParser?
         do {
@@ -243,34 +191,10 @@ final class CompatibilityParser {
     var limit: Int
     var fences: [ParserFence] = []
     var environmentStack: [TableEnvironment] = []
-    // Only the explicit W19 context uses this per-call semantic-no-op ledger.
-    // Every nested table (including substack) establishes its actual owner.
-    var ignoredDisplayBreakOwners: [(environment: TableEnvironment, records: [IgnoredDisplayBreak])] = []
-    var convergenceContext: Bool {
-        featureContext && registry.identity == (try? RegistrySnapshot.featuresConvergenceDotlessIdentity)
-    }
     var featureContext: Bool { atomContractRevision == FeatureContract.revision }
-    var rawDataContext: Bool { registry.isW23RawDataLiteral }
-    var compatibilityStretchContext: Bool {
-        featureContext && (registry.identity == (try? RegistrySnapshot.featuresStretchDotlessIdentity)
-            || compatibilitySourceV2Context || compatibilityDisplayContext)
-    }
-    var compatibilitySourceV2Context: Bool {
-        featureContext && (registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity)
-            || registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) || convergenceContext
-            || registry.isW23SourceSelection || registry.isW24EverydaySource)
-    }
-    var compatibilityDisplayContext: Bool {
-        featureContext && (registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) || convergenceContext
-            || registry.isW23SourceSelection || registry.isW24EverydaySource)
-    }
     var authoringContext: Bool { atomContractRevision == AuthoringContract.revision || featureContext }
     var tableContext: Bool { atomContractRevision == TableContract.revision || authoringContext }
     var operatorContext: Bool { atomContractRevision == OperatorDelimiterContract.revision || tableContext }
-    var stretchTableContext: Bool {
-        authoringContext || (atomContractRevision == TableContract.revision && registry.identity == (try? RegistrySnapshot.tablesStretchIdentity))
-    }
     var currentRange: Range<Int> {
         cursor < limit ? tokens[cursor].range : eofOffset..<eofOffset
     }
@@ -288,9 +212,7 @@ final class CompatibilityParser {
             ? registry.manifest.atomContractRevision : nil
         self.remainingDefinitionBytes = request.budgets.sourceBytes
             - ([request.sources.primary] + request.sources.definitions).reduce(0) { $0 + $1.text.utf8.count }
-        let tape = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer,
-            mode: registry.isW23RawDataLiteral ? .rawDataLiteral : .ordinary,
-            maximumDepth: min(request.budgets.depth, 128))
+        let tape = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })

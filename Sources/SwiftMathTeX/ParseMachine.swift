@@ -153,7 +153,6 @@ final class TeXSequenceFrame: TeXParseFrame {
                 infix = try p.scanFeatureInfix(command, pivot: children.count, depth: depth)
                 continue
             }
-            if try p.consumeIgnoredDisplayBreak(depth: depth) { continue }
             awaitingAtom = true
             try m.descend(self, TeXAtomFrame(depth: depth))
             return

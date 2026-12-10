@@ -14,7 +14,7 @@ struct FeatureInfixScan {
 
 extension CompatibilityParser {
     func featureInfixCommand() -> FeatureFractionCommand? {
-        guard compatibilityStretchContext, cursor < limit,
+        guard featureContext, cursor < limit,
               let command = FeatureFractionCommand(rawValue: String(text(at: cursor).dropFirst())),
               command.command == text(at: cursor), [.over, .choose, .atop, .brace, .brack, .above].contains(command) else { return nil }
         return command
@@ -83,7 +83,7 @@ extension CompatibilityParser {
             // source atom from its exact selected intrinsic recipe. An authored
             // font/style wrapper remains a row/group and cannot enter this path.
             let source = recipe.source
-            guard compatibilitySourceV2Context, registry.fontRecipe(id: recipe.id) == recipe,
+            guard featureContext, registry.fontRecipe(id: recipe.id) == recipe,
                   FontStyleContract.admits(recipe), recipe.requestedAlphabet == nil,
                   recipe.sourceKind == nil || recipe.sourceKind == .registered,
                   source.role == .symbol, source.atomClass == atomClass, source.variant == .normal,

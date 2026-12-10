@@ -182,9 +182,6 @@ final class TeXGroupFrame: TeXParseFrame {
         }
         if spelling == "{" { try m.push(TeXScannedGroupFrame(optional: false, depth: depth)); return }
         guard !["}", "^", "_"].contains(spelling) else { throw p.failure(.invalidSyntax, "Expected math group") }
-        if p.rawDataContext, spelling == RawDataCommand.htmlData.spelling {
-            try m.push(TeXRawDataFrame(depth: depth, primitive: primitive)); return
-        }
         if p.authoringContext {
             if let space = try p.authoringSpace() { m.finishNode(space); return }
             if spelling == "\\substack" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive, substack: true)); return }
@@ -206,7 +203,7 @@ final class TeXGroupFrame: TeXParseFrame {
             }
         }
         if p.tableContext, spelling == "\\begin" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive)); return }
-        if p.compatibilityDisplayContext, p.environmentStack.last == .equationStar,
+        if p.featureContext, p.environmentStack.last == .equationStar,
            spelling == "\\\\" || spelling == "\\cr" {
             throw p.failure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy")
         }
@@ -255,7 +252,7 @@ final class TeXFontFrame: TeXParseFrame {
             p.cursor += 1; outer = p.alphabet; p.alphabet = command.alphabet; ownsAlphabet = true; waiting = true
             switch command.argumentKind {
             case .scanned: try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1))
-            case .remainder: try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.compatibilityStretchContext))
+            case .remainder: try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.featureContext))
             }
             return
         }
@@ -296,7 +293,7 @@ final class TeXStyleFrame: TeXParseFrame {
         if !waiting {
             guard !primitive else { throw p.failure(.invalidSyntax, "Style switch requires braces as a primitive/script argument") }
             p.cursor += 1; waiting = true
-            try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.compatibilityStretchContext)); return
+            try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.featureContext)); return
         }
         let body = try m.takeNode()
         m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],

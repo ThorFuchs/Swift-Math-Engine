@@ -100,7 +100,7 @@ final class TextMacroFrontendState {
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: budgets.tokens)
         var work = try TextMacroWorkBudget(limits: budgets)
         try work.charge(.sourceBytes, amount: source.text.utf8.count)
-        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer, mode: .ordinary, maximumDepth: min(budgets.depth, 128)) {
+        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer) {
             try work.charge(.tokens)
         }
         try self.init(source: source, budgets: budgets, parserTape: tape, precharged: work)
@@ -112,7 +112,7 @@ final class TextMacroFrontendState {
     /// selection and cannot be silently interpreted as the ordinary macro tape.
     convenience init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape) throws {
         try SourceArchive(primary: source).validate(budgets: budgets)
-        guard parserTape.mode == .ordinary, parserTape.sourceKey.revision == source.key.revision,
+        guard parserTape.sourceKey.revision == source.key.revision,
               parserTape.sourceKey.documentID.utf8.elementsEqual(source.key.documentID.utf8),
               parserTape.sourceProfile == source.profile, parserTape.sourceBytes.elementsEqual(source.text.utf8) else {
             throw ContractError.invalid("Macro tape does not match the parser's ordinary source")

@@ -50,7 +50,7 @@ final class TeXDecorationFrame: TeXParseFrame {
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         guard let command else {
-            guard p.featureSelection?.admits(kind) == true, kind.isPrimary || p.compatibilityStretchContext else {
+            guard p.featureSelection?.admits(kind) == true else {
                 throw p.failure(.unsupportedFeature, "Decoration is outside the implemented primary feature batch")
             }
             guard !primitive else { throw p.failure(.invalidSyntax, "Decoration requires braces as a primitive/script argument") }
@@ -108,11 +108,11 @@ final class TeXFeatureFractionFrame: TeXParseFrame {
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         if phase == 0 {
-            guard p.featureSelection?.admits(command) == true, command.isPrimary || p.compatibilityStretchContext else {
+            guard p.featureSelection?.admits(command) == true else {
                 throw p.failure(.unsupportedFeature, "Fraction is outside the implemented primary feature batch")
             }
             if !command.isPrimary {
-                guard p.compatibilityStretchContext, [.cfrac, .genfrac].contains(command) else {
+                guard [.cfrac, .genfrac].contains(command) else {
                     throw p.failure(.invalidSyntax, "Infix fraction requires its current expression group")
                 }
             }

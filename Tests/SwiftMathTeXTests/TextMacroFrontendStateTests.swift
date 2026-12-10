@@ -43,23 +43,21 @@ final class TextMacroFrontendStateTests: XCTestCase {
         XCTAssertThrowsError(try shared.sourceSpan(for: first.id)) // generated IDs never acquire invented byte ranges
     }
 
-    func testSharedTapeRejectsChangedSourceIdentityBytesAndRawMode() throws {
+    func testSharedTapeRejectsChangedSourceIdentityAndBytes() throws {
         let source = SourceDocument(key: .init(documentID: "tape", revision: 1),
                                     text: "é", profile: W24Contract.sourceProfile)
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: 100)
-        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer, mode: .ordinary, maximumDepth: 128)
+        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer)
         let wrongRevision = SourceDocument(key: .init(documentID: "tape", revision: 2), text: source.text, profile: source.profile)
         let wrongBytes = SourceDocument(key: source.key, text: "e\u{301}", profile: source.profile)
         XCTAssertThrowsError(try TextMacroFrontendState(source: wrongRevision, budgets: .init(), parserTape: tape))
         XCTAssertThrowsError(try TextMacroFrontendState(source: wrongBytes, budgets: .init(), parserTape: tape))
-        let rawTape = try TeXParserTokenTape.scan(source: source, lexer: lexer, mode: .rawDataLiteral, maximumDepth: 128)
-        XCTAssertThrowsError(try TextMacroFrontendState(source: source, budgets: .init(), parserTape: rawTape))
         let wrongLexer = TeXLexer(bytes: Array("x".utf8), tokenBudget: 100)
-        XCTAssertThrowsError(try TeXParserTokenTape.scan(source: source, lexer: wrongLexer, mode: .ordinary, maximumDepth: 128))
+        XCTAssertThrowsError(try TeXParserTokenTape.scan(source: source, lexer: wrongLexer))
         let canonicalID = SourceDocument(key: .init(documentID: "é", revision: 1), text: "x", profile: source.profile)
         let otherID = SourceDocument(key: .init(documentID: "e\u{301}", revision: 1), text: "x", profile: source.profile)
         let idTape = try TeXParserTokenTape.scan(source: canonicalID,
-            lexer: .init(bytes: Array("x".utf8), tokenBudget: 100), mode: .ordinary, maximumDepth: 128)
+            lexer: .init(bytes: Array("x".utf8), tokenBudget: 100))
         XCTAssertThrowsError(try TextMacroFrontendState(source: otherID, budgets: .init(), parserTape: idTape))
     }
 
@@ -67,7 +65,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
         let source = SourceDocument(key: .init(documentID: "budget-tape", revision: 1),
                                     text: "x+y", profile: W24Contract.sourceProfile)
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: 100)
-        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer, mode: .ordinary, maximumDepth: 128)
+        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer)
         let limits = EngineBudgets(tokens: 2)
         XCTAssertThrowsError(try TextMacroFrontendState(source: source, budgets: limits, parserTape: tape)) { error in
             XCTAssertEqual((error as? TeXFailure)?.code, .resourceExhausted)

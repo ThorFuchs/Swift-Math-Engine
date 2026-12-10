@@ -27,7 +27,6 @@ final class TeXEnvironmentFrame: TeXParseFrame {
     private var spec: TeXEnvironmentPlan?
     private var lowering: TeXTableLowering?
     private var ownsEnvironment = false
-    private var ownsBreakLedger = false
     private var rows: [[NodeID]] = []
     private var row: [NodeID] = []
     private var r = 0, c = 0
@@ -40,7 +39,6 @@ final class TeXEnvironmentFrame: TeXParseFrame {
                 : p.prepareEnvironment(depth: depth, asPrimitiveArgument: primitive)
             spec = prepared
             if prepared.ownsEnvironment { p.environmentStack.append(prepared.environment); ownsEnvironment = true }
-            if p.convergenceContext { p.ignoredDisplayBreakOwners.append((prepared.environment, [])); ownsBreakLedger = true }
             lowering = try p.prepareTableLowering(prepared)
         }
         guard let spec, let lowering else { throw ContractError.invalid("Missing table continuation plan") }
@@ -73,7 +71,6 @@ final class TeXEnvironmentFrame: TeXParseFrame {
         restore(p); m.finishNode(table)
     }
     private func restore(_ p: CompatibilityParser) {
-        if ownsBreakLedger { p.ignoredDisplayBreakOwners.removeLast(); ownsBreakLedger = false }
         if ownsEnvironment { p.environmentStack.removeLast(); ownsEnvironment = false }
     }
     func unwind(_ m: TeXParseMachine, error: inout any Error) { restore(m.parser) }

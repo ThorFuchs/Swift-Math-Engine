@@ -103,7 +103,6 @@ private func machineParser(_ text: String, budgets: EngineBudgets = .init()) thr
     #expect(parser.alphabet == nil)
     #expect(parser.fences.isEmpty)
     #expect(parser.environmentStack.isEmpty)
-    #expect(parser.ignoredDisplayBreakOwners.isEmpty)
     try emitMachineResourceObservation(parser, machine: machine, family: "node-exhaustion",
         authoredNesting: 32, authoredSequenceWidth: 1, document: nil)
     // Failed parser state is discarded. The next public call is a fresh request,
