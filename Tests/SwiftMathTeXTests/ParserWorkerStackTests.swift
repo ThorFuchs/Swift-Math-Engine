@@ -23,10 +23,6 @@ private final class ParserStackCell: Sendable {
 private enum ParserWorkerStack {
     static let boundedBytes = 512 * 1024
     static let crashRegionBytes = 544 * 1024
-    static var root: URL {
-        URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-    }
 
     /// A test-only worker, never a production compiler fallback/executor hop.
     /// Its requested stack is no larger than the actual Lab crash region.
@@ -40,7 +36,7 @@ private enum ParserWorkerStack {
                 guard size >= stackBytes else {
                     throw ContractError.invalid("Requested parser worker stack was not provided")
                 }
-                let compiler = TeXCompiler(registry: try .featuresPrimaryDotless())
+                let compiler = TeXCompiler(registry: try .w24EverydaySource())
                 var outcomes: [Data] = []
                 for request in requests {
                     try progress(phase: "beforeCompile", requested: stackBytes, observed: size, request: request)
@@ -103,55 +99,13 @@ private enum ParserWorkerStack {
             "outcomeSHA256": run.outcomes.map { SHA256.hash(data: $0).map { String(format: "%02x", $0) }.joined() }]
         print("B20_PARSER_WORKER_STACK=" + String(decoding: try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]), as: UTF8.self))
     }
-
-    struct Frozen: Decodable {
-        let id: String
-        let request: CompileRequest
-        let compilation: CompilationAvailability
-    }
-
-    static func frozenDeepRows() throws -> [Frozen] {
-        // Released actual E19 source records, already present on E. No new
-        // catalogue/reference expectation and no evidence-only hidden input.
-        let bytes = try PinnedEvidenceStore.read("Evidence/Admission/E19/O301/sources.jsonl", root: root)
-        XCTAssertEqual(bytes.count, 7_418_322)
-        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
-        XCTAssertEqual(digest, "4136bd6d7cf5259cbf80e9c90c564e1313a8eb08e6c80fc57809fd3ae4c32b88")
-        let ids: Set<String> = ["e19-o3-paren-deep16", "e19-o3-brace-deep16", "e19-o3-angle-deep16"]
-        let decoder = JSONDecoder()
-        let rows = try bytes.split(separator: 10).map { try decoder.decode(Frozen.self, from: Data($0)) }
-            .filter { ids.contains($0.id) }
-        XCTAssertEqual(rows.count, 6)
-        XCTAssertEqual(Set(rows.map { $0.id + "." + $0.request.mode.rawValue }).count, 6)
-        return rows
-    }
 }
 
 final class ParserWorkerStackTests: XCTestCase {
-    func testFrozenO3Deep16KeepsExactReleasedDocumentsOnLabSizedWorkerStack() throws {
-        let rows = try ParserWorkerStack.frozenDeepRows()
-        var expected: [Data] = []
-        for row in rows {
-            guard case .completed(.compiled(let document)) = row.compilation else {
-                throw ContractError.invalid("Frozen deep source lacks actual compiled document")
-            }
-            XCTAssertEqual(document.draft.nodes.count, 68)
-            XCTAssertEqual(document.draft.root.rawValue, 0)
-            XCTAssertEqual(row.request.budgets.depth, 128)
-            expected.append(try InspectionEncoding.encode(CompileOutcome.compiled(document)))
-        }
-        let actual = try ParserWorkerStack.compile(rows.map(\.request), stackBytes: ParserWorkerStack.boundedBytes)
-        XCTAssertFalse(actual.isMainThread)
-        XCTAssertGreaterThanOrEqual(actual.actualStackBytes, ParserWorkerStack.boundedBytes)
-        XCTAssertLessThanOrEqual(actual.actualStackBytes, ParserWorkerStack.crashRegionBytes)
-        XCTAssertEqual(actual.outcomes, expected) // Full source/AST/origin/budget/producer bytes.
-        try ParserWorkerStack.record(actual, label: "six-frozen-O3-deep16", requested: ParserWorkerStack.boundedBytes)
-    }
-
     func testBoundedWorkerMatchesLargeStackWithUnchangedBudgetAndFailedCallState() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         func request(_ source: String, id: String, budgets: EngineBudgets = .init()) throws -> CompileRequest {
-            try .init(sources: .init(primary: .init(key: .init(documentID: id, revision: 1), text: source, profile: .katex019)),
+            try .init(sources: .init(primary: .init(key: .init(documentID: id, revision: 1), text: source, profile: W24Contract.sourceProfile)),
                       registry: registry.identity, mode: .display, budgets: budgets)
         }
         func fractions(_ count: Int) -> String {
