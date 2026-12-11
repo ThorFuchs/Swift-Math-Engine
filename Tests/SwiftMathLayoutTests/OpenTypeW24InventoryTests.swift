@@ -18,8 +18,8 @@ struct OpenTypeW24InventoryTests {
         #expect(current.logicalMap == (try OpenTypeW24Contract.logicalMapIdentity))
         #expect(current.sourceRegistry == (try W24Contract.sourceRegistry))
         let selected = Set(current.scalars.map(\.logicalScalar))
-        #expect(OpenTypeW23Contract.logicalScalars.count == 1113 && selected.count == 1117)
-        #expect(selected.subtracting(OpenTypeW23Contract.logicalScalars) == [0x2A,0x2D,0x2209,0x2260])
+        #expect(OpenTypeW23Contract.logicalScalars.count == 1113 && selected.count == 1117 + SymbolAtomContract.katexExtensionScalars.count)
+        #expect(selected.subtracting(OpenTypeW23Contract.logicalScalars).subtracting(SymbolAtomContract.katexExtensionScalars) == [0x2A,0x2D,0x2209,0x2260])
         let currentMap = Dictionary(uniqueKeysWithValues:current.scalars.map { ($0.logicalScalar,$0.glyph) })
         for scalar in [UInt32(0x2A),0x2D,0x2209,0x2260] {
             let glyph = try data.glyph(for:scalar)

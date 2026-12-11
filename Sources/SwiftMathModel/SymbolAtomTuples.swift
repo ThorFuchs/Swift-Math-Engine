@@ -2,7 +2,7 @@
 // Source8ba3f37810dce7d4aa1e986691adee7a136d3863; all candidate SHA256 32d0987a048659df6d843a7b81ee0e6e2de0431583ed47813606abcac8b88a64.
 // Exact logical Core text is distinct from the physical font encoding.
 extension SymbolAtomContract {
-    package static let additionalTuples: [SymbolAtomTuple] = [
+    package static let additionalTuples: [SymbolAtomTuple] = katexExtensionTuples + [
         .init(text: "∔", role: .symbol, atomClass: .binary, variant: .normal, compatibilityFace: .amsRegular),
         .init(text: "∖", role: .symbol, atomClass: .binary, variant: .normal, compatibilityFace: .amsRegular),
         .init(text: "⊚", role: .symbol, atomClass: .binary, variant: .normal, compatibilityFace: .amsRegular),

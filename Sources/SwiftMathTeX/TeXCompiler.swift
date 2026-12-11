@@ -143,7 +143,11 @@ final class CompatibilityParser {
         let tape = !expandMacros ? authored
             : try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
-        self.symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
+        var symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
+        for symbol in KaTeXExtraSymbols.math where symbols[Array(symbol.input.utf8)] == nil {
+            symbols[Array(symbol.input.utf8)] = symbol
+        }
+        self.symbols = symbols
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })
         self.builder = .init(request: request)
     }

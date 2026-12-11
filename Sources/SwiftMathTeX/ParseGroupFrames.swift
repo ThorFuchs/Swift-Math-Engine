@@ -69,6 +69,9 @@ final class TeXGroupFrame: TeXParseFrame {
         if spelling.hasPrefix("\\"), let stacked = StackedScript(rawValue: String(spelling.dropFirst())) {
             try m.push(TeXStackedFrame(stacked: stacked, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
         }
+        if let atomClass = TeXMathClassFrame.commands[spelling] {
+            try m.push(TeXMathClassFrame(atomClass: atomClass, spelling: spelling, token: token, depth: depth)); return
+        }
         if let arrow = ExtensibleArrow(command: spelling) {
             try m.push(TeXArrowFrame(arrow: arrow, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
         }
@@ -282,6 +285,44 @@ final class TeXStackedFrame: TeXParseFrame {
         guard case .atom(_, _, let atomClass, _) = node.kind, node.atomClassOverride == nil,
               atomClass == .binary || atomClass == .relation else { return .ordinary }
         return atomClass
+    }
+}
+
+/// KaTeX's mclass.ts: \mathord and its kin set the outer class of their
+/// argument, which keeps its own inner spacing; \@binrel{x}{y} gives y the
+/// binrel class of x. The commands are primitive: a script may take them bare.
+final class TeXMathClassFrame: TeXParseFrame {
+    static let commands: [String: AtomClass?] = [
+        "\\mathord": .ordinary, "\\mathbin": .binary, "\\mathrel": .relation, "\\mathopen": .open,
+        "\\mathclose": .close, "\\mathpunct": .punctuation, "\\mathinner": .inner, "\\@binrel": nil]
+    let atomClass: AtomClass?
+    let spelling: String
+    let token: TeXToken
+    let depth: Int
+    private var phase = 0
+    private var binrel: AtomClass?
+    private var discardFrom = 0
+    init(atomClass: AtomClass?, spelling: String, token: TeXToken, depth: Int) {
+        self.atomClass = atomClass; self.spelling = spelling; self.token = token; self.depth = depth
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if phase == 0 {
+            p.cursor += 1; phase = atomClass == nil ? 1 : 2; discardFrom = p.builder.nodes.count
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        if phase == 1 {
+            // Only the class of the first argument survives; its tree is dropped.
+            binrel = TeXStackedFrame.binrelClass(try m.takeNode(), p); phase = 2
+            try p.builder.discardAppendedNodes(from: discardFrom)
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        let body = try m.takeNode()
+        let resolved = atomClass ?? binrel ?? .ordinary
+        let end = max(p.span(of: body).end, token.range.upperBound)
+        m.finishNode(try p.builder.append(.row([body]),
+            origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)], recipeID: "mclass:" + spelling),
+            atomClassOverride: resolved))
     }
 }
 

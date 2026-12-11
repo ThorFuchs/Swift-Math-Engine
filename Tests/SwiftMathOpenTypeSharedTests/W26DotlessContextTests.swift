@@ -16,7 +16,7 @@ import SwiftMathOpenTypeResources
     #expect(new.logicalScalars.count == 1130)
     #expect(Set(new.logicalScalars).subtracting(old.logicalScalars) == [0x1D6A4, 0x1D6A5])
     #expect(Set(old.logicalScalars).subtracting(new.logicalScalars).isEmpty)
-    #expect(Set(new.logicalScalars) == OpenTypeW26DotlessContract.logicalScalars)
+    #expect(Set(new.logicalScalars) == OpenTypeW26DotlessContract.logicalScalars.subtracting(SymbolAtomContract.katexExtensionScalars))
     #expect(try OpenTypeMathResources.stixW26DotlessData() == OpenTypeMathResources.stixW26DecorationsData())
     #expect(OpenTypeW26DotlessContract.delimiterIDs == OpenTypeW25Contract.delimiterIDs)
     #expect(!OpenTypeW25Contract.logicalScalars.contains(0x1D6A4))

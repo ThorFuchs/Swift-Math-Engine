@@ -18,7 +18,7 @@ struct OpenTypeW25FontInventoryTests {
         #expect(inventory.logicalMap == (try OpenTypeW26DotlessContract.logicalMapIdentity))
         #expect(inventory.sourceRegistry == old.sourceRegistry)
         #expect(inventory.font == data.resource && inventory.mathSHA256 == data.mathSHA256)
-        #expect(inventory.scalars.count == 1130)
+        #expect(inventory.scalars.count == 1130 + SymbolAtomContract.katexExtensionScalars.count)
         #expect(Set(inventory.scalars.map(\.logicalScalar)) == OpenTypeW26DotlessContract.logicalScalars)
         let values = Dictionary(uniqueKeysWithValues:inventory.scalars.map { ($0.logicalScalar,$0) })
         for record in old.scalars { #expect(values[record.logicalScalar]?.glyph == record.glyph) }

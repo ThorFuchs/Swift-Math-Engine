@@ -254,8 +254,15 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 }
             }
             if let override = node.atomClassOverride {
-                guard node.fontScope == .boldSymbol || node.stacked != nil, [.ordinary, .binary, .relation].contains(override) else {
-                    throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
+                if node.stacked == nil, node.fontScope != .boldSymbol {
+                    // KaTeX's mclass: a typed row that keeps its body's own spacing.
+                    guard node.fontScope == nil, override != .operator, case .row(let body) = node.kind, body.count == 1 else {
+                        throw ContractError.invalid("A class override is a bold-symbol scope, a stacked script or one classed row")
+                    }
+                } else {
+                    guard [.ordinary, .binary, .relation].contains(override) else {
+                        throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
+                    }
                 }
             }
             if let recipe = node.fontRecipe {

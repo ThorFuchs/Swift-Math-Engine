@@ -9,6 +9,6 @@ package enum OpenTypeW24Contract {
     package static var logicalMapIdentity:RegistryIdentity {
         get throws { try .init(revision:logicalMapRevision,digest:SHA256Digest(logicalMapSHA256)) }
     }
-    package static let logicalScalars:Set<UInt32> = OpenTypeW23Contract.logicalScalars.union([0x2A,0x2D,0x2209,0x2260])
+    package static let logicalScalars:Set<UInt32> = OpenTypeW23Contract.logicalScalars.union([0x2A,0x2D,0x2209,0x2260]).union(SymbolAtomContract.katexExtensionScalars)
     package static let delimiterIDs = OpenTypeW23Contract.delimiterIDs
 }

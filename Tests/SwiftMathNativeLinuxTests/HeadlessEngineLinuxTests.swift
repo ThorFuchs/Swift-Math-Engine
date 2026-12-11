@@ -165,6 +165,22 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testMathClassesOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func width(_ tex: String) throws -> Double {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
+            }
+            let plain = try width("axb")
+            XCTAssertGreaterThan(try width(#"a\mathbin{x}b"#), plain, "\(backend)")
+            XCTAssertGreaterThan(try width(#"a\mathrel{x}b"#), try width(#"a\mathbin{x}b"#), "\(backend)")
+            XCTAssertEqual(try width(#"a\mathord{x}b"#), plain, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try width(#"a\@binrel{=}{x}b"#), try width(#"a\mathrel{x}b"#), accuracy: 1e-6, "\(backend)")
+            XCTAssertGreaterThan(try width("n!"), try width("n"), "\(backend)")
+            XCTAssertGreaterThan(try width("a?"), try width("a"), "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

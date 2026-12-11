@@ -21,9 +21,9 @@ import SwiftMathOpenTypeResources
     let map = try JSONDecoder().decode(Envelope.self, from: OpenTypeMathResources.w25LogicalMapData())
     #expect(map.sourceRegistry == (try W24Contract.sourceRegistry))
     #expect(map.sourceProfile == W24Contract.sourceProfile && map.pin == W24Contract.katexCommit)
-    #expect(map.logicalScalars == OpenTypeW25Contract.logicalScalars.sorted())
+    #expect(map.logicalScalars == OpenTypeW25Contract.logicalScalars.subtracting(SymbolAtomContract.katexExtensionScalars).sorted())
     #expect(map.logicalScalars.count == 1128 && Set(map.logicalScalars).count == 1128)
-    #expect(OpenTypeW24Contract.logicalScalars.count == 1117)
+    #expect(OpenTypeW24Contract.logicalScalars.count == 1117 + SymbolAtomContract.katexExtensionScalars.count)
 }
 
 @Test func w25DescriptorRejectsOldOrRehashedForeignResourceTuple() throws {

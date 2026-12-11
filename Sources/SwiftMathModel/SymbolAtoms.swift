@@ -32,3 +32,13 @@ package enum SymbolAtomContract {
         }
     }
 }
+
+extension SymbolAtomContract {
+    /// KaTeX symbols (src/symbols.ts) beyond the pinned registry snapshot. The
+    /// parser adds their spellings; Core and OpenType admit exactly these tuples.
+    package static let katexExtensionTuples: [SymbolAtomTuple] = [
+        .init(text: "!", role: .symbol, atomClass: .close, variant: .normal, compatibilityFace: .mainRegular),
+        .init(text: "?", role: .symbol, atomClass: .close, variant: .normal, compatibilityFace: .mainRegular),
+    ]
+    package static let katexExtensionScalars = Set(katexExtensionTuples.compactMap { $0.text.unicodeScalars.first?.value })
+}
