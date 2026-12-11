@@ -133,8 +133,17 @@ enum Primitive {
     case radical(Int, Double, Double, Double, Double, NodeID) // shape, em, width, x, top
     case featurePath(FeaturePathDrawing, NodeID)
     case operatorPath(OperatorPathShape, Double, Double, Double, Double, NodeID) // shape, middle SVG units, em, x, top
+    /// A color command's paint for the primitives up to the matching endPaint.
+    case beginPaint(DisplayColor)
+    case endPaint
 
-    var operationCost: Int { if case .featurePath = self { return 4 }; return 1 }
+    var operationCost: Int {
+        switch self {
+        case .featurePath: 4
+        case .beginPaint: 2 // pushState, setFillColor
+        default: 1
+        }
+    }
 
     func translated(_ x: Double, _ y: Double) -> Self {
         switch self {
@@ -146,6 +155,7 @@ enum Primitive {
             .radical(shape, em, width, px + x, top + y, node)
         case .operatorPath(let shape, let middle, let em, let px, let top, let node):
             .operatorPath(shape, middle, em, px + x, top + y, node)
+        case .beginPaint, .endPaint: self
         }
     }
 }
@@ -322,6 +332,7 @@ struct Worker {
                 if let character = mathopCharacter(node, nodes: nodes, boxes: boxes) { box = character }
                 box = try sealOperator(box, intent: intent, style: style, node: node)
             }
+            if let paint = node.color?.paint { box = painted(box, paint) }
             box.localStyle = style
             if let override = node.atomClassOverride { box.atom = override; box.fragments = nil; box.isClasslessMiddle = false }
             try preflightCombination([box])
@@ -352,6 +363,10 @@ struct Worker {
                 operations.append(.fillPath(try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top), node: node))
             case .operatorPath(let shape, let middle, let em, let x, let top, let node):
                 operations.append(.fillPath(try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top), node: node))
+            case .beginPaint(let color):
+                operations.append(.pushState); operations.append(.setFillColor(color))
+            case .endPaint:
+                operations.append(.popState)
             }
         }
         guard let rootNode = nodes[draft.root] else { throw ContractError.invalid("Missing F0 ink root") }

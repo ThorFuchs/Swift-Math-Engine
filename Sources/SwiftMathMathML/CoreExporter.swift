@@ -261,7 +261,7 @@ package struct CoreExporter: CoreExporting {
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
             // introduce a group barrier or change body class/style/spacing.
-            case .row: return node.mathSize == nil
+            case .row: return node.mathSize == nil && node.color == nil
             case .group: return node.fontScope != nil || node.mathStyle != nil
             default: return false
             }
@@ -604,7 +604,11 @@ package struct CoreExporter: CoreExporting {
                             tag = "mspace"; attributes += " width=\"" + CoreMathList.width(forMu: 3) + "\" data-tex-mu=\"3\""
                             break
                         }
-                        tag = fontContext && (node.mathStyle != nil || node.mathSize != nil) ? "mstyle" : "mrow"
+                        tag = fontContext && (node.mathStyle != nil || node.mathSize != nil) || node.color != nil ? "mstyle" : "mrow"
+                        if let color = node.color {
+                            // KaTeX color.js: mathcolor carries the color as authored.
+                            attributes += " mathcolor=\"" + (try XMLWriter.escape(color.spelling)) + "\""
+                        }
                         if fontContext, let size = node.mathSize {
                             // KaTeX sizing.js: the absolute size multiplier, not a relative step.
                             attributes += " mathsize=\"" + size.mathMLSize + "\" data-tex-size=\"" + String(size.command.dropFirst()) + "\""

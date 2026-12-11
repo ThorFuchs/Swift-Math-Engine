@@ -69,6 +69,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let mathSize: MathSize?
     /// A box command's change to how its group body is measured and drawn.
     package let boxIntent: BoxIntent?
+    /// A color command's paint for this row and everything inside it.
+    package let color: MathColor?
     package let atomClassOverride: AtomClass?
     package let fontRecipe: FontAtomRecipe?
     package let operatorIntent: OperatorIntent?
@@ -89,8 +91,9 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil) {
-        self.mathSize = mathSize; self.boxIntent = boxIntent
+                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
+                color: MathColor? = nil) {
+        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -191,6 +194,12 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             if node.mathSize != nil {
                 guard case .row = node.kind, node.mathStyle == nil else {
                     throw ContractError.invalid("A size applies to a row without its own style")
+                }
+            }
+            if node.color != nil {
+                guard case .row(let children) = node.kind, children.count == 1, node.mathStyle == nil, node.mathSize == nil,
+                      node.fontScope == nil, node.textIntent == nil else {
+                    throw ContractError.invalid("A color applies to a one-body row")
                 }
             }
             if node.boxIntent != nil {

@@ -53,3 +53,17 @@ extension Worker {
         return box
     }
 }
+
+extension Worker {
+    /// KaTeX's color.js makes a fragment: every piece of it carries the paint,
+    /// so the color survives when the enclosing list takes the fragments apart.
+    func painted(_ body: Box, _ color: DisplayColor) -> Box {
+        func wrap(_ box: Box) -> Box {
+            var result = box
+            if !box.primitives.isEmpty { result.primitives = [.beginPaint(color)] + box.primitives + [.endPaint] }
+            result.fragments = box.fragments?.map(wrap)
+            return result
+        }
+        return wrap(body)
+    }
+}

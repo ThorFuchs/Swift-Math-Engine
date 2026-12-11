@@ -63,6 +63,9 @@ final class TeXGroupFrame: TeXParseFrame {
         if let size = MathSize(command: spelling) {
             try m.push(TeXSizeFrame(size: size, token: token, depth: depth, primitive: primitive)); return
         }
+        if spelling == "\\color" || spelling == "\\textcolor" {
+            try m.push(TeXColorFrame(remainder: spelling == "\\color", token: token, depth: depth, primitive: primitive)); return
+        }
         if let command = TeXBoxFrame.commands[spelling] {
             try m.push(TeXBoxFrame(spelling: spelling, intent: command.intent, text: command.text,
                                    token: token, depth: depth, primitive: primitive)); return
@@ -178,6 +181,49 @@ final class TeXSizeFrame: TeXParseFrame {
         let body = try m.takeNode()
         m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],
             recipeID: "size:" + size.command), mathSize: size))
+    }
+}
+
+/// KaTeX's color.js: \color{c} holds for the rest of the group, \textcolor{c}{x}
+/// for one argument. Neither is allowed as a bare script argument.
+final class TeXColorFrame: TeXParseFrame {
+    let remainder: Bool
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var color: MathColor?
+    init(remainder: Bool, token: TeXToken, depth: Int, primitive: Bool) {
+        self.remainder = remainder; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    var spelling: String { remainder ? "\\color" : "\\textcolor" }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let color else {
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            p.cursor += 1
+            self.color = try Self.colorArgument(p, depth: depth + 1)
+            if remainder { try m.descend(self, TeXSequenceFrame(depth: depth + 1, breakOnInfix: p.featureContext)) }
+            else { try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1)) }
+            return
+        }
+        let body: NodeID, end: Int
+        if remainder { body = try m.takeNode(); end = max(p.span(of: body).end, token.range.upperBound) }
+        else {
+            // ordargument: the argument's atoms join the enclosing list, as with \\color.
+            let argument = try m.takeBody(); body = argument.body; end = argument.range.upperBound
+        }
+        m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+            recipeID: "color:" + spelling), color: color))
+    }
+    /// parseColorGroup: the argument's raw token text, checked against KaTeX's pattern.
+    static func colorArgument(_ p: CompatibilityParser, depth: Int) throws -> MathColor {
+        let window = try p.prepareArgumentWindow(optional: false, depth: depth)
+        let text = (p.cursor..<p.limit).map { p.tokens[$0].isSpace ? " " : p.text(at: $0) }.joined()
+        p.limit = window.outerLimit; p.cursor = window.after
+        guard let color = MathColor(authored: text) else {
+            throw TeXFailure(code: .invalidSyntax, message: "Invalid color: '" + text + "'", range: window.range)
+        }
+        return color
     }
 }
 

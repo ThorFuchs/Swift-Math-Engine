@@ -383,6 +383,7 @@ struct TableLayoutGeometry {
             case .rule(let x, let y, let w, let h, _): coordinates = [x, y, w, h]
             case .radical(_, let em, let width, let x, let top, _): coordinates = [em, width, x, top]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]
+            case .beginPaint, .endPaint: coordinates = []
             case .featurePath(let path, _): coordinates = [path.scaleX, path.scaleY, path.x, path.top, path.clip.minX, path.clip.minY, path.clip.maxX, path.clip.maxY]
             }
             guard coordinates.allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite table primitive") }

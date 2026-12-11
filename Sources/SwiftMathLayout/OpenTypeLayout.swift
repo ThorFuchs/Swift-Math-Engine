@@ -109,6 +109,8 @@ private struct OpenTypePlacement {
     let font: FontID?
     let clusterNodes: [NodeID]
     let clusterSpans: [SourceSpan]
+    /// A color command's paint; nil keeps the caller's foreground.
+    var paint: DisplayColor?
     init(glyph: GlyphID, size: Double, x: Double, y: Double, node: NodeID, font: FontID? = nil,
          clusterNodes: [NodeID] = [], clusterSpans: [SourceSpan] = []) {
         self.glyph = glyph; self.size = size; self.x = x; self.y = y; self.node = node; self.font = font
@@ -131,11 +133,13 @@ private struct OpenTypeAnchor {
 private struct OpenTypeRulePlacement {
     let x, y, width, height: Double
     let node: NodeID
+    var paint: DisplayColor? = nil
 }
 private struct OpenTypePolygonPlacement {
     let vertices: [MathPoint]
     let x, y: Double
     let node: NodeID
+    var paint: DisplayColor? = nil
 }
 private struct OpenTypePendingMiddle {
     let node, fence: NodeID
@@ -276,6 +280,15 @@ private struct OpenTypeWorker {
         delimiters = Dictionary(uniqueKeysWithValues: shared.delimiters.map { ($0.nodeID, $0) })
     }
 
+    /// One painted operation: the paint is set in its own pushed state.
+    private func paint(_ color: DisplayColor?, _ operations: inout [DisplayOperation],
+                       _ body: (inout [DisplayOperation]) throws -> Void) rethrows {
+        guard let color else { try body(&operations); return }
+        operations.append(.pushState); operations.append(.setFillColor(color))
+        try body(&operations)
+        operations.append(.popState)
+    }
+
     mutating func run() throws -> LayoutResult {
         let box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
         guard box.unresolvedMiddles == 0 else {
@@ -286,17 +299,21 @@ private struct OpenTypeWorker {
         for item in box.glyphs {
             guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
             let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
-            if !item.clusterNodes.isEmpty {
-                outputClusters.append(.init(operationIndex: operations.count, nodes: item.clusterNodes, spans: item.clusterSpans))
+            try paint(item.paint, &operations) {
+                if !item.clusterNodes.isEmpty {
+                    outputClusters.append(.init(operationIndex: $0.count, nodes: item.clusterNodes, spans: item.clusterSpans))
+                }
+                $0.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
             }
-            operations.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
         }
         for rule in box.rules {
             guard [rule.x,rule.y,rule.width,rule.height].allSatisfy(\.isFinite), rule.width > 0, rule.height > 0 else {
                 throw ContractError.limitExceeded("Unrepresentable OpenType rule placement")
             }
-            operations.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)),
-                width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
+            try paint(rule.paint, &operations) {
+                $0.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)),
+                    width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
+            }
         }
         for polygon in box.polygons {
             guard !polygon.vertices.isEmpty, polygon.vertices.count <= 12 else {
@@ -305,7 +322,7 @@ private struct OpenTypeWorker {
             try charge(polygon.vertices.count+1)
             let points = try polygon.vertices.map { try MathPoint(x:DrawingPoints($0.x.value+polygon.x),y:DrawingPoints($0.y.value+polygon.y)) }
             let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
-            operations.append(.fillPath(elements,node:polygon.node))
+            paint(polygon.paint, &operations) { $0.append(.fillPath(elements,node:polygon.node)) }
         }
         let drawn = [box.ink, box.hiddenInk].compactMap { $0 }
         let ink = drawn.dropFirst().reduce(drawn.first) { $0?.union($1) } ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
@@ -421,9 +438,12 @@ private struct OpenTypeWorker {
             }
             for selection in child.physicalSelections { box.physicalSelections.append(try selection.translated(x:x,y:y)) }
         }
-        for p in child.glyphs { box.glyphs.append(.init(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)) }
-        for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node)) }
-        for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node)) }
+        for p in child.glyphs {
+            var placed = OpenTypePlacement(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)
+            placed.paint = p.paint; box.glyphs.append(placed)
+        }
+        for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
+        for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node,paint:p.paint)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
         for selection in child.fixedSelections { box.fixedSelections.append(try selection.translated(x:x,y:y)) }
@@ -692,9 +712,21 @@ private struct OpenTypeWorker {
         default:
             throw ContractError.invalid("O1 traversal reduction kind")
         }
+        if let paint = node.color?.paint { result = Self.painted(result, paint) }
         result.spacingStyle = style.math
         result.spacingSize = size
         values.append(result)
+    }
+
+    /// KaTeX's color.js: the paint reaches every drawn piece not already
+    /// painted by an inner color, fragments included.
+    private static func painted(_ box: OpenTypeBox, _ color: DisplayColor) -> OpenTypeBox {
+        var result = box
+        for i in result.glyphs.indices where result.glyphs[i].paint == nil { result.glyphs[i].paint = color }
+        for i in result.rules.indices where result.rules[i].paint == nil { result.rules[i].paint = color }
+        for i in result.polygons.indices where result.polygons[i].paint == nil { result.polygons[i].paint = color }
+        result.fragments = box.fragments?.map { painted($0, color) }
+        return result
     }
 
     private mutating func atom(_ id: NodeID, style: OpenTypeStyle, size: DrawingPoints, dotlessOwner: NodeID?) throws -> OpenTypeBox {

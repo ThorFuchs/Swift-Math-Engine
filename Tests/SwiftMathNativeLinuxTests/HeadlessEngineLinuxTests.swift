@@ -60,6 +60,23 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testColorsPaintOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func svg(_ tex: String) throws -> String {
+                String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
+            }
+            let red = #"fill="rgb(100.0%,0%,0%)""#
+            XCTAssertTrue(try svg(#"a+\color{red}\frac{b}{\sqrt{c}}"#).contains(red), "\(backend)")
+            XCTAssertTrue(try svg(##"\textcolor{#ff0000}{x}"##).contains(red), "\(backend)")
+            // An unknown name keeps the caller's foreground, as CSS ignores it.
+            XCTAssertEqual(try svg(#"\color{x} y"#), try svg("y"), "\(backend)")
+            // A color does not move anything.
+            XCTAssertEqual(try engine.render(.init(tex: #"a+\color{red}b"#, output: .pdf(backend))).metrics,
+                           try engine.render(.init(tex: "a+b", output: .pdf(backend))).metrics, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))
