@@ -7,38 +7,11 @@ import SwiftMathModel
 #endif
 
 /// Explicit finite source routes; none claims complete KaTeX support.
-package enum HeadlessInput: String, Sendable {
-    /// The single public profile: the one grammar (ADR 0001).
-    case latest
-    /// The one grammar with an explicit OpenType selection.
-    case math
-}
-extension HeadlessInput {
-    /// The route behind `latest`: macro expansion runs before parsing, and the
-    /// one grammar reads math and text alike (ADR 0001).
-    static func latestOrder(_ mode: HeadlessMode, backend: HeadlessBackend?) -> [HeadlessInput] {
-        [.math]
-    }
-}
-
 public enum HeadlessMode: String, Sendable { case inline, display }
 /// The native drawing backend. `openType` draws with STIX Two Math and STIX
 /// Two Text; `ibmPlex` draws the same OpenType layouts with IBM Plex Math and
 /// IBM Plex Serif. Both draw `\textsf` and `\texttt` with IBM Plex Sans and Mono.
 public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
-/// Selects a finite OpenType math capability without changing the source route.
-/// The established selection preserves the original W24 behavior; structural
-/// uses the later W26 resource and layout contract; full RC1 and visual
-/// qualification remain open.
-package enum HeadlessOpenTypeMathSelection: String, Sendable {
-    case established
-    case structural
-    /// Explicit experimental brace-label layout; no historical profile changes.
-    case braceLabels
-    /// The shared math layout, which also reads math alphabets over digits
-    /// and punctuation. Tried last.
-    case shared
-}
 public enum HeadlessOutput: Sendable {
     /// Glyph outlines as SVG paths; no font is embedded or referenced.
     case svg(HeadlessBackend)
@@ -77,12 +50,11 @@ public enum HeadlessOpenTypeResources: Sendable {
 
 public typealias HeadlessBudgets = EngineBudgets
 
-/// Immutable request. Mixed text currently selects the explicit inline V3 source profile.
+/// Immutable request on the one grammar (ADR 0001).
 public struct HeadlessRequest: Sendable {
     public let source: String
     public let documentID: String
     public let revision: UInt64
-    package let input: HeadlessInput
     public let mode: HeadlessMode
     public let output: HeadlessOutput
     public let pointSize: Double
@@ -91,17 +63,15 @@ public struct HeadlessRequest: Sendable {
     public let background: HeadlessColor
     public let maxPixels: Int
     public let budgets: HeadlessBudgets
-    package let openTypeMathSelection: HeadlessOpenTypeMathSelection
     package init(source: String, documentID: String = "headless", revision: UInt64 = 0,
-                input: HeadlessInput = .math, mode: HeadlessMode = .inline,
+                mode: HeadlessMode = .inline,
                 output: HeadlessOutput, pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
-                maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(),
-                openTypeMathSelection: HeadlessOpenTypeMathSelection = .established) {
+                maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init()) {
         self.source = source; self.documentID = documentID; self.revision = revision
-        self.input = input; self.mode = mode; self.output = output; self.pointSize = pointSize
+        self.mode = mode; self.output = output; self.pointSize = pointSize
         self.padding = padding; self.foreground = foreground; self.background = background
-        self.maxPixels = maxPixels; self.budgets = budgets; self.openTypeMathSelection = openTypeMathSelection
+        self.maxPixels = maxPixels; self.budgets = budgets
     }
 
     /// A request on the single public source profile.
@@ -110,17 +80,9 @@ public struct HeadlessRequest: Sendable {
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
                 maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(),
                 documentID: String = "headless", revision: UInt64 = 0) {
-        self.init(source: source, documentID: documentID, revision: revision, input: .latest, mode: mode,
+        self.init(source: source, documentID: documentID, revision: revision, mode: mode,
                   output: output, pointSize: pointSize, padding: padding, foreground: foreground,
                   background: background, maxPixels: maxPixels, budgets: budgets)
-    }
-
-    /// The same request on another internal source route.
-    func selecting(_ input: HeadlessInput, openTypeMathSelection: HeadlessOpenTypeMathSelection? = nil) -> HeadlessRequest {
-        HeadlessRequest(source: source, documentID: documentID, revision: revision, input: input, mode: mode,
-                        output: output, pointSize: pointSize, padding: padding, foreground: foreground,
-                        background: background, maxPixels: maxPixels, budgets: budgets,
-                        openTypeMathSelection: openTypeMathSelection ?? self.openTypeMathSelection)
     }
 }
 

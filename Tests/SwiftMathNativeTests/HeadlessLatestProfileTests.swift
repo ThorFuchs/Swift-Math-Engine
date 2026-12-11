@@ -2,15 +2,15 @@ import CoreGraphics
 import Foundation
 import XCTest
 import SwiftMathNative
+import SwiftMathModel
 
-/// The single public profile: every internal route in a fixed order, the
-/// standard grammar first.
+/// The single public profile: the one grammar and one layout per backend.
 final class HeadlessLatestProfileTests: XCTestCase {
     func testStandardSourceTakesTheStandardRoute() throws {
         let engine = HeadlessEngine()
         let tex = #"x^2+\frac{1}{\sqrt{x}}"#
         let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .presentationMathML))
-        let standard = try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .presentationMathML))
+        let standard = try engine.render(HeadlessRequest(source: tex, mode: .display, output: .presentationMathML))
         XCTAssertEqual(latest.mediaType, "application/mathml+xml")
         XCTAssertEqual(latest.data, standard.data)
         XCTAssertEqual(latest.compilerProducer, standard.compilerProducer)
@@ -25,7 +25,7 @@ final class HeadlessLatestProfileTests: XCTestCase {
         let engine = HeadlessEngine()
         let tex = #"\def\f{\neq}x\f y"#
         // Macro expansion runs before the one grammar, so the math route accepts it.
-        let math = try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML))
+        let math = try engine.render(HeadlessRequest(source: tex, output: .presentationMathML))
         let latest = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
         XCTAssertEqual(latest.data, math.data)
         XCTAssertEqual(latest.compilerProducer, math.compilerProducer)
@@ -40,7 +40,7 @@ final class HeadlessLatestProfileTests: XCTestCase {
         let engine = HeadlessEngine()
         let tex = #"\text{\'{a}}"#
         // Text is part of the one grammar, so the math route accepts it.
-        XCTAssertTrue(String(decoding: try engine.render(HeadlessRequest(source: tex, input: .math, output: .presentationMathML)).data,
+        XCTAssertTrue(String(decoding: try engine.render(HeadlessRequest(source: tex, output: .presentationMathML)).data,
                              as: UTF8.self).contains("<mover"))
         let mathML = try engine.render(HeadlessRequest(tex: tex, output: .presentationMathML))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))
@@ -55,24 +55,21 @@ final class HeadlessLatestProfileTests: XCTestCase {
     func testRowDistanceStaysOnTheStandardRoute() throws {
         let engine = HeadlessEngine()
         let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
-        let math = try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .presentationMathML))
+        let math = try engine.render(HeadlessRequest(source: tex, mode: .display, output: .presentationMathML))
         let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .presentationMathML))
         XCTAssertEqual(latest.data, math.data)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="rhoe-w26-gap-rows""#))
     }
 
-    // WP6: the established W24 OpenType layout has no generalized fractions or
-    // tables; latest reaches them through the structural OpenType selection.
-    func testOpenTypeMathFallsBackToTheStructuralLayout() throws {
+    // WP6 and phase B: one OpenType layout draws generalized fractions and tables.
+    func testOpenTypeDrawsStructuresWithTheOneLayout() throws {
         let engine = HeadlessEngine()
         for tex in [#"\binom{n}{k}"#, #"\begin{aligned}a&=b\\c&=d\end{aligned}"#, #"\substack{a\\b}"#] {
-            XCTAssertThrowsError(try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .pdf(.openType))),
-                                 "fixture no longer exercises the structural fallback: \(tex)")
-            let structural = try engine.render(HeadlessRequest(source: tex, input: .math, mode: .display, output: .pdf(.openType),
-                                                               openTypeMathSelection: .structural))
-            let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .pdf(.openType)))
-            XCTAssertNotNil(latest.nativePDF, tex)
-            XCTAssertEqual(latest.viewport?.width, structural.viewport?.width, tex)
+            for backend in [HeadlessBackend.openType, .ibmPlex] {
+                let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .pdf(backend)))
+                XCTAssertNotNil(latest.nativePDF, tex)
+                XCTAssertEqual(latest.layoutProfile, .openTypeSharedText, tex)
+            }
         }
     }
 

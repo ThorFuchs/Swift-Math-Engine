@@ -105,34 +105,36 @@ package final class FreeTypeEngine {
         guard pointSize.isFinite, (1...512).contains(pointSize) else { throw Failure(.request, "Invalid point size") }
         let size = try DrawingPoints(pointSize)
         let document = try compile(source, mode: mode, budgets: budgets)
+        // One layout per backend for every formula, with or without text (ADR 0001, phase B).
         switch backend {
         case .kaTeXFonts:
             let fonts = try kaTeXFonts()
-            let outcome: NativeOutcome
-            if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
-                let spaces = try stage(.resources) { try kaTeXTextSpaces(fonts) }
-                outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layoutWithText(document, spaces: spaces, nominalSize: size) }
-            } else {
-                let request = try stage(.layout) { try LayoutRequest(notation: document, profile: .rhoeTeXW24, nominalSize: size, resources: fonts.closure) }
-                outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layout(request) }
-            }
+            let spaces = try stage(.resources) { try kaTeXTextSpaces(fonts) }
+            let outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layoutWithText(document, spaces: spaces, nominalSize: size) }
             return try body(requireLayout(outcome), fonts.outline)
         case .openType, .ibmPlex:
+            // The text faces are opened only when the formula has text; without
+            // text the same layout draws with the math face alone.
             let face: OpenTypeMathFace = backend == .openType ? .stixTwo : .ibmPlex
             if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
                 return try sharedText(document, face: face, size: size, body: body)
             }
-            // The established layout first, then the structural, brace-label and
-            // shared layouts; a projection or layout failure hands over to the next.
-            var later: Failure?
-            for profile in [LayoutProfile.openTypeW24, .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeSharedText] {
-                do { return try openTypeMath(document, face: face, profile: profile, size: size, body: body) }
-                catch let failure as Failure where [.projection, .layout].contains(failure.stage) {
-                    if later == nil { later = failure }
-                }
-            }
-            throw later ?? Failure(.layout, "Layout did not complete")
+            return try openTypeMath(document, face: face, size: size, body: body)
         }
+    }
+
+    private func openTypeMath<T>(_ document: ValidatedNotationDocument, face: OpenTypeMathFace,
+                                 size: DrawingPoints, body: (LayoutResult, Outline) throws -> T) throws -> T {
+        let profile = LayoutProfile.openTypeSharedText
+        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: profile) }
+        let owner = try openTypeMath(face, profile)
+        let request = try stage(.layout) { try LayoutRequest(notation: document, profile: profile, nominalSize: size, resources: owner.closure) }
+        let gate = try stage(.resources) { try owner.renewGate() }
+        try stage(.resources) { try gate.begin(token: .init(id: "math", generation: 0), request: request) }
+        defer { try? gate.end() }
+        let layout = try stage(.layout) { try OpenTypeLayout(metrics: owner.metrics, projection: projection, requestGate: gate) }
+        let outcome = try stage(.layout) { try layout.layout(request) }
+        return try body(requireLayout(outcome), owner.outline)
     }
 
     private func compile(_ document: SourceDocument, mode: MathMode, budgets: EngineBudgets) throws -> ValidatedNotationDocument {
@@ -146,21 +148,6 @@ package final class FreeTypeEngine {
             throw Failure(.source, "Source compilation failed", diagnostics: diagnostics)
         case .completed(.notRun): throw Failure(.source, "Compiler did not run")
         }
-    }
-
-    private func openTypeMath<T>(_ document: ValidatedNotationDocument, face: OpenTypeMathFace, profile: LayoutProfile,
-                                 size: DrawingPoints, body: (LayoutResult, Outline) throws -> T) throws -> T {
-        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: profile) }
-        let owner = try openTypeMath(face, profile)
-        let request = try stage(.layout) { try LayoutRequest(notation: document, profile: profile, nominalSize: size, resources: owner.closure) }
-        let gate = try stage(.resources) { try owner.renewGate() }
-        try stage(.resources) { try gate.begin(token: .init(id: "math", generation: 0), request: request) }
-        defer { try? gate.end() }
-        let layout = try stage(.layout) { try OpenTypeLayout(metrics: owner.metrics, projection: projection, requestGate: gate) }
-        let outcome = try stage(.layout) {
-            try profile == .openTypeSharedText ? layout.layout(request) : layout.layoutWithSelections(request).outcome
-        }
-        return try body(requireLayout(outcome), owner.outline)
     }
 
     private func sharedText<T>(_ document: ValidatedNotationDocument, face mathFace: OpenTypeMathFace, size: DrawingPoints,
