@@ -14,7 +14,7 @@ enum KaTeXBuiltinMacroStage {
     /// KaTeX's macros that read the token stream itself rather than expand a
     /// fixed replacement.
     private static let primitives: Set<String> = ["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
-                                                  "\\@ifnextchar"]
+                                                  "\\@ifnextchar", "\\dots", "\\dotsc", "\\dotso", "\\bra@ket", "\\bra@set"]
 
     static func applies(to tape: TeXParserTokenTape) -> Bool {
         tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil
@@ -32,7 +32,9 @@ enum KaTeXBuiltinMacroStage {
         return scalar.properties.isAlphabetic && scalar.isASCII ? "\\mathrm{\(character)}" : String(character)
     }
 
-    static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets) throws -> TeXParserTokenTape {
+    /// `family` gives a symbol's atom family, which KaTeX's \dots reads.
+    static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets,
+                       family: (String) -> KaTeX0191Dots.AtomFamily? = { _ in nil }) throws -> TeXParserTokenTape {
         guard applies(to: tape) else { return tape }
         typealias Item = (token: TeXToken, spelling: String)
         // The pending input, last element first.
@@ -86,6 +88,42 @@ enum KaTeXBuiltinMacroStage {
                     while let next = pending.last, next.token.isSpace { pending.removeLast() }
                     let matches = test.count == 1 && test[0].spelling == pending.last?.spelling
                     pending += (matches ? yes : no).reversed()
+                    continue
+                case "\\dots":
+                    // KaTeX chooses the dots by the token that follows.
+                    let next = pending.last?.spelling
+                    source = KaTeX0191Dots.automatic(next: next, family: next.flatMap(family)).rawValue
+                case "\\dotsc", "\\dotso":
+                    let next = pending.last?.spelling
+                    let thin = KaTeX0191Dots.spaceFollows(next) && (head.spelling == "\\dotso" || next != ",")
+                    source = thin ? "\\ldots\\," : "\\ldots"
+                case "\\bra@ket", "\\bra@set":
+                    // braket.sty: | (or ||, or \| when a double middle is given)
+                    // becomes the middle; \bra@set replaces only the first one.
+                    let left = try argument(for: head), middle = try argument(for: head)
+                    let double = try argument(for: head), right = try argument(for: head)
+                    let body = try argument(for: head)
+                    let once = head.spelling == "\\bra@set"
+                    // Generated pieces take the span of what they stand for: a
+                    // middle the bar it replaces, the right side the body's end.
+                    func placed(_ items: [Item], at token: TeXToken) -> [Item] {
+                        items.map { (TeXToken(range: token.range, spellingRange: token.spellingRange, isSpace: $0.token.isSpace), $0.spelling) }
+                    }
+                    var out: [Item] = [], used = false, index = 0
+                    while index < body.count {
+                        let spelling = body[index].spelling
+                        if !(once && used), spelling == "|" {
+                            if !double.isEmpty, index + 1 < body.count, body[index + 1].spelling == "|" {
+                                out += placed(double, at: body[index].token); index += 2
+                            } else { out += placed(middle, at: body[index].token); index += 1 }
+                            used = true; continue
+                        }
+                        if !(once && used), spelling == "\\|", !double.isEmpty {
+                            out += placed(double, at: body[index].token); index += 1; used = true; continue
+                        }
+                        out.append(body[index]); index += 1
+                    }
+                    pending += (left + out + placed(right, at: body.last?.token ?? head.token)).reversed()
                     continue
                 case "\\@char":
                     let digits = try argument(for: head).map(\.spelling).joined()

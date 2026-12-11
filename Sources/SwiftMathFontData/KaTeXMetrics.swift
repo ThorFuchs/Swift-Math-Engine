@@ -216,7 +216,10 @@ package enum KaTeXMetrics {
         // The pinned Main slash for negated relations. Geometry and logical
         // zero advance remain C-owned; raw metrics are unchanged.
         let relation: [UInt32] = [.main, .mainBold].contains(face) ? [0xE020] : []
-        return Array(Set(baseScalars(face: face) + explicit + operators + KaTeXFeatureMetrics.scalars(face: face) + relation)).sorted()
+        // KaTeX symbols its fonts lack (\origof, \imageof) have no metrics
+        // and stay unprepared, so only their use fails.
+        return Array(Set(baseScalars(face: face) + explicit + operators + KaTeXFeatureMetrics.scalars(face: face) + relation))
+            .filter { physicalAdvance($0, face: face) != nil }.sorted()
     }
 }
 

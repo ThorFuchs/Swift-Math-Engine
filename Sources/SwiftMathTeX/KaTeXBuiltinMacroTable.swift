@@ -31,6 +31,12 @@ enum KaTeXBuiltinMacroTable {
         ##"\Reals"##: ##"\mathbb{R}"##,
         ##"\Set"##: ##"\bra@set{\left\{\:}{\;\middle\vert\;}{\;\middle\Vert\;}{\:\right\}}"##,
         ##"\TeX"##: ##"\textrm{\html@mathml{T\kern-.1667em\raisebox{-.5ex}{E}\kern-.125emX}{TeX}}"##,
+        // latexRaiseA: Main-Regular's T height less 0.7 of its A height, as KaTeX's makeEm prints it.
+        // KaTeX's \operatorname is \@ifstar\operatornamewithlimits\operatorname@;
+        // the parser reads \operatorname itself, so the starless form names it.
+        ##"\operatorname@"##: ##"\operatorname"##,
+        ##"\LaTeX"##: ##"\textrm{\html@mathml{L\kern-.36em\raisebox{0.205em}{\scriptstyle A}\kern-.15em\TeX}{LaTeX}}"##,
+        ##"\KaTeX"##: ##"\textrm{\html@mathml{K\kern-.17em\raisebox{0.205em}{\scriptstyle A}\kern-.15em\TeX}{KaTeX}}"##,
         ##"\Uarr"##: ##"\Uparrow"##,
         ##"\Z"##: ##"\mathbb{Z}"##,
         ##"\aa"##: ##"\r a"##,
@@ -197,7 +203,9 @@ enum KaTeXBuiltinMacroTable {
         ##"\tealD"##: ##"\textcolor{##01a995}{#1}"##,
         ##"\tealE"##: ##"\textcolor{##208170}{#1}"##,
         ##"\textcopyright"##: ##"\html@mathml{\textcircled{c}}{\char`©}"##,
-        ##"\textregistered"##: ##"\html@mathml{\textcircled{\scriptsize R}}{\char`®}"##,
+        // KaTeX circles a script R; Main has no ®, so this draws AMS's circled R
+        // (\circledR), the same character, in math and in text.
+        ##"\textregistered"##: ##"\circledR"##,
         ##"\tmspace"##: ##"\TextOrMath{\kern#1#3}{\mskip#1#2}\relax"##,
         ##"\uArr"##: ##"\Uparrow"##,
         ##"\uarr"##: ##"\uparrow"##,

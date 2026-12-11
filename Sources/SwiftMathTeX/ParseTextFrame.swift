@@ -9,7 +9,12 @@ final class TeXTextFrame: TeXParseFrame {
     private enum Pending {
         case nested
         case math(open: Range<Int>, close: Range<Int>, outerLimit: Int, after: Int, delimiter: TextNodeIntent.Delimiter)
+        case command(open: Range<Int>)
+        case switched(open: Range<Int>, size: MathSize?, style: MathStyle?, recipe: String)
     }
+    /// Commands KaTeX reads alike in text and math: each is parsed as math
+    /// and kept in the text as an implicit math transition.
+    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox"]
     let command: TextStyleCommand
     let outerStyle: TextStyleIntent
     let depth: Int
@@ -76,6 +81,23 @@ final class TeXTextFrame: TeXParseFrame {
                 let transition = try p.builder.append(.row([child]), origin: origin, mathStyle: .text,
                     textIntent: .mathTransition(delimiter: delimiter, opening: source.span(open), closing: source.span(close)))
                 try add(transition, parser: p)
+            case .switched(let open, let size, let style, let recipe):
+                // A size or style switch holds for the rest of the text group:
+                // the sized row embeds that rest, kept as one text scope.
+                let end = max(open.upperBound, p.span(of: child).end)
+                let switchedRow = try p.builder.append(.row([child]), origin: .init(spans: [source.span(open.lowerBound..<end)],
+                    recipeID: recipe), mathStyle: style, mathSize: size)
+                let transition = try p.builder.append(.row([switchedRow]),
+                    origin: .init(spans: [source.span(open.lowerBound..<end)], recipeID: "text-math-transition"),
+                    mathStyle: .text,
+                    textIntent: .mathTransition(delimiter: .implicit, opening: source.span(open), closing: source.span(end..<end)))
+                try add(transition, parser: p)
+            case .command(let open):
+                let end = max(open.upperBound, p.span(of: child).end)
+                let origin = try NotationOrigin(spans: [source.span(open.lowerBound..<end)], recipeID: "text-math-transition")
+                let transition = try p.builder.append(.row([child]), origin: origin, mathStyle: .text,
+                    textIntent: .mathTransition(delimiter: .implicit, opening: source.span(open), closing: source.span(end..<end)))
+                try add(transition, parser: p)
             }
             self.pending = nil
         }
@@ -118,6 +140,19 @@ final class TeXTextFrame: TeXParseFrame {
             if let nested = TextStyleCommand(rawValue: spelling) {
                 pending = .nested
                 try m.descend(self, TeXTextFrame(command: nested, outerStyle: style, depth: depth + 1))
+                return
+            }
+            let size = MathSize(command: spelling), mathStyle = p.registry.styleCommand(for: spelling)
+            if size != nil || mathStyle != nil {
+                pending = .switched(open: token.spellingRange, size: size, style: mathStyle?.style,
+                                    recipe: size.map { "size:" + $0.command } ?? "style:" + spelling)
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: style, depth: depth + 1,
+                                                 replacement: style, remainder: true))
+                return
+            }
+            if Self.embeddedCommands.contains(spelling) {
+                pending = .command(open: token.spellingRange)
+                try m.descend(self, TeXGroupFrame(depth: depth + 1))
                 return
             }
             if spelling == "$" || spelling == "\\(" {

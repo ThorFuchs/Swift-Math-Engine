@@ -139,16 +139,22 @@ final class CompatibilityParser {
             ? registry.manifest.atomContractRevision : nil
         self.remainingDefinitionBytes = request.budgets.sourceBytes
             - ([request.sources.primary] + request.sources.definitions).reduce(0) { $0 + $1.text.utf8.count }
-        let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
-        let tape = !expandMacros ? authored
-            : try KaTeXBuiltinMacroStage.expand(
-                try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
-                budgets: request.budgets)
-        self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         var symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         for symbol in KaTeXExtraSymbols.math where symbols[Array(symbol.input.utf8)] == nil {
             symbols[Array(symbol.input.utf8)] = symbol
         }
+        let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
+        let tape = !expandMacros ? authored
+            : try KaTeXBuiltinMacroStage.expand(
+                try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
+                budgets: request.budgets, family: { spelling in
+                    switch symbols[Array(spelling.utf8)]?.atomClass {
+                    case .binary: .binary
+                    case .relation: .relation
+                    default: nil
+                    }
+                })
+        self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = symbols
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })
         self.builder = .init(request: request)

@@ -154,7 +154,15 @@ final class TeXAtomFrame: TeXParseFrame {
     private var upperInvocation: Range<Int>?
     private var marker = ""
     private var markerStart = 0
+    /// KaTeX's primes: each ' is a superscript \prime, joined by a following ^.
+    private var primes: [NodeID] = []
     init(depth: Int) { self.depth = depth }
+
+    private func primeSuperscript(_ p: CompatibilityParser) throws -> NodeID {
+        guard primes.count > 1 else { return primes[0] }
+        let start = p.span(of: primes[0]).start, end = p.span(of: primes[primes.count - 1]).end
+        return try p.append(.row(primes), start..<max(start, end), recipe: "primes")
+    }
 
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
@@ -162,10 +170,15 @@ final class TeXAtomFrame: TeXParseFrame {
             try p.checkDepth(depth)
             start = p.currentRange.lowerBound
             let initial = p.text(at: p.cursor)
-            if initial == "^" || initial == "_" { base = try p.appendEmptyScriptBase(start: start); phase = 2 }
+            if initial == "^" || initial == "_" || initial == "'" { base = try p.appendEmptyScriptBase(start: start); phase = 2 }
             else { phase = 1; try m.descend(self, TeXGroupFrame(depth: depth)); return }
         }
         if phase == 1 { base = try m.takeNode(); phase = 2 }
+        if phase == 4 {
+            primes.append(try m.takeNode())
+            upper = try primeSuperscript(p); upperInvocation = markerStart..<p.span(of: upper!).end
+            phase = 2
+        }
         if phase == 3 {
             let script = try m.takeNode()
             if marker == "^" { upper = script; upperInvocation = markerStart..<p.span(of: script).end }
@@ -179,6 +192,27 @@ final class TeXAtomFrame: TeXParseFrame {
             marker = p.text(at: p.cursor)
             if p.operatorContext, marker == "\\limits" || marker == "\\nolimits" {
                 try p.limitControl(base: base); continue
+            }
+            if marker == "'" {
+                guard upper == nil else { throw p.failure(.invalidSyntax, "Double superscript") }
+                markerStart = p.tokens[p.cursor].spellingRange.lowerBound
+                primes = []
+                while p.cursor < p.limit, p.text(at: p.cursor) == "'" {
+                    guard let prime = try p.symbolAtomGroup(spelling: "\\prime", token: p.tokens[p.cursor]) else {
+                        throw p.failure(.unsupportedFeature, "The prime symbol is outside this registry")
+                    }
+                    primes.append(prime) // symbolAtomGroup consumes the token
+                }
+                p.skipSpaces()
+                if p.cursor < p.limit, p.text(at: p.cursor) == "^" {
+                    p.cursor += 1; p.skipSpaces()
+                    guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Missing script argument") }
+                    phase = 4
+                    try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
+                    return
+                }
+                upper = try primeSuperscript(p); upperInvocation = markerStart..<p.span(of: upper!).end
+                continue
             }
             guard marker == "^" || marker == "_" else { break }
             guard marker == "^" ? upper == nil : lower == nil else {

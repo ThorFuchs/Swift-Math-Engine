@@ -9,6 +9,8 @@ enum TeXExpansionStage {
     static let definitionPrimitives: Set<String> = ["\\def", "\\gdef", "\\edef", "\\xdef",
                                                      "\\newcommand", "\\renewcommand", "\\providecommand"]
     static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]
+    /// Latin-1 letters KaTeX reads as text even in math.
+    static let latin1Text: Set<String> = ["Ð", "Þ", "þ"]
     /// KaTeX's assignment prefixes and primitives that act on the token stream.
     static let assignmentPrimitives: Set<String> = ["\\global", "\\long", "\\let", "\\futurelet", "\\noexpand"]
     /// What KaTeX's \global and \long may prefix.
@@ -21,6 +23,7 @@ enum TeXExpansionStage {
     static func isIdentity(_ tape: TeXParserTokenTape) -> Bool {
         !tape.spellings.contains {
             definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
+                || latin1Text.contains($0)
         }
     }
 
@@ -118,6 +121,10 @@ enum TeXExpansionStage {
             let binding = state.letBinding(of: popped.spelling)
             let spelling = binding?.spelling ?? popped.spelling
             let token = popped
+            if !inText, latin1Text.contains(spelling) {
+                for piece in ["\\text", "{", spelling, "}"] { try emit(token, as: piece) }
+                continue
+            }
             if spelling == "\\cdots", !inText,
                KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil, future: stream.peek()?.spelling) == [.centered] {
                 // KaTeX's \cdots is \@cdots unless a closing token follows.

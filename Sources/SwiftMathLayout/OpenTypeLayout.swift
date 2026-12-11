@@ -596,7 +596,7 @@ private struct OpenTypeWorker {
         let first = values.count
         if let run = mixedRuns[id] {
             guard mixedExpanded || size == request.nominalSize else { throw Unsupported(message:"Styled text at a scaled math size is not selected",spans:node.origin.spans) }
-            guard style.size == .normalsize else { throw Unsupported(message:"Styled text under a sizing command is not selected",spans:node.origin.spans) }
+            guard mixedExpanded || style.size == .normalsize else { throw Unsupported(message:"Styled text under a sizing command is not selected",spans:node.origin.spans) }
             let scale = size.value / request.nominalSize.value
             guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable text scale") }
             var box = OpenTypeBox(); box.width = run.advance * scale; box.atomClass = .ordinary

@@ -247,6 +247,20 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         XCTAssertEqual(degree.advance.value, 10, accuracy: 1e-3)
     }
 
+    func testSmallSymbolsAndMacrosOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\ulcorner x\urcorner\llcorner y\lrcorner a\not=b\notni c f'(x)+g''^2 a\dots b \Braket{a|b}\Set{x|y} \TeX\LaTeX\KaTeX \textregistered\text{a\small b}"#
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
+        }
+        // KaTeX's fonts have no \imageof; STIX and Plex have one.
+        XCTAssertThrowsError(try engine.render(.init(tex: #"\imageof"#, output: .pdf(.kaTeXFonts))))
+        for backend in [HeadlessBackend.openType, .ibmPlex] {
+            XCTAssertNotNil(try engine.render(.init(tex: #"\imageof\origof"#, output: .pdf(backend))).metrics)
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

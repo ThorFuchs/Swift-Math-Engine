@@ -495,9 +495,9 @@ package struct CoreExporter: CoreExporting {
                         if node.textIntent?.leafContent != nil { selectedTextLeaf = true }
                         else { selectedTextLeaf = false }
                         if symbolContext && !selectedTextLeaf {
-                            guard selectedRelation || (node.coreText == nil && node.compatibilityFace.map { face in
+                            guard selectedRelation || (node.compatibilityFace.map { face in
                                 SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role, atomClass: atomClass,
-                                    variant: variant, compatibilityFace: face)) } == true) || registry.manifest.symbols.contains(where: {
+                                    variant: variant, compatibilityFace: face, coreText: node.coreText)) } == true) || registry.manifest.symbols.contains(where: {
                                 $0.text.utf8.elementsEqual(text.utf8) && $0.role == role && $0.atomClass == atomClass
                                     && $0.variant == variant && $0.compatibilityFace == node.compatibilityFace
                                     && Self.sameBytes($0.coreText, node.coreText)
@@ -529,8 +529,8 @@ package struct CoreExporter: CoreExporting {
                                 ? SymbolAtomContract.admits(text: text, role: role, atomClass: atomClass, variant: variant, compatibilityFace: face, coreText: node.coreText)
                                 : (registry.manifest.atomContractRevision == GreekAtomContract.revision
                                     && face.admits(text: text, role: role, atomClass: atomClass, variant: variant))),
-                                  (node.coreText == nil && SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role,
-                                      atomClass: atomClass, variant: variant, compatibilityFace: face)))
+                                  SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role,
+                                      atomClass: atomClass, variant: variant, compatibilityFace: face, coreText: node.coreText))
                                   || registry.manifest.symbols.contains(where: {
                                       $0.text.utf8.elementsEqual(text.utf8) && $0.role == role
                                           && $0.atomClass == atomClass && $0.variant == variant
@@ -565,9 +565,9 @@ package struct CoreExporter: CoreExporting {
                         case (.symbol, .ordinary, .normal) where symbolContext: tag = "mo"
                         case (.symbol, .ordinary, .normal): tag = "mi"; attributes += " mathvariant=\"normal\""
                         case (.symbol, .binary, .normal), (.symbol, .relation, .normal):
-                            guard selectedRelation || (node.coreText == nil && node.compatibilityFace.map { face in
+                            guard selectedRelation || (node.compatibilityFace.map { face in
                                 SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role, atomClass: atomClass,
-                                    variant: variant, compatibilityFace: face)) } == true) || registry.manifest.symbols.contains(where: {
+                                    variant: variant, compatibilityFace: face, coreText: node.coreText)) } == true) || registry.manifest.symbols.contains(where: {
                                 $0.text == text && $0.role == role && $0.atomClass == atomClass && $0.variant == variant
                             }) else {
                                 throw CoreFailure.unsupported("Operator text/class has no admitted Core dictionary mapping")

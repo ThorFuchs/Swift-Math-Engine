@@ -55,6 +55,38 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertTrue(try plain(#"\text{ℎ}"#).contains("<mtext>h</mtext>"))
     }
 
+    func testPrimesAreSuperscripts() throws {
+        XCTAssertEqual(try body("x'"), try body(#"x^\prime"#))
+        XCTAssertEqual(try body("x_1'"), try body(#"x_1^\prime"#))
+        XCTAssertTrue(try body("x''^2").hasPrefix("<msup><mi>x</mi><mrow><mo"))
+        XCTAssertTrue(try body("x''^2").hasSuffix("′</mo><mn>2</mn></mrow></msup>"))
+        XCTAssertTrue(try body(#"\rq"#).hasPrefix("<msup><mrow></mrow><mo"))
+        XCTAssertThrowsError(try markup("x^2'"))
+        XCTAssertThrowsError(try markup("x''^"))
+    }
+
+    func testSmallSymbolsAndMacros() throws {
+        XCTAssertTrue(try plain(#"\ulcorner x\lrcorner"#).contains(">⌜</mo>"))
+        XCTAssertTrue(try plain(#"⌞x⌟"#).contains(">⌟</mo>"))
+        XCTAssertTrue(try plain(#"\imageof"#).contains(">⊷</mo>"))
+        XCTAssertTrue(try plain(#"a\not=b"#).contains(#"<mpadded width="0px"><mo"#))
+        XCTAssertEqual(try body("∌"), try body(#"\not\ni"#))
+        XCTAssertEqual(try body(#"a\dots b"#), try body(#"a\ldots b"#))
+        XCTAssertEqual(try body(#"a\dots+b"#), try body(#"a\cdots+b"#))
+        XCTAssertEqual(try body(#"(a\dotso)"#), try body(#"(a\ldots\,)"#))
+        XCTAssertEqual(try body(#"a\dotsc,"#), try body(#"a\ldots,"#))
+        XCTAssertEqual(try body(#"\Braket{a|b}"#), try body(#"\left\langle a\,\middle\vert\,b\right\rangle"#))
+        XCTAssertEqual(try body(#"\Set{x||y}"#), try body(#"\left\{\:x\;\middle\Vert\;y\:\right\}"#))
+        XCTAssertEqual(try body(#"\set{x|y|z}"#), try body(#"\{\,x\mid y|z\,\}"#))
+        XCTAssertEqual(try body(#"\operatorname@{f}"#), try body(#"\operatorname{f}"#))
+        XCTAssertEqual(try body(#"\textregistered"#), try body(#"\circledR"#))
+        XCTAssertTrue(try plain("Ð").contains(">Ð</mtext>"))
+        for tex in [#"\TeX"#, #"\LaTeX"#, #"\KaTeX"#, #"\text{a\kern1em b\raisebox{1pt}{c}}"#, #"\text{a {\small b} \scriptstyle c}"#] {
+            XCTAssertTrue(try plain(tex).contains("<mtext"), tex)
+        }
+        XCTAssertThrowsError(try markup(#"\bra@ket{a}"#))
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))
