@@ -10,6 +10,8 @@ package struct OpenTypeConstructionKey: Encodable, Hashable, Sendable {
     package let mathSHA256: SHA256Digest
     package let baseGlyph: GlyphID
     package let direction: OpenTypeConstructionDirection
+    /// The face's errata revision when they correct this construction.
+    package var errataRevision: String? = nil
 }
 
 package struct OpenTypeGlyphVariant: Encodable, Sendable {
@@ -42,7 +44,19 @@ package struct OpenTypeGlyphConstruction: Encodable, Sendable {
 extension OpenTypeFontData {
     /// Byte-derived access does not activate a glyph in a prepared native profile.
     /// The raw decoder has already checked offsets, coverage, counts and flags.
+    /// The face's errata (OpenTypeMathErrata) correct the assembly's extender flags.
     package func construction(of glyph: GlyphID, direction: OpenTypeConstructionDirection) throws -> OpenTypeGlyphConstruction? {
+        try construction(of: glyph, direction: direction, correcting: true)
+    }
+
+    /// The construction exactly as the font's bytes state it, for checks against
+    /// recorded inventories.
+    package func rawConstruction(of glyph: GlyphID, direction: OpenTypeConstructionDirection) throws -> OpenTypeGlyphConstruction? {
+        try construction(of: glyph, direction: direction, correcting: false)
+    }
+
+    private func construction(of glyph: GlyphID, direction: OpenTypeConstructionDirection,
+                              correcting: Bool) throws -> OpenTypeGlyphConstruction? {
         guard glyph.rawValue > 0, glyph.rawValue < resource.glyphCount else {
             throw OpenTypeDecodeFailure.missing("construction glyph")
         }
@@ -65,19 +79,21 @@ extension OpenTypeFontData {
             variants.append(try .init(glyph: id, advance: FontDesignUnits(Double(record.advance)),
                                       italicCorrection: italicCorrection(of: id)))
         }
+        let corrected = correcting ? extenderCorrections[direction]?[raw.glyph] : nil
         let assembly = try raw.assembly.map { raw -> OpenTypeGlyphAssembly in
             guard raw.connectorExceedsFullAdvanceParts.isEmpty else {
                 throw OpenTypeDecodeFailure.invalid("construction connector exceeds full advance")
             }
-            let parts = try raw.parts.map { part in
+            let parts = try raw.parts.enumerated().map { index, part in
                 try OpenTypeGlyphAssemblyPart(glyph: GlyphID(rawValue: UInt16(part.glyph)),
                     startConnector: FontDesignUnits(Double(part.startConnector)),
                     endConnector: FontDesignUnits(Double(part.endConnector)),
-                    fullAdvance: FontDesignUnits(Double(part.fullAdvance)), isExtender: part.flags == 1)
+                    fullAdvance: FontDesignUnits(Double(part.fullAdvance)), isExtender: corrected?[index] ?? (part.flags == 1))
             }
             return try .init(italicCorrection: FontDesignUnits(Double(raw.italics.value)), parts: parts)
         }
-        return try .init(key: .init(font: resource, mathSHA256: mathSHA256, baseGlyph: glyph, direction: direction),
+        return try .init(key: .init(font: resource, mathSHA256: mathSHA256, baseGlyph: glyph, direction: direction,
+                                    errataRevision: corrected == nil ? nil : errataRevision),
             minimumConnectorOverlap: FontDesignUnits(Double(table.minConnectorOverlap)), variants: variants, assembly: assembly)
     }
 }

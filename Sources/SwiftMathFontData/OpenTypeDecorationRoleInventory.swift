@@ -61,7 +61,8 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
                 throw ContractError.invalid("Decoration role differs from exact selected meaning/cmap")
             }
             let glyph = GlyphID(rawValue:UInt16(role.glyph))
-            guard let actual = try data.construction(of:glyph,direction:.horizontal),
+            // The inventory records the shipped bytes; errata apply afterwards.
+            guard let actual = try data.rawConstruction(of:glyph,direction:.horizontal),
                   actual.minimumConnectorOverlap.value == Double(document.minimumConnectorOverlap),
                   actual.variants.count == role.horizontalConstruction.variants.count else {
                 throw ContractError.invalid("Missing/mismatched original decoration construction")
@@ -90,7 +91,7 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
             guard role.rawPhysicalGlyphs == ids.map({ Int($0.rawValue) }).sorted() else {
                 throw ContractError.invalid("Decoration declared physical closure mismatch")
             }
-            expected.formUnion(ids); selected[role.command] = actual
+            expected.formUnion(ids); selected[role.command] = try data.construction(of:glyph,direction:.horizontal) ?? actual
         }
         var physical = Set<GlyphID>()
         for record in document.physicalGlyphs {

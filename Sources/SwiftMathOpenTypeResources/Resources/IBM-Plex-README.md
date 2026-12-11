@@ -11,6 +11,17 @@ Unmodified OpenType (CFF) files from https://github.com/IBM/plex at commit
   (`IBMPLEXMATH-*.json`) are generated from the font with
   `Tools/OpenTypeRoles/generate_roles.py` and `generate_manifests.py`.
 
+## Errata
+
+The font files stay unmodified. Six vertical glyph assemblies in IBM Plex Math
+1.000 flag the cap as extender instead of the extender piece: ⌈ ⌉ ↑ ⇑ ⟰ ⤊
+(their mirrored forms ⌊ ⌋ ↓ ⇓ are right). Followed as shipped, a tall `\lceil`
+repeats its corner and a large `\uparrow` its head. `OpenTypeMathErrata`
+corrects the flags when the font is read: the table is pinned to the SHA-256 of
+this file and of its MATH table, states each record it corrects in full, and
+refuses the font if a record differs. A test checks that the connector check in
+`OpenTypeMathErrata.suspectedSwappedExtenders` finds exactly these entries.
+
 The license is `IBM-Plex-OFL.txt` (SIL Open Font License 1.1, Reserved Font
 Name "Plex"), copied from `LICENSE.txt` at the same commit.
 
