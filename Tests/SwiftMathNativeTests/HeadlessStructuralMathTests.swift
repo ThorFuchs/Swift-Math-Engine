@@ -28,10 +28,9 @@ final class HeadlessStructuralMathTests: XCTestCase {
             mode: .display, output: .pdf(.openType)))) { error in
             XCTAssertEqual((error as? HeadlessFailure)?.stage, .layout)
         }
-        XCTAssertThrowsError(try engine.render(.init(source: #"\widehat{x+y+z}"#,
-            mode: .display, output: .pdf(.openType), openTypeMathSelection: .structural))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .layout)
-        }
+        // A wide accent over a long body takes the largest variant, centred.
+        XCTAssertNoThrow(try engine.render(.init(source: #"\widehat{x+y+z}"#,
+            mode: .display, output: .pdf(.openType), openTypeMathSelection: .structural)))
     }
 
     func testStructuralSelectionDoesNotSilentlyChangeOtherRoutesOrFallback() throws {

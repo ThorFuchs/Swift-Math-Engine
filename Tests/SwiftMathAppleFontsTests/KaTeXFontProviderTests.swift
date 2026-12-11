@@ -18,7 +18,7 @@ final class KaTeXFontProviderTests: XCTestCase {
     func testExactProductionClosureAndActualFontUse() throws {
         let provider = try w24Provider()
         defer { try? provider.close() }
-        XCTAssertEqual(provider.closure.fonts.count, 19)
+        XCTAssertEqual(provider.closure.fonts.count, 20)
         XCTAssertEqual(provider.closure.stage, .observed)
         guard case .katexCompatibility(let commit, let hash) = provider.closure.resolution else { return XCTFail("Production provenance required") }
         XCTAssertEqual(commit, EngineContract.katexCommit)
