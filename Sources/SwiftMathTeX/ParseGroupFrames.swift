@@ -66,6 +66,9 @@ final class TeXGroupFrame: TeXParseFrame {
         if spelling == "\\color" || spelling == "\\textcolor" {
             try m.push(TeXColorFrame(remainder: spelling == "\\color", token: token, depth: depth, primitive: primitive)); return
         }
+        if let colors = TeXFrameBoxFrame.commands[spelling] {
+            try m.push(TeXFrameBoxFrame(spelling: spelling, colors: colors, token: token, depth: depth, primitive: primitive)); return
+        }
         if let command = TeXBoxFrame.commands[spelling] {
             try m.push(TeXBoxFrame(spelling: spelling, intent: command.intent, text: command.text,
                                    token: token, depth: depth, primitive: primitive)); return
@@ -224,6 +227,53 @@ final class TeXColorFrame: TeXParseFrame {
             throw TeXFailure(code: .invalidSyntax, message: "Invalid color: '" + text + "'", range: window.range)
         }
         return color
+    }
+}
+
+/// KaTeX's enclose.ts \fbox, \colorbox and \fcolorbox: color arguments,
+/// then a text-mode (hbox) argument. \boxed is KaTeX's macro
+/// \fbox{$\displaystyle{#1}$}: a display-style math argument in the same frame.
+final class TeXFrameBoxFrame: TeXParseFrame {
+    static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1]
+    let spelling: String
+    let colors: Int
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var intent: BoxIntent?
+    init(spelling: String, colors: Int, token: TeXToken, depth: Int, primitive: Bool) {
+        self.spelling = spelling; self.colors = colors; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard let intent else {
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
+            p.cursor += 1
+            if colors < 0 {
+                self.intent = .framed(background: nil, ruled: true, border: nil)
+                try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1)); return
+            }
+            var arguments: [MathColor] = []
+            for _ in 0..<colors { arguments.append(try TeXColorFrame.colorArgument(p, depth: depth + 1)) }
+            switch colors {
+            case 0: self.intent = .framed(background: nil, ruled: true, border: nil)
+            case 1: self.intent = .framed(background: arguments[0], ruled: false, border: nil)
+            default: self.intent = .framed(background: arguments[1], ruled: true, border: arguments[0])
+            }
+            p.skipSpaces()
+            guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected group as argument to '" + spelling + "'") }
+            // The hbox argument: a text group of its own, as a bare brace group in text.
+            try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1, group: true)); return
+        }
+        let body: NodeID, end: Int
+        if colors < 0 {
+            let argument = try m.takeBody(); end = argument.range.upperBound
+            body = try p.builder.append(.row([argument.body]), origin: .init(spans: [p.request.sources.primary.span(argument.range)],
+                recipeID: "boxed-display"), mathStyle: .display)
+        } else { body = try m.takeNode(); end = max(p.span(of: body).end, token.range.upperBound) }
+        m.finishNode(try p.builder.append(.group(body), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+            recipeID: "box:" + spelling), boxIntent: intent))
     }
 }
 

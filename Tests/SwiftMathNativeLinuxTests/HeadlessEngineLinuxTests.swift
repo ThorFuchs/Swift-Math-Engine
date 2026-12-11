@@ -77,6 +77,30 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testFrameBoxesOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func svg(_ tex: String) throws -> String {
+                String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
+            }
+            // The background is drawn before, so under, the body's glyphs.
+            let colorbox = try svg(#"\colorbox{yellow}{x}"#)
+            let fill = try XCTUnwrap(colorbox.range(of: #"fill="rgb(100.0%,100.0%,0%)""#), "\(backend)")
+            let glyph = try XCTUnwrap(colorbox.range(of: "<path"), "\(backend)")
+            XCTAssertLessThan(fill.lowerBound, glyph.lowerBound, "\(backend)")
+            // fboxsep pads 0.3em on each side: 12pt wider at 20pt.
+            let plain = try XCTUnwrap(engine.render(.init(tex: #"\text{x}"#, output: .pdf(backend))).metrics)
+            for tex in [#"\colorbox{yellow}{x}"#, #"\fbox{x}"#] {
+                let framed = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+                XCTAssertEqual(framed.advance.value - plain.advance.value, 12, accuracy: 1e-6, "\(backend) \(tex)")
+            }
+            // \fcolorbox paints its own border; \fbox keeps the current color.
+            XCTAssertTrue(try svg(#"\fcolorbox{red}{white}{x}"#).contains(#"fill="rgb(100.0%,0%,0%)""#), "\(backend)")
+            XCTAssertTrue(try svg(#"\color{red}\fbox{x}"#).contains(#"fill="rgb(100.0%,0%,0%)""#), "\(backend)")
+            XCTAssertNoThrow(try svg(#"\boxed{\frac{a}{b}}+x_{\fbox{s}}"#), "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

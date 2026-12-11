@@ -642,6 +642,17 @@ package struct CoreExporter: CoreExporting {
                                 case .right: break
                                 }
                                 attributes += " width=\"0px\""
+                            case .framed(let background, _, let border):
+                                // KaTeX enclose.ts: menclose for \fbox, mpadded with fboxsep 3pt otherwise.
+                                content = [.node(body, style)]
+                                if let background {
+                                    tag = "mpadded"
+                                    attributes += " width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
+                                    if let border { attributes += " style=\"border: 0.04em solid " + (try XMLWriter.escape(border.spelling)) + "\"" }
+                                    attributes += " mathbackground=\"" + (try XMLWriter.escape(background.spelling)) + "\""
+                                } else {
+                                    tag = "menclose"; attributes += " notation=\"box\""
+                                }
                             }
                             if content.count > 1 {
                                 elementCount += 1

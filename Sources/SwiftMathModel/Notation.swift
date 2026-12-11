@@ -46,6 +46,9 @@ package enum BoxIntent: Codable, Hashable, Sendable {
     case smash(height: Bool, depth: Bool)
     /// Drawn with no width, overlapping the material to its side.
     case lap(LapAlignment)
+    /// KaTeX's enclose.ts boxes: \fbox (ruled), \colorbox (background) and
+    /// \fcolorbox (both); a nil border paints the rule in the current color.
+    case framed(background: MathColor?, ruled: Bool, border: MathColor?)
 }
 
 package enum LapAlignment: String, Codable, Hashable, Sendable {

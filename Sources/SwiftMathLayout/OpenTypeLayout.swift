@@ -161,6 +161,8 @@ private struct OpenTypeBox {
     var ink: Ink?
     var glyphs: [OpenTypePlacement] = []
     var rules: [OpenTypeRulePlacement] = []
+    /// Painted fills (\colorbox) drawn before every glyph, rule and polygon.
+    var backgrounds: [OpenTypeRulePlacement] = []
     var polygons: [OpenTypePolygonPlacement] = []
     var selections: [OpenTypeDelimiterSelection] = []
     var constructionSelections: [OpenTypeConstructionSelection] = []
@@ -294,8 +296,17 @@ private struct OpenTypeWorker {
         guard box.unresolvedMiddles == 0 else {
             throw Unsupported(message:"Unresolved middle outside its original transparent fence body",spans:[])
         }
-        try charge(box.glyphs.count + box.rules.count)
+        try charge(box.glyphs.count + box.rules.count + box.backgrounds.count)
         var operations: [DisplayOperation] = []
+        for fill in box.backgrounds {
+            guard [fill.x,fill.y,fill.width,fill.height].allSatisfy(\.isFinite), fill.width > 0, fill.height > 0 else {
+                throw ContractError.limitExceeded("Unrepresentable OpenType background placement")
+            }
+            try paint(fill.paint, &operations) {
+                $0.append(.fillRule(try .init(origin:.init(x:DrawingPoints(fill.x),y:DrawingPoints(fill.y)),
+                    width:DrawingPoints(fill.width),height:DrawingPoints(fill.height)),node:fill.node))
+            }
+        }
         for item in box.glyphs {
             guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
             let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
@@ -367,7 +378,7 @@ private struct OpenTypeWorker {
         work -= n
     }
     /// KaTeX's phantom.js, smash.js and lap.js over the laid-out body.
-    private mutating func boxCommand(_ intent: BoxIntent, body: OpenTypeBox) throws -> OpenTypeBox {
+    private mutating func boxCommand(_ intent: BoxIntent, body: OpenTypeBox, size: DrawingPoints, node: NodeID) throws -> OpenTypeBox {
         switch intent {
         case .phantom:
             // A fragment: invisible, and its atoms stay in the enclosing math list.
@@ -401,6 +412,31 @@ private struct OpenTypeWorker {
             try append(content, to: &box, x: shift)
             box.width = 0
             return box
+        case .framed(let background, let ruled, let border):
+            // enclose.ts: fboxsep (0.3em) on every side, plus fboxrule (0.04em)
+            // above and below when ruled; the rule runs inside the box's edge.
+            let content = Self.atomic(body)
+            let em = size.value, sep = 0.3 * em, rule = ruled ? 0.04 * em : 0
+            let width = content.width + 2 * sep, top = content.top + sep + rule, bottom = content.bottom - sep - rule
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            let pieces = (background?.paint != nil ? 1 : 0) + (ruled ? 4 : 0)
+            guard remainingRules >= pieces else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= pieces
+            if let paint = background?.paint {
+                box.backgrounds.append(.init(x: 0, y: bottom, width: width, height: top - bottom, node: node, paint: paint))
+            }
+            if ruled {
+                let paint = border?.paint
+                box.rules.append(.init(x: 0, y: bottom, width: width, height: rule, node: node, paint: paint))
+                box.rules.append(.init(x: 0, y: top - rule, width: width, height: rule, node: node, paint: paint))
+                box.rules.append(.init(x: 0, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node, paint: paint))
+                box.rules.append(.init(x: width - rule, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node, paint: paint))
+            }
+            if pieces > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: top) }
+            try append(content, to: &box, x: sep)
+            box.width = width; box.logicalTop = top; box.logicalBottom = bottom
+            return box
         }
     }
 
@@ -416,13 +452,13 @@ private struct OpenTypeWorker {
     private static func invisible(_ body: OpenTypeBox) -> OpenTypeBox {
         var box = body
         let top = body.top, bottom = body.bottom
-        box.glyphs = []; box.rules = []; box.polygons = []; box.ink = nil; box.hiddenInk = nil
+        box.glyphs = []; box.rules = []; box.backgrounds = []; box.polygons = []; box.ink = nil; box.hiddenInk = nil
         box.logicalTop = top; box.logicalBottom = bottom
         return box
     }
 
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
-        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count)
+        try charge(child.glyphs.count + child.rules.count + child.backgrounds.count + child.selections.count + child.polygons.count)
         try charge(child.constructionSelections.count)
         if structural {
             try charge(child.fixedSelections.count)
@@ -443,6 +479,7 @@ private struct OpenTypeWorker {
             placed.paint = p.paint; box.glyphs.append(placed)
         }
         for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
+        for p in child.backgrounds { box.backgrounds.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
         for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node,paint:p.paint)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
@@ -649,7 +686,7 @@ private struct OpenTypeWorker {
         switch node.kind {
         case .group:
             if let intent = node.boxIntent {
-                result = try boxCommand(intent, body: children[0])
+                result = try boxCommand(intent, body: children[0], size: size, node: node.id)
                 break
             }
             if structural, let decoration = node.decorationIntent {

@@ -1,8 +1,8 @@
 import SwiftMathModel
 
 extension Worker {
-    /// KaTeX's phantom.js, smash.js and lap.js htmlBuilders over the laid-out body.
-    func boxCommand(_ intent: BoxIntent, body: Box) -> Box {
+    /// KaTeX's phantom.js, smash.js, lap.js and enclose.ts htmlBuilders over the laid-out body.
+    func boxCommand(_ intent: BoxIntent, body: Box, em: Double, node: NodeID) -> Box {
         switch intent {
         case .phantom:
             // makeFragment: invisible, and its atoms stay in the enclosing math list.
@@ -28,7 +28,36 @@ extension Worker {
             box.add(Self.atomic(body), x: shift, y: 0)
             box.width = 0
             return box
+        case .framed(let background, let ruled, let border):
+            return framed(body, background: background?.paint, ruled: ruled, border: border, em: em, node: node)
         }
+    }
+
+    /// enclose.ts: the body padded by fboxsep (0.3em) on every side, plus the
+    /// fboxrule (0.04em) above and below when ruled; the background fills the
+    /// whole box under the body and the rule runs inside its edge.
+    private func framed(_ body: Box, background: DisplayColor?, ruled: Bool, border: MathColor?,
+                        em: Double, node: NodeID) -> Box {
+        let sep = 0.3 * em, rule = ruled ? 0.04 * em : 0
+        let width = body.width + 2 * sep, top = body.height + sep + rule, bottom = -(body.depth + sep + rule)
+        var box = Box()
+        if let background {
+            var fill = Box(); fill.addRule(x: 0, y: bottom, width: width, height: top - bottom, node: node)
+            box.add(painted(fill, background), x: 0, y: 0)
+        }
+        if ruled {
+            var frame = Box()
+            frame.addRule(x: 0, y: bottom, width: width, height: rule, node: node)
+            frame.addRule(x: 0, y: top - rule, width: width, height: rule, node: node)
+            frame.addRule(x: 0, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node)
+            frame.addRule(x: width - rule, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node)
+            // An unpaintable border keeps the current color, as CSS ignores it.
+            if let paint = border?.paint { frame = painted(frame, paint) }
+            box.add(frame, x: 0, y: 0)
+        }
+        box.add(Self.atomic(body), x: sep, y: 0)
+        box.width = width; box.height = top; box.depth = -bottom
+        return Self.atomic(box)
     }
 
     /// One ordinary atom, as KaTeX's makeSpan(["mord"], …) wrapper.
