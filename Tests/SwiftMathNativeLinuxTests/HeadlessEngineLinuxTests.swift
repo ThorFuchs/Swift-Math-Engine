@@ -293,6 +293,21 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testControlSpaceScalesWithTheLocalSize() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func advance(_ tex: String) throws -> Double {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
+            }
+            // A control space is a quarter of the local em, in a script as in text.
+            let text = try advance(#"a\ b"#) - advance("ab")
+            let script = try advance(#"x^{a\ b}"#) - advance("x^{ab}")
+            XCTAssertEqual(try advance(#"x^{a\nobreakspace b}"#) - advance("x^{ab}"), script, accuracy: 1e-9, "\(backend)")
+            if backend == .kaTeXFonts { XCTAssertEqual(script/text, 0.7, accuracy: 1e-9) }
+            XCTAssertLessThan(script/text, 0.8, "\(backend)")
+        }
+    }
+
     func testCommutativeDiagramsOnEveryBackend() throws {
         let engine = HeadlessEngine()
         let tex = #"\begin{CD}X @<{f\circ g}<\mathrm{h}< Y @. Z\\ @VgVyV @| @AqApA\\ U @>>> V @= W\end{CD}"#

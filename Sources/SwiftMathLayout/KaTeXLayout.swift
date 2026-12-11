@@ -348,7 +348,11 @@ struct Worker {
                     break
                 }
                 if let kern = node.kern {
-                    box = Box(); box.width = try FeatureGeometry.lengthPoints(kern, nominal: nominal, style: style); box.isGlue = true
+                    box = Box(); box.isGlue = true
+                    switch kern {
+                    case .length(let length): box.width = try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style)
+                    case .spacingGlyph(let width): box.width = width * em
+                    }
                     break
                 }
                 if let glue = node.glueIntent {

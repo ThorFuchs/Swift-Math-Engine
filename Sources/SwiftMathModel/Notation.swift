@@ -111,8 +111,9 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let arrow: ExtensibleArrow?
     /// \overset, \underset or \stackrel: a classed `.limits` script.
     package let stacked: StackedScript?
-    /// KaTeX's kern.ts: \kern, \mkern, \hskip and \mskip as an empty row.
-    package let kern: FeatureLength?
+    /// KaTeX's kern.ts (\kern, \mkern, \hskip, \mskip) and its spacing
+    /// glyphs (\ , \space, \nobreakspace) as an empty row.
+    package let kern: MathKern?
     package let rule: RuleIntent?
     /// KaTeX's mathchoice.ts: a row of four arguments of which the current
     /// style picks one, transparent to the surrounding spacing.
@@ -140,7 +141,7 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
-                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: FeatureLength? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) {
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) {
         self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern; self.rule = rule; self.mathChoice = mathChoice
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText

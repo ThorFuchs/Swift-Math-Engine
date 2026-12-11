@@ -78,7 +78,7 @@ final class TeXGroupFrame: TeXParseFrame {
             // as wide as Main's U+00A0, a quarter of the current style's quad.
             p.cursor += 1
             m.finishNode(try p.builder.append(.row([]), origin: .init(spans: [p.request.sources.primary.span(token.range)],
-                recipeID: "space:" + spelling), kern: FeatureLength(value: 4.5, unit: .mu)))
+                recipeID: "space:" + spelling), kern: .spacingGlyph(em: 0.25)))
             return
         }
         if spelling == "\\mathchoice" {
@@ -101,7 +101,7 @@ final class TeXGroupFrame: TeXParseFrame {
             let size = try p.featureSizeArgument(depth: depth + 1)
             let end = max(size.origin.spans.last?.end ?? token.range.upperBound, token.range.upperBound)
             m.finishNode(try p.builder.append(.row([]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
-                recipeID: "kern:" + spelling), kern: size.value))
+                recipeID: "kern:" + spelling), kern: .length(size.value)))
             return
         }
         if let atomClass = TeXMathClassFrame.commands[spelling] {

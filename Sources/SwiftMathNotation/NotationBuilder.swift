@@ -23,7 +23,7 @@ package struct NotationBuilder {
                                 negatedRelationIntent: NegatedRelationIntent? = nil,
                                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil,
                                 boxIntent: BoxIntent? = nil, color: MathColor? = nil,
-                                arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: FeatureLength? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) throws -> NodeID {
+                                arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) throws -> NodeID {
         guard allocatedNodeWork < request.budgets.nodes, nodes.count < Int(UInt32.max) else {
             throw ContractError.limitExceeded("nodes")
         }

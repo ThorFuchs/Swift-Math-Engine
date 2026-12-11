@@ -614,9 +614,13 @@ package struct CoreExporter: CoreExporting {
                         if let kern = node.kern {
                             // KaTeX's kern.ts exports an mspace; a negative width
                             // becomes a negative inline margin, as for \!.
-                            let width = Self.kernWidth(kern)
+                            let width: String
+                            switch kern {
+                            case .length(let length): width = Self.kernWidth(length)
+                            case .spacingGlyph(let em): width = Self.kernWidth(FeatureLength(value: em, unit: .em))
+                            }
                             tag = "mspace"
-                            if kern.value < 0 {
+                            if kern.isNegative {
                                 attributes += " width=\"0em\" style=\"margin-inline-start:" + width + "\""
                             } else { attributes += " width=\"" + width + "\"" }
                             break

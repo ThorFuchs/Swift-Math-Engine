@@ -78,6 +78,16 @@ package enum FractionThickness: Codable, Hashable, Sendable {
 package enum FeatureLengthUnit: String, Codable, Hashable, Sendable, CaseIterable {
     case pt, mm, cm, `in`, bp, pc, dd, cc, nd, nc, sp, px, em, ex, mu
 }
+/// A horizontal kern: an authored TeX length (kern.ts), or the width of one of
+/// KaTeX's spacing glyphs, in the em of the current style's own size
+/// (\nobreakspace is Main's U+00A0, a quarter em wide).
+package enum MathKern: Codable, Hashable, Sendable {
+    case length(FeatureLength)
+    case spacingGlyph(em: Double)
+    package var isNegative: Bool {
+        switch self { case .length(let l): l.value < 0; case .spacingGlyph(let em): em < 0 }
+    }
+}
 /// KaTeX's rule.ts: \rule[shift]{width}{height}, a filled rectangle.
 package struct RuleIntent: Codable, Hashable, Sendable {
     package let width: FeatureLength
