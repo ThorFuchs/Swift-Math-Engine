@@ -90,7 +90,8 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         if id == math.metrics.identity.font.id { return try math.withVerifiedFont(id, pointSize: pointSize, body: body) }
         for (face, owner) in shapers where try face.resource().id == id {
             if pointSize == size { return try owner.withVerifiedFont(pointSize: pointSize, body: body) }
-            let allowed = try [MathStyle.script, .scriptScript].map { try math.metrics.size(for: $0, nominal: size) }
+            // Script styles and the sizing commands (\tiny to \Huge).
+            let allowed = try math.metrics.sizeEnvelope(nominal: size)
             guard expandedFonts, allowed.contains(pointSize) else { throw ContractError.invalid("Unselected scaled text font") }
             return try owner.withScaledFont(pointSize: pointSize, body: body)
         }
