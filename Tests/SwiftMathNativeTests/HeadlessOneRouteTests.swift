@@ -126,7 +126,7 @@ final class HeadlessOneRouteTests: XCTestCase {
                      (#"\textbf{bold}"#, "bold"), (#"\text{a \textit{hi} b}"#, "a hi b"), (#"\def\p{£}\textbf{\p}"#, "£"),
                      (#"\def\f{hi}\text{\f}"#, "hi"), (#"\def\f{hi}x+\text{a \f b}"#, "a hib"),
                      (#"\def\a{hi}\def\b{\a}\text{\b}"#, "hi"), (#"\def\f#1{#1#1}\text{\f{a}}"#, "aa"),
-                     (#"\text{\def\f{x}\f}"#, "x")]
+                     (#"\text{\def\f{x}\f}"#, "x"), (#"\text{\TextOrMath{x}{y}}"#, "x")]
         for (tex, expected) in cases {
             for backend in [HeadlessBackend.kaTeXFonts, .openType] {
                 let rendered = try pdf(tex, backend)
@@ -144,7 +144,7 @@ final class HeadlessOneRouteTests: XCTestCase {
             if tex.contains(#"\textbf"#) { XCTAssertTrue(xml.contains("font-weight:bold"), xml) }
             if tex.contains(#"\textit"#) { XCTAssertTrue(xml.contains("font-style:italic"), xml) }
         }
-        for tex in [#"\text{☃}"#, #"\text{😀}"#, #"\text{\unknown}"#, #"\text{\TextOrMath{x}{y}}"#] { rejects(tex) }
+        for tex in [#"\text{☃}"#, #"\text{😀}"#, #"\text{\unknown}"#] { rejects(tex) }
         rejects(#"\def\f{\f}\text{\f}"#, budgets: .init(expansionSteps: 8))
         XCTAssertNoThrow(try markup(#"\text{ok}"#))
     }

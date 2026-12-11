@@ -376,12 +376,20 @@ final class TextMacroFrontendState {
     /// Expand only the head requested by a parser. Definitions, groups and
     /// unexpandable tokens are returned to the parser for execution at their
     /// real position; looking ahead must not execute a later assignment.
-    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false) throws -> TextMacroTokenReference? {
+    /// Set while the head is read in text mode, where KaTeX's \TextOrMath
+    /// keeps its text branch.
+    private var textMode = false
+
+    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false,
+                      textMode: Bool = false) throws -> TextMacroTokenReference? {
+        self.textMode = textMode
+        defer { self.textMode = false }
         while let token = stream.peek() {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
-            if builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)) {
+            if (builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)))
+                || (textMode && token.spelling == "\\TextOrMath") {
                 guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
@@ -640,7 +648,7 @@ final class TextMacroFrontendState {
                 try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
                 let first = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
                 let second = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
-                let selected = head.spelling == "\\@firstoftwo" ? 1 : 2
+                let selected = head.spelling == "\\@firstoftwo" || (textMode && head.spelling == "\\TextOrMath") ? 1 : 2
                 let ids = selected == 1 ? first.argumentIDs : second.argumentIDs
                 for argument in [first, second] {
                     for count in [argument.skippedSpaceIDs.count, argument.argumentIDs.count, argument.removedOuterBraceIDs.count, argument.delimiterIDs.count] { try work.charge(.tokens, amount: count) }

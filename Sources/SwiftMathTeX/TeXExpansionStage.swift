@@ -65,7 +65,7 @@ enum TeXExpansionStage {
         while true {
             let inText = (groups.last ?? false) && !textMath
             if let next = stream.peek() { position = try state.parserToken(for: next).spellingRange }
-            guard let head = try state.expandedHead(in: &stream, builtinControls: !inText) else {
+            guard let head = try state.expandedHead(in: &stream, builtinControls: !inText, textMode: inText) else {
                 if prefixed { throw ContractError.invalid("Invalid token after macro prefix") }
                 break
             }
