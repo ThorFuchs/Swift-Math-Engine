@@ -66,6 +66,8 @@ package enum BoxIntent: Codable, Hashable, Sendable {
     /// KaTeX's pmb.js: the body with a slightly offset copy, a poor man's
     /// bold; the class is the binrel class of the argument.
     case shadowed(AtomClass)
+    /// KaTeX's reflectbox.ts: the body mirrored left to right in its own box.
+    case reflected
 }
 
 /// The enclose.ts notations, named by their MathML menclose notation.

@@ -10,7 +10,7 @@ enum KaTeXExtraSymbols {
     private static let spellings: [(input: String, text: String)] = [("!", "!"), ("?", "?"),
         ("\\@ulcorner", "┌"), ("┌", "┌"), ("\\@urcorner", "┐"), ("┐", "┐"),
         ("\\@llcorner", "└"), ("└", "└"), ("\\@lrcorner", "┘"), ("┘", "┘"),
-        ("\\origof", "⊶"), ("⊶", "⊶"), ("\\imageof", "⊷"), ("⊷", "⊷"), ("\\@not", "\u{E020}")]
+        ("\\origof", "⊶"), ("⊶", "⊶"), ("\\imageof", "⊷"), ("⊷", "⊷"), ("\\@not", "\u{E020}"), ("☺", "☺")]
 
     static let math: [SymbolDeclaration] = spellings.enumerated().map { index, entry in
         let tuple = SymbolAtomContract.katexExtensionTuples.first { $0.text == entry.text }!

@@ -8,7 +8,7 @@ package struct FeatureFamilyRegistry: Codable, Hashable, Sendable {
     package let decorations: [DecorationKind]
     package let fractions: [FeatureFractionCommand]
     package func validate(commands: [CommandDeclaration]) throws {
-        let expectedDecorations = DecorationKind.allCases.filter { tier == .stretch || $0.isPrimary }
+        let expectedDecorations = DecorationKind.allCases.filter { !$0.isExtension && (tier == .stretch || $0.isPrimary) }
         let expectedFractions = FeatureFractionCommand.allCases.filter { tier == .stretch || $0.isPrimary }
         guard contractRevision == FeatureContract.revision,
               decorations.count == expectedDecorations.count, Set(decorations) == Set(expectedDecorations),

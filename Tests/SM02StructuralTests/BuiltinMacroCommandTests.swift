@@ -104,6 +104,30 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"{a\\b}"#))
     }
 
+    func testGapClosingCommands() throws {
+        // Untrusted HTML extensions and \includegraphics: KaTeX's red command name.
+        for (tex, name) in [(#"\href{https://a.b/%20}{x}"#, "href"), (#"\url{https://a.b}"#, "url"),
+                            (#"\htmlData{key=a%b}{x}"#, "htmlData"), (#"\includegraphics[height=1em]{a.png}"#, "includegraphics")] {
+            let text = try plain(tex)
+            XCTAssertTrue(text.contains(##"mathcolor="#cc0000""##), tex)
+            XCTAssertEqual(text.components(separatedBy: "</mtext>").count - 1, name.count + 1, tex)
+        }
+        // \verb: its characters as monospaced text, up to the same delimiter.
+        let verb = try plain(#"\verb!x^{2}!"#)
+        XCTAssertTrue(verb.contains("font-family:monospace"))
+        for character in ["x", "^", "{", "2", "}"] { XCTAssertTrue(verb.contains(">" + character + "</mtext>"), character) }
+        XCTAssertThrowsError(try markup(#"\verb|x"#))
+        // \H in math, the no-break space and \char's smiley.
+        XCTAssertTrue(try plain(#"\H{a}"#).contains("˝</mo></mover>"))
+        XCTAssertEqual(try body("a\u{00A0}b"), try body(#"a\nobreakspace b"#))
+        XCTAssertTrue(try plain(#"\char"263a"#).contains(#"<mi mathvariant="normal">☺</mi>"#))
+        // reflectbox.ts: a mirrored style around the body; \mapsfrom and ↤ a mirrored ↦.
+        XCTAssertTrue(try plain(#"\mathreflectbox{x^2}"#).contains(#"<mstyle style="transform: scaleX(-1)"><msup>"#))
+        XCTAssertTrue(try plain(#"\reflectbox{ab}"#).contains("<mtext"))
+        XCTAssertEqual(try body("↤"), try body(#"\mapsfrom"#))
+        XCTAssertTrue(try plain(#"\mapsfrom"#).contains("↦"))
+    }
+
     func testEquationNumbersAndTags() throws {
         func display(_ tex: String) throws -> String {
             try MathMLEngine().render(tex, mode: .display).markup

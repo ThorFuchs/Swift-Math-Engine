@@ -426,7 +426,7 @@ final class TeXArrowFrame: TeXParseFrame {
 /// \fbox{$\displaystyle{#1}$}: a display-style math argument in the same frame.
 final class TeXFrameBoxFrame: TeXParseFrame {
     static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1, "\\angl": -2,
-                                          "\\raisebox": -3, "\\hbox": -4]
+                                          "\\raisebox": -3, "\\hbox": -4, "\\reflectbox": -5]
     let spelling: String
     let colors: Int
     let token: TeXToken
@@ -439,14 +439,18 @@ final class TeXFrameBoxFrame: TeXParseFrame {
     }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
-        if colors == -4 {
+        if colors == -4 || colors == -5 {
             // KaTeX's hbox.ts: a primitive text argument, laid out as a fragment.
+            // reflectbox.ts reads the same hbox argument and mirrors it.
             if !waiting {
                 guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
                 waiting = true
                 try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1)); return
             }
-            m.finishNode(try m.takeNode()); return
+            let body = try m.takeNode()
+            guard colors == -5 else { m.finishNode(body); return }
+            m.finishNode(try p.builder.append(.group(body), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(p.span(of: body).end, token.range.upperBound))],
+                recipeID: "box:" + spelling), boxIntent: .reflected)); return
         }
         guard let intent else {
             guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
@@ -505,7 +509,8 @@ final class TeXBoxFrame: TeXParseFrame {
         "\\xcancel": (.enclosed(.crossStrike, characterBox: false), false),
         "\\sout": (.enclosed(.horizontalStrike, characterBox: false), false),
         "\\phase": (.enclosed(.phasorAngle, characterBox: false), false),
-        "\\vcenter": (.verticallyCentered, false), "\\pmb": (.shadowed(.ordinary), false)
+        "\\vcenter": (.verticallyCentered, false), "\\pmb": (.shadowed(.ordinary), false),
+        "\\mathreflectbox": (.reflected, false)
     ]
     let spelling: String
     var intent: BoxIntent

@@ -51,6 +51,8 @@ extension SymbolAtomContract {
         // \@not: Main's private-use negation slash; its logical text is the big solidus.
         .init(text: "\u{E020}", role: .symbol, atomClass: .relation, variant: .normal, compatibilityFace: .mainRegular,
               coreText: "\u{29F8}"),
+        // ☺, which KaTeX's \char"263a reaches: an unknown character KaTeX keeps as an ordinary symbol.
+        .init(text: "\u{263A}", role: .identifier, atomClass: .ordinary, variant: .normal, compatibilityFace: .mainRegular),
     ]
     package static let katexExtensionScalars = Set(katexExtensionTuples.compactMap {
         ($0.coreText ?? $0.text).unicodeScalars.first?.value

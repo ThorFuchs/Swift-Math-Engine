@@ -62,6 +62,12 @@ extension Worker {
             box.width = body.width; box.height = body.height; box.depth = body.depth
             var result = Self.atomic(box); result.atom = atomClass
             return result
+        case .reflected:
+            // reflectbox.ts: CSS scaleX(-1) about the body's own box.
+            var box = Self.atomic(body)
+            box.primitives = Primitive.mirrored(box.primitives, about: box.width / 2)
+            box.ink = box.ink.map { Ink(minX: box.width - $0.maxX, minY: $0.minY, maxX: box.width - $0.minX, maxY: $0.maxY) }
+            return box
         }
     }
 

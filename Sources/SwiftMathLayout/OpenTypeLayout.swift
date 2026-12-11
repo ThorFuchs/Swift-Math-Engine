@@ -111,6 +111,8 @@ private struct OpenTypePlacement {
     let clusterSpans: [SourceSpan]
     /// A color command's paint; nil keeps the caller's foreground.
     var paint: DisplayColor?
+    /// Drawn mirrored about the vertical line at this x (reflectbox.ts).
+    var mirror: Double?
     init(glyph: GlyphID, size: Double, x: Double, y: Double, node: NodeID, font: FontID? = nil,
          clusterNodes: [NodeID] = [], clusterSpans: [SourceSpan] = []) {
         self.glyph = glyph; self.size = size; self.x = x; self.y = y; self.node = node; self.font = font
@@ -146,6 +148,8 @@ private struct OpenTypePathPlacement {
     let drawing: FeaturePathDrawing
     let node: NodeID
     var paint: DisplayColor? = nil
+    /// Drawn mirrored about the vertical line at this x (reflectbox.ts).
+    var mirror: Double? = nil
 }
 private struct OpenTypePendingMiddle {
     let node, fence: NodeID
@@ -299,7 +303,7 @@ private struct OpenTypeWorker {
     }
 
     mutating func run() throws -> LayoutResult {
-        let box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
+        var box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
         guard box.unresolvedMiddles == 0 else {
             throw Unsupported(message:"Unresolved middle outside its original transparent fence body",spans:[])
         }
@@ -318,10 +322,12 @@ private struct OpenTypeWorker {
             guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
             let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
             try paint(item.paint, &operations) {
+                if let axis = item.mirror { try Self.beginMirror(axis, &$0) }
                 if !item.clusterNodes.isEmpty {
                     outputClusters.append(.init(operationIndex: $0.count, nodes: item.clusterNodes, spans: item.clusterSpans))
                 }
                 $0.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
+                if item.mirror != nil { $0.append(.popState) }
             }
         }
         for rule in box.rules {
@@ -345,20 +351,20 @@ private struct OpenTypeWorker {
         for path in box.paths {
             try charge(path.drawing.elementCount + 1)
             try paint(path.paint, &operations) {
+                if let axis = path.mirror { try Self.beginMirror(axis, &$0) }
                 $0.append(.pushState)
                 $0.append(.clip(try .init(origin: .init(x: DrawingPoints(path.drawing.clip.minX), y: DrawingPoints(path.drawing.clip.minY)),
                     width: DrawingPoints(path.drawing.clip.maxX - path.drawing.clip.minX),
                     height: DrawingPoints(path.drawing.clip.maxY - path.drawing.clip.minY))))
                 $0.append(.fillPath(try path.drawing.elements(), node: path.node))
                 $0.append(.popState)
+                if path.mirror != nil { $0.append(.popState) }
             }
         }
         let drawn = [box.ink, box.hiddenInk].compactMap { $0 }
         let ink = drawn.dropFirst().reduce(drawn.first) { $0?.union($1) } ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
-        if box.width < 0 {
-            throw Unsupported(message:(structural ? "W25" : "W24") + " negative whole-formula advance is outside the public metric contract",
-                              spans:nodes[request.notation.draft.root]?.origin.spans ?? [])
-        }
+        // A negative whole-formula advance is clamped to zero, as on KaTeX fonts.
+        if box.width < 0 { box.width = 0 }
         let axisSize = try metrics.size(for:rootMathStyle(),nominal:request.nominalSize)
         let formula = try FormulaMetrics(advance:DrawingPoints(box.width),ascent:DrawingPoints(max(0,box.top)),descent:DrawingPoints(max(0,-box.bottom)),
             mathAxis:metrics.data.points(metrics.data.length(.axisHeight),at:axisSize),
@@ -420,6 +426,9 @@ private struct OpenTypeWorker {
             box.width = content.width; box.logicalTop = content.top; box.logicalBottom = content.bottom
             box.atomClass = atomClass
             return box
+        case .reflected:
+            let content = Self.atomic(body)
+            return Self.mirrored(content, about: content.width / 2)
         case .phantom:
             // A fragment: invisible, and its atoms stay in the enclosing math list.
             var box = Self.invisible(body)
@@ -520,6 +529,39 @@ private struct OpenTypeWorker {
         return box
     }
 
+    private static func beginMirror(_ axis: Double, _ operations: inout [DisplayOperation]) throws {
+        operations.append(.pushState)
+        operations.append(.transform(try AffineTransform(a: -1, b: 0, c: 0, d: 1,
+            translation: .init(x: DrawingPoints(2 * axis), y: DrawingPoints(0)))))
+    }
+
+    /// reflectbox.ts: the box mirrored about the vertical line at `axis`.
+    /// Rules and polygons are mirrored in place; a glyph or path carries the
+    /// mirror, and two mirrors make a shift.
+    private static func mirrored(_ body: OpenTypeBox, about axis: Double) -> OpenTypeBox {
+        var box = body
+        func flip(_ x: Double) -> Double { 2 * axis - x }
+        box.glyphs = body.glyphs.map { p in
+            let shift = p.mirror.map { 2 * (axis - $0) } ?? 0
+            var placed = OpenTypePlacement(glyph:p.glyph,size:p.size,x:p.x+shift,y:p.y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)
+            placed.paint = p.paint; placed.mirror = p.mirror == nil ? axis : nil
+            return placed
+        }
+        box.paths = body.paths.map { p in
+            let shift = p.mirror.map { 2 * (axis - $0) } ?? 0
+            return .init(drawing: p.drawing.translated(shift, 0), node: p.node, paint: p.paint, mirror: p.mirror == nil ? axis : nil)
+        }
+        box.rules = body.rules.map { .init(x:flip($0.x)-$0.width,y:$0.y,width:$0.width,height:$0.height,node:$0.node,paint:$0.paint) }
+        box.backgrounds = body.backgrounds.map { .init(x:flip($0.x)-$0.width,y:$0.y,width:$0.width,height:$0.height,node:$0.node,paint:$0.paint) }
+        box.polygons = body.polygons.map { p in
+            .init(vertices: p.vertices.map { (try? MathPoint(x: DrawingPoints(-$0.x.value), y: $0.y)) ?? $0 },
+                  x: flip(p.x), y: p.y, node: p.node, paint: p.paint)
+        }
+        func ink(_ i: Ink?) -> Ink? { i.map { Ink(minX: flip($0.maxX), minY: $0.minY, maxX: flip($0.minX), maxY: $0.maxY) } }
+        box.ink = ink(body.ink); box.hiddenInk = ink(body.hiddenInk)
+        return box
+    }
+
     /// The same measures with nothing drawn.
     private static func invisible(_ body: OpenTypeBox) -> OpenTypeBox {
         var box = body
@@ -548,10 +590,10 @@ private struct OpenTypeWorker {
         }
         for p in child.glyphs {
             var placed = OpenTypePlacement(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)
-            placed.paint = p.paint; box.glyphs.append(placed)
+            placed.paint = p.paint; placed.mirror = p.mirror.map { $0 + x }; box.glyphs.append(placed)
         }
         for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
-        for p in child.paths { box.paths.append(.init(drawing: p.drawing.translated(x, y), node: p.node, paint: p.paint)) }
+        for p in child.paths { box.paths.append(.init(drawing: p.drawing.translated(x, y), node: p.node, paint: p.paint, mirror: p.mirror.map { $0 + x })) }
         for p in child.backgrounds { box.backgrounds.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
         for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node,paint:p.paint)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
@@ -625,8 +667,11 @@ private struct OpenTypeWorker {
             guard remainingRules >= 1 else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
             remainingRules -= 1
             var box = OpenTypeBox(); box.spacingStyle = style.math; box.spacingSize = size
-            box.rules.append(.init(x: 0, y: shift, width: width, height: height, node: node.id))
-            box.ink = Ink(minX: 0, minY: shift, maxX: width, maxY: shift + height)
+            // An empty rule (\\vdots's strut) is only its extent.
+            if width != 0 && height != 0 {
+                box.rules.append(.init(x: 0, y: shift, width: width, height: height, node: node.id))
+                box.ink = Ink(minX: 0, minY: shift, maxX: width, maxY: shift + height)
+            }
             box.width = width; box.logicalTop = shift + height; box.logicalBottom = shift
             values.append(box); return
         }

@@ -274,6 +274,25 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testGapClosingCommandsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            for tex in [#"\href{https://a.b}{x}"#, #"\verb|a^b|"#, "a\u{00A0}b", #"\begin{matrix}a\\\vdots\\b\end{matrix}"#,
+                        #"a\mapsfrom b"#, #"\reflectbox{ab}\mathreflectbox{\overrightarrow{x}}"#] {
+                XCTAssertNoThrow(try engine.render(.init(tex: tex, output: .svg(backend))), "\(backend) \(tex)")
+            }
+            // A negative whole-formula advance is clamped to zero.
+            let negative = try XCTUnwrap(engine.render(.init(tex: #"\negthickspace"#, output: .pdf(backend))).metrics)
+            XCTAssertEqual(negative.advance.value, 0, "\(backend)")
+            // Mirroring keeps the measures and draws through a mirror transform.
+            let plain = try XCTUnwrap(engine.render(.init(tex: #"\mapsto"#, output: .pdf(backend))).metrics)
+            let mirrored = try XCTUnwrap(engine.render(.init(tex: #"\mapsfrom"#, output: .pdf(backend))).metrics)
+            XCTAssertEqual(mirrored.advance.value, plain.advance.value, accuracy: 1e-9, "\(backend)")
+            let svg = String(decoding: try engine.render(.init(tex: #"\mapsfrom"#, output: .svg(backend))).data, as: UTF8.self)
+            XCTAssertTrue(svg.contains("matrix(-1.0 0 0 1.0"), "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

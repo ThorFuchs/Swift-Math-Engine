@@ -155,7 +155,7 @@ package struct CoreExporter: CoreExporting {
                 }
                 if let decoration = node.decorationIntent,
                    !featureContext || (!decoration.kind.isPrimary && !supportsW24Source)
-                    || registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true {
+                    || (registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true && !decoration.kind.isExtension) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Decoration is outside the implemented primary Core target", node: node)])
                 }
                 if let fraction = node.generalizedFractionIntent,
@@ -713,6 +713,10 @@ package struct CoreExporter: CoreExporting {
                                 content = [.raw("<mpadded class=\"vcenter\">"), .node(body, style), .raw("</mpadded>")]
                             case .shadowed:
                                 tag = "mstyle"; attributes += " style=\"text-shadow: 0.02em 0.01em 0.04px\""
+                                content = [.node(body, style)]
+                            case .reflected:
+                                // reflectbox.ts mirrors with CSS; MathML keeps it as a style.
+                                tag = "mstyle"; attributes += " style=\"transform: scaleX(-1)\""
                                 content = [.node(body, style)]
                             }
                             if content.count > 1 {

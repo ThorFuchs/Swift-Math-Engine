@@ -23,6 +23,7 @@ package enum KaTeXFeatureMetrics {
         case .hat: scalar = 0x5e
         case .dot: scalar = 0x2d9
         case .mathring: scalar = 0x2da
+        case .doubleAcute: scalar = 0x2dd
         default: throw ContractError.invalid("Decoration has no finite accent glyph recipe")
         }
         let requested: KaTeXFace
@@ -48,7 +49,7 @@ package enum KaTeXFeatureMetrics {
         return .init(face: face, scalar: scalar, metrics: raw)
     }
     package static func scalars(face: KaTeXFace) -> [UInt32] {
-        let kinds: [DecorationKind] = [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring]
+        let kinds: [DecorationKind] = [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring,.doubleAcute]
         let alphabets: [MathAlphabet?] = [nil,.roman,.textItalic,.bold,.normal,.sansItalic,.doubleStruck,
                                          .calligraphic,.fraktur,.script,.sans,.typewriter,.boldSymbol]
         return Set(kinds.flatMap { kind in alphabets.compactMap { alphabet -> UInt32? in
@@ -57,7 +58,7 @@ package enum KaTeXFeatureMetrics {
         } }).sorted()
     }
     static func validateAll() throws {
-        for kind: DecorationKind in [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring] {
+        for kind: DecorationKind in [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring,.doubleAcute] {
             for alphabet: MathAlphabet? in [nil,.roman,.textItalic,.bold,.normal,.sansItalic,.doubleStruck,
                                            .calligraphic,.fraktur,.script,.sans,.typewriter,.boldSymbol] {
                 _ = try accent(kind, alphabet: alphabet)

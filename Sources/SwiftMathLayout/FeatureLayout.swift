@@ -11,7 +11,7 @@ extension Worker {
             let count: Int
             switch primitive {
             case .glyph: count = 1
-            case .rule, .beginPaint, .endPaint: count = 0
+            case .rule, .beginPaint, .endPaint, .beginMirror, .endMirror: count = 0
             case .featurePath(let path, _): count = path.elementCount
             case .polygon(let coordinates, _): count = coordinates.count / 2 + 1
             case .radical(let shape, let em, let width, let x, let top, _):

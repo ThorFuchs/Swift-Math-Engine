@@ -17,6 +17,7 @@ enum CoreFeatureCarriers {
         case .vec: "\u{20d7}"
         case .dot: "\u{02d9}"
         case .mathring: "\u{02da}"
+        case .doubleAcute: "\u{02dd}"
         case .overline, .underline: "\u{203e}"
         case .overbrace: "\u{23de}"
         case .underbrace: "\u{23df}"

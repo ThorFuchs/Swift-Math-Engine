@@ -56,10 +56,17 @@ struct TeXLexer {
     func scan(beforeAppend: () throws -> Void) throws -> [TeXToken] {
         var result: [TeXToken] = []
         var cursor = 0
+        // KaTeX reads the URL and HTML arguments raw: % is no comment there.
+        var rawDepth = 0, rawPending = false
         while cursor < bytes.count {
             let start = cursor
             let byte = bytes[cursor]
-            if byte == 37 && !isCombiningMark(at: cursor + 1) { // Only a bare percent token starts a comment.
+            if rawDepth > 0 {
+                if byte == 123 { rawDepth += 1 } else if byte == 125 { rawDepth -= 1 }
+            } else if rawPending, byte == 123 {
+                rawDepth = 1; rawPending = false
+            } else if rawPending, !Self.isSpace(byte) { rawPending = false }
+            if byte == 37 && rawDepth == 0 && !isCombiningMark(at: cursor + 1) { // Only a bare percent token starts a comment.
                 // KaTeX warns, and reads nothing more, when no newline ends a comment.
                 while cursor < bytes.count && bytes[cursor] != 10 { cursor += 1 }
                 if cursor < bytes.count { cursor += 1 }
@@ -71,6 +78,10 @@ struct TeXLexer {
                 space = true
                 repeat { cursor += 1 } while cursor < bytes.count && Self.isSpace(bytes[cursor])
                 spellingEnd = cursor
+            } else if byte == 92, let end = try verbatimEnd(at: cursor) {
+                // KaTeX's \verb (or \verb*) and its text up to the same delimiter are one token.
+                cursor = end
+                spellingEnd = cursor
             } else if byte == 92 {
                 cursor += 1
                 guard cursor < bytes.count else {
@@ -79,6 +90,7 @@ struct TeXLexer {
                 if Self.isLetter(bytes[cursor]) {
                     repeat { cursor += 1 } while cursor < bytes.count && Self.isLetter(bytes[cursor])
                     spellingEnd = cursor
+                    if Self.rawArgumentCommands.contains(String(decoding: bytes[start..<spellingEnd], as: UTF8.self)) { rawPending = true }
                     while cursor < bytes.count && Self.isSpace(bytes[cursor]) { cursor += 1 }
                 } else if Self.isSpace(bytes[cursor]) {
                     // No spacing commands are admitted yet. Preserve the entire control-space token.
@@ -120,6 +132,30 @@ struct TeXLexer {
             result.append(.init(range: start..<cursor, spellingRange: start..<spellingEnd, isSpace: space))
         }
         return result
+    }
+
+    /// Commands whose first argument KaTeX reads raw.
+    static let rawArgumentCommands: Set<String> = ["\\url", "\\href", "\\htmlClass", "\\htmlId", "\\htmlStyle", "\\htmlData"]
+
+    /// The end of a \verb token at `offset`: \verb, an optional *, a delimiter
+    /// (not a letter, nor * without the star), the text and the same delimiter
+    /// again on the same line. Nil when no \verb starts here.
+    private func verbatimEnd(at offset: Int) throws -> Int? {
+        let name = Array("\\verb".utf8)
+        guard offset + name.count < bytes.count, Array(bytes[offset..<(offset + name.count)]) == name else { return nil }
+        var cursor = offset + name.count
+        if bytes[cursor] == 42 { cursor += 1 } else if Self.isLetter(bytes[cursor]) { return nil }
+        guard cursor < bytes.count else {
+            throw TeXFailure(code: .invalidSyntax, message: "\\verb ended by end of line instead of matching delimiter", range: offset..<cursor)
+        }
+        let length = scalarLength(at: cursor)
+        let delimiter = bytes[cursor..<(cursor + length)]
+        cursor += length
+        while cursor + length <= bytes.count, bytes[cursor] != 10 {
+            if bytes[cursor..<(cursor + length)] == delimiter { return cursor + length }
+            cursor += scalarLength(at: cursor)
+        }
+        throw TeXFailure(code: .invalidSyntax, message: "\\verb ended by end of line instead of matching delimiter", range: offset..<cursor)
     }
 
     private func scalarLength(at offset: Int) -> Int {

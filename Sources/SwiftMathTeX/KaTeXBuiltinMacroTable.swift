@@ -226,8 +226,11 @@ enum KaTeXBuiltinMacroTable {
         ##"~"##: ##"\nobreakspace"##,
         ##"©"##: ##"\copyright"##,
         ##"®"##: ##"\textregistered"##,
+        // KaTeX's no-break space (U+00A0) is the spacing symbol \nobreakspace.
+        "\u{00A0}": ##"\nobreakspace"##,
         ##"‼"##: ##"\mathclose{!\mkern-0.8mu!}"##,
         ##"↤"##: ##"\mapsfrom"##,
+        ##"\mapsfrom"##: ##"\mathrel{\mathreflectbox{\mapsto}}"##,
         ##"∌"##: ##"\notni"##,
         ##"∷"##: ##"\dblcolon"##,
         ##"∹"##: ##"\eqcolon"##,

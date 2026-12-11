@@ -138,11 +138,16 @@ enum Primitive {
     /// A color command's paint for the primitives up to the matching endPaint.
     case beginPaint(DisplayColor)
     case endPaint
+    /// The one primitive up to the matching endMirror drawn mirrored about
+    /// the vertical line at this x (reflectbox.ts). Rules and polygons are
+    /// mirrored in place and never stand inside.
+    case beginMirror(Double)
+    case endMirror
 
     var operationCost: Int {
         switch self {
         case .featurePath: 4
-        case .beginPaint: 2 // pushState, setFillColor
+        case .beginPaint, .beginMirror: 2 // pushState, setFillColor or transform
         default: 1
         }
     }
@@ -159,8 +164,30 @@ enum Primitive {
             .operatorPath(shape, middle, em, px + x, top + y, node)
         case .polygon(let coordinates, let node):
             .polygon(coordinates.enumerated().map { $0.offset % 2 == 0 ? $0.element + x : $0.element + y }, node)
-        case .beginPaint, .endPaint: self
+        case .beginMirror(let axis): .beginMirror(axis + x)
+        case .beginPaint, .endPaint, .endMirror: self
         }
+    }
+
+    /// The primitives mirrored about the vertical line at `axis`.
+    static func mirrored(_ primitives: [Primitive], about axis: Double) -> [Primitive] {
+        var result: [Primitive] = []
+        var inner: Double?
+        for primitive in primitives {
+            switch primitive {
+            case .rule(let x, let y, let w, let h, let node): result.append(.rule(2 * axis - x - w, y, w, h, node))
+            case .polygon(let coordinates, let node):
+                result.append(.polygon(coordinates.enumerated().map { $0.offset % 2 == 0 ? 2 * axis - $0.element : $0.element }, node))
+            case .beginPaint, .endPaint: result.append(primitive)
+            case .beginMirror(let other): inner = other
+            case .endMirror: inner = nil
+            default:
+                // Two mirrors make a shift; one more mirror wraps the primitive.
+                if let other = inner { result.append(primitive.translated(2 * (axis - other), 0)) }
+                else { result += [.beginMirror(axis), primitive, .endMirror] }
+            }
+        }
+        return result
     }
 }
 
@@ -312,7 +339,9 @@ struct Worker {
                     let width = try FeatureGeometry.lengthPoints(rule.width, nominal: nominal, style: style)
                     let height = try FeatureGeometry.lengthPoints(rule.height, nominal: nominal, style: style)
                     let shift = try rule.shift.map { try FeatureGeometry.lengthPoints($0, nominal: nominal, style: style) } ?? 0
-                    box = Box(); box.addRule(x: 0, y: shift, width: width, height: height, node: node.id)
+                    box = Box()
+                    // An empty rule (\\vdots's strut) is only its extent.
+                    if width != 0 && height != 0 { box.addRule(x: 0, y: shift, width: width, height: height, node: node.id) }
                     box.width = width; box.height = height + shift; box.depth = -shift
                     break
                 }
@@ -367,10 +396,10 @@ struct Worker {
             }
             boxes[id] = box
         }
-        guard let root = boxes[draft.root] else { throw ContractError.invalid("Missing root layout") }
-        if root.width < 0, let node = nodes[draft.root] {
-            throw unsupported(node, "Signed root advance cannot be represented by the public formula metrics")
-        }
+        guard var root = boxes[draft.root] else { throw ContractError.invalid("Missing root layout") }
+        // KaTeX lets a formula of negative width pull what follows; a formula's
+        // public advance cannot be negative, so it is clamped to zero.
+        if root.width < 0 { root.width = 0 }
         try preflightFeatureOutput(root.primitives)
         var operations: [DisplayOperation] = []
         for primitive in root.primitives {
@@ -399,8 +428,11 @@ struct Worker {
                 operations.append(.fillPath(elements, node: node))
             case .beginPaint(let color):
                 operations.append(.pushState); operations.append(.setFillColor(color))
-            case .endPaint:
+            case .endPaint, .endMirror:
                 operations.append(.popState)
+            case .beginMirror(let axis):
+                operations.append(.pushState)
+                operations.append(.transform(try AffineTransform(a: -1, b: 0, c: 0, d: 1, translation: point(2 * axis, 0))))
             }
         }
         guard let rootNode = nodes[draft.root] else { throw ContractError.invalid("Missing F0 ink root") }
@@ -480,7 +512,8 @@ struct Worker {
                     case .diaeresis: kind = .ddot
                     case .ring: kind = .mathring
                     case .caron: kind = .check
-                    case .circumflex, .tilde, .cedilla, .doubleAcute, .circled:
+                    case .doubleAcute: kind = .doubleAcute
+                    case .circumflex, .tilde, .cedilla, .circled:
                         throw unsupported(node, "Text accent needs its exact text-specific or below/full recipe")
                     }
                     let base = try child(body)

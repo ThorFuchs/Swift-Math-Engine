@@ -13,8 +13,15 @@ enum KaTeXBuiltinMacroStage {
 
     /// KaTeX's macros that read the token stream itself rather than expand a
     /// fixed replacement.
-    private static let primitives: Set<String> = ["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
-                                                  "\\@ifnextchar", "\\dots", "\\dotsc", "\\dotso", "\\bra@ket", "\\bra@set"]
+    private static let primitives = Set(["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
+                                         "\\@ifnextchar", "\\dots", "\\dotsc", "\\dotso", "\\bra@ket", "\\bra@set"])
+        .union(untrusted.keys)
+
+    /// KaTeX's commands that need its `trust` setting, with their argument
+    /// counts. Untrusted, as by default, KaTeX draws the command's name in its
+    /// error colour and drops the arguments (src/Parser.ts formatUnsupportedCmd).
+    private static let untrusted: [String: Int] = ["\\href": 2, "\\url": 1, "\\htmlClass": 2, "\\htmlId": 2,
+                                                   "\\htmlStyle": 2, "\\htmlData": 2, "\\includegraphics": 1]
 
     /// Whether \\ or \newline stands outside every group, environment and fence.
     static func breaksLines(_ tape: TeXParserTokenTape) -> Bool {
@@ -31,8 +38,24 @@ enum KaTeXBuiltinMacroStage {
     }
 
     static func applies(to tape: TeXParserTokenTape) -> Bool {
-        tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil
+        tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
             || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
+    }
+
+    /// Whether a token is a whole \verb token of the lexer.
+    static func isVerbatim(_ spelling: String) -> Bool {
+        spelling.hasPrefix("\\verb") && spelling.count > 6
+    }
+
+    /// KaTeX's \verb (src/functions/verb.ts): its text in typewriter type,
+    /// with \verb*'s spaces visible.
+    private static func verbatimSource(_ spelling: String) -> String {
+        let star = spelling.dropFirst(5).first == "*"
+        let text = spelling.dropFirst(star ? 7 : 6).dropLast()
+        let escaped: [Character: String] = ["\\": "\\textbackslash ", "{": "\\{", "}": "\\}", "$": "\\$", "&": "\\&",
+            "#": "\\#", "%": "\\%", "_": "\\_", "^": "\\textasciicircum ", "~": "\\textasciitilde ",
+            " ": star ? "\u{2423}" : "~"]
+        return "\\text{\\texttt{" + text.map { escaped[$0] ?? String($0) }.joined() + "}}"
     }
 
     /// The source that draws KaTeX's \@char{code}: a textord, so a letter is upright.
@@ -90,6 +113,14 @@ enum KaTeXBuiltinMacroStage {
                              range: invocation.token.spellingRange)
         }
         while let head = pending.popLast() {
+            if isVerbatim(head.spelling) {
+                let lexer = TeXLexer(bytes: Array(verbatimSource(head.spelling).utf8), tokenBudget: budgets.tokens)
+                let site = head.token.spellingRange
+                pending += try lexer.scan().map {
+                    (TeXToken(range: site, spellingRange: site, isSpace: $0.isSpace), lexer.spelling($0))
+                }.reversed()
+                continue
+            }
             let choice = choices[head.spelling]
             let body = KaTeXBuiltinMacroTable.definitions[head.spelling]
             // \relax is a no-op; \allowbreak and \nobreak are glyphless spacing
@@ -105,6 +136,15 @@ enum KaTeXBuiltinMacroStage {
                 func failure(_ message: String) -> TeXFailure { TeXFailure(code: .invalidSyntax, message: message, range: site) }
                 var source = ""
                 switch head.spelling {
+                case let name where untrusted[name] != nil:
+                    if name == "\\includegraphics" {
+                        while let next = pending.last, next.token.isSpace { pending.removeLast() }
+                        if pending.last?.spelling == "[" {
+                            while let next = pending.popLast(), next.spelling != "]" {}
+                        }
+                    }
+                    for _ in 0..<untrusted[name]! { _ = try argument(for: head) }
+                    source = "\\textcolor{#cc0000}{\\text{\\textbackslash " + name.dropFirst() + "}}"
                 case "\\message", "\\errmessage":
                     _ = try argument(for: head) // KaTeX logs the argument and draws nothing
                 case "\\show":
