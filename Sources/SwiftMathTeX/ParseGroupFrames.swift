@@ -69,6 +69,15 @@ final class TeXGroupFrame: TeXParseFrame {
         if spelling.hasPrefix("\\"), let stacked = StackedScript(rawValue: String(spelling.dropFirst())) {
             try m.push(TeXStackedFrame(stacked: stacked, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
         }
+        if ["\\kern", "\\mkern", "\\hskip", "\\mskip"].contains(spelling) {
+            // KaTeX's kern.ts: a primitive taking one size argument.
+            p.cursor += 1
+            let size = try p.featureSizeArgument(depth: depth + 1)
+            let end = max(size.origin.spans.last?.end ?? token.range.upperBound, token.range.upperBound)
+            m.finishNode(try p.builder.append(.row([]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+                recipeID: "kern:" + spelling), kern: size.value))
+            return
+        }
         if let atomClass = TeXMathClassFrame.commands[spelling] {
             try m.push(TeXMathClassFrame(atomClass: atomClass, spelling: spelling, token: token, depth: depth)); return
         }

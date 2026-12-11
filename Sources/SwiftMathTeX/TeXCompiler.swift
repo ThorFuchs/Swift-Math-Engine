@@ -141,7 +141,9 @@ final class CompatibilityParser {
             - ([request.sources.primary] + request.sources.definitions).reduce(0) { $0 + $1.text.utf8.count }
         let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
         let tape = !expandMacros ? authored
-            : try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets)
+            : try KaTeXBuiltinMacroStage.expand(
+                try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
+                budgets: request.budgets)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         var symbols = Dictionary(uniqueKeysWithValues: registry.manifest.symbols.map { (Array($0.input.utf8), $0) })
         for symbol in KaTeXExtraSymbols.math where symbols[Array(symbol.input.utf8)] == nil {

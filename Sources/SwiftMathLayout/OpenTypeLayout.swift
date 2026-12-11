@@ -595,6 +595,12 @@ private struct OpenTypeWorker {
             var box = OpenTypeBox(); box.atomClass = .ordinary; box.spacingStyle = style.math; box.spacingSize = size
             values.append(box); return
         }
+        if let kern = node.kern {
+            var box = OpenTypeBox(); box.isExplicitGlue = true
+            box.spacingStyle = style.math; box.spacingSize = size
+            box.width = try OpenTypeSourceLength.points(kern, nominal: request.nominalSize, local: size, data: metrics.data)
+            values.append(box); return
+        }
         if node.glueIntent != nil || node.spaceIntent != nil {
             guard case .row(let children) = node.kind, children.isEmpty,
                   !(node.glueIntent != nil && node.spaceIntent != nil) else {

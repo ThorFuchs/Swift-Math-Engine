@@ -1,0 +1,41 @@
+import XCTest
+import SwiftMathStructural
+
+/// KaTeX's builtin macros (src/macros.ts) and its kerns (src/functions/kern.ts).
+final class BuiltinMacroCommandTests: XCTestCase {
+    private func markup(_ tex: String) throws -> String { try MathMLEngine().render(tex).markup }
+    private func plain(_ tex: String) throws -> String {
+        try markup(tex).replacingOccurrences(of: #" data-[a-z-]+="[^"]*""#, with: "", options: .regularExpression)
+    }
+    private func body(_ tex: String) throws -> String {
+        let text = try plain(tex)
+        guard let start = text.range(of: "<semantics>"), let end = text.range(of: "<annotation") else { return text }
+        return String(text[start.upperBound..<end.lowerBound])
+    }
+
+    func testKernsBecomeSpaces() throws {
+        XCTAssertTrue(try plain(#"a\kern1em b"#).contains(#"<mspace width="1em"></mspace>"#))
+        XCTAssertTrue(try plain(#"a\hskip{2pt}b"#).contains(#"<mspace width="2pt"></mspace>"#))
+        XCTAssertTrue(try plain(#"a\mskip9mu b"#).contains(#"<mspace width="0.5em"></mspace>"#))
+        XCTAssertTrue(try plain(#"a\mkern-3mu b"#).contains("margin-inline-start:-0.166666666667em"))
+        XCTAssertThrowsError(try markup(#"a\kern b"#))
+    }
+
+    func testMacrosExpandToTheirReplacement() throws {
+        XCTAssertEqual(try body(#"\N"#), try body(#"\mathbb{N}"#))
+        XCTAssertEqual(try body(#"a\implies b"#), try body(#"a\;\Longrightarrow\;b"#))
+        XCTAssertEqual(try body(#"\lang x\rang"#), try body(#"\langle x\rangle"#))
+        XCTAssertEqual(try body(#"\Darr"#), try body(#"\Downarrow"#))
+        XCTAssertTrue(try plain(#"\blue{x}"#).contains(##"mathcolor="#6495ed""##))
+    }
+
+    func testArgumentsAndStars() throws {
+        XCTAssertEqual(try body(#"\Bra{x}"#), try body(#"\left\langle x\right|"#))
+        XCTAssertEqual(try body(#"\hspace{1em}x"#), try body(#"\hskip{1em}x"#))
+        XCTAssertThrowsError(try markup(#"\Bra"#))
+    }
+
+    func testAuthoredDefinitionsCanUseBuiltins() throws {
+        XCTAssertEqual(try body(#"\def\nat{\N}\nat"#), try body(#"\mathbb{N}"#))
+    }
+}

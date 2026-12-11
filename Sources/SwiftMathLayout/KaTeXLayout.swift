@@ -304,6 +304,10 @@ struct Worker {
                     box = try authoringSpace(space, node: node, style: style)
                     break
                 }
+                if let kern = node.kern {
+                    box = Box(); box.width = try FeatureGeometry.lengthPoints(kern, nominal: nominal, style: style); box.isGlue = true
+                    break
+                }
                 if let glue = node.glueIntent {
                     box = Box(); box.width = glue.mu / 18 * style.parameters.quad * em; box.isGlue = true
                     break

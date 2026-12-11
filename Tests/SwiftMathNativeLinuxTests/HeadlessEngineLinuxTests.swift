@@ -181,6 +181,20 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testKernsAndBuiltinMacrosOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func width(_ tex: String) throws -> Double {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
+            }
+            // 1em at the default 20pt size; a negative kern pulls back.
+            XCTAssertEqual(try width(#"a\kern1em b"#) - (try width("ab")), 20, accuracy: 1e-6, "\(backend)")
+            XCTAssertLessThan(try width(#"a\mkern-6mu b"#), try width("ab"), "\(backend)")
+            XCTAssertEqual(try width(#"\N"#), try width(#"\mathbb{N}"#), accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try width(#"a\coloneqq b"#), try width(#"a\mathrel{\vcentcolon\mathrel{\mkern-1.2mu}=}b"#), accuracy: 1e-6, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

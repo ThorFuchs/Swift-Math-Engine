@@ -96,6 +96,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let arrow: ExtensibleArrow?
     /// \overset, \underset or \stackrel: a classed `.limits` script.
     package let stacked: StackedScript?
+    /// KaTeX's kern.ts: \kern, \mkern, \hskip and \mskip as an empty row.
+    package let kern: FeatureLength?
     /// A color command's paint for this row and everything inside it.
     package let color: MathColor?
     package let atomClassOverride: AtomClass?
@@ -119,8 +121,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
-                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil) {
-        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: FeatureLength? = nil) {
+        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -239,6 +241,12 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 guard case .scripts(let base, _, .some, .limits) = node.kind, case .row(let empty)? = (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.kind,
                       empty.isEmpty, node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
                     throw ContractError.invalid("An extensible arrow is a limits script over an empty base")
+                }
+            }
+            if node.kern != nil {
+                guard case .row(let children) = node.kind, children.isEmpty, node.spaceIntent == nil, node.glueIntent == nil,
+                      node.atomClassOverride == nil, node.color == nil else {
+                    throw ContractError.invalid("A kern is one empty row")
                 }
             }
             if node.stacked != nil {

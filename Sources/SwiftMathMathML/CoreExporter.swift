@@ -278,7 +278,7 @@ package struct CoreExporter: CoreExporting {
                     var flat: [(NodeID, MathStyle)] = []
                     while let (id, inherited) = stack.popLast(), let node = nodes[id] {
                         let active = node.mathStyle ?? inherited
-                        if operatorContext, node.glueIntent != nil || node.spaceIntent != nil { continue }
+                        if operatorContext, node.glueIntent != nil || node.spaceIntent != nil || node.kern != nil { continue }
                         if transparent(node) {
                             stack.append(contentsOf: node.kind.children.reversed().map { ($0, active) })
                         } else { flat.append((id, active)) }
@@ -580,6 +580,16 @@ package struct CoreExporter: CoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if let kern = node.kern {
+                            // KaTeX's kern.ts exports an mspace; a negative width
+                            // becomes a negative inline margin, as for \!.
+                            let width = Self.kernWidth(kern)
+                            tag = "mspace"
+                            if kern.value < 0 {
+                                attributes += " width=\"0em\" style=\"margin-inline-start:" + width + "\""
+                            } else { attributes += " width=\"" + width + "\"" }
+                            break
+                        }
                         if let space = node.spaceIntent, space.isNegative, w26Presentation, authoringContext,
                            let magnitude = CoreAuthoringSpace.negativeMagnitude(space, style: style) {
                             tag = "mspace"
@@ -1117,6 +1127,27 @@ package struct CoreExporter: CoreExporting {
         }
         guard remaining == 0 else { throw CoreFailure.unsupported("Presentation operator scope left detached nodes") }
         return result
+    }
+
+    /// A kern in a MathML length: CSS units pass through; mu is 1/18 em and
+    /// the TeX-only absolute units are written in points.
+    static func kernWidth(_ length: FeatureLength) -> String {
+        func number(_ value: Double) -> String {
+            var text = String(format: "%.12f", value)
+            while text.hasSuffix("0") { text.removeLast() }
+            if text.hasSuffix(".") { text.removeLast() }
+            return text == "-0" ? "0" : text
+        }
+        switch length.unit {
+        case .em, .ex, .pt, .mm, .cm, .in, .pc, .px: return number(length.value) + length.unit.rawValue
+        case .mu: return number(length.value / 18) + "em"
+        case .bp: return number(length.value * 72.27 / 72) + "pt"
+        case .dd: return number(length.value * 1238 / 1157) + "pt"
+        case .cc: return number(length.value * 14856 / 1157) + "pt"
+        case .nd: return number(length.value * 685 / 642) + "pt"
+        case .nc: return number(length.value * 1370 / 107) + "pt"
+        case .sp: return number(length.value / 65536) + "pt"
+        }
     }
 
     private static func sameBytes(_ lhs: String?, _ rhs: String?) -> Bool {
