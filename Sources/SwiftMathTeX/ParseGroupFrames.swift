@@ -511,9 +511,12 @@ final class TeXBoxFrame: TeXParseFrame {
     let depth: Int
     let primitive: Bool
     private var waiting = false
-    init(spelling: String, intent: BoxIntent, text: Bool, token: TeXToken, depth: Int, primitive: Bool) {
+    /// The enclosing text's style, for a box read inside text.
+    let textStyle: TextStyleIntent?
+    init(spelling: String, intent: BoxIntent, text: Bool, token: TeXToken, depth: Int, primitive: Bool,
+         textStyle: TextStyleIntent? = nil) {
         self.spelling = spelling; self.intent = intent; self.text = text
-        self.token = token; self.depth = depth; self.primitive = primitive
+        self.token = token; self.depth = depth; self.primitive = primitive; self.textStyle = textStyle
     }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
@@ -524,7 +527,8 @@ final class TeXBoxFrame: TeXParseFrame {
             if text {
                 guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
                 // The text frame reads this command token as its own and its braced argument.
-                try m.descend(self, TeXTextFrame(command: .roman, outerStyle: .init(), depth: depth + 1)); return
+                try m.descend(self, textStyle.map { TeXTextFrame(command: .text, outerStyle: $0, depth: depth + 1) }
+                    ?? TeXTextFrame(command: .roman, outerStyle: .init(), depth: depth + 1)); return
             }
             p.cursor += 1
             if case .smash = intent { try smashOption(p) }

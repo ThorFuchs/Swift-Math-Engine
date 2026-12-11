@@ -14,7 +14,11 @@ final class TeXTextFrame: TeXParseFrame {
     }
     /// Commands KaTeX reads alike in text and math: each is parsed as math
     /// and kept in the text as an implicit math transition.
-    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox"]
+    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox",
+        "\\,", "\\:", "\\;", "\\!", "\\>", "\\quad", "\\qquad", "\\enspace", "\\thinspace", "\\medspace",
+        "\\thickspace", "\\negthinspace", "\\negmedspace", "\\negthickspace", "\\enskip"]
+    /// KaTeX's enclosures and laps that text allows: their argument stays text.
+    static let textBoxes: Set<String> = ["\\sout", "\\cancel", "\\bcancel", "\\xcancel", "\\llap", "\\rlap", "\\clap"]
     let command: TextStyleCommand
     let outerStyle: TextStyleIntent
     let depth: Int
@@ -148,6 +152,12 @@ final class TeXTextFrame: TeXParseFrame {
                                     recipe: size.map { "size:" + $0.command } ?? "style:" + spelling)
                 try m.descend(self, TeXTextFrame(command: .text, outerStyle: style, depth: depth + 1,
                                                  replacement: style, remainder: true))
+                return
+            }
+            if Self.textBoxes.contains(spelling), let box = TeXBoxFrame.commands[spelling] {
+                pending = .command(open: token.spellingRange)
+                try m.descend(self, TeXBoxFrame(spelling: spelling, intent: box.intent, text: true, token: token,
+                                                depth: depth + 1, primitive: false, textStyle: style))
                 return
             }
             if Self.embeddedCommands.contains(spelling) {

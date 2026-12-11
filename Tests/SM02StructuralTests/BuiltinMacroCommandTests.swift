@@ -87,6 +87,23 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"\bra@ket{a}"#))
     }
 
+    func testDocumentationLeftovers() throws {
+        XCTAssertEqual(try body("a%comment"), try body("a"))
+        XCTAssertEqual(try body("a%c\nb"), try body("ab"))
+        for (accent, math) in [(#"\'"#, #"\acute"#), (#"\^"#, #"\hat"#), (#"\""#, #"\ddot"#), (#"\v"#, #"\check"#),
+                               (#"\r"#, #"\mathring"#), (#"\u"#, #"\breve"#), (#"\="#, #"\bar"#), (#"\~"#, #"\tilde"#)] {
+            XCTAssertEqual(try body(accent + "{a}"), try body(math + "{a}"), accent)
+        }
+        XCTAssertTrue(try plain(#"\text{\'{a}}"#).contains("<mtext"))
+        XCTAssertTrue(try plain(#"\text{\sout{abc}}"#).contains(#"<menclose notation="horizontalstrike"><mrow><mtext"#))
+        XCTAssertTrue(try plain(#"{=}\llap{/\,}"#).contains(#"width="0px""#))
+        XCTAssertTrue(try plain(#"\text{a\,b}"#).contains(#"<mspace width="0.166666666667em">"#))
+        XCTAssertEqual(try body(#"a\\b"#), try body(#"\begin{array}{l}a\\b\end{array}"#))
+        XCTAssertEqual(try body(#"a\newline b"#), try body(#"a\\b"#))
+        XCTAssertEqual(try body(#"\begin{matrix}a\\b\end{matrix}"#).contains("mtable"), true)
+        XCTAssertThrowsError(try markup(#"{a\\b}"#))
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))

@@ -60,12 +60,9 @@ struct TeXLexer {
             let start = cursor
             let byte = bytes[cursor]
             if byte == 37 && !isCombiningMark(at: cursor + 1) { // Only a bare percent token starts a comment.
+                // KaTeX warns, and reads nothing more, when no newline ends a comment.
                 while cursor < bytes.count && bytes[cursor] != 10 { cursor += 1 }
-                guard cursor < bytes.count else {
-                    throw TeXFailure(code: .unsupportedFeature,
-                        message: "Unterminated comment requires an unadmitted strict-warning policy", range: start..<cursor)
-                }
-                cursor += 1
+                if cursor < bytes.count { cursor += 1 }
                 continue
             }
             var space = false

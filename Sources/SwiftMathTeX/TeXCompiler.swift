@@ -147,7 +147,7 @@ final class CompatibilityParser {
         let tape = !expandMacros ? authored
             : try KaTeXBuiltinMacroStage.expand(
                 try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
-                budgets: request.budgets, family: { spelling in
+                budgets: request.budgets, display: request.mode == .display, family: { spelling in
                     switch symbols[Array(spelling.utf8)]?.atomClass {
                     case .binary: .binary
                     case .relation: .relation

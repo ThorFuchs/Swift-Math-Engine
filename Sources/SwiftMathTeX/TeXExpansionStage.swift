@@ -11,6 +11,11 @@ enum TeXExpansionStage {
     static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]
     /// Latin-1 letters KaTeX reads as text even in math.
     static let latin1Text: Set<String> = ["Ð", "Þ", "þ"]
+    /// KaTeX's text accents in math draw the same Main glyphs as these math
+    /// accents (src/functions/accent.ts); \H and \c have none.
+    static let mathTextAccents: [String: String] = [
+        "\\'": "\\acute", "\\`": "\\grave", "\\^": "\\hat", "\\~": "\\tilde", "\\=": "\\bar",
+        "\\u": "\\breve", "\\.": "\\dot", "\\\"": "\\ddot", "\\r": "\\mathring", "\\v": "\\check"]
     /// KaTeX's assignment prefixes and primitives that act on the token stream.
     static let assignmentPrimitives: Set<String> = ["\\global", "\\long", "\\let", "\\futurelet", "\\noexpand"]
     /// What KaTeX's \global and \long may prefix.
@@ -23,6 +28,7 @@ enum TeXExpansionStage {
     static func isIdentity(_ tape: TeXParserTokenTape) -> Bool {
         !tape.spellings.contains {
             definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
+                || mathTextAccents[$0] != nil
                 || latin1Text.contains($0)
         }
     }
@@ -119,7 +125,8 @@ enum TeXExpansionStage {
             guard let popped = try state.pop(from: &stream) else { break }
             // A name let to a token reads as that token, at the name's place.
             let binding = state.letBinding(of: popped.spelling)
-            let spelling = binding?.spelling ?? popped.spelling
+            var spelling = binding?.spelling ?? popped.spelling
+            if !inText, let accent = mathTextAccents[spelling] { spelling = accent }
             let token = popped
             if !inText, latin1Text.contains(spelling) {
                 for piece in ["\\text", "{", spelling, "}"] { try emit(token, as: piece) }

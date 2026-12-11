@@ -16,6 +16,20 @@ enum KaTeXBuiltinMacroStage {
     private static let primitives: Set<String> = ["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
                                                   "\\@ifnextchar", "\\dots", "\\dotsc", "\\dotso", "\\bra@ket", "\\bra@set"]
 
+    /// Whether \\ or \newline stands outside every group, environment and fence.
+    static func breaksLines(_ tape: TeXParserTokenTape) -> Bool {
+        var depth = 0
+        for spelling in tape.spellings {
+            switch spelling {
+            case "{", "\\begin", "\\left": depth += 1
+            case "}", "\\end", "\\right": depth -= 1
+            case "\\\\", "\\newline": if depth == 0 { return true }
+            default: break
+            }
+        }
+        return false
+    }
+
     static func applies(to tape: TeXParserTokenTape) -> Bool {
         tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil
             || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
@@ -33,12 +47,25 @@ enum KaTeXBuiltinMacroStage {
     }
 
     /// `family` gives a symbol's atom family, which KaTeX's \dots reads.
-    static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets,
+    static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets, display: Bool = false,
                        family: (String) -> KaTeX0191Dots.AtomFamily? = { _ in nil }) throws -> TeXParserTokenTape {
-        guard applies(to: tape) else { return tape }
+        guard applies(to: tape) || breaksLines(tape) else { return tape }
         typealias Item = (token: TeXToken, spelling: String)
         // The pending input, last element first.
         var pending: [Item] = zip(tape.tokens, tape.spellings).reversed().map { ($0, $1) }
+        if breaksLines(tape), let first = tape.tokens.first, let last = tape.tokens.last {
+            // KaTeX's newline (src/functions/cr.ts) outside any group breaks the
+            // formula: display lines are centred, inline lines start flush left.
+            func lexed(_ source: String, at token: TeXToken) throws -> [Item] {
+                let lexer = TeXLexer(bytes: Array(source.utf8), tokenBudget: budgets.tokens)
+                return try lexer.scan().map {
+                    (TeXToken(range: token.range, spellingRange: token.spellingRange, isSpace: $0.isSpace), lexer.spelling($0))
+                }
+            }
+            let open = try lexed(display ? "\\begin{gathered}" : "\\begin{array}{l}", at: first)
+            let close = try lexed(display ? "\\end{gathered}" : "\\end{array}", at: last)
+            pending = close.reversed() + pending + open.reversed()
+        }
         var tokens: [TeXToken] = [], spellings: [String] = []
         var steps = 0
         func argument(for invocation: Item) throws -> [Item] {

@@ -97,7 +97,7 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
 }
 
 @Test func unsupportedMacrosAndRegistryMismatchNeverCompileOrLeakState() throws {
-    for text in ["\\x", "\\limits", "\\sum\\limits_1", "\\Fraction{1}{2}", "x% tail"] {
+    for text in ["\\x", "\\limits", "\\sum\\limits_1", "\\Fraction{1}{2}"] {
         #expect(try rejection(text).first?.code == .unsupportedFeature)
     }
     let compiler = try TeXCompiler()
