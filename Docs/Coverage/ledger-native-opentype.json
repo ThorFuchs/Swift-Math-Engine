@@ -1,5 +1,5 @@
 {
-"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1455, "total": 1456}, "fixtures": {"covered": 217, "total": 217}},
+"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1456, "total": 1456}, "fixtures": {"covered": 217, "total": 217}},
 "surfaces": [
 {"key": "e26.surface.51a7cafb6a2474e39bb47086", "label": "environments \\begin{Bmatrix*}...\\end{Bmatrix*}", "status": "covered", "example": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}"},
 {"key": "e26.surface.db8079737540b2140de8b1d6", "label": "environments \\begin{Bmatrix}...\\end{Bmatrix}", "status": "covered", "example": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"},
@@ -52,7 +52,7 @@
 {"key": "e26.surface.3fd999c06f86e141e3b218db", "label": "functions \\Bigl", "status": "covered", "example": "\\left( x\\Bigl| x\\right)"},
 {"key": "e26.surface.ee690d1ff89fd3e3a2999b21", "label": "functions \\Bigm", "status": "covered", "example": "\\left( x\\Bigm| x\\right)"},
 {"key": "e26.surface.b26f7fded0c6738d8a0a661c", "label": "functions \\Bigr", "status": "covered", "example": "\\left( x\\Bigr| x\\right)"},
-{"key": "e26.surface.501d7c4df8d46c2a34070c4c", "label": "functions \\H", "status": "covered", "example": "\\text{\\H{a}}"},
+{"key": "e26.surface.501d7c4df8d46c2a34070c4c", "label": "functions \\H", "status": "covered", "example": "\\H{x}"},
 {"key": "e26.surface.854df797c8fc40180aae0c30", "label": "functions \\Huge", "status": "covered", "example": "\\Huge"},
 {"key": "e26.surface.c574f2734500323673c11660", "label": "functions \\LARGE", "status": "covered", "example": "\\LARGE"},
 {"key": "e26.surface.25cd37ad705933e8f05284e2", "label": "functions \\Large", "status": "covered", "example": "\\Large"},
@@ -3737,7 +3737,7 @@
 {"key": "docs/supported.md:44#0", "label": "$\\text{'{a}}$ `'{a}`", "status": "covered", "example": "\\'{a}"},
 {"key": "docs/supported.md:44#1", "label": "$\\text{'{a}}$ `'{a}`", "status": "covered", "example": "\\~{a}"},
 {"key": "docs/supported.md:44#2", "label": "$\\text{'{a}}$ `'{a}`", "status": "covered", "example": "\\.{a}"},
-{"key": "docs/supported.md:44#3", "label": "$\\text{'{a}}$ `'{a}`", "status": "missing", "example": "\\H{a}"},
+{"key": "docs/supported.md:44#3", "label": "$\\text{'{a}}$ `'{a}`", "status": "covered", "example": "\\H{a}"},
 {"key": "docs/supported.md:663#0", "label": "$\\text{---}$ `\\text{---}`", "status": "covered", "example": "\\text{---}"},
 {"key": "docs/supported.md:663#1", "label": "$\\text{---}$ `\\text{---}`", "status": "covered", "example": "\\dotsm"},
 {"key": "docs/supported.md:663#2", "label": "$\\text{---}$ `\\text{---}`", "status": "covered", "example": "\\dagger"},

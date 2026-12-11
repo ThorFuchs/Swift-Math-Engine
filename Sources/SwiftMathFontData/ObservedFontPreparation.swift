@@ -128,7 +128,17 @@ package enum OpenTypeObservedPreparation {
             let inventory = try OpenTypeW24FontInventory(data: data)
             physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
         }
-        let physical = Dictionary(uniqueKeysWithValues: try measure(physicalGlyphs).map { ($0.glyph, $0) })
+        // The accents of the living grammar beyond the frozen envelope, from the font's own cmap.
+        var latestGlyphs: [UInt32: GlyphID] = [:]
+        if structural {
+            for scalar in OpenTypeLatestAccents.scalars { if let glyph = try? data.glyph(for: scalar) { latestGlyphs[scalar] = glyph } }
+        }
+        let measured = Set(physicalGlyphs + latestGlyphs.values).sorted { $0.rawValue < $1.rawValue }
+        let physical = Dictionary(uniqueKeysWithValues: try measure(measured).map { ($0.glyph, $0) })
+        let latestAccents = try latestGlyphs.mapValues { glyph -> OpenTypeGlyphMeasurement in
+            guard let measurement = physical[glyph] else { throw ContractError.invalid("Missing latest accent observation") }
+            return measurement
+        }
         var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
         for record in scalars {
             if let id = record.glyph {
@@ -138,6 +148,7 @@ package enum OpenTypeObservedPreparation {
         }
         let closure = try FontClosure(resolution: .openTypeMath(identity), fonts: [identity.font], stage: .observed)
         return try .init(identity: identity, closure: closure, data: data, ownerIdentity: ownerIdentity, glyphs: glyphs,
-                         profile: profile, physicalGlyphs: physical, accentRoles: accentRoles, decorationRoles: decorationRoles)
+                         profile: profile, physicalGlyphs: physical, accentRoles: accentRoles, decorationRoles: decorationRoles,
+                         latestAccents: latestAccents)
     }
 }

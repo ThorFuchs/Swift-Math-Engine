@@ -360,6 +360,19 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testDoubleAcuteInMathOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            // \H sits over its base like \acute, without widening it.
+            let accented = try metrics(#"\H{a}"#), plain = try metrics("a")
+            XCTAssertEqual(accented.advance.value, plain.advance.value, accuracy: 1e-6, "\(backend)")
+            XCTAssertGreaterThan(accented.ascent.value, plain.ascent.value, "\(backend)")
+        }
+    }
+
     func testCommutativeDiagramsOnEveryBackend() throws {
         let engine = HeadlessEngine()
         let tex = #"\begin{CD}X @<{f\circ g}<\mathrm{h}< Y @. Z\\ @VgVyV @| @AqApA\\ U @>>> V @= W\end{CD}"#

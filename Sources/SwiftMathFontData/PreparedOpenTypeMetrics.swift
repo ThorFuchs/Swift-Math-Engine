@@ -14,6 +14,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
     package let data: OpenTypeFontData
     package let scriptPercentage, scriptScriptPercentage: MathPercentage
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
+    /// The accents of `OpenTypeLatestAccents` that this font maps, measured.
+    private let latestAccents: [UInt32: OpenTypeGlyphMeasurement]
     package let everydayInventory: OpenTypeW24FontInventory?
     package let structuralInventory: OpenTypeW25FontInventory?
     package let physicalAccentRoles: OpenTypeAccentRoleInventory?
@@ -25,7 +27,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
     package init(identity: OpenTypeMathResourceIdentity, closure: FontClosure, data: OpenTypeFontData, ownerIdentity: UUID,
                  glyphs: [UInt32: OpenTypeGlyphMeasurement], profile: LayoutProfile,
                  physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement] = [:], accentRoles: OpenTypeAccentRoleInventory? = nil,
-                 decorationRoles: OpenTypeDecorationRoleInventory? = nil) throws {
+                 decorationRoles: OpenTypeDecorationRoleInventory? = nil,
+                 latestAccents: [UInt32: OpenTypeGlyphMeasurement] = [:]) throws {
         metricsRevision = try OpenTypeMathContract.metricsRevision(for:profile)
         layoutPolicy = try OpenTypeMathContract.layoutPolicy(for:profile)
         self.profile = profile
@@ -57,7 +60,19 @@ package struct PreparedOpenTypeMetrics: Sendable {
         }
         do {
             let expectedPhysical = everyday?.physicalGlyphs ?? structural?.physicalGlyphs ?? []
-            guard Set(physicalGlyphs.keys) == Set(expectedPhysical+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? [])) else {
+            guard latestAccents.isEmpty || isStructural,
+                  latestAccents.keys.allSatisfy(OpenTypeLatestAccents.scalars.contains) else {
+                throw ContractError.invalid("Latest accents outside their finite set")
+            }
+            for (scalar, measurement) in latestAccents {
+                guard measurement.glyph == (try data.glyph(for: scalar)), let physical = physicalGlyphs[measurement.glyph],
+                      physical.advance == measurement.advance, physical.inkX == measurement.inkX, physical.inkY == measurement.inkY,
+                      physical.inkWidth == measurement.inkWidth, physical.inkHeight == measurement.inkHeight else {
+                    throw ContractError.invalid("Latest accent glyph/data identity mismatch")
+                }
+            }
+            let latest = latestAccents.values.map(\.glyph)
+            guard Set(physicalGlyphs.keys) == Set(expectedPhysical+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? [])+latest) else {
                 throw ContractError.invalid("Physical closure mismatch")
             }
             for (id, measurement) in physicalGlyphs {
@@ -77,6 +92,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
         scriptPercentage = try data.percentage(.script)
         scriptScriptPercentage = try data.percentage(.scriptScript)
         self.identity = identity; self.closure = closure; self.data = data; self.glyphs = glyphs; self.ownerIdentity = ownerIdentity
+        self.latestAccents = latestAccents
         self.physicalGlyphs = physicalGlyphs
         physicalAccentRoles = accentRoles
         self.decorationRoles = decorationRoles
@@ -91,6 +107,12 @@ package struct PreparedOpenTypeMetrics: Sendable {
     }
 
     package func glyph(for scalar: UInt32) throws -> OpenTypeGlyphMeasurement {
+        if OpenTypeLatestAccents.scalars.contains(scalar) {
+            guard let glyph = latestAccents[scalar] else {
+                throw OpenTypeDecodeFailure.missing("Latest accent absent from the pinned font")
+            }
+            return glyph
+        }
         let selected = profile == .openTypeW24 ? OpenTypeW24Contract.logicalScalars : OpenTypeW26DotlessContract.logicalScalars
         guard selected.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Scalar outside the exact logical source envelope")
