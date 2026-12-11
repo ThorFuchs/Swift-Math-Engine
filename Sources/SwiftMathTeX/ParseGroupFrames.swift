@@ -63,6 +63,10 @@ final class TeXGroupFrame: TeXParseFrame {
         if let size = MathSize(command: spelling) {
             try m.push(TeXSizeFrame(size: size, token: token, depth: depth, primitive: primitive)); return
         }
+        if let command = TeXBoxFrame.commands[spelling] {
+            try m.push(TeXBoxFrame(spelling: spelling, intent: command.intent, text: command.text,
+                                   token: token, depth: depth, primitive: primitive)); return
+        }
         if let command = p.commands[spelling] {
             try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
         }
@@ -174,6 +178,68 @@ final class TeXSizeFrame: TeXParseFrame {
         let body = try m.takeNode()
         m.finishNode(try p.builder.append(.row([body]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<max(token.range.upperBound, p.span(of: body).end))],
             recipeID: "size:" + size.command), mathSize: size))
+    }
+}
+
+/// KaTeX's box commands: phantom.js, smash.js and lap.js. \llap, \rlap and
+/// \clap are KaTeX macros for the math laps of a \textrm argument.
+final class TeXBoxFrame: TeXParseFrame {
+    static let commands: [String: (intent: BoxIntent, text: Bool)] = [
+        "\\phantom": (.phantom, false), "\\hphantom": (.horizontalPhantom, false),
+        "\\vphantom": (.verticalPhantom, false), "\\smash": (.smash(height: true, depth: true), false),
+        "\\mathllap": (.lap(.left), false), "\\mathrlap": (.lap(.right), false), "\\mathclap": (.lap(.center), false),
+        "\\llap": (.lap(.left), true), "\\rlap": (.lap(.right), true), "\\clap": (.lap(.center), true)
+    ]
+    let spelling: String
+    var intent: BoxIntent
+    let text: Bool
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var waiting = false
+    init(spelling: String, intent: BoxIntent, text: Bool, token: TeXToken, depth: Int, primitive: Bool) {
+        self.spelling = spelling; self.intent = intent; self.text = text
+        self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if !waiting {
+            // KaTeX's defineFunction default: not allowed as a bare argument.
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            waiting = true
+            if text {
+                guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
+                // The text frame reads this command token as its own and its braced argument.
+                try m.descend(self, TeXTextFrame(command: .roman, outerStyle: .init(), depth: depth + 1)); return
+            }
+            p.cursor += 1
+            if case .smash = intent { try smashOption(p) }
+            try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1)); return
+        }
+        let body: NodeID, end: Int
+        if text { body = try m.takeNode(); end = p.span(of: body).end }
+        else { let argument = try m.takeBody(); body = argument.body; end = argument.range.upperBound }
+        m.finishNode(try p.builder.append(.group(body), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+            recipeID: "box:" + spelling), boxIntent: intent))
+    }
+    /// smash.js: [tb] letters select height and depth; any other letter selects
+    /// neither, and an absent option selects both.
+    private func smashOption(_ p: CompatibilityParser) throws {
+        let start = p.cursor
+        p.skipSpaces()
+        guard p.cursor < p.limit, p.text(at: p.cursor) == "[" else { p.cursor = start; return }
+        let window = try p.prepareArgumentWindow(optional: true, depth: depth + 1)
+        var height = false, depth = false
+        for index in p.cursor..<p.limit where !p.tokens[index].isSpace {
+            switch p.text(at: index) {
+            case "t": height = true
+            case "b": depth = true
+            default: height = false; depth = false
+            }
+            if !["t", "b"].contains(p.text(at: index)) { break }
+        }
+        p.limit = window.outerLimit; p.cursor = window.after
+        intent = .smash(height: height, depth: depth)
     }
 }
 

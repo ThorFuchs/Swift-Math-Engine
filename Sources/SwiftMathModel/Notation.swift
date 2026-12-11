@@ -34,6 +34,29 @@ package enum NotationKind: Codable, Hashable, Sendable {
     }
 }
 
+/// KaTeX's box commands (src/functions/phantom.js, smash.js, lap.js).
+package enum BoxIntent: Codable, Hashable, Sendable {
+    /// Measured like its body, drawn invisibly; its atoms keep their spacing.
+    case phantom
+    /// The body's width, no height or depth, drawn invisibly.
+    case horizontalPhantom
+    /// The body's height and depth, no width, drawn invisibly.
+    case verticalPhantom
+    /// Drawn, with no height and/or no depth.
+    case smash(height: Bool, depth: Bool)
+    /// Drawn with no width, overlapping the material to its side.
+    case lap(LapAlignment)
+}
+
+package enum LapAlignment: String, Codable, Hashable, Sendable {
+    /// \mathllap: the body ends at the current point.
+    case left
+    /// \mathrlap: the body starts at the current point.
+    case right
+    /// \mathclap: the body is centred on the current point.
+    case center
+}
+
 package struct NotationNode: Codable, Hashable, Sendable {
     package let id: NodeID
     package let kind: NotationKind
@@ -44,6 +67,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let mathStyle: MathStyle?
     /// A sizing command's size for this row and everything inside it.
     package let mathSize: MathSize?
+    /// A box command's change to how its group body is measured and drawn.
+    package let boxIntent: BoxIntent?
     package let atomClassOverride: AtomClass?
     package let fontRecipe: FontAtomRecipe?
     package let operatorIntent: OperatorIntent?
@@ -64,8 +89,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil) {
-        self.mathSize = mathSize
+                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil) {
+        self.mathSize = mathSize; self.boxIntent = boxIntent
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -166,6 +191,12 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             if node.mathSize != nil {
                 guard case .row = node.kind, node.mathStyle == nil else {
                     throw ContractError.invalid("A size applies to a row without its own style")
+                }
+            }
+            if node.boxIntent != nil {
+                guard case .group = node.kind, node.decorationIntent == nil, node.textIntent == nil,
+                      node.fontScope == nil, node.mathStyle == nil, node.operatorIntent == nil else {
+                    throw ContractError.invalid("A box command applies to a plain group")
                 }
             }
             if node.fontScope != nil {

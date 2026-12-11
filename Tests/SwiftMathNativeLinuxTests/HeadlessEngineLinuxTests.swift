@@ -38,6 +38,22 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testBoxCommandsChangeMeasuresNotDrawing() throws {
+        let engine = HeadlessEngine()
+        func metrics(_ tex: String) throws -> FormulaMetrics {
+            try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(.kaTeXFonts))).metrics)
+        }
+        let y = try metrics("y")
+        XCTAssertEqual(try metrics(#"\phantom{y}"#).advance, y.advance)
+        XCTAssertEqual(try metrics(#"\mathrlap{y}"#).advance.value, 0)
+        XCTAssertEqual(try metrics(#"\vphantom{y}"#).advance.value, 0)
+        XCTAssertEqual(try metrics(#"\vphantom{y}"#).descent, y.descent)
+        XCTAssertEqual(try metrics(#"\smash[b]{y}"#).descent.value, 0)
+        XCTAssertEqual(try metrics(#"\hphantom{y}"#).advance, y.advance)
+        // A phantom keeps its atoms' spacing: an invisible binary operator.
+        XCTAssertEqual(try metrics(#"a\phantom{+}b"#).advance, try metrics("a+b").advance)
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

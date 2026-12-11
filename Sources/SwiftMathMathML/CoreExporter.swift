@@ -617,6 +617,34 @@ package struct CoreExporter: CoreExporting {
                             content.append(.raw("<mo lspace=\"0em\" rspace=\"0em\">&#x2061;</mo>"))
                         }
                     case .group(let body):
+                        if let box = node.boxIntent {
+                            // KaTeX phantom.js, smash.js and lap.js mathmlBuilders.
+                            let phantom = [CoreEvent.raw("<mphantom>"), .node(body, style), .raw("</mphantom>")]
+                            switch box {
+                            case .phantom: tag = "mphantom"; content = [.node(body, style)]
+                            case .horizontalPhantom:
+                                tag = "mpadded"; attributes += " height=\"0px\" depth=\"0px\""; content = phantom
+                            case .verticalPhantom:
+                                tag = "mpadded"; attributes += " width=\"0px\""; content = phantom
+                            case .smash(let height, let depth):
+                                tag = "mpadded"; content = [.node(body, style)]
+                                if height { attributes += " height=\"0px\"" }
+                                if depth { attributes += " depth=\"0px\"" }
+                            case .lap(let alignment):
+                                tag = "mpadded"; content = [.node(body, style)]
+                                switch alignment {
+                                case .left: attributes += " lspace=\"-1width\""
+                                case .center: attributes += " lspace=\"-0.5width\""
+                                case .right: break
+                                }
+                                attributes += " width=\"0px\""
+                            }
+                            if content.count > 1 {
+                                elementCount += 1
+                                guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Box wrapper element budget exhausted") }
+                            }
+                            break
+                        }
                         if case .accent(let command, _, _) = node.textIntent {
                             guard let scalar = UnicodeScalar(command.presentationScalar) else {
                                 throw CoreFailure.unsupported("Text accent needs its exact selected source and logical mark")

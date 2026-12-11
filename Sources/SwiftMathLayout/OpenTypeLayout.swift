@@ -401,6 +401,9 @@ private struct OpenTypeWorker {
         }
         // Explicit declarations remain noncramped. Keep this size read
         // before kind dispatch, including unsupported-node failures.
+        if node.boxIntent != nil {
+            throw Unsupported(message:"Box commands are not selected on OpenType math faces",spans:node.origin.spans)
+        }
         var style = node.mathStyle.map { inherited.explicit($0) } ?? inherited
         if let textSize = node.mathSize { style = style.sized(textSize) }
         let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
