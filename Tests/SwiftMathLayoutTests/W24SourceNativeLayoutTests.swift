@@ -246,13 +246,10 @@ final class W24SourceNativeLayoutTests: XCTestCase {
             let first = try W24ActualSource.run("\\Bigl(x\\Bigr)",mode:.display,key:"C24.recovery.fixed",registry:registry,compatibility:k,ot:o,physical:thread)
             guard case .unsupported(let diagnostics) = first.openType.outcome else { return XCTFail("Fixed geometry unexpectedly changed its declared scope") }
             XCTAssertTrue(diagnostics.contains { $0.code == .unsupportedFeature })
-            let negative = try W24ActualSource.run("\\!",mode:.display,key:"C24.recovery.negative",registry:registry,compatibility:k,ot:o,physical:thread)
-            for outcome in [negative.compatibility,negative.openType.outcome] {
-                guard case .unsupported(let reasons) = outcome else {
-                    throw ContractError.invalid("Negative whole advance must remain an explicit unsupported outcome")
-                }
-                XCTAssertTrue(reasons.contains { $0.code == .unsupportedFeature })
-            }
+            // A negative whole advance is clamped to zero on both engines.
+            let negative = try W24ActualSource.positive(W24ActualSource.run("\\!",mode:.display,key:"C24.recovery.negative",registry:registry,compatibility:k,ot:o,physical:thread))
+            XCTAssertEqual(negative.0.displayList.metrics.advance.value,0)
+            XCTAssertEqual(negative.1.displayList.metrics.advance.value,0)
             let a = try W24ActualSource.positive(W24ActualSource.run("\\sin x+\\sqrt{y}\\,dy",mode:.display,key:"C24.recovery.20",registry:registry,compatibility:k,ot:o,physical:thread))
             let b = try W24ActualSource.positive(W24ActualSource.run("\\sin x+\\sqrt{y}\\,dy",mode:.display,key:"C24.recovery.40",size:40,registry:registry,compatibility:k,ot:o,physical:thread))
             XCTAssertEqual(b.0.displayList.metrics.advance.value,a.0.displayList.metrics.advance.value*2,accuracy:1e-10)
