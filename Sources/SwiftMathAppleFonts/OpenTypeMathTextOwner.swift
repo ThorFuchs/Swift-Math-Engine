@@ -35,7 +35,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
             throw ContractError.invalid("Combined owner requires the math face's exact text faces and a positive size")
         }
         self.mathFace = mathFace
-        let identity: OpenTypeMathResourceIdentity = try (profile == .openTypeSharedText) ? OpenTypeMathResourceIdentity.w26Dotless(mathFace) : .w24(mathFace)
+        let identity: OpenTypeMathResourceIdentity = try .w26Dotless(mathFace)
         let mathOwner = try OpenTypeFontProvider(data: mathData, identity: identity, profile: profile,
                                                 physicalRoleData: physicalRoleData, decorationRoleData: decorationRoleData)
         do {

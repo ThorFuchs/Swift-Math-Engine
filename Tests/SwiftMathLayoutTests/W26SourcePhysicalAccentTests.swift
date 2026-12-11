@@ -16,11 +16,11 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
     private func run(_ source: String, key: String, mode: MathMode, owner: OpenTypeFontProvider,
                      registry: RegistrySnapshot) throws -> (ValidatedNotationDocument, OpenTypeLayoutEvaluation) {
         let profile = owner.profile
-        guard profile == .openTypeW25V5 else {
+        guard profile == .openTypeSharedText else {
             throw ContractError.invalid("Accent test requires the structural dotless owner")
         }
         let providerProducer = OpenTypeW26DotlessContract.providerProducer
-        let layoutProducer = OpenTypeW26DotlessContract.layoutProducer
+        let layoutProducer = try OpenTypeLayout.revision(for: profile)
         let input = try CompileRequest(sources:.init(primary:.init(key:.init(documentID:key,revision:1),
             text:source,profile:W24Contract.sourceProfile)),registry:registry.identity,mode:mode)
         guard case .compiled(let document) = try TeXCompiler(registry:registry).compile(input) else {
@@ -108,7 +108,7 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
         let controls: [(String,Int?)] = [("i",0),(#"\utilde{i}"#,0),(#"\hat{\imath}"#,0),(#"\hat{ij}"#,0),
             (#"\hat{i}"#,1),(#"\hat{\mathbf{j}}"#,1),(#"\hat{i}_k^2"#,1),(#"\hat{\hat{i}}"#,1),(#"\hat{{i}}"#,nil)]
         try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26DotlessData(),identity:OpenTypeW26DotlessContract.resources,
-            profile:.openTypeW25V5,maximumRequests:40,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
+            profile:.openTypeSharedText,maximumRequests:40,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
             decorationRoleData:OpenTypeMathResources.w26DecorationRolesData()) { owner in
             for (scalar,expected) in [(UInt32(0x1D6A4),UInt16(3929)),(UInt32(0x1D6A5),UInt16(3930))] {
                 let glyph = try owner.metrics.glyph(for:scalar).glyph
@@ -142,7 +142,7 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let sources = [#"\widehat{\hat{i}}"#,#"\widehat{\hat{AB}}"#,#"\widehat{\frac{}{}}"#,#"\widehat{}"#]
         try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26DotlessData(),identity:OpenTypeW26DotlessContract.resources,
-            profile:.openTypeW25V5,maximumRequests:8,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
+            profile:.openTypeSharedText,maximumRequests:8,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
             decorationRoleData:OpenTypeMathResources.w26DecorationRolesData()) { owner in
             for mode in [MathMode.inline,.display] {
                 for (ordinal,source) in sources.enumerated() {

@@ -9,7 +9,7 @@ final class OpenTypeW26DotlessFontInventoryTests: XCTestCase {
         let resource = try OpenTypeW26DotlessContract.resources
         let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW26DotlessData()),
             resource:resource.font,mathSHA256:resource.mathSHA256)
-        let successor = try OpenTypeW25FontInventory(data:data,profile:.openTypeW25V5)
+        let successor = try OpenTypeW25FontInventory(data:data,profile:.openTypeSharedText)
         let added: Set<UInt32> = [0x1D6A4,0x1D6A5]
         XCTAssertEqual(Set(successor.scalars.map(\.logicalScalar)).subtracting(OpenTypeW25Contract.logicalScalars),added)
         XCTAssertEqual(successor.scalars.count,OpenTypeW25Contract.logicalScalars.count+2)

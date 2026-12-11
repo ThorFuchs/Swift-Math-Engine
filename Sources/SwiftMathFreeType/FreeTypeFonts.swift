@@ -119,17 +119,16 @@ package final class FreeTypeOpenTypeMath {
     private let font: FreeTypeOutlineFont
 
     package init(face: OpenTypeMathFace, profile: LayoutProfile) throws {
-        let structural = profile != .openTypeW24
-        let identity: OpenTypeMathResourceIdentity = try structural ? .w26Dotless(face) : .w24(face)
-        let bytes = try OpenTypeMathResources.mathData(face, structural ? .dotless : .w24)
+        let identity: OpenTypeMathResourceIdentity = try .w26Dotless(face)
+        let bytes = try OpenTypeMathResources.mathData(face, .dotless)
         let data = try OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)
         let font = try FreeTypeOutlineFont(bytes: bytes, resource: identity.font)
         do {
             let owner = UUID()
             metrics = try OpenTypeObservedPreparation.metrics(data: data, bytes: bytes, identity: identity, profile: profile,
                 ownerIdentity: owner,
-                physicalRoleData: structural ? OpenTypeMathResources.accentRolesData(face) : nil,
-                decorationRoleData: structural ? OpenTypeMathResources.decorationRolesData(face) : nil) { glyphs in
+                physicalRoleData: OpenTypeMathResources.accentRolesData(face),
+                decorationRoleData: OpenTypeMathResources.decorationRolesData(face)) { glyphs in
                     try glyphs.map { glyph in
                         let observed = try font.observe(glyph: glyph, pointSize: DrawingPoints(Double(identity.font.unitsPerEm)))
                         let advance = try data.advance(of: glyph)

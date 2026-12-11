@@ -109,30 +109,18 @@ package enum OpenTypeObservedPreparation {
     package static func metrics(data: OpenTypeFontData, bytes: Data, identity: OpenTypeMathResourceIdentity,
                                 profile: LayoutProfile, ownerIdentity: UUID, physicalRoleData: Data?,
                                 decorationRoleData: Data?, measure: Measure) throws -> PreparedOpenTypeMetrics {
-        let structural = profile != .openTypeW24
-        guard structural == (physicalRoleData != nil), structural == (decorationRoleData != nil) else {
+        guard let physicalRoleData, let decorationRoleData else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")
         }
-        let accentRoles: OpenTypeAccentRoleInventory? = try physicalRoleData.map {
-            try .init(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: $0)
-        }
-        let decorationRoles = try decorationRoleData.map { try OpenTypeDecorationRoleInventory(data: data, rolesData: $0) }
-        let physicalGlyphs: [GlyphID]
-        let scalars: [OpenTypeW23FontInventory.Scalar]
-        if structural {
-            let inventory = try OpenTypeW25FontInventory(data: data, profile: .openTypeW25V5)
-            physicalGlyphs = Set(inventory.physicalGlyphs + (accentRoles?.physicalGlyphs ?? []) + (decorationRoles?.physicalGlyphs ?? []))
-                .sorted { $0.rawValue < $1.rawValue }
-            scalars = inventory.scalars
-        } else {
-            let inventory = try OpenTypeW24FontInventory(data: data)
-            physicalGlyphs = inventory.physicalGlyphs; scalars = inventory.scalars
-        }
+        let accentRoles = try OpenTypeAccentRoleInventory(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: physicalRoleData)
+        let decorationRoles = try OpenTypeDecorationRoleInventory(data: data, rolesData: decorationRoleData)
+        let inventory = try OpenTypeW25FontInventory(data: data, profile: profile)
+        let physicalGlyphs = Set(inventory.physicalGlyphs + accentRoles.physicalGlyphs + decorationRoles.physicalGlyphs)
+            .sorted { $0.rawValue < $1.rawValue }
+        let scalars = inventory.scalars
         // The accents of the living grammar beyond the frozen envelope, from the font's own cmap.
         var latestGlyphs: [UInt32: GlyphID] = [:]
-        if structural {
-            for scalar in OpenTypeLatestAccents.scalars { if let glyph = try? data.glyph(for: scalar) { latestGlyphs[scalar] = glyph } }
-        }
+        for scalar in OpenTypeLatestAccents.scalars { if let glyph = try? data.glyph(for: scalar) { latestGlyphs[scalar] = glyph } }
         let measured = Set(physicalGlyphs + latestGlyphs.values).sorted { $0.rawValue < $1.rawValue }
         let physical = Dictionary(uniqueKeysWithValues: try measure(measured).map { ($0.glyph, $0) })
         let latestAccents = try latestGlyphs.mapValues { glyph -> OpenTypeGlyphMeasurement in

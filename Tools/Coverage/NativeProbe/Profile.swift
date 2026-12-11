@@ -28,12 +28,7 @@ func runProfile() throws {
     time("STIX W24 bytes") { _ = try OpenTypeMathResources.stixW24Data() }
     let w24 = try OpenTypeMathResources.stixW24Data(), w24ID = try OpenTypeMathResourceIdentity.stixW24()
     time("STIX W24 decode") { _ = try OpenTypeFontData(bytes: Array(w24), resource: w24ID.font, mathSHA256: w24ID.mathSHA256) }
-    let decoded = try OpenTypeFontData(bytes: Array(w24), resource: w24ID.font, mathSHA256: w24ID.mathSHA256)
-    time("STIX W24 inventory") { _ = try OpenTypeW24FontInventory(data: decoded) }
-    time("OpenType owner W24") {
-        let owner = try OpenTypeFontProvider(data: w24, identity: w24ID, profile: .openTypeW24)
-        try owner.close()
-    }
+    _ = try OpenTypeFontData(bytes: Array(w24), resource: w24ID.font, mathSHA256: w24ID.mathSHA256)
     let w26 = try OpenTypeMathResources.stixW26DotlessData(), w26ID = try OpenTypeW26DotlessContract.resources
     time("OpenType owner W26 shared") {
         let owner = try OpenTypeFontProvider(data: w26, identity: w26ID, profile: .openTypeSharedText,

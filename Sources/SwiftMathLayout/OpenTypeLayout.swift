@@ -8,9 +8,6 @@ package struct OpenTypeLayout: MathLayingOut {
     package static let revision = "W17.C.opentype-layout.v1"
     package static func revision(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: "W24.C.opentype-layout.everyday.v1"
-        case .openTypeW25V5: OpenTypeW26DotlessContract.layoutProducer
-        case .openTypeRC1BraceLabelsV1: "RC1.C.opentype-layout.brace-labels.v1"
         case .openTypeSharedText: "RC1.S2.C.opentype-layout.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
@@ -90,10 +87,10 @@ package struct OpenTypeLayout: MathLayingOut {
         } catch ContractError.limitExceeded(let message) {
             return .failed([diagnostic(.resourceExhausted,message)])
         } catch OpenTypeStretchFailure.budget(let message) {
-            let prefix = projection.profile == .openTypeW24 ? "W24 stretch budget: " : "W26 stretch budget: "
+            let prefix = "W26 stretch budget: "
             return .failed([diagnostic(.resourceExhausted,prefix + message)])
         } catch OpenTypeStretchFailure.unrepresentable {
-            let message = projection.profile == .openTypeW24 ? "W24 unrepresentable stretch arithmetic" : "W26 unrepresentable stretch arithmetic"
+            let message = "W26 unrepresentable stretch arithmetic"
             return .failed([diagnostic(.resourceExhausted,message)])
         }
     }
@@ -241,7 +238,7 @@ private struct OpenTypeWorker {
     var outputClusters: [OpenTypeTextClusterArchive.Cluster] = []
     /// The structural W26 envelope (W25V5, brace labels, macros), as opposed to
     /// the W24 everyday envelope.
-    private var structural: Bool { request.profile != .openTypeW24 }
+    private var structural: Bool { true }
     private var work = OpenTypeWorkerBudgetSnapshot.geometryWorkLimit
     private var remainingRules: Int
     private var remainingStretchWork = OpenTypeStretchLimits.maximumWork
@@ -787,7 +784,7 @@ private struct OpenTypeWorker {
             } }
         case .scripts(let base, let lower, let upper, let placement):
             if structural, placement == .limits, let side = try braceBasePlacement(base) {
-                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeSharedText)) else {
+                guard request.profile == .openTypeSharedText else {
                     throw Unsupported(message:"W26 brace/bracket label limits remain explicitly unimplemented; original children retained",spans:node.origin.spans)
                 }
                 guard (side == .above && upper != nil && lower == nil) || (side == .below && lower != nil && upper == nil) else {
@@ -893,7 +890,7 @@ private struct OpenTypeWorker {
         case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
-            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeSharedText)), placement == .limits,
+            if request.profile == .openTypeSharedText, placement == .limits,
                let side = try braceBasePlacement(base), let label = side == .above ? above : below {
                 result = try braceLabel(base:children[0],label:label,placement:side,size:size)
             } else if try usesLimits(base:base,placement:placement,style:style.math) {

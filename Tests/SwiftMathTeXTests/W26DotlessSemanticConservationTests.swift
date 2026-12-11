@@ -20,7 +20,7 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
             for mode in [MathMode.inline, .display] {
                 let document = try b25Compiled(source, mode: mode)
                 let before = try InspectionEncoding.encode(document)
-                let projection = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V5)
+                let projection = try b25ConserveTreeAndProjection(document, profile: .openTypeSharedText)
                 XCTAssertEqual(document.draft.sources.primary.text, source)
                 XCTAssertEqual(document.draft.mode, mode)
                 XCTAssertTrue(document.draft.sources.definitions.isEmpty)
@@ -63,44 +63,10 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
     func testV5RejectsMixedContextsWrongMeaningAndOriginalRecordReordering() throws {
         let projector = OpenTypeSemanticProjector()
         let document = try b25Compiled(#"\left(\hat{\imath}+\jmath+i\right)_j^2"#)
-        let selected = try projector.project(document, profile: .openTypeW25V5)
+        let selected = try projector.project(document, profile: .openTypeSharedText)
         let before = try InspectionEncoding.encode(document)
         let selectedWire = try XCTUnwrap(JSONSerialization.jsonObject(
             with: InspectionEncoding.encode(selected)) as? [String: Any])
-        let compatible = try b25Compiled(#"\left(\hat{i}+j\right)_j^2"#)
-        for oldProfile in [LayoutProfile.openTypeW24] {
-            let old = try projector.project(compatible, profile: oldProfile)
-            let oldMapWire = try JSONSerialization.jsonObject(with: InspectionEncoding.encode(old.semanticMap))
-            for (key, value) in [("profile", oldProfile.rawValue as Any), ("producer", old.producer as Any), ("semanticMap", oldMapWire)] {
-                var mixed = selectedWire
-                mixed[key] = value
-                XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                    from: JSONSerialization.data(withJSONObject: mixed)))
-            }
-            var mixedAtoms = selectedWire
-            var atomWires = try XCTUnwrap(selectedWire["atoms"] as? [[String: Any]])
-            XCTAssertFalse(atomWires.isEmpty)
-            atomWires[0]["selection"] = oldMapWire
-            mixedAtoms["atoms"] = atomWires
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: mixedAtoms)))
-            var mixedDelimiters = selectedWire
-            var delimiterWires = try XCTUnwrap(selectedWire["delimiters"] as? [[String: Any]])
-            XCTAssertEqual(delimiterWires.count, 2)
-            delimiterWires[0]["selection"] = oldMapWire
-            mixedDelimiters["delimiters"] = delimiterWires
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: mixedDelimiters)))
-            let oldWire = try XCTUnwrap(JSONSerialization.jsonObject(with: InspectionEncoding.encode(old)) as? [String: Any])
-            for (key, value) in [("profile", LayoutProfile.openTypeW25V5.rawValue as Any),
-                                 ("producer", selected.producer as Any),
-                                 ("semanticMap", try JSONSerialization.jsonObject(with: InspectionEncoding.encode(selected.semanticMap)))] {
-                var relabeledOld = oldWire
-                relabeledOld[key] = value
-                XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                    from: JSONSerialization.data(withJSONObject: relabeledOld)))
-            }
-        }
         for (meaning, forgeries) in [(UInt32(0x1D6A4), [UInt32(0x0131), 0x1D6A5]),
                                     (UInt32(0x1D6A5), [UInt32(0x0237), 0x1D6A4])] {
             let original = try XCTUnwrap(selected.atoms.first { $0.scalars == [meaning] })
@@ -143,7 +109,7 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
         guard case .compiled(let document) = normal else { return XCTFail("Expected original selected source") }
         let sourceBytes = try InspectionEncoding.encode(normal)
         let projector = OpenTypeSemanticProjector()
-        let projectionBytes = try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25V5))
+        let projectionBytes = try InspectionEncoding.encode(projector.project(document, profile: .openTypeSharedText))
         let negatives: [(String, Diagnostic.Code)] = [
             (#"\hat{"#, .invalidSyntax)
         ]
@@ -156,7 +122,7 @@ final class W26DotlessSemanticConservationTests: XCTestCase {
             XCTAssertEqual(try InspectionEncoding.encode(recovered), sourceBytes)
             guard case .compiled(let recoveredDocument) = recovered else { return XCTFail("Missing recovery") }
             XCTAssertEqual(try InspectionEncoding.encode(projector.project(recoveredDocument,
-                profile: .openTypeW25V5)), projectionBytes)
+                profile: .openTypeSharedText)), projectionBytes)
         }
     }
 }

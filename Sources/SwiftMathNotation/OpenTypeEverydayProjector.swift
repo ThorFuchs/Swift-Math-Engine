@@ -4,7 +4,7 @@ import SwiftMathModel
 // No private expanded map, alternate document or physical fallback is created.
 extension OpenTypeSemanticProjector {
     func projectEveryday(_ document: ValidatedNotationDocument,
-                         profile: LayoutProfile = .openTypeW24) throws -> OpenTypeSemanticProjection {
+                         profile: LayoutProfile = .openTypeSharedText) throws -> OpenTypeSemanticProjection {
         if (profile == .openTypeSharedText), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: text.id,
                 message: "Shared OpenType text requires an explicit combined math/text owner")
@@ -119,9 +119,7 @@ extension OpenTypeSemanticProjector {
 
     private func everydayProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: W24Contract.openTypeProjectionProducer
         case .openTypeSharedText: "RC1.S2.B.opentype.macro.shared.v15"
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw OpenTypeProjectionFailure(code: .resourceMismatch,
             message: "Unadmitted everyday source projection profile")
         }

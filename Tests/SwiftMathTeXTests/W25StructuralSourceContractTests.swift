@@ -24,7 +24,7 @@ func b25Compiled(_ text: String, mode: MathMode = .display) throws -> ValidatedN
 }
 
 func b25ConserveTreeAndProjection(_ document: ValidatedNotationDocument,
-                                 profile: LayoutProfile = .openTypeW25V5) throws -> OpenTypeSemanticProjection {
+                                 profile: LayoutProfile = .openTypeSharedText) throws -> OpenTypeSemanticProjection {
     let before = try InspectionEncoding.encode(document)
     let byID = Dictionary(uniqueKeysWithValues: document.draft.nodes.map { ($0.id, $0) })
     var pending = [document.draft.root], seen = Set<NodeID>()

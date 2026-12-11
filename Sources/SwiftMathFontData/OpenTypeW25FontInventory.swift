@@ -32,7 +32,7 @@ package struct OpenTypeW25FontInventory: Encodable, Sendable {
 
     private init(uncached data: OpenTypeFontData, profile: LayoutProfile) throws {
         stage = "byteDerivedOnlyNotNativePreparation"
-        guard profile == .openTypeW25V5 else {
+        guard profile == .openTypeSharedText else {
             throw ContractError.invalid("Structural inventory requires its exact selected envelope")
         }
         let raw = try OpenTypeW23FontInventory(data:data,profile:profile)

@@ -43,7 +43,6 @@ import SwiftMathOpenTypeResources
             decoderRevision: value.decoderRevision, devicePolicy: value.devicePolicy,
             semanticMap: forged)
     }
-    #expect(try OpenTypeMathContract.semanticMapIdentity(for: .openTypeW24) == old.semanticMap)
 }
 
 @Test func structuralLogicalAccentEnvelopeStaysOutsideW24AndAdmitsNoPrivateGlyphs() throws {

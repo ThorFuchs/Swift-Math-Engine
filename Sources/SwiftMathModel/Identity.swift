@@ -37,14 +37,9 @@ package enum SourceProfile: String, Codable, Hashable, Sendable {
 }
 
 package enum LayoutProfile: String, Codable, Hashable, Sendable {
-    /// Explicit two-scalar additive context; old profiles and defaults stay frozen.
-    case openTypeW25V5 = "OpenTypeMath.W25.v5"
-    /// Explicit experimental layout; historical W25 profiles remain frozen.
-    case openTypeRC1BraceLabelsV1 = "OpenTypeMath.RC1.brace-labels.v1"
     case rhoeTeXW24 = "RhoeTeX.W24.v1"
     /// The one grammar's KaTeX layout with text; W24 resource bytes are reused.
     case kaTeXSharedText = "RC1.S2.RhoeTeX.macro.shared.v15"
-    case openTypeW24 = "OpenTypeMath.W24.v1"
     /// The one grammar's OpenType layout with text and structures.
     case openTypeSharedText = "RC1.S2.OpenType.macro.shared.v15"
     case katex019 = "KaTeXGeometry.v0_19_0"

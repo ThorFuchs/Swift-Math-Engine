@@ -18,17 +18,6 @@ import SwiftMathCatalog
     #expect(Digest.hex(Digest.sha256(changed)) != expected)
 }
 
-@Test func admissionCardRejectsChangedBytesAndForeignIdentity() throws {
-    let binding = try AdmittedNativeBinding(.e24CompatibilityEveryday)
-    let data = try binding.admissionCardData()
-    _ = try binding.validateAdmissionCard(data)
-    var changed = data
-    changed.append(0)
-    #expect(throws: (any Error).self) { try binding.validateAdmissionCard(changed) }
-    let foreign = try AdmittedNativeBinding(.e24OpenTypeEveryday)
-    #expect(throws: (any Error).self) { try binding.validateAdmissionCard(foreign.admissionCardData()) }
-}
-
 @Test func notationKeepsExactSourceRevisionAndUTF8Boundaries() throws {
     let source = try SourceDocument(key: .init(documentID: "sm02-source", revision: 1), utf8: Data([0xc3, 0xa9]), profile: .katex019)
     let span = try source.span(0..<2)

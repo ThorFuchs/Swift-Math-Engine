@@ -16,7 +16,6 @@ package struct PreparedOpenTypeMetrics: Sendable {
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
     /// The accents of `OpenTypeLatestAccents` that this font maps, measured.
     private let latestAccents: [UInt32: OpenTypeGlyphMeasurement]
-    package let everydayInventory: OpenTypeW24FontInventory?
     package let structuralInventory: OpenTypeW25FontInventory?
     package let physicalAccentRoles: OpenTypeAccentRoleInventory?
     package let decorationRoles: OpenTypeDecorationRoleInventory?
@@ -33,11 +32,9 @@ package struct PreparedOpenTypeMetrics: Sendable {
         layoutPolicy = try OpenTypeMathContract.layoutPolicy(for:profile)
         self.profile = profile
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
-        // The W24 envelope and the structural W26 envelope (W25V5, brace labels, macros).
-        let isStructural = profile != .openTypeW24
-        let everyday = try isStructural ? nil : OpenTypeW24FontInventory(data:data)
-        let structural = try isStructural ? OpenTypeW25FontInventory(data:data,profile:.openTypeW25V5) : nil
-        let selectedScalars = everyday?.scalars ?? structural?.scalars ?? []
+        // The one structural W26 envelope.
+        let structural = try OpenTypeW25FontInventory(data:data,profile:profile)
+        let selectedScalars = structural.scalars
         let expectedScalars = Set(selectedScalars.filter { $0.glyph != nil }.map(\.logicalScalar))
         guard identity == selected, closure.resolution == .openTypeMath(identity),
               closure.fonts == [identity.font], closure.stage == .observed,
@@ -48,8 +45,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
               data.rawMath.devicePolicy == "decodedRawUnappliedDesignUnits",
               data.devicePolicy == identity.devicePolicy,
               Set(glyphs.keys) == expectedScalars,
-              isStructural == (accentRoles != nil),
-              isStructural == (decorationRoles != nil) else {
+              accentRoles != nil, decorationRoles != nil else {
             throw ContractError.invalid("OpenType prepared snapshot identity/closure/coverage mismatch")
         }
         for (scalar, measurement) in glyphs {
@@ -59,9 +55,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
             }
         }
         do {
-            let expectedPhysical = everyday?.physicalGlyphs ?? structural?.physicalGlyphs ?? []
-            guard latestAccents.isEmpty || isStructural,
-                  latestAccents.keys.allSatisfy(OpenTypeLatestAccents.scalars.contains) else {
+            let expectedPhysical = structural.physicalGlyphs
+            guard latestAccents.keys.allSatisfy(OpenTypeLatestAccents.scalars.contains) else {
                 throw ContractError.invalid("Latest accents outside their finite set")
             }
             for (scalar, measurement) in latestAccents {
@@ -96,10 +91,9 @@ package struct PreparedOpenTypeMetrics: Sendable {
         self.physicalGlyphs = physicalGlyphs
         physicalAccentRoles = accentRoles
         self.decorationRoles = decorationRoles
-        everydayInventory = everyday
         structuralInventory = structural
-        commonConstructions = Dictionary(uniqueKeysWithValues:(everyday?.verticalConstructions ?? structural?.verticalConstructions ?? []).map { ($0.key.baseGlyph,$0) })
-        var horizontal = Dictionary(uniqueKeysWithValues:(structural?.horizontalConstructions ?? []).map { ($0.key.baseGlyph,$0) })
+        commonConstructions = Dictionary(uniqueKeysWithValues:structural.verticalConstructions.map { ($0.key.baseGlyph,$0) })
+        var horizontal = Dictionary(uniqueKeysWithValues:structural.horizontalConstructions.map { ($0.key.baseGlyph,$0) })
         if let decorationRoles {
             for construction in decorationRoles.constructions.values { horizontal[construction.key.baseGlyph] = construction }
         }
@@ -113,7 +107,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
             }
             return glyph
         }
-        let selected = profile == .openTypeW24 ? OpenTypeW24Contract.logicalScalars : OpenTypeW26DotlessContract.logicalScalars
+        let selected = OpenTypeW26DotlessContract.logicalScalars
         guard selected.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Scalar outside the exact logical source envelope")
         }
@@ -129,7 +123,6 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     package func construction(for logicalScalar: UInt32) throws -> OpenTypeGlyphConstruction {
         // Automatic fence routing is separate from ordinary cmap meaning.
-        if let c = everydayInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
         if let c = structuralInventory?.inheritedAutomaticDelimiters.constructions[logicalScalar] { return c }
         return try verticalConstruction(for:logicalScalar)
     }
@@ -157,7 +150,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     /// Only the actual E-selected accent meanings may use horizontal closure.
     package func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
-        guard profile != .openTypeW24, OpenTypeW25Contract.accentScalars.contains(scalar) else {
+        guard OpenTypeW25Contract.accentScalars.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside exact W25 accent selection")
         }
         let glyph = try glyph(for:scalar).glyph

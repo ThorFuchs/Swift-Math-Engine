@@ -24,24 +24,18 @@ package enum OpenTypeMathContract {
     /// Finite structural capability, separate from unchanged font/map identities.
     package static func projectionProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: W24Contract.openTypeProjectionProducer
         case .openTypeSharedText: "RC1.S2.B.opentype.macro.shared.v15"
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
         default: throw ContractError.invalid("Unadmitted OpenType projection profile")
         }
     }
     package static func metricsRevision(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: OpenTypeW24Contract.metricsRevision
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1, .openTypeSharedText: OpenTypeW26DotlessContract.metricsRevision
+        case .openTypeSharedText: OpenTypeW26DotlessContract.metricsRevision
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
     package static func layoutPolicy(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: OpenTypeW24Contract.layoutPolicy
-        case .openTypeW25V5: OpenTypeW26DotlessContract.layoutPolicy
-        case .openTypeRC1BraceLabelsV1: "RC1.C.opentype.brace-labels.v1"
         case .openTypeSharedText: "RC1.S2.C.opentype.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
@@ -51,7 +45,6 @@ package enum OpenTypeMathContract {
     package static let manifestSHA256 = "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
     package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
-        if profile == .openTypeW24 { return try OpenTypeW24Contract.logicalMapIdentity }
         return try OpenTypeW26DotlessContract.logicalMapIdentity
     }
     /// Logical delimiter meanings stay separate from physical construction lookup.

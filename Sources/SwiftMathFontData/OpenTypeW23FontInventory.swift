@@ -39,11 +39,7 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
         let selected: Set<UInt32>
         let selectedMap, selectedRegistry: RegistryIdentity
         switch profile {
-        case .openTypeW24:
-            selected = OpenTypeW24Contract.logicalScalars
-            selectedMap = try OpenTypeW24Contract.logicalMapIdentity
-            selectedRegistry = try W24Contract.sourceRegistry
-        case .openTypeW25V5:
+        case .openTypeSharedText:
             selected = OpenTypeW26DotlessContract.logicalScalars
             selectedMap = try OpenTypeW26DotlessContract.logicalMapIdentity
             selectedRegistry = try W24Contract.sourceRegistry

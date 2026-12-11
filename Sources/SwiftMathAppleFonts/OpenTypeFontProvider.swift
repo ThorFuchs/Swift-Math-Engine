@@ -13,12 +13,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     package var closure: FontClosure { metrics.closure }
     package var creatingPhysicalThread: UInt64 { face.creatingPhysicalThread }
     package var profile: LayoutProfile { metrics.profile }
-    package var providerRevision: String {
-        switch profile {
-        case .openTypeW24: "W24.C.opentype-provider.everyday.v1"
-        default: OpenTypeW26DotlessContract.providerProducer
-        }
-    }
+    package var providerRevision: String { OpenTypeW26DotlessContract.providerProducer }
     private let face: OpenTypeNativeFace
     private var performing = false
 
@@ -26,10 +21,9 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
                 limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
-        // The structural W26 envelope (W25V5, brace labels, macros) carries physical roles; W24 does not.
-        let isStructural = profile != .openTypeW24
+        // The one structural W26 envelope carries physical accent and decoration roles.
         guard identity == selected, (1...16_384).contains(maximumRequests),
-              isStructural == (physicalRoleData != nil), isStructural == (decorationRoleData != nil) else {
+              physicalRoleData != nil, decorationRoleData != nil else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")
         }
         let native = try OpenTypeNativeFace(bytes:data,resource:identity.font,mathSHA256:identity.mathSHA256,limits:limits)
@@ -78,34 +72,6 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
         let request = try LayoutRequest(notation: notation, profile: selected,
                                         nominalSize: nominalSize, resources: closure, overflow: overflow)
         return try perform(token: token, request: request) { current in try body(current, request) }
-    }
-
-    /// Observe the separately selected finite plain-text repertoire from this
-    /// exact STIX owner. No system fallback, replacement glyph or shaping is
-    /// inferred from scalar membership.
-    package func prepareText() throws -> PreparedOpenTypeText { try prepareText(unicodeSelection: false) }
-
-
-    private func prepareText(unicodeSelection: Bool) throws -> PreparedOpenTypeText {
-        try face.checkThread()
-        guard !performing, profile == .openTypeW24, metrics.identity == (try OpenTypeMathResourceIdentity.w24(metrics.identity.face)) else {
-            throw ContractError.invalid("Text resources require the exact W24 STIX owner")
-        }
-        var selected: [UInt32: GlyphID] = [:], missing = Set<UInt32>()
-        let repertoire = unicodeSelection ? TextOpenTypeUnicodeResourcePolicy.textScalars : TextOpenTypeResourcePolicy.textScalars
-        for scalar in repertoire.sorted() {
-            do { selected[scalar] = try face.data.glyph(for: scalar) }
-            catch OpenTypeDecodeFailure.missing(_) { missing.insert(scalar) }
-        }
-        let ids = Set(selected.values).sorted { $0.rawValue < $1.rawValue }
-        let observations = try face.measureBatch(ids).measurements
-        let byID = Dictionary(uniqueKeysWithValues: observations.map { ($0.glyph, $0) })
-        var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
-        for (scalar, id) in selected {
-            guard let measurement = byID[id] else { throw ContractError.invalid("Missing measured text glyph") }
-            glyphs[scalar] = measurement
-        }
-        return try .init(metrics: metrics, glyphs: glyphs, missing: missing, unicodeSelection: unicodeSelection)
     }
 
     package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
