@@ -354,7 +354,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     }
     let mathML = try engine.render(.init(source: text, output: .presentationMathML))
     #expect(mathML.mediaType == "application/mathml+xml")
-    #expect(mathML.mathMLTarget?.rawValue == "urn:rhoe:mathml-presentation:w23:v1")
+    #expect(mathML.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:w23:v1")
     #expect(String(decoding: mathML.data, as: UTF8.self).contains("<mfrac"))
     #expect(mathML.metrics == nil && mathML.viewport == nil)
 }
@@ -370,7 +370,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     let result = try engine.render(.init(tex: source, output: .presentationMathML))
     let xml = String(decoding: result.data, as: UTF8.self)
     #expect(xml.contains("<mover") && xml.contains("<mtext"))
-    #expect(result.mathMLTarget?.rawValue == "urn:rhoe:mathml-presentation:w23:v1")
+    #expect(result.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:w23:v1")
 }
 
 @Test func headlessRejectsInvalidRequestsAndPreservesDestinationOnFailure() throws {

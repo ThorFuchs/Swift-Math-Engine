@@ -341,7 +341,7 @@ package struct CoreExporter: CoreExporting {
             let source = notation.draft.sources.primary
             let display = notation.draft.mode == .display
             let presentationAttributes = target == .presentationW23
-                ? " data-rhoe-presentation=\"" + outputProducer + "\" data-mathml-target=\""
+                ? " data-swiftmath-presentation=\"" + outputProducer + "\" data-mathml-target=\""
                     + target.rawValue + "\" data-mathml-classification=\"PresentationMathML\"" : ""
             try writer.append("<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"" + (display ? "block" : "inline")
                 + "\" data-source-profile=\"" + XMLWriter.escape(source.profile.rawValue)
@@ -383,7 +383,7 @@ package struct CoreExporter: CoreExporting {
                                 // Authored TeX style replaces the complete style,
                                 // including its cramped flag. Generated wrappers
                                 // have no node.mathStyle and must keep inheritance.
-                                attributes += " data-rhoe-authored-style=\"" + explicit.rawValue + "\""
+                                attributes += " data-swiftmath-authored-style=\"" + explicit.rawValue + "\""
                             }
                         }
                     }
@@ -403,7 +403,7 @@ package struct CoreExporter: CoreExporting {
                                   role == .symbol, atomClass == .relation, variant == .normal else {
                                 throw CoreFailure.unsupported("Negated relation is outside its exact logical Presentation selection")
                             }
-                            attributes += " data-rhoe-relation-kind=\"" + relation.kind.rawValue + "\""
+                            attributes += " data-swiftmath-relation-kind=\"" + relation.kind.rawValue + "\""
                         }
                         if operatorContext, let name = node.operatorNameAtom {
                             guard let glyph = OperatorDelimiterContract.glyphRecipe(id: name.glyphRecipeID),
@@ -743,15 +743,15 @@ package struct CoreExporter: CoreExporting {
                             if target == .presentationW23, CoreFeatureCarriers.isPresentationSegment(decoration.kind) {
                                 guard featureContext else { throw CoreFailure.unsupported("W23 segment requires the exact feature context") }
                                 tag = "mrow"
-                                attributes += " class=\"rhoe-w23-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
+                                attributes += " class=\"swiftmath-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
                                     + "\" data-placement=\"" + (decoration.kind.placement == .above ? "above" : "below") + "\""
                                 elementCount += 3
                                 guard elementCount <= notation.budgets.drawOperations else {
                                     throw CoreFailure.exhausted("W23 segment paint/nucleus wrapper element budget exhausted")
                                 }
-                                content = [.raw("<mrow class=\"rhoe-w23-segment-nucleus\">"), .node(body, style), .raw("</mrow>"),
-                                    .raw("<mspace class=\"rhoe-w23-segment-caps\" width=\"0em\" aria-hidden=\"true\"></mspace>"),
-                                    .raw("<mspace class=\"rhoe-w23-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
+                                content = [.raw("<mrow class=\"swiftmath-segment-nucleus\">"), .node(body, style), .raw("</mrow>"),
+                                    .raw("<mspace class=\"swiftmath-segment-caps\" width=\"0em\" aria-hidden=\"true\"></mspace>"),
+                                    .raw("<mspace class=\"swiftmath-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
                             } else {
                                 guard featureContext, let carrier = CoreFeatureCarriers.text(for: decoration.kind) else {
                                     throw CoreFailure.unsupported(supportsW24Source
@@ -792,13 +792,13 @@ package struct CoreExporter: CoreExporting {
                             // Display environments keep their frozen W23 cell model; other
                             // environments keep their column padding (W26 only).
                             if intent.environment.isDisplayEnvironment || !w26Presentation {
-                                tableClasses.append("rhoe-w23-gap-table")
+                                tableClasses.append("swiftmath-gap-table")
                             } else {
-                                tableClasses.append("rhoe-w26-gap-rows"); usesW26GapRows = true
+                                tableClasses.append("swiftmath-gap-rows"); usesW26GapRows = true
                             }
                         }
                         if let rulePlan {
-                            tableClasses.append("rhoe-w26-rule-table")
+                            tableClasses.append("swiftmath-rule-table")
                             if rulePlan.usesDouble { usesW26DoubleRules = true }
                         }
                         if !tableClasses.isEmpty { attributes += " class=\"" + tableClasses.joined(separator: " ") + "\"" }
@@ -810,7 +810,7 @@ package struct CoreExporter: CoreExporting {
                         let labels = intent.labels(rows)
                         if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
-                            attributes += " data-rhoe-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
+                            attributes += " data-swiftmath-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
                         }
                         if intent.environment.isDisplayEnvironment {
                             guard supportsW24Source, notation.draft.mode == .display, intent.displayProvenance != nil else {

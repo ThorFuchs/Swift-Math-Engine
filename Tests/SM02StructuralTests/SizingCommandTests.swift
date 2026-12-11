@@ -7,7 +7,8 @@ final class SizingCommandTests: XCTestCase {
 
     func testSizeHoldsToTheEndOfTheGroupAsAbsoluteMathSize() throws {
         let scoped = try markup(#"a{\tiny b}c"#)
-        XCTAssertTrue(scoped.contains(#"mathsize="0.5em" data-tex-size="tiny""#))
+        XCTAssertTrue(scoped.contains(#"mathsize="0.5em""#))
+        XCTAssertTrue(try MathMLEngine().render(#"a{\tiny b}c"#, provenance: true).markup.contains(#"mathsize="0.5em" data-tex-size="tiny""#))
         // c follows the closed size scope.
         let after = try XCTUnwrap(scoped.range(of: "</mstyle>")).upperBound
         XCTAssertTrue(scoped[after...].contains(">c</mi>"))

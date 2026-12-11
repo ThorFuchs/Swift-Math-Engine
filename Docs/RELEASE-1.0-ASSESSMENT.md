@@ -121,7 +121,7 @@ With this change:
 
 ## Decisions taken (2026-12-09)
 
-1. **Naming:** `SwiftMath*` everywhere, and product = module. Every `RhoeMath*` target, module and product was renamed. Persisted wire identities, such as `RC1.S2.RhoeTeX…` revision strings and `urn:rhoe:` URNs, keep their recorded values, because fixtures and receipts depend on them.
+1. **Naming:** `SwiftMath*` everywhere, and product = module. Every `RhoeMath*` target, module and product was renamed. Persisted wire identities, such as `RC1.S2.RhoeTeX…` revision strings, keep their recorded values, because fixtures and receipts depend on them. The MathML output carries no Rhoe name: its target URN, attributes and classes are `swiftmath`.
 2. **Dependency policy:** `swift-crypto` is required `from: "5.2.0"`. The committed `Package.resolved` keeps the exact version this repository qualifies with.
 3. **Early tag:** `0.1.0` unblocks SwiftUI-MD without freezing the API. `0.x` minor releases may change the API.
 4. **One public source profile.** It is the union of the two grammars that exist today: the standard math route runs first, and a source it rejects runs on the shared macro and text route (`sharedV15`). A source both reject fails with the diagnostics of both. Every versioned profile and route is package-internal. Merging the two grammars into one is later engine work. On the 235 KaTeX fixtures it was measured against, the union accepts 200: 127 on both routes, 61 only on the standard route and 12 only on the macro route.

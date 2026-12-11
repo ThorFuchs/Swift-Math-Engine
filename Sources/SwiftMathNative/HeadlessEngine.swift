@@ -260,7 +260,7 @@ public struct HeadlessEngine: Sendable {
     private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String) throws -> HeadlessResult {
         switch outcome {
         case .exported(let bundle):
-            return HeadlessResult(data: Data(bundle.markup.utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
+            return HeadlessResult(data: Data(CoreExporter.slim(bundle.markup).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
                 sourceDocument: bundle.notation.draft.sources.primary, sourceProfile: profile, registry: registry, compilerProducer: producer,
                 backend: nil, layoutProfile: nil, layoutProducer: nil, rendererRevision: nil,
                 fontResources: bundle.resourceDependencies, metrics: nil, viewport: nil, mathMLTarget: bundle.coreSnapshot,

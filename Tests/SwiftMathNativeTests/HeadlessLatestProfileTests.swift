@@ -58,7 +58,7 @@ final class HeadlessLatestProfileTests: XCTestCase {
         let math = try engine.render(HeadlessRequest(source: tex, mode: .display, output: .presentationMathML))
         let latest = try engine.render(HeadlessRequest(tex: tex, mode: .display, output: .presentationMathML))
         XCTAssertEqual(latest.data, math.data)
-        XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="rhoe-w26-gap-rows""#))
+        XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="swiftmath-gap-rows""#))
     }
 
     // WP6 and phase B: one OpenType layout draws generalized fractions and tables.

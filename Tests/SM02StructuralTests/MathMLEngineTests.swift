@@ -26,9 +26,27 @@ final class MathMLEngineTests: XCTestCase {
                   case .exported(let bundle) = try engine.export(notation, target: .presentationW23) else {
                 return XCTFail("standard route rejected an ordinary source")
             }
-            XCTAssertEqual(document.markup, bundle.markup)
+            XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
+            XCTAssertEqual(try MathMLEngine().render(tex, mode: mode, provenance: true).markup, bundle.markup)
             XCTAssertEqual(document.stylesheet, bundle.css)
         }
+    }
+
+    /// The default markup carries only what browsers and the stylesheet
+    /// read; provenance brings back the source span of every element.
+    func testDefaultMarkupIsSlimAndProvenanceIsOptIn() throws {
+        let slim = try MathMLEngine().render("x^2").markup
+        XCTAssertEqual(slim, #"<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" "#
+            + #"data-swiftmath-presentation="W26.M.presentation.v1"><semantics><msup><mi>x</mi><mn>2</mn></msup>"#
+            + #"<annotation encoding="application/x-tex">x^2</annotation></semantics></math>"#)
+        let full = try MathMLEngine().render("x^2", provenance: true).markup
+        XCTAssertTrue(full.contains(" data-origin=") && full.contains(" data-node="))
+        XCTAssertFalse(full.contains("rhoe"))
+        // A source that spells an attribute keeps it as text: quotes are escaped.
+        let text = try MathMLEngine().render(#"\text{ data-x="1"}"#).markup
+        XCTAssertTrue(text.contains("data-x=&quot;1&quot;"), text)
+        let rules = try MathMLEngine().render(#"\begin{array}{|c|}\hline a\\\hline\end{array}"#).markup
+        XCTAssertTrue(rules.contains(#"<mtd style="text-align:center" data-swiftmath-rule-top="solid""#), rules)
     }
 
     // Macro expansion runs before parsing, so the one grammar reads the
@@ -98,11 +116,11 @@ final class MathMLEngineTests: XCTestCase {
             return XCTFail("standard route no longer exports a row distance")
         }
         let document = try MathMLEngine().render(tex, mode: .display)
-        XCTAssertEqual(document.markup, bundle.markup)
-        XCTAssertTrue(document.markup.contains(#"class="rhoe-w26-gap-rows""#))
-        XCTAssertTrue(document.markup.contains(#"data-row-distance-origin"#))
+        XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
+        XCTAssertTrue(document.markup.contains(#"class="swiftmath-gap-rows""#))
+        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display, provenance: true).markup.contains(#"data-row-distance-origin"#))
         XCTAssertFalse(document.markup.contains(">p</mi>"), "the distance must not be printed as text")
-        XCTAssertTrue(document.stylesheet.contains("mtable.rhoe-w26-gap-rows > mtr > mtd"))
+        XCTAssertTrue(document.stylesheet.contains("mtable.swiftmath-gap-rows > mtr > mtd"))
     }
 
     // KaTeX's row model: struts 0.84em/0.36em x arraystretch, \jot only in the
@@ -129,21 +147,22 @@ final class MathMLEngineTests: XCTestCase {
         for (tex, mu, width) in [(#"a\!b"#, -3, "0.166666666667em"), (#"a\negmedspace b"#, -4, "0.222222222222em"),
                                  (#"a\negthickspace b"#, -5, "0.277777777778em"), (#"x_{a\!b}"#, -3, "0.195166666667em")] {
             let markup = try MathMLEngine().render(tex).markup
-            XCTAssertTrue(markup.contains(#"width="0em" data-tex-mu="\#(mu)" style="margin-inline-start:-\#(width)""#), tex)
+            XCTAssertTrue(markup.contains(#"width="0em" style="margin-inline-start:-\#(width)""#), tex)
+            XCTAssertTrue(try MathMLEngine().render(tex, provenance: true).markup.contains(#"data-tex-mu="\#(mu)""#), tex)
         }
     }
 
     func testTwoSolidRulesOnOneBoundaryAreADoubleRule() throws {
         let columns = try MathMLEngine().render(#"\begin{array}{l||c}a&b\end{array}"#, mode: .display)
-        XCTAssertTrue(columns.markup.contains(#"data-rhoe-rule-left="double""#))
-        XCTAssertTrue(columns.stylesheet.contains(#"[data-rhoe-rule-left="double"] { border-left: 0.24em double currentColor; }"#))
+        XCTAssertTrue(columns.markup.contains(#"data-swiftmath-rule-left="double""#))
+        XCTAssertTrue(columns.stylesheet.contains(#"[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }"#))
         let rows = try MathMLEngine().render(#"\begin{matrix}a\\\hline\hline b\end{matrix}"#, mode: .display)
-        XCTAssertTrue(rows.markup.contains(#"data-rhoe-rule-top="double""#))
+        XCTAssertTrue(rows.markup.contains(#"data-swiftmath-rule-top="double""#))
         XCTAssertThrowsError(try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display))
         // Documents without these carriers keep the earlier stylesheet bytes.
         let plain = try MathMLEngine().render(#"\begin{array}{l|c}a&b\end{array}"#, mode: .display)
         XCTAssertFalse(plain.stylesheet.contains("double"))
-        XCTAssertFalse(plain.stylesheet.contains("rhoe-w26-gap-rows"))
+        XCTAssertFalse(plain.stylesheet.contains("swiftmath-gap-rows"))
     }
 
     func testSourceRejectedByBothGrammarsReportsBoth() {

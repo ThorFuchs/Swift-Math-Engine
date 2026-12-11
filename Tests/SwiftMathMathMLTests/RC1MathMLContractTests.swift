@@ -118,10 +118,10 @@ private enum M13Contract {
             #expect(bundle.notation == document && bundle.css == exactCSS && bundle.resourceDependencies.isEmpty)
             #expect(bundle.stylesheetRevision == CoreExporter.presentationW24Revision)
             let xml = try XMLDocument(xmlString: bundle.markup)
-            #expect(try xml.nodes(forXPath: "/*/@data-rhoe-presentation").first?.stringValue == CoreExporter.presentationW24Revision)
+            #expect(try xml.nodes(forXPath: "/*/@data-swiftmath-presentation").first?.stringValue == CoreExporter.presentationW24Revision)
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(relation.id.rawValue)']").first as? XMLElement)
             #expect(token.name == "mo" && token.stringValue == definition.logicalText)
-            #expect(token.sm02Attribute(forName: "data-rhoe-relation-kind")?.stringValue == definition.kind.rawValue)
+            #expect(token.sm02Attribute(forName: "data-swiftmath-relation-kind")?.stringValue == definition.kind.rawValue)
             #expect(token.sm02Attribute(forName: "data-origin")?.stringValue == String(decoding: try InspectionEncoding.encode(relation.origin), as: UTF8.self))
             #expect(!bundle.markup.contains("&#x338;"))
             guard case .unsupported = try run.export(document, target: .candidate2025, stem: stem + "-core-candidate") else {
@@ -382,10 +382,10 @@ private enum M25Contract {
                 if [.overlinesegment, .underlinesegment].contains(intent.kind) {
                     #expect(owner.name == "mrow" && owner.sm02Attribute(forName: "data-decoration-kind")?.stringValue == intent.kind.rawValue)
                     let wrappers = M25Contract.children(owner)
-                    #expect(wrappers.compactMap { $0.sm02Attribute(forName: "class")?.stringValue } == ["rhoe-w23-segment-nucleus", "rhoe-w23-segment-caps", "rhoe-w23-segment-shaft"])
+                    #expect(wrappers.compactMap { $0.sm02Attribute(forName: "class")?.stringValue } == ["swiftmath-segment-nucleus", "swiftmath-segment-caps", "swiftmath-segment-shaft"])
                     let nucleus = try #require(wrappers.first)
                     #expect(M25Contract.children(nucleus).first?.sm02Attribute(forName: "data-node")?.stringValue == String(body.rawValue))
-                    #expect(wrappers.dropFirst().allSatisfy { $0.sm02Attribute(forName: "data-node") == nil && $0.sm02Attribute(forName: "data-rhoe-authored-style") == nil })
+                    #expect(wrappers.dropFirst().allSatisfy { $0.sm02Attribute(forName: "data-node") == nil && $0.sm02Attribute(forName: "data-swiftmath-authored-style") == nil })
                 } else {
                     let above = intent.kind.placement == .above
                     #expect(owner.name == (above ? "mover" : "munder"))
@@ -400,7 +400,7 @@ private enum M25Contract {
             }
             for node in document.draft.nodes where node.mathStyle != nil {
                 let owner = try M25Contract.element(node.id, in: xml)
-                #expect(owner.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == node.mathStyle?.rawValue)
+                #expect(owner.sm02Attribute(forName: "data-swiftmath-authored-style")?.stringValue == node.mathStyle?.rawValue)
             }
         }
     }
@@ -500,7 +500,7 @@ private enum M26Contract {
             }
             #expect(actualParent == parents[node.id].map { String($0.rawValue) })
             if let style = node.mathStyle {
-                #expect(owner.sm02Attribute(forName: "data-rhoe-authored-style")?.stringValue == style.rawValue)
+                #expect(owner.sm02Attribute(forName: "data-swiftmath-authored-style")?.stringValue == style.rawValue)
             }
         }
         for token in try xml.nodes(forXPath: "//*[local-name()='mi' or local-name()='mo' or local-name()='mtext']") {
@@ -519,7 +519,7 @@ private enum M26Contract {
             let owner = try M25Contract.element(node.id, in: xml)
             #expect(owner.name == "mtable")
             if let authoring = intent.authoring, !authoring.isEmpty {
-                let payload = try #require(owner.sm02Attribute(forName: "data-rhoe-table-authoring")?.stringValue)
+                let payload = try #require(owner.sm02Attribute(forName: "data-swiftmath-table-authoring")?.stringValue)
                 #expect(try JSONDecoder().decode(TableAuthoringIntent.self, from: Data(payload.utf8)) == authoring)
                 #expect(payload == String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self))
             }
@@ -554,7 +554,7 @@ private enum M26Contract {
             try M26Contract.checkTables(xml, document: document)
             let cells = try xml.nodes(forXPath: "//*[local-name()='mtable'][@data-node]/*[local-name()='mtr']/*[local-name()='mtd']").compactMap { $0 as? XMLElement }
             #expect(cells.count == 4)
-            func side(_ index: Int, _ side: String) -> String? { cells[index].sm02Attribute(forName: "data-rhoe-rule-" + side)?.stringValue }
+            func side(_ index: Int, _ side: String) -> String? { cells[index].sm02Attribute(forName: "data-swiftmath-rule-" + side)?.stringValue }
             if index == 0 {
                 #expect(side(0, "top") == "solid" && side(1, "top") == "solid")
                 #expect(side(2, "top") == "dashed" && side(3, "top") == "dashed")
@@ -569,7 +569,7 @@ private enum M26Contract {
                 #expect(side(2, "bottom") == "solid")
             } else {
                 #expect(side(0, "top") == nil && side(2, "top") == "solid")
-                #expect(cells.allSatisfy { $0.sm02Attribute(forName: "data-rhoe-rule-left") == nil && $0.sm02Attribute(forName: "data-rhoe-rule-right") == nil })
+                #expect(cells.allSatisfy { $0.sm02Attribute(forName: "data-swiftmath-rule-left") == nil && $0.sm02Attribute(forName: "data-swiftmath-rule-right") == nil })
             }
             for node in document.draft.nodes {
                 guard case .table(_, let intent) = node.kind, let a = intent.authoring else { continue }
@@ -598,7 +598,7 @@ private enum M26Contract {
         try M26Contract.checkTables(xml, document: document)
         let table = try #require(document.draft.nodes.first { if case .table = $0.kind { return true }; return false })
         let owner = try M25Contract.element(table.id, in: xml)
-        #expect(owner.sm02Attribute(forName: "class")?.stringValue == "rhoe-w23-gap-table rhoe-w26-rule-table")
+        #expect(owner.sm02Attribute(forName: "class")?.stringValue == "swiftmath-gap-table swiftmath-rule-table")
         let rows = M25Contract.children(owner)
         #expect(rows.count == 2)
         let firstCell = try #require(M25Contract.children(rows[0]).first)

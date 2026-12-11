@@ -162,7 +162,7 @@ final class BuiltinMacroCommandTests: XCTestCase {
                 .replacingOccurrences(of: #" data-[a-z-]+="[^"]*""#, with: "", options: .regularExpression)
         }
         func labels(_ tex: String) throws -> [String] {
-            let text = try MathMLEngine().render(tex, mode: .display).markup
+            let text = try MathMLEngine().render(tex, mode: .display, provenance: true).markup
             return text.components(separatedBy: #"data-equation-label="true">"#).dropFirst().map {
                 String($0[..<$0.range(of: "</mtd>")!.lowerBound])
                     .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)

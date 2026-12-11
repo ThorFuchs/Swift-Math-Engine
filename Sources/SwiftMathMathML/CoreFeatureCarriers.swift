@@ -56,7 +56,7 @@ extension CoreFeatureCarriers {
     // Appended only to documents that carry row distances outside the display
     // environments, so every earlier W26 stylesheet stays byte-identical.
     static let presentationW26GapRowsCSS = """
-    math[data-rhoe-presentation="W26.M.presentation.v1"] mtable.rhoe-w26-gap-rows > mtr > mtd {
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] mtable.swiftmath-gap-rows > mtr > mtd {
       padding-top: 0;
       padding-bottom: 0;
       vertical-align: baseline;
@@ -66,26 +66,26 @@ extension CoreFeatureCarriers {
     // Appended only to documents with a double rule. A CSS double border
     // approximates KaTeX's two 0.04em rules 0.2em apart (\\doublerulesep).
     static let presentationW26DoubleRulesCSS = """
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-top="double"] { border-top: 0.24em double currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-bottom="double"] { border-bottom: 0.24em double currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-left="double"] { border-left: 0.24em double currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-right="double"] { border-right: 0.24em double currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="double"] { border-top: 0.24em double currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="double"] { border-bottom: 0.24em double currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="double"] { border-right: 0.24em double currentColor; }
 
     """
     static let presentationW26CSS = presentationW25CSS.replacingOccurrences(
         of: CoreExporter.presentationW25Revision, with: CoreExporter.presentationW26Revision) + """
-    math[data-rhoe-presentation="W26.M.presentation.v1"] mtable.rhoe-w26-rule-table {
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] mtable.swiftmath-rule-table {
       border-collapse: separate;
       border-spacing: 0;
     }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-top="solid"] { border-top: 0.04em solid currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-top="dashed"] { border-top: 0.04em dashed currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-bottom="solid"] { border-bottom: 0.04em solid currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-bottom="dashed"] { border-bottom: 0.04em dashed currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-left="solid"] { border-left: 0.04em solid currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-left="dashed"] { border-left: 0.04em dashed currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-right="solid"] { border-right: 0.04em solid currentColor; }
-    math[data-rhoe-presentation="W26.M.presentation.v1"] .rhoe-w26-rule-table > mtr > mtd[data-rhoe-rule-right="dashed"] { border-right: 0.04em dashed currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="solid"] { border-top: 0.04em solid currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="dashed"] { border-top: 0.04em dashed currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="solid"] { border-bottom: 0.04em solid currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="dashed"] { border-bottom: 0.04em dashed currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="solid"] { border-left: 0.04em solid currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="dashed"] { border-left: 0.04em dashed currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="solid"] { border-right: 0.04em solid currentColor; }
+    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="dashed"] { border-right: 0.04em dashed currentColor; }
     """ + "\n"
 
     static func isPresentationSegment(_ kind: DecorationKind) -> Bool {
@@ -94,7 +94,7 @@ extension CoreFeatureCarriers {
     // The above-accent base is cramped in the pinned builder. Generic mrow
     // does not get mover[accent=true]'s compact shift; under accents inherit.
     static let presentationCSS = """
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment {
       display: inline-block;
       position: relative;
       box-sizing: content-box;
@@ -102,13 +102,13 @@ extension CoreFeatureCarriers {
       text-align: center;
       vertical-align: baseline;
     }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] { padding-top: 0.522em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] { padding-bottom: 0.522em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-nucleus { display: math; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-nucleus { math-shift: compact; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] [data-rhoe-authored-style] { math-shift: normal; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-caps,
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-shaft {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] { padding-top: 0.522em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] { padding-bottom: 0.522em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-nucleus { display: math; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-nucleus { math-shift: compact; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] [data-swiftmath-authored-style] { math-shift: normal; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-caps,
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-shaft {
       display: block;
       position: absolute;
       box-sizing: border-box;
@@ -117,24 +117,24 @@ extension CoreFeatureCarriers {
       padding: 0;
       margin: 0;
     }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-caps {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-caps {
       height: 0.334em;
       border-left: 0.04em solid currentColor;
       border-right: 0.04em solid currentColor;
     }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment > .rhoe-w23-segment-shaft {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-shaft {
       height: 0;
       border-top: 0.04em solid currentColor;
     }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-caps { top: 0.094em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="above"] > .rhoe-w23-segment-shaft { top: 0.241em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] > .rhoe-w23-segment-caps { bottom: 0.094em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] .rhoe-w23-segment[data-placement="below"] > .rhoe-w23-segment-shaft { bottom: 0.241em; }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] mtable.rhoe-w23-gap-table {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-caps { top: 0.094em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-shaft { top: 0.241em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] > .swiftmath-segment-caps { bottom: 0.094em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] > .swiftmath-segment-shaft { bottom: 0.241em; }
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] mtable.swiftmath-gap-table {
       border-collapse: separate;
       border-spacing: 0;
     }
-    math[data-rhoe-presentation="W23.M12.presentation.v3"] mtable.rhoe-w23-gap-table > mtr > mtd {
+    math[data-swiftmath-presentation="W23.M12.presentation.v3"] mtable.swiftmath-gap-table > mtr > mtd {
       padding: 0;
       vertical-align: baseline;
     }

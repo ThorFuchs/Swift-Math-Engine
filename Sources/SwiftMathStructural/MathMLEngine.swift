@@ -6,6 +6,11 @@ import SwiftMathMathML
 
 /// Presentation MathML for one formula. `stylesheet` is the CSS the markup
 /// expects; `diagnostics` are non-fatal notes from the export.
+///
+/// By default the markup carries only what browsers and `stylesheet` read.
+/// Rendering with `provenance: true` keeps the source span and node id of
+/// every element (`data-origin`, `data-node`) and the engine's classification
+/// attributes, for tools that map output back to the TeX source.
 public struct MathMLDocument: Hashable, Sendable {
     public let markup: String
     public let stylesheet: String
@@ -44,7 +49,7 @@ public struct MathMLEngine: Sendable {
     }
 
     public func render(_ tex: String, mode: MathMode = .inline,
-                       budgets: EngineBudgets = .init()) throws -> MathMLDocument {
+                       budgets: EngineBudgets = .init(), provenance: Bool = false) throws -> MathMLDocument {
         let pipeline: Pipeline
         do {
             try budgets.validate()
@@ -69,13 +74,15 @@ public struct MathMLEngine: Sendable {
         case .rejected(let diagnostics): throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics)
         case .notRun: throw MathMLFailure(.source, "Source compilation failed")
         }
-        return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) })
+        return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) },
+                            provenance: provenance)
     }
 
-    private func document(from outcome: CoreExportOutcome) throws -> MathMLDocument {
+    private func document(from outcome: CoreExportOutcome, provenance: Bool) throws -> MathMLDocument {
         switch outcome {
         case .exported(let bundle):
-            return MathMLDocument(markup: bundle.markup, stylesheet: bundle.css, diagnostics: bundle.diagnostics)
+            return MathMLDocument(markup: provenance ? bundle.markup : CoreExporter.slim(bundle.markup),
+                                  stylesheet: bundle.css, diagnostics: bundle.diagnostics)
         case .unavailable(let d), .unsupported(let d), .failed(let d):
             throw MathMLFailure(.export, "MathML export did not complete", diagnostics: d)
         }

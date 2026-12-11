@@ -123,7 +123,7 @@ enum CoreW26TableRules {
         func attributes(row: Int, column: Int) -> String {
             var result = ""
             func append(_ side: String, _ carrier: Carrier?) {
-                if let carrier { result += " data-rhoe-rule-" + side + "=\"" + carrier + "\"" }
+                if let carrier { result += " data-swiftmath-rule-" + side + "=\"" + carrier + "\"" }
             }
             append("top", horizontal[row])
             if row + 1 == rowCount { append("bottom", horizontal[rowCount]) }

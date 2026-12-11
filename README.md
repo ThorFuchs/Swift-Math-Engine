@@ -37,6 +37,8 @@ print(document.markup)      // <math ...>
 print(document.stylesheet)  // CSS that the markup expects
 ```
 
+The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation. `render(tex, provenance: true)` adds the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
+
 ```swift
 import SwiftMathNative
 
