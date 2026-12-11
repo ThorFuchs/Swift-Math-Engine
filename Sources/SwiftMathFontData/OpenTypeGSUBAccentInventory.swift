@@ -28,7 +28,7 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
     package let lookups: [Lookup]
 
     package init(bytes: [UInt8], limits: OpenTypeDecodeLimits = .init()) throws {
-        let selected = try OpenTypeMathResourceIdentity.stixW25()
+        let selected = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         // Reuse the existing full hash/identity/MATH validation, not private
         // glyph records or a caller-authored substitution map.
         let data = try OpenTypeFontData(bytes:bytes,resource:selected.font,mathSHA256:selected.mathSHA256,limits:limits)
@@ -42,7 +42,7 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
         guard let face = OpenTypeMathFace.of(data.resource) else {
             throw ContractError.invalid("GSUB inventory requires the exact verified font/MATH")
         }
-        let selected = try OpenTypeMathResourceIdentity.w25(face)
+        let selected = try OpenTypeMathResourceIdentity.packaged(face)
         guard data.resource == selected.font, data.mathSHA256 == selected.mathSHA256,
               data.rawDecoderRevision == OpenTypeMathDecoder.revision else {
             throw ContractError.invalid("GSUB inventory requires the exact verified font/MATH")

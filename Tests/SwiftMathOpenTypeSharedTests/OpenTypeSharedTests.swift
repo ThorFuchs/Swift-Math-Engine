@@ -12,7 +12,7 @@ import SwiftMathTeX
 import SwiftMathOpenTypeResources
 
 @Test func finiteOpenTypeResourceAndOldResolutionEncodingsStaySeparate() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixW24()
+    let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
     let font = try OpenTypeMathContract.stixFont()
     let closure = try FontClosure(resolution: .openTypeMath(identity), fonts: [font])
     let encoder = JSONEncoder(), decoder = JSONDecoder()

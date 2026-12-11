@@ -6,8 +6,8 @@ import SwiftMathOpenTypeResources
 /// Byte-derived typed access only, without native preparation/profile activation.
 struct OpenTypeW25MathAccessTests {
     private func data() throws -> OpenTypeFontData {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
-        return try .init(bytes:Array(OpenTypeMathResources.stixW24Data()),
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        return try .init(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
     }
 

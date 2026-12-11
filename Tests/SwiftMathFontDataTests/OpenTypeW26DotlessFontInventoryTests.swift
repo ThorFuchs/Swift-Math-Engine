@@ -7,7 +7,7 @@ import SwiftMathOpenTypeResources
 final class OpenTypeW26DotlessFontInventoryTests: XCTestCase {
     func testDotlessEnvelopeAddsExactlyTwoCmapMeaningsToTheStructuralScalars() throws {
         let resource = try OpenTypeW26DotlessContract.resources
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW26DotlessData()),
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:resource.font,mathSHA256:resource.mathSHA256)
         let successor = try OpenTypeW25FontInventory(data:data,profile:.openTypeSharedText)
         let added: Set<UInt32> = [0x1D6A4,0x1D6A5]
@@ -27,11 +27,11 @@ final class OpenTypeW26DotlessFontInventoryTests: XCTestCase {
     }
 
     func testMathematicalDotlessCmapGlyphsStayDistinctFromExistingDtlsTargets() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW26DotlessData())
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo))
         let resource = try OpenTypeW26DotlessContract.resources
         let data = try OpenTypeFontData(bytes:bytes,resource:resource.font,mathSHA256:resource.mathSHA256)
         let roles = try OpenTypeAccentRoleInventory(data:data,gsubTable:OpenTypeSFNT(bytes:bytes).table("GSUB"),
-            rolesData:OpenTypeMathResources.w26AccentRolesData())
+            rolesData:OpenTypeMathResources.accentRolesData(.stixTwo))
         XCTAssertEqual(roles.physicalGlyphs.count,95)
         for (dotted,dotless) in [(UInt32(0x1D456),UInt32(0x1D6A4)),(UInt32(0x1D457),UInt32(0x1D6A5))] {
             let original = try data.glyph(for:dotted), direct = try data.glyph(for:dotless)

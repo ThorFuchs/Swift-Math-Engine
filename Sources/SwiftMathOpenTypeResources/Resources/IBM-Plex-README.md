@@ -7,7 +7,7 @@ Unmodified OpenType (CFF) files from https://github.com/IBM/plex at commit
 - IBM Plex Sans 3.006 and IBM Plex Mono 2.005 are the `\textsf` and `\texttt`
   text faces of both OpenType backends.
 - IBM Plex Math 1.000 and IBM Plex Serif 3.006 are the math face and the roman
-  text face of the `ibmPlex` backend. The Plex Math manifests and role files
+  text face of the `ibmPlex` backend. The Plex Math manifest and role files
   (`IBMPLEXMATH-*.json`) are generated from the font with
   `Tools/OpenTypeRoles/generate_roles.py` and `generate_manifests.py`.
 

@@ -6,8 +6,8 @@ import SwiftMathOpenTypeResources
 
 struct OpenTypeW25SourceLengthTests {
     private func data() throws -> OpenTypeFontData {
-        let id = try OpenTypeMathResourceIdentity.stixW25()
-        return try .init(bytes:Array(OpenTypeMathResources.stixW25Data()),resource:id.font,mathSHA256:id.mathSHA256)
+        let id = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        return try .init(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),resource:id.font,mathSHA256:id.mathSHA256)
     }
 
     @Test func nominalTextUnitsAndActualFontExStayDistinctFromLocalMu() throws {

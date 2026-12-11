@@ -10,8 +10,8 @@ import SwiftMathOpenTypeResources
 /// drawing, comparison or native-profile admission follows from these methods.
 final class OpenTypeBatchMeasurementTests: XCTestCase {
     private func face() throws -> OpenTypeNativeFace {
-        let id = try OpenTypeMathResourceIdentity.w26Dotless(.stixTwo)
-        return try .init(bytes:OpenTypeMathResources.stixW26DotlessData(),resource:id.font,mathSHA256:id.mathSHA256)
+        let id = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        return try .init(bytes:OpenTypeMathResources.mathData(.stixTwo),resource:id.font,mathSHA256:id.mathSHA256)
     }
 
     func testSelectedFiniteBatchConservesScalarMeasurementsOnTheSamePhysicalOwner() throws {

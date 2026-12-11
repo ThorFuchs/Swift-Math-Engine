@@ -27,8 +27,8 @@ struct OpenTypeW25LineDecorationGeometryTests {
     }
 
     @Test func realFontUsesSeparateOverAndUnderConstantsAtActualLocalSizes() throws {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW24Data()),
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
         let body = try OpenTypeStructuralExtent(advance:12,bottom:-3,top:7)
         for size in [11.0,14,20] { for placement in [DecorationPlacement.above,.below] {

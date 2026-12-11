@@ -7,7 +7,7 @@ import SwiftMathOpenTypeResources
 struct OpenTypeW25FontInventoryTests {
     private func fixture() throws -> (OpenTypeFontData,OpenTypeW25FontInventory) {
         let identity = try OpenTypeW26DotlessContract.resources
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW26DotlessData()),
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
         return (data,try .init(data:data,profile:.openTypeSharedText))
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the W26 accent and decoration role inventories from an OpenType MATH font.
+"""Derive the accent and decoration role inventories from an OpenType MATH font.
 
 The Swift validators (OpenTypeAccentRoleInventory, OpenTypeDecorationRoleInventory)
 recompute every field they read from the actual font, so these files only
@@ -253,7 +253,7 @@ def main():
     for kind, build in (("ACCENT-ROLES", accent_roles), ("DECORATION-ROLES", decoration_roles)):
         revision = f"E26.{args.prefix}.{kind.split('-')[0].lower()}-roles.v1"
         doc = build(font, revision)
-        path = f"{args.out}/{args.prefix.upper()}-W26-{kind}.json"
+        path = f"{args.out}/{args.prefix.upper()}-{kind}.json"
         with open(path, "w") as f:
             json.dump(doc, f, indent=2, sort_keys=True)
             f.write("\n")

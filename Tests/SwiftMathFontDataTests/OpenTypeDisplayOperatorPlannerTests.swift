@@ -6,8 +6,8 @@ import SwiftMathOpenTypeResources
 /// Pure byte-derived MATH policy controls, not native preparation/drawing.
 struct OpenTypeDisplayOperatorPlannerTests {
     private func data() throws -> OpenTypeFontData {
-        let id = try OpenTypeMathResourceIdentity.stixW24()
-        return try .init(bytes:Array(OpenTypeMathResources.stixW24Data()),resource:id.font,mathSHA256:id.mathSHA256)
+        let id = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        return try .init(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),resource:id.font,mathSHA256:id.mathSHA256)
     }
 
     @Test func actualPinnedOperatorsKeepTheMinimumAndFiniteShortfallExplicit() throws {

@@ -6,11 +6,11 @@ import SwiftMathOpenTypeResources
 
 final class OpenTypeW26AccentRoleInventoryTests: XCTestCase {
     func testSelectedExact95ClosureAndPhysicalOnlyPairKeepActualAbsence() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW26AccentsData())
-        let identity = try OpenTypeW26AccentContract.resources
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo))
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         let data = try OpenTypeFontData(bytes:bytes,resource:identity.font,mathSHA256:identity.mathSHA256)
         let table = try OpenTypeSFNT(bytes:bytes).table("GSUB")
-        let roles = try OpenTypeAccentRoleInventory(data:data,gsubTable:table,rolesData:OpenTypeMathResources.w26AccentRolesData())
+        let roles = try OpenTypeAccentRoleInventory(data:data,gsubTable:table,rolesData:OpenTypeMathResources.accentRolesData(.stixTwo))
         XCTAssertEqual(roles.physicalGlyphs.count,95)
         let source = try data.glyph(for:0x69)
         let target = try XCTUnwrap(roles.substitute(for:source,role:.aboveAccentDotlessBase))
@@ -26,9 +26,9 @@ final class OpenTypeW26AccentRoleInventoryTests: XCTestCase {
     }
 
     func testTamperedRoleAndGSUBBytesRefuseAndNextExactInventoryRemainsUsable() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW26AccentsData()), identity = try OpenTypeW26AccentContract.resources
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo)), identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         let data = try OpenTypeFontData(bytes:bytes,resource:identity.font,mathSHA256:identity.mathSHA256)
-        let table = try OpenTypeSFNT(bytes:bytes).table("GSUB"), selected = try OpenTypeMathResources.w26AccentRolesData()
+        let table = try OpenTypeSFNT(bytes:bytes).table("GSUB"), selected = try OpenTypeMathResources.accentRolesData(.stixTwo)
         var changed = selected; changed[changed.startIndex] ^= 1
         XCTAssertThrowsError(try OpenTypeAccentRoleInventory(data:data,gsubTable:table,rolesData:changed))
         XCTAssertThrowsError(try OpenTypeAccentRoleInventory(data:data,gsubTable:table,rolesData:Data()))

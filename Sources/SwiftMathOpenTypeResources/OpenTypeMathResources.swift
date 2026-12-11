@@ -8,57 +8,22 @@ package enum OpenTypeMathResources {
     package static func manifestData() throws -> Data {
         try bytes("MANIFEST", extension: "json", sha256: OpenTypeMathContract.manifestSHA256)
     }
-    package static func stixData() throws -> Data {
-        _ = try manifestData()
-        return try bytes("STIXTwoMath-Regular", extension: "otf", sha256: OpenTypeMathContract.fontSHA256)
+    package static func stixData() throws -> Data { try mathData(.stixTwo) }
+    /// The logical map both math faces share.
+    package static func logicalMapData() throws -> Data {
+        try bytes("LOGICAL-MAP", extension: "json", sha256: OpenTypeW26DotlessContract.logicalMapSHA256)
     }
-    package static func w24LogicalMapData() throws -> Data {
-        try bytes("W24-LOGICAL-MAP",extension:"json",sha256:OpenTypeW24Contract.logicalMapSHA256)
+    /// A face's one resource manifest, naming its font, the logical map and its role files.
+    package static func layoutManifestData(_ face: OpenTypeMathFace) throws -> Data {
+        try bytes(face.resourcePrefix + "LAYOUT-MANIFEST", extension: "json", sha256: face.manifestSHA256)
     }
-    package static func w24ManifestData() throws -> Data {
-        try bytes("W24-MANIFEST",extension:"json",sha256:OpenTypeW24Contract.manifestSHA256)
-    }
-    package static func stixW24Data() throws -> Data {
-        _ = try w24ManifestData(); _ = try w24LogicalMapData(); return try stixData()
-    }
-    package static func w25LogicalMapData() throws -> Data {
-        try bytes("W25-LOGICAL-MAP",extension:"json",sha256:OpenTypeW25Contract.logicalMapSHA256)
-    }
-    package static func w25ManifestData() throws -> Data {
-        try bytes("W25-MANIFEST",extension:"json",sha256:OpenTypeW25Contract.manifestSHA256)
-    }
-    package static func stixW25Data() throws -> Data {
-        _ = try w25ManifestData(); _ = try w25LogicalMapData(); return try stixData()
-    }
-    package static func w26AccentRolesData() throws -> Data {
-        try bytes("W26-ACCENT-ROLES",extension:"json",sha256:OpenTypeW26AccentContract.physicalRolesSHA256)
-    }
-    package static func w26AccentManifestData() throws -> Data {
-        try bytes("W26-ACCENT-MANIFEST",extension:"json",sha256:OpenTypeW26AccentContract.manifestSHA256)
-    }
-    package static func stixW26AccentsData() throws -> Data {
-        _ = try w26AccentManifestData(); _ = try w26AccentRolesData()
-        return try stixW25Data()
-    }
-    package static func w26DecorationRolesData() throws -> Data {
-        try bytes("W26-DECORATION-ROLES",extension:"json",sha256:OpenTypeW26DecorationContract.decorationRolesSHA256)
-    }
-    package static func w26DecorationManifestData() throws -> Data {
-        try bytes("W26-DECORATION-MANIFEST",extension:"json",sha256:OpenTypeW26DecorationContract.manifestSHA256)
-    }
-    package static func stixW26DecorationsData() throws -> Data {
-        _ = try w26DecorationManifestData(); _ = try w26DecorationRolesData()
-        return try stixW26AccentsData()
-    }
-    package static func w26DotlessLogicalMapData() throws -> Data {
-        try bytes("W26-DOTLESS-LOGICAL-MAP",extension:"json",sha256:OpenTypeW26DotlessContract.logicalMapSHA256)
-    }
-    package static func w26DotlessManifestData() throws -> Data {
-        try bytes("W26-DOTLESS-MANIFEST",extension:"json",sha256:OpenTypeW26DotlessContract.manifestSHA256)
-    }
-    package static func stixW26DotlessData() throws -> Data {
-        _ = try w26DotlessManifestData(); _ = try w26DotlessLogicalMapData()
-        return try stixW26DecorationsData()
+    /// Checks a face's manifest, logical map and role files, the inputs that go with its math font.
+    package static func checkLayoutResources(_ face: OpenTypeMathFace) throws {
+        if face == .stixTwo { _ = try manifestData() }
+        _ = try layoutManifestData(face)
+        _ = try logicalMapData()
+        _ = try accentRolesData(face)
+        _ = try decorationRolesData(face)
     }
     /// Explicit, independently hashed STIX text-face input. This does not
     /// change the existing math-only resource closure or its default.
@@ -67,50 +32,17 @@ package enum OpenTypeMathResources {
         let name = String(face.fileName.dropLast(4))
         return try bytes(name, extension: "otf", sha256: resource.binarySHA256.hex)
     }
-    /// The pinned math font of a face, after its selection's manifest and
-    /// logical maps (the STIX Two loaders above, unchanged, for .stixTwo).
-    package static func mathData(_ face: OpenTypeMathFace, _ selection: OpenTypeMathFace.Selection) throws -> Data {
-        guard face != .stixTwo else {
-            switch selection {
-            case .w24: return try stixW24Data()
-            case .w25: return try stixW25Data()
-            case .accents: return try stixW26AccentsData()
-            case .decorations: return try stixW26DecorationsData()
-            case .dotless: return try stixW26DotlessData()
-            }
-        }
-        // Each selection's manifest, as the STIX chain: dotless needs decorations, which need accents, then W25.
-        let chain: [OpenTypeMathFace.Selection] = switch selection {
-        case .w24: [.w24]
-        case .w25: [.w25]
-        case .accents: [.accents, .w25]
-        case .decorations: [.decorations, .accents, .w25]
-        case .dotless: [.dotless, .decorations, .accents, .w25]
-        }
-        for item in chain {
-            _ = try bytes(face.resourcePrefix + manifestName(item), extension: "json", sha256: face.manifestSHA256(item))
-        }
-        _ = try selection == .w24 ? w24LogicalMapData() : w25LogicalMapData()
-        if selection == .dotless { _ = try w26DotlessLogicalMapData() }
-        if selection != .w24 && selection != .w25 { _ = try accentRolesData(face) }
-        if selection == .decorations || selection == .dotless { _ = try decorationRolesData(face) }
+    /// The pinned math font of a face, after its manifest, logical map and role files.
+    package static func mathData(_ face: OpenTypeMathFace) throws -> Data {
+        try checkLayoutResources(face)
         let font = try face.font()
         return try bytes(face.fontResourceName, extension: "otf", sha256: font.binarySHA256.hex)
     }
-    private static func manifestName(_ selection: OpenTypeMathFace.Selection) -> String {
-        switch selection {
-        case .w24: "W24-MANIFEST"
-        case .w25: "W25-MANIFEST"
-        case .accents: "W26-ACCENT-MANIFEST"
-        case .decorations: "W26-DECORATION-MANIFEST"
-        case .dotless: "W26-DOTLESS-MANIFEST"
-        }
-    }
     package static func accentRolesData(_ face: OpenTypeMathFace) throws -> Data {
-        try bytes(face.resourcePrefix + "W26-ACCENT-ROLES", extension: "json", sha256: face.accentRoles.sha256)
+        try bytes(face.resourcePrefix + "ACCENT-ROLES", extension: "json", sha256: face.accentRoles.sha256)
     }
     package static func decorationRolesData(_ face: OpenTypeMathFace) throws -> Data {
-        try bytes(face.resourcePrefix + "W26-DECORATION-ROLES", extension: "json", sha256: face.decorationRoles.sha256)
+        try bytes(face.resourcePrefix + "DECORATION-ROLES", extension: "json", sha256: face.decorationRoles.sha256)
     }
     /// Any pinned text face: STIX Two Text and IBM Plex Serif, Sans and Mono.
     package static func textData(_ face: OpenTypeTextFace) throws -> Data { try stixTextData(face) }

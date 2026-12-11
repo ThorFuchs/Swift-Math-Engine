@@ -1,7 +1,9 @@
 {
-  "RC1Admitted": false,
   "compilerProducer": "W24.B.TeX.everyday.v1",
   "constructionPolicy": {
+    "accentPolicy": "Exact selected logical combining marks; actual MATH attachment/horizontal construction or explicit unsupported; no PUA/system fallback",
+    "existingIntegralPolicy": "Preserve W24 source/geometry; independently held side-script quality policy is a separate reviewed change",
+    "fixedSizingSource": "Pinned delimiter.ts ordinal1..4 nominal text-em targets1.2/1.8/2.4/3.0; native baseline/axis policy belongs to C, distinct from KaTeX center=false",
     "kind": "Request-bounded actual pinned MATH vertical constructions",
     "logicalDelimiterIDs": [
       "(",
@@ -73,6 +75,7 @@
     "ordinaryDelimitersAreAtoms": true,
     "physicalGlyphIDs": "Derived by C from the actual pinned font; no invented GIDs",
     "radicalLogicalScalar": 8730,
+    "structuralScope": "Existing typed fixed/middle delimiters, generalized/barless fractions, accents/decorations and math tables; declaration is not implemented/native admission",
     "symbolicOperators": [
       {
         "id": "\\coprod",
@@ -229,30 +232,50 @@
     ]
   },
   "decoderRevision": "W17.C.opentype-decoder.v1",
+  "decorationRoles": {
+    "path": "IBMPLEXMATH-DECORATION-ROLES.json",
+    "physicalGlyphCount": 117,
+    "revision": "E26.IBMPlexMath.decoration-roles.v1",
+    "sha256": "2a41e48e9d11f0ca4dd3d20be92f3eacdcf085375c9fff0b58af35ca49f04719"
+  },
   "devicePolicy": "W17.design-units-no-device.v1",
   "font": {
-    "bytes": 838652,
+    "bytes": 747712,
     "faceIndex": 0,
     "features": [],
-    "glyphCount": 6760,
-    "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
-    "path": "STIXTwoMath-Regular.otf",
-    "sha256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+    "glyphCount": 7092,
+    "mathSHA256": "0222fd7d9f4ebe6494c8d04229cc1a273d26bb7b525414f201ddca727f587733",
+    "path": "IBMPlexMath-Regular.otf",
+    "sha256": "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a",
     "unitsPerEm": 1000,
     "variations": []
   },
-  "layoutPolicy": "W24.C.opentype-everyday.v1",
-  "logicalMap": {
-    "digest": "dd620d6383a0111efad4cf848fdfb45dab8fd22249467fd3fac6860f9126a313",
-    "revision": "W24.E.logical-everyday-envelope.v2"
+  "layoutPolicy": "W26.C.opentype-dotless.v1",
+  "logicalDotlessSourceAuthority": {
+    "ownerRelease": "b684e5ee0710733ce300f680a1ebe81f1f6d0987",
+    "path": "Specs/W26/DotlessDelta01/DELTA.proposal.json",
+    "scalars": [
+      120484,
+      120485
+    ],
+    "sha256": "dedd0068fa4d34d1c96bdab277fdcc56f944ab17e6d22a767ee561cdd7acac80",
+    "sourceRegistryChanged": false
   },
-  "metricsRevision": "W24.C.opentype-metrics.everyday.v1",
-  "nativeCard": null,
-  "operation": null,
-  "profile": "OpenTypeMath.W24.v1",
-  "projectionProducer": "W24.B.OpenType.everyday.v1",
-  "revision": "E24.STIXTwoMath.everyday.v2",
-  "sourceOnlyResourceContract": true,
+  "logicalMap": {
+    "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+    "path": "LOGICAL-MAP.json",
+    "revision": "W26.E.logical-dotless-envelope.v1"
+  },
+  "metricsRevision": "W26.C.opentype-metrics.dotless.v1",
+  "physicalRoles": {
+    "GSUBSHA256": "e4787fa7d4a196da586cb5f91482f50aedeaeabfc62a4e26da30624c16660901",
+    "path": "IBMPLEXMATH-ACCENT-ROLES.json",
+    "physicalClosureCount": 60,
+    "revision": "E26.IBMPlexMath.accent-roles.v1",
+    "sha256": "5f6f79bc0887ed09c5de01cc3b9ccd762774f691e5b841574bcf7c623c6b2b7f"
+  },
+  "projectionProducer": "W26.B.OpenType.dotless.v1",
+  "revision": "IBMPlexMath.resources.v1",
   "sourcePin": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
   "sourceProfile": "KaTeXCompatibility.v0_19_1",
   "sourceRegistry": {

@@ -497,7 +497,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 }
 
 @Test func headlessAcceptsOnlyExactSuppliedMathFontAndRequiresTextFaces() throws {
-    let math = try OpenTypeMathResources.stixW24Data()
+    let math = try OpenTypeMathResources.mathData(.stixTwo)
     let engine = HeadlessEngine(openTypeResources: .supplied(.init(math: math)))
     let supplied = try engine.render(.init(source: "x", output: .pdf(.openType)))
     let packaged = try HeadlessEngine().render(.init(source: "x", output: .pdf(.openType)))

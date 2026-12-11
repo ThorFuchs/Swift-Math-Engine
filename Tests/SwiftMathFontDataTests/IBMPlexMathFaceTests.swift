@@ -5,35 +5,33 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 /// IBM Plex Math passes the same pinned contracts as STIX Two Math, with its own
-/// font, manifests and font-derived role declarations.
+/// font, manifest and font-derived role declarations.
 final class IBMPlexMathFaceTests: XCTestCase {
-    private func data(_ selection: OpenTypeMathFace.Selection) throws -> (OpenTypeFontData, [UInt8]) {
-        let identity = try OpenTypeMathResourceIdentity.selection(selection, face: .ibmPlex)
-        let bytes = Array(try OpenTypeMathResources.mathData(.ibmPlex, selection))
+    private func data() throws -> (OpenTypeFontData, [UInt8]) {
+        let identity = try OpenTypeMathResourceIdentity.packaged(.ibmPlex)
+        let bytes = Array(try OpenTypeMathResources.mathData(.ibmPlex))
         return (try OpenTypeFontData(bytes: bytes, resource: identity.font, mathSHA256: identity.mathSHA256), bytes)
     }
 
-    func testEverySelectionAdmitsThePlexFontAndNoSTIXIdentity() throws {
-        for selection in OpenTypeMathFace.Selection.allCases {
-            let identity = try OpenTypeMathResourceIdentity.selection(selection, face: .ibmPlex)
-            XCTAssertEqual(identity.face, .ibmPlex)
-            XCTAssertEqual(identity.font.postScriptName, "IBMPlexMath-Regular")
-            XCTAssertEqual(identity.font.glyphCount, 7092)
-            XCTAssertNotEqual(identity, try OpenTypeMathResourceIdentity.selection(selection, face: .stixTwo))
-            XCTAssertEqual(try OpenTypeMathResourceIdentity.selection(selection, face: .stixTwo).face, .stixTwo)
-        }
+    func testThePackagedIdentityAdmitsThePlexFontAndNoSTIXIdentity() throws {
+        let identity = try OpenTypeMathResourceIdentity.packaged(.ibmPlex)
+        XCTAssertEqual(identity.face, .ibmPlex)
+        XCTAssertEqual(identity.font.postScriptName, "IBMPlexMath-Regular")
+        XCTAssertEqual(identity.font.glyphCount, 7092)
+        XCTAssertNotEqual(identity, try OpenTypeMathResourceIdentity.packaged(.stixTwo))
+        XCTAssertEqual(try OpenTypeMathResourceIdentity.packaged(.stixTwo).face, .stixTwo)
         XCTAssertEqual(try OpenTypeMathResourceIdentity.selected(for: .openTypeSharedText, face: .ibmPlex),
-                       try .w26Dotless(.ibmPlex))
+                       try .packaged(.ibmPlex))
         XCTAssertThrowsError(try OpenTypeMathResourceIdentity.selected(for: .katex019, face: .ibmPlex))
     }
 
     func testPlexDecodesWithTheStructuralInventory() throws {
-        let (dotless, _) = try data(.dotless)
+        let (dotless, _) = try data()
         XCTAssertNoThrow(try OpenTypeW25FontInventory(data: dotless, profile: .openTypeSharedText))
     }
 
     func testPlexAccentRolesAreDotlessOnlyAndFlattenedAccentsStayAbsent() throws {
-        let (font, bytes) = try data(.accents)
+        let (font, bytes) = try data()
         let table = try OpenTypeSFNT(bytes: bytes).table("GSUB")
         let roles = try OpenTypeAccentRoleInventory(data: font, gsubTable: table,
                                                    rolesData: OpenTypeMathResources.accentRolesData(.ibmPlex))
@@ -45,15 +43,15 @@ final class IBMPlexMathFaceTests: XCTestCase {
         XCTAssertNil(roles.substitute(for: hat, role: .flattenedAboveAccentChosenMark))
         // The STIX role declaration does not fit Plex, nor the Plex one STIX.
         XCTAssertThrowsError(try OpenTypeAccentRoleInventory(data: font, gsubTable: table,
-                                                            rolesData: OpenTypeMathResources.w26AccentRolesData()))
+                                                            rolesData: OpenTypeMathResources.accentRolesData(.stixTwo)))
     }
 
     func testPlexHasAllFifteenDecorationRoles() throws {
-        let (font, _) = try data(.decorations)
+        let (font, _) = try data()
         let roles = try OpenTypeDecorationRoleInventory(data: font, rolesData: OpenTypeMathResources.decorationRolesData(.ibmPlex))
         XCTAssertEqual(roles.constructions.count, 15)
         XCTAssertEqual(roles.physicalGlyphs.count, 117)
-        XCTAssertThrowsError(try OpenTypeDecorationRoleInventory(data: font, rolesData: OpenTypeMathResources.w26DecorationRolesData()))
+        XCTAssertThrowsError(try OpenTypeDecorationRoleInventory(data: font, rolesData: OpenTypeMathResources.decorationRolesData(.stixTwo)))
     }
 
     func testPlexTextFacesArePinned() throws {
@@ -69,8 +67,8 @@ final class IBMPlexMathFaceTests: XCTestCase {
 /// shipped records, applied to the typed view only.
 final class OpenTypeMathErrataTests: XCTestCase {
     private func data(_ face: OpenTypeMathFace) throws -> OpenTypeFontData {
-        let identity = try OpenTypeMathResourceIdentity.selection(.w24, face: face)
-        let bytes = Array(try OpenTypeMathResources.mathData(face, .w24))
+        let identity = try OpenTypeMathResourceIdentity.packaged(face)
+        let bytes = Array(try OpenTypeMathResources.mathData(face))
         return try OpenTypeFontData(bytes: bytes, resource: identity.font, mathSHA256: identity.mathSHA256)
     }
 

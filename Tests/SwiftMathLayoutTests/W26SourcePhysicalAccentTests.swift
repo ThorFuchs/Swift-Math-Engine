@@ -107,9 +107,9 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let controls: [(String,Int?)] = [("i",0),(#"\utilde{i}"#,0),(#"\hat{\imath}"#,0),(#"\hat{ij}"#,0),
             (#"\hat{i}"#,1),(#"\hat{\mathbf{j}}"#,1),(#"\hat{i}_k^2"#,1),(#"\hat{\hat{i}}"#,1),(#"\hat{{i}}"#,nil)]
-        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26DotlessData(),identity:OpenTypeW26DotlessContract.resources,
-            profile:.openTypeSharedText,maximumRequests:40,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
-            decorationRoleData:OpenTypeMathResources.w26DecorationRolesData()) { owner in
+        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.mathData(.stixTwo),identity:OpenTypeW26DotlessContract.resources,
+            profile:.openTypeSharedText,maximumRequests:40,physicalRoleData:OpenTypeMathResources.accentRolesData(.stixTwo),
+            decorationRoleData:OpenTypeMathResources.decorationRolesData(.stixTwo)) { owner in
             for (scalar,expected) in [(UInt32(0x1D6A4),UInt16(3929)),(UInt32(0x1D6A5),UInt16(3930))] {
                 let glyph = try owner.metrics.glyph(for:scalar).glyph
                 XCTAssertEqual(glyph.rawValue,expected)
@@ -141,9 +141,9 @@ final class W26SourcePhysicalAccentTests: XCTestCase {
     func testFlatteningPreservesOriginalWidthPlanAndLeavesLargeUncoveredVariantAndEmptyInkControl() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
         let sources = [#"\widehat{\hat{i}}"#,#"\widehat{\hat{AB}}"#,#"\widehat{\frac{}{}}"#,#"\widehat{}"#]
-        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.stixW26DotlessData(),identity:OpenTypeW26DotlessContract.resources,
-            profile:.openTypeSharedText,maximumRequests:8,physicalRoleData:OpenTypeMathResources.w26AccentRolesData(),
-            decorationRoleData:OpenTypeMathResources.w26DecorationRolesData()) { owner in
+        try OpenTypeFontProvider.withOwner(data:OpenTypeMathResources.mathData(.stixTwo),identity:OpenTypeW26DotlessContract.resources,
+            profile:.openTypeSharedText,maximumRequests:8,physicalRoleData:OpenTypeMathResources.accentRolesData(.stixTwo),
+            decorationRoleData:OpenTypeMathResources.decorationRolesData(.stixTwo)) { owner in
             for mode in [MathMode.inline,.display] {
                 for (ordinal,source) in sources.enumerated() {
                     let (document,result) = try run(source,key:"C26.v5.flatten.\(mode.rawValue).\(ordinal)",mode:mode,owner:owner,registry:registry)

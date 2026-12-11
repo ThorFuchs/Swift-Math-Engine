@@ -151,7 +151,7 @@ public struct HeadlessEngine: Sendable {
         let face = try requireMathFace(request.output)
         let data = try openTypeMathData(face: face)
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try .w26Dotless(face)
+            let identity: OpenTypeMathResourceIdentity = try .packaged(face)
             let accents = try OpenTypeMathResources.accentRolesData(face)
             let decorations = try OpenTypeMathResources.decorationRolesData(face)
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
@@ -196,17 +196,11 @@ public struct HeadlessEngine: Sendable {
     private func openTypeMathData(face: OpenTypeMathFace) throws -> Data {
         try stage(.resources) {
             // Supplied resources replace STIX Two only; IBM Plex is always packaged.
-            if face != .stixTwo { return try OpenTypeMathResources.mathData(face, .dotless) }
+            if face != .stixTwo { return try OpenTypeMathResources.mathData(face) }
             switch openTypeResources {
-            case .packaged: return try OpenTypeMathResources.stixW26DotlessData()
+            case .packaged: return try OpenTypeMathResources.mathData(.stixTwo)
             case .supplied(let supplied):
-                _ = try OpenTypeMathResources.manifestData()
-                _ = try OpenTypeMathResources.w25ManifestData()
-                _ = try OpenTypeMathResources.w25LogicalMapData()
-                _ = try OpenTypeMathResources.w26AccentManifestData()
-                _ = try OpenTypeMathResources.w26DecorationManifestData()
-                _ = try OpenTypeMathResources.w26DotlessManifestData()
-                _ = try OpenTypeMathResources.w26DotlessLogicalMapData()
+                try OpenTypeMathResources.checkLayoutResources(.stixTwo)
                 guard let data = supplied.math else { throw HeadlessFailure(.resources, "Missing supplied STIX math font") }
                 return data
             }

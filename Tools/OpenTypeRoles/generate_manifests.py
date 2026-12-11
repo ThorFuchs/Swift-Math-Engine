@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Derive the IBM Plex Math W24-W26 resource manifests from the STIX Two ones.
+"""Derive a face's resource manifest from the STIX Two Math one.
 
-Every manifest keeps its source, logical-map and policy content; only the
-physical font block, the role-file references, the revision names and the
-predecessor manifest hashes change. Usage:
+Each OpenType math face has one manifest, LAYOUT-MANIFEST.json for STIX Two
+Math and <PREFIX>LAYOUT-MANIFEST.json for the others. It names the font, the
+shared logical map and the face's two role files. The derived manifest keeps
+the source, logical-map and policy content of the STIX one; only the font
+block, the role-file references and the revision change. Usage:
 
-  generate_manifests.py RESOURCES_DIR PLEX_MATH.otf
+  generate_manifests.py RESOURCES_DIR FONT.otf --prefix IBMPlexMath
 
-writes IBMPLEXMATH-*-MANIFEST.json into RESOURCES_DIR next to the role files
-written by generate_roles.py, and prints each file's SHA-256. Run with python3 -I.
+writes IBMPLEXMATH-LAYOUT-MANIFEST.json into RESOURCES_DIR next to the role
+files written by generate_roles.py, and prints its SHA-256. Run with python3 -I.
 """
-import hashlib, json, os, sys
+import argparse, hashlib, json, os
 from fontTools.ttLib import TTFont
-
-CHAIN = ["W24-MANIFEST.json", "W25-MANIFEST.json", "W26-ACCENT-MANIFEST.json",
-         "W26-DECORATION-MANIFEST.json", "W26-DOTLESS-MANIFEST.json"]
-PREFIX = "IBMPLEXMATH-"
 
 
 def sha(path):
@@ -23,44 +21,39 @@ def sha(path):
 
 
 def main():
-    resources, font_path = sys.argv[1], sys.argv[2]
+    p = argparse.ArgumentParser()
+    p.add_argument("resources")
+    p.add_argument("font")
+    p.add_argument("--prefix", required=True)
+    args = p.parse_args()
+    resources, font_path, prefix = args.resources, args.font, args.prefix.upper() + "-"
     font_bytes = open(font_path, "rb").read()
     t = TTFont(font_path)
     math = t.reader["MATH"]
     gsub = t.reader["GSUB"]
-    font_block = {
+    accent_path = os.path.join(resources, prefix + "ACCENT-ROLES.json")
+    decoration_path = os.path.join(resources, prefix + "DECORATION-ROLES.json")
+    accent = json.load(open(accent_path))
+    decoration = json.load(open(decoration_path))
+    doc = json.load(open(os.path.join(resources, "LAYOUT-MANIFEST.json")))
+    doc["font"] = {
         "bytes": len(font_bytes), "faceIndex": 0, "features": [], "glyphCount": t["maxp"].numGlyphs,
         "mathSHA256": hashlib.sha256(math).hexdigest(), "path": os.path.basename(font_path),
         "sha256": hashlib.sha256(font_bytes).hexdigest(), "unitsPerEm": t["head"].unitsPerEm, "variations": [],
     }
-    accent_path = os.path.join(resources, PREFIX + "W26-ACCENT-ROLES.json")
-    decoration_path = os.path.join(resources, PREFIX + "W26-DECORATION-ROLES.json")
-    accent = json.load(open(accent_path))
-    decoration = json.load(open(decoration_path))
-    renamed = {}  # STIX manifest SHA-256 -> Plex manifest SHA-256
-    for name in CHAIN:
-        stix_path = os.path.join(resources, name)
-        doc = json.load(open(stix_path))
-        doc["font"] = font_block
-        doc["revision"] = doc["revision"].replace("STIXTwoMath", "IBMPlexMath")
-        if "physicalRoles" in doc:
-            doc["physicalRoles"] = {
-                "GSUBSHA256": hashlib.sha256(gsub).hexdigest(), "path": os.path.basename(accent_path),
-                "physicalClosureCount": accent["physicalClosureCount"], "revision": accent["revision"],
-                "sha256": sha(accent_path)}
-        if "decorationRoles" in doc:
-            doc["decorationRoles"] = {
-                "path": os.path.basename(decoration_path), "physicalGlyphCount": decoration["physicalGlyphCount"],
-                "revision": decoration["revision"], "sha256": sha(decoration_path)}
-        predecessor = doc.get("predecessor")
-        if isinstance(predecessor, dict) and predecessor.get("manifestSHA256") in renamed:
-            predecessor["manifestSHA256"] = renamed[predecessor["manifestSHA256"]]
-        out = os.path.join(resources, PREFIX + name)
-        with open(out, "w") as f:
-            json.dump(doc, f, indent=2, sort_keys=True, ensure_ascii=False)
-            f.write("\n")
-        renamed[sha(stix_path)] = sha(out)
-        print(os.path.basename(out), doc["revision"], sha(out))
+    doc["revision"] = doc["revision"].replace("STIXTwoMath", args.prefix)
+    doc["physicalRoles"] = {
+        "GSUBSHA256": hashlib.sha256(gsub).hexdigest(), "path": os.path.basename(accent_path),
+        "physicalClosureCount": accent["physicalClosureCount"], "revision": accent["revision"],
+        "sha256": sha(accent_path)}
+    doc["decorationRoles"] = {
+        "path": os.path.basename(decoration_path), "physicalGlyphCount": decoration["physicalGlyphCount"],
+        "revision": decoration["revision"], "sha256": sha(decoration_path)}
+    out = os.path.join(resources, prefix + "LAYOUT-MANIFEST.json")
+    with open(out, "w") as f:
+        json.dump(doc, f, indent=2, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+    print(os.path.basename(out), doc["revision"], sha(out))
 
 
 if __name__ == "__main__":

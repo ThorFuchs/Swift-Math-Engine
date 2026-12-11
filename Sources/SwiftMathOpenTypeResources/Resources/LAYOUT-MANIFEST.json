@@ -1,5 +1,4 @@
 {
-  "RC1Admitted": false,
   "compilerProducer": "W24.B.TeX.everyday.v1",
   "constructionPolicy": {
     "accentPolicy": "Exact selected logical combining marks; actual MATH attachment/horizontal construction or explicit unsupported; no PUA/system fallback",
@@ -233,30 +232,50 @@
     ]
   },
   "decoderRevision": "W17.C.opentype-decoder.v1",
+  "decorationRoles": {
+    "path": "DECORATION-ROLES.json",
+    "physicalGlyphCount": 61,
+    "revision": "E26.STIXTwoMath.decoration-roles.v1",
+    "sha256": "dca1ab5bff0fbc407926540107d37e7d18761e4957c2530e0cd4117c86150a10"
+  },
   "devicePolicy": "W17.design-units-no-device.v1",
   "font": {
-    "bytes": 747712,
+    "bytes": 838652,
     "faceIndex": 0,
     "features": [],
-    "glyphCount": 7092,
-    "mathSHA256": "0222fd7d9f4ebe6494c8d04229cc1a273d26bb7b525414f201ddca727f587733",
-    "path": "IBMPlexMath-Regular.otf",
-    "sha256": "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a",
+    "glyphCount": 6760,
+    "mathSHA256": "0af4bf095e9d3a968b460b83d589b5c0a6dc58762fe1f3cb3dece03fd5344c4a",
+    "path": "STIXTwoMath-Regular.otf",
+    "sha256": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
     "unitsPerEm": 1000,
     "variations": []
   },
-  "layoutPolicy": "W25.C.opentype-structural.v1",
-  "logicalMap": {
-    "digest": "6e736b74b8573bc7e2ee8d3f8345035ec1a584077a28358b2ef3908b2ec5657e",
-    "revision": "W25.E.logical-structural-envelope.v1"
+  "layoutPolicy": "W26.C.opentype-dotless.v1",
+  "logicalDotlessSourceAuthority": {
+    "ownerRelease": "b684e5ee0710733ce300f680a1ebe81f1f6d0987",
+    "path": "Specs/W26/DotlessDelta01/DELTA.proposal.json",
+    "scalars": [
+      120484,
+      120485
+    ],
+    "sha256": "dedd0068fa4d34d1c96bdab277fdcc56f944ab17e6d22a767ee561cdd7acac80",
+    "sourceRegistryChanged": false
   },
-  "metricsRevision": "W25.C.opentype-metrics.structural.v1",
-  "nativeCard": null,
-  "operation": null,
-  "profile": "OpenTypeMath.W25.v1",
-  "projectionProducer": "W25.B.OpenType.structural.v1",
-  "revision": "E25.IBMPlexMath.structural.v1",
-  "sourceOnlyResourceContract": true,
+  "logicalMap": {
+    "digest": "ffa0e6e653cef149d263a93f2a5825d2ea1d0dd3814bcd94edd177dd80dff8e2",
+    "path": "LOGICAL-MAP.json",
+    "revision": "W26.E.logical-dotless-envelope.v1"
+  },
+  "metricsRevision": "W26.C.opentype-metrics.dotless.v1",
+  "physicalRoles": {
+    "GSUBSHA256": "2692052a2b2dd66ef649980eb90ef500adca39d91eabdf7617d2f915a3dcd567",
+    "path": "ACCENT-ROLES.json",
+    "physicalClosureCount": 95,
+    "revision": "E26.STIXTwoMath.accent-roles.v1",
+    "sha256": "a314b051ae9811c69d32cef87af132a57f1ff36e8ffcd281f8df9d0aaf0f0a28"
+  },
+  "projectionProducer": "W26.B.OpenType.dotless.v1",
+  "revision": "STIXTwoMath.resources.v1",
   "sourcePin": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
   "sourceProfile": "KaTeXCompatibility.v0_19_1",
   "sourceRegistry": {

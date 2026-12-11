@@ -1,12 +1,8 @@
-/// The OpenType MATH font a profile draws with. STIX Two Math keeps every
-/// historical selection; IBM Plex Math is admitted for the W24-W26 selections
-/// the `latest` route uses. Each face has its own pinned font, MATH table,
-/// manifests and role inventories, derived by Tools/OpenTypeRoles.
+/// The OpenType MATH font a profile draws with. Each face has its own pinned
+/// font, MATH table, one resource manifest and two role inventories, derived
+/// by Tools/OpenTypeRoles; both faces share one logical map.
 package enum OpenTypeMathFace: String, Codable, Hashable, Sendable, CaseIterable {
     case stixTwo, ibmPlex
-
-    /// The finite resource selections a face can be prepared for.
-    package enum Selection: CaseIterable, Sendable { case w24, w25, accents, decorations, dotless }
 
     package func font() throws -> FontResource {
         switch self {
@@ -33,7 +29,7 @@ package enum OpenTypeMathFace: String, Codable, Hashable, Sendable, CaseIterable
         }
     }
 
-    /// Prefix of this face's packaged manifests and role files.
+    /// Prefix of this face's packaged manifest and role files.
     package var resourcePrefix: String {
         switch self {
         case .stixTwo: ""
@@ -45,41 +41,19 @@ package enum OpenTypeMathFace: String, Codable, Hashable, Sendable, CaseIterable
         allCases.first { (try? $0.font()) == font }
     }
 
-    package func revision(_ selection: Selection) -> String {
-        switch (self, selection) {
-        case (.stixTwo, .w24): OpenTypeW24Contract.resourceRevision
-        case (.stixTwo, .w25): OpenTypeW25Contract.resourceRevision
-        case (.stixTwo, .accents): OpenTypeW26AccentContract.resourceRevision
-        case (.stixTwo, .decorations): OpenTypeW26DecorationContract.resourceRevision
-        case (.stixTwo, .dotless): OpenTypeW26DotlessContract.resourceRevision
-        case (.ibmPlex, .w24): "E24.IBMPlexMath.everyday.v2"
-        case (.ibmPlex, .w25): "E25.IBMPlexMath.structural.v1"
-        case (.ibmPlex, .accents): "E26.IBMPlexMath.accents.v1"
-        case (.ibmPlex, .decorations): "E26.IBMPlexMath.decorations.v1"
-        case (.ibmPlex, .dotless): "E26.IBMPlexMath.dotless.v1"
+    /// The revision of the face's one resource manifest.
+    package var resourceRevision: String {
+        switch self {
+        case .stixTwo: "STIXTwoMath.resources.v1"
+        case .ibmPlex: "IBMPlexMath.resources.v1"
         }
     }
 
-    package func manifestSHA256(_ selection: Selection) -> String {
-        switch (self, selection) {
-        case (.stixTwo, .w24): OpenTypeW24Contract.manifestSHA256
-        case (.stixTwo, .w25): OpenTypeW25Contract.manifestSHA256
-        case (.stixTwo, .accents): OpenTypeW26AccentContract.manifestSHA256
-        case (.stixTwo, .decorations): OpenTypeW26DecorationContract.manifestSHA256
-        case (.stixTwo, .dotless): OpenTypeW26DotlessContract.manifestSHA256
-        case (.ibmPlex, .w24): "dff97b530c7e23c70c5eba92f30009d6072e542fa50de57ea57a2159f64d9b0b"
-        case (.ibmPlex, .w25): "f7c4f5ec30e29f95e891ea6d961dfead0ea2d42770ad1fd7a28713ba17eb28f6"
-        case (.ibmPlex, .accents): "38c7167c3787e7439bfb38020e6ce4781f7fb99041ec56f32e08be685f20a798"
-        case (.ibmPlex, .decorations): "f490eda07de900edf87ccd11647bee0e6f694eebcece718c15557467badb211e"
-        case (.ibmPlex, .dotless): "a5386f5ade3a331d8564557d3614b8c9c00147144757fc381dda39e8e8e7d8c2"
-        }
-    }
-
-    package static func logicalMap(_ selection: Selection) throws -> RegistryIdentity {
-        switch selection {
-        case .w24: try OpenTypeW24Contract.logicalMapIdentity
-        case .w25, .accents, .decorations: try OpenTypeW25Contract.logicalMapIdentity
-        case .dotless: try OpenTypeW26DotlessContract.logicalMapIdentity
+    /// SHA-256 of the face's one resource manifest (`<prefix>LAYOUT-MANIFEST.json`).
+    package var manifestSHA256: String {
+        switch self {
+        case .stixTwo: "24d705fb31240f82f1dc738798bdce21c4175f63ab29d5a2d1038643a30583cb"
+        case .ibmPlex: "9e86135bbbddd3d81d0b0f5f06388fb324a35901ca96c06f086b9cbecba9d6de"
         }
     }
 
@@ -137,21 +111,18 @@ extension OpenTypeMathResourceIdentity {
     /// already rejected any other font.
     package var face: OpenTypeMathFace { OpenTypeMathFace.of(font) ?? .stixTwo }
 
-    package static func selection(_ selection: OpenTypeMathFace.Selection, face: OpenTypeMathFace) throws -> Self {
-        try Self(revision: face.revision(selection), font: face.font(), mathSHA256: SHA256Digest(face.mathSHA256),
-                 manifestSHA256: SHA256Digest(face.manifestSHA256(selection)),
+    /// The one resource identity of a face's packaged math font.
+    package static func packaged(_ face: OpenTypeMathFace) throws -> Self {
+        try Self(revision: face.resourceRevision, font: face.font(), mathSHA256: SHA256Digest(face.mathSHA256),
+                 manifestSHA256: SHA256Digest(face.manifestSHA256),
                  decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
-                 semanticMap: OpenTypeMathFace.logicalMap(selection))
+                 semanticMap: OpenTypeW26DotlessContract.logicalMapIdentity)
     }
-
-    package static func w24(_ face: OpenTypeMathFace) throws -> Self { try selection(.w24, face: face) }
-    package static func w25(_ face: OpenTypeMathFace) throws -> Self { try selection(.w25, face: face) }
-    package static func w26Dotless(_ face: OpenTypeMathFace) throws -> Self { try selection(.dotless, face: face) }
 
     /// The one resource identity a layout profile is prepared with, for a face.
     package static func selected(for profile: LayoutProfile, face: OpenTypeMathFace) throws -> Self {
         switch profile {
-        case .openTypeSharedText: return try w26Dotless(face)
+        case .openTypeSharedText: return try packaged(face)
         default: throw ContractError.invalid("Unadmitted OpenType resource profile")
         }
     }

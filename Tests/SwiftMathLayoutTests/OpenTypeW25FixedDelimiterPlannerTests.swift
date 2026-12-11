@@ -8,8 +8,8 @@ import SwiftMathOpenTypeResources
 /// tests, not compiler/native/source-to-layout or font-loading observations.
 struct OpenTypeW25FixedDelimiterPlannerTests {
     private func fixture() throws -> (OpenTypeFontData,OpenTypeGlyphConstruction) {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW24Data()),
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
         let glyph = try data.glyph(for:0x28) // existing selected logical parenthesis
         let candidate = try data.construction(of:glyph,direction:.vertical)

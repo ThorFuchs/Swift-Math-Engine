@@ -55,7 +55,7 @@ final class OpenTypeFractionGeometryTests: XCTestCase {
         XCTAssertThrowsError(try OpenTypeFractionGeometry.plan(numerator:empty,denominator:empty,parameters:huge))
     }
     func testMixedCompositeScalarPeerUsesActualAConstantKernAtItsOwnSize() throws {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
         let a = try data.glyph(for:0x1d434), size = try DrawingPoints(14)
         let base = try OpenTypeScriptExtent(bottom:-2,top:10,scalar:false)

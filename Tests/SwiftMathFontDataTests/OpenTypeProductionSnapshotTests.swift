@@ -5,7 +5,7 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 private func stixRawSnapshot() throws -> OpenTypeFontData {
-    let identity = try OpenTypeMathResourceIdentity.stixW24()
+    let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
     return try .init(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
 }
 
@@ -38,7 +38,7 @@ private func stixRawSnapshot() throws -> OpenTypeFontData {
     #expect(try data.italicCorrection(of:GlyphID(rawValue:3431))?.value == 0)
 }
 @Test func openTypeSnapshotCannotBeCreatedWithCorruptedBytesOrForeignMathDigest() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixW24(), original = try OpenTypeMathResources.stixData()
+    let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo), original = try OpenTypeMathResources.stixData()
     var changed = Array(original); changed[changed.count-1] ^= 1
     #expect(throws:OpenTypeDecodeFailure.invalid("font SHA256")) {
         _ = try OpenTypeFontData(bytes:changed,resource:identity.font,mathSHA256:identity.mathSHA256)

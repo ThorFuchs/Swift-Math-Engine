@@ -32,7 +32,6 @@ final class W26AccentSemanticConservationTests: XCTestCase {
                 XCTAssertEqual(v5.profile, .openTypeSharedText)
                 XCTAssertEqual(v5.producer, try OpenTypeMathContract.projectionProducer(for: .openTypeSharedText))
                 XCTAssertEqual(v5.semanticMap, try OpenTypeW26DotlessContract.logicalMapIdentity)
-                XCTAssertNotEqual(v5.semanticMap, try OpenTypeW25Contract.logicalMapIdentity)
                 XCTAssertTrue(v5.atoms.allSatisfy { $0.selection == v5.semanticMap })
                 XCTAssertTrue(v5.delimiters.allSatisfy { $0.selection == v5.semanticMap })
                 let v5Bytes = try InspectionEncoding.encode(v5)

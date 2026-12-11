@@ -119,8 +119,8 @@ package final class FreeTypeOpenTypeMath {
     private let font: FreeTypeOutlineFont
 
     package init(face: OpenTypeMathFace, profile: LayoutProfile) throws {
-        let identity: OpenTypeMathResourceIdentity = try .w26Dotless(face)
-        let bytes = try OpenTypeMathResources.mathData(face, .dotless)
+        let identity: OpenTypeMathResourceIdentity = try .packaged(face)
+        let bytes = try OpenTypeMathResources.mathData(face)
         let data = try OpenTypeFontData(bytes: Array(bytes), resource: identity.font, mathSHA256: identity.mathSHA256)
         let font = try FreeTypeOutlineFont(bytes: bytes, resource: identity.font)
         do {
