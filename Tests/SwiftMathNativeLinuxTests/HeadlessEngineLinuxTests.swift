@@ -101,6 +101,33 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testEncloseNotationsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            func paths(_ tex: String) throws -> Int {
+                String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
+                    .components(separatedBy: "<path").count - 1
+            }
+            // \cancel's strokes do not move or measure anything.
+            let plain = try metrics("x+y")
+            for tex in [#"\cancel{x+y}"#, #"\bcancel{x+y}"#, #"\xcancel{x+y}"#] {
+                let struck = try metrics(tex)
+                XCTAssertEqual(struck.advance, plain.advance, "\(backend) \(tex)")
+                XCTAssertEqual(struck.ascent, plain.ascent, "\(backend) \(tex)")
+                XCTAssertEqual(struck.descent, plain.descent, "\(backend) \(tex)")
+            }
+            XCTAssertEqual(try paths(#"\cancel{x}"#), try paths("x") + 1, "\(backend)")
+            XCTAssertEqual(try paths(#"\xcancel{x}"#), try paths("x") + 2, "\(backend)")
+            XCTAssertEqual(try metrics(#"\sout{x}"#).advance, try metrics("x").advance, "\(backend)")
+            // \phase pads the body by half its angle plus the line weight.
+            XCTAssertGreaterThan(try metrics(#"\phase{x}"#).advance.value, try metrics("x").advance.value, "\(backend)")
+            XCTAssertNoThrow(try metrics(#"a_{\angl{n}}+x^{\cancel{2}}"#), "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

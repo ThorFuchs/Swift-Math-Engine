@@ -653,6 +653,9 @@ package struct CoreExporter: CoreExporting {
                                 } else {
                                     tag = "menclose"; attributes += " notation=\"box\""
                                 }
+                            case .enclosed(let notation, _):
+                                tag = "menclose"; attributes += " notation=\"" + notation.rawValue + "\""
+                                content = [.node(body, style)]
                             }
                             if content.count > 1 {
                                 elementCount += 1

@@ -133,6 +133,8 @@ enum Primitive {
     case radical(Int, Double, Double, Double, Double, NodeID) // shape, em, width, x, top
     case featurePath(FeaturePathDrawing, NodeID)
     case operatorPath(OperatorPathShape, Double, Double, Double, Double, NodeID) // shape, middle SVG units, em, x, top
+    /// A filled polygon: x and y of each vertex in turn.
+    case polygon([Double], NodeID)
     /// A color command's paint for the primitives up to the matching endPaint.
     case beginPaint(DisplayColor)
     case endPaint
@@ -155,6 +157,8 @@ enum Primitive {
             .radical(shape, em, width, px + x, top + y, node)
         case .operatorPath(let shape, let middle, let em, let px, let top, let node):
             .operatorPath(shape, middle, em, px + x, top + y, node)
+        case .polygon(let coordinates, let node):
+            .polygon(coordinates.enumerated().map { $0.offset % 2 == 0 ? $0.element + x : $0.element + y }, node)
         case .beginPaint, .endPaint: self
         }
     }
@@ -292,7 +296,7 @@ struct Worker {
             case .atom:
                 box = try layoutAtom(node, style: style, nodes: nodes, textStyles: textStyles, nameScopes: nameScopes)
             case .group(let body) where node.boxIntent != nil:
-                box = boxCommand(node.boxIntent!, body: try child(body), em: em, node: node.id)
+                box = boxCommand(node.boxIntent!, body: try child(body), style: style, node: node.id)
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):
@@ -363,6 +367,14 @@ struct Worker {
                 operations.append(.fillPath(try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top), node: node))
             case .operatorPath(let shape, let middle, let em, let x, let top, let node):
                 operations.append(.fillPath(try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top), node: node))
+            case .polygon(let coordinates, let node):
+                var elements: [PathElement] = []
+                for index in stride(from: 0, to: coordinates.count, by: 2) {
+                    let vertex = try point(coordinates[index], coordinates[index + 1])
+                    elements.append(index == 0 ? .move(vertex) : .line(vertex))
+                }
+                elements.append(.close)
+                operations.append(.fillPath(elements, node: node))
             case .beginPaint(let color):
                 operations.append(.pushState); operations.append(.setFillColor(color))
             case .endPaint:

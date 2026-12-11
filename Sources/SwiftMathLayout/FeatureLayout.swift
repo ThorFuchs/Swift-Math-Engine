@@ -13,6 +13,7 @@ extension Worker {
             case .glyph: count = 1
             case .rule, .beginPaint, .endPaint: count = 0
             case .featurePath(let path, _): count = path.elementCount
+            case .polygon(let coordinates, _): count = coordinates.count / 2 + 1
             case .radical(let shape, let em, let width, let x, let top, _):
                 count = try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top).count
             case .operatorPath(let shape, let middle, let em, let x, let top, _):

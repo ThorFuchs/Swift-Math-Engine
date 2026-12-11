@@ -49,6 +49,26 @@ package enum BoxIntent: Codable, Hashable, Sendable {
     /// KaTeX's enclose.ts boxes: \fbox (ruled), \colorbox (background) and
     /// \fcolorbox (both); a nil border paints the rule in the current color.
     case framed(background: MathColor?, ruled: Bool, border: MathColor?)
+    /// KaTeX's enclose.ts strokes over or around the body. A character box
+    /// (one character, through one-element groups, colors and fonts) pads
+    /// \cancel's strokes vertically instead of horizontally.
+    case enclosed(EncloseNotation, characterBox: Bool)
+}
+
+/// The enclose.ts notations, named by their MathML menclose notation.
+package enum EncloseNotation: String, Codable, Hashable, Sendable {
+    /// \cancel: one stroke, bottom left to top right.
+    case upDiagonalStrike = "updiagonalstrike"
+    /// \bcancel: one stroke, top left to bottom right.
+    case downDiagonalStrike = "downdiagonalstrike"
+    /// \xcancel: both strokes.
+    case crossStrike = "updiagonalstrike downdiagonalstrike"
+    /// \sout: a rule through the middle of the x-height.
+    case horizontalStrike = "horizontalstrike"
+    /// \angl: the actuarial angle, a rule above and to the right.
+    case actuarial
+    /// \phase: the phasor angle under and before the body.
+    case phasorAngle = "phasorangle"
 }
 
 package enum LapAlignment: String, Codable, Hashable, Sendable {

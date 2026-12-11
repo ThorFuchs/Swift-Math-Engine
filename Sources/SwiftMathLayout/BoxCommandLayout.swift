@@ -2,7 +2,8 @@ import SwiftMathModel
 
 extension Worker {
     /// KaTeX's phantom.js, smash.js, lap.js and enclose.ts htmlBuilders over the laid-out body.
-    func boxCommand(_ intent: BoxIntent, body: Box, em: Double, node: NodeID) -> Box {
+    func boxCommand(_ intent: BoxIntent, body: Box, style: Style, node: NodeID) -> Box {
+        let em = nominal * style.multiplier
         switch intent {
         case .phantom:
             // makeFragment: invisible, and its atoms stay in the enclosing math list.
@@ -30,6 +31,23 @@ extension Worker {
             return box
         case .framed(let background, let ruled, let border):
             return framed(body, background: background?.paint, ruled: ruled, border: border, em: em, node: node)
+        case .enclosed(let notation, let characterBox):
+            let text = style.textUnits
+            let plan = EncloseGeometry.plan(notation, characterBox: characterBox, body: body.width,
+                height: body.height, depth: body.depth, em: em, xHeight: style.parameters.xHeight * em,
+                rule: style.parameters.rule * em, lineWeight: 0.06 * nominal,
+                clearance: 0.35 * text.parameters.xHeight * text.multiplier * nominal)
+            var box = Box()
+            box.add(Self.atomic(body), x: plan.bodyX, y: 0)
+            for rule in plan.rules { box.addRule(x: rule.x, y: rule.y, width: rule.width, height: rule.height, node: node) }
+            for polygon in plan.polygons {
+                box.primitives.append(.polygon(polygon.flatMap { [$0.x, $0.y] }, node))
+                let bounds = Ink(minX: polygon.map(\.x).min()!, minY: polygon.map(\.y).min()!,
+                                 maxX: polygon.map(\.x).max()!, maxY: polygon.map(\.y).max()!)
+                box.ink = box.ink.map { $0.union(bounds) } ?? bounds
+            }
+            box.width = plan.width; box.height = plan.height; box.depth = plan.depth
+            return Self.atomic(box)
         }
     }
 

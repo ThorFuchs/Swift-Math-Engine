@@ -437,6 +437,38 @@ private struct OpenTypeWorker {
             try append(content, to: &box, x: sep)
             box.width = width; box.logicalTop = top; box.logicalBottom = bottom
             return box
+        case .enclosed(let notation, let characterBox):
+            let content = Self.atomic(body)
+            let em = size.value
+            let xHeight = try metrics.data.points(metrics.data.length(.accentBaseHeight), at: size).value
+            let rule = try metrics.data.points(metrics.data.length(.fractionRuleThickness), at: size).value
+            let plan = EncloseGeometry.plan(notation, characterBox: characterBox, body: content.width,
+                height: content.top, depth: -content.bottom, em: em, xHeight: xHeight, rule: rule,
+                lineWeight: 0.06 * em, clearance: 0.35 * xHeight)
+            let pieces = plan.rules.count + plan.polygons.reduce(0) { $0 + $1.count + 1 }
+            guard remainingRules >= pieces else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= pieces
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            for r in plan.rules {
+                box.rules.append(.init(x: r.x, y: r.y, width: r.width, height: r.height, node: node))
+                let ink = Ink(minX: r.x, minY: r.y, maxX: r.x + r.width, maxY: r.y + r.height)
+                box.ink = box.ink.map { $0.union(ink) } ?? ink
+            }
+            for polygon in plan.polygons {
+                box.polygons.append(.init(vertices: try polygon.map { try MathPoint(x: DrawingPoints($0.x), y: DrawingPoints($0.y)) },
+                                          x: 0, y: 0, node: node))
+                let ink = Ink(minX: polygon.map(\.x).min()!, minY: polygon.map(\.y).min()!,
+                              maxX: polygon.map(\.x).max()!, maxY: polygon.map(\.y).max()!)
+                box.ink = box.ink.map { $0.union(ink) } ?? ink
+            }
+            // The strokes of \cancel never change the box: its measures stay the body's.
+            let strokesOnly = [.upDiagonalStrike, .downDiagonalStrike, .crossStrike].contains(notation)
+            if strokesOnly, let ink = box.ink { box.hiddenInk = ink; box.ink = nil }
+            try append(content, to: &box, x: plan.bodyX)
+            box.width = plan.width; box.logicalTop = plan.height; box.logicalBottom = -plan.depth
+            if strokesOnly { box.logicalTop = content.top; box.logicalBottom = content.bottom }
+            return box
         }
     }
 

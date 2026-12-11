@@ -234,7 +234,7 @@ final class TeXColorFrame: TeXParseFrame {
 /// then a text-mode (hbox) argument. \boxed is KaTeX's macro
 /// \fbox{$\displaystyle{#1}$}: a display-style math argument in the same frame.
 final class TeXFrameBoxFrame: TeXParseFrame {
-    static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1]
+    static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1, "\\angl": -2]
     let spelling: String
     let colors: Int
     let token: TeXToken
@@ -250,7 +250,13 @@ final class TeXFrameBoxFrame: TeXParseFrame {
             guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
             guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
             p.cursor += 1
-            if colors < 0 {
+            if colors == -2 {
+                self.intent = .enclosed(.actuarial, characterBox: false)
+                p.skipSpaces()
+                guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected group as argument to '" + spelling + "'") }
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1, group: true)); return
+            }
+            if colors == -1 {
                 self.intent = .framed(background: nil, ruled: true, border: nil)
                 try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1)); return
             }
@@ -267,7 +273,7 @@ final class TeXFrameBoxFrame: TeXParseFrame {
             try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1, group: true)); return
         }
         let body: NodeID, end: Int
-        if colors < 0 {
+        if colors == -1 {
             let argument = try m.takeBody(); end = argument.range.upperBound
             body = try p.builder.append(.row([argument.body]), origin: .init(spans: [p.request.sources.primary.span(argument.range)],
                 recipeID: "boxed-display"), mathStyle: .display)
@@ -284,7 +290,12 @@ final class TeXBoxFrame: TeXParseFrame {
         "\\phantom": (.phantom, false), "\\hphantom": (.horizontalPhantom, false),
         "\\vphantom": (.verticalPhantom, false), "\\smash": (.smash(height: true, depth: true), false),
         "\\mathllap": (.lap(.left), false), "\\mathrlap": (.lap(.right), false), "\\mathclap": (.lap(.center), false),
-        "\\llap": (.lap(.left), true), "\\rlap": (.lap(.right), true), "\\clap": (.lap(.center), true)
+        "\\llap": (.lap(.left), true), "\\rlap": (.lap(.right), true), "\\clap": (.lap(.center), true),
+        "\\cancel": (.enclosed(.upDiagonalStrike, characterBox: false), false),
+        "\\bcancel": (.enclosed(.downDiagonalStrike, characterBox: false), false),
+        "\\xcancel": (.enclosed(.crossStrike, characterBox: false), false),
+        "\\sout": (.enclosed(.horizontalStrike, characterBox: false), false),
+        "\\phase": (.enclosed(.phasorAngle, characterBox: false), false)
     ]
     let spelling: String
     var intent: BoxIntent
@@ -315,8 +326,25 @@ final class TeXBoxFrame: TeXParseFrame {
         let body: NodeID, end: Int
         if text { body = try m.takeNode(); end = p.span(of: body).end }
         else { let argument = try m.takeBody(); body = argument.body; end = argument.range.upperBound }
+        if case .enclosed(let notation, _) = intent { intent = .enclosed(notation, characterBox: Self.characterBox(body, p)) }
         m.finishNode(try p.builder.append(.group(body), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
             recipeID: "box:" + spelling), boxIntent: intent))
+    }
+    /// utils.ts isCharacterBox: one character, seen through one-element
+    /// groups, colors and font commands.
+    static func characterBox(_ id: NodeID, _ p: CompatibilityParser) -> Bool {
+        var node = p.builder.nodes[Int(id.rawValue)]
+        while true {
+            guard node.boxIntent == nil, node.decorationIntent == nil, node.mathStyle == nil, node.mathSize == nil,
+                  node.fenceIntent == nil, node.operatorIntent == nil, node.atomClassOverride == nil,
+                  node.textIntent == nil, node.spaceIntent == nil else { return false }
+            switch node.kind {
+            case .atom: return true
+            case .row(let children) where children.count == 1: node = p.builder.nodes[Int(children[0].rawValue)]
+            case .group(let body): node = p.builder.nodes[Int(body.rawValue)]
+            default: return false
+            }
+        }
     }
     /// smash.js: [tb] letters select height and depth; any other letter selects
     /// neither, and an absent option selects both.
