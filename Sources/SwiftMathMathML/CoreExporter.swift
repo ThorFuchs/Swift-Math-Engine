@@ -693,6 +693,17 @@ package struct CoreExporter: CoreExporting {
                             case .enclosed(let notation, _):
                                 tag = "menclose"; attributes += " notation=\"" + notation.rawValue + "\""
                                 content = [.node(body, style)]
+                            case .raised(let length):
+                                // raisebox.ts: the authored size as the voffset.
+                                tag = "mpadded"; attributes += " voffset=\"" + Self.kernWidth(length) + "\""
+                                content = [.node(body, style)]
+                            case .verticallyCentered:
+                                // vcenter.ts: a breadcrumb class, as MathML cannot center.
+                                tag = "mrow"
+                                content = [.raw("<mpadded class=\"vcenter\">"), .node(body, style), .raw("</mpadded>")]
+                            case .shadowed:
+                                tag = "mstyle"; attributes += " style=\"text-shadow: 0.02em 0.01em 0.04px\""
+                                content = [.node(body, style)]
                             }
                             if content.count > 1 {
                                 elementCount += 1

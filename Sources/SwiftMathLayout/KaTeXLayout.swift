@@ -296,7 +296,7 @@ struct Worker {
             case .atom:
                 box = try layoutAtom(node, style: style, nodes: nodes, textStyles: textStyles, nameScopes: nameScopes)
             case .group(let body) where node.boxIntent != nil:
-                box = boxCommand(node.boxIntent!, body: try child(body), style: style, node: node.id)
+                box = try boxCommand(node.boxIntent!, body: try child(body), style: style, node: node.id)
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):

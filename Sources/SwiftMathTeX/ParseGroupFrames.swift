@@ -422,22 +422,40 @@ final class TeXArrowFrame: TeXParseFrame {
 /// then a text-mode (hbox) argument. \boxed is KaTeX's macro
 /// \fbox{$\displaystyle{#1}$}: a display-style math argument in the same frame.
 final class TeXFrameBoxFrame: TeXParseFrame {
-    static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1, "\\angl": -2]
+    static let commands: [String: Int] = ["\\fbox": 0, "\\colorbox": 1, "\\fcolorbox": 2, "\\boxed": -1, "\\angl": -2,
+                                          "\\raisebox": -3, "\\hbox": -4]
     let spelling: String
     let colors: Int
     let token: TeXToken
     let depth: Int
     let primitive: Bool
     private var intent: BoxIntent?
+    private var waiting = false
     init(spelling: String, colors: Int, token: TeXToken, depth: Int, primitive: Bool) {
         self.spelling = spelling; self.colors = colors; self.token = token; self.depth = depth; self.primitive = primitive
     }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
+        if colors == -4 {
+            // KaTeX's hbox.ts: a primitive text argument, laid out as a fragment.
+            if !waiting {
+                guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
+                waiting = true
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1)); return
+            }
+            m.finishNode(try m.takeNode()); return
+        }
         guard let intent else {
             guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
             guard p.textConstructionEnabled else { throw p.failure(.unsupportedFeature, spelling + " needs text construction") }
             p.cursor += 1
+            if colors == -3 {
+                // KaTeX's raisebox.ts: a size, then an hbox argument.
+                self.intent = .raised(try p.featureSizeArgument(depth: depth + 1).value)
+                p.skipSpaces()
+                guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected group as argument to '" + spelling + "'") }
+                try m.descend(self, TeXTextFrame(command: .text, outerStyle: .init(), depth: depth + 1, group: true)); return
+            }
             if colors == -2 {
                 self.intent = .enclosed(.actuarial, characterBox: false)
                 p.skipSpaces()
@@ -483,7 +501,8 @@ final class TeXBoxFrame: TeXParseFrame {
         "\\bcancel": (.enclosed(.downDiagonalStrike, characterBox: false), false),
         "\\xcancel": (.enclosed(.crossStrike, characterBox: false), false),
         "\\sout": (.enclosed(.horizontalStrike, characterBox: false), false),
-        "\\phase": (.enclosed(.phasorAngle, characterBox: false), false)
+        "\\phase": (.enclosed(.phasorAngle, characterBox: false), false),
+        "\\vcenter": (.verticallyCentered, false), "\\pmb": (.shadowed(.ordinary), false)
     ]
     let spelling: String
     var intent: BoxIntent
@@ -515,6 +534,7 @@ final class TeXBoxFrame: TeXParseFrame {
         if text { body = try m.takeNode(); end = p.span(of: body).end }
         else { let argument = try m.takeBody(); body = argument.body; end = argument.range.upperBound }
         if case .enclosed(let notation, _) = intent { intent = .enclosed(notation, characterBox: Self.characterBox(body, p)) }
+        if case .shadowed = intent { intent = .shadowed(TeXStackedFrame.binrelClass(body, p)) }
         m.finishNode(try p.builder.append(.group(body), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
             recipeID: "box:" + spelling), boxIntent: intent))
     }

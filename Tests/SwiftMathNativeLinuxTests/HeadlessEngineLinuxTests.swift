@@ -199,6 +199,24 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testRaisedCenteredAndShadowedBoxesOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            // 1em at the default 20pt size lifts the text, its width unchanged.
+            let raised = try metrics(#"\raisebox{1em}{x}"#), plain = try metrics(#"\hbox{x}"#)
+            XCTAssertEqual(raised.ascent.value - plain.ascent.value, 20, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(raised.advance.value, plain.advance.value, accuracy: 1e-6, "\(backend)")
+            // Centered on the axis: height minus depth is twice the axis height, whatever the body.
+            let tall = try metrics(#"\vcenter{\frac{\frac a b}c}"#), small = try metrics(#"\vcenter{\frac a{\frac b c}}"#)
+            XCTAssertEqual(tall.ascent.value - tall.descent.value, small.ascent.value - small.descent.value, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try metrics(#"\pmb{\mu}"#).advance.value, try metrics(#"\mu"#).advance.value, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try metrics(#"a\pmb{=}b"#).advance.value, try metrics("a=b").advance.value, accuracy: 1e-6, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

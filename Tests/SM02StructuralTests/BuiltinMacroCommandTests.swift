@@ -29,6 +29,16 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"\rule[1em{1em}{1em}"#))
     }
 
+    func testRaisedCenteredShadowedAndHBoxes() throws {
+        XCTAssertTrue(try plain(#"a\raisebox{0.25em}{$b$}c"#).contains(#"<mpadded voffset="0.25em">"#))
+        XCTAssertTrue(try plain(#"\vcenter{x}"#).contains(#"<mrow><mpadded class="vcenter"><mi>x</mi></mpadded></mrow>"#))
+        XCTAssertTrue(try plain(#"\pmb{\mu}"#).contains(#"<mstyle style="text-shadow: 0.02em 0.01em 0.04px"><mi>μ</mi></mstyle>"#))
+        XCTAssertTrue(try plain(#"\hbox{x}"#).contains(#">x</mtext>"#))
+        XCTAssertTrue(try plain(#"x^\hbox{a}"#).contains(#">a</mtext>"#))
+        XCTAssertThrowsError(try markup(#"x^\raisebox{1em}{a}"#))
+        XCTAssertThrowsError(try markup(#"\raisebox{1em}"#))
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))

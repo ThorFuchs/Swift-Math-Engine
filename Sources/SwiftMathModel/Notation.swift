@@ -59,6 +59,13 @@ package enum BoxIntent: Codable, Hashable, Sendable {
     /// (one character, through one-element groups, colors and fonts) pads
     /// \cancel's strokes vertically instead of horizontally.
     case enclosed(EncloseNotation, characterBox: Bool)
+    /// KaTeX's raisebox.js: the body shifted up by a length.
+    case raised(FeatureLength)
+    /// KaTeX's vcenter.js: the body centered on the math axis.
+    case verticallyCentered
+    /// KaTeX's pmb.js: the body with a slightly offset copy, a poor man's
+    /// bold; the class is the binrel class of the argument.
+    case shadowed(AtomClass)
 }
 
 /// The enclose.ts notations, named by their MathML menclose notation.

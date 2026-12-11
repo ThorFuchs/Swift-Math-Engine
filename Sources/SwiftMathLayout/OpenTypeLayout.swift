@@ -397,7 +397,29 @@ private struct OpenTypeWorker {
     }
     /// KaTeX's phantom.js, smash.js and lap.js over the laid-out body.
     private mutating func boxCommand(_ intent: BoxIntent, body: OpenTypeBox, size: DrawingPoints, node: NodeID) throws -> OpenTypeBox {
+        func shifted(_ body: OpenTypeBox, up: Double) throws -> OpenTypeBox {
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            try append(content, to: &box, y: up)
+            box.width = content.width; box.logicalTop = content.top + up; box.logicalBottom = content.bottom + up
+            return box
+        }
         switch intent {
+        case .raised(let length):
+            return try shifted(body, up: OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data))
+        case .verticallyCentered:
+            let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+            return try shifted(body, up: -0.5 * ((body.top - axis) - (-body.bottom + axis)))
+        case .shadowed(let atomClass):
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            try append(content, to: &box, x: 0.02 * size.value, y: -0.01 * size.value)
+            try append(content, to: &box)
+            box.width = content.width; box.logicalTop = content.top; box.logicalBottom = content.bottom
+            box.atomClass = atomClass
+            return box
         case .phantom:
             // A fragment: invisible, and its atoms stay in the enclosing math list.
             var box = Self.invisible(body)

@@ -2,7 +2,7 @@ import SwiftMathModel
 
 extension Worker {
     /// KaTeX's phantom.js, smash.js, lap.js and enclose.ts htmlBuilders over the laid-out body.
-    func boxCommand(_ intent: BoxIntent, body: Box, style: Style, node: NodeID) -> Box {
+    func boxCommand(_ intent: BoxIntent, body: Box, style: Style, node: NodeID) throws -> Box {
         let em = nominal * style.multiplier
         switch intent {
         case .phantom:
@@ -48,7 +48,29 @@ extension Worker {
             }
             box.width = plan.width; box.height = plan.height; box.depth = plan.depth
             return Self.atomic(box)
+        case .raised(let length):
+            return shifted(body, up: try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style))
+        case .verticallyCentered:
+            // vcenter.ts: half the difference of height and depth about the axis.
+            let axis = style.parameters.axis * em
+            return shifted(body, up: -0.5 * ((body.height - axis) - (body.depth + axis)))
+        case .shadowed(let atomClass):
+            // pmb.ts: CSS text-shadow 0.02em 0.01em, a copy right and below.
+            var box = Box()
+            box.add(Self.atomic(body), x: 0.02 * em, y: -0.01 * em)
+            box.add(Self.atomic(body), x: 0, y: 0)
+            box.width = body.width; box.height = body.height; box.depth = body.depth
+            var result = Self.atomic(box); result.atom = atomClass
+            return result
         }
+    }
+
+    /// makeVList with a shift: the body moved up, its measures with it.
+    private func shifted(_ body: Box, up: Double) -> Box {
+        var box = Box()
+        box.add(Self.atomic(body), x: 0, y: up)
+        box.width = body.width; box.height = body.height + up; box.depth = body.depth - up
+        return Self.atomic(box)
     }
 
     /// enclose.ts: the body padded by fboxsep (0.3em) on every side, plus the
