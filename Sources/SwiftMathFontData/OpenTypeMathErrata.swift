@@ -41,6 +41,8 @@ package struct OpenTypeMathErrata: Sendable {
     /// flag the cap as extender instead of the extender piece. The mirrored
     /// assemblies (⌊ ↓ ⇓) are flagged correctly, and the connectors fit the
     /// corrected reading: the `.ext` piece connects over its full advance.
+    /// Reported upstream as https://github.com/IBM/plex/issues/748; a fixed
+    /// font has another hash, so these entries then no longer apply.
     static let ibmPlex = OpenTypeMathErrata(
         revision: "E.IBMPlexMath.errata.v1",
         fontSHA256: "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a",

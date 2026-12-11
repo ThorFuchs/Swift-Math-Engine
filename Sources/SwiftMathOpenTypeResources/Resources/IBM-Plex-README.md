@@ -21,6 +21,7 @@ corrects the flags when the font is read: the table is pinned to the SHA-256 of
 this file and of its MATH table, states each record it corrects in full, and
 refuses the font if a record differs. A test checks that the connector check in
 `OpenTypeMathErrata.suspectedSwappedExtenders` finds exactly these entries.
+The fault is reported upstream as https://github.com/IBM/plex/issues/748.
 
 The license is `IBM-Plex-OFL.txt` (SIL Open Font License 1.1, Reserved Font
 Name "Plex"), copied from `LICENSE.txt` at the same commit.
