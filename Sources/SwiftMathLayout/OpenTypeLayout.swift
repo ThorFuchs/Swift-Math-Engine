@@ -178,6 +178,8 @@ private struct OpenTypeBox {
     // Groups/operators/structures end transparency; input depth therefore does
     // not become recursive Box ownership during cleanup or destruction.
     var fragments: [OpenTypeBox]?
+    /// Drawn ink that a smash excludes from measurement; it still bounds the formula's ink.
+    var hiddenInk: Ink?
     var bottom: Double { logicalBottom.map { min($0,ink?.minY ?? $0) } ?? ink?.minY ?? 0 }
     var top: Double { logicalTop.map { max($0,ink?.maxY ?? $0) } ?? ink?.maxY ?? 0 }
     func extent() throws -> OpenTypeScriptExtent { try .init(bottom:bottom,top:top,scalar:anchor != nil) }
@@ -305,7 +307,8 @@ private struct OpenTypeWorker {
             let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
             operations.append(.fillPath(elements,node:polygon.node))
         }
-        let ink = box.ink ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
+        let drawn = [box.ink, box.hiddenInk].compactMap { $0 }
+        let ink = drawn.dropFirst().reduce(drawn.first) { $0?.union($1) } ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
         if box.width < 0 {
             throw Unsupported(message:(structural ? "W25" : "W24") + " negative whole-formula advance is outside the public metric contract",
                               spans:nodes[request.notation.draft.root]?.origin.spans ?? [])
@@ -346,6 +349,61 @@ private struct OpenTypeWorker {
         guard n >= 0, n <= work else { throw ContractError.limitExceeded("O1 aggregate geometry work") }
         work -= n
     }
+    /// KaTeX's phantom.js, smash.js and lap.js over the laid-out body.
+    private mutating func boxCommand(_ intent: BoxIntent, body: OpenTypeBox) throws -> OpenTypeBox {
+        switch intent {
+        case .phantom:
+            // A fragment: invisible, and its atoms stay in the enclosing math list.
+            var box = Self.invisible(body)
+            box.fragments = body.fragments?.map(Self.invisible)
+            return box
+        case .horizontalPhantom:
+            var box = Self.atomic(Self.invisible(body)); box.logicalTop = 0; box.logicalBottom = 0
+            return box
+        case .verticalPhantom:
+            var box = Self.atomic(Self.invisible(body)); box.width = 0
+            return box
+        case .smash(let height, let depth):
+            var box = Self.atomic(body)
+            let top = height ? 0 : box.top, bottom = depth ? 0 : box.bottom
+            if let ink = box.ink {
+                box.hiddenInk = box.hiddenInk.map { $0.union(ink) } ?? ink
+                box.ink = Ink(minX:ink.minX,minY:min(top,bottom),maxX:ink.maxX,maxY:max(top,bottom))
+            }
+            box.logicalTop = max(top,bottom); box.logicalBottom = min(top,bottom)
+            return box
+        case .lap(let alignment):
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            let shift = switch alignment {
+            case .left: -content.width
+            case .center: -content.width / 2
+            case .right: 0.0
+            }
+            try append(content, to: &box, x: shift)
+            box.width = 0
+            return box
+        }
+    }
+
+    /// One ordinary atom, as KaTeX's makeSpan(["mord"], …) wrapper.
+    private static func atomic(_ body: OpenTypeBox) -> OpenTypeBox {
+        var box = body
+        box.atomClass = .ordinary; box.fragments = nil; box.isExplicitGlue = false; box.isClasslessMiddle = false
+        box.anchor = nil; box.accentScriptBase = nil; box.operatorItalicCorrection = nil
+        return box
+    }
+
+    /// The same measures with nothing drawn.
+    private static func invisible(_ body: OpenTypeBox) -> OpenTypeBox {
+        var box = body
+        let top = body.top, bottom = body.bottom
+        box.glyphs = []; box.rules = []; box.polygons = []; box.ink = nil; box.hiddenInk = nil
+        box.logicalTop = top; box.logicalBottom = bottom
+        return box
+    }
+
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
         try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count)
         try charge(child.constructionSelections.count)
@@ -370,6 +428,7 @@ private struct OpenTypeWorker {
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
         for selection in child.fixedSelections { box.fixedSelections.append(try selection.translated(x:x,y:y)) }
         if let ink = child.ink?.translated(x,y) { box.ink = box.ink.map { $0.union(ink) } ?? ink }
+        if let hidden = child.hiddenInk?.translated(x,y) { box.hiddenInk = box.hiddenInk.map { $0.union(hidden) } ?? hidden }
         if let top = child.logicalTop { box.logicalTop = max(box.logicalTop ?? top+y,top+y) }
         if let bottom = child.logicalBottom { box.logicalBottom = min(box.logicalBottom ?? bottom+y,bottom+y) }
     }
@@ -401,9 +460,6 @@ private struct OpenTypeWorker {
         }
         // Explicit declarations remain noncramped. Keep this size read
         // before kind dispatch, including unsupported-node failures.
-        if node.boxIntent != nil {
-            throw Unsupported(message:"Box commands are not selected on OpenType math faces",spans:node.origin.spans)
-        }
         var style = node.mathStyle.map { inherited.explicit($0) } ?? inherited
         if let textSize = node.mathSize { style = style.sized(textSize) }
         let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
@@ -572,6 +628,10 @@ private struct OpenTypeWorker {
         var result: OpenTypeBox
         switch node.kind {
         case .group:
+            if let intent = node.boxIntent {
+                result = try boxCommand(intent, body: children[0])
+                break
+            }
             if structural, let decoration = node.decorationIntent {
                 if decoration.kind == .overline || decoration.kind == .underline {
                     result = try ruleDecoration(node,kind:decoration.kind,body:children[0],size:size)
