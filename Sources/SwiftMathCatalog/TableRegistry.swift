@@ -26,7 +26,7 @@ extension RegistrySnapshot {
     package func tableSelection() throws -> TableSelection {
         guard ((manifest.schemaVersion == TableContract.schemaVersion && manifest.atomContractRevision == TableContract.revision)
                 || (manifest.schemaVersion == AuthoringContract.schemaVersion && manifest.atomContractRevision == AuthoringContract.revision && manifest.authoring != nil)
-                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.authoring != nil)),
+                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.authoring != nil)),
               let table = manifest.table else {
             throw ContractError.invalid("Registry has no table selection")
         }

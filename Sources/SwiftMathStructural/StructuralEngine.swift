@@ -8,10 +8,9 @@ package struct StructuralEngine {
     private let compiler: TeXCompiler
     private let exporter: CoreExporter
 
-    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
-                presentationPolicy: CorePresentationPolicy = .released) {
+    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations) {
         compiler = TeXCompiler(registry: registry)
-        exporter = CoreExporter(registry: registry, middleSpacing: middleSpacing, presentationPolicy: presentationPolicy)
+        exporter = CoreExporter(registry: registry, middleSpacing: middleSpacing)
     }
 
     package func compile(_ request: CompileRequest) throws -> CompileOutcome {

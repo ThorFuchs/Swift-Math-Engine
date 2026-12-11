@@ -95,7 +95,7 @@ public struct HeadlessEngine: Sendable {
         }
         try cancelled()
         if case .presentationMathML = request.output {
-            let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+            let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
             let outcome = try stage(.mathML) { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }
             testHooks?.beforePublication?()
             try cancelled()

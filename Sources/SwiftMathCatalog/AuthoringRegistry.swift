@@ -14,7 +14,7 @@ package struct AuthoringRegistry: Codable, Hashable, Sendable {
 extension RegistrySnapshot {
     package func authoringSelection() throws -> AuthoringSelection {
         guard ((manifest.schemaVersion == AuthoringContract.schemaVersion && manifest.atomContractRevision == AuthoringContract.revision)
-                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil)),
+                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil)),
               let authoring = manifest.authoring else { throw ContractError.invalid("Registry has no authoring selection") }
         try authoring.validate()
         return .init(registry: identity, tier: authoring.tier)

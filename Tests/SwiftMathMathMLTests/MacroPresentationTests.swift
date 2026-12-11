@@ -9,7 +9,7 @@ import SwiftMathMathML
 final class MacroPresentationTests: XCTestCase {
     func testMacrosExportPresentationThroughTheOneGrammar() throws {
         let registry = try RegistrySnapshot.w24EverydaySource()
-        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
         for (index, text) in [#"\sum_{i=1}^{n}i"#, #"\left(x+y\right)"#, #"\begin{matrix}a&b\\c&d\end{matrix}"#, #"\hat{x}"#,
                               "\\def\\f#1{#1+#1}\\f{x}"].enumerated() {
             let source = SourceDocument(key: .init(documentID: "macro-presentation-\(index)", revision: 1), text: text, profile: W24Contract.sourceProfile)

@@ -101,7 +101,7 @@ public struct HeadlessEngine: Sendable {
         case .completed(.notRun): throw HeadlessFailure(.source, "Compiler did not run")
         }
         try cancelled()
-        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
         switch try stage(.mathML, { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }) {
         case .exported(let bundle):
             return HeadlessResult(data: Data((request.options.provenance ? bundle.markup : CoreExporter.slim(bundle.markup)).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,

@@ -34,7 +34,6 @@ package struct TeXCompiler: CompatibilityCompiling {
         for key in ambiguous { index.removeValue(forKey: key) }
         return index
     }
-    package init() throws { self.init(registry: try .firstSlice()) }
 
     package func compile(_ request: CompileRequest) throws -> CompileOutcome {
         let source = request.sources.primary

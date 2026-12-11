@@ -7,8 +7,8 @@ package enum W24Contract {
     package static let notationSchemaVersion = 9
     package static let registryRevision = "E24.everyday-source.v1"
     package static let registryDigest = "adc2a0e531f7e804729d68e20c43811516586b2fc23ebeaad7f27e6942bbd5ec"
-    package static let sourceProfile = W23Contract.sourceProfile
-    package static let katexCommit = W23Contract.katexCommit
+    package static let sourceProfile = SourceProfile.katex0191
+    package static let katexCommit = "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66"
     package static let compilerProducer = "W24.B.TeX.everyday.v1"
     package static let openTypeProjectionProducer = "W24.B.OpenType.everyday.v1"
     package static let intrinsicAlphaInput = "𝛼"
@@ -16,9 +16,6 @@ package enum W24Contract {
     package static let intrinsicAlphaSymbolID = "w24-intrinsic-math-italic-alpha"
     package static var sourceRegistry: RegistryIdentity {
         get throws { try .init(revision:registryRevision,digest:SHA256Digest(registryDigest)) }
-    }
-    package static func admitsSelectedFontRecipe(_ recipe: FontAtomRecipe) -> Bool {
-        W23Contract.admitsSelectedFontRecipe(recipe)
     }
 }
 

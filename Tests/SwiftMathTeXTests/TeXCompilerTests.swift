@@ -11,13 +11,13 @@ private func request(_ text: String, mode: MathMode = .display,
         text: text, profile: .katex019)), registry: RegistrySnapshot.firstSliceIdentity, mode: mode, budgets: budgets)
 }
 private func compiled(_ text: String, mode: MathMode = .display) throws -> ValidatedNotationDocument {
-    guard case .compiled(let value) = try TeXCompiler().compile(request(text, mode: mode)) else {
+    guard case .compiled(let value) = try TeXCompiler(registry: .firstSlice()).compile(request(text, mode: mode)) else {
         throw ContractError.invalid("Expected real compilation: " + text)
     }
     return value
 }
 private func rejection(_ text: String, budgets: EngineBudgets = .init()) throws -> [Diagnostic] {
-    guard case .rejected(let diagnostics) = try TeXCompiler().compile(request(text, budgets: budgets)) else {
+    guard case .rejected(let diagnostics) = try TeXCompiler(registry: .firstSlice()).compile(request(text, budgets: budgets)) else {
         throw ContractError.invalid("Expected rejection: " + text)
     }
     #expect(diagnostics.contains { $0.severity == .error })
@@ -51,7 +51,7 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
 }
 
 @Test func realSourceMatchesIndependentNotationFixtures() throws {
-    let compiler = try TeXCompiler()
+    let compiler = try TeXCompiler(registry: .firstSlice())
     for id in ["g00-f03", "g00-f05"] {
         let fixed = try ContractFixtures.notation(fixtureID: id)
         let input = try CompileRequest(sources: fixed.draft.sources, registry: fixed.draft.registry, mode: fixed.draft.mode)
@@ -100,7 +100,7 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
     for text in ["\\x", "\\limits", "\\sum\\limits_1", "\\Fraction{1}{2}"] {
         #expect(try rejection(text).first?.code == .unsupportedFeature)
     }
-    let compiler = try TeXCompiler()
+    let compiler = try TeXCompiler(registry: .firstSlice())
     let input = try request("x")
     let other = RegistryIdentity(revision: "other", digest: input.registry.digest)
     let mismatched = try CompileRequest(sources: input.sources, registry: other, mode: input.mode)
@@ -123,7 +123,7 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
     #expect(try rejection(deep, budgets: .init(depth: 10_000)).first?.code == .resourceExhausted)
     #expect(throws: ContractError.limitExceeded("sourceBytes")) { try request("xxx", budgets: .init(sourceBytes: 2)) }
     // No expansion is performed by these direct declarations; maxExpand=1 is enough.
-    guard case .compiled = try TeXCompiler().compile(request("\\sqrt{x}", budgets: .init(expansionSteps: 1))) else {
+    guard case .compiled = try TeXCompiler(registry: .firstSlice()).compile(request("\\sqrt{x}", budgets: .init(expansionSteps: 1))) else {
         Issue.record("Direct command incorrectly charged as a macro expansion"); return
     }
 }

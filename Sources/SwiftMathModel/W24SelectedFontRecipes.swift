@@ -1,7 +1,7 @@
-/// Exact finite W23 membership, separate from the global immutable recipe table.
+/// Exact finite font recipe membership of the W24 source registry, separate from the global immutable recipe table.
 /// The selected source registry contains all6635 global IDs except these24
 /// superseded pre-dotless recipes; no cmap or physical face lookup activates it.
-extension W23Contract {
+extension W24Contract {
     private static let excludedFontRecipeIDs: Set<String> = [
         "e09-font-00f3aac1df93605a27d60227",
         "e09-font-1d6c4f19460ca3faaa04e91a",

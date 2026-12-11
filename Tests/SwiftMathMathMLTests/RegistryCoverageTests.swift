@@ -19,7 +19,7 @@ import SwiftMathMathML
     let candidate = try RegistryCoverage.candidate()
     let historical = try RegistrySnapshot.firstSlice()
     for id in ["g00-f02", "g00-f04", "g04-f07"] {
-        guard case .rejected(let errors) = try TeXCompiler().compile(RegistryCoverage.request(id, registry: historical)) else {
+        guard case .rejected(let errors) = try TeXCompiler(registry: .firstSlice()).compile(RegistryCoverage.request(id, registry: historical)) else {
             Issue.record("Historical default broadened: \(id)"); continue
         }
         #expect(errors.first?.code == .unsupportedFeature)

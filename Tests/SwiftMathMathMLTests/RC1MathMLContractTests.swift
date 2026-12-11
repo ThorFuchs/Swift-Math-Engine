@@ -17,7 +17,6 @@ import SwiftMathTeX
 // W24 tests are authored against E686c707d1. They require B's actual selected
 // compiler and a fresh E window; no fixed tree is counted as source acceptance.
 private enum M13Contract {
-    static let cssSHA256 = "349f1a646572e88df54e34e7d5ec6bcd060d0a490b31379e7fa6d187c90caa2e"
     struct Run {
         let registry: RegistrySnapshot
         let compiler: TeXCompiler
@@ -29,10 +28,10 @@ private enum M13Contract {
         var coreCalls = 0
 
         init(_ label: String, evidenceRoot: URL? = nil, sourcePrefix: String = "M13.",
-             countTag: String = "M13_METHOD_COUNTS", presentationPolicy: CorePresentationPolicy = .released) throws {
+             countTag: String = "M13_METHOD_COUNTS") throws {
             registry = try .w24EverydaySource()
             compiler = TeXCompiler(registry: registry)
-            exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: presentationPolicy)
+            exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
             self.sourcePrefix = sourcePrefix
             self.countTag = countTag
             let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["RHOE_M13_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
@@ -101,10 +100,9 @@ private enum M13Contract {
 
 @Test func m13W24ActualRelationsRetainCanonicalMeaningAndRefuseOldTargets() throws {
     var run = try M13Contract.Run("relations")
-    let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W24/Policy03/presentation.css"), encoding: .utf8)
-    #expect(CoreExporter.presentationW24Revision == "W24.M13.presentation.v3")
-    #expect(M12Contract.sha(Data(exactCSS.utf8)) == M13Contract.cssSHA256)
-    #expect(run.exporter.producerRevision == CoreExporter.presentationW24Revision)
+    // The released W24 presentation policy is retired; these checks run on the live W26 presentation.
+    let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Structural01/presentation.css"), encoding: .utf8)
+    #expect(run.exporter.producerRevision == CoreExporter.presentationW26Revision)
     #expect(run.exporter.producerRevision(for: .candidate2025) == nil)
     for (index, spelling) in RelationBuiltinDefinition.names.enumerated() {
         for mode in [MathMode.inline, .display] {
@@ -116,9 +114,9 @@ private enum M13Contract {
             #expect(relation.negatedRelationIntent?.kind == definition.kind)
             let bundle = try M12Contract.exported(run.export(document, stem: stem))
             #expect(bundle.notation == document && bundle.css == exactCSS && bundle.resourceDependencies.isEmpty)
-            #expect(bundle.stylesheetRevision == CoreExporter.presentationW24Revision)
+            #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
             let xml = try XMLDocument(xmlString: bundle.markup)
-            #expect(try xml.nodes(forXPath: "/*/@data-swiftmath-presentation").first?.stringValue == CoreExporter.presentationW24Revision)
+            #expect(try xml.nodes(forXPath: "/*/@data-swiftmath-presentation").first?.stringValue == CoreExporter.presentationW26Revision)
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(relation.id.rawValue)']").first as? XMLElement)
             #expect(token.name == "mo" && token.stringValue == definition.logicalText)
             #expect(token.sm02Attribute(forName: "data-swiftmath-relation-kind")?.stringValue == definition.kind.rawValue)
@@ -220,12 +218,10 @@ private enum M13Contract {
 // W25 structural checks reuse the released logical model/target. These are new
 // source calls only when E executes them; native support is not inferred here.
 private enum M25Contract {
-    static let cssSHA256 = "15551203694bd492c0ef611cd450969249e55bb9377779a53bb40ed693ac50fa"
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M25_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
             ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W25/Runtime")
-        return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M25.", countTag: "M25_METHOD_COUNTS",
-                                  presentationPolicy: .structuralW25)
+        return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M25.", countTag: "M25_METHOD_COUNTS")
     }
     static func element(_ id: NodeID, in xml: XMLDocument) throws -> XMLElement {
         let matches = try xml.nodes(forXPath: "//*[@data-node='\(id.rawValue)']")
@@ -237,10 +233,9 @@ private enum M25Contract {
     }
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW25Revision)
-        #expect(M12Contract.sha(Data(bundle.css.utf8)) == cssSHA256)
-        #expect(bundle.css.replacingOccurrences(of: CoreExporter.presentationW25Revision,
-            with: CoreExporter.presentationW24Revision) == CoreFeatureCarriers.presentationW24CSS)
+        // The W25 presentation policy is retired; these checks run on the live W26 presentation.
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(M12Contract.sha(Data(bundle.css.utf8)) == M26Contract.cssSHA256)
         let xml = try XMLDocument(xmlString: bundle.markup)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == document.draft.sources.primary.text)
         #expect(try xml.nodes(forXPath: "//*[local-name()='svg' or local-name()='img' or local-name()='script' or local-name()='iframe']").isEmpty)
@@ -473,8 +468,7 @@ private enum M26Contract {
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M26_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
             ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Runtime")
-        return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M26.", countTag: "M26_METHOD_COUNTS",
-                                  presentationPolicy: .structuralW26)
+        return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M26.", countTag: "M26_METHOD_COUNTS")
     }
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)

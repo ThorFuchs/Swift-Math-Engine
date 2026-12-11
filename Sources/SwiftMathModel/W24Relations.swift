@@ -41,8 +41,8 @@ package struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
     ]
     private static func source(_ name:String) throws -> SourceDocument {
         guard let text = bodies[name] else { throw ContractError.invalid("Missing canonical relation helper") }
-        return .init(key:.init(documentID:"katex:"+W23Contract.katexCommit+":src/macros.ts:"+name,revision:1),
-            text:text,profile:W23Contract.sourceProfile)
+        return .init(key:.init(documentID:"katex:"+W24Contract.katexCommit+":src/macros.ts:"+name,revision:1),
+            text:text,profile:W24Contract.sourceProfile)
     }
     package init(macroName:String) throws {
         guard Self.names.contains(where:{$0.utf8.elementsEqual(macroName.utf8)}),let row = Self.rows[macroName] else {

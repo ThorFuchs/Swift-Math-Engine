@@ -17,13 +17,10 @@ extension TableContract {
             guard intent.displayProvenance == nil else { throw ContractError.invalid("Legacy table prohibits new display metadata") }
             return
         }
-        let w23 = draft.registry == (try W23Contract.sourceRegistry)
-            && draft.sources.primary.profile == W23Contract.sourceProfile
-            && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
         let w24 = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        guard w23 || w24, draft.atomContractRevision == FeatureContract.revision,
+        guard w24, draft.atomContractRevision == FeatureContract.revision,
               draft.mode == .display, let p = intent.displayProvenance else {
             throw ContractError.invalid("Display environment requires exact new selection, original display mode and provenance")
         }

@@ -10,7 +10,7 @@ import SwiftMathTeX
 import SwiftMathMathML
 
 private func bundle(_ notation: ValidatedNotationDocument) throws -> CoreExportBundle {
-    guard case .exported(let bundle) = try CoreExporter().export(notation, target: .candidate2025) else {
+    guard case .exported(let bundle) = try CoreExporter(registry: .firstSlice()).export(notation, target: .candidate2025) else {
         throw ContractError.invalid("Expected direct Core export")
     }
     return bundle
@@ -60,7 +60,7 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
 }
 
 @Test func realSourceUsesTheSameIndependentCoreBackend() throws {
-    let compiler = try TeXCompiler()
+    let compiler = try TeXCompiler(registry: .firstSlice())
     for id in ["g00-f03", "g00-f05"] {
         let fixed = try ContractFixtures.notation(fixtureID: id)
         let request = try CompileRequest(sources: fixed.draft.sources, registry: fixed.draft.registry, mode: fixed.draft.mode)
@@ -121,17 +121,17 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
     var nodes = fixed.draft.nodes
     let old = nodes[3]
     nodes[3] = .init(id: old.id, kind: .atom(text: "1", role: .number, atomClass: .ordinary, variant: .bold), origin: old.origin)
-    guard case .unsupported(let styleErrors) = try CoreExporter().export(changing(fixed, nodes: nodes), target: .candidate2025) else {
+    guard case .unsupported(let styleErrors) = try CoreExporter(registry: .firstSlice()).export(changing(fixed, nodes: nodes), target: .candidate2025) else {
         Issue.record("Bold variant silently exported"); return
     }
     #expect(styleErrors.first?.code == .unsupportedFeature)
     #expect(styleErrors.first?.spans == old.origin.spans)
     let badSource = SourceDocument(key: fixed.draft.sources.primary.key, text: fixed.draft.sources.primary.text + "\u{0}", profile: .katex019)
-    guard case .unsupported(let xmlErrors) = try CoreExporter().export(changing(fixed, source: badSource), target: .candidate2025) else {
+    guard case .unsupported(let xmlErrors) = try CoreExporter(registry: .firstSlice()).export(changing(fixed, source: badSource), target: .candidate2025) else {
         Issue.record("Invalid XML scalar exported"); return
     }
     #expect(xmlErrors.first?.code == .unsupportedFeature)
-    guard case .failed(let budgetErrors) = try CoreExporter().export(changing(fixed, budgets: .init(drawOperations: 3)), target: .candidate2025) else {
+    guard case .failed(let budgetErrors) = try CoreExporter(registry: .firstSlice()).export(changing(fixed, budgets: .init(drawOperations: 3)), target: .candidate2025) else {
         Issue.record("Core element budget ignored"); return
     }
     #expect(budgetErrors.first?.code == .resourceExhausted)
@@ -156,7 +156,7 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
     for (source, expected) in [("\\sqrt[2]{x}", "mroot"), ("\\sqrt[]{x}", "mroot"), ("\\sum_1", "munder"), ("\\sum^2", "mover")] {
         let input = SourceDocument(key: .init(documentID: "core-extra", revision: 1), text: source, profile: .katex019)
         let request = try CompileRequest(sources: .init(primary: input), registry: RegistrySnapshot.firstSliceIdentity, mode: .display)
-        guard case .compiled(let real) = try TeXCompiler().compile(request) else { Issue.record("Source rejected"); continue }
+        guard case .compiled(let real) = try TeXCompiler(registry: .firstSlice()).compile(request) else { Issue.record("Source rejected"); continue }
         let xml = try XMLDocument(xmlString: bundle(real).markup)
         #expect(try count(expected, in: xml) == 1)
         if expected == "munder" || expected == "mover" {
@@ -189,7 +189,7 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
     let old = nodes[3]
     let text = String(repeating: "&", count: CoreExporter.maximumMarkupBytes / 5 + 1)
     nodes[3] = .init(id: old.id, kind: .atom(text: text, role: .text, atomClass: .ordinary, variant: .normal), origin: old.origin)
-    guard case .failed(let diagnostics) = try CoreExporter().export(changing(fixed, nodes: nodes), target: .candidate2025) else {
+    guard case .failed(let diagnostics) = try CoreExporter(registry: .firstSlice()).export(changing(fixed, nodes: nodes), target: .candidate2025) else {
         Issue.record("Oversized escaped markup published"); return
     }
     #expect(diagnostics.first?.code == .resourceExhausted)

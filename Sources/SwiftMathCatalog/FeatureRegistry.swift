@@ -31,7 +31,7 @@ package struct FeatureFamilyRegistry: Codable, Hashable, Sendable {
 
 extension RegistrySnapshot {
     package func featureSelection() throws -> FeatureSelection {
-        guard (manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource),
+        guard (manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource),
               manifest.atomContractRevision == FeatureContract.revision, let family = manifest.featureFamily else {
             throw ContractError.invalid("Registry has no W16 feature selection")
         }

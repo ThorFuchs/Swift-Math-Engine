@@ -73,13 +73,8 @@ package struct RegistrySnapshot: Hashable, Sendable {
     package let identity: RegistryIdentity
     package let manifest: RegistryManifest
     package init(identity: RegistryIdentity, manifest: RegistryManifest) throws {
-        let modernSource = manifest.schemaVersion == W23Contract.schemaVersion
-            || manifest.schemaVersion == W24Contract.schemaVersion
+        let modernSource = manifest.schemaVersion == W24Contract.schemaVersion
         if modernSource {
-            // The W23 source selections were retired with their registries (ADR 0001 step 4).
-            guard manifest.schemaVersion == W24Contract.schemaVersion else {
-                throw ContractError.invalid("W23 source registries are no longer shipped")
-            }
             try Self.validateW24Manifest(identity:identity,manifest:manifest)
         }
         guard (modernSource || manifest.schemaVersion == EngineContract.schemaVersion || manifest.schemaVersion == GreekAtomContract.schemaVersion

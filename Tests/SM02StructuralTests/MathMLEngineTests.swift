@@ -7,7 +7,7 @@ import SwiftMathStructural
 final class MathMLEngineTests: XCTestCase {
     private func standardRoute(_ tex: String, mode: MathMode) throws -> (StructuralEngine, CompileRequest) {
         let registry = try RegistrySnapshot.w24EverydaySource()
-        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle)
         let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: .katex0191)
         return (engine, try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode))
     }

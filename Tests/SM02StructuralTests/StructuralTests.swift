@@ -28,7 +28,7 @@ final class StructuralTests: XCTestCase {
         let goodRequest = try CompileRequest(sources: .init(primary: good), registry: first.identity, mode: .inline)
         guard case .compiled = try engine.compile(goodRequest) else { return XCTFail("same engine did not recover") }
         let registry = try RegistrySnapshot.w24EverydaySource()
-        let macroEngine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
+        let macroEngine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle)
         let macroSource = SourceDocument(key: .init(documentID: "macro", revision: 1), text: #"\def\f#1{#1+#1}\f{x}"#, profile: W24Contract.sourceProfile)
         let macroCompile = try CompileRequest(sources: .init(primary: macroSource), registry: registry.identity, mode: .inline)
         guard case .compiled(let macro) = try macroEngine.compile(macroCompile) else { return XCTFail("macro rejected") }

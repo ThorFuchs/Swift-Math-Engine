@@ -31,13 +31,10 @@ package struct FractionSourceProvenance: Codable, Hashable, Sendable {
 extension FeatureContract {
     static func validateFractionProvenance(_ fraction: GeneralizedFractionIntent, draft: NotationDraft,
         budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
-        let common = draft.registry == (try W23Contract.sourceRegistry)
-            && draft.sources.primary.profile == W23Contract.sourceProfile
-            && draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer)
         let everyday = draft.registry == (try W24Contract.sourceRegistry)
             && draft.sources.primary.profile == W24Contract.sourceProfile
             && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-        let selected = common || everyday
+        let selected = everyday
         guard let provenance = fraction.provenance else {
             guard !selected || fraction.command.isPrimary else {
                 throw ContractError.invalid("Selected extended fraction needs original argument provenance")

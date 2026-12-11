@@ -8,15 +8,6 @@ package enum CoreMiddleSpacing: String, Codable, Hashable, Sendable {
     case classlessMiddle
 }
 
-/// Explicit opt-in recipe. Released selectors and defaults stay reproducible.
-package enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
-    case released
-    case structuralW25
-    case structuralW26
-    /// Separate authenticated text style policy; historical W26 output is frozen.
-    case textStylesV2
-}
-
 /// Direct logical MathML recipes, independent of native layout. Historical Core
 /// policies stay frozen; explicit W23 Presentation output requires its exact CSS.
 /// No exact-font or browser-rendering fidelity is implied by structural export.
@@ -28,7 +19,6 @@ package struct CoreExporter: CoreExporting {
     package static let maximumMarkupBytes = 8_388_608
     package let registry: RegistrySnapshot
     package let middleSpacing: CoreMiddleSpacing
-    package let presentationPolicy: CorePresentationPolicy
     private let selectedFontRecipes: [String: FontAtomRecipe]
     private let selectedDotlessDefinitions: Set<PinnedBuiltinDefinition>
     private var supportsW24Source: Bool {
@@ -44,49 +34,27 @@ package struct CoreExporter: CoreExporting {
     package static let presentationW25Revision = "W25.M.presentation.v1"
     package static let presentationW26Revision = "W26.M.presentation.v1"
 
-    private var usesW25Presentation: Bool {
-        presentationPolicy == .structuralW25 && supportsW24Source && middleSpacing == .classlessMiddle
-    }
+    /// The one live presentation: the W24 source registry with classless middle spacing.
+    private var livePresentation: Bool { supportsW24Source && middleSpacing == .classlessMiddle }
 
     package func producerRevision(for target: CoreTarget) -> String? {
-        if presentationPolicy == .textStylesV2 {
-            return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
-                ? "E26.M.presentation.text.v2" : nil
-        }
-        if presentationPolicy == .structuralW26 {
-            return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
-                ? Self.presentationW26Revision : nil
-        }
-        if presentationPolicy == .structuralW25 {
-            return usesW25Presentation && target == .presentationW23 ? Self.presentationW25Revision : nil
-        }
         switch target {
-        case .presentationW23: return supportsW24Source ? Self.presentationW24Revision : nil
+        case .presentationW23: return livePresentation ? Self.presentationW26Revision : nil
         case .candidate2025: return supportsW24Source ? nil : producerRevision
         }
     }
     package var producerRevision: String {
-        if presentationPolicy == .textStylesV2 && supportsW24Source && middleSpacing == .classlessMiddle {
-            return "E26.M.presentation.text.v2"
-        }
-        if presentationPolicy == .structuralW26 && supportsW24Source && middleSpacing == .classlessMiddle {
-            return Self.presentationW26Revision
-        }
-        if usesW25Presentation { return Self.presentationW25Revision }
-        return supportsW24Source ? Self.presentationW24Revision : Self.revision
+        supportsW24Source ? Self.presentationW26Revision : Self.revision
     }
 
-    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
-                presentationPolicy: CorePresentationPolicy = .released) {
+    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations) {
         self.registry = registry
         self.middleSpacing = middleSpacing
-        self.presentationPolicy = presentationPolicy
         self.selectedDotlessDefinitions = Set(registry.manifest.symbols.compactMap(\.builtinAlias).filter { $0.recipe == .dualOutputDotless })
         self.selectedFontRecipes = Dictionary(uniqueKeysWithValues: (registry.manifest.fontStyle?.recipeIDs ?? []).compactMap { id in
             FontStyleContract.recipe(id: id).map { (id, $0) }
         })
     }
-    package init() throws { self.init(registry: try .firstSlice()) }
 
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         try exportInternal(notation, target: target)
@@ -106,9 +74,9 @@ package struct CoreExporter: CoreExporting {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])
         }
         // The one grammar: text and macro expansion are part of every source.
-        let styledText = presentationPolicy == .textStylesV2 || presentationPolicy == .structuralW26
-        let w26Presentation = presentationPolicy == .structuralW26 || styledText
-        let w25Presentation = presentationPolicy == .structuralW25 || w26Presentation
+        let styledText = livePresentation
+        let w26Presentation = livePresentation
+        let w25Presentation = livePresentation
         if supportsW24Source {
             guard target == .presentationW23 else {
                 return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the Presentation target")])
@@ -1087,11 +1055,7 @@ package struct CoreExporter: CoreExporting {
                 }
             }
             let structuralNote = target == .presentationW23
-                ? (w26Presentation
-                    ? "Presentation MathML requires its exact W26 stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
-                    : w25Presentation
-                    ? "Presentation MathML requires its exact W25 stylesheet; logical fixed-fence correction and custom capped-segment/authored-gap carriers do not certify strict Core, accessibility, native geometry or browser/KaTeX pixel equivalence."
-                    : "Presentation MathML requires the exact bundled W23 CSS; custom capped-segment and authored-gap carriers are not strict Core, certified accessibility, native geometry or browser/KaTeX pixel equivalence.")
+                ? "Presentation MathML requires its exact W26 stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
                 : tableContext
                 ? "Direct structural Core export with finite generated table-cell alignment when present; no external stylesheet or exact-font closure is certified."
                 : "Direct structural Core export; no CSS recipe or exact-font closure is required or certified. Browser metrics and KaTeX pixel equivalence are unverified."
@@ -1165,10 +1129,8 @@ package struct CoreExporter: CoreExporting {
                 }
             }
             let css = target == .presentationW23
-                ? (w26Presentation ? CoreFeatureCarriers.presentationW26CSS + (usesW26GapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
-                        + (usesW26DoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "")
-                    : w25Presentation ? CoreFeatureCarriers.presentationW25CSS
-                    : supportsW24Source ? CoreFeatureCarriers.presentationW24CSS : CoreFeatureCarriers.presentationCSS) : ""
+                ? CoreFeatureCarriers.presentationW26CSS + (usesW26GapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
+                    + (usesW26DoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "") : ""
             return .exported(.init(notation: notation, coreSnapshot: target, markup: writer.text, css: css,
                 stylesheetRevision: outputProducer, resourceDependencies: [], diagnostics: notes))
         } catch CoreFailure.unsupported(let message) {

@@ -45,7 +45,7 @@ public struct MathMLEngine: Sendable {
     private static let pipeline = Result { () throws -> Pipeline in
         let registry = try RegistrySnapshot.w24EverydaySourceShared()
         return Pipeline(registry: registry, compiler: TeXCompiler(registry: registry),
-                        exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26))
+                        exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle))
     }
 
     public func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(),
