@@ -141,6 +141,12 @@ private struct OpenTypePolygonPlacement {
     let node: NodeID
     var paint: DisplayColor? = nil
 }
+/// A finite KaTeX path (stretchy.ts) at its final position, with its clip.
+private struct OpenTypePathPlacement {
+    let drawing: FeaturePathDrawing
+    let node: NodeID
+    var paint: DisplayColor? = nil
+}
 private struct OpenTypePendingMiddle {
     let node, fence: NodeID
     let style: OpenTypeStyle
@@ -163,6 +169,7 @@ private struct OpenTypeBox {
     var rules: [OpenTypeRulePlacement] = []
     /// Painted fills (\colorbox) drawn before every glyph, rule and polygon.
     var backgrounds: [OpenTypeRulePlacement] = []
+    var paths: [OpenTypePathPlacement] = []
     var polygons: [OpenTypePolygonPlacement] = []
     var selections: [OpenTypeDelimiterSelection] = []
     var constructionSelections: [OpenTypeConstructionSelection] = []
@@ -335,6 +342,17 @@ private struct OpenTypeWorker {
             let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
             paint(polygon.paint, &operations) { $0.append(.fillPath(elements,node:polygon.node)) }
         }
+        for path in box.paths {
+            try charge(path.drawing.elementCount + 1)
+            try paint(path.paint, &operations) {
+                $0.append(.pushState)
+                $0.append(.clip(try .init(origin: .init(x: DrawingPoints(path.drawing.clip.minX), y: DrawingPoints(path.drawing.clip.minY)),
+                    width: DrawingPoints(path.drawing.clip.maxX - path.drawing.clip.minX),
+                    height: DrawingPoints(path.drawing.clip.maxY - path.drawing.clip.minY))))
+                $0.append(.fillPath(try path.drawing.elements(), node: path.node))
+                $0.append(.popState)
+            }
+        }
         let drawn = [box.ink, box.hiddenInk].compactMap { $0 }
         let ink = drawn.dropFirst().reduce(drawn.first) { $0?.union($1) } ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
         if box.width < 0 {
@@ -484,13 +502,13 @@ private struct OpenTypeWorker {
     private static func invisible(_ body: OpenTypeBox) -> OpenTypeBox {
         var box = body
         let top = body.top, bottom = body.bottom
-        box.glyphs = []; box.rules = []; box.backgrounds = []; box.polygons = []; box.ink = nil; box.hiddenInk = nil
+        box.glyphs = []; box.rules = []; box.backgrounds = []; box.polygons = []; box.paths = []; box.ink = nil; box.hiddenInk = nil
         box.logicalTop = top; box.logicalBottom = bottom
         return box
     }
 
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
-        try charge(child.glyphs.count + child.rules.count + child.backgrounds.count + child.selections.count + child.polygons.count)
+        try charge(child.glyphs.count + child.rules.count + child.backgrounds.count + child.selections.count + child.polygons.count + child.paths.count)
         try charge(child.constructionSelections.count)
         if structural {
             try charge(child.fixedSelections.count)
@@ -511,6 +529,7 @@ private struct OpenTypeWorker {
             placed.paint = p.paint; box.glyphs.append(placed)
         }
         for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
+        for p in child.paths { box.paths.append(.init(drawing: p.drawing.translated(x, y), node: p.node, paint: p.paint)) }
         for p in child.backgrounds { box.backgrounds.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
         for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node,paint:p.paint)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
@@ -769,6 +788,11 @@ private struct OpenTypeWorker {
             result = try radical(node,body:children[0],degree:index == nil ? nil:children[1],style:style,size:size)
         case .table(let rows, let intent) where structural:
             result = try table(node,rows:rows,intent:intent,children:children,ownerSize:size,textSize:style.size)
+        case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
+            result = try stackedScript(node, base: base, children[0], upper: upper == nil ? nil : children[1],
+                                       lower: lower == nil ? nil : children[upper == nil ? 1 : 2], size: size)
+        case .scripts(_, let lower, .some, _) where node.arrow != nil:
+            result = try extensibleArrow(node, upper: children[1], lower: lower == nil ? nil : children[2], size: size)
         case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
@@ -787,6 +811,67 @@ private struct OpenTypeWorker {
         values.append(result)
     }
 
+    /// mclass.ts \overset, \underset and \stackrel over the face's limits:
+    /// \stackrel centres a single-symbol base on the axis.
+    private mutating func stackedScript(_ node: NotationNode, base id: NodeID, _ base: OpenTypeBox,
+                                        upper: OpenTypeBox?, lower: OpenTypeBox?, size: DrawingPoints) throws -> OpenTypeBox {
+        guard let stacked = node.stacked else { throw ContractError.invalid("Missing stacked script") }
+        var current = id, symbol = false
+        for _ in 0..<128 {
+            guard let child = nodes[current], child.operatorIntent == nil, child.atomClassOverride == nil else { break }
+            switch child.kind {
+            case .atom(let text, _, _, _): symbol = text.unicodeScalars.count == 1
+            case .group(let next): current = next; continue
+            case .row(let ids) where ids.count == 1: current = ids[0]; continue
+            default: break
+            }
+            break
+        }
+        var shift = 0.0
+        if stacked.shiftsSymbolBase, symbol {
+            let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+            shift = axis - (base.top + base.bottom) / 2
+        }
+        // A fresh box drops the base's italic correction, as op.ts's slant is 0 off a symbol.
+        var plain = OpenTypeBox(); plain.width = base.width
+        plain.spacingStyle = base.spacingStyle; plain.spacingSize = base.spacingSize
+        try append(base, to: &plain, y: shift)
+        plain.logicalTop = base.top + shift; plain.logicalBottom = base.bottom + shift
+        var result = try limits(base: plain, upper: upper, lower: lower, size: size)
+        result.atomClass = node.atomClassOverride ?? .ordinary
+        return result
+    }
+
+    /// KaTeX's arrow.ts with its stretchy.ts paths, on the OpenType face's axis.
+    private mutating func extensibleArrow(_ node: NotationNode, upper: OpenTypeBox, lower: OpenTypeBox?,
+                                          size: DrawingPoints) throws -> OpenTypeBox {
+        guard let arrow = node.arrow else { throw ContractError.invalid("Missing extensible arrow") }
+        let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+        let plan = try ExtensibleArrowGeometry.plan(arrow,
+            upper: .init(width: upper.width, height: upper.top, depth: -upper.bottom),
+            lower: lower.map { .init(width: $0.width, height: $0.top, depth: -$0.bottom) },
+            em: size.value, axis: axis)
+        let cost = plan.paths.reduce(0) { $0 + $1.elementCount + 1 }
+        guard remainingRules >= plan.paths.count else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+        remainingRules -= plan.paths.count
+        try charge(cost)
+        var result = OpenTypeBox()
+        try append(Self.atomic(upper), to: &result, x: plan.upperX, y: plan.upperBaseline)
+        var top = max(plan.arrowTop, plan.upperBaseline + upper.top)
+        var bottom = min(plan.arrowBottom, plan.upperBaseline + upper.bottom)
+        if let lower {
+            try append(Self.atomic(lower), to: &result, x: plan.lowerX, y: plan.lowerBaseline)
+            top = max(top, plan.lowerBaseline + lower.top); bottom = min(bottom, plan.lowerBaseline + lower.bottom)
+        }
+        for path in plan.paths {
+            result.paths.append(.init(drawing: path, node: node.id))
+            if let ink = try path.conservativeInk() { result.ink = result.ink.map { $0.union(ink) } ?? ink }
+        }
+        result.width = plan.width; result.logicalTop = top; result.logicalBottom = bottom
+        result.atomClass = .relation
+        return result
+    }
+
     /// KaTeX's color.js: the paint reaches every drawn piece not already
     /// painted by an inner color, fragments included.
     private static func painted(_ box: OpenTypeBox, _ color: DisplayColor) -> OpenTypeBox {
@@ -794,6 +879,7 @@ private struct OpenTypeWorker {
         for i in result.glyphs.indices where result.glyphs[i].paint == nil { result.glyphs[i].paint = color }
         for i in result.rules.indices where result.rules[i].paint == nil { result.rules[i].paint = color }
         for i in result.polygons.indices where result.polygons[i].paint == nil { result.polygons[i].paint = color }
+        for i in result.paths.indices where result.paths[i].paint == nil { result.paths[i].paint = color }
         result.fragments = box.fragments?.map { painted($0, color) }
         return result
     }

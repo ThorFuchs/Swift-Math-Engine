@@ -326,6 +326,12 @@ struct Worker {
                 box = try layoutSeparated_fraction(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
             case .radical:
                 box = try layoutSeparated_radical(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
+            case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
+                box = try stackedScript(node, node.stacked!, base: base, lower: try lower.map(child), upper: try upper.map(child),
+                                        style: style, nodes: nodes, boxes: boxes)
+            case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
+                box = try extensibleArrow(node, node.arrow!, upper: try child(upper), lower: try lower.map(child),
+                                          style: style, work: &featureBudget)
             case .scripts:
                 box = try layoutSeparated_scripts(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
             case .largeOperator:

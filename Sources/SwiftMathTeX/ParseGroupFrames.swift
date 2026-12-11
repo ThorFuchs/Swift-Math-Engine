@@ -66,6 +66,12 @@ final class TeXGroupFrame: TeXParseFrame {
         if spelling == "\\color" || spelling == "\\textcolor" {
             try m.push(TeXColorFrame(remainder: spelling == "\\color", token: token, depth: depth, primitive: primitive)); return
         }
+        if spelling.hasPrefix("\\"), let stacked = StackedScript(rawValue: String(spelling.dropFirst())) {
+            try m.push(TeXStackedFrame(stacked: stacked, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
+        }
+        if let arrow = ExtensibleArrow(command: spelling) {
+            try m.push(TeXArrowFrame(arrow: arrow, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
+        }
         if let colors = TeXFrameBoxFrame.commands[spelling] {
             try m.push(TeXFrameBoxFrame(spelling: spelling, colors: colors, token: token, depth: depth, primitive: primitive)); return
         }
@@ -227,6 +233,93 @@ final class TeXColorFrame: TeXParseFrame {
             throw TeXFailure(code: .invalidSyntax, message: "Invalid color: '" + text + "'", range: window.range)
         }
         return color
+    }
+}
+
+/// KaTeX's mclass.ts: \overset{a}{b}, \underset{a}{b}, \stackrel{a}{b}.
+/// \stackrel is a relation; the others take binrelClass of the base.
+final class TeXStackedFrame: TeXParseFrame {
+    let stacked: StackedScript
+    let spelling: String
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var phase = 0
+    private var shifted: NodeID?
+    init(stacked: StackedScript, spelling: String, token: TeXToken, depth: Int, primitive: Bool) {
+        self.stacked = stacked; self.spelling = spelling; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if phase == 0 {
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            p.cursor += 1; phase = 1
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        if phase == 1 {
+            shifted = try m.takeNode(); phase = 2
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1)); return
+        }
+        let base = try m.takeNode()
+        let atomClass = stacked == .stackrel ? AtomClass.relation : Self.binrelClass(base, p)
+        let end = max(p.span(of: base).end, token.range.upperBound)
+        m.finishNode(try p.builder.append(.scripts(base: base, lower: stacked == .underset ? shifted : nil,
+            upper: stacked == .underset ? nil : shifted, placement: .limits),
+            origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)], recipeID: "stacked:" + spelling),
+            atomClassOverride: atomClass, stacked: stacked))
+    }
+    /// mclass.ts binrelClass: the first atom of the argument, if it is a
+    /// binary operator or a relation; ordinary otherwise.
+    static func binrelClass(_ id: NodeID, _ p: CompatibilityParser) -> AtomClass {
+        var node = p.builder.nodes[Int(id.rawValue)]
+        switch node.kind {
+        case .group(let body): node = p.builder.nodes[Int(body.rawValue)]
+        default: break
+        }
+        if case .row(let children) = node.kind, let first = children.first, node.atomClassOverride == nil {
+            node = p.builder.nodes[Int(first.rawValue)]
+        }
+        guard case .atom(_, _, let atomClass, _) = node.kind, node.atomClassOverride == nil,
+              atomClass == .binary || atomClass == .relation else { return .ordinary }
+        return atomClass
+    }
+}
+
+/// KaTeX's arrow.ts: \xrightarrow[below]{above} and its relatives, as a
+/// limits script whose base is an empty row standing for the arrow.
+final class TeXArrowFrame: TeXParseFrame {
+    let arrow: ExtensibleArrow
+    let spelling: String
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var phase = 0
+    private var lower: NodeID?
+    init(arrow: ExtensibleArrow, spelling: String, token: TeXToken, depth: Int, primitive: Bool) {
+        self.arrow = arrow; self.spelling = spelling; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        switch phase {
+        case 0:
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            p.cursor += 1
+            p.skipSpaces()
+            if p.cursor < p.limit, p.text(at: p.cursor) == "[" {
+                phase = 1; try m.descend(self, TeXScannedGroupFrame(optional: true, depth: depth + 1)); return
+            }
+            phase = 2; try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+        case 1:
+            lower = try m.takeNode(); phase = 2
+            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
+        default:
+            let upper = try m.takeNode()
+            let source = p.request.sources.primary
+            let base = try p.builder.append(.row([]), origin: .init(spans: [source.span(token.range)], recipeID: "x-arrow-base"))
+            let end = max(p.span(of: upper).end, token.range.upperBound)
+            m.finishNode(try p.builder.append(.scripts(base: base, lower: lower, upper: upper, placement: .limits),
+                origin: .init(spans: [source.span(token.range.lowerBound..<end)], recipeID: "x-arrow:" + spelling), arrow: arrow))
+        }
     }
 }
 

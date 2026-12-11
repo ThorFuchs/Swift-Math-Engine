@@ -128,6 +128,43 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testExtensibleArrowsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            // An empty arrow has its minimum width: 1.469em at 20pt.
+            XCTAssertEqual(try metrics(#"\xrightarrow{}"#).advance.value, 1.469 * 20, accuracy: 1e-6, "\(backend)")
+            // A long label widens it, padded 0.5em on either side.
+            let short = try metrics(#"\xrightarrow{a}"#).advance.value
+            let long = try metrics(#"\xrightarrow{abcdefgh}"#).advance.value
+            XCTAssertGreaterThan(long, short, "\(backend)")
+            // A lower label hangs below the baseline.
+            XCTAssertGreaterThan(try metrics(#"\xrightarrow[b]{a}"#).descent.value, try metrics(#"\xrightarrow{a}"#).descent.value, "\(backend)")
+            let red = String(decoding: try engine.render(.init(tex: #"\color{red}\xmapsto{x}"#, output: .svg(backend))).data, as: UTF8.self)
+            XCTAssertTrue(red.contains(#"fill="rgb(100.0%,0%,0%)""#), "\(backend)")
+            for arrow in ["xleftrightarrow", "xLeftrightarrow", "xhookleftarrow", "xrightleftharpoons", "xtofrom", "xleftequilibrium"] {
+                XCTAssertNoThrow(try metrics("a\\" + arrow + "[b]{c}d"), "\(backend) \(arrow)")
+            }
+        }
+    }
+
+    func testStackedScriptsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            // The script goes above or below; the classes space the neighbours.
+            XCTAssertGreaterThan(try metrics(#"\overset{a}{x}"#).ascent.value, try metrics("x").ascent.value, "\(backend)")
+            XCTAssertGreaterThan(try metrics(#"\underset{a}{x}"#).descent.value, try metrics("x").descent.value, "\(backend)")
+            XCTAssertEqual(try metrics(#"a\overset{c}{y}b"#).advance.value,
+                           try metrics(#"a\overset{c}{y}"#).advance.value + (try metrics("b").advance.value), accuracy: 1e-6, "\(backend)")
+            XCTAssertGreaterThan(try metrics(#"a\stackrel{c}{y}b"#).advance.value, try metrics(#"a\overset{c}{y}b"#).advance.value, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

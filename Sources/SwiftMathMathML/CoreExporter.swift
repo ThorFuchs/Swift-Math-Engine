@@ -924,6 +924,16 @@ package struct CoreExporter: CoreExporting {
                         tag = "mo"; attributes += " largeop=\"true\" movablelimits=\"false\""
                         if symbolContext { attributes += " lspace=\"0em\" rspace=\"0em\"" }
                         content = [.raw(try XMLWriter.escape(text))]
+                    case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
+                        // KaTeX arrow.ts mathmlBuilder: a stretchy operator under and
+                        // over its arguments, each padded 0.3em on either side.
+                        elementCount += lower == nil ? 2 : 3
+                        guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Arrow element budget exhausted") }
+                        tag = lower == nil ? "mover" : "munderover"
+                        content = [.raw("<mo stretchy=\"true\" minsize=\"1.75em\">" + (try XMLWriter.escape(node.arrow!.mathMLOperator)) + "</mo>")]
+                        let padded = CoreEvent.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), close = CoreEvent.raw("</mpadded>")
+                        if let lower { content += [padded, .node(lower, Self.scriptStyle(style)), close] }
+                        content += [padded, .node(upper, Self.scriptStyle(style)), close]
                     case .scripts(let base, let lower, let upper, let placement):
                         if featureContext, let decoration = nodes[base]?.decorationIntent, decoration.kind.recipe == .brace {
                             let matchingOnly = decoration.kind.placement == .above ? upper != nil && lower == nil : lower != nil && upper == nil

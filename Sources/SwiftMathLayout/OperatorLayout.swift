@@ -133,7 +133,7 @@ extension Worker {
         return nil
     }
 
-    private func shiftedOperator(_ value: Box, style: Style) -> Box {
+    func shiftedOperator(_ value: Box, style: Style) -> Box {
         let y = style.parameters.axis * nominal * style.multiplier - (value.height - value.depth) / 2
         var result = Box(); result.width = value.width; result.atom = .operator; result.italic = value.italic
         result.add(value, x: 0, y: y)
@@ -152,6 +152,32 @@ extension Worker {
             current = next
         }
         return nil
+    }
+
+    /// mclass.ts \overset, \underset and \stackrel: op.ts limits over the
+    /// base, which \stackrel centres on the axis when it is a single symbol.
+    func stackedScript(_ node: NotationNode, _ stacked: StackedScript, base baseID: NodeID, lower: Box?, upper: Box?,
+                       style: Style, nodes: [NodeID: NotationNode], boxes: [NodeID: Box]) throws -> Box {
+        guard var base = boxes[baseID] else { throw ContractError.invalid("Missing stacked base layout") }
+        var symbol: Box?
+        var current = baseID
+        for _ in 0..<128 {
+            guard let child = nodes[current], child.operatorIntent == nil, child.atomClassOverride == nil else { break }
+            switch child.kind {
+            case .atom: symbol = boxes[current]?.isSymbol == true ? boxes[current] : nil
+            case .group(let id): current = id; continue
+            case .row(let ids) where ids.count == 1: current = ids[0]; continue
+            default: break
+            }
+            break
+        }
+        if stacked.shiftsSymbolBase, let symbol {
+            base = shiftedOperator(symbol, style: style)
+        } else {
+            base.italic = 0
+        }
+        base.fragments = nil; base.isSymbol = false; base.correctionFamily = nil; base.followingFamily = nil
+        return operatorLimits(base: base, lower: lower, upper: upper, style: style)
     }
 
     func operatorLimits(base: Box, lower: Box?, upper: Box?, style: Style) -> Box {

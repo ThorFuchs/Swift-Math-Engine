@@ -92,6 +92,10 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let mathSize: MathSize?
     /// A box command's change to how its group body is measured and drawn.
     package let boxIntent: BoxIntent?
+    /// An extensible arrow: a `.scripts` node whose base is an empty row.
+    package let arrow: ExtensibleArrow?
+    /// \overset, \underset or \stackrel: a classed `.limits` script.
+    package let stacked: StackedScript?
     /// A color command's paint for this row and everything inside it.
     package let color: MathColor?
     package let atomClassOverride: AtomClass?
@@ -115,8 +119,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
-                color: MathColor? = nil) {
-        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil) {
+        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -231,6 +235,18 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     throw ContractError.invalid("A box command applies to a plain group")
                 }
             }
+            if node.arrow != nil {
+                guard case .scripts(let base, _, .some, .limits) = node.kind, case .row(let empty)? = (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.kind,
+                      empty.isEmpty, node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
+                    throw ContractError.invalid("An extensible arrow is a limits script over an empty base")
+                }
+            }
+            if node.stacked != nil {
+                guard case .scripts(_, let lower, let upper, .limits) = node.kind, (lower == nil) != (upper == nil),
+                      node.atomClassOverride != nil, node.arrow == nil, node.operatorIntent == nil else {
+                    throw ContractError.invalid("A stacked script is one classed limits script")
+                }
+            }
             if node.fontScope != nil {
                 switch node.kind {
                 case .row, .group: break
@@ -238,7 +254,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 }
             }
             if let override = node.atomClassOverride {
-                guard node.fontScope == .boldSymbol, [.ordinary, .binary, .relation].contains(override) else {
+                guard node.fontScope == .boldSymbol || node.stacked != nil, [.ordinary, .binary, .relation].contains(override) else {
                     throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
                 }
             }
