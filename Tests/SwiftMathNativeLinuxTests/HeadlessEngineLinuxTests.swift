@@ -261,6 +261,19 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testEquationNumbersOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\begin{align}a&=b\\c&=\frac{d}{e}\notag\\f&=g\tag*{(*)}\end{align}"#
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let numbered = try XCTUnwrap(engine.render(.init(tex: tex, mode: .display, output: .pdf(backend))).metrics)
+            let starred = try XCTUnwrap(engine.render(.init(tex: tex.replacingOccurrences(of: "{align}", with: "{align*}")
+                .replacingOccurrences(of: #"\tag*{(*)}"#, with: ""), mode: .display, output: .pdf(backend))).metrics)
+            // The labels sit on both sides of the body, which stays centred.
+            XCTAssertGreaterThan(numbered.advance.value, starred.advance.value + 2, "\(backend)")
+            XCTAssertNotNil(try engine.render(.init(tex: #"E=mc^2\tag{1}"#, mode: .display, output: .pdf(backend))).metrics)
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

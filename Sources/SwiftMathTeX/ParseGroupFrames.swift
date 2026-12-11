@@ -38,8 +38,11 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXFeatureFractionFrame(command: command, depth: depth)); return
             }
         }
+        if p.tableContext, spelling == EquationTagStage.tagged, p.request.mode == .display {
+            try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive, tagged: true)); return
+        }
         if p.tableContext, spelling == "\\begin" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive)); return }
-        if p.featureContext, p.environmentStack.last == .equationStar,
+        if p.featureContext, p.environmentStack.last?.unnumbered == .equationStar, p.environmentStack.last != .tagged,
            spelling == "\\\\" || spelling == "\\cr" {
             throw p.failure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy")
         }

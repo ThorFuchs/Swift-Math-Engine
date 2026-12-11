@@ -995,8 +995,39 @@ private struct OpenTypeWorker {
         return result
     }
 
+    /// A table whose rows end with equation labels: the body centred between
+    /// two label columns, each label flush right on its row's baseline.
     private mutating func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
                                children: [OpenTypeBox], ownerSize: DrawingPoints, textSize: MathSize) throws -> OpenTypeBox {
+        guard let labelIDs = intent.labels(rows) else {
+            return try tableBody(node,rows:rows,intent:intent,children:children,ownerSize:ownerSize,textSize:textSize).box
+        }
+        var bodyChildren: [OpenTypeBox] = [], labels: [OpenTypeBox] = [], next = 0
+        for row in rows {
+            guard next + row.count <= children.count else { throw ContractError.invalid("Missing actual table cell result") }
+            bodyChildren += children[next..<(next+row.count-1)]; labels.append(children[next+row.count-1])
+            next += row.count
+        }
+        _ = labelIDs
+        let body: OpenTypeBox, baselines: [Double]
+        if intent.environment == .tagged {
+            guard bodyChildren.count == 1 else { throw ContractError.invalid("A tagged formula has one cell") }
+            body = bodyChildren[0]; baselines = [0]
+        } else {
+            (body, baselines) = try tableBody(node,rows:intent.body(rows),intent:intent,children:bodyChildren,ownerSize:ownerSize,textSize:textSize)
+        }
+        let labelWidth = labels.map(\.width).max() ?? 0, gap = ownerSize.value
+        var result = OpenTypeBox(); result.width = 2*(labelWidth+gap)+body.width
+        try append(body,to:&result,x:labelWidth+gap)
+        for (label,baseline) in zip(labels,baselines) {
+            try append(label,to:&result,x:result.width-label.width,y:baseline)
+        }
+        result.logicalTop = body.logicalTop; result.logicalBottom = body.logicalBottom
+        return result
+    }
+
+    private mutating func tableBody(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
+                               children: [OpenTypeBox], ownerSize: DrawingPoints, textSize: MathSize) throws -> (box: OpenTypeBox, baselines: [Double]) {
         let cellSize = try metrics.size(for:intent.cellStyle,at:textSize,nominal:request.nominalSize)
         let nominal = request.nominalSize
         // Implicit array metrics are em constants in the enclosing options,
@@ -1011,11 +1042,11 @@ private struct OpenTypeWorker {
         let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : 5*implicitPoint
         var gaps = Array(repeating:2*halfColumn,count:max(0,intent.columnAlignments.count-1))
         if intent.environment.isAlignment {
-            let noPairSpace = intent.environment == .alignedat || intent.environment == .alignatStar
+            let noPairSpace = intent.environment == .alignedat || intent.environment.unnumbered == .alignatStar
             for i in gaps.indices { gaps[i] = i.isMultiple(of:2) || noPairSpace ? 0 : ownerSize.value }
         }
         var rowGaps = Array(repeating:0.0,count:max(0,rows.count-1))
-        if intent.environment.isAlignment || [.gathered,.gatherStar].contains(intent.environment) {
+        if intent.environment.isAlignment || [.gathered,.gatherStar].contains(intent.environment.unnumbered) {
             let jot = 3*implicitPoint
             rowGaps = Array(repeating:jot,count:rowGaps.count)
         }
@@ -1081,7 +1112,7 @@ private struct OpenTypeWorker {
                 result.ink = result.ink.map { $0.union(ink) } ?? ink
             }
         }
-        return result
+        return (result, plan.rowBaselines)
     }
 
     private mutating func accent(_ node: NotationNode, intent: DecorationIntent, body: OpenTypeBox,

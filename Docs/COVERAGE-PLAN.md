@@ -54,6 +54,8 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-10 | Native OpenType and IBM Plex: short assembly joints overlap by their connector length | 1,891 of 2,934 | 819 | 193 |
 | 2026-12-10 | Corpus: every example on KaTeX's two documentation pages (MathML) | 1,891 of 2,934 | 924 of 1,456 | 199 |
 | 2026-12-10 | The same corpus natively: KaTeX fonts / STIX Two / IBM Plex | 1,881 / 1,891 / 1,891 | 915 / 912 / 912 | 199 / 193 / 193 |
+| 2026-12-11 | Builtin macros, text symbols, TeX primitives, primes, line breaks, equation numbering and `\tag` (MathML) | 2,914 of 2,934 | 1,434 of 1,456 | 217 |
+| 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,892 / 2,911 / 2,911 | 1,421 / 1,429 / 1,429 | 217 / 212 / 212 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 

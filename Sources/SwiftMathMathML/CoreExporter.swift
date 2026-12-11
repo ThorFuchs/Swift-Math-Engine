@@ -172,13 +172,13 @@ package struct CoreExporter: CoreExporting {
                         do {
                             if w26Presentation {
                                 if !a.horizontalRules.isEmpty || !a.verticalRules.isEmpty {
-                                    presentationRules[node.id] = try CoreW26TableRules.plan(rows: rows, intent: intent)
+                                    presentationRules[node.id] = try CoreW26TableRules.plan(rows: intent.body(rows), intent: intent)
                                 }
                                 if !a.rowDistances.isEmpty {
-                                    presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: rows, intent: intent, style: .display, permitsRules: true)
+                                    presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display, permitsRules: true)
                                 }
                             } else {
-                                presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: rows, intent: intent, style: .display)
+                                presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display)
                             }
                         } catch let failure as CoreW26TableRules.Failure {
                             return .unsupported([diagnostic(.unsupportedFeature, failure.message, node: node, spans: origins.flatMap(\.spans))])
@@ -794,6 +794,10 @@ package struct CoreExporter: CoreExporting {
                             if rulePlan.usesDouble { usesW26DoubleRules = true }
                         }
                         if !tableClasses.isEmpty { attributes += " class=\"" + tableClasses.joined(separator: " ") + "\"" }
+                        // KaTeX's tagged and numbered equations: the table spans the
+                        // line, glue cells centre the rows and each label ends its row.
+                        if intent.hasLabels { attributes += " width=\"100%\"" }
+                        let labels = intent.labels(rows)
                         if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
                             attributes += " data-rhoe-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
@@ -818,7 +822,7 @@ package struct CoreExporter: CoreExporting {
                         let styleOpen = "<mstyle displaystyle=\"" + (cellStyle == .display ? "true" : "false")
                             + "\" scriptlevel=\"" + level + "\">"
                         content = []
-                        for (rowIndex, row) in rows.enumerated() {
+                        for (rowIndex, row) in intent.body(rows).enumerated() {
                             let gap = gapPlan.map { (row: $0.rows[rowIndex], strutHeight: $0.strutHeight) }
                             var rowAttributes = ""
                             if let distance = gap?.row.distance {
@@ -826,6 +830,7 @@ package struct CoreExporter: CoreExporting {
                                 rowAttributes = " data-row-distance-origin=\"" + (try XMLWriter.escape(origin)) + "\""
                             }
                             content.append(.raw("<mtr" + rowAttributes + ">"))
+                            if labels != nil { content.append(.raw("<mtd width=\"50%\"></mtd>")) }
                             for (column, cell) in row.enumerated() {
                                 let alignment = intent.columnAlignments[column].rawValue
                                 let ruleAttributes = rulePlan?.attributes(row: rowIndex, column: column) ?? ""
@@ -844,6 +849,11 @@ package struct CoreExporter: CoreExporting {
                                 content.append(.node(cell, cellStyle))
                                 content.append(.raw("</mstyle>"))
                                 if gap != nil { content.append(.raw("</mrow></mpadded>")) }
+                                content.append(.raw("</mtd>"))
+                            }
+                            if let labels {
+                                content.append(.raw("<mtd width=\"50%\"></mtd><mtd style=\"text-align:right\" data-equation-label=\"true\">"))
+                                content.append(.node(labels[rowIndex], .text))
                                 content.append(.raw("</mtd>"))
                             }
                             content.append(.raw("</mtr>"))

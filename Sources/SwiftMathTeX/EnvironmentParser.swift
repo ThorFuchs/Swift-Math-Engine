@@ -11,6 +11,8 @@ struct EnvironmentWindows {
     var authoring: TableAuthoringIntent? = nil
     var endCommandRange: Range<Int>? = nil
     var endNameRange: Range<Int>? = nil
+    /// Each row's label window (EquationTagStage's \@rowlabel), when any row has one.
+    var labels: [Range<Int>?]? = nil
 }
 
 extension CompatibilityParser {
@@ -164,6 +166,7 @@ extension CompatibilityParser {
         var rows: [[Range<Int>]] = [], row: [Range<Int>] = [], rowEnds: [Int] = []
         var distances: [TableRowDistance] = [], horizontal: [TableRule] = []
         var maximumWidth = 0, atRowBoundary = true
+        var labels: [Range<Int>?] = [], labelStart: Int? = nil, label: Range<Int>? = nil
         func checked(_ r: Int, _ c: Int, _ index: Int) throws {
             guard r <= TableContract.maximumRows, c <= TableContract.maximumColumns,
                   c > 0, r <= min(TableContract.maximumCells, request.budgets.nodes) / c else {
@@ -171,6 +174,7 @@ extension CompatibilityParser {
             }
         }
         func finishCell(_ end: Int) throws {
+            if let start = labelStart { label = start..<end; labelStart = nil; return }
             let width = row.count + 1
             try checked(rows.count + 1, max(maximumWidth, width), end)
             row.append(cellStart..<end)
@@ -179,17 +183,18 @@ extension CompatibilityParser {
             maximumWidth = max(maximumWidth, row.count)
             try checked(rows.count + 1, maximumWidth, index)
             rows.append(row); rowEnds.append(offset); row = []
+            labels.append(label); label = nil
         }
         func finish(_ index: Int, after: Int, endOffset: Int) throws -> EnvironmentWindows {
             // Remove only the implicit one-empty-cell final row; explicit {}, &
             // and break rows survive. A terminal distance belongs to its real row.
-            let implicit = row.isEmpty && (cellStart..<index).allSatisfy { tokens[$0].isSpace }
+            let implicit = row.isEmpty && labelStart == nil && (cellStart..<index).allSatisfy { tokens[$0].isSpace }
             if !implicit || (keepOnlyEmptyRow && rows.isEmpty) {
                 try finishCell(index); try finishRow(tokens[index].range.lowerBound, index)
             }
             let intent = TableAuthoringIntent(rowDistances: distances, horizontalRules: horizontal)
             return .init(rows: rows, rowEnds: rowEnds, afterEnd: after, endOffset: endOffset,
-                authoring: intent.isEmpty ? nil : intent)
+                authoring: intent.isEmpty ? nil : intent, labels: labels.contains { $0 != nil } ? labels : nil)
         }
         while i < limit {
             let token = text(at: i)
@@ -215,6 +220,14 @@ extension CompatibilityParser {
                     return result
                 }
                 i = end.after; continue
+            }
+            if exposed, token == EquationTagStage.rowLabel {
+                guard labelStart == nil else { throw environmentFailure(.invalidSyntax, "Multiple \\tag", at: i) }
+                try finishCell(i); labelStart = i + 1
+                i += 1; cellStart = i; continue
+            }
+            if exposed, token == "&", labelStart != nil {
+                throw environmentFailure(.invalidSyntax, "Extra alignment tab after an equation label", at: i)
             }
             if name == nil, token == "}", exposed {
                 return try finish(i, after: i + 1, endOffset: tokens[i].range.upperBound)
@@ -299,16 +312,16 @@ extension CompatibilityParser {
             : environment == .subarray ? try tableSingleAlignment(optional: false, allowsRight: false) : nil
         let alignmentPairs: Int?
         var pairOrigin: NotationOrigin?
-        if environment == .alignedat || environment == .alignatStar {
+        if environment == .alignedat || environment.unnumbered == .alignatStar {
             skipSpaces(); let pairStart = currentRange.lowerBound
-            alignmentPairs = try tableAlignmentPairs(allowsUnbraced: environment == .alignatStar)
-            if environment == .alignatStar {
+            alignmentPairs = try tableAlignmentPairs(allowsUnbraced: environment.unnumbered == .alignatStar)
+            if environment.unnumbered == .alignatStar {
                 pairOrigin = try .init(spans: [request.sources.primary.span(pairStart..<tokens[cursor - 1].range.upperBound)])
             }
         } else { alignmentPairs = nil }
         let embedded = environment.isAlignment || environment == .gathered || environment.isDisplayEnvironment
         var plan = try environmentWindows(name: name.name, bodyStart: cursor, depth: depth, keepOnlyEmptyRow: embedded,
-            singleRow: environment == .equationStar, maximumColumns: environment == .equationStar ? 1 : environment == .split ? 2 : nil)
+            singleRow: environment.unnumbered == .equationStar, maximumColumns: environment.unnumbered == .equationStar ? 1 : environment == .split ? 2 : nil)
         let a = plan.authoring
         if !preamble.rules.isEmpty {
             guard preamble.rules.count <= AuthoringContract.maximumRuleRecords - (a?.horizontalRules.count ?? 0) else {
@@ -331,6 +344,21 @@ extension CompatibilityParser {
         return TeXEnvironmentPlan(environment: environment, preamble: preamble.alignments, singleAlignment: singleAlignment,
             alignmentPairs: alignmentPairs, plan: plan, start: start, rootRecipe: "table:" + environment.rawValue, depth: depth,
             displayProvenance: provenance, ownsEnvironment: true)
+    }
+
+    /// EquationTagStage's \@tagged{body \@rowlabel label}: a formula and its \tag.
+    func prepareTagged(depth: Int) throws -> TeXEnvironmentPlan {
+        let start = tokens[cursor].spellingRange.lowerBound
+        cursor += 1
+        guard cursor < limit, text(at: cursor) == "{" else { throw failure(.invalidSyntax, "Tagged formula requires a braced body") }
+        cursor += 1
+        try checkDepth(depth + 1)
+        let plan = try environmentWindows(name: nil, bodyStart: cursor, depth: depth + 1, keepOnlyEmptyRow: true)
+        guard plan.rows.count == 1, plan.rows[0].count == 1 else {
+            throw failure(.unsupportedFeature, "A tagged formula has one row")
+        }
+        return TeXEnvironmentPlan(environment: .tagged, preamble: [], singleAlignment: .center,
+            alignmentPairs: nil, plan: plan, start: start, rootRecipe: "table:@tagged", depth: depth + 1, displayProvenance: nil, ownsEnvironment: true)
     }
 
     func prepareSubstack(depth: Int, asPrimitiveArgument: Bool) throws -> TeXEnvironmentPlan {
@@ -402,7 +430,8 @@ extension CompatibilityParser {
         else if environment.isAlignment { alignments = (0..<columns).map { $0.isMultiple(of: 2) ? .right : .left } }
         else { alignments = Array(repeating: singleAlignment ?? (environment.isCases ? .left : .center), count: columns) }
         let table = try append(.table(rows: rows, intent: .init(environment: environment, columnAlignments: alignments,
-            alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance)),
+            alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance,
+            labeled: plan.labels != nil)),
             start..<plan.endOffset, recipe: rootRecipe)
         cursor = plan.afterEnd
         guard let owner, let delimiters else { return table }

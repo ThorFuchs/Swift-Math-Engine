@@ -14,6 +14,12 @@ package struct TableRegistry: Codable, Hashable, Sendable {
             throw ContractError.invalid("Unknown finite table contract/source selection")
         }
     }
+    /// The selected environments, with KaTeX's numbered display environments
+    /// and the tagged formula wherever the starred display environments are.
+    package var selectedEnvironments: [TableEnvironment] {
+        guard environments.contains(.equationStar) else { return environments }
+        return environments + [.align, .gather, .alignat, .equation, .tagged].filter { !environments.contains($0) }
+    }
 }
 
 extension RegistrySnapshot {
@@ -25,10 +31,10 @@ extension RegistrySnapshot {
             throw ContractError.invalid("Registry has no table selection")
         }
         try table.validate()
-        return try .init(registry: identity, environments: table.environments)
+        return try .init(registry: identity, environments: table.selectedEnvironments)
     }
     package func tableEnvironment(named name: String) -> TableEnvironment? {
-        guard let e = TableEnvironment(rawValue: name), manifest.table?.environments.contains(e) == true else { return nil }
+        guard let e = TableEnvironment(rawValue: name), manifest.table?.selectedEnvironments.contains(e) == true else { return nil }
         return e
     }
 }

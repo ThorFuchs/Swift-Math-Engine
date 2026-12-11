@@ -44,7 +44,7 @@ extension TableContract {
               node.origin.spans.contains(where: { $0.source == source.key && $0.start <= p.beginCommand.start && $0.end >= p.endName.end }) else {
             throw ContractError.invalid("Display environment original names/order/owner differ")
         }
-        if intent.environment == .alignatStar {
+        if intent.environment.unnumbered == .alignatStar {
             guard let a = p.alignmentPairArgument, !a.spans.isEmpty,
                   a.spans.count <= budgets.tokens, a.expansions.count <= budgets.expansionSteps,
                   a.spans.allSatisfy({ $0.source == source.key && $0.start >= p.beginName.end && $0.end <= p.endCommand.start }) else {

@@ -145,7 +145,7 @@ final class CompatibilityParser {
         }
         let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
         let tape = !expandMacros ? authored
-            : try KaTeXBuiltinMacroStage.expand(
+            : try EquationTagStage.apply(KaTeXBuiltinMacroStage.expand(
                 try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
                 budgets: request.budgets, display: request.mode == .display, family: { spelling in
                     switch symbols[Array(spelling.utf8)]?.atomClass {
@@ -153,7 +153,7 @@ final class CompatibilityParser {
                     case .relation: .relation
                     default: nil
                     }
-                })
+                }), display: request.mode == .display, budgets: request.budgets)
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = symbols
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })

@@ -104,6 +104,34 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"{a\\b}"#))
     }
 
+    func testEquationNumbersAndTags() throws {
+        func display(_ tex: String) throws -> String {
+            try MathMLEngine().render(tex, mode: .display).markup
+                .replacingOccurrences(of: #" data-[a-z-]+="[^"]*""#, with: "", options: .regularExpression)
+        }
+        func labels(_ tex: String) throws -> [String] {
+            let text = try MathMLEngine().render(tex, mode: .display).markup
+            return text.components(separatedBy: #"data-equation-label="true">"#).dropFirst().map {
+                String($0[..<$0.range(of: "</mtd>")!.lowerBound])
+                    .replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+            }
+        }
+        XCTAssertEqual(try labels(#"\begin{align}a&=b\\c&=d\notag\\e&=f\tag*{x}\\g\end{align}"#), ["(1)", "", "x", "(2)"])
+        XCTAssertEqual(try labels(#"\begin{gather}a\\b\end{gather}\begin{equation}c\end{equation}"#), ["(1)", "(2)", "(3)"])
+        XCTAssertEqual(try labels(#"\begin{alignat}{2}a&=b&c&=d\nonumber\end{alignat}"#), [])
+        XCTAssertEqual(try labels(#"E=mc^2\tag{1.2}"#), ["(1.2)"])
+        XCTAssertEqual(try labels(#"\begin{aligned}a\tag{x}\\b\end{aligned}"#), ["(x)"])
+        XCTAssertEqual(try labels(#"\begin{align*}a\tag{y}\\b\end{align*}"#), ["(y)", ""])
+        XCTAssertEqual(try labels(#"\begin{gather}a\\\end{gather}"#), ["(1)"])
+        XCTAssertEqual(try labels(#"\begin{equation}a\\b\end{equation}"#), ["(1)"])
+        XCTAssertEqual(try display(#"\begin{align*}a&=b\end{align*}"#).contains("100%"), false)
+        XCTAssertEqual(try body(#"x\notag\nonumber"#), try body("x"))
+        for tex in [#"a\tag{1}"#, #"\begin{align}a\end{align}"#] { XCTAssertThrowsError(try markup(tex), tex) }
+        for tex in [#"a\tag{1}\tag{2}"#, #"\begin{align}a\tag1\tag2\end{align}"#, #"\@rowlabel a"#] {
+            XCTAssertThrowsError(try display(tex), tex)
+        }
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))

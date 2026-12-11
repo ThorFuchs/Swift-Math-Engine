@@ -25,6 +25,6 @@ extension Worker {
               intent.displayProvenance != nil else {
             throw unsupported(node, "Display environment requires the exact display context, request mode and original provenance")
         }
-        return try CompatibilityDisplayLayout.policy(intent.environment)
+        return try CompatibilityDisplayLayout.policy(intent.environment.unnumbered)
     }
 }

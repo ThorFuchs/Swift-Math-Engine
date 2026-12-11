@@ -24,24 +24,32 @@ final class TeXEnvironmentFrame: TeXParseFrame {
     let depth: Int
     let primitive: Bool
     let substack: Bool
+    let tagged: Bool
     private var spec: TeXEnvironmentPlan?
     private var lowering: TeXTableLowering?
     private var ownsEnvironment = false
     private var rows: [[NodeID]] = []
     private var row: [NodeID] = []
     private var r = 0, c = 0
-    private var waiting = false
-    init(depth: Int, primitive: Bool, substack: Bool = false) { self.depth = depth; self.primitive = primitive; self.substack = substack }
+    private var waiting = false, labeling = false
+    init(depth: Int, primitive: Bool, substack: Bool = false, tagged: Bool = false) {
+        self.depth = depth; self.primitive = primitive; self.substack = substack; self.tagged = tagged
+    }
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         if spec == nil {
-            let prepared = try substack ? p.prepareSubstack(depth: depth, asPrimitiveArgument: primitive)
+            let prepared = try tagged ? p.prepareTagged(depth: depth)
+                : substack ? p.prepareSubstack(depth: depth, asPrimitiveArgument: primitive)
                 : p.prepareEnvironment(depth: depth, asPrimitiveArgument: primitive)
             spec = prepared
             if prepared.ownsEnvironment { p.environmentStack.append(prepared.environment); ownsEnvironment = true }
             lowering = try p.prepareTableLowering(prepared)
         }
         guard let spec, let lowering else { throw ContractError.invalid("Missing table continuation plan") }
+        if labeling {
+            row.append(try m.takeNode()); labeling = false
+            rows.append(row); row = []; r += 1; c = 0
+        }
         if waiting {
             // Scheduling checked c < planned width <= effective columns;
             // row.count == c. The original planner checked dimensions/node work.
@@ -61,6 +69,14 @@ final class TeXEnvironmentFrame: TeXParseFrame {
                 try m.descend(self, TeXEnvironmentCellFrame(window: spec.plan.rows[r][c], depth: spec.depth)); return
             }
             while row.count < lowering.columns {
+                let anchor = spec.plan.rowEnds[r]
+                row.append(try p.append(.row([]), anchor..<anchor, recipe: TableContract.paddingRecipeID))
+            }
+            if let labels = spec.plan.labels {
+                if let window = labels[r] {
+                    labeling = true
+                    try m.descend(self, TeXEnvironmentCellFrame(window: window, depth: spec.depth)); return
+                }
                 let anchor = spec.plan.rowEnds[r]
                 row.append(try p.append(.row([]), anchor..<anchor, recipe: TableContract.paddingRecipeID))
             }

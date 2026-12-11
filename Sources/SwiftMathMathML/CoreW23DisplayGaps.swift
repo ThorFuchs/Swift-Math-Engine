@@ -59,7 +59,7 @@ enum CoreW23DisplayGaps {
     }
     static func plan(rows: [[NodeID]], intent: TableIntent, style: MathStyle, permitsRules: Bool = false) throws -> Plan {
         guard [.display, .text].contains(style),
-              permitsRules || [.alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment),
+              permitsRules || [.alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment.unnumbered),
               let authoring = intent.authoring,
               permitsRules || (authoring.horizontalRules.isEmpty && authoring.verticalRules.isEmpty) else {
             throw Failure(message: permitsRules
@@ -70,12 +70,12 @@ enum CoreW23DisplayGaps {
         // KaTeX's row model (src/environments/array.ts): rows are at least
         // 0.7 and 0.3 of 1.2em x arraystretch high and deep, and the
         // alignment environments add \jot (3pt) between rows.
-        let stretch: Rational = switch intent.environment {
+        let stretch: Rational = switch intent.environment.unnumbered {
         case .smallmatrix, .subarray: Rational(1, 2)
         case .cases, .dcases, .rcases, .drcases: Rational(6, 5)
         default: Rational(1)
         }
-        let addsJot = [.aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment)
+        let addsJot = [.aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment.unnumbered)
         let rowDepth = Rational(36, 100).multiplied(by: stretch)
         let jot = addsJot ? Rational(3, 10) : Rational(0)
         var byRow: [Int: TableRowDistance] = [:]

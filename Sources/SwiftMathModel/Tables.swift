@@ -8,19 +8,34 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     case BmatrixStar = "Bmatrix*", vmatrixStar = "vmatrix*", VmatrixStar = "Vmatrix*"
     case subarray, aligned, gathered, alignedat
     case alignStar = "align*", gatherStar = "gather*", alignatStar = "alignat*", equationStar = "equation*", split
+    /// The numbered display environments: their starred layout plus a label per row.
+    case align, gather, alignat, equation
+    /// A formula with a top-level \tag: one centred cell and its label. Not
+    /// an authored environment; its name cannot be spelled in \begin.
+    case tagged = "@tagged"
 
-    package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split]
+    package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split,.align,.gather,.alignat,.equation]
+    /// The starred environment whose layout a numbered one shares.
+    package var unnumbered: Self {
+        switch self {
+        case .align: .alignStar
+        case .gather: .gatherStar
+        case .alignat: .alignatStar
+        case .equation, .tagged: .equationStar
+        default: self
+        }
+    }
     package var isDisplayEnvironment: Bool { Self.displayCases.contains(self) }
 
     package static let primary: [Self] = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix,
         .smallmatrix, .array, .darray, .cases, .dcases, .rcases, .drcases]
     package var isCases: Bool { [.cases, .dcases, .rcases, .drcases].contains(self) }
     package var isArray: Bool { self == .array || self == .darray }
-    package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(self) }
+    package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(unnumbered) }
     package var isSmall: Bool { self == .smallmatrix || self == .subarray }
     package var isStarred: Bool { [.matrixStar,.pmatrixStar,.bmatrixStar,.BmatrixStar,.vmatrixStar,.VmatrixStar].contains(self) }
     package var cellStyle: MathStyle {
-        switch self {
+        switch unnumbered {
         case .smallmatrix, .subarray: .script
         case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split: .display
         default: .text
@@ -37,9 +52,18 @@ package struct TableIntent: Codable, Hashable, Sendable {
     package let alignmentPairs: Int?
     package let authoring: TableAuthoringIntent?
     package let displayProvenance: DisplayEnvironmentProvenance?
-    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil) {
+    /// Whether each row ends with one more cell, its equation label (an empty
+    /// row when the row has none), after the columns.
+    package let labeled: Bool?
+    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, labeled: Bool = false) {
         self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance
+        self.labeled = labeled ? true : nil
     }
+    package var hasLabels: Bool { labeled == true }
+    /// The rows without their label cells.
+    package func body(_ rows: [[NodeID]]) -> [[NodeID]] { hasLabels ? rows.map { Array($0.dropLast()) } : rows }
+    /// Each row's label cell, when the table has labels.
+    package func labels(_ rows: [[NodeID]]) -> [NodeID]? { hasLabels ? rows.compactMap(\.last) : nil }
     package var cellStyle: MathStyle { environment.cellStyle }
     package var resetsCellFont: Bool { true }
     package var isCases: Bool { environment.isCases }
@@ -67,9 +91,9 @@ package enum TableContract {
         } else {
             guard c > 0 else { throw ContractError.invalid("Nonempty table has no columns") }
             guard r <= min(maximumCells, budgets.nodes) / c else { throw ContractError.limitExceeded("table cells") }
-            guard rows.allSatisfy({ $0.count == c }) else { throw ContractError.invalid("Table rows must be rectangular") }
+            guard rows.allSatisfy({ $0.count == c + (intent.hasLabels ? 1 : 0) }) else { throw ContractError.invalid("Table rows must be rectangular") }
         }
-        let e = intent.environment
+        let e = intent.environment.unnumbered
         if e == .equationStar {
             guard r <= 1, c <= 1, intent.columnAlignments.allSatisfy({ $0 == .center }) else { throw ContractError.invalid("Equation requires one row/column") }
         } else if e == .gatherStar {

@@ -3,14 +3,46 @@ import SwiftMathFontData
 
 extension Worker {
     /// Adapter over E's actual validated logical table; no source inspection.
+    /// A table whose rows end with equation labels: the body centred between
+    /// two label columns, each label flush right on its row's baseline.
     func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
                style: Style, boxes: [NodeID: Box], nodes: [NodeID: NotationNode],
                decorationBudget: inout TableDecorationBudget) throws -> Box {
+        guard let labelIDs = intent.labels(rows) else {
+            return try tableBody(node, rows: rows, intent: intent, style: style, boxes: boxes, nodes: nodes,
+                                 decorationBudget: &decorationBudget).box
+        }
+        try TableContract.validate(rows: rows, intent: intent, budgets: request.notation.budgets)
+        let labels = try labelIDs.map { id -> Box in
+            guard let box = boxes[id] else { throw ContractError.invalid("Missing validated table label box") }
+            return box
+        }
+        let body: Box, baselines: [Double]
+        if intent.environment == .tagged {
+            guard let id = rows.first?.first, let box = boxes[id] else { throw ContractError.invalid("Missing tagged formula box") }
+            body = box; baselines = [0]
+        } else {
+            (body, baselines) = try tableBody(node, rows: rows, intent: intent, style: style, boxes: boxes, nodes: nodes,
+                                              decorationBudget: &decorationBudget)
+        }
+        let labelWidth = labels.map(\.width).max() ?? 0, gap = nominal * style.multiplier
+        var result = Box()
+        result.width = 2 * (labelWidth + gap) + body.width
+        result.add(body, x: labelWidth + gap, y: 0)
+        for (label, baseline) in zip(labels, baselines) { result.add(label, x: result.width - label.width, y: baseline) }
+        result.height = max(result.height, body.height); result.depth = max(result.depth, body.depth)
+        return result
+    }
+
+    private func tableBody(_ node: NotationNode, rows labeledRows: [[NodeID]], intent: TableIntent,
+               style: Style, boxes: [NodeID: Box], nodes: [NodeID: NotationNode],
+               decorationBudget: inout TableDecorationBudget) throws -> (box: Box, baselines: [Double]) {
+        let rows = intent.body(labeledRows)
         guard metrics.tableSelection?.environments.contains(intent.environment) == true,
               metrics.context.admitsTableEnvironment(intent.environment) else {
             throw unsupported(node, "Table environment requires its matching explicit finite preparation selection")
         }
-        try TableContract.validate(rows: rows, intent: intent, budgets: request.notation.budgets)
+        try TableContract.validate(rows: labeledRows, intent: intent, budgets: request.notation.budgets)
         let displayPolicy = try compatibilityDisplayPolicy(node, intent: intent)
         let em = nominal * style.multiplier
         guard em.isFinite, em > 0 else { throw ContractError.limitExceeded("Invalid table style scale") }
@@ -99,7 +131,7 @@ extension Worker {
                 maximumCells: min(TableContract.maximumCells, request.notation.budgets.nodes),
                 maximumOperations: request.notation.budgets.drawOperations)
             try decorationBudget.charge(geometry.decorationOperations)
-            return geometry.box
+            return (geometry.box, geometry.rowBaselines)
         } catch TableLayoutGeometry.Unavailable.zeroRuleExtent {
             let spans = (intent.authoring?.horizontalRules ?? []).flatMap { $0.origin.spans }
                 + (intent.authoring?.verticalRules ?? []).flatMap { $0.origin.spans }
