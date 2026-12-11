@@ -76,4 +76,23 @@ final class RenderOptionsTests: XCTestCase {
             ("c++.-1:x", "c++.-1")]
         for (url, expected) in cases { XCTAssertEqual(TrustPolicy.protocol(of: url), expected, url) }
     }
+
+    func testParserAndMathMLLayoutOptions() throws {
+        // colorIsTextColor: \color takes one argument, as \textcolor does.
+        XCTAssertEqual(body(try markup(#"\color{red}{x}y"#, .init(colorIsTextColor: true))),
+                       body(try markup(#"\textcolor{red}{x}y"#, .init())))
+        XCTAssertNotEqual(body(try markup(#"\color{red}{x}y"#, .init())), body(try markup(#"\textcolor{red}{x}y"#, .init())))
+        // A macro named \color still wins.
+        XCTAssertEqual(body(try markup(#"\color{red}"#, .init(macros: [#"\color"#: "z"], colorIsTextColor: true))),
+                       body(try markup(#"z{red}"#, .init())))
+        // leqno: array.ts puts the label before the row's glue.
+        let tagged = try MathMLEngine().render(#"x\tag{1}"#, mode: .display, options: .init(leqno: true)).markup
+        let row = try XCTUnwrap(tagged.range(of: "<mtr>").map { tagged[$0.upperBound...] })
+        XCTAssertTrue(row.hasPrefix(#"<mtd style="text-align:left">"#), String(row.prefix(80)))
+        // enclose.ts: the \fcolorbox border is at least minRuleThickness.
+        XCTAssertTrue(try markup(#"\fcolorbox{red}{blue}{x}"#, .init(minRuleThickness: 0.1)).contains("border: 0.1em solid red"))
+        XCTAssertTrue(try markup(#"\fcolorbox{red}{blue}{x}"#, .init()).contains("border: 0.04em solid red"))
+        XCTAssertThrowsError(try markup("x", .init(maxSize: .nan)))
+        XCTAssertThrowsError(try markup("x", .init(minRuleThickness: .infinity)))
+    }
 }

@@ -703,7 +703,11 @@ package struct CoreExporter: CoreExporting {
                                 if let background {
                                     tag = "mpadded"
                                     attributes += " width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
-                                    if let border { attributes += " style=\"border: 0.04em solid " + (try XMLWriter.escape(border.spelling)) + "\"" }
+                                    if let border {
+                                        // enclose.ts: max(fboxrule, minRuleThickness).
+                                        let thickness = Self.kernWidth(FeatureLength(value: max(0.04, notation.draft.layout.minRuleThickness), unit: .em))
+                                        attributes += " style=\"border: " + thickness + " solid " + (try XMLWriter.escape(border.spelling)) + "\""
+                                    }
                                     attributes += " mathbackground=\"" + (try XMLWriter.escape(background.spelling)) + "\""
                                 } else {
                                     tag = "menclose"; attributes += " notation=\"box\""
@@ -844,6 +848,13 @@ package struct CoreExporter: CoreExporting {
                                 rowAttributes = " data-row-distance-origin=\"" + (try XMLWriter.escape(origin)) + "\""
                             }
                             content.append(.raw("<mtr" + rowAttributes + ">"))
+                            // array.ts mathmlBuilder: glue on both sides of the row,
+                            // the label before it with leqno, after it otherwise.
+                            if let labels, notation.draft.layout.leqno {
+                                content.append(.raw("<mtd style=\"text-align:left\" data-equation-label=\"true\">"))
+                                content.append(.node(labels[rowIndex], .text))
+                                content.append(.raw("</mtd>"))
+                            }
                             if labels != nil { content.append(.raw("<mtd width=\"50%\"></mtd>")) }
                             for (column, cell) in row.enumerated() {
                                 let alignment = intent.columnAlignments[column].rawValue
@@ -866,9 +877,12 @@ package struct CoreExporter: CoreExporting {
                                 content.append(.raw("</mtd>"))
                             }
                             if let labels {
-                                content.append(.raw("<mtd width=\"50%\"></mtd><mtd style=\"text-align:right\" data-equation-label=\"true\">"))
-                                content.append(.node(labels[rowIndex], .text))
-                                content.append(.raw("</mtd>"))
+                                content.append(.raw("<mtd width=\"50%\"></mtd>"))
+                                if !notation.draft.layout.leqno {
+                                    content.append(.raw("<mtd style=\"text-align:right\" data-equation-label=\"true\">"))
+                                    content.append(.node(labels[rowIndex], .text))
+                                    content.append(.raw("</mtd>"))
+                                }
                             }
                             content.append(.raw("</mtr>"))
                         }

@@ -143,7 +143,7 @@ package final class FreeTypeEngine {
                          options: RenderOptions) throws -> ValidatedNotationDocument {
         let request = try stage(.source) {
             try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: budgets,
-                               macros: options.macros, trust: options.trust, errorColor: options.errorColor)
+                               options: options)
         }
         let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(request) }
         switch availability {

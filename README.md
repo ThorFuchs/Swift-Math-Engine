@@ -51,8 +51,12 @@ let png = try HeadlessEngine().render(HeadlessRequest(tex: #"\RR^n"#, output: .p
 - With `throwOnError: false`, a formula that does not parse renders as its source text in `errorColor`, and the errors are in the result's `diagnostics`.
 - `provenance: true` (MathML) keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
 - `trust` decides, as in KaTeX, whether `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle` and `\htmlData` take effect. By default nothing is trusted and these commands draw their name in `errorColor`. `.links` trusts `\href` and `\url` for http, https, mailto and relative URLs; `.all` is KaTeX's `trust: true`; `TrustPolicy(commands:protocols:)` picks both sets. A trusted link becomes an `href` on its row in MathML; the PNG, SVG, PDF and SwiftUI outputs draw its body without a link. The `\html…` commands draw their body, as in KaTeX's MathML output: their attributes exist only in HTML. `\includegraphics` stays untrusted, since an image cannot be drawn.
+- `colorIsTextColor: true` makes `\color{c}{x}` take an argument, like `\textcolor`, as in KaTeX. A `\color` macro of your own wins.
+- `maxSize` caps, in ems of the current size, every length a user gives (`\rule`, `\kern` and the other spaces, `\raisebox`, row gaps). It applies to the PNG, SVG, PDF and SwiftUI outputs; MathML keeps the lengths as written, since the browser sizes them.
+- `minRuleThickness`, in ems, is the thinnest a fraction bar, radical vinculum, overline, underline, box frame or array rule is drawn, in every output.
+- `leqno: true` puts equation tags on the left. `fleqn: true` sets tagged display equations flush left in the native outputs; KaTeX applies it only through CSS, so MathML leaves it to the stylesheet.
 
-The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance` and `--trust` (KaTeX's `trust: true`).
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--leqno` and `--fleqn`.
 
 ```swift
 import SwiftMathNative

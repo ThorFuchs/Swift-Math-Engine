@@ -35,7 +35,7 @@ extension Worker {
             let text = style.textUnits
             let plan = EncloseGeometry.plan(notation, characterBox: characterBox, body: body.width,
                 height: body.height, depth: body.depth, em: em, xHeight: style.parameters.xHeight * em,
-                rule: style.parameters.rule * em, lineWeight: 0.06 * nominal,
+                rule: settings.rule(style.parameters.rule * em, em: em), lineWeight: 0.06 * nominal,
                 clearance: 0.35 * text.parameters.xHeight * text.multiplier * nominal)
             var box = Box()
             box.add(Self.atomic(body), x: plan.bodyX, y: 0)
@@ -49,7 +49,7 @@ extension Worker {
             box.width = plan.width; box.height = plan.height; box.depth = plan.depth
             return Self.atomic(box)
         case .raised(let length):
-            return shifted(body, up: try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style))
+            return shifted(body, up: try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style, settings: settings))
         case .verticallyCentered:
             // vcenter.ts: half the difference of height and depth about the axis.
             let axis = style.parameters.axis * em
@@ -84,7 +84,8 @@ extension Worker {
     /// whole box under the body and the rule runs inside its edge.
     private func framed(_ body: Box, background: DisplayColor?, ruled: Bool, border: MathColor?,
                         em: Double, node: NodeID) -> Box {
-        let sep = 0.3 * em, rule = ruled ? 0.04 * em : 0
+        // A rule is at least minRuleThickness thick, as enclose.ts's max().
+        let sep = 0.3 * em, rule = ruled ? settings.rule(0.04 * em, em: em) : 0
         let width = body.width + 2 * sep, top = body.height + sep + rule, bottom = -(body.depth + sep + rule)
         var box = Box()
         if let background {

@@ -172,11 +172,15 @@ package struct NotationDraft: Codable, Hashable, Sendable {
     package let root: NodeID
     package let nodes: [NotationNode]
     package let atomContractRevision: String?
+    /// The render options' layout settings; nil when they are the standard ones.
+    package let settings: LayoutSettings?
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                producer: NotationProducer, root: NodeID, nodes: [NotationNode], atomContractRevision: String? = nil) {
+                producer: NotationProducer, root: NodeID, nodes: [NotationNode], atomContractRevision: String? = nil,
+                settings: LayoutSettings? = nil) {
         self.sources = sources; self.registry = registry; self.mode = mode
         self.producer = producer; self.root = root; self.nodes = nodes
         self.atomContractRevision = atomContractRevision
+        self.settings = settings == .standard ? nil : settings
     }
 }
 
@@ -475,9 +479,11 @@ package struct CompileRequest: Codable, Hashable, Sendable {
     /// the commands that need trust.
     package let trust: TrustPolicy
     package let errorColor: String
+    /// The render options' layout settings, for the notation to carry.
+    package let layout: LayoutSettings
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
                 budgets: EngineBudgets = .init(), macros: [String: String] = [:],
-                trust: TrustPolicy = .none, errorColor: String = "#cc0000") throws {
+                trust: TrustPolicy = .none, errorColor: String = "#cc0000", layout: LayoutSettings = .standard) throws {
         try sources.validate(budgets: budgets)
         guard macros.reduce(0, { $0 + $1.key.utf8.count + $1.value.utf8.count }) <= budgets.sourceBytes else {
             throw ContractError.limitExceeded("macro bytes")
@@ -485,9 +491,9 @@ package struct CompileRequest: Codable, Hashable, Sendable {
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
         self.macros = macros
         guard let color = RenderOptions.hexColor(errorColor) else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
-        self.trust = trust; self.errorColor = color
+        self.trust = trust; self.errorColor = color; self.layout = layout
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros, trust, errorColor }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros, trust, errorColor, layout }
     package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
@@ -496,7 +502,8 @@ package struct CompileRequest: Codable, Hashable, Sendable {
                       budgets: c.decode(EngineBudgets.self, forKey: .budgets),
                       macros: c.decodeIfPresent([String: String].self, forKey: .macros) ?? [:],
                       trust: c.decodeIfPresent(TrustPolicy.self, forKey: .trust) ?? .none,
-                      errorColor: c.decodeIfPresent(String.self, forKey: .errorColor) ?? "#cc0000")
+                      errorColor: c.decodeIfPresent(String.self, forKey: .errorColor) ?? "#cc0000",
+                      layout: c.decodeIfPresent(LayoutSettings.self, forKey: .layout) ?? .standard)
     }
     /// Requests with the default options encode as before.
     package func encode(to encoder: any Encoder) throws {
@@ -506,6 +513,7 @@ package struct CompileRequest: Codable, Hashable, Sendable {
         if !macros.isEmpty { try c.encode(macros, forKey: .macros) }
         if trust != .none { try c.encode(trust, forKey: .trust) }
         if errorColor != "#cc0000" { try c.encode(errorColor, forKey: .errorColor) }
+        if layout != .standard { try c.encode(layout, forKey: .layout) }
     }
 }
 

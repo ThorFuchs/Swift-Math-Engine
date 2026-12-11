@@ -437,4 +437,33 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
         let mathML = try engine.render(.init(tex: #"\url{https://a.b}"#, output: .presentationMathML, options: .init(trust: .links)))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains(#"href="https://a.b""#))
     }
+
+    func testLayoutOptionsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        func svg(_ tex: String, _ backend: HeadlessBackend, _ options: RenderOptions = .init(), mode: HeadlessMode = .inline) throws -> String {
+            String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .svg(backend), options: options)).data, as: UTF8.self)
+        }
+        func width(_ svg: String) throws -> Double {
+            let start = try XCTUnwrap(svg.range(of: #"width=""#)).upperBound
+            return try XCTUnwrap(Double(svg[start...].prefix { $0 != "\"" }))
+        }
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            // maxSize caps every size from the source, here at 2em.
+            let capped = RenderOptions(maxSize: 2)
+            XCTAssertEqual(try svg(#"a\rule{10em}{1em}b\kern9em c"#, backend, capped), try svg(#"a\rule{2em}{1em}b\kern2em c"#, backend), "\(backend)")
+            XCTAssertNotEqual(try svg(#"a\rule{10em}{1em}b"#, backend), try svg(#"a\rule{2em}{1em}b"#, backend))
+            // minRuleThickness thickens bars, lines, radicals, rules and frames.
+            for tex in [#"\frac{a}{b}"#, #"\sqrt{x}"#, #"\overline{y}"#, #"\fbox{z}"#, #"\begin{array}{|c|}\hline 1\end{array}"#] {
+                XCTAssertNotEqual(try svg(tex, backend, .init(minRuleThickness: 0.2)), try svg(tex, backend), "\(backend) \(tex)")
+                XCTAssertEqual(try svg(tex, backend, .init(minRuleThickness: 0.001)), try svg(tex, backend), "\(backend) \(tex)")
+            }
+            // leqno moves the tags left; fleqn drops the centring margin.
+            let tagged = #"E=mc^2\tag{1}"#
+            let plain = try svg(tagged, backend, mode: .display)
+            let left = try svg(tagged, backend, .init(leqno: true), mode: .display)
+            let flush = try svg(tagged, backend, .init(fleqn: true), mode: .display)
+            XCTAssertNotEqual(left, plain); XCTAssertEqual(try width(left), try width(plain))
+            XCTAssertLessThan(try width(flush), try width(plain))
+        }
+    }
 }

@@ -63,7 +63,6 @@ package enum AuthoringContract {
     package static let maximumRequestDecorationOperations = 65_536
     package static let spaceRecipeID = "W14.authoring.space.v1"
     package static let substackRecipeID = "W14.authoring.substack.v1"
-    package static let minimumRuleThickness = 0.0
 
     package static let positiveSpaceInputs = ["\\,", "\\thinspace", "\\:", "\\>", "\\medspace", "\\;", "\\thickspace", "\\enspace", "\\enskip", "\\quad", "\\qquad"]
     package static let negativeSpaceInputs = ["\\!", "\\negthinspace", "\\negmedspace", "\\negthickspace"]

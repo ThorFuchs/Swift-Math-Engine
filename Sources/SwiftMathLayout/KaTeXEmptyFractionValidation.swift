@@ -140,7 +140,7 @@ package enum KaTeXEmptyFractionValidation {
                         let n = children[0], d = children[1]
                         guard n.width == 0, d.width == 0 else { throw Outside.grammar }
                         let plan = try EmptyFractionGeometry.plan(numerator:n,denominator:d,style:style,
-                            nominal:nominal,bar:true,node:node)
+                            nominal:nominal,bar:true,node:node,settings:.standard)
                         guard !plan.paintsRule else {
                             throw ContractError.invalid("F0 zero-width proof unexpectedly requires a bar")
                         }

@@ -81,7 +81,7 @@ public struct HeadlessEngine: Sendable {
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
                                mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
-                               macros: request.options.macros, trust: request.options.trust, errorColor: request.options.errorColor)
+                               options: request.options)
         }
         let compiler = TeXCompiler(registry: registry)
         try cancelled()

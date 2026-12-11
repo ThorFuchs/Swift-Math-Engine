@@ -221,6 +221,8 @@ private struct OpenTypeWorkerAtom {
 }
 
 private struct OpenTypeWorker {
+    /// The render options' layout settings, carried by the notation.
+    var settings: LayoutSettings { request.notation.draft.layout }
     let request: LayoutRequest
     let metrics: PreparedOpenTypeMetrics
     let nodes: [NodeID: NotationNode]
@@ -410,7 +412,7 @@ private struct OpenTypeWorker {
         }
         switch intent {
         case .raised(let length):
-            return try shifted(body, up: OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data))
+            return try shifted(body, up: OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings))
         case .verticallyCentered:
             let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
             return try shifted(body, up: -0.5 * ((body.top - axis) - (-body.bottom + axis)))
@@ -462,7 +464,7 @@ private struct OpenTypeWorker {
             // enclose.ts: fboxsep (0.3em) on every side, plus fboxrule (0.04em)
             // above and below when ruled; the rule runs inside the box's edge.
             let content = Self.atomic(body)
-            let em = size.value, sep = 0.3 * em, rule = ruled ? 0.04 * em : 0
+            let em = size.value, sep = 0.3 * em, rule = ruled ? settings.rule(0.04 * em, em: em) : 0
             let width = content.width + 2 * sep, top = content.top + sep + rule, bottom = content.bottom - sep - rule
             var box = OpenTypeBox()
             box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
@@ -487,7 +489,7 @@ private struct OpenTypeWorker {
             let content = Self.atomic(body)
             let em = size.value
             let xHeight = try metrics.data.points(metrics.data.length(.accentBaseHeight), at: size).value
-            let rule = try metrics.data.points(metrics.data.length(.fractionRuleThickness), at: size).value
+            let rule = settings.rule(try metrics.data.points(metrics.data.length(.fractionRuleThickness), at: size).value, em: em)
             let plan = EncloseGeometry.plan(notation, characterBox: characterBox, body: content.width,
                 height: content.top, depth: -content.bottom, em: em, xHeight: xHeight, rule: rule,
                 lineWeight: 0.06 * em, clearance: 0.35 * xHeight)
@@ -658,7 +660,7 @@ private struct OpenTypeWorker {
         }
         if let rule = node.rule {
             func points(_ length: FeatureLength) throws -> Double {
-                try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data)
+                try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings)
             }
             let width = try points(rule.width), height = try points(rule.height), shift = try rule.shift.map(points) ?? 0
             guard remainingRules >= 1 else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
@@ -677,7 +679,7 @@ private struct OpenTypeWorker {
             box.spacingStyle = style.math; box.spacingSize = size
             switch kern {
             case .length(let length):
-                box.width = try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data)
+                box.width = try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings)
             case .spacingGlyph(let width): box.width = width * size.value
             }
             values.append(box); return
@@ -1085,10 +1087,13 @@ private struct OpenTypeWorker {
             (body, baselines) = try tableBody(node,rows:intent.body(rows),intent:intent,children:bodyChildren,ownerSize:ownerSize,textSize:textSize)
         }
         let labelWidth = labels.map(\.width).max() ?? 0, gap = ownerSize.value
-        var result = OpenTypeBox(); result.width = 2*(labelWidth+gap)+body.width
-        try append(body,to:&result,x:labelWidth+gap)
+        // As in the KaTeX layout: labels right, or left with leqno; the body
+        // centred, or with fleqn starting the line.
+        let layout = settings
+        var result = OpenTypeBox(); result.width = (layout.fleqn ? 1 : 2)*(labelWidth+gap)+body.width
+        try append(body,to:&result,x:layout.fleqn && !layout.leqno ? 0 : labelWidth+gap)
         for (label,baseline) in zip(labels,baselines) {
-            try append(label,to:&result,x:result.width-label.width,y:baseline)
+            try append(label,to:&result,x:layout.leqno ? 0 : result.width-label.width,y:baseline)
         }
         result.logicalTop = body.logicalTop; result.logicalBottom = body.logicalBottom
         return result
@@ -1125,7 +1130,7 @@ private struct OpenTypeWorker {
         var depthMinima = Array(repeating:strutDepth,count:rows.count)
         var trailingRowGap = 0.0
         for distance in intent.authoring?.rowDistances ?? [] {
-            let value = try OpenTypeSourceLength.points(distance.length,nominal:nominal,local:cellSize,data:metrics.data)
+            let value = try OpenTypeSourceLength.points(distance.length,nominal:nominal,local:cellSize,data:metrics.data, settings: settings)
             guard rows.indices.contains(distance.row) else { throw ContractError.invalid("Lost original authored row distance") }
             if value > 0 {
                 // Positive arraycr is a depth minimum, not unconditional added
@@ -1173,7 +1178,7 @@ private struct OpenTypeWorker {
         if structural, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
             let strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,
-                padding:padding,halfColumn:halfColumn,thickness:OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value,
+                padding:padding,halfColumn:halfColumn,thickness:settings.rule(OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value, em: ownerSize.value),
                 repeatGap:OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value,
                 operationLimit:min(AuthoringContract.maximumTableDecorationOperations,min(remainingRules,remainingTableDecorations)))
             try charge(strokes.count+authoring.horizontalRules.count+authoring.verticalRules.count)
@@ -1361,7 +1366,8 @@ private struct OpenTypeWorker {
     private mutating func ruleDecoration(_ node: NotationNode, kind: DecorationKind,
                                         body: OpenTypeBox, size: DrawingPoints) throws -> OpenTypeBox {
         guard body.width >= 0 else { throw Unsupported(message:"Negative intrinsic rule base advance is outside native metrics",spans:node.origin.spans) }
-        let p = try OpenTypeLineParameters(data:metrics.data,size:size,placement:kind.placement)
+        var p = try OpenTypeLineParameters(data:metrics.data,size:size,placement:kind.placement)
+        p.thickness = settings.rule(p.thickness, em: size.value)
         let g = try OpenTypeLineDecorationGeometry.plan(kind:kind,body:structural(body),parameters:p)
         var result = OpenTypeBox(); result.width = body.width
         try append(body,to:&result)
@@ -1410,8 +1416,8 @@ private struct OpenTypeWorker {
         let intent = node.generalizedFractionIntent
         var numerator = numerator
         if intent?.isContinued == true {
-            let height = try OpenTypeSourceLength.points(FeatureLength(value:8.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data)
-            let depth = try OpenTypeSourceLength.points(FeatureLength(value:3.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data)
+            let height = try OpenTypeSourceLength.points(FeatureLength(value:8.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data, settings: .standard)
+            let depth = try OpenTypeSourceLength.points(FeatureLength(value:3.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data, settings: .standard)
             numerator.logicalTop = max(numerator.top,height)
             numerator.logicalBottom = min(numerator.bottom,-depth)
         }
@@ -1419,7 +1425,7 @@ private struct OpenTypeWorker {
         if bar {
             let override: Double?
             if let intent, case .explicit(let length) = intent.thickness {
-                override = try OpenTypeSourceLength.points(length,nominal:request.nominalSize,local:size,data:metrics.data)
+                override = try OpenTypeSourceLength.points(length,nominal:request.nominalSize,local:size,data:metrics.data, settings: settings)
             } else { override = nil }
             core = try fraction(node.id,numerator:numerator,denominator:denominator,style:style,thicknessOverride:override)
         } else {
@@ -1480,8 +1486,10 @@ private struct OpenTypeWorker {
         let localSize = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let base = try OpenTypeFractionParameters(data:metrics.data,size:localSize,display:style.math == .display)
         let parameters: OpenTypeFractionParameters
-        if let thicknessOverride {
-            parameters = try .init(axis:base.axis,thickness:thicknessOverride,numeratorShift:base.numeratorShift,
+        // genfrac.ts makeLineSpan: the bar is at least minRuleThickness thick.
+        let thickness = settings.rule(thicknessOverride ?? base.thickness, em: localSize.value)
+        if thickness != base.thickness {
+            parameters = try .init(axis:base.axis,thickness:thickness,numeratorShift:base.numeratorShift,
                 denominatorShift:base.denominatorShift,numeratorGap:base.numeratorGap,denominatorGap:base.denominatorGap)
         } else { parameters = base }
         let plan = try OpenTypeFractionGeometry.plan(
@@ -1683,7 +1691,8 @@ private struct OpenTypeWorker {
 
     private mutating func radical(_ node: NotationNode, body: OpenTypeBox, degree: OpenTypeBox?,
                                   style: OpenTypeStyle, size: DrawingPoints) throws -> OpenTypeBox {
-        let parameters = try OpenTypeRadicalParameters(data:metrics.data,size:size,display:style.math == .display)
+        var parameters = try OpenTypeRadicalParameters(data:metrics.data,size:size,display:style.math == .display)
+        parameters.thickness = settings.rule(parameters.thickness, em: size.value)
         let bodyExtent = try structural(body)
         let target = try OpenTypeRadicalGeometry.target(body:bodyExtent,parameters:parameters)
         let designTarget = try OpenTypeConstructionScale.targetAtLeast(target,size:size,unitsPerEm:metrics.identity.font.unitsPerEm)

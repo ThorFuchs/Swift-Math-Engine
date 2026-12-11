@@ -21,11 +21,42 @@ public struct RenderOptions: Sendable, Hashable {
     /// none by default, as in KaTeX. A trusted link becomes an `href` in
     /// MathML; the native outputs draw its body.
     public var trust: TrustPolicy
+    /// `\color{c}` takes an argument, as `\textcolor{c}{…}` does, instead
+    /// of colouring the rest of its group.
+    public var colorIsTextColor: Bool
+    /// Every size written in the source, as in `\rule{500em}{500em}`, is at
+    /// most this many ems; infinity leaves sizes unbounded.
+    public var maxSize: Double
+    /// The least thickness, in ems, of fraction bars, the radical's line,
+    /// over- and underlines, table rules and box borders.
+    public var minRuleThickness: Double
+    /// Equation numbers and tags on the left instead of the right.
+    public var leqno: Bool
+    /// A displayed formula with a tag stands flush left instead of
+    /// centred. Without a tag the image is as wide as the formula, and its
+    /// placement is the host's.
+    public var fleqn: Bool
 
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
-                provenance: Bool = false, trust: TrustPolicy = .none) {
+                provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
+                maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false) {
         self.macros = macros; self.throwOnError = throwOnError; self.errorColor = errorColor
-        self.provenance = provenance; self.trust = trust
+        self.provenance = provenance; self.trust = trust; self.colorIsTextColor = colorIsTextColor
+        self.maxSize = maxSize; self.minRuleThickness = minRuleThickness; self.leqno = leqno; self.fleqn = fleqn
+    }
+
+    /// The settings the notation carries to the layouts. As in KaTeX's
+    /// Settings, a negative maxSize or minRuleThickness counts as zero.
+    package var layoutSettings: LayoutSettings {
+        .init(maxSize: maxSize == .infinity ? nil : Swift.max(0, maxSize), minRuleThickness: Swift.max(0, minRuleThickness),
+              leqno: leqno, fleqn: fleqn)
+    }
+
+    /// The macros the formula sees: with colorIsTextColor, KaTeX's Parser
+    /// defines \color as \textcolor unless a macro of that name is given.
+    package var effectiveMacros: [String: String] {
+        guard colorIsTextColor, macros["\\color"] == nil else { return macros }
+        return macros.merging(["\\color": "\\textcolor"]) { own, _ in own }
     }
 
     /// Checks what a request cannot carry: a macro name that is not one
@@ -39,6 +70,9 @@ public struct RenderOptions: Sendable, Hashable {
             }
         }
         guard Self.hexColor(errorColor) != nil else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
+        guard !maxSize.isNaN, !minRuleThickness.isNaN, minRuleThickness.isFinite else {
+            throw ContractError.invalid("maxSize and minRuleThickness must be numbers")
+        }
         for command in trust.commands where !TrustPolicy.commands.contains(command) {
             throw ContractError.invalid("Not a command that needs trust: " + command)
         }
@@ -53,5 +87,15 @@ public struct RenderOptions: Sendable, Hashable {
         case 3: return "#" + digits.map { "\($0)\($0)" }.joined()
         default: return nil
         }
+    }
+}
+
+extension CompileRequest {
+    /// A request for one source with the render options' macros, trust,
+    /// error colour and layout settings.
+    package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode, budgets: EngineBudgets = .init(),
+                 options: RenderOptions) throws {
+        try self.init(sources: sources, registry: registry, mode: mode, budgets: budgets, macros: options.effectiveMacros,
+                      trust: options.trust, errorColor: options.errorColor, layout: options.layoutSettings)
     }
 }

@@ -18,6 +18,11 @@ usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
   --error-color RGB    error colour, #rgb or #rrggbb (default #cc0000)
   --provenance         MathML: keep the source span of every element
   --trust              let \\href, \\url and the \\html commands take effect
+  --color-is-text-color  \\color takes an argument, as \\textcolor does
+  --max-size EMS       cap every size written in the source at EMS ems
+  --min-rule-thickness EMS  least thickness of bars, lines and borders
+  --leqno              equation numbers and tags on the left
+  --fleqn              a tagged display formula flush left
   --backend NAME       katex, stix (default) or plex
   --size POINTS        nominal size, 1 to 512 (default 20)
   --padding POINTS     space around the formula (default 2)
@@ -96,6 +101,13 @@ while index < args.count {
     case "--error-color": options.errorColor = value()
     case "--provenance": options.provenance = true; renderOptions.insert(arg)
     case "--trust": options.trust = .all; renderOptions.insert(arg)
+    case "--color-is-text-color": options.colorIsTextColor = true; renderOptions.insert(arg)
+    case "--leqno": options.leqno = true; renderOptions.insert(arg)
+    case "--fleqn": options.fleqn = true; renderOptions.insert(arg)
+    case "--max-size", "--min-rule-thickness":
+        let text = value()
+        guard let ems = Double(text), ems.isFinite, ems >= 0 else { fail("\(arg) needs a number of ems, not \(text)", code: 2) }
+        if arg == "--max-size" { options.maxSize = ems } else { options.minRuleThickness = ems }
     case "--format": format = value()
     case "-o", "--output": output = value()
     case "--stylesheet": stylesheet = value()

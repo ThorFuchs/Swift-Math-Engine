@@ -130,7 +130,7 @@ struct Ink {
 enum Primitive {
     case glyph(KaTeXFace, GlyphID, Double, Double, Double, NodeID)
     case rule(Double, Double, Double, Double, NodeID)
-    case radical(Int, Double, Double, Double, Double, NodeID) // shape, em, width, x, top
+    case radical(Int, Double, Double, Double, Double, Double, NodeID) // shape, em, width, x, top, extra vinculum (em)
     case featurePath(FeaturePathDrawing, NodeID)
     case operatorPath(OperatorPathShape, Double, Double, Double, Double, NodeID) // shape, middle SVG units, em, x, top
     /// A filled polygon: x and y of each vertex in turn.
@@ -158,8 +158,8 @@ enum Primitive {
         case .glyph(let face, let glyph, let size, let px, let py, let node):
             .glyph(face, glyph, size, px + x, py + y, node)
         case .rule(let px, let py, let w, let h, let node): .rule(px + x, py + y, w, h, node)
-        case .radical(let shape, let em, let width, let px, let top, let node):
-            .radical(shape, em, width, px + x, top + y, node)
+        case .radical(let shape, let em, let width, let px, let top, let extra, let node):
+            .radical(shape, em, width, px + x, top + y, extra, node)
         case .operatorPath(let shape, let middle, let em, let px, let top, let node):
             .operatorPath(shape, middle, em, px + x, top + y, node)
         case .polygon(let coordinates, let node):
@@ -238,6 +238,8 @@ struct Box {
 }
 
 struct Worker {
+    /// The render options' layout settings, carried by the notation.
+    var settings: LayoutSettings { request.notation.draft.layout }
     let request: LayoutRequest
     let metrics: PreparedKaTeXMetrics
     var textSpace: PreparedTextSpace? = nil
@@ -338,9 +340,9 @@ struct Worker {
                     break
                 }
                 if let rule = node.rule {
-                    let width = try FeatureGeometry.lengthPoints(rule.width, nominal: nominal, style: style)
-                    let height = try FeatureGeometry.lengthPoints(rule.height, nominal: nominal, style: style)
-                    let shift = try rule.shift.map { try FeatureGeometry.lengthPoints($0, nominal: nominal, style: style) } ?? 0
+                    let width = try FeatureGeometry.lengthPoints(rule.width, nominal: nominal, style: style, settings: settings)
+                    let height = try FeatureGeometry.lengthPoints(rule.height, nominal: nominal, style: style, settings: settings)
+                    let shift = try rule.shift.map { try FeatureGeometry.lengthPoints($0, nominal: nominal, style: style, settings: settings) } ?? 0
                     box = Box()
                     // An empty rule (\\vdots's strut) is only its extent.
                     if width != 0 && height != 0 { box.addRule(x: 0, y: shift, width: width, height: height, node: node.id) }
@@ -350,7 +352,7 @@ struct Worker {
                 if let kern = node.kern {
                     box = Box(); box.isGlue = true
                     switch kern {
-                    case .length(let length): box.width = try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style)
+                    case .length(let length): box.width = try FeatureGeometry.lengthPoints(length, nominal: nominal, style: style, settings: settings)
                     case .spacingGlyph(let width): box.width = width * em
                     }
                     break
@@ -422,8 +424,8 @@ struct Worker {
                     glyphs: [.init(glyph: glyph, position: try point(x, y))], node: node)))
             case .rule(let x, let y, let w, let h, let node):
                 operations.append(.fillRule(try rect(x, y, w, h), node: node))
-            case .radical(let shape, let em, let width, let x, let top, let node):
-                operations.append(.fillPath(try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top), node: node))
+            case .radical(let shape, let em, let width, let x, let top, let extra, let node):
+                operations.append(.fillPath(try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top, extra: extra), node: node))
             case .operatorPath(let shape, let middle, let em, let x, let top, let node):
                 operations.append(.fillPath(try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top), node: node))
             case .polygon(let coordinates, let node):
@@ -592,7 +594,7 @@ struct Worker {
                     break
                 }
                 let plan = try EmptyFractionGeometry.plan(numerator: n, denominator: d, style: style,
-                                                          nominal: nominal, bar: bar, node: node)
+                                                          nominal: nominal, bar: bar, node: node, settings: settings)
                 try preflightCombination([n, d], additionalOperations: plan.paintsRule ? 1 : 0)
                 box = plan.box(numerator: n, denominator: d, node: id)
         default: throw ContractError.invalid("Unexpected separated layout node")
@@ -629,7 +631,10 @@ struct Worker {
                     guard let m = KaTeXMetrics.character(0x221a, face: $0.0) else { return false }
                     return (m.height + m.depth) * em > needed
                 }) else { throw unsupported(node, "Tall radical assembly above Size4 is not implemented") }
-                let height = candidates[shape].1 * em, rule = 0.04 * em
+                // delimiter.ts makeSqrtImage: an extraVinculum thickens the
+                // 0.04em line to minRuleThickness and lengthens the surd by as much.
+                let extra = max(0, settings.minRuleThickness - 0.04)
+                let height = (candidates[shape].1 + extra) * em, rule = (0.04 + extra) * em
                 if height - rule > innerHeight + inner.depth + clearance {
                     clearance = (clearance + height - rule - innerHeight - inner.depth) / 2
                 }
@@ -638,11 +643,11 @@ struct Worker {
                 var radical = Box()
                 radical.width = max(advance + inner.width, (shape == 0 ? 0.853 : 1.02) * em)
                 radical.add(inner, x: advance, y: 0)
-                let bounds = RadicalGeometry.ink(shape: shape, width: radical.width, em: em, top: top)
+                let bounds = RadicalGeometry.ink(shape: shape, width: radical.width, em: em, top: top, extra: extra)
                 radical.ink = radical.ink.map { $0.union(bounds) } ?? bounds
                 radical.height = max(inner.height, top + rule) // extra rule kern in pinned sqrt.ts
                 radical.depth = max(inner.depth, height - top)
-                radical.primitives.append(.radical(shape, em, radical.width, 0, top, id))
+                radical.primitives.append(.radical(shape, em, radical.width, 0, top, extra, id))
                 if let index {
                     // Port of KaTeX 0.19.0 sqrt.ts optional-index builder and
                     // katex.scss .sqrt > .katex-root (MIT; see upstream LICENSE).

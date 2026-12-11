@@ -194,3 +194,28 @@ final class AuthoringGeometryTests: XCTestCase {
         XCTAssertEqual(try RuleDashGeometry.plan(extent: 0, dash: 1, gap: 1, maximumOperations: 0).count, 0)
     }
 }
+
+final class RadicalVinculumTests: XCTestCase {
+    /// The parsed svgGeometry.ts surds are the stored paths, each point moved
+    /// by at most the extra vinculum (here one unit at an em of 1000).
+    func testThickenedSurdsFollowTheStoredPaths() throws {
+        func points(_ elements: [PathElement]) -> [(Double, Double)] {
+            elements.flatMap { element -> [(Double, Double)] in
+                switch element {
+                case .move(let p), .line(let p): [(p.x.value, p.y.value)]
+                case .cubic(let a, let b, let c): [(a.x.value, a.y.value), (b.x.value, b.y.value), (c.x.value, c.y.value)]
+                default: []
+                }
+            }
+        }
+        for shape in 0..<5 {
+            let stored = points(try RadicalGeometry.path(shape: shape, width: 400, em: 1000, x: 0, top: 0))
+            let parsed = points(try RadicalGeometry.path(shape: shape, width: 400, em: 1000, x: 0, top: 0, extra: 0.001))
+            XCTAssertEqual(parsed.count, stored.count, "shape \(shape)")
+            for (a, b) in zip(stored, parsed) {
+                XCTAssertLessThanOrEqual(abs(a.0 - b.0), 1.01, "shape \(shape)")
+                XCTAssertLessThanOrEqual(abs(a.1 - b.1), 1.01, "shape \(shape)")
+            }
+        }
+    }
+}

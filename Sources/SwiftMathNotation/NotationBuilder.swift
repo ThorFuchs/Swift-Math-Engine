@@ -82,6 +82,6 @@ package struct NotationBuilder {
         guard pending.isEmpty else { throw ContractError.invalid("Unfinished notation ownership reservation") }
         return .init(sources: request.sources, registry: request.registry,
             mode: request.mode, producer: .compatibilityCompiler(revision: compilerRevision),
-            root: root, nodes: nodes, atomContractRevision: atomContractRevision)
+            root: root, nodes: nodes, atomContractRevision: atomContractRevision, settings: request.layout)
     }
 }

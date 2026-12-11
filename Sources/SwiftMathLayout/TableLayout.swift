@@ -27,9 +27,15 @@ extension Worker {
         }
         let labelWidth = labels.map(\.width).max() ?? 0, gap = nominal * style.multiplier
         var result = Box()
-        result.width = 2 * (labelWidth + gap) + body.width
-        result.add(body, x: labelWidth + gap, y: 0)
-        for (label, baseline) in zip(labels, baselines) { result.add(label, x: result.width - label.width, y: baseline) }
+        // The body is centred between two label columns; with fleqn it starts
+        // the line (after the labels, with leqno). Labels stand at the right
+        // edge, or with leqno at the left one.
+        let layout = settings
+        result.width = (layout.fleqn ? 1 : 2) * (labelWidth + gap) + body.width
+        result.add(body, x: layout.fleqn && !layout.leqno ? 0 : labelWidth + gap, y: 0)
+        for (label, baseline) in zip(labels, baselines) {
+            result.add(label, x: layout.leqno ? 0 : result.width - label.width, y: baseline)
+        }
         result.height = max(result.height, body.height); result.depth = max(result.depth, body.depth)
         return result
     }
@@ -103,7 +109,7 @@ extension Worker {
                 if distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")
                 }
-                rowGaps[distance.row] = converted
+                rowGaps[distance.row] = settings.capped(converted, em: nominal * style.multiplier)
             }
             for rule in authoring.horizontalRules {
                 horizontal[rule.boundary] += 1
@@ -120,7 +126,7 @@ extension Worker {
                 axis: style.parameters.axis * em,
                 interRowDepth: (intent.isAlignment || intent.environment == .gathered || diagram || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
                 rowGaps: rowGaps, horizontalRuleCounts: horizontal, verticalRuleCounts: vertical,
-                ruleThickness: max(style.parameters.arrayRuleWidth, AuthoringContract.minimumRuleThickness) * em,
+                ruleThickness: settings.rule(style.parameters.arrayRuleWidth * em, em: em),
                 repeatedHorizontalSeparation: 0.25 * em,
                 repeatedVerticalSeparation: style.parameters.doubleRuleSep * em,
                 tableNode: node.id,
@@ -415,7 +421,7 @@ struct TableLayoutGeometry {
             switch primitive {
             case .glyph(_, _, let size, let x, let y, _): coordinates = [size, x, y]
             case .rule(let x, let y, let w, let h, _): coordinates = [x, y, w, h]
-            case .radical(_, let em, let width, let x, let top, _): coordinates = [em, width, x, top]
+            case .radical(_, let em, let width, let x, let top, let extra, _): coordinates = [em, width, x, top, extra]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]
             case .beginPaint, .endPaint, .endMirror: coordinates = []
             case .beginMirror(let axis): coordinates = [axis]

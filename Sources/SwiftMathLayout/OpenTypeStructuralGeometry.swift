@@ -34,7 +34,8 @@ struct OpenTypeStructuralExtent {
 }
 
 struct OpenTypeRadicalParameters {
-    let gap, thickness, extraAscender, kernBeforeDegree, kernAfterDegree, degreeRaise: Double
+    let gap, extraAscender, kernBeforeDegree, kernAfterDegree, degreeRaise: Double
+    var thickness: Double
     init(data: OpenTypeFontData, size: DrawingPoints, display: Bool) throws {
         func p(_ field: OpenTypeFontData.LengthField) throws -> Double {
             try data.points(data.length(field),at:size).value

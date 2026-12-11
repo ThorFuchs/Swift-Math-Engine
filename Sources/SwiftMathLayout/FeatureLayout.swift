@@ -14,8 +14,8 @@ extension Worker {
             case .rule, .beginPaint, .endPaint, .beginMirror, .endMirror: count = 0
             case .featurePath(let path, _): count = path.elementCount
             case .polygon(let coordinates, _): count = coordinates.count / 2 + 1
-            case .radical(let shape, let em, let width, let x, let top, _):
-                count = try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top).count
+            case .radical(let shape, let em, let width, let x, let top, let extra, _):
+                count = try RadicalGeometry.path(shape: shape, width: width, em: em, x: x, top: top, extra: extra).count
             case .operatorPath(let shape, let middle, let em, let x, let top, _):
                 count = try OperatorGeometry.path(shape: shape, middle: middle, em: em, x: x, top: top).count
             }
@@ -40,7 +40,7 @@ extension Worker {
         let skew = intent.nucleus == .character ? base.featureSkew : 0
         if intent.kind.recipe == .rule {
             let plan = try FeatureGeometry.line(above: intent.kind.placement == .above,
-                height: base.height, depth: base.depth, em: em, theta: style.parameters.rule * em)
+                height: base.height, depth: base.depth, em: em, theta: settings.rule(style.parameters.rule * em, em: em))
             if base.width > 0 {
                 try preflightCombination([base], additionalOperations: 1)
                 result.addRule(x: 0, y: plan.bottom, width: base.width, height: plan.thickness, node: node.id)
@@ -132,7 +132,7 @@ extension Worker {
             throw unsupported(node, "Unimplemented or unselected finite fraction")
         }
         let plan = try FeatureGeometry.fraction(numerator: numerator, denominator: denominator,
-                                               intent: intent, nominal: nominal, style: style)
+                                               intent: intent, nominal: nominal, style: style, settings: settings)
         let target = (style.level == 0 ? 2.390 : (style.level == 3 ? 1.157 : style.level == 2 ? 1.157 : 1.010)) * nominal
         func fence(_ id: String?, side: DelimiterSide) throws -> Box {
             guard let id else { var b = Box(); b.width = 0.12 * nominal * style.multiplier; return b }

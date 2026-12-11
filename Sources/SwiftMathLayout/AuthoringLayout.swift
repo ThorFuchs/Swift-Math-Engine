@@ -10,6 +10,8 @@ extension Worker {
         case .mu: box.width = try ExplicitSpaceGeometry.mu(intent.value, nominal: nominal, style: style)
         case .em: box.width = try ExplicitSpaceGeometry.textEm(intent.value, nominal: nominal, style: style)
         }
+        // KaTeX's spacing commands are kerns: calculateSize caps them at maxSize.
+        box.width = settings.capped(box.width, em: nominal * style.multiplier)
         box.isGlue = true
         return box
     }
