@@ -48,14 +48,33 @@ package enum KaTeXFeatureMetrics {
         }
         return .init(face: face, scalar: scalar, metrics: raw)
     }
+    /// accent.ts in text mode: the text accents whose glyph differs from the
+    /// math accent of the same shape, all from Main-Regular (symbols.ts).
+    package static func textAccent(_ command: TextAccentCommand) throws -> Accent? {
+        let scalar: UInt32
+        switch command {
+        case .circumflex, .tilde, .cedilla, .circled: scalar = command.presentationScalar
+        default: return nil
+        }
+        guard let raw = KaTeXMetrics.character(scalar, face: .main),
+              let physical = KaTeXMetrics.physicalAdvance(scalar, face: .main),
+              abs(raw.advance - physical) <= 0.0011 else {
+            throw ContractError.invalid("Finite text accent raw/physical mismatch")
+        }
+        return .init(face: .main, scalar: scalar, metrics: raw)
+    }
     package static func scalars(face: KaTeXFace) -> [UInt32] {
         let kinds: [DecorationKind] = [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring,.doubleAcute]
         let alphabets: [MathAlphabet?] = [nil,.roman,.textItalic,.bold,.normal,.sansItalic,.doubleStruck,
                                          .calligraphic,.fraktur,.script,.sans,.typewriter,.boldSymbol]
+        let text = TextAccentCommand.allCases.compactMap { command -> UInt32? in
+            guard let recipe = try? textAccent(command), recipe.face == face else { return nil }
+            return recipe.scalar
+        }
         return Set(kinds.flatMap { kind in alphabets.compactMap { alphabet -> UInt32? in
             guard let recipe = try? accent(kind, alphabet: alphabet), recipe.face == face else { return nil }
             return recipe.scalar
-        } }).sorted()
+        } } + text).sorted()
     }
     static func validateAll() throws {
         for kind: DecorationKind in [.acute,.grave,.ddot,.tilde,.bar,.breve,.check,.hat,.dot,.mathring,.doubleAcute] {

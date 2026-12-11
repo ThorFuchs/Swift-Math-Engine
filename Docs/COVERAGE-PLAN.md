@@ -17,25 +17,23 @@ The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,456 
 
 | | Covered by `latest` | Missing |
 | --- | ---: | ---: |
-| Command surfaces | 1,891 of 2,934 (64.5 %) | 1,043 |
-| KaTeX documentation examples | 924 of 1,456 (63.5 %) | 532 |
-| Fixture catalogue | 199 of 217 (91.7 %) | 18 |
+| Command surfaces | 2,934 of 2,934 (100 %) | 0 |
+| KaTeX documentation examples | 1,456 of 1,456 (100 %) | 0 |
+| Fixture catalogue | 217 of 217 (100 %) | 0 |
 
-Every internal route feeds `latest`, so no gap is left that only internal selections could close. All 1,043 missing surfaces need new engine work.
+Every surface, documentation example and fixture exports as MathML.
 
 Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json), [OpenType with STIX Two](Coverage/ledger-native-opentype.json), [IBM Plex](Coverage/ledger-native-ibm-plex.json)):
 
 | | KaTeX fonts | OpenType (STIX Two) | IBM Plex |
 | --- | ---: | ---: | ---: |
-| Command surfaces | 1,881 (64.1 %) | 1,891 (64.5 %) | 1,891 (64.5 %) |
-| KaTeX documentation examples | 915 (62.8 %) | 912 (62.6 %) | 912 (62.6 %) |
-| Fixture catalogue | 199 (91.7 %) | 193 (88.9 %) | 193 (88.9 %) |
+| Command surfaces | 2,934 (100 %) | 2,934 (100 %) | 2,934 (100 %) |
+| KaTeX documentation examples | 1,456 (100 %) | 1,455 (99.9 %) | 1,455 (99.9 %) |
+| Fixture catalogue | 217 (100 %) | 217 (100 %) | 217 (100 %) |
 
-Everything drawn natively also exports as MathML. The other way round, MathML covers more:
+The one input that exports as MathML but does not draw natively is the documentation example `\H{a}` in math on OpenType and IBM Plex: its accent (U+030B) lies outside the frozen OpenType accent resources and waits for F2 step 4.
 
-- **KaTeX fonts (20 inputs):** the text accents `\H`, `\^`, `\c`, `\~` and `\textcircled` (V4 text has no KaTeX-font layout yet) and a formula that is only negative space. The ordinary delimiters (`\lceil`, `\lfloor`, `\lvert`, `\lgroup`, `\lmoustache`, …) draw since WP6.
-- **OpenType (102 inputs):** math alphabets over characters without a mathematical alphanumeric, wide accents (`\widehat`, `\widetilde`, `\utilde`) and `\overgroup` over long text, `\text` inside the `cases`/`dcases` documentation examples and inside `\left…\right`, and a formula that is only negative space. Since the joint fix, long arrows draw: a joint whose connectors are shorter than MinConnectorOverlap overlaps by its connector length, as in HarfBuzz and the TeX engines. `\textsf` and `\texttt` draw in IBM Plex Sans and Mono (from IBM/plex, next to STIX Two). The structures (generalized fractions, matrix and display environments, `cases` variants, table rules, `\substack`, `\imath`, `\jmath`) draw since WP6 through the structural OpenType layout.
-- **IBM Plex (94 inputs):** the same gaps as OpenType with STIX Two, except that `\overgroup` and `\undergroup` draw over long text, because IBM Plex Math builds them from parts. Every Plex extender has a zero-length connector; with the joint fix, arrows, bars and standalone `\big…` delimiters draw.
+Where KaTeX leaves a character to the browser's fonts because no KaTeX font has it (⊶ ⊷ for `\origof` and `\imageof`, Þ þ, ☺ from `\char"263a`), the KaTeX-font backend draws it from one fixed fallback face, STIX Two Math, pinned to its binary hash. A wide accent over a body wider than every variant takes the largest variant centred over it, as the TeX engines, Firefox and MathJax do.
 
 ### Progress
 
@@ -60,6 +58,7 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,910 / 2,927 / 2,927 | 1,445 / 1,452 / 1,452 | 217 / 212 / 212 |
 | 2026-12-11 | Commutative diagrams (`{CD}`), x-arrow label padding in the label's em (MathML) | 2,934 of 2,934 | 1,456 of 1,456 | 217 |
 | 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,917 / 2,934 / 2,934 | 1,448 / 1,455 / 1,455 | 217 / 212 / 212 |
+| 2026-12-11 | Native: KaTeX-font text accents, STIX Two fallback for glyphs the KaTeX fonts lack, wide accents over long bodies on OpenType: KaTeX fonts / STIX Two / IBM Plex | 2,934 / 2,934 / 2,934 | 1,456 / 1,455 / 1,455 | 217 / 217 / 217 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
@@ -139,7 +138,7 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 | **WP4j** Trust-gated commands | 7 | `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle`, `\includegraphics`. Only behind `trust` (F3). MathML gets attributes; native output ignores the HTML parts and draws the content. | M |
 | **WP4k** Generalized fractions | **already covered:** 4 | The internal `\\atopfrac`, `\\bracefrac`, `\\brackfrac` and `\\abovefrac`, which `\atop`, `\brace`, `\brack` and `\above` expand to. The 0.1.0 probes could not reach them; the hand-written probes in F0 show they work. | – |
 | **WP5** Text-mode symbols | 645 | Inside `\text{…}`: 540 mathematical alphanumeric characters, 45 text commands (`\S`, `\P`, `\dag`, `\ss`, `\ae`, `\o`, `\i`, `\j`, `\textless`, `\textbackslash`, `\textdegree`, quotes and dashes), accented Latin, `¥`, `°` and more. One text symbol table from KaTeX's `symbols.ts`, plus native font coverage for characters the KaTeX fonts lack (KaTeX falls back to system fonts). | M |
-| **WP6** Native parity | 39 natively (OpenType), 30 (KaTeX fonts) | Surfaces that export as MathML but do not draw natively (F1). Done: the ordinary delimiters (floor, ceiling, bar, group, moustache) draw with KaTeX fonts; on OpenType, `latest` falls back to the structural W26 layout, which draws the generalized fractions, the matrix and display environments, the `cases` variants, `subarray`, `\substack`, table rules, `\imath`, `\jmath` and the wide decorations; `\textsf` and `\texttt` draw in IBM Plex Sans and Mono. Open: the text accents `\H`, `\^`, `\c`, `\~`, `\textcircled` with KaTeX fonts (V4 text has no KaTeX layout yet); math alphabets over characters without a mathematical alphanumeric; a formula that is only negative space (kept unsupported: the public formula advance is never negative). | M |
+| **WP6** Native parity | 1 natively (OpenType and IBM Plex) | Surfaces that export as MathML but do not draw natively (F1). Done: the ordinary delimiters with KaTeX fonts; the structural W26 layout on OpenType (generalized fractions, matrix and display environments, `cases` variants, `subarray`, `\substack`, table rules, `\imath`, `\jmath`, wide decorations); `\textsf` and `\texttt` in IBM Plex Sans and Mono; the text accents `\^`, `\~`, `\c`, `\textcircled` with KaTeX fonts; the STIX Two fallback face for glyphs the KaTeX fonts lack; wide accents over long bodies. Open: `\H` in math on OpenType (F2 step 4). | M |
 | | **1,043 open** | | |
 
 ## Order and milestones

@@ -7,6 +7,7 @@ import SwiftMathModel
 import SwiftMathFontData
 import SwiftMathNativeContracts
 import SwiftMathKaTeXResources
+import SwiftMathOpenTypeResources
 
 /// Serial, creating-thread owner. Never registers fonts or resolves a system name.
 /// Retains verified graphics fonts; transient CTFonts remain inside synchronous callbacks.
@@ -178,24 +179,43 @@ private final class KaTeXFaceCache: @unchecked Sendable {
 
     private func loadFace(_ face: KaTeXFace) throws -> Face {
         if let cached = faces[face] { return cached }
-        let inventory = try loadInventory()
-        guard let entry = inventory.files.first(where: { $0.path == "Fonts/" + face.fileName }),
-              let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else {
-            throw ContractError.invalid("Missing exact KaTeX face: " + face.rawValue)
+        let data: Data, sha256: String, postScriptName: String
+        if face == .stixFallback {
+            // The fixed fallback face, pinned to the STIX Two Math binary.
+            data = try OpenTypeMathResources.stixData()
+            sha256 = KaTeXFallback.fontSHA256; postScriptName = KaTeXFallback.postScriptName
+            guard KaTeXFontProvider.digest(data) == sha256 else {
+                throw ContractError.invalid("KaTeX fallback font hash mismatch")
+            }
+        } else {
+            let inventory = try loadInventory()
+            guard let entry = inventory.files.first(where: { $0.path == "Fonts/" + face.fileName }),
+                  let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else {
+                throw ContractError.invalid("Missing exact KaTeX face: " + face.rawValue)
+            }
+            data = try Data(contentsOf: url)
+            guard data.count == entry.bytes, KaTeXFontProvider.digest(data) == entry.sha256 else {
+                throw ContractError.invalid("KaTeX font binary hash/size mismatch")
+            }
+            sha256 = entry.sha256; postScriptName = "KaTeX_" + face.rawValue
         }
-        let data = try Data(contentsOf: url)
-        guard data.count == entry.bytes, KaTeXFontProvider.digest(data) == entry.sha256 else {
-            throw ContractError.invalid("KaTeX font binary hash/size mismatch")
+        // SFNTIdentity reads TrueType only; the CFF fallback face has its pinned counts.
+        let sfnt: (unitsPerEm: UInt16, glyphCount: UInt16)
+        if face == .stixFallback {
+            let pinned = try OpenTypeMathContract.stixFont()
+            sfnt = (pinned.unitsPerEm, UInt16(pinned.glyphCount))
+        } else {
+            let identity = try SFNTIdentity(bytes: Array(data))
+            sfnt = (identity.unitsPerEm, identity.glyphCount)
         }
-        let sfnt = try SFNTIdentity(bytes: Array(data))
         guard let provider = CGDataProvider(data: data as CFData), let cg = CGFont(provider),
-              cg.postScriptName as String? == "KaTeX_" + face.rawValue,
+              cg.postScriptName as String? == postScriptName,
               cg.unitsPerEm == sfnt.unitsPerEm, cg.numberOfGlyphs == sfnt.glyphCount,
               (cg.variations.map { CFDictionaryGetCount($0) } ?? 0) == 0 else {
             throw ContractError.invalid("KaTeX native face/configuration mismatch")
         }
-        let resource = try FontResource(id: face.fontID, binarySHA256: SHA256Digest(entry.sha256),
-            faceIndex: 0, postScriptName: "KaTeX_" + face.rawValue,
+        let resource = try FontResource(id: face.fontID, binarySHA256: SHA256Digest(sha256),
+            faceIndex: 0, postScriptName: postScriptName,
             glyphCount: UInt32(sfnt.glyphCount), unitsPerEm: sfnt.unitsPerEm)
         // Observe native outlines at 1000 drawing points; freeze ink in em units.
         let ct = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)

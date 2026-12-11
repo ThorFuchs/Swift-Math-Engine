@@ -12,8 +12,13 @@ package enum KaTeXFace: String, CaseIterable, Sendable {
     case fraktur = "Fraktur-Regular", frakturBold = "Fraktur-Bold"
     case sansSerif = "SansSerif-Regular", sansSerifBold = "SansSerif-Bold"
     case sansSerifItalic = "SansSerif-Italic", typewriter = "Typewriter-Regular"
-    package var fileName: String { "KaTeX_" + rawValue + ".ttf" }
-    package var fontID: FontID { .init(rawValue: "katex-0.19.0/" + rawValue) }
+    /// The one fixed fallback: STIX Two Math, for the few characters KaTeX
+    /// keeps that no KaTeX font draws (see `KaTeXFallback`).
+    case stixFallback = "STIXTwoMath-Regular"
+    package var fileName: String { self == .stixFallback ? rawValue + ".otf" : "KaTeX_" + rawValue + ".ttf" }
+    package var fontID: FontID {
+        self == .stixFallback ? .init(rawValue: KaTeXFallback.fontID) : .init(rawValue: "katex-0.19.0/" + rawValue)
+    }
     package init(fontFace: KaTeXFontFace) {
         switch fontFace {
         case .mainRegular: self = .main
@@ -81,7 +86,30 @@ package enum KaTeXPreparationContext: String, Codable, CaseIterable, Hashable, S
     }
 
     /// Base faces only; selected faces require instance selection.
-    package var faces: [KaTeXFace] { [.main, .mathItalic, .size1, .size2, .size3, .size4, .ams, .mainItalic] }
+    package var faces: [KaTeXFace] { [.main, .mathItalic, .size1, .size2, .size3, .size4, .ams, .mainItalic, .stixFallback] }
+}
+
+/// The fixed fallback chain of the KaTeX fonts: characters KaTeX keeps but no
+/// KaTeX font draws (⊶ ⊷ for \origof and \imageof, Þ þ, ☺ from \char"263a)
+/// are drawn from STIX Two Math, pinned to its binary hash. KaTeX leaves them
+/// to the browser's fonts; a fixed face makes them render the same everywhere.
+/// TeX metrics are the glyph's own advance and ink extent, in em.
+package enum KaTeXFallback {
+    package static let fontID = "stix-two-math/2.13b171/regular"
+    package static let fontSHA256 = OpenTypeMathContract.fontSHA256
+    package static let postScriptName = "STIXTwoMath-Regular"
+    package static let metrics: [UInt32: KaTeXCharacterMetrics] = [
+        0x00de: .init(0, 0.657, 0, 0, 0.572),
+        0x00fe: .init(0.22, 0.706, 0, 0, 0.524),
+        0x22b6: .init(0, 0.412, 0, 0, 1.172),
+        0x22b7: .init(0, 0.412, 0, 0, 1.172),
+        0x263a: .init(0.084, 0.745, 0, 0, 1.177),
+    ]
+    package static var scalars: [UInt32] { metrics.keys.sorted() }
+    /// The face that draws `scalar`: the requested KaTeX face, else the fallback.
+    package static func face(for scalar: UInt32, requested: KaTeXFace) -> KaTeXFace {
+        KaTeXMetrics.character(scalar, face: requested) == nil && metrics[scalar] != nil ? .stixFallback : requested
+    }
 }
 
 /// TeX em dimensions, deliberately distinct from native ink and drawing points.
@@ -96,7 +124,8 @@ package struct KaTeXCharacterMetrics: Hashable, Sendable {
 package enum KaTeXMetrics {
     package static let w24Revision = "W24.C.katex-metrics.everyday.v1"
     package static func character(_ scalar: UInt32, face: KaTeXFace) -> KaTeXCharacterMetrics? {
-        tables[face]?[scalar] ?? greekTables[face]?[scalar] ?? symbolTables[face]?[scalar] ?? fontStyleTables[face]?[scalar]
+        if face == .stixFallback { return KaTeXFallback.metrics[scalar] }
+        return tables[face]?[scalar] ?? greekTables[face]?[scalar] ?? symbolTables[face]?[scalar] ?? fontStyleTables[face]?[scalar]
     }
     package static func preparationFaces(context: KaTeXPreparationContext, selection: FontStyleSelection? = nil,
                                         operatorSelection: OperatorDelimiterSelection? = nil) -> [KaTeXFace] {
@@ -109,7 +138,7 @@ package enum KaTeXMetrics {
     }
     /// Verified physical hmtx plane, independent of TeX lookup/effective width.
     package static func physicalAdvance(_ scalar: UInt32, face: KaTeXFace) -> Double? {
-        physicalAdvances[face]?[scalar]
+        face == .stixFallback ? KaTeXFallback.metrics[scalar]?.advance : physicalAdvances[face]?[scalar]
     }
     /// Finite policy validation. Callers still require the E-admitted exact recipe.
     /// Raw tables are never edited and a special label cannot exempt arbitrary tuples.
@@ -211,6 +240,7 @@ package enum KaTeXMetrics {
     package static func preparationScalars(face: KaTeXFace, context: KaTeXPreparationContext,
         selection: FontStyleSelection? = nil, operatorSelection: OperatorDelimiterSelection? = nil) -> [UInt32] {
         guard let selection else { return [] }
+        if face == .stixFallback { return KaTeXFallback.scalars }
         let explicit = selection.recipes.filter { $0.nativeGap == nil && KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar)
         let operators = operatorSelection?.glyphRecipes.filter { KaTeXFace(fontFace: $0.physicalFace) == face }.map(\.physicalScalar) ?? []
         // The pinned Main slash for negated relations. Geometry and logical

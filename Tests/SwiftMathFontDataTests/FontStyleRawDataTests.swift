@@ -13,7 +13,8 @@ final class FontStyleRawDataTests: XCTestCase {
             "Coordination/W01/Outbox/C/C08/Reference/font-planes.json")))
         XCTAssertEqual(reference.faces.count, 20)
         XCTAssertEqual(reference.faces.filter(\.rawMetricFamily).count, 18)
-        XCTAssertEqual(KaTeXFace.allCases.count, 20)
+        // The twenty KaTeX faces and the one fixed fallback face.
+        XCTAssertEqual(KaTeXFace.allCases.count, 21)
         var count = 0
         for row in reference.observations {
             guard let expected = row.raw else { continue }
@@ -25,7 +26,7 @@ final class FontStyleRawDataTests: XCTestCase {
         XCTAssertEqual(count, 2038)
         XCTAssertNil(KaTeXMetrics.character(65, face: .frakturBold))
         XCTAssertNil(KaTeXMetrics.character(65, face: .caligraphicBold))
-        XCTAssertEqual(KaTeXPreparationContext.w24EverydaySource.faces.count, 8)
+        XCTAssertEqual(KaTeXPreparationContext.w24EverydaySource.faces.count, 9)
         XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold, context: .w24EverydaySource,
                                                       selection: nil, operatorSelection: nil).isEmpty)
     }

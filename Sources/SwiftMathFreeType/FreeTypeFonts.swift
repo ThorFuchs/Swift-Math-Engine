@@ -36,6 +36,17 @@ package final class FreeTypeKaTeXFonts {
         var resources: [FontResource] = []
         do {
             for face in KaTeXMetrics.preparationFaces(context: context, selection: selection, operatorSelection: operators) {
+                if face == .stixFallback {
+                    let data = try OpenTypeMathResources.stixData()
+                    guard Digest.hex(Digest.sha256(data)) == KaTeXFallback.fontSHA256 else {
+                        throw ContractError.invalid("KaTeX fallback font hash mismatch")
+                    }
+                    let resource = try OpenTypeMathContract.stixFont()
+                    guard resource.id == face.fontID else { throw ContractError.invalid("KaTeX fallback font identity mismatch") }
+                    let font = try FreeTypeOutlineFont(bytes: data, resource: resource)
+                    native[face.fontID] = font; fonts[face] = font; resources.append(resource)
+                    continue
+                }
                 guard let entry = inventory.files.first(where: { $0.path == "Fonts/" + face.fileName }),
                       let url = KaTeXFontAssets.fontURL(fileName: face.fileName) else {
                     throw ContractError.invalid("Missing exact KaTeX face: " + face.rawValue)

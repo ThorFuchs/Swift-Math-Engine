@@ -87,7 +87,7 @@ package.products += [
 ]
 package.targets += [
     .target(name: "SwiftMathNativeContracts", dependencies: ["SwiftMathModel"]),
-    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathDigest"]),
+    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathDigest"]),
     .target(name: "SwiftMathNativeContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathKaTeXResources"]),
     .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathCatalog", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),

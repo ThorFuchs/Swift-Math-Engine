@@ -510,30 +510,43 @@ struct Worker {
                           try textFace(textStyles[leaves[0]], node: node) == .main else {
                         throw unsupported(node, "Text accent requires one regular non-dotless text character")
                     }
-                    let kind: DecorationKind
-                    switch command {
-                    case .acute: kind = .acute
-                    case .grave: kind = .grave
-                    case .macron: kind = .bar
-                    case .breve: kind = .breve
-                    case .dot: kind = .dot
-                    case .diaeresis: kind = .ddot
-                    case .ring: kind = .mathring
-                    case .caron: kind = .check
-                    case .doubleAcute: kind = .doubleAcute
-                    case .circumflex, .tilde, .cedilla, .circled:
-                        throw unsupported(node, "Text accent needs its exact text-specific or below/full recipe")
-                    }
                     let base = try child(body)
-                    let recipe = try KaTeXFeatureMetrics.accent(kind, alphabet: nil)
+                    let recipe: KaTeXFeatureMetrics.Accent
+                    if let text = try KaTeXFeatureMetrics.textAccent(command) { recipe = text } else {
+                        let kind: DecorationKind
+                        switch command {
+                        case .acute: kind = .acute
+                        case .grave: kind = .grave
+                        case .macron: kind = .bar
+                        case .breve: kind = .breve
+                        case .dot: kind = .dot
+                        case .diaeresis: kind = .ddot
+                        case .ring: kind = .mathring
+                        case .caron: kind = .check
+                        case .doubleAcute: kind = .doubleAcute
+                        case .circumflex, .tilde, .cedilla, .circled:
+                            throw ContractError.invalid("Text accent without its text recipe")
+                        }
+                        recipe = try KaTeXFeatureMetrics.accent(kind, alphabet: nil)
+                    }
                     guard let mark = metrics.glyph(recipe.scalar, face: recipe.face) else {
                         throw unsupported(node, "Exact text accent glyph is absent from the prepared closure")
                     }
                     try preflightCombination([base], additionalOperations: 1)
                     let m = recipe.metrics
-                    let x = (base.width - m.advance * em) / 2 + base.featureSkew
-                    let y = base.height - min(base.height, style.parameters.xHeight * em) + max(0, m.depth) * em
-                    var result = Box(); result.width = base.width; result.add(base, x: 0, y: 0)
+                    // accent.ts: the vlist's kern is -clearance; \c hangs below the
+                    // base, \textcircled overlays it (top .2em) and widens the box.
+                    let full = command == .circled
+                    let width = full ? max(base.width, m.advance * em) : base.width
+                    let x = (width - m.advance * em) / 2 + (full ? 0 : base.featureSkew)
+                    let y: Double
+                    switch command {
+                    case .cedilla: y = -base.depth
+                    case .circled: y = max(0, m.depth) * em - 0.2 * em
+                    default: y = base.height - min(base.height, style.parameters.xHeight * em) + max(0, m.depth) * em
+                    }
+                    var result = Box(); result.width = width; result.add(base, x: (width - base.width) / 2, y: 0)
+                    result.depth = max(base.depth, max(0, m.depth) * em - y)
                     result.primitives.append(.glyph(recipe.face, mark.glyph, em, x, y, node.id))
                     result.height = max(base.height, y + max(0, m.height) * em)
                     if mark.inkWidth > 0 && mark.inkHeight > 0 {
@@ -852,7 +865,12 @@ struct Worker {
                             box = result; break
                         }
                         if KaTeXTextSymbols.withoutKaTeXGlyph.contains(scalar.value) {
-                            throw unsupported(node, "No KaTeX font has a glyph for U+\(String(scalar.value, radix: 16, uppercase: true))")
+                            // Þ þ: no KaTeX font has them; the fixed fallback face draws them.
+                            guard KaTeXFallback.metrics[scalar.value] != nil else {
+                                throw unsupported(node, "No KaTeX font has a glyph for U+\(String(scalar.value, radix: 16, uppercase: true))")
+                            }
+                            box = try glyph(scalar.value, face: .stixFallback, em: em, atom: .ordinary, node: node)
+                            box.italic = 0; break
                         }
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
                                 || (sharedText && KaTeXTextSymbols.scalars.contains(scalar.value))
@@ -952,7 +970,8 @@ struct Worker {
         }
     }
 
-    private func glyph(_ scalar: UInt32, face: KaTeXFace, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
+    private func glyph(_ scalar: UInt32, face requested: KaTeXFace, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
+        let face = KaTeXFallback.face(for: scalar, requested: requested)
         guard let m = KaTeXMetrics.character(scalar, face: face), let prepared = metrics.glyph(scalar, face: face) else {
             throw unsupported(node, "No exact prepared glyph for \(face.rawValue)/\(scalar)")
         }

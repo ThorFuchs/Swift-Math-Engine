@@ -237,9 +237,9 @@ final class HeadlessEngineLinuxTests: XCTestCase {
             let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
         }
-        // Thorn has no KaTeX glyph; the OpenType text faces have one.
-        XCTAssertThrowsError(try engine.render(.init(tex: #"\text{Þ}"#, output: .pdf(.kaTeXFonts))))
-        for backend in [HeadlessBackend.openType, .ibmPlex] {
+        // Thorn has no KaTeX glyph (the fixed STIX Two fallback draws it there);
+        // the OpenType text faces have one.
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
             XCTAssertNotNil(try engine.render(.init(tex: #"\text{Þþ}"#, output: .pdf(backend))).metrics)
         }
         // KaTeX's HTML sets the degree sign at the glyph's own half-em advance.
@@ -254,9 +254,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
             let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
         }
-        // KaTeX's fonts have no \imageof; STIX and Plex have one.
-        XCTAssertThrowsError(try engine.render(.init(tex: #"\imageof"#, output: .pdf(.kaTeXFonts))))
-        for backend in [HeadlessBackend.openType, .ibmPlex] {
+        // KaTeX's fonts have no \imageof (the STIX Two fallback draws it); STIX and Plex have one.
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
             XCTAssertNotNil(try engine.render(.init(tex: #"\imageof\origof"#, output: .pdf(backend))).metrics)
         }
     }
@@ -305,6 +304,59 @@ final class HeadlessEngineLinuxTests: XCTestCase {
             XCTAssertEqual(try advance(#"x^{a\nobreakspace b}"#) - advance("x^{ab}"), script, accuracy: 1e-9, "\(backend)")
             if backend == .kaTeXFonts { XCTAssertEqual(script/text, 0.7, accuracy: 1e-9) }
             XCTAssertLessThan(script/text, 0.8, "\(backend)")
+        }
+    }
+
+    func testKaTeXFontsFallBackToSTIXTwoForGlyphsTheyLack() throws {
+        let engine = HeadlessEngine()
+        func svg(_ tex: String, _ backend: HeadlessBackend = .kaTeXFonts) throws -> String {
+            String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
+        }
+        // ⊶ ⊷, Þ þ and ☺ are in no KaTeX font: they come from STIX Two Math,
+        // pinned by its hash; every other glyph stays in the KaTeX fonts.
+        for tex in [#"a\origof b"#, #"a\imageof b"#, #"\text{Þaþ}"#, #"x+\char"263a"#] {
+            let drawn = try svg(tex)
+            XCTAssertTrue(drawn.contains("data-font-id=\"stix-two-math/2.13b171/regular\""), tex)
+            XCTAssertTrue(drawn.contains("data-font-sha256=\"3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c\""), tex)
+            XCTAssertTrue(drawn.contains("data-font-id=\"katex-0.19.0/"), tex)
+        }
+        XCTAssertFalse(try svg("a+b").contains("stix-two-math"))
+        let thorn = try XCTUnwrap(engine.render(.init(tex: #"\text{Þ}"#, output: .pdf(.kaTeXFonts))).metrics)
+        XCTAssertEqual(thorn.advance.value / 20, 0.572, accuracy: 1e-6)
+    }
+
+    func testTextAccentsOnTheKaTeXFonts() throws {
+        let engine = HeadlessEngine()
+        func metrics(_ tex: String) throws -> FormulaMetrics {
+            try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(.kaTeXFonts))).metrics)
+        }
+        // The accent sits on the base without widening it; the circle of
+        // \textcircled is wider than a letter and sets the width.
+        for accent in [#"\^"#, #"\~"#, #"\c"#] {
+            XCTAssertEqual(try metrics(#"\text{"# + accent + "{a}}").advance.value, try metrics(#"\text{a}"#).advance.value,
+                           accuracy: 1e-9, accent)
+        }
+        XCTAssertGreaterThan(try metrics(#"\text{\^a}"#).ascent.value, try metrics(#"\text{a}"#).ascent.value)
+        XCTAssertGreaterThan(try metrics(#"\text{\c c}"#).descent.value, try metrics(#"\text{c}"#).descent.value)
+        XCTAssertGreaterThan(try metrics(#"\text{\textcircled a}"#).advance.value, try metrics(#"\text{a}"#).advance.value)
+        XCTAssertEqual(try metrics(#"\copyright"#).advance.value, try metrics("©").advance.value, accuracy: 1e-9)
+    }
+
+    func testWideAccentsTakeTheLargestVariantOverLongBodies() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.openType, .ibmPlex] {
+            func metrics(_ tex: String) throws -> FormulaMetrics {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            }
+            // A body wider than every variant keeps its width; the accent is
+            // the largest variant, so a still longer body adds no height.
+            for accent in [#"\widehat"#, #"\widetilde"#, #"\widecheck"#, #"\utilde"#] {
+                let long = try metrics(accent + "{a+b+c+d+e+f+g+h}"), longer = try metrics(accent + "{a+b+c+d+e+f+g+h+i+j+k+l}")
+                let body = try metrics("a+b+c+d+e+f+g+h")
+                XCTAssertEqual(long.advance.value, body.advance.value, accuracy: 1e-6, "\(backend) \(accent)")
+                XCTAssertEqual(long.ascent.value + long.descent.value, longer.ascent.value + longer.descent.value,
+                               accuracy: 1e-6, "\(backend) \(accent)")
+            }
         }
     }
 

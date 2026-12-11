@@ -1216,8 +1216,14 @@ private struct OpenTypeWorker {
             let target = try OpenTypeConstructionScale.targetAtLeast(body.width,size:size,unitsPerEm:metrics.identity.font.unitsPerEm)
             let plan: OpenTypeStretchPlan
             do {
-                plan = try OpenTypeStretchPlanner.planHorizontal(construction:c,target:target,
-                    limits:.init(parts:min(remainingStretchParts,remainingRules),work:min(remainingStretchWork,work)))
+                // A wide accent over a body wider than every variant, with no
+                // assembly to grow, takes the largest variant centred over it,
+                // as the TeX engines, Firefox and MathJax do.
+                let limits = try OpenTypeStretchLimits(parts:min(remainingStretchParts,remainingRules),work:min(remainingStretchWork,work))
+                do { plan = try OpenTypeStretchPlanner.planHorizontal(construction:c,target:target,limits:limits) }
+                catch OpenTypeStretchFailure.insufficientConstruction {
+                    plan = try OpenTypeStretchPlanner.planHorizontalFiniteVariant(construction:c,target:target,limits:limits)
+                }
             } catch OpenTypeStretchFailure.insufficientConstruction {
                 throw Unsupported(message:"Accent exceeds actual finite horizontal variants and has no sufficient assembly",spans:node.origin.spans)
             } catch OpenTypeStretchFailure.extenderless {
