@@ -68,7 +68,7 @@ package enum KaTeXObservedPreparation {
                 glyph: GlyphID(rawValue: blank.glyph), advanceEm: blank.advance / unitsPerEm)
             let scalars = Array(UInt32(33)...UInt32(126)) + [UInt32(0x00a3)]
                 + SharedTextUnicodeV9.accentScalars.sorted() + SharedTextUnicodeV11.dotlessScalars.sorted()
-                + SharedTextUnicodeV12.addedAccentScalars.sorted()
+                + SharedTextUnicodeV12.addedAccentScalars.sorted() + KaTeXTextSymbols.scalars.sorted()
             let observed = try observe(face, scalars.filter { $0 <= 0xffff })
             var records: [UInt32: PreparedStyledTextGlyph] = [:]
             for scalar in scalars {
@@ -80,7 +80,8 @@ package enum KaTeXObservedPreparation {
                 guard let raw = KaTeXMetrics.character(metricScalar, face: face),
                       let observation = observed[scalar], observation.glyph != 0, let ink = observation.ink else { continue }
                 let advance = observation.advance / unitsPerEm
-                guard advance.isFinite, abs((physicalAdvance ?? raw.advance) - advance) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else { continue }
+                guard advance.isFinite, KaTeXTextSymbols.physicalAdvanceScalars.contains(scalar)
+                        || abs((physicalAdvance ?? raw.advance) - advance) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else { continue }
                 records[scalar] = try .init(font: face.fontID, scalar: scalar, glyph: .init(rawValue: observation.glyph),
                     advanceEm: advance, inkX: ink.x / unitsPerEm, inkY: ink.y / unitsPerEm,
                     inkWidth: ink.width / unitsPerEm, inkHeight: ink.height / unitsPerEm,

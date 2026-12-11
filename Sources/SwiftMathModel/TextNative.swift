@@ -31,7 +31,7 @@ package struct PreparedStyledTextGlyph: Sendable {
                  sharedV11Dotless: Bool = false, sharedV12Accents: Bool = false,
                  compatibilityMetricScalar: UInt32? = nil) throws {
         let metricScalar = compatibilityMetricScalar ?? scalar
-        guard ((33...126).contains(scalar) || scalar == 0x00a3 || (sharedV9Accent && SharedTextUnicodeV9.accentScalars.contains(scalar)) || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar)) || (sharedV12Accents && SharedTextUnicodeV12.addedAccentScalars.contains(scalar))),
+        guard ((33...126).contains(scalar) || scalar == 0x00a3 || KaTeXTextSymbols.scalars.contains(scalar) || (sharedV9Accent && SharedTextUnicodeV9.accentScalars.contains(scalar)) || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar)) || (sharedV12Accents && SharedTextUnicodeV12.addedAccentScalars.contains(scalar))),
               (metricScalar == scalar || (sharedV11Dotless && SharedTextUnicodeV11.dotlessScalars.contains(scalar) && metricScalar == 77)), glyph.rawValue != 0,
               [advanceEm, inkX, inkY, inkWidth, inkHeight].allSatisfy(\.isFinite),
               advanceEm >= 0, inkWidth >= 0, inkHeight >= 0 else {

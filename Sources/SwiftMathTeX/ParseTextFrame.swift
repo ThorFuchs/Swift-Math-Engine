@@ -1,4 +1,5 @@
 import SwiftMathModel
+import SwiftMathCatalog
 
 
 /// A bounded text-construction slice in the existing flat parse machine.
@@ -138,11 +139,25 @@ final class TeXTextFrame: TeXParseFrame {
                 return
             }
             let logical: String, kind: TextNodeIntent.LeafKind
-            var wide: FontAtomRecipe? = nil
+            var wide: FontAtomRecipe? = nil, mathSymbol: SymbolDeclaration? = nil
+            var consumed = 1
             if token.isSpace || spelling == "\\ " || spelling == "\\space" || spelling == "\\nobreakspace" {
                 logical = "\u{00a0}"; kind = .space
             } else if ["\\%", "\\$", "\\{", "\\}", "\\_", "\\#", "\\&"].contains(spelling) {
                 logical = String(spelling.dropFirst()); kind = .ordinary
+            } else if let text = KaTeXTextSymbols.commands[spelling]
+                        ?? (KaTeXTextSymbols.characters.contains(spelling) ? spelling : nil) {
+                logical = text; kind = .ordinary
+            } else if let replacement = KaTeXTextSymbols.replacements.first(where: { candidate in
+                p.cursor + candidate.spelling.count <= p.limit
+                    && candidate.spelling.indices.allSatisfy { p.text(at: p.cursor + $0) == candidate.spelling[$0] }
+            }) {
+                // KaTeX's text ligatures and replacements: '' is a closing double quote.
+                logical = replacement.text; kind = .ordinary; consumed = replacement.spelling.count
+            } else if let text = KaTeXTextSymbols.mathSymbols[spelling], let symbol = p.symbols[Array(spelling.utf8)],
+                      symbol.compatibilityFace != nil, symbol.builtinAlias == nil {
+                // An AMS text symbol is the same atom as in math, in text.
+                mathSymbol = symbol; logical = text; kind = .ordinary
             } else if let symbol = p.symbols[Array(spelling.utf8)], let id = symbol.fontRecipeID,
                       let recipe = p.registry.fontRecipe(id: id), recipe.sourceKind == .wideLiteral {
                 // KaTeX's wide-character.ts: a styled Unicode letter or digit
@@ -168,13 +183,15 @@ final class TeXTextFrame: TeXParseFrame {
                 }
                 logical = spelling; kind = .ordinary
             }
-            let span = try source.span(token.spellingRange)
-            p.cursor += 1
+            let span = try source.span(token.spellingRange.lowerBound..<p.tokens[p.cursor + consumed - 1].spellingRange.upperBound)
+            p.cursor += consumed
             let atom: NotationKind = wide.map { .atom(text: $0.physicalText, role: $0.source.role,
                 atomClass: $0.source.atomClass, variant: $0.source.variant) }
+                ?? mathSymbol.map { .atom(text: $0.text, role: $0.role, atomClass: $0.atomClass, variant: $0.variant) }
                 ?? .atom(text: logical, role: .text, atomClass: .ordinary, variant: .normal)
             let leaf = try p.builder.append(atom,
-                origin: .init(spans: [span], recipeID: "text-leaf"), fontRecipe: wide,
+                origin: .init(spans: [span], recipeID: "text-leaf"),
+                compatibilityFace: mathSymbol?.compatibilityFace, coreText: mathSymbol?.coreText, fontRecipe: wide,
                 textIntent: .leaf(kind: kind, authoredSpan: span, logicalText: logical))
             try add(leaf, parser: p)
         }

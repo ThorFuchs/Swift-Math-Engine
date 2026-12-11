@@ -694,7 +694,7 @@ struct Worker {
         switch node.kind {
             case .atom(let text, let role, let atomClass, let variant):
                 // A styled Unicode letter in text is drawn by its math font recipe.
-                if let textSpace, let leaf = node.textIntent?.leafContent, node.fontRecipe == nil {
+                if let textSpace, let leaf = node.textIntent?.leafContent, node.fontRecipe == nil, node.compatibilityFace == nil {
                     box = try layoutTextLeaf(node, text: text, leaf: leaf, style: style, textStyles: textStyles, textSpace: textSpace)
                     break
                 }
@@ -803,7 +803,18 @@ struct Worker {
                             result.add(base, x: 0, y: 0); result.add(accent, x: x, y: y)
                             box = result; break
                         }
+                        if sharedText, scalar.value == 0x00d0, let styledSpaces {
+                            // Eth: D with a bar across its stem, as OT1 TeX builds it.
+                            var result = try styledTextGlyph(0x44, face: face, em: em, node: node, resources: styledSpaces)
+                            let stem = face == .mainBold || face == .mainBoldItalic ? 0.06 : 0.04
+                            result.addRule(x: -0.03 * em, y: 0.3 * em, width: 0.36 * em, height: stem * em, node: node.id)
+                            box = result; break
+                        }
+                        if KaTeXTextSymbols.withoutKaTeXGlyph.contains(scalar.value) {
+                            throw unsupported(node, "No KaTeX font has a glyph for U+\(String(scalar.value, radix: 16, uppercase: true))")
+                        }
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
+                                || (sharedText && KaTeXTextSymbols.scalars.contains(scalar.value))
                                 || ((request.profile == .kaTeXSharedText) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
                             throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
                         }
@@ -863,8 +874,9 @@ struct Worker {
 
     private func styledTextGlyph(_ scalar: UInt32, face: KaTeXFace, em: Double, node: NotationNode,
                                  resources: PreparedStyledTextSpaces) throws -> Box {
-        let physicalAdvance = resources.sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) : nil
-        let metricScalar: UInt32 = physicalAdvance == nil ? scalar : 77
+        let observedAdvance = KaTeXTextSymbols.physicalAdvanceScalars.contains(scalar) ? resources.glyph(scalar, for: face.fontID)?.advanceEm : nil
+        let physicalAdvance = resources.sharedV11Dotless && face == .mainItalic ? SharedTextUnicodeV11.mainItalicPhysicalAdvance(for: scalar) ?? observedAdvance : observedAdvance
+        let metricScalar: UInt32 = physicalAdvance == nil || observedAdvance != nil ? scalar : 77
         guard let raw = KaTeXMetrics.character(metricScalar, face: face),
               let measured = resources.glyph(scalar, for: face.fontID), measured.compatibilityMetricScalar == metricScalar,
               abs((physicalAdvance ?? raw.advance) - measured.advanceEm) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else {

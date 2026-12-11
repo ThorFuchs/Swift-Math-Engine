@@ -449,6 +449,11 @@ package struct CoreExporter: CoreExporting {
                             }
                             break
                         }
+                        if node.compatibilityFace != nil, node.fontRecipe == nil, let leaf = node.textIntent?.leafContent {
+                            // A text symbol drawn in a math font keeps KaTeX's mtext.
+                            tag = "mtext"; content = [.raw(try XMLWriter.escape(leaf.logicalText))]
+                            break
+                        }
                         if fontContext, let recipe = node.fontRecipe {
                             guard selectedFontRecipes[recipe.id] == recipe,
                                   text.utf8.elementsEqual(recipe.physicalText.utf8),

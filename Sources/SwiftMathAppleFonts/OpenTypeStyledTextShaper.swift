@@ -98,7 +98,7 @@ package final class OpenTypeStyledTextShaper {
         }
         let units = Array(text.utf16)
         let allowed = accent ? units.count == 2 && ((0x41...0x7a).contains(units[0]) || (allowNBSP && [0x0131,0x0237].contains(units[0]))) && (0x0300...0x036f).contains(units[1])
-            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV12 && SharedTextUnicodeV12.scalars.contains(UInt32($0))) })
+            : !units.isEmpty && units.count <= 1024 && units.allSatisfy({ (0x20...0x7e).contains($0) || (allowNBSP && ($0 == 0x00a0 || $0 == 0x00a3)) || (expandedUnicode && [0x00e9, 0x00fc, 0x03b1].contains($0)) || (sharedV12 && (SharedTextUnicodeV12.scalars.contains(UInt32($0)) || KaTeXTextSymbols.scalars.contains(UInt32($0)))) })
         guard allowed else {
             throw ContractError.invalid("Styled shaping is restricted to finite ASCII runs")
         }

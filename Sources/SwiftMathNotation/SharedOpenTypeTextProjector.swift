@@ -6,7 +6,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
     package init() {}
     /// The text scalars the one grammar admits (ParseTextFrame).
     private static let textScalars = TextOpenTypeUnicodeResourcePolicy.textScalars
-        .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1])
+        .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1]).union(KaTeXTextSymbols.scalars)
     /// The one grammar's notation with text, on the shared text profile.
     package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
         guard doc.draft.registry == (try W24Contract.sourceRegistry) else {
@@ -46,7 +46,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
             case .atom(_, _, let cls, let variant):
                 let scalars: [UInt32]
                 // A styled Unicode letter in text is drawn as its math recipe.
-                if let leaf = node.textIntent?.leafContent, node.fontRecipe == nil {
+                if let leaf = node.textIntent?.leafContent, node.fontRecipe == nil, node.compatibilityFace == nil {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
                           scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
@@ -59,8 +59,10 @@ package struct SharedOpenTypeTextProjector: Sendable {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared math leaf outside the pinned logical map")
                     }
                 }
+                let mathFont = node.fontRecipe != nil || node.compatibilityFace != nil || (node.textIntent?.leafContent != nil
+                    && scalars.allSatisfy(KaTeXTextSymbols.mathFontScalars.contains))
                 atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: cls, variant: variant,
-                                   textStyle: node.fontRecipe == nil ? styles[node.id] : nil))
+                                   textStyle: mathFont ? nil : styles[node.id]))
             case .row, .group: break
             case .scripts, .fraction, .radical: break
             case .table: break

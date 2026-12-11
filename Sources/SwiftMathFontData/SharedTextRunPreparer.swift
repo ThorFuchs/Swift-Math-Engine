@@ -13,7 +13,7 @@ package enum SharedTextRunPreparer {
         let units = Array(text.utf16)
         return !units.isEmpty && units.count <= 1024 && units.allSatisfy {
             (0x20...0x7e).contains($0) || $0 == 0x00a0 || $0 == 0x00a3 || [0x00e9, 0x00fc, 0x03b1].contains($0)
-                || SharedTextUnicodeV12.scalars.contains(UInt32($0))
+                || SharedTextUnicodeV12.scalars.contains(UInt32($0)) || KaTeXTextSymbols.scalars.contains(UInt32($0))
         }
     }
 

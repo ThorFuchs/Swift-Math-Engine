@@ -230,6 +230,23 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testTextSymbolsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\text{"*<>@| \AE\O\OE\P\S\ae\o\oe\ss\i\j\dag\ddag\degree° \pounds[]… \textbardbl\textbackslash –— 'a' ``b'' x·y \varvdots \checkmark\circledR\maltese\yen ðℎ Ð}"#
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
+            XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
+        }
+        // Thorn has no KaTeX glyph; the OpenType text faces have one.
+        XCTAssertThrowsError(try engine.render(.init(tex: #"\text{Þ}"#, output: .pdf(.kaTeXFonts))))
+        for backend in [HeadlessBackend.openType, .ibmPlex] {
+            XCTAssertNotNil(try engine.render(.init(tex: #"\text{Þþ}"#, output: .pdf(backend))).metrics)
+        }
+        // KaTeX's HTML sets the degree sign at the glyph's own half-em advance.
+        let degree = try XCTUnwrap(engine.render(.init(tex: #"\text{°}"#, output: .pdf(.kaTeXFonts))).metrics)
+        XCTAssertEqual(degree.advance.value, 10, accuracy: 1e-3)
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

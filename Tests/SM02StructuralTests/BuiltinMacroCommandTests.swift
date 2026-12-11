@@ -46,6 +46,15 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertTrue(try plain(#"\text{ℝ}"#).contains("<mtext>R</mtext>"))
     }
 
+    func testTextSymbols() throws {
+        for (tex, text) in [(#"\text{\ae}"#, "æ"), (#"\text{\textendash}"#, "–"), (#"\text{''}"#, "”"),
+                            (#"\text{`}"#, "‘"), (#"\text{·}"#, "⋅"), (#"\text{\textbackslash}"#, "\\")] {
+            XCTAssertTrue(try plain(tex).contains(">" + text + "</mtext>"), tex)
+        }
+        XCTAssertTrue(try plain(#"\text{\checkmark}"#).contains("<mtext>✓</mtext>"))
+        XCTAssertTrue(try plain(#"\text{ℎ}"#).contains("<mtext>h</mtext>"))
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))
