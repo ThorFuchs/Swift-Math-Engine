@@ -6,11 +6,17 @@ import SwiftMathNative
 // FreeType, HarfBuzz and Cairo on Linux.
 
 let usage = """
-usage: swift-math check [FILE|-] [--display]
+usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
        swift-math render [FILE|-] --format mathml|svg|png|pdf [options]
        swift-math version
 
   --display            display style instead of inline
+  --macro NAME=BODY    a macro for the formula, as KaTeX's macros option,
+                       e.g. '\\RR=\\mathbb{R}'; may be repeated
+  --no-throw           draw a formula that does not parse as its source
+                       text in the error colour instead of failing
+  --error-color RGB    error colour, #rgb or #rrggbb (default #cc0000)
+  --provenance         MathML: keep the source span of every element
   --backend NAME       katex, stix (default) or plex
   --size POINTS        nominal size, 1 to 512 (default 20)
   --padding POINTS     space around the formula (default 2)
@@ -63,6 +69,7 @@ var input: String?, output: String?, format: String?, stylesheet: String?
 var display = false, backend = HeadlessBackend.openType, size = 20.0, padding = 2.0, scale = 2.0
 var foreground = HeadlessColor.black, background = HeadlessColor.clear
 var renderOptions = Set<String>()
+var options = RenderOptions()
 var index = 1
 while index < args.count {
     let arg = args[index]
@@ -74,6 +81,19 @@ while index < args.count {
     }
     switch arg {
     case "--display": display = true
+    case "--macro":
+        index += 1
+        guard index < args.count else { fail("missing value for --macro", code: 2) }
+        guard let equals = args[index].firstIndex(of: "="), equals != args[index].startIndex else {
+            fail("--macro needs NAME=BODY", code: 2)
+        }
+        let name = String(args[index][..<equals])
+        guard options.macros.updateValue(String(args[index][args[index].index(after: equals)...]), forKey: name) == nil else {
+            fail("duplicate macro \(name)", code: 2)
+        }
+    case "--no-throw": options.throwOnError = false; renderOptions.insert(arg)
+    case "--error-color": options.errorColor = value()
+    case "--provenance": options.provenance = true; renderOptions.insert(arg)
     case "--format": format = value()
     case "-o", "--output": output = value()
     case "--stylesheet": stylesheet = value()
@@ -97,11 +117,13 @@ while index < args.count {
     index += 1
 }
 
-if command == "check" && !renderOptions.isEmpty { fail("check takes only an input and --display", code: 2) }
+if command == "check" && !renderOptions.isEmpty { fail("check takes only an input, --display and --macro", code: 2) }
+do { try options.validate() } catch { fail("\(error)", code: 2) }
 if command == "render" {
     guard let format else { fail("render requires --format mathml, svg, png or pdf", code: 2) }
     guard ["mathml", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
     if format != "mathml" && stylesheet != nil { fail("--stylesheet is only available for MathML", code: 2) }
+    if format != "mathml" && options.provenance { fail("--provenance is only available for MathML", code: 2) }
     if format == "mathml" && !renderOptions.isDisjoint(with: ["--backend", "--size", "--padding", "--scale", "--color", "--background"]) {
         fail("drawing options do not apply to MathML", code: 2)
     }
@@ -138,9 +160,10 @@ default: headlessOutput = .presentationMathML
 }
 let request = HeadlessRequest(tex: source, mode: display ? .display : .inline, output: headlessOutput,
                               pointSize: size, padding: padding, foreground: foreground, background: background,
-                              documentID: input ?? "stdin")
+                              options: options, documentID: input ?? "stdin")
 do {
     let result = try HeadlessEngine().render(request)
+    report(result.diagnostics)
     if command == "check" { exit(0) }
     if let stylesheet, let css = result.stylesheet {
         try Data(css.utf8).write(to: URL(fileURLWithPath: stylesheet), options: .atomic)

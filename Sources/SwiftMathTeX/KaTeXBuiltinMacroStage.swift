@@ -37,8 +37,8 @@ enum KaTeXBuiltinMacroStage {
         return false
     }
 
-    static func applies(to tape: TeXParserTokenTape) -> Bool {
-        tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
+    static func applies(to tape: TeXParserTokenTape, macros: [String: String] = [:]) -> Bool {
+        tape.spellings.contains { macros[$0] != nil || KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
             || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
     }
 
@@ -70,9 +70,12 @@ enum KaTeXBuiltinMacroStage {
     }
 
     /// `family` gives a symbol's atom family, which KaTeX's \dots reads.
+    /// `macros` are the render options' macros; like KaTeX's, they take
+    /// precedence over its builtins.
     static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets, display: Bool = false,
+                       macros: [String: String] = [:],
                        family: (String) -> KaTeX0191Dots.AtomFamily? = { _ in nil }) throws -> TeXParserTokenTape {
-        guard applies(to: tape) || breaksLines(tape) else { return tape }
+        guard applies(to: tape, macros: macros) || breaksLines(tape) else { return tape }
         typealias Item = (token: TeXToken, spelling: String)
         // The pending input, last element first.
         var pending: [Item] = zip(tape.tokens, tape.spellings).reversed().map { ($0, $1) }
@@ -121,12 +124,13 @@ enum KaTeXBuiltinMacroStage {
                 }.reversed()
                 continue
             }
-            let choice = choices[head.spelling]
-            let body = KaTeXBuiltinMacroTable.definitions[head.spelling]
+            let user = macros[head.spelling]
+            let choice = user == nil ? choices[head.spelling] : nil
+            let body = user ?? KaTeXBuiltinMacroTable.definitions[head.spelling]
             // \relax is a no-op; \allowbreak and \nobreak are glyphless spacing
             // symbols whose only effect, a line-break hint, has no meaning here.
-            if ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) { continue }
-            if primitives.contains(head.spelling) {
+            if user == nil, ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) { continue }
+            if user == nil, primitives.contains(head.spelling) {
                 steps += 1
                 guard steps <= budgets.expansionSteps else {
                     throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expansion steps",

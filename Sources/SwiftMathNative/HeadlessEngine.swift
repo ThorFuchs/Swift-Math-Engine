@@ -57,9 +57,8 @@ public struct HeadlessEngine: Sendable {
         self.testHooks = testHooks
     }
 
-    /// Renders one formula with the one grammar and the one layout of the
-    /// selected backend (ADR 0001).
-    public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
+    /// One render of the request's source; `render` adds the error fallback.
+    func renderSource(_ request: HeadlessRequest) throws -> HeadlessResult {
         try cancelled()
         guard !request.documentID.isEmpty, request.documentID.utf8.count <= 1024,
               request.pointSize.isFinite, (1...512).contains(request.pointSize),
@@ -81,7 +80,8 @@ public struct HeadlessEngine: Sendable {
                                     text: request.source, profile: profile)
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
-                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets)
+                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
+                               macros: request.options.macros)
         }
         let compiler = TeXCompiler(registry: registry)
         try cancelled()
@@ -99,7 +99,7 @@ public struct HeadlessEngine: Sendable {
             let outcome = try stage(.mathML) { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }
             testHooks?.beforePublication?()
             try cancelled()
-            return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision)
+            return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision, provenance: request.options.provenance)
         }
         switch backend(request.output) {
         case .kaTeXFonts: return try mathKaTeX(document, request, registry, compiler.producerRevision)
@@ -257,10 +257,10 @@ public struct HeadlessEngine: Sendable {
         case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw HeadlessFailure(.layout, "Layout did not complete", diagnostics: d)
         case .notImplemented: throw HeadlessFailure(.layout, "Layout is not implemented for this input") }
     }
-    private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String) throws -> HeadlessResult {
+    private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String, provenance: Bool) throws -> HeadlessResult {
         switch outcome {
         case .exported(let bundle):
-            return HeadlessResult(data: Data(CoreExporter.slim(bundle.markup).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
+            return HeadlessResult(data: Data((provenance ? bundle.markup : CoreExporter.slim(bundle.markup)).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
                 sourceDocument: bundle.notation.draft.sources.primary, sourceProfile: profile, registry: registry, compilerProducer: producer,
                 backend: nil, layoutProfile: nil, layoutProducer: nil, rendererRevision: nil,
                 fontResources: bundle.resourceDependencies, metrics: nil, viewport: nil, mathMLTarget: bundle.coreSnapshot,

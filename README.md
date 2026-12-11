@@ -37,7 +37,21 @@ print(document.markup)      // <math ...>
 print(document.stylesheet)  // CSS that the markup expects
 ```
 
-The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation. `render(tex, provenance: true)` adds the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
+The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation.
+
+Both engines take KaTeX's render options as `RenderOptions`:
+
+```swift
+let options = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#], throwOnError: false, errorColor: "#cc0000")
+let markup = try MathMLEngine().render(#"\RR^n"#, options: options).markup
+let png = try HeadlessEngine().render(HeadlessRequest(tex: #"\RR^n"#, output: .png(.openType, pixelsPerPoint: 2), options: options))
+```
+
+- `macros` behave like KaTeX's own builtins: a definition in the source of the same name wins.
+- With `throwOnError: false`, a formula that does not parse renders as its source text in `errorColor`, and the errors are in the result's `diagnostics`.
+- `provenance: true` (MathML) keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
+
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color` and `--provenance`.
 
 ```swift
 import SwiftMathNative

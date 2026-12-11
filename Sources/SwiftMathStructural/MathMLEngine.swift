@@ -8,7 +8,7 @@ import SwiftMathMathML
 /// expects; `diagnostics` are non-fatal notes from the export.
 ///
 /// By default the markup carries only what browsers and `stylesheet` read.
-/// Rendering with `provenance: true` keeps the source span and node id of
+/// Rendering with `RenderOptions(provenance: true)` keeps the source span and node id of
 /// every element (`data-origin`, `data-node`) and the engine's classification
 /// attributes, for tools that map output back to the TeX source.
 public struct MathMLDocument: Hashable, Sendable {
@@ -48,34 +48,39 @@ public struct MathMLEngine: Sendable {
                         exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26))
     }
 
-    public func render(_ tex: String, mode: MathMode = .inline,
-                       budgets: EngineBudgets = .init(), provenance: Bool = false) throws -> MathMLDocument {
+    public func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(),
+                       budgets: EngineBudgets = .init()) throws -> MathMLDocument {
         let pipeline: Pipeline
         do {
             try budgets.validate()
+            try options.validate()
             pipeline = try Self.pipeline.get()
         } catch {
             throw MathMLFailure(.request, String(describing: error))
         }
         let (registry, compiler, exporter) = (pipeline.registry, pipeline.compiler, pipeline.exporter)
-        func request(_ profile: SourceProfile) throws -> CompileRequest {
-            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: profile)
+        func request(_ text: String) throws -> CompileRequest {
+            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: text, profile: .katex0191)
             do {
-                return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode, budgets: budgets)
+                return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode,
+                                          budgets: budgets, macros: options.macros)
             } catch {
                 throw MathMLFailure(.request, String(describing: error))
             }
         }
-        let standard = try request(.katex0191)
 
         let notation: ValidatedNotationDocument
-        switch try sourceStage({ try compiler.compile(standard) }) {
+        switch try sourceStage({ try compiler.compile(request(tex)) }) {
         case .compiled(let compiled): notation = compiled
-        case .rejected(let diagnostics): throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics)
+        case .rejected(let diagnostics):
+            guard !options.throwOnError else { throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
+            let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor)!,
+                                                  display: mode == .display)
+            return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics)
         case .notRun: throw MathMLFailure(.source, "Source compilation failed")
         }
         return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) },
-                            provenance: provenance)
+                            provenance: options.provenance)
     }
 
     private func document(from outcome: CoreExportOutcome, provenance: Bool) throws -> MathMLDocument {

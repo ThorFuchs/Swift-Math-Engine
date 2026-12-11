@@ -17,7 +17,7 @@ import SwiftMathTeX
 // W24 tests are authored against E686c707d1. They require B's actual selected
 // compiler and a fresh E window; no fixed tree is counted as source acceptance.
 private enum M13Contract {
-    static let cssSHA256 = "f2a89053b5e44837dae244f2c66257be95fc89f9e63cd7bd0120758ce07340c6"
+    static let cssSHA256 = "349f1a646572e88df54e34e7d5ec6bcd060d0a490b31379e7fa6d187c90caa2e"
     struct Run {
         let registry: RegistrySnapshot
         let compiler: TeXCompiler
@@ -220,7 +220,7 @@ private enum M13Contract {
 // W25 structural checks reuse the released logical model/target. These are new
 // source calls only when E executes them; native support is not inferred here.
 private enum M25Contract {
-    static let cssSHA256 = "196e348a652ffe96dd746b0ac8c4e1eda38f58567358893679412d0791cc3d5d"
+    static let cssSHA256 = "15551203694bd492c0ef611cd450969249e55bb9377779a53bb40ed693ac50fa"
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M25_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
             ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W25/Runtime")
@@ -469,7 +469,7 @@ private enum M25Contract {
 // W26 tests are authored source controls. Execution requires a fresh E grant;
 // the retained W25 results never count as calls of these new methods.
 private enum M26Contract {
-    static let cssSHA256 = "20109080e2ff3684eae37ffde93567dc0d0210e40673ace84b75ec70751d2ca3"
+    static let cssSHA256 = "2d8452bdc2c1155221a8700825df1c5b505252ae7147ee022b2bf107167ea466"
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M26_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
             ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Runtime")

@@ -27,7 +27,7 @@ final class MathMLEngineTests: XCTestCase {
                 return XCTFail("standard route rejected an ordinary source")
             }
             XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
-            XCTAssertEqual(try MathMLEngine().render(tex, mode: mode, provenance: true).markup, bundle.markup)
+            XCTAssertEqual(try MathMLEngine().render(tex, mode: mode, options: .init(provenance: true)).markup, bundle.markup)
             XCTAssertEqual(document.stylesheet, bundle.css)
         }
     }
@@ -39,7 +39,7 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertEqual(slim, #"<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" "#
             + #"data-swiftmath-presentation="W26.M.presentation.v1"><semantics><msup><mi>x</mi><mn>2</mn></msup>"#
             + #"<annotation encoding="application/x-tex">x^2</annotation></semantics></math>"#)
-        let full = try MathMLEngine().render("x^2", provenance: true).markup
+        let full = try MathMLEngine().render("x^2", options: .init(provenance: true)).markup
         XCTAssertTrue(full.contains(" data-origin=") && full.contains(" data-node="))
         XCTAssertFalse(full.contains("rhoe"))
         // A source that spells an attribute keeps it as text: quotes are escaped.
@@ -118,7 +118,7 @@ final class MathMLEngineTests: XCTestCase {
         let document = try MathMLEngine().render(tex, mode: .display)
         XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
         XCTAssertTrue(document.markup.contains(#"class="swiftmath-gap-rows""#))
-        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display, provenance: true).markup.contains(#"data-row-distance-origin"#))
+        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display, options: .init(provenance: true)).markup.contains(#"data-row-distance-origin"#))
         XCTAssertFalse(document.markup.contains(">p</mi>"), "the distance must not be printed as text")
         XCTAssertTrue(document.stylesheet.contains("mtable.swiftmath-gap-rows > mtr > mtd"))
     }
@@ -148,7 +148,7 @@ final class MathMLEngineTests: XCTestCase {
                                  (#"a\negthickspace b"#, -5, "0.277777777778em"), (#"x_{a\!b}"#, -3, "0.195166666667em")] {
             let markup = try MathMLEngine().render(tex).markup
             XCTAssertTrue(markup.contains(#"width="0em" style="margin-inline-start:-\#(width)""#), tex)
-            XCTAssertTrue(try MathMLEngine().render(tex, provenance: true).markup.contains(#"data-tex-mu="\#(mu)""#), tex)
+            XCTAssertTrue(try MathMLEngine().render(tex, options: .init(provenance: true)).markup.contains(#"data-tex-mu="\#(mu)""#), tex)
         }
     }
 

@@ -16,7 +16,7 @@ public struct HeadlessEngine: Sendable {
         self.openTypeResources = openTypeResources
     }
 
-    public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
+    func renderSource(_ request: HeadlessRequest) throws -> HeadlessResult {
         try cancelled()
         guard !request.documentID.isEmpty, request.documentID.utf8.count <= 1024,
               request.pointSize.isFinite, (1...512).contains(request.pointSize),
@@ -52,7 +52,8 @@ public struct HeadlessEngine: Sendable {
             rendered = try engine.renderWithLayout(request.source, mode: request.mode == .inline ? .inline : .display,
                 backend: backend, outputs: [output], pointSize: request.pointSize, padding: request.padding,
                 color: (f.red, f.green, f.blue, f.alpha), background: (b.red, b.green, b.blue, b.alpha),
-                maxPixels: request.maxPixels, documentID: request.documentID, revision: request.revision, budgets: request.budgets)
+                maxPixels: request.maxPixels, documentID: request.documentID, revision: request.revision, budgets: request.budgets,
+                macros: request.options.macros)
         } catch let failure as FreeTypeEngine.Failure {
             throw HeadlessFailure(HeadlessStage(rawValue: failure.stage.rawValue) ?? .drawing, failure.message, diagnostics: failure.diagnostics)
         }
@@ -88,7 +89,8 @@ public struct HeadlessEngine: Sendable {
                                     text: request.source, profile: .katex0191)
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
-                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets)
+                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
+                               macros: request.options.macros)
         }
         let compiler = TeXCompiler(registry: registry)
         let document: ValidatedNotationDocument
@@ -102,7 +104,7 @@ public struct HeadlessEngine: Sendable {
         let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
         switch try stage(.mathML, { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }) {
         case .exported(let bundle):
-            return HeadlessResult(data: Data(CoreExporter.slim(bundle.markup).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
+            return HeadlessResult(data: Data((request.options.provenance ? bundle.markup : CoreExporter.slim(bundle.markup)).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
                 sourceDocument: bundle.notation.draft.sources.primary, sourceProfile: .katex0191, registry: registry.identity,
                 compilerProducer: compiler.producerRevision, backend: nil, layoutProfile: nil, layoutProducer: nil,
                 rendererRevision: nil, fontResources: bundle.resourceDependencies, metrics: nil, viewport: nil,

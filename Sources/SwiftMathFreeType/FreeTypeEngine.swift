@@ -73,7 +73,8 @@ package final class FreeTypeEngine {
                                   color: (Double, Double, Double, Double) = (0, 0, 0, 1),
                                   background: (Double, Double, Double, Double) = (0, 0, 0, 0),
                                   maxPixels: Int = 16_777_216, documentID: String = "math", revision: UInt64 = 0,
-                                  budgets: EngineBudgets = .init()) throws -> (layout: LayoutResult, outputs: [Rendered]) {
+                                  budgets: EngineBudgets = .init(),
+                                  macros: [String: String] = [:]) throws -> (layout: LayoutResult, outputs: [Rendered]) {
         guard padding.isFinite, (0...1024).contains(padding), !outputs.isEmpty, outputs.count <= 8,
               [color.0, color.1, color.2, color.3, background.0, background.1, background.2, background.3]
                 .allSatisfy({ $0.isFinite && (0...1).contains($0) }),
@@ -86,7 +87,7 @@ package final class FreeTypeEngine {
             }
         }
         let document = SourceDocument(key: .init(documentID: documentID, revision: revision), text: source, profile: .katex0191)
-        return try layout(document, mode: mode, backend: backend, pointSize: pointSize, budgets: budgets) { layout, outline in
+        return try layout(document, mode: mode, backend: backend, pointSize: pointSize, budgets: budgets, macros: macros) { layout, outline in
             (layout, try draw(layout.displayList, padding: padding, color: color, background: background, outputs: outputs,
                               maxPixels: maxPixels, outline: outline))
         }
@@ -101,10 +102,11 @@ package final class FreeTypeEngine {
     private typealias Outline = (FontResource, DrawingPoints, GlyphID) throws -> [PathElement]
 
     private func layout<T>(_ source: SourceDocument, mode: MathMode, backend: Backend, pointSize: Double,
-                           budgets: EngineBudgets, body: (LayoutResult, Outline) throws -> T) throws -> T {
+                           budgets: EngineBudgets, macros: [String: String] = [:],
+                           body: (LayoutResult, Outline) throws -> T) throws -> T {
         guard pointSize.isFinite, (1...512).contains(pointSize) else { throw Failure(.request, "Invalid point size") }
         let size = try DrawingPoints(pointSize)
-        let document = try compile(source, mode: mode, budgets: budgets)
+        let document = try compile(source, mode: mode, budgets: budgets, macros: macros)
         // One layout per backend for every formula, with or without text (ADR 0001, phase B).
         switch backend {
         case .kaTeXFonts:
@@ -137,9 +139,11 @@ package final class FreeTypeEngine {
         return try body(requireLayout(outcome), owner.outline)
     }
 
-    private func compile(_ document: SourceDocument, mode: MathMode, budgets: EngineBudgets) throws -> ValidatedNotationDocument {
+    private func compile(_ document: SourceDocument, mode: MathMode, budgets: EngineBudgets,
+                         macros: [String: String]) throws -> ValidatedNotationDocument {
         let request = try stage(.source) {
-            try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: budgets)
+            try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode, budgets: budgets,
+                               macros: macros)
         }
         let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(request) }
         switch availability {

@@ -459,18 +459,32 @@ package struct CompileRequest: Codable, Hashable, Sendable {
     package let registry: RegistryIdentity
     package let mode: MathMode
     package let budgets: EngineBudgets
+    /// Macros from the render options, expanded like KaTeX's builtins.
+    package let macros: [String: String]
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                budgets: EngineBudgets = .init()) throws {
+                budgets: EngineBudgets = .init(), macros: [String: String] = [:]) throws {
         try sources.validate(budgets: budgets)
+        guard macros.reduce(0, { $0 + $1.key.utf8.count + $1.value.utf8.count }) <= budgets.sourceBytes else {
+            throw ContractError.limitExceeded("macro bytes")
+        }
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
+        self.macros = macros
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros }
     package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
                       mode: c.decode(MathMode.self, forKey: .mode),
-                      budgets: c.decode(EngineBudgets.self, forKey: .budgets))
+                      budgets: c.decode(EngineBudgets.self, forKey: .budgets),
+                      macros: c.decodeIfPresent([String: String].self, forKey: .macros) ?? [:])
+    }
+    /// Requests without macros encode as before.
+    package func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(sources, forKey: .sources); try c.encode(registry, forKey: .registry)
+        try c.encode(mode, forKey: .mode); try c.encode(budgets, forKey: .budgets)
+        if !macros.isEmpty { try c.encode(macros, forKey: .macros) }
     }
 }
 

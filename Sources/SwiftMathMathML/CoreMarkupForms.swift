@@ -32,4 +32,26 @@ extension CoreExporter {
         }
         return String(decoding: result, as: UTF8.self)
     }
+
+    /// KaTeX's rendering of a formula that does not parse when `throwOnError`
+    /// is false (katex.ts renderError): the source text in the error colour,
+    /// with the source as its annotation.
+    package static func errorMarkup(source: String, color: String, display: Bool) -> String {
+        var text = ""
+        for scalar in source.unicodeScalars {
+            switch scalar {
+            case "&": text += "&amp;"
+            case "<": text += "&lt;"
+            case ">": text += "&gt;"
+            case "\"": text += "&quot;"
+            case "'": text += "&apos;"
+            case _ where scalar.value < 0x20: text += "&#\(scalar.value);"
+            default: text.unicodeScalars.append(scalar)
+            }
+        }
+        let open = "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"" + (display ? "block" : "inline") + "\">"
+        let body = "<mtext mathcolor=\"" + color + "\">" + text + "</mtext>"
+        let annotation = "<annotation encoding=\"application/x-tex\">" + text + "</annotation>"
+        return open + "<semantics>" + body + annotation + "</semantics></math>"
+    }
 }

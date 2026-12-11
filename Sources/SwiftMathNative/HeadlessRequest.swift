@@ -63,15 +63,18 @@ public struct HeadlessRequest: Sendable {
     public let background: HeadlessColor
     public let maxPixels: Int
     public let budgets: HeadlessBudgets
+    /// KaTeX's render options: macros, `throwOnError` and `errorColor`, and
+    /// for MathML output `provenance`.
+    public let options: RenderOptions
     package init(source: String, documentID: String = "headless", revision: UInt64 = 0,
                 mode: HeadlessMode = .inline,
                 output: HeadlessOutput, pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
-                maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init()) {
+                maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(), options: RenderOptions = .init()) {
         self.source = source; self.documentID = documentID; self.revision = revision
         self.mode = mode; self.output = output; self.pointSize = pointSize
         self.padding = padding; self.foreground = foreground; self.background = background
-        self.maxPixels = maxPixels; self.budgets = budgets
+        self.maxPixels = maxPixels; self.budgets = budgets; self.options = options
     }
 
     /// A request on the single public source profile.
@@ -79,10 +82,18 @@ public struct HeadlessRequest: Sendable {
                 pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
                 maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(),
+                options: RenderOptions = .init(),
                 documentID: String = "headless", revision: UInt64 = 0) {
         self.init(source: source, documentID: documentID, revision: revision, mode: mode,
                   output: output, pointSize: pointSize, padding: padding, foreground: foreground,
-                  background: background, maxPixels: maxPixels, budgets: budgets)
+                  background: background, maxPixels: maxPixels, budgets: budgets, options: options)
+    }
+
+    /// The same request for another source text.
+    func replacingSource(_ text: String) -> Self {
+        .init(source: text, documentID: documentID, revision: revision, mode: mode, output: output,
+              pointSize: pointSize, padding: padding, foreground: foreground, background: background,
+              maxPixels: maxPixels, budgets: budgets, options: options)
     }
 }
 
@@ -101,7 +112,10 @@ public struct HeadlessViewport: Sendable {
     public let pixelWidth, pixelHeight: Int?
 }
 public struct HeadlessResult: Sendable {
-    public let data: Data
+    public internal(set) var data: Data
+    /// Non-fatal notes; with `throwOnError` false, the errors of a formula
+    /// that was drawn as its source text.
+    public internal(set) var diagnostics: [Diagnostic] = []
     public let mediaType: String
     public let stylesheet: String?
     package let sourceDocument: SourceDocument

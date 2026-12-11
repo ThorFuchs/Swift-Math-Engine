@@ -406,3 +406,24 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), result.data)
     }
 }
+
+final class HeadlessRenderOptionsLinuxTests: XCTestCase {
+    func testMacrosAndErrorFallbackOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let options = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#])
+            let viaMacro = try engine.render(.init(tex: #"\RR^n"#, output: .svg(backend), options: options))
+            let direct = try engine.render(.init(tex: #"\mathbb{R}^n"#, output: .svg(backend)))
+            XCTAssertEqual(viaMacro.data, direct.data, "\(backend)")
+            XCTAssertThrowsError(try engine.render(.init(tex: #"\frac{1"#, output: .svg(backend))))
+            let fallback = try engine.render(.init(tex: #"\frac{1"#, output: .svg(backend),
+                                                   options: .init(throwOnError: false, errorColor: "#c00")))
+            XCTAssertFalse(fallback.diagnostics.isEmpty)
+            XCTAssertTrue(String(decoding: fallback.data, as: UTF8.self).contains("rgb(80.0%,0%,0%)"), "\(backend)")
+        }
+        let mathML = try engine.render(.init(tex: "a<", output: .presentationMathML, options: .init(throwOnError: false)))
+        XCTAssertTrue(mathML.diagnostics.isEmpty)
+        let failed = try engine.render(.init(tex: #"\sqrt{"#, output: .presentationMathML, options: .init(throwOnError: false)))
+        XCTAssertTrue(String(decoding: failed.data, as: UTF8.self).contains(##"<mtext mathcolor="#cc0000">\sqrt{</mtext>"##))
+    }
+}
