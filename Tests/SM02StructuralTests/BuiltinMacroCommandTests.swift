@@ -21,6 +21,28 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"a\kern b"#))
     }
 
+    func testRulesBecomePaddedSpaces() throws {
+        XCTAssertTrue(try plain(#"\rule{1em}{2pt}"#).contains(
+            #"<mpadded height="0em" voffset="0em"><mspace width="1em" height="2pt" mathbackground="currentcolor"></mspace></mpadded>"#))
+        XCTAssertTrue(try plain(#"\rule[-1ex]{2pt}{3ex}"#).contains(#"height="-1ex" depth="1ex" voffset="-1ex""#))
+        XCTAssertThrowsError(try markup(#"\rule{1em}"#))
+        XCTAssertThrowsError(try markup(#"\rule[1em{1em}{1em}"#))
+    }
+
+    func testMathChoicePicksByStyle() throws {
+        XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
+        XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))
+        XCTAssertEqual(try body(#"x^{\mathchoice{D}{T}{S}{SS}}"#), try body(#"x^{{S}}"#))
+        XCTAssertEqual(try body(#"x^{y^{\mathchoice{D}{T}{S}{SS}}}"#), try body(#"x^{y^{{SS}}}"#))
+        XCTAssertThrowsError(try markup(#"\mathchoice{a}{b}{c}"#))
+    }
+
+    func testControlSpacesAreQuarterQuads() throws {
+        for tex in [#"a\ b"#, #"a~b"#, #"a\space b"#, #"a\nobreakspace b"#] {
+            XCTAssertTrue(try plain(tex).contains(#"<mspace width="0.25em"></mspace>"#), tex)
+        }
+    }
+
     func testMacrosExpandToTheirReplacement() throws {
         XCTAssertEqual(try body(#"\N"#), try body(#"\mathbb{N}"#))
         XCTAssertEqual(try body(#"a\implies b"#), try body(#"a\;\Longrightarrow\;b"#))

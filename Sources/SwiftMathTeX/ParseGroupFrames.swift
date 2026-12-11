@@ -69,6 +69,29 @@ final class TeXGroupFrame: TeXParseFrame {
         if spelling.hasPrefix("\\"), let stacked = StackedScript(rawValue: String(spelling.dropFirst())) {
             try m.push(TeXStackedFrame(stacked: stacked, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
         }
+        if spelling == "\\space" || spelling == "\\nobreakspace"
+            || (spelling.count > 1 && spelling.hasPrefix("\\") && spelling.dropFirst().allSatisfy(\.isWhitespace)) {
+            // KaTeX's control space and no-break space: a glyphless math space
+            // as wide as Main's U+00A0, a quarter of the current style's quad.
+            p.cursor += 1
+            m.finishNode(try p.builder.append(.row([]), origin: .init(spans: [p.request.sources.primary.span(token.range)],
+                recipeID: "space:" + spelling), kern: FeatureLength(value: 4.5, unit: .mu)))
+            return
+        }
+        if spelling == "\\mathchoice" {
+            try m.push(TeXMathChoiceFrame(token: token, depth: depth)); return
+        }
+        if spelling == "\\rule" {
+            // KaTeX's rule.ts: an optional shift, then width and height.
+            p.cursor += 1
+            let shift = try p.optionalSizeArgument()
+            let width = try p.featureSizeArgument(depth: depth + 1)
+            let height = try p.featureSizeArgument(depth: depth + 1)
+            let end = max(height.origin.spans.last?.end ?? token.range.upperBound, token.range.upperBound)
+            m.finishNode(try p.builder.append(.row([]), origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)],
+                recipeID: "rule"), rule: RuleIntent(width: width.value, height: height.value, shift: shift)))
+            return
+        }
         if ["\\kern", "\\mkern", "\\hskip", "\\mskip"].contains(spelling) {
             // KaTeX's kern.ts: a primitive taking one size argument.
             p.cursor += 1
@@ -332,6 +355,28 @@ final class TeXMathClassFrame: TeXParseFrame {
         m.finishNode(try p.builder.append(.row([body]),
             origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)], recipeID: "mclass:" + spelling),
             atomClassOverride: resolved))
+    }
+}
+
+/// KaTeX's mathchoice.ts: four arguments, for display, text, script and
+/// scriptscript style. Primitive, so a script may take it bare.
+final class TeXMathChoiceFrame: TeXParseFrame {
+    let token: TeXToken
+    let depth: Int
+    private var alternatives: [NodeID] = []
+    private var started = false
+    init(token: TeXToken, depth: Int) { self.token = token; self.depth = depth }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        if !started { p.cursor += 1; started = true }
+        else { alternatives.append(try m.takeBody().body) }
+        if alternatives.count < 4 {
+            try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1)); return
+        }
+        let end = max(p.span(of: alternatives[3]).end, token.range.upperBound)
+        m.finishNode(try p.builder.append(.row(alternatives),
+            origin: .init(spans: [p.request.sources.primary.span(token.range.lowerBound..<end)], recipeID: "mathchoice"),
+            mathChoice: true))
     }
 }
 

@@ -155,3 +155,18 @@ extension CompatibilityParser {
         return (parsed.value, parsed.isBlank, try .init(spans: [request.sources.primary.span(range)]))
     }
 }
+
+extension CompatibilityParser {
+    /// A bracketed size, as \rule's optional shift; nil when no bracket follows.
+    func optionalSizeArgument() throws -> FeatureLength? {
+        skipSpaces()
+        guard cursor < limit, text(at: cursor) == "[" else { return nil }
+        let start = cursor
+        cursor += 1
+        var value = ""
+        while cursor < limit, text(at: cursor) != "]" { value += text(at: cursor); cursor += 1 }
+        guard cursor < limit else { throw failure(.invalidSyntax, "Unterminated optional size") }
+        cursor += 1
+        return try FeatureSizeSyntax.parse(value, range: tokens[start].range.lowerBound..<tokens[cursor - 1].range.upperBound).value
+    }
+}

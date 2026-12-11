@@ -279,6 +279,9 @@ package struct CoreExporter: CoreExporting {
                     while let (id, inherited) = stack.popLast(), let node = nodes[id] {
                         let active = node.mathStyle ?? inherited
                         if operatorContext, node.glueIntent != nil || node.spaceIntent != nil || node.kern != nil { continue }
+                        if node.mathChoice == true, case .row(let alternatives) = node.kind {
+                            stack.append((alternatives[active.mathChoiceIndex], active)); continue
+                        }
                         if transparent(node) {
                             stack.append(contentsOf: node.kind.children.reversed().map { ($0, active) })
                         } else { flat.append((id, active)) }
@@ -580,6 +583,24 @@ package struct CoreExporter: CoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if node.mathChoice == true {
+                            tag = "mrow"; content = [.node(children[style.mathChoiceIndex], style)]
+                            break
+                        }
+                        if let rule = node.rule {
+                            // KaTeX's rule.ts: an mspace painted in the current
+                            // color inside an mpadded that applies the shift.
+                            let shift = rule.shift ?? FeatureLength(value: 0, unit: .em)
+                            tag = "mpadded"
+                            attributes += " height=\"" + Self.kernWidth(shift) + "\""
+                            if shift.value < 0 {
+                                attributes += " depth=\"" + Self.kernWidth(FeatureLength(value: -shift.value, unit: shift.unit)) + "\""
+                            }
+                            attributes += " voffset=\"" + Self.kernWidth(shift) + "\""
+                            content = [.raw("<mspace width=\"" + Self.kernWidth(rule.width) + "\" height=\""
+                                + Self.kernWidth(rule.height) + "\" mathbackground=\"currentcolor\"></mspace>")]
+                            break
+                        }
                         if let kern = node.kern {
                             // KaTeX's kern.ts exports an mspace; a negative width
                             // becomes a negative inline margin, as for \!.

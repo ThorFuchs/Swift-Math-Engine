@@ -304,6 +304,18 @@ struct Worker {
                     box = try authoringSpace(space, node: node, style: style)
                     break
                 }
+                if node.mathChoice == true {
+                    box = try child(ids[style.math.mathChoiceIndex])
+                    break
+                }
+                if let rule = node.rule {
+                    let width = try FeatureGeometry.lengthPoints(rule.width, nominal: nominal, style: style)
+                    let height = try FeatureGeometry.lengthPoints(rule.height, nominal: nominal, style: style)
+                    let shift = try rule.shift.map { try FeatureGeometry.lengthPoints($0, nominal: nominal, style: style) } ?? 0
+                    box = Box(); box.addRule(x: 0, y: shift, width: width, height: height, node: node.id)
+                    box.width = width; box.height = height + shift; box.depth = -shift
+                    break
+                }
                 if let kern = node.kern {
                     box = Box(); box.width = try FeatureGeometry.lengthPoints(kern, nominal: nominal, style: style); box.isGlue = true
                     break

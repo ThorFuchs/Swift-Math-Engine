@@ -7,6 +7,12 @@ package enum MathVariant: String, Codable, Hashable, Sendable { case normal, ita
 package enum AtomRole: String, Codable, Hashable, Sendable { case identifier, number, symbol, text }
 package enum LimitsPolicy: String, Codable, Hashable, Sendable { case display, always, never }
 package enum AttachmentPlacement: String, Codable, Hashable, Sendable { case side, operatorDefault, limits }
+extension MathStyle {
+    /// The argument of \mathchoice that this style picks.
+    package var mathChoiceIndex: Int {
+        switch self { case .display: 0; case .text: 1; case .script: 2; case .scriptScript: 3 }
+    }
+}
 package enum FractionStyle: String, Codable, Hashable, Sendable { case inherited, display, text }
 
 /// Closed first-slice vocabulary. Extension requires a new contract revision and backend dispositions.
@@ -98,6 +104,10 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let stacked: StackedScript?
     /// KaTeX's kern.ts: \kern, \mkern, \hskip and \mskip as an empty row.
     package let kern: FeatureLength?
+    package let rule: RuleIntent?
+    /// KaTeX's mathchoice.ts: a row of four arguments of which the current
+    /// style picks one, transparent to the surrounding spacing.
+    package let mathChoice: Bool?
     /// A color command's paint for this row and everything inside it.
     package let color: MathColor?
     package let atomClassOverride: AtomClass?
@@ -121,8 +131,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
-                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: FeatureLength? = nil) {
-        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: FeatureLength? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) {
+        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern; self.rule = rule; self.mathChoice = mathChoice
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -241,6 +251,18 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 guard case .scripts(let base, _, .some, .limits) = node.kind, case .row(let empty)? = (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.kind,
                       empty.isEmpty, node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
                     throw ContractError.invalid("An extensible arrow is a limits script over an empty base")
+                }
+            }
+            if let choice = node.mathChoice {
+                guard choice, case .row(let children) = node.kind, children.count == 4, node.kern == nil, node.rule == nil,
+                      node.spaceIntent == nil, node.glueIntent == nil, node.atomClassOverride == nil, node.fenceIntent == nil else {
+                    throw ContractError.invalid("A math choice is one row of four alternatives")
+                }
+            }
+            if node.rule != nil {
+                guard case .row(let children) = node.kind, children.isEmpty, node.kern == nil, node.spaceIntent == nil,
+                      node.glueIntent == nil, node.atomClassOverride == nil else {
+                    throw ContractError.invalid("A rule is one empty row")
                 }
             }
             if node.kern != nil {

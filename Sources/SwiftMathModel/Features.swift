@@ -74,6 +74,15 @@ package enum FractionThickness: Codable, Hashable, Sendable {
 package enum FeatureLengthUnit: String, Codable, Hashable, Sendable, CaseIterable {
     case pt, mm, cm, `in`, bp, pc, dd, cc, nd, nc, sp, px, em, ex, mu
 }
+/// KaTeX's rule.ts: \rule[shift]{width}{height}, a filled rectangle.
+package struct RuleIntent: Codable, Hashable, Sendable {
+    package let width: FeatureLength
+    package let height: FeatureLength
+    package let shift: FeatureLength?
+    package init(width: FeatureLength, height: FeatureLength, shift: FeatureLength?) {
+        self.width = width; self.height = height; self.shift = shift
+    }
+}
 package struct FeatureLength: Codable, Hashable, Sendable {
     package let value: Double
     package let unit: FeatureLengthUnit

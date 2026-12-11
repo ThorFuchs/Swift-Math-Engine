@@ -191,6 +191,10 @@ final class HeadlessEngineLinuxTests: XCTestCase {
             XCTAssertEqual(try width(#"a\kern1em b"#) - (try width("ab")), 20, accuracy: 1e-6, "\(backend)")
             XCTAssertLessThan(try width(#"a\mkern-6mu b"#), try width("ab"), "\(backend)")
             XCTAssertEqual(try width(#"\N"#), try width(#"\mathbb{N}"#), accuracy: 1e-6, "\(backend)")
+            let rule = try XCTUnwrap(engine.render(.init(tex: #"\rule[-0.5em]{2em}{1em}"#, output: .pdf(backend))).metrics)
+            XCTAssertEqual(rule.advance.value, 40, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(rule.ascent.value, 10, accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(rule.descent.value, 10, accuracy: 1e-6, "\(backend)")
             XCTAssertEqual(try width(#"a\coloneqq b"#), try width(#"a\mathrel{\vcentcolon\mathrel{\mkern-1.2mu}=}b"#), accuracy: 1e-6, "\(backend)")
         }
     }

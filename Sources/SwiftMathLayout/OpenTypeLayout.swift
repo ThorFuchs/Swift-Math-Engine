@@ -595,6 +595,19 @@ private struct OpenTypeWorker {
             var box = OpenTypeBox(); box.atomClass = .ordinary; box.spacingStyle = style.math; box.spacingSize = size
             values.append(box); return
         }
+        if let rule = node.rule {
+            func points(_ length: FeatureLength) throws -> Double {
+                try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data)
+            }
+            let width = try points(rule.width), height = try points(rule.height), shift = try rule.shift.map(points) ?? 0
+            guard remainingRules >= 1 else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= 1
+            var box = OpenTypeBox(); box.spacingStyle = style.math; box.spacingSize = size
+            box.rules.append(.init(x: 0, y: shift, width: width, height: height, node: node.id))
+            box.ink = Ink(minX: 0, minY: shift, maxX: width, maxY: shift + height)
+            box.width = width; box.logicalTop = shift + height; box.logicalBottom = shift
+            values.append(box); return
+        }
         if let kern = node.kern {
             var box = OpenTypeBox(); box.isExplicitGlue = true
             box.spacingStyle = style.math; box.spacingSize = size
@@ -766,7 +779,9 @@ private struct OpenTypeWorker {
             }
             result = box
         case .row:
-            if let fence = node.fenceIntent {
+            if node.mathChoice == true {
+                result = children[style.math.mathChoiceIndex]
+            } else if let fence = node.fenceIntent {
                 result = try buildFence(node,fence:fence,body:children[0],style:style,size:size)
             } else {
                 var box = try row(children,style:style,size:size)
