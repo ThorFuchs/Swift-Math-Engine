@@ -292,6 +292,8 @@ struct Worker {
                 case .fraction(let numerator, _, _, _): next = child == numerator ? style.numerator : style.denominator
                 // Pinned sqrt.ts: cramped radicand; degree always uncramped SCRIPTSCRIPT.
                 case .radical(let radicand, _): next = child == radicand ? style.cramp : style.explicit(.scriptScript)
+                // cd.ts cdlabel: both labels of a vertical arrow in style.sup().
+                case .scripts(let base, _, _, _) where node.arrow?.isVertical == true: next = child == base ? style : style.sup
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
                 case .table(_, let intent): next = style.explicit(intent.cellStyle)
                 case .group where node.decorationIntent != nil:
@@ -374,6 +376,8 @@ struct Worker {
             case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
                 box = try stackedScript(node, node.stacked!, base: base, lower: try lower.map(child), upper: try upper.map(child),
                                         style: style, nodes: nodes, boxes: boxes)
+            case .scripts(let base, let lower?, let upper?, _) where node.arrow?.isVertical == true:
+                box = try diagramVerticalArrow(node, arrow: try child(base), left: try child(lower), right: try child(upper), style: style)
             case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
                 box = try extensibleArrow(node, node.arrow!, upper: try child(upper), lower: try lower.map(child),
                                           style: style, work: &featureBudget)

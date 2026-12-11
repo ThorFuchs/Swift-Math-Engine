@@ -293,6 +293,20 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testCommutativeDiagramsOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        let tex = #"\begin{CD}X @<{f\circ g}<\mathrm{h}< Y @. Z\\ @VgVyV @| @AqApA\\ U @>>> V @= W\end{CD}"#
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let metrics = try XCTUnwrap(engine.render(.init(tex: tex, mode: .display, output: .pdf(backend))).metrics)
+            let x = try XCTUnwrap(engine.render(.init(tex: "X", mode: .display, output: .pdf(backend))).metrics)
+            // Three rows on a 3ex baselineskip with \jot, three columns around 3em arrows.
+            XCTAssertGreaterThan(metrics.ascent.value + metrics.descent.value, 4*(x.ascent.value + x.descent.value), "\(backend)")
+            XCTAssertGreaterThan(metrics.advance.value, 7*x.advance.value, "\(backend)")
+            XCTAssertNoThrow(try engine.render(.init(tex: tex, mode: .display, output: .svg(backend))), "\(backend)")
+            XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .svg(backend))), "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

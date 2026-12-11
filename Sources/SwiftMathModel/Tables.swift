@@ -13,6 +13,9 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     /// A formula with a top-level \tag: one centred cell and its label. Not
     /// an authored environment; its name cannot be spelled in \begin.
     case tagged = "@tagged"
+    /// KaTeX's cd.ts commutative diagram: objects and arrows on a grid,
+    /// display mode only. An extension outside the pinned manifests.
+    case cd = "CD"
 
     package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split,.align,.gather,.alignat,.equation]
     /// The starred environment whose layout a numbered one shares.
@@ -37,7 +40,7 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     package var cellStyle: MathStyle {
         switch unnumbered {
         case .smallmatrix, .subarray: .script
-        case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split: .display
+        case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split, .cd: .display
         default: .text
         }
     }
@@ -113,6 +116,7 @@ package enum TableContract {
         } else if e.isStarred {
             guard Set(intent.columnAlignments).count <= 1 else { throw ContractError.invalid("Starred matrix alignment must be uniform") }
         } else if !e.isArray {
+            // CD's columns are centered too.
             guard intent.columnAlignments.allSatisfy({ $0 == .center }) else { throw ContractError.invalid("Matrix columns must be centered") }
         }
         if e == .split, c > 2 { throw ContractError.invalid("Split requires at most two columns") }

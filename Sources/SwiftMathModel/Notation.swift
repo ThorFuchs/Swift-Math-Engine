@@ -256,7 +256,13 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     throw ContractError.invalid("A box command applies to a plain group")
                 }
             }
-            if node.arrow != nil {
+            if let arrow = node.arrow, arrow.isVertical {
+                guard case .scripts(let base, _, _, .side) = node.kind,
+                      (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.delimiterIntent != nil,
+                      node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
+                    throw ContractError.invalid("A vertical diagram arrow is a delimiter with side labels")
+                }
+            } else if node.arrow != nil {
                 guard case .scripts(let base, _, .some, .limits) = node.kind, case .row(let empty)? = (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.kind,
                       empty.isEmpty, node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
                     throw ContractError.invalid("An extensible arrow is a limits script over an empty base")

@@ -13,6 +13,8 @@ struct EnvironmentWindows {
     var endNameRange: Range<Int>? = nil
     /// Each row's label window (EquationTagStage's \@rowlabel), when any row has one.
     var labels: [Range<Int>?]? = nil
+    /// A {CD} environment's cells and arrows, one per window in `rows`.
+    var diagram: [[DiagramCellPlan]]? = nil
 }
 
 extension CompatibilityParser {
@@ -298,6 +300,14 @@ extension CompatibilityParser {
         let name = try environmentName(at: cursor)
         guard let environment = registry.tableEnvironment(named: name.name) else {
             throw failure(.unsupportedFeature, "Environment is outside the explicit primary selection: " + name.name)
+        }
+        if environment == .cd {
+            // cd.ts validateAmsEnvironmentContext.
+            guard request.mode == .display else { throw failure(.invalidSyntax, "{CD} can be used only in display mode.") }
+            cursor = name.after
+            let plan = try diagramWindows(bodyStart: cursor, depth: depth)
+            return TeXEnvironmentPlan(environment: .cd, preamble: [], singleAlignment: .center, alignmentPairs: nil, plan: plan,
+                start: start, rootRecipe: "table:CD", depth: depth, displayProvenance: nil, ownsEnvironment: true)
         }
         if environment.isDisplayEnvironment {
             guard featureContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }

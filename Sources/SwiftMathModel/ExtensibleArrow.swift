@@ -6,10 +6,28 @@ package enum ExtensibleArrow: String, Codable, Hashable, Sendable, CaseIterable 
     case xleftharpoondown, xleftharpoonup, xrightleftharpoons, xleftrightharpoons, xlongequal
     case xtwoheadrightarrow, xtwoheadleftarrow, xtofrom, xrightleftarrows
     case xrightequilibrium, xleftequilibrium
+    /// cd.ts's arrows, made only by the {CD} environment, never spelled:
+    /// \\cdrightarrow, \\cdleftarrow and \\cdlongequal stretch like
+    /// \xrightarrow with a 3em minimum; the vertical ones are a \Big arrow
+    /// with a label on either side.
+    case cdrightarrow, cdleftarrow, cdlongequal, cduparrow, cddownarrow, cdvert
 
     package init?(command: String) {
-        guard command.hasPrefix("\\") else { return nil }
-        self.init(rawValue: String(command.dropFirst()))
+        guard command.hasPrefix("\\"), let arrow = Self(rawValue: String(command.dropFirst())), !arrow.isDiagram else { return nil }
+        self = arrow
+    }
+    /// One of the {CD} environment's arrows.
+    package var isDiagram: Bool { [.cdrightarrow, .cdleftarrow, .cdlongequal, .cduparrow, .cddownarrow, .cdvert].contains(self) }
+    /// A {CD} arrow between rows: a \Big delimiter base with a side label each way.
+    package var isVertical: Bool { [.cduparrow, .cddownarrow, .cdvert].contains(self) }
+    /// The \Big delimiter of a vertical {CD} arrow.
+    package var verticalDelimiter: String? {
+        switch self {
+        case .cduparrow: "\\uparrow"
+        case .cddownarrow: "\\downarrow"
+        case .cdvert: "\\Vert"
+        default: nil
+        }
     }
 
     /// stretchy.ts stretchyCodePoint: the MathML operator.
@@ -32,7 +50,12 @@ package enum ExtensibleArrow: String, Codable, Hashable, Sendable, CaseIterable 
         case .xleftrightharpoons, .xleftequilibrium: "\u{21CB}"
         case .xtwoheadleftarrow: "\u{219E}"
         case .xtwoheadrightarrow: "\u{21A0}"
-        case .xlongequal: "="
+        case .xlongequal, .cdlongequal: "="
+        case .cdrightarrow: "\u{2192}"
+        case .cdleftarrow: "\u{2190}"
+        case .cduparrow: "\u{2191}"
+        case .cddownarrow: "\u{2193}"
+        case .cdvert: "\u{2225}"
         case .xtofrom, .xrightleftarrows: "\u{21C4}"
         }
     }

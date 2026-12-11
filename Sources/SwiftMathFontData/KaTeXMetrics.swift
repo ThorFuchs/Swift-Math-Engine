@@ -60,7 +60,7 @@ package enum KaTeXPreparationContext: String, Codable, CaseIterable, Hashable, S
         if environment.isDisplayEnvironment || TableEnvironment.primary.contains(environment) { return true }
         // Finite activated tier, not implicit admission of future enum cases.
         return [TableEnvironment.matrixStar, .pmatrixStar, .bmatrixStar, .BmatrixStar, .vmatrixStar,
-                .VmatrixStar, .subarray, .aligned, .gathered, .alignedat, .tagged].contains(environment)
+                .VmatrixStar, .subarray, .aligned, .gathered, .alignedat, .tagged, .cd].contains(environment)
     }
 
     /// Exact independent authority, checked before font loading and again when

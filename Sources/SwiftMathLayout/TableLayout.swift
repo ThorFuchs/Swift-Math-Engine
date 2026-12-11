@@ -50,8 +50,10 @@ extension Worker {
         let stretch = intent.isCases ? 1.2 : (intent.isSmall ? 0.5 : 1)
         // Pinned ptPerEm=10; row struts use the table's outer style em while
         // cells have already been measured in the absolute forced cell style.
-        let skip = 1.2 * stretch * em
-        let halfGap = intent.isSmall ? 0.2778 * 0.7 * nominal : 0.5 * em
+        // cd.ts: a 3ex baselineskip and a quarter em on either side of each column.
+        let diagram = intent.environment == .cd
+        let skip = diagram ? 3 * style.parameters.xHeight * em : 1.2 * stretch * em
+        let halfGap = intent.isSmall ? 0.2778 * 0.7 * nominal : (diagram ? 0.25 : 0.5) * em
         var before = Array(repeating: halfGap, count: columns)
         var after = Array(repeating: halfGap, count: columns)
         if columns > 0 {
@@ -116,7 +118,7 @@ extension Worker {
             let geometry = try TableLayoutGeometry.measure(cells, alignmentFractions: alignments,
                 beforeGaps: before, afterGaps: after, strutHeight: 0.7 * skip, strutDepth: 0.3 * skip,
                 axis: style.parameters.axis * em,
-                interRowDepth: (intent.isAlignment || intent.environment == .gathered || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
+                interRowDepth: (intent.isAlignment || intent.environment == .gathered || diagram || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
                 rowGaps: rowGaps, horizontalRuleCounts: horizontal, verticalRuleCounts: vertical,
                 ruleThickness: max(style.parameters.arrayRuleWidth, AuthoringContract.minimumRuleThickness) * em,
                 repeatedHorizontalSeparation: 0.25 * em,

@@ -793,7 +793,8 @@ private struct OpenTypeWorker {
             pending.append(.finish(node,style,size,first,1+(upper == nil ? 0:1)+(lower == nil ? 0:1)))
             // The old worker visits upper before lower, although the
             // notation carrier lists lower before upper.
-            if let lower { pending.append(.enter(lower,style.lower,depth+1,nil)) }
+            // cd.ts cdlabel: both labels of a vertical arrow in style.sup().
+            if let lower { pending.append(.enter(lower,node.arrow?.isVertical == true ? style.upper : style.lower,depth+1,nil)) }
             if let upper { pending.append(.enter(upper,style.upper,depth+1,nil)) }
             pending.append(.enter(base,style,depth+1,nil))
         default:
@@ -879,8 +880,12 @@ private struct OpenTypeWorker {
         case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
             result = try stackedScript(node, base: base, children[0], upper: upper == nil ? nil : children[1],
                                        lower: lower == nil ? nil : children[upper == nil ? 1 : 2], size: size)
+        case .scripts(_, .some, .some, _) where node.arrow?.isVertical == true:
+            let labelSize = try metrics.size(for: style.upper.math, at: style.size, nominal: request.nominalSize)
+            result = try diagramVerticalArrow(arrow: children[0], left: children[2], right: children[1], size: size, labelSize: labelSize)
         case .scripts(_, let lower, .some, _) where node.arrow != nil:
-            result = try extensibleArrow(node, upper: children[1], lower: lower == nil ? nil : children[2], size: size)
+            let labelSize = try metrics.size(for: style.upper.math, at: style.size, nominal: request.nominalSize)
+            result = try extensibleArrow(node, upper: children[1], lower: lower == nil ? nil : children[2], size: size, labelSize: labelSize)
         case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
@@ -930,15 +935,32 @@ private struct OpenTypeWorker {
         return result
     }
 
+    /// cd.ts's vertical arrow: the \Big arrow and a label on either side.
+    private mutating func diagramVerticalArrow(arrow: OpenTypeBox, left: OpenTypeBox, right: OpenTypeBox,
+                                               size: DrawingPoints, labelSize: DrawingPoints) throws -> OpenTypeBox {
+        var result = OpenTypeBox()
+        result.spacingStyle = arrow.spacingStyle; result.spacingSize = arrow.spacingSize
+        try append(Self.atomic(arrow), to: &result)
+        for (label, isLeft) in [(left, true), (right, false)] {
+            let place = try DiagramArrowGeometry.label(left: isLeft, width: label.width, depth: -label.bottom,
+                arrowWidth: arrow.width, arrowDepth: -arrow.bottom, em: size.value, labelEm: labelSize.value,
+                strut: DiagramArrowGeometry.openTypeStrut)
+            try append(Self.atomic(label), to: &result, x: place.x, y: place.baseline)
+        }
+        result.width = arrow.width; result.logicalTop = arrow.top; result.logicalBottom = arrow.bottom
+        result.atomClass = .ordinary
+        return result
+    }
+
     /// KaTeX's arrow.ts with its stretchy.ts paths, on the OpenType face's axis.
     private mutating func extensibleArrow(_ node: NotationNode, upper: OpenTypeBox, lower: OpenTypeBox?,
-                                          size: DrawingPoints) throws -> OpenTypeBox {
+                                          size: DrawingPoints, labelSize: DrawingPoints) throws -> OpenTypeBox {
         guard let arrow = node.arrow else { throw ContractError.invalid("Missing extensible arrow") }
         let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
         let plan = try ExtensibleArrowGeometry.plan(arrow,
             upper: .init(width: upper.width, height: upper.top, depth: -upper.bottom),
             lower: lower.map { .init(width: $0.width, height: $0.top, depth: -$0.bottom) },
-            em: size.value, axis: axis)
+            em: size.value, labelEm: labelSize.value, axis: axis)
         let cost = plan.paths.reduce(0) { $0 + $1.elementCount + 1 }
         guard remainingRules >= plan.paths.count else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
         remainingRules -= plan.paths.count
@@ -1082,16 +1104,20 @@ private struct OpenTypeWorker {
         // separation alone uses its reset script size (array.ts:312-333).
         let implicitPoint = ownerSize.value/10
         let stretch = intent.environment.isSmall ? 0.5 : intent.isCases ? 1.2 : 1
-        let baselineSkip = 12*implicitPoint*stretch
+        // cd.ts: a 3ex baselineskip (KaTeX's 0.431em x-height, an implicit em
+        // constant like the others), a quarter em either side of each column
+        // and \jot between rows.
+        let diagram = intent.environment == .cd
+        let baselineSkip = diagram ? 3*0.43055*ownerSize.value : 12*implicitPoint*stretch
         let strutTop = 0.7*baselineSkip, strutDepth = 0.3*baselineSkip
-        let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : 5*implicitPoint
+        let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : diagram ? 2.5*implicitPoint : 5*implicitPoint
         var gaps = Array(repeating:2*halfColumn,count:max(0,intent.columnAlignments.count-1))
         if intent.environment.isAlignment {
             let noPairSpace = intent.environment == .alignedat || intent.environment.unnumbered == .alignatStar
             for i in gaps.indices { gaps[i] = i.isMultiple(of:2) || noPairSpace ? 0 : ownerSize.value }
         }
         var rowGaps = Array(repeating:0.0,count:max(0,rows.count-1))
-        if intent.environment.isAlignment || [.gathered,.gatherStar].contains(intent.environment.unnumbered) {
+        if intent.environment.isAlignment || diagram || [.gathered,.gatherStar].contains(intent.environment.unnumbered) {
             let jot = 3*implicitPoint
             rowGaps = Array(repeating:jot,count:rowGaps.count)
         }

@@ -32,6 +32,8 @@ final class TeXEnvironmentFrame: TeXParseFrame {
     private var row: [NodeID] = []
     private var r = 0, c = 0
     private var waiting = false, labeling = false
+    /// A {CD} arrow's labels read so far.
+    private var arrowLabels: [NodeID] = [], arrowLabeling = false
     init(depth: Int, primitive: Bool, substack: Bool = false, tagged: Bool = false) {
         self.depth = depth; self.primitive = primitive; self.substack = substack; self.tagged = tagged
     }
@@ -63,7 +65,18 @@ final class TeXEnvironmentFrame: TeXParseFrame {
             } else { row.append(original) }
             c += 1; waiting = false
         }
+        if arrowLabeling {
+            arrowLabels.append(try m.takeNode()); arrowLabeling = false
+        }
         while r < spec.plan.rows.count {
+            if let diagram = spec.plan.diagram, c < diagram[r].count, case .arrow(let arrow, let labels, let at, let end) = diagram[r][c] {
+                if arrowLabels.count < labels.count {
+                    arrowLabeling = true
+                    try m.descend(self, TeXEnvironmentCellFrame(window: labels[arrowLabels.count], depth: spec.depth)); return
+                }
+                row.append(try p.diagramArrow(arrow, labels: arrowLabels, at: at, end: end))
+                arrowLabels = []; c += 1; continue
+            }
             if c < spec.plan.rows[r].count {
                 waiting = true
                 try m.descend(self, TeXEnvironmentCellFrame(window: spec.plan.rows[r][c], depth: spec.depth)); return

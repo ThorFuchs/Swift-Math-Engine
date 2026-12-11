@@ -801,6 +801,8 @@ package struct CoreExporter: CoreExporting {
                         // KaTeX's tagged and numbered equations: the table spans the
                         // line, glue cells centre the rows and each label ends its row.
                         if intent.hasLabels { attributes += " width=\"100%\"" }
+                        // cd.ts: \enskip between columns and a quarter em between rows.
+                        if intent.environment == .cd { attributes += " rowspacing=\"0.25em\" columnspacing=\"0.5em\"" }
                         let labels = intent.labels(rows)
                         if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
@@ -996,13 +998,25 @@ package struct CoreExporter: CoreExporting {
                         tag = "mo"; attributes += " largeop=\"true\" movablelimits=\"false\""
                         if symbolContext { attributes += " lspace=\"0em\" rspace=\"0em\"" }
                         content = [.raw(try XMLWriter.escape(text))]
+                    case .scripts(let base, let lower, let upper, _) where node.arrow?.isVertical == true:
+                        // cd.ts: \Big of the arrow between zero-width script labels,
+                        // the left one pulled back by its own width.
+                        tag = "mrow"
+                        guard let lower, let upper else { content = [.node(base, style)]; break }
+                        elementCount += 6
+                        guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Diagram arrow element budget exhausted") }
+                        let open = "<mstyle displaystyle=\"false\" scriptlevel=\"1\"><mpadded width=\"0\""
+                        content = [.raw("<mrow>" + open + " lspace=\"-1width\" voffset=\"0.7em\"><mrow>"), .node(lower, Self.scriptStyle(style)),
+                                   .raw("</mrow></mpadded></mstyle>"), .node(base, style),
+                                   .raw(open + " voffset=\"0.7em\"><mrow>"), .node(upper, Self.scriptStyle(style)), .raw("</mrow></mpadded></mstyle></mrow>")]
                     case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
                         // KaTeX arrow.ts mathmlBuilder: a stretchy operator under and
                         // over its arguments, each padded 0.3em on either side.
                         elementCount += lower == nil ? 2 : 3
                         guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Arrow element budget exhausted") }
                         tag = lower == nil ? "mover" : "munderover"
-                        content = [.raw("<mo stretchy=\"true\" minsize=\"1.75em\">" + (try XMLWriter.escape(node.arrow!.mathMLOperator)) + "</mo>")]
+                        let minimum = node.arrow!.isDiagram ? "3.0em" : "1.75em"
+                        content = [.raw("<mo stretchy=\"true\" minsize=\"" + minimum + "\">" + (try XMLWriter.escape(node.arrow!.mathMLOperator)) + "</mo>")]
                         let padded = CoreEvent.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), close = CoreEvent.raw("</mpadded>")
                         if let lower { content += [padded, .node(lower, Self.scriptStyle(style)), close] }
                         content += [padded, .node(upper, Self.scriptStyle(style)), close]

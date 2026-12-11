@@ -58,6 +58,8 @@ Everything drawn natively also exports as MathML. The other way round, MathML co
 | 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,892 / 2,911 / 2,911 | 1,421 / 1,429 / 1,429 | 217 / 212 / 212 |
 | 2026-12-11 | HTML extensions, `\verb`, `\H` in math, reflectbox and `\mapsfrom`, no-break space, struts, clamped advance (MathML) | 2,927 of 2,934 | 1,453 of 1,456 | 217 |
 | 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,910 / 2,927 / 2,927 | 1,445 / 1,452 / 1,452 | 217 / 212 / 212 |
+| 2026-12-11 | Commutative diagrams (`{CD}`), x-arrow label padding in the label's em (MathML) | 2,934 of 2,934 | 1,456 of 1,456 | 217 |
+| 2026-12-11 | The same natively: KaTeX fonts / STIX Two / IBM Plex | 2,917 / 2,934 / 2,934 | 1,448 / 1,455 / 1,455 | 217 / 212 / 212 |
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 

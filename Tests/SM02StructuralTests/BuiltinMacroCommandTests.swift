@@ -128,6 +128,34 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertTrue(try plain(#"\mapsfrom"#).contains("↦"))
     }
 
+    func testCommutativeDiagrams() throws {
+        func display(_ tex: String) throws -> String {
+            try MathMLEngine().render(tex, mode: .display).markup
+                .replacingOccurrences(of: #" data-[a-z-]+="[^"]*""#, with: "", options: .regularExpression)
+        }
+        // cd.ts: KaTeX's table spacing, a 3em horizontal arrow with its labels.
+        let horizontal = try display(#"\begin{CD}A @>a>b> B @<<< C\end{CD}"#)
+        XCTAssertTrue(horizontal.contains(#"<mtable rowspacing="0.25em" columnspacing="0.5em">"#))
+        XCTAssertTrue(horizontal.contains(#"<munderover><mo stretchy="true" minsize="3.0em">→</mo>"#))
+        XCTAssertTrue(horizontal.contains(#"<mo stretchy="true" minsize="3.0em">←</mo>"#))
+        XCTAssertEqual(horizontal.components(separatedBy: "<mtd").count - 1, 5)
+        // A vertical arrow: \Big delimiter between zero-width script labels.
+        let vertical = try display(#"\begin{CD}A\\ @VfVgV @AAA @| @.\\ B\end{CD}"#)
+        XCTAssertTrue(vertical.contains(#"<mpadded width="0" lspace="-1width" voffset="0.7em"><mrow><mi>f</mi></mrow></mpadded>"#))
+        XCTAssertTrue(vertical.contains(#"minsize="1.8em" maxsize="1.8em">↓</mo>"#))
+        XCTAssertTrue(vertical.contains(#"minsize="1.8em" maxsize="1.8em">↑</mo>"#))
+        XCTAssertTrue(vertical.contains(#"maxsize="1.8em">∥</mo>"#))
+        XCTAssertEqual(vertical.components(separatedBy: "<mtr>").count - 1, 3)
+        XCTAssertTrue(try display(#"\begin{CD}A @= B\end{CD}"#).contains(#"minsize="3.0em">=</mo>"#))
+        // A final empty row is dropped; \cr also ends a row.
+        XCTAssertEqual(try display(#"\begin{CD}A\cr B\\\end{CD}"#).components(separatedBy: "<mtr>").count - 1, 2)
+        // Display mode only, and every arrow is complete.
+        XCTAssertThrowsError(try MathMLEngine().render(#"\begin{CD}A\end{CD}"#, mode: .inline))
+        for tex in [#"\begin{CD}A @>a B\end{CD}"#, #"\begin{CD}A @x B\end{CD}"#, #"\begin{CD}A @>a>b> B"#] {
+            XCTAssertThrowsError(try MathMLEngine().render(tex, mode: .display), tex)
+        }
+    }
+
     func testEquationNumbersAndTags() throws {
         func display(_ tex: String) throws -> String {
             try MathMLEngine().render(tex, mode: .display).markup

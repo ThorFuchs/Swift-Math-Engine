@@ -2,7 +2,10 @@ import SwiftMathModel
 
 /// KaTeX's arrow.ts htmlBuilder with stretchy.ts katexImagesData, in the
 /// caller's absolute units, y up. The arrow is centred on the math axis; the
-/// arguments sit 2mu above and below it and are padded 0.5em on either side.
+/// arguments sit 2mu above and below it, padded in their own size's em:
+/// 0.5em on either side (.x-arrow-pad), or 0.27778em before and 0.55556em
+/// after for the {CD} arrows (.cd-arrow-pad), as katex.css sets them on the
+/// arguments' own sized spans.
 enum ExtensibleArrowGeometry {
     struct Extent { let width, height, depth: Double }
     struct Plan {
@@ -45,12 +48,21 @@ enum ExtensibleArrowGeometry {
         case .xrightleftarrows: .init(paths: ["baraboveleftarrow", "rightarrowabovebar"], minimum: 1.75, viewHeight: 901, align: nil)
         case .xrightequilibrium: .init(paths: ["baraboveshortleftharpoon", "rightharpoonaboveshortbar"], minimum: 1.75, viewHeight: 716, align: nil)
         case .xleftequilibrium: .init(paths: ["shortbaraboveleftharpoon", "shortrightharpoonabovebar"], minimum: 1.75, viewHeight: 716, align: nil)
+        // CD minwidth 2.5pc.
+        case .cdrightarrow: .init(paths: ["rightarrow"], minimum: 3.0, viewHeight: 522, align: .right)
+        case .cdleftarrow: .init(paths: ["leftarrow"], minimum: 3.0, viewHeight: 522, align: .left)
+        case .cdlongequal: .init(paths: ["longequal"], minimum: 3.0, viewHeight: 334, align: .left)
+        // A vertical {CD} arrow is a \Big delimiter, never a stretched path.
+        case .cduparrow, .cddownarrow, .cdvert: .init(paths: [], minimum: 0, viewHeight: 0, align: nil)
         }
     }
 
-    static func plan(_ arrow: ExtensibleArrow, upper: Extent, lower: Extent?, em: Double, axis: Double) throws -> Plan {
-        let r = recipe(arrow), pad = 0.5 * em, gap = 0.111 * em
-        let width = max(upper.width + 2 * pad, (lower?.width ?? 0) + 2 * pad, r.minimum * em)
+    static func plan(_ arrow: ExtensibleArrow, upper: Extent, lower: Extent?, em: Double, labelEm: Double, axis: Double) throws -> Plan {
+        let r = recipe(arrow), gap = 0.111 * em
+        guard !r.paths.isEmpty else { throw ContractError.invalid("A vertical diagram arrow has no stretched path") }
+        let diagram = arrow.isDiagram
+        let before = (diagram ? 0.27778 : 0.5) * labelEm, after = (diagram ? 0.55556 : 0.5) * labelEm
+        let width = max(upper.width + before + after, (lower?.width ?? 0) + before + after, r.minimum * em)
         guard width <= 400 * em else {
             throw ContractError.limitExceeded("Extensible arrow exceeds the finite pinned 400em path envelope")
         }
@@ -75,8 +87,9 @@ enum ExtensibleArrowGeometry {
                       clip: .init(minX: 0.498 * width, minY: bottom, maxX: width, maxY: top))]
         }
         try FeatureGeometry.finite([width, top, bottom, upperBaseline, lowerBaseline])
-        return .init(width: width, upperX: (width - upper.width) / 2, upperBaseline: upperBaseline,
-                     lowerX: (width - (lower?.width ?? 0)) / 2, lowerBaseline: lowerBaseline,
+        // Each padded argument is centred, its ink after the leading padding.
+        return .init(width: width, upperX: (width - upper.width - before - after) / 2 + before, upperBaseline: upperBaseline,
+                     lowerX: (width - (lower?.width ?? 0) - before - after) / 2 + before, lowerBaseline: lowerBaseline,
                      arrowTop: top, arrowBottom: bottom, paths: paths)
     }
 }
@@ -88,7 +101,7 @@ extension Worker {
         let plan = try ExtensibleArrowGeometry.plan(arrow,
             upper: .init(width: upper.width, height: upper.height, depth: upper.depth),
             lower: lower.map { .init(width: $0.width, height: $0.height, depth: $0.depth) },
-            em: em, axis: style.parameters.axis * em)
+            em: em, labelEm: nominal * style.sup.multiplier, axis: style.parameters.axis * em)
         try work.charge(plan.paths, limit: request.notation.budgets.drawOperations, enforcePartLimit: true)
         try preflightCombination([upper] + (lower.map { [$0] } ?? []), additionalOperations: plan.paths.count * 4)
         var result = Box()
