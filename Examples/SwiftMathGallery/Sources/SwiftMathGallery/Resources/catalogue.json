@@ -1,0 +1,7554 @@
+{
+ "katex": "0.19.1",
+ "pages": [
+  {
+   "id": "functions",
+   "title": "Supported Functions",
+   "file": "supported.md",
+   "sections": [
+    {
+     "title": "Accents",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\tilde{a}",
+         "display": false,
+         "line": 25
+        },
+        {
+         "source": "\\mathring{g}",
+         "display": false,
+         "line": 25
+        },
+        {
+         "source": "\\widetilde{ac}",
+         "display": false,
+         "line": 26
+        },
+        {
+         "source": "\\overgroup{AB}",
+         "display": false,
+         "line": 26
+        },
+        {
+         "source": "a^{\\prime}",
+         "display": false,
+         "line": 27
+        },
+        {
+         "source": "\\utilde{AB}",
+         "display": false,
+         "line": 27
+        },
+        {
+         "source": "\\undergroup{AB}",
+         "display": false,
+         "line": 27
+        },
+        {
+         "source": "\\acute{a}",
+         "display": false,
+         "line": 28
+        },
+        {
+         "source": "\\vec{F}",
+         "display": false,
+         "line": 28
+        },
+        {
+         "source": "\\Overrightarrow{AB}",
+         "display": false,
+         "line": 28
+        },
+        {
+         "source": "\\bar{y}",
+         "display": false,
+         "line": 29
+        },
+        {
+         "source": "\\overleftarrow{AB}",
+         "display": false,
+         "line": 29
+        },
+        {
+         "source": "\\overrightarrow{AB}",
+         "display": false,
+         "line": 29
+        },
+        {
+         "source": "\\breve{a}",
+         "display": false,
+         "line": 30
+        },
+        {
+         "source": "\\underleftarrow{AB}",
+         "display": false,
+         "line": 30
+        },
+        {
+         "source": "\\underrightarrow{AB}",
+         "display": false,
+         "line": 30
+        },
+        {
+         "source": "\\check{a}",
+         "display": false,
+         "line": 31
+        },
+        {
+         "source": "\\overleftharpoon{ac}",
+         "display": false,
+         "line": 31
+        },
+        {
+         "source": "\\overrightharpoon{ac}",
+         "display": false,
+         "line": 31
+        },
+        {
+         "source": "\\dot{a}",
+         "display": false,
+         "line": 32
+        },
+        {
+         "source": "\\overleftrightarrow{AB}",
+         "display": false,
+         "line": 32
+        },
+        {
+         "source": "\\overbrace{AB}",
+         "display": false,
+         "line": 32
+        },
+        {
+         "source": "\\ddot{a}",
+         "display": false,
+         "line": 33
+        },
+        {
+         "source": "\\underleftrightarrow{AB}",
+         "display": false,
+         "line": 33
+        },
+        {
+         "source": "\\underbrace{AB}",
+         "display": false,
+         "line": 33
+        },
+        {
+         "source": "\\dddot{a}",
+         "display": false,
+         "line": 34
+        },
+        {
+         "source": "\\overline{AB}",
+         "display": false,
+         "line": 34
+        },
+        {
+         "source": "\\overbracket{AB}",
+         "display": false,
+         "line": 34
+        },
+        {
+         "source": "\\ddddot{a}",
+         "display": false,
+         "line": 35
+        },
+        {
+         "source": "\\underline{AB}",
+         "display": false,
+         "line": 35
+        },
+        {
+         "source": "\\underbracket{AB}",
+         "display": false,
+         "line": 35
+        },
+        {
+         "source": "\\grave{a}",
+         "display": false,
+         "line": 36
+        },
+        {
+         "source": "\\underbar{X}",
+         "display": false,
+         "line": 36
+        },
+        {
+         "source": "\\overlinesegment{AB}",
+         "display": false,
+         "line": 36
+        },
+        {
+         "source": "\\hat{\\theta}",
+         "display": false,
+         "line": 37
+        },
+        {
+         "source": "\\widecheck{ac}",
+         "display": false,
+         "line": 37
+        },
+        {
+         "source": "\\underlinesegment{AB}",
+         "display": false,
+         "line": 37
+        },
+        {
+         "source": "\\widehat{ac}",
+         "display": false,
+         "line": 38
+        },
+        {
+         "source": "\\'{a}",
+         "display": false,
+         "line": 44
+        },
+        {
+         "source": "\\~{a}",
+         "display": false,
+         "line": 44
+        },
+        {
+         "source": "\\.{a}",
+         "display": false,
+         "line": 44
+        },
+        {
+         "source": "\\H{a}",
+         "display": false,
+         "line": 44
+        },
+        {
+         "source": "\\={a}",
+         "display": false,
+         "line": 45
+        },
+        {
+         "source": "\\\"{a}",
+         "display": false,
+         "line": 45
+        },
+        {
+         "source": "\\v{a}",
+         "display": false,
+         "line": 45
+        },
+        {
+         "source": "\\`{a}",
+         "display": false,
+         "line": 45
+        },
+        {
+         "source": "\\text{\\`{a}}",
+         "display": false,
+         "line": 45
+        },
+        {
+         "source": "\\^{a}",
+         "display": false,
+         "line": 46
+        },
+        {
+         "source": "\\u{a}",
+         "display": false,
+         "line": 46
+        },
+        {
+         "source": "\\r{a}",
+         "display": false,
+         "line": 46
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Delimiters",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\lparen",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\rparen",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\lceil",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\rceil",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\uparrow",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\lparen\n\\rparen",
+         "display": true,
+         "line": 54
+        },
+        {
+         "source": "\\lparen~\\rparen",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\lceil\n\\rceil",
+         "display": true,
+         "line": 54
+        },
+        {
+         "source": "\\lceil~\\rceil",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\lbrack",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\rbrack",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\lfloor",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\rfloor",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\downarrow",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\lbrack\n\\rbrack",
+         "display": true,
+         "line": 55
+        },
+        {
+         "source": "\\lbrack~\\rbrack",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\lfloor\n\\rfloor",
+         "display": true,
+         "line": 55
+        },
+        {
+         "source": "\\lfloor~\\rfloor",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\{ \\}",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\lbrace",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\rbrace",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\lmoustache",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\rmoustache",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\updownarrow",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\lbrace\n\\rbrace",
+         "display": true,
+         "line": 56
+        },
+        {
+         "source": "\\lbrace \\rbrace",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\lmoustache\n\\rmoustache",
+         "display": true,
+         "line": 56
+        },
+        {
+         "source": "\\lmoustache \\rmoustache",
+         "display": false,
+         "line": 56
+        },
+        {
+         "source": "\\langle",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\rangle",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\lgroup",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\rgroup",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\Uparrow",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\langle\n\\rangle",
+         "display": true,
+         "line": 57
+        },
+        {
+         "source": "\\langle~\\rangle",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\lgroup\n\\rgroup",
+         "display": true,
+         "line": 57
+        },
+        {
+         "source": "\\lgroup~\\rgroup",
+         "display": false,
+         "line": 57
+        },
+        {
+         "source": "\\vert",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\ulcorner",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\urcorner",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\Downarrow",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\ulcorner\n\\urcorner",
+         "display": true,
+         "line": 58
+        },
+        {
+         "source": "\\ulcorner \\urcorner",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\Vert",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\llcorner",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\lrcorner",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\Updownarrow",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\|",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\llcorner\n\\lrcorner",
+         "display": true,
+         "line": 59
+        },
+        {
+         "source": "\\llcorner \\lrcorner",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\lvert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\rvert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\lVert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\rVert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\backslash",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\lvert\n\\rvert",
+         "display": true,
+         "line": 60
+        },
+        {
+         "source": "\\lvert~\\rvert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\lVert\n\\rVert",
+         "display": true,
+         "line": 60
+        },
+        {
+         "source": "\\lVert~\\rVert",
+         "display": false,
+         "line": 60
+        },
+        {
+         "source": "\\lang",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\rang",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\lt \\gt",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\llbracket",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\rrbracket",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\lang\n\\rang",
+         "display": true,
+         "line": 61
+        },
+        {
+         "source": "\\lang~\\rang",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\left\\lt~\\right\\gt",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\llbracket\n\\rrbracket",
+         "display": true,
+         "line": 61
+        },
+        {
+         "source": "\\llbracket~\\rrbracket",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\lBrace \\rBrace",
+         "display": false,
+         "line": 62
+        },
+        {
+         "source": "\\lBrace~\\rBrace",
+         "display": false,
+         "line": 62
+        },
+        {
+         "source": "\\left(\\LARGE{AB}\\right)",
+         "display": false,
+         "line": 66
+        },
+        {
+         "source": "( \\big( \\Big( \\bigg( \\Bigg(",
+         "display": false,
+         "line": 68
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Environments",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}",
+         "display": true,
+         "line": 85
+        },
+        {
+         "source": "\\begin{matrix}\na & b \\\\\nc & d\n\\end{matrix}",
+         "display": true,
+         "line": 85
+        },
+        {
+         "source": "\\begin{array}{cc}a & b\\\\c & d\\end{array}",
+         "display": true,
+         "line": 85
+        },
+        {
+         "source": "\\begin{array}{cc}\na & b \\\\\nc & d\n\\end{array}",
+         "display": true,
+         "line": 85
+        },
+        {
+         "source": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+         "display": true,
+         "line": 86
+        },
+        {
+         "source": "\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}",
+         "display": true,
+         "line": 86
+        },
+        {
+         "source": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}",
+         "display": true,
+         "line": 86
+        },
+        {
+         "source": "\\begin{bmatrix}\na & b \\\\\nc & d\n\\end{bmatrix}",
+         "display": true,
+         "line": 86
+        },
+        {
+         "source": "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}",
+         "display": true,
+         "line": 87
+        },
+        {
+         "source": "\\begin{vmatrix}\na & b \\\\\nc & d\n\\end{vmatrix}",
+         "display": true,
+         "line": 87
+        },
+        {
+         "source": "\\begin{Vmatrix} a & b \\\\ c & d \\end{Vmatrix}",
+         "display": true,
+         "line": 87
+        },
+        {
+         "source": "\\begin{Vmatrix}\na & b \\\\\nc & d\n\\end{Vmatrix}",
+         "display": true,
+         "line": 87
+        },
+        {
+         "source": "\\def\\arraystretch{1.5}",
+         "display": false,
+         "line": 88
+        },
+        {
+         "source": "\\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}",
+         "display": true,
+         "line": 88
+        },
+        {
+         "source": "\\begin{Bmatrix}\na & b \\\\\nc & d\n\\end{Bmatrix}",
+         "display": true,
+         "line": 88
+        },
+        {
+         "source": "\\def\\arraystretch{1.5}\\begin{array}{c:c:c} a & b & c \\\\ \\hline d & e & f \\\\ \\hdashline g & h & i \\end{array}",
+         "display": true,
+         "line": 88
+        },
+        {
+         "source": "\\def\\arraystretch{1.5}\n\\begin{array}{c:c:c}\na & b & c \\\\ \\hline\nd & e & f \\\\\n\\hdashline\ng & h & i\n\\end{array}",
+         "display": true,
+         "line": 88
+        },
+        {
+         "source": "x = \\begin{cases} a &\\text{if } b \\\\ c &\\text{if } d \\end{cases}",
+         "display": true,
+         "line": 89
+        },
+        {
+         "source": "x = \\begin{cases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{cases}",
+         "display": true,
+         "line": 89
+        },
+        {
+         "source": "\\begin{rcases} a &\\text{if } b \\\\ c &\\text{if } d \\end{rcases}⇒…",
+         "display": true,
+         "line": 89
+        },
+        {
+         "source": "\\begin{rcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{rcases}⇒…",
+         "display": true,
+         "line": 89
+        },
+        {
+         "source": "i\\in\\Lambda\\\\",
+         "display": true,
+         "line": 90
+        },
+        {
+         "source": "\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}",
+         "display": true,
+         "line": 90
+        },
+        {
+         "source": "\\begin{smallmatrix}\na & b \\\\\nc & d\n\\end{smallmatrix}",
+         "display": true,
+         "line": 90
+        },
+        {
+         "source": "\\sum_{\\begin{subarray}{l} i\\in\\Lambda\\\\  0<j<n\\end{subarray}}",
+         "display": true,
+         "line": 90
+        },
+        {
+         "source": "\\sum_{\n\\begin{subarray}{l}\ni\\in\\Lambda\\\\\n0<j<n\n\\end{subarray}}",
+         "display": true,
+         "line": 90
+        },
+        {
+         "source": "\\begin{equation}\\begin{split}a &=b+c\\\\&=e+f\\end{split}\\end{equation}",
+         "display": true,
+         "line": 102
+        },
+        {
+         "source": "\\begin{equation}\n\\begin{split}\na &=b+c\\\\\n&=e+f\n\\end{split}\n\\end{equation}",
+         "display": true,
+         "line": 102
+        },
+        {
+         "source": "\\begin{align} a&=b+c \\\\ d+e&=f \\end{align}",
+         "display": true,
+         "line": 102
+        },
+        {
+         "source": "\\begin{align}\na&=b+c \\\\\nd+e&=f\n\\end{align}",
+         "display": true,
+         "line": 102
+        },
+        {
+         "source": "a=b \\\\",
+         "display": true,
+         "line": 103
+        },
+        {
+         "source": "\\begin{gather} a=b \\\\ e=b+c \\end{gather}",
+         "display": true,
+         "line": 103
+        },
+        {
+         "source": "\\begin{gather}\na=b \\\\ \ne=b+c\n\\end{gather}",
+         "display": true,
+         "line": 103
+        },
+        {
+         "source": "\\begin{alignat}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignat}",
+         "display": true,
+         "line": 103
+        },
+        {
+         "source": "\\begin{alignat}{2}\n10&x+&3&y=2\\\\\n3&x+&13&y=4\n\\end{alignat}",
+         "display": true,
+         "line": 103
+        },
+        {
+         "source": "A  @>a>>  B  \\\\",
+         "display": true,
+         "line": 104
+        },
+        {
+         "source": "@VbVV    @AAcA \\\\",
+         "display": true,
+         "line": 104
+        },
+        {
+         "source": "\\begin{CD}A @>a>> B \\\\@VbVV @AAcA\\\\C @= D\\end{CD}",
+         "display": true,
+         "line": 104
+        },
+        {
+         "source": "\\begin{CD}\nA  @>a>>  B  \\\\\n@VbVV    @AAcA \\\\\nC  @=   D\n\\end{CD}",
+         "display": true,
+         "line": 104
+        },
+        {
+         "source": "\\nonumber",
+         "display": false,
+         "line": 112
+        },
+        {
+         "source": "\\notag",
+         "display": false,
+         "line": 112
+        },
+        {
+         "source": "\\\\",
+         "display": true,
+         "line": 117
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "HTML",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\href{https://katex.org/}{\\KaTeX}",
+         "display": false,
+         "line": 139
+        },
+        {
+         "source": "\\url{https://katex.org/}",
+         "display": false,
+         "line": 140
+        },
+        {
+         "source": "\\includegraphics[height=0.8em, totalheight=0.9em, width=0.9em, alt=KA logo]{https://katex.org/img/khan-academy.png}",
+         "display": false,
+         "line": 141
+        },
+        {
+         "source": "\\htmlId{bar}{x}",
+         "display": false,
+         "line": 142
+        },
+        {
+         "source": "\\htmlClass{foo}{x}",
+         "display": false,
+         "line": 143
+        },
+        {
+         "source": "\\htmlStyle{color: red;}{x}",
+         "display": false,
+         "line": 144
+        },
+        {
+         "source": "\\htmlData{foo=a, bar=b}{x}",
+         "display": false,
+         "line": 145
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Letters and Unicode",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "Α Β Γ Δ Ε Ζ Η Θ Ι \\allowbreak Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ Ψ Ω",
+         "display": false,
+         "line": 156
+        },
+        {
+         "source": "\\allowbreak α β γ δ ϵ ζ η θ ι κ λ μ ν ξ o π \\allowbreak ρ σ τ υ ϕ χ ψ ω ε ϑ ϖ ϱ ς φ ϝ",
+         "display": false,
+         "line": 157
+        },
+        {
+         "source": "\\Alpha",
+         "display": false,
+         "line": 161
+        },
+        {
+         "source": "\\Beta",
+         "display": false,
+         "line": 161
+        },
+        {
+         "source": "\\Gamma",
+         "display": false,
+         "line": 161
+        },
+        {
+         "source": "\\Delta",
+         "display": false,
+         "line": 161
+        },
+        {
+         "source": "\\Epsilon",
+         "display": false,
+         "line": 162
+        },
+        {
+         "source": "\\Zeta",
+         "display": false,
+         "line": 162
+        },
+        {
+         "source": "\\Eta",
+         "display": false,
+         "line": 162
+        },
+        {
+         "source": "\\Theta",
+         "display": false,
+         "line": 162
+        },
+        {
+         "source": "\\Iota",
+         "display": false,
+         "line": 163
+        },
+        {
+         "source": "\\Kappa",
+         "display": false,
+         "line": 163
+        },
+        {
+         "source": "\\Lambda",
+         "display": false,
+         "line": 163
+        },
+        {
+         "source": "\\Mu",
+         "display": false,
+         "line": 163
+        },
+        {
+         "source": "\\Nu",
+         "display": false,
+         "line": 164
+        },
+        {
+         "source": "\\Xi",
+         "display": false,
+         "line": 164
+        },
+        {
+         "source": "\\Omicron",
+         "display": false,
+         "line": 164
+        },
+        {
+         "source": "\\Pi",
+         "display": false,
+         "line": 164
+        },
+        {
+         "source": "\\Rho",
+         "display": false,
+         "line": 165
+        },
+        {
+         "source": "\\Sigma",
+         "display": false,
+         "line": 165
+        },
+        {
+         "source": "\\Tau",
+         "display": false,
+         "line": 165
+        },
+        {
+         "source": "\\Upsilon",
+         "display": false,
+         "line": 165
+        },
+        {
+         "source": "\\Phi",
+         "display": false,
+         "line": 166
+        },
+        {
+         "source": "\\Chi",
+         "display": false,
+         "line": 166
+        },
+        {
+         "source": "\\Psi",
+         "display": false,
+         "line": 166
+        },
+        {
+         "source": "\\Omega",
+         "display": false,
+         "line": 166
+        },
+        {
+         "source": "\\varGamma",
+         "display": false,
+         "line": 167
+        },
+        {
+         "source": "\\varDelta",
+         "display": false,
+         "line": 167
+        },
+        {
+         "source": "\\varTheta",
+         "display": false,
+         "line": 167
+        },
+        {
+         "source": "\\varLambda",
+         "display": false,
+         "line": 167
+        },
+        {
+         "source": "\\varXi",
+         "display": false,
+         "line": 168
+        },
+        {
+         "source": "\\varPi",
+         "display": false,
+         "line": 168
+        },
+        {
+         "source": "\\varSigma",
+         "display": false,
+         "line": 168
+        },
+        {
+         "source": "\\varUpsilon",
+         "display": false,
+         "line": 168
+        },
+        {
+         "source": "\\varPhi",
+         "display": false,
+         "line": 169
+        },
+        {
+         "source": "\\varPsi",
+         "display": false,
+         "line": 169
+        },
+        {
+         "source": "\\varOmega",
+         "display": false,
+         "line": 169
+        },
+        {
+         "source": "\\alpha",
+         "display": false,
+         "line": 170
+        },
+        {
+         "source": "\\beta",
+         "display": false,
+         "line": 170
+        },
+        {
+         "source": "\\gamma",
+         "display": false,
+         "line": 170
+        },
+        {
+         "source": "\\delta",
+         "display": false,
+         "line": 170
+        },
+        {
+         "source": "\\epsilon",
+         "display": false,
+         "line": 171
+        },
+        {
+         "source": "\\zeta",
+         "display": false,
+         "line": 171
+        },
+        {
+         "source": "\\eta",
+         "display": false,
+         "line": 171
+        },
+        {
+         "source": "\\theta",
+         "display": false,
+         "line": 171
+        },
+        {
+         "source": "\\iota",
+         "display": false,
+         "line": 172
+        },
+        {
+         "source": "\\kappa",
+         "display": false,
+         "line": 172
+        },
+        {
+         "source": "\\lambda",
+         "display": false,
+         "line": 172
+        },
+        {
+         "source": "\\mu",
+         "display": false,
+         "line": 172
+        },
+        {
+         "source": "\\nu",
+         "display": false,
+         "line": 173
+        },
+        {
+         "source": "\\xi",
+         "display": false,
+         "line": 173
+        },
+        {
+         "source": "\\omicron",
+         "display": false,
+         "line": 173
+        },
+        {
+         "source": "\\pi",
+         "display": false,
+         "line": 173
+        },
+        {
+         "source": "\\rho",
+         "display": false,
+         "line": 174
+        },
+        {
+         "source": "\\sigma",
+         "display": false,
+         "line": 174
+        },
+        {
+         "source": "\\tau",
+         "display": false,
+         "line": 174
+        },
+        {
+         "source": "\\upsilon",
+         "display": false,
+         "line": 174
+        },
+        {
+         "source": "\\phi",
+         "display": false,
+         "line": 175
+        },
+        {
+         "source": "\\chi",
+         "display": false,
+         "line": 175
+        },
+        {
+         "source": "\\psi",
+         "display": false,
+         "line": 175
+        },
+        {
+         "source": "\\omega",
+         "display": false,
+         "line": 175
+        },
+        {
+         "source": "\\varepsilon",
+         "display": false,
+         "line": 176
+        },
+        {
+         "source": "\\varkappa",
+         "display": false,
+         "line": 176
+        },
+        {
+         "source": "\\vartheta",
+         "display": false,
+         "line": 176
+        },
+        {
+         "source": "\\thetasym",
+         "display": false,
+         "line": 176
+        },
+        {
+         "source": "\\varpi",
+         "display": false,
+         "line": 177
+        },
+        {
+         "source": "\\varrho",
+         "display": false,
+         "line": 177
+        },
+        {
+         "source": "\\varsigma",
+         "display": false,
+         "line": 177
+        },
+        {
+         "source": "\\varphi",
+         "display": false,
+         "line": 177
+        },
+        {
+         "source": "\\digamma",
+         "display": false,
+         "line": 178
+        },
+        {
+         "source": "\\imath",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\nabla",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\Im",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\Reals",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\text{\\OE}",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\jmath",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\partial",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\image",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\wp",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\text{\\o}",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\aleph",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\Game",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\Bbbk",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\weierp",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\text{\\O}",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\alef",
+         "display": false,
+         "line": 187
+        },
+        {
+         "source": "\\Finv",
+         "display": false,
+         "line": 187
+        },
+        {
+         "source": "\\N",
+         "display": false,
+         "line": 187
+        },
+        {
+         "source": "\\Z",
+         "display": false,
+         "line": 187
+        },
+        {
+         "source": "\\text{\\ss}",
+         "display": false,
+         "line": 187
+        },
+        {
+         "source": "\\alefsym",
+         "display": false,
+         "line": 188
+        },
+        {
+         "source": "\\cnums",
+         "display": false,
+         "line": 188
+        },
+        {
+         "source": "\\natnums",
+         "display": false,
+         "line": 188
+        },
+        {
+         "source": "\\text{\\aa}",
+         "display": false,
+         "line": 188
+        },
+        {
+         "source": "\\text{\\i}",
+         "display": false,
+         "line": 188
+        },
+        {
+         "source": "\\beth",
+         "display": false,
+         "line": 189
+        },
+        {
+         "source": "\\Complex",
+         "display": false,
+         "line": 189
+        },
+        {
+         "source": "\\R",
+         "display": false,
+         "line": 189
+        },
+        {
+         "source": "\\text{\\AA}",
+         "display": false,
+         "line": 189
+        },
+        {
+         "source": "\\text{\\j}",
+         "display": false,
+         "line": 189
+        },
+        {
+         "source": "\\gimel",
+         "display": false,
+         "line": 190
+        },
+        {
+         "source": "\\ell",
+         "display": false,
+         "line": 190
+        },
+        {
+         "source": "\\Re",
+         "display": false,
+         "line": 190
+        },
+        {
+         "source": "\\text{\\ae}",
+         "display": false,
+         "line": 190
+        },
+        {
+         "source": "\\daleth",
+         "display": false,
+         "line": 191
+        },
+        {
+         "source": "\\hbar",
+         "display": false,
+         "line": 191
+        },
+        {
+         "source": "\\real",
+         "display": false,
+         "line": 191
+        },
+        {
+         "source": "\\text{\\AE}",
+         "display": false,
+         "line": 191
+        },
+        {
+         "source": "\\eth",
+         "display": false,
+         "line": 192
+        },
+        {
+         "source": "\\hslash",
+         "display": false,
+         "line": 192
+        },
+        {
+         "source": "\\reals",
+         "display": false,
+         "line": 192
+        },
+        {
+         "source": "\\text{\\oe}",
+         "display": false,
+         "line": 192
+        },
+        {
+         "source": "A^{2+3}",
+         "display": false,
+         "line": 198
+        },
+        {
+         "source": "\\text{𝐀-𝐙 𝐚-𝐳 𝟎-𝟗}",
+         "display": false,
+         "line": 210
+        },
+        {
+         "source": "\\text{𝔸-}ℤ\\ 𝕜",
+         "display": false,
+         "line": 210
+        },
+        {
+         "source": "\\text{𝐴-𝑍 𝑎-𝑧}",
+         "display": false,
+         "line": 211
+        },
+        {
+         "source": "\\text{𝖠-𝖹 𝖺-𝗓 𝟢-𝟫}",
+         "display": false,
+         "line": 211
+        },
+        {
+         "source": "\\text{𝑨-𝒁 𝒂-𝒛}",
+         "display": false,
+         "line": 212
+        },
+        {
+         "source": "\\text{𝗔-𝗭 𝗮-𝘇 𝟬-𝟵}",
+         "display": false,
+         "line": 212
+        },
+        {
+         "source": "\\text{𝒜-𝒵}",
+         "display": false,
+         "line": 213
+        },
+        {
+         "source": "\\text{𝘈-𝘡 𝘢-𝘻}",
+         "display": false,
+         "line": 213
+        },
+        {
+         "source": "\\text{𝙰-𝚉 𝚊-𝚣 𝟶-𝟿}",
+         "display": false,
+         "line": 214
+        },
+        {
+         "source": "\\text{𝕬-𝖅 𝖆-𝖟}",
+         "display": false,
+         "line": 215
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Layout",
+     "groups": [
+      {
+       "title": "Annotation",
+       "examples": [
+        {
+         "source": "\\cancel{5}",
+         "display": false,
+         "line": 241
+        },
+        {
+         "source": "\\overbrace{a+b+c}^{\\text{note}}",
+         "display": false,
+         "line": 241
+        },
+        {
+         "source": "\\bcancel{5}",
+         "display": false,
+         "line": 242
+        },
+        {
+         "source": "\\underbrace{a+b+c}_{\\text{note}}",
+         "display": false,
+         "line": 242
+        },
+        {
+         "source": "\\xcancel{ABC}",
+         "display": false,
+         "line": 243
+        },
+        {
+         "source": "\\not =",
+         "display": false,
+         "line": 243
+        },
+        {
+         "source": "\\text{\\sout{abc}}",
+         "display": false,
+         "line": 244
+        },
+        {
+         "source": "\\boxed{\\pi=\\frac c d}",
+         "display": false,
+         "line": 244
+        },
+        {
+         "source": "a_\\angln",
+         "display": false,
+         "line": 245
+        },
+        {
+         "source": "a_{\\angl n}",
+         "display": false,
+         "line": 245
+        },
+        {
+         "source": "\\overbracket{a+b+c}^{\\text{note}}",
+         "display": false,
+         "line": 246
+        },
+        {
+         "source": "\\underbracket{a+b+c}_{\\text{note}}",
+         "display": false,
+         "line": 246
+        },
+        {
+         "source": "\\phase{-78^\\circ}",
+         "display": false,
+         "line": 247
+        },
+        {
+         "source": "\\tag{hi} x+y^{2x}",
+         "display": true,
+         "line": 250
+        },
+        {
+         "source": "\\tag*{hi} x+y^{2x}",
+         "display": true,
+         "line": 253
+        }
+       ]
+      },
+      {
+       "title": "Line Breaks",
+       "examples": [
+        {
+         "source": "\\nobreak",
+         "display": false,
+         "line": 258
+        },
+        {
+         "source": "{F=ma}",
+         "display": false,
+         "line": 258
+        },
+        {
+         "source": "\\allowbreak",
+         "display": false,
+         "line": 258
+        },
+        {
+         "source": "\\newline",
+         "display": false,
+         "line": 260
+        }
+       ]
+      },
+      {
+       "title": "Vertical Layout",
+       "examples": [
+        {
+         "source": "x_n",
+         "display": false,
+         "line": 268
+        },
+        {
+         "source": "\\stackrel{!}{=}",
+         "display": false,
+         "line": 268
+        },
+        {
+         "source": "a \\atop b",
+         "display": false,
+         "line": 268
+        },
+        {
+         "source": "e^x",
+         "display": false,
+         "line": 269
+        },
+        {
+         "source": "\\overset{!}{=}",
+         "display": false,
+         "line": 269
+        },
+        {
+         "source": "a\\raisebox{0.25em}{$b$}c",
+         "display": false,
+         "line": 269
+        },
+        {
+         "source": "\\reflectbox{KaTeX}",
+         "display": false,
+         "line": 270
+        },
+        {
+         "source": "\\mathreflectbox{x^2}",
+         "display": false,
+         "line": 271
+        },
+        {
+         "source": "_u^o",
+         "display": false,
+         "line": 272
+        },
+        {
+         "source": "\\underset{!}{=}",
+         "display": false,
+         "line": 272
+        },
+        {
+         "source": "a+\\left(\\vcenter{\\hbox{$\\frac{\\frac a b}c$}}\\right)",
+         "display": false,
+         "line": 272
+        },
+        {
+         "source": "\\frac{\\frac a b}c",
+         "display": false,
+         "line": 272
+        },
+        {
+         "source": "\\sum_{\\substack{0<i<m\\\\0<j<n}}",
+         "display": true,
+         "line": 273
+        }
+       ]
+      },
+      {
+       "title": "Overlap and Spacing",
+       "examples": [
+        {
+         "source": "{=}\\mathllap{/\\,}",
+         "display": false,
+         "line": 285
+        },
+        {
+         "source": "\\left(x^{\\smash{2}}\\right)",
+         "display": false,
+         "line": 285
+        },
+        {
+         "source": "\\mathrlap{\\,/}{=}",
+         "display": false,
+         "line": 286
+        },
+        {
+         "source": "\\sqrt{\\smash[b]{y}}",
+         "display": false,
+         "line": 286
+        },
+        {
+         "source": "\\sum_{\\mathclap{1\\le i\\le j\\le n}} x_{ij}",
+         "display": false,
+         "line": 288
+        },
+        {
+         "source": "\\displaystyle\\sum_{\\mathclap{1\\le i\\le j\\le n}} x_{ij}",
+         "display": true,
+         "line": 288
+        },
+        {
+         "source": "\\,",
+         "display": false,
+         "line": 299
+        },
+        {
+         "source": "\\thinspace",
+         "display": false,
+         "line": 300
+        },
+        {
+         "source": "\\>",
+         "display": false,
+         "line": 301
+        },
+        {
+         "source": "\\:",
+         "display": false,
+         "line": 302
+        },
+        {
+         "source": "\\medspace",
+         "display": false,
+         "line": 303
+        },
+        {
+         "source": "\\;",
+         "display": false,
+         "line": 304
+        },
+        {
+         "source": "\\thickspace",
+         "display": false,
+         "line": 305
+        },
+        {
+         "source": "\\phantom{content}",
+         "display": false,
+         "line": 305
+        },
+        {
+         "source": "\\enspace",
+         "display": false,
+         "line": 306
+        },
+        {
+         "source": "\\hphantom{content}",
+         "display": false,
+         "line": 306
+        },
+        {
+         "source": "\\quad",
+         "display": false,
+         "line": 307
+        },
+        {
+         "source": "\\vphantom{content}",
+         "display": false,
+         "line": 307
+        },
+        {
+         "source": "\\qquad",
+         "display": false,
+         "line": 308
+        },
+        {
+         "source": "\\!",
+         "display": false,
+         "line": 308
+        },
+        {
+         "source": "\\negthinspace",
+         "display": false,
+         "line": 309
+        },
+        {
+         "source": "\\negmedspace",
+         "display": false,
+         "line": 310
+        },
+        {
+         "source": "\\nobreakspace",
+         "display": false,
+         "line": 311
+        },
+        {
+         "source": "\\negthickspace",
+         "display": false,
+         "line": 311
+        },
+        {
+         "source": "\\space",
+         "display": false,
+         "line": 312
+        },
+        {
+         "source": "\\mathstrut",
+         "display": false,
+         "line": 312
+        },
+        {
+         "source": "\\vphantom{(}",
+         "display": false,
+         "line": 312
+        },
+        {
+         "source": "\\kern1em",
+         "display": false,
+         "line": 320
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Logic and Set Theory",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\gdef\\VERT{|}",
+         "display": false,
+         "line": 328
+        },
+        {
+         "source": "\\forall",
+         "display": false,
+         "line": 332
+        },
+        {
+         "source": "\\complement",
+         "display": false,
+         "line": 332
+        },
+        {
+         "source": "\\therefore",
+         "display": false,
+         "line": 332
+        },
+        {
+         "source": "\\emptyset",
+         "display": false,
+         "line": 332
+        },
+        {
+         "source": "\\exists",
+         "display": false,
+         "line": 333
+        },
+        {
+         "source": "\\subset",
+         "display": false,
+         "line": 333
+        },
+        {
+         "source": "\\because",
+         "display": false,
+         "line": 333
+        },
+        {
+         "source": "\\empty",
+         "display": false,
+         "line": 333
+        },
+        {
+         "source": "\\exist",
+         "display": false,
+         "line": 334
+        },
+        {
+         "source": "\\supset",
+         "display": false,
+         "line": 334
+        },
+        {
+         "source": "\\mapsto",
+         "display": false,
+         "line": 334
+        },
+        {
+         "source": "\\varnothing",
+         "display": false,
+         "line": 334
+        },
+        {
+         "source": "\\nexists",
+         "display": false,
+         "line": 335
+        },
+        {
+         "source": "\\mid",
+         "display": false,
+         "line": 335
+        },
+        {
+         "source": "\\to",
+         "display": false,
+         "line": 335
+        },
+        {
+         "source": "\\implies",
+         "display": false,
+         "line": 335
+        },
+        {
+         "source": "\\in",
+         "display": false,
+         "line": 336
+        },
+        {
+         "source": "\\land",
+         "display": false,
+         "line": 336
+        },
+        {
+         "source": "\\gets",
+         "display": false,
+         "line": 336
+        },
+        {
+         "source": "\\impliedby",
+         "display": false,
+         "line": 336
+        },
+        {
+         "source": "\\isin",
+         "display": false,
+         "line": 337
+        },
+        {
+         "source": "\\lor",
+         "display": false,
+         "line": 337
+        },
+        {
+         "source": "\\leftrightarrow",
+         "display": false,
+         "line": 337
+        },
+        {
+         "source": "\\iff",
+         "display": false,
+         "line": 337
+        },
+        {
+         "source": "\\notin",
+         "display": false,
+         "line": 338
+        },
+        {
+         "source": "\\ni",
+         "display": false,
+         "line": 338
+        },
+        {
+         "source": "\\notni",
+         "display": false,
+         "line": 338
+        },
+        {
+         "source": "\\neg",
+         "display": false,
+         "line": 338
+        },
+        {
+         "source": "\\lnot",
+         "display": false,
+         "line": 338
+        },
+        {
+         "source": "\\Set{ x | x<\\frac 1 2 }",
+         "display": false,
+         "line": 339
+        },
+        {
+         "source": "\\set{x|x<5}",
+         "display": false,
+         "line": 339
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Macros",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\def\\foo{x^2} \\foo + \\foo",
+         "display": false,
+         "line": 347
+        },
+        {
+         "source": "\\gdef\\foo#1{#1^2} \\foo{y} + \\foo{y}",
+         "display": false,
+         "line": 348
+        },
+        {
+         "source": "\\edef\\macroname#1#2…{definition to be expanded}",
+         "display": false,
+         "line": 349
+        },
+        {
+         "source": "\\xdef\\macroname#1#2…{definition to be expanded}",
+         "display": false,
+         "line": 350
+        },
+        {
+         "source": "\\let\\foo=\\bar",
+         "display": false,
+         "line": 351
+        },
+        {
+         "source": "\\futurelet\\foo\\bar x",
+         "display": false,
+         "line": 352
+        },
+        {
+         "source": "\\global\\def\\macroname#1#2…{definition}",
+         "display": false,
+         "line": 353
+        },
+        {
+         "source": "\\relax",
+         "display": false,
+         "line": 372
+        },
+        {
+         "source": "\\expandafter",
+         "display": false,
+         "line": 372
+        },
+        {
+         "source": "\\noexpand",
+         "display": false,
+         "line": 372
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Operators",
+     "groups": [
+      {
+       "title": "Big Operators",
+       "examples": [
+        {
+         "source": "\\sum",
+         "display": false,
+         "line": 382
+        },
+        {
+         "source": "\\prod",
+         "display": false,
+         "line": 382
+        },
+        {
+         "source": "\\bigotimes",
+         "display": false,
+         "line": 382
+        },
+        {
+         "source": "\\bigvee",
+         "display": false,
+         "line": 382
+        },
+        {
+         "source": "\\int",
+         "display": false,
+         "line": 383
+        },
+        {
+         "source": "\\coprod",
+         "display": false,
+         "line": 383
+        },
+        {
+         "source": "\\bigoplus",
+         "display": false,
+         "line": 383
+        },
+        {
+         "source": "\\bigwedge",
+         "display": false,
+         "line": 383
+        },
+        {
+         "source": "\\iint",
+         "display": false,
+         "line": 384
+        },
+        {
+         "source": "\\intop",
+         "display": false,
+         "line": 384
+        },
+        {
+         "source": "\\bigodot",
+         "display": false,
+         "line": 384
+        },
+        {
+         "source": "\\bigcap",
+         "display": false,
+         "line": 384
+        },
+        {
+         "source": "\\iiint",
+         "display": false,
+         "line": 385
+        },
+        {
+         "source": "\\smallint",
+         "display": false,
+         "line": 385
+        },
+        {
+         "source": "\\biguplus",
+         "display": false,
+         "line": 385
+        },
+        {
+         "source": "\\bigcup",
+         "display": false,
+         "line": 385
+        },
+        {
+         "source": "\\oint",
+         "display": false,
+         "line": 386
+        },
+        {
+         "source": "\\oiint",
+         "display": false,
+         "line": 386
+        },
+        {
+         "source": "\\oiiint",
+         "display": false,
+         "line": 386
+        },
+        {
+         "source": "\\bigsqcup",
+         "display": false,
+         "line": 386
+        }
+       ]
+      },
+      {
+       "title": "Binary Operators",
+       "examples": [
+        {
+         "source": "\\cdot",
+         "display": false,
+         "line": 394
+        },
+        {
+         "source": "\\gtrdot",
+         "display": false,
+         "line": 394
+        },
+        {
+         "source": "x \\pmod a",
+         "display": false,
+         "line": 394
+        },
+        {
+         "source": "\\cdotp",
+         "display": false,
+         "line": 395
+        },
+        {
+         "source": "\\intercal",
+         "display": false,
+         "line": 395
+        },
+        {
+         "source": "x \\pod a",
+         "display": false,
+         "line": 395
+        },
+        {
+         "source": "\\centerdot",
+         "display": false,
+         "line": 396
+        },
+        {
+         "source": "\\rhd",
+         "display": false,
+         "line": 396
+        },
+        {
+         "source": "\\circ",
+         "display": false,
+         "line": 397
+        },
+        {
+         "source": "\\leftthreetimes",
+         "display": false,
+         "line": 397
+        },
+        {
+         "source": "\\rightthreetimes",
+         "display": false,
+         "line": 397
+        },
+        {
+         "source": "\\amalg",
+         "display": false,
+         "line": 398
+        },
+        {
+         "source": "\\circledast",
+         "display": false,
+         "line": 398
+        },
+        {
+         "source": "\\ldotp",
+         "display": false,
+         "line": 398
+        },
+        {
+         "source": "\\rtimes",
+         "display": false,
+         "line": 398
+        },
+        {
+         "source": "\\And",
+         "display": false,
+         "line": 399
+        },
+        {
+         "source": "\\circledcirc",
+         "display": false,
+         "line": 399
+        },
+        {
+         "source": "\\setminus",
+         "display": false,
+         "line": 399
+        },
+        {
+         "source": "\\ast",
+         "display": false,
+         "line": 400
+        },
+        {
+         "source": "\\circleddash",
+         "display": false,
+         "line": 400
+        },
+        {
+         "source": "\\lessdot",
+         "display": false,
+         "line": 400
+        },
+        {
+         "source": "\\smallsetminus",
+         "display": false,
+         "line": 400
+        },
+        {
+         "source": "\\barwedge",
+         "display": false,
+         "line": 401
+        },
+        {
+         "source": "\\Cup",
+         "display": false,
+         "line": 401
+        },
+        {
+         "source": "\\lhd",
+         "display": false,
+         "line": 401
+        },
+        {
+         "source": "\\sqcap",
+         "display": false,
+         "line": 401
+        },
+        {
+         "source": "\\bigcirc",
+         "display": false,
+         "line": 402
+        },
+        {
+         "source": "\\cup",
+         "display": false,
+         "line": 402
+        },
+        {
+         "source": "\\ltimes",
+         "display": false,
+         "line": 402
+        },
+        {
+         "source": "\\sqcup",
+         "display": false,
+         "line": 402
+        },
+        {
+         "source": "\\bmod",
+         "display": false,
+         "line": 403
+        },
+        {
+         "source": "\\curlyvee",
+         "display": false,
+         "line": 403
+        },
+        {
+         "source": "x\\mod a",
+         "display": false,
+         "line": 403
+        },
+        {
+         "source": "\\times",
+         "display": false,
+         "line": 403
+        },
+        {
+         "source": "x \\mod a",
+         "display": false,
+         "line": 403
+        },
+        {
+         "source": "\\boxdot",
+         "display": false,
+         "line": 404
+        },
+        {
+         "source": "\\curlywedge",
+         "display": false,
+         "line": 404
+        },
+        {
+         "source": "\\mp",
+         "display": false,
+         "line": 404
+        },
+        {
+         "source": "\\unlhd",
+         "display": false,
+         "line": 404
+        },
+        {
+         "source": "\\boxminus",
+         "display": false,
+         "line": 405
+        },
+        {
+         "source": "\\div",
+         "display": false,
+         "line": 405
+        },
+        {
+         "source": "\\odot",
+         "display": false,
+         "line": 405
+        },
+        {
+         "source": "\\unrhd",
+         "display": false,
+         "line": 405
+        },
+        {
+         "source": "\\boxplus",
+         "display": false,
+         "line": 406
+        },
+        {
+         "source": "\\divideontimes",
+         "display": false,
+         "line": 406
+        },
+        {
+         "source": "\\ominus",
+         "display": false,
+         "line": 406
+        },
+        {
+         "source": "\\uplus",
+         "display": false,
+         "line": 406
+        },
+        {
+         "source": "\\boxtimes",
+         "display": false,
+         "line": 407
+        },
+        {
+         "source": "\\dotplus",
+         "display": false,
+         "line": 407
+        },
+        {
+         "source": "\\oplus",
+         "display": false,
+         "line": 407
+        },
+        {
+         "source": "\\vee",
+         "display": false,
+         "line": 407
+        },
+        {
+         "source": "\\bullet",
+         "display": false,
+         "line": 408
+        },
+        {
+         "source": "\\doublebarwedge",
+         "display": false,
+         "line": 408
+        },
+        {
+         "source": "\\otimes",
+         "display": false,
+         "line": 408
+        },
+        {
+         "source": "\\veebar",
+         "display": false,
+         "line": 408
+        },
+        {
+         "source": "\\Cap",
+         "display": false,
+         "line": 409
+        },
+        {
+         "source": "\\doublecap",
+         "display": false,
+         "line": 409
+        },
+        {
+         "source": "\\oslash",
+         "display": false,
+         "line": 409
+        },
+        {
+         "source": "\\wedge",
+         "display": false,
+         "line": 409
+        },
+        {
+         "source": "\\cap",
+         "display": false,
+         "line": 410
+        },
+        {
+         "source": "\\doublecup",
+         "display": false,
+         "line": 410
+        },
+        {
+         "source": "\\pm",
+         "display": false,
+         "line": 410
+        },
+        {
+         "source": "\\plusmn",
+         "display": false,
+         "line": 410
+        },
+        {
+         "source": "\\wr",
+         "display": false,
+         "line": 410
+        },
+        {
+         "source": "+ - / * ⋅ ∘ ∙ ± × ÷ ∓ ∔ ∧ ∨ ∩ ∪ ≀ ⊎ ⊓ ⊔ ⊕ ⊖ ⊗ ⊘ ⊙ ⊚ ⊛ ⊝ ◯ ∖ {}",
+         "display": false,
+         "line": 412
+        }
+       ]
+      },
+      {
+       "title": "Fractions and Binomials",
+       "examples": [
+        {
+         "source": "\\frac{a}{b}",
+         "display": false,
+         "line": 418
+        },
+        {
+         "source": "\\tfrac{a}{b}",
+         "display": false,
+         "line": 418
+        },
+        {
+         "source": "\\genfrac ( ] {2pt}{1}a{a+1}",
+         "display": false,
+         "line": 418
+        },
+        {
+         "source": "{a \\over b}",
+         "display": false,
+         "line": 419
+        },
+        {
+         "source": "\\dfrac{a}{b}",
+         "display": false,
+         "line": 419
+        },
+        {
+         "source": "{a \\above{2pt} b+1}",
+         "display": false,
+         "line": 419
+        },
+        {
+         "source": "\\cfrac{a}{1 + \\cfrac{1}{b}}",
+         "display": false,
+         "line": 420
+        },
+        {
+         "source": "\\binom{n}{k}",
+         "display": false,
+         "line": 424
+        },
+        {
+         "source": "\\dbinom{n}{k}",
+         "display": false,
+         "line": 424
+        },
+        {
+         "source": "{n\\brace k}",
+         "display": false,
+         "line": 424
+        },
+        {
+         "source": "{n \\choose k}",
+         "display": false,
+         "line": 425
+        },
+        {
+         "source": "\\tbinom{n}{k}",
+         "display": false,
+         "line": 425
+        },
+        {
+         "source": "{n\\brack k}",
+         "display": false,
+         "line": 425
+        }
+       ]
+      },
+      {
+       "title": "Math Operators",
+       "examples": [
+        {
+         "source": "\\arcsin",
+         "display": false,
+         "line": 431
+        },
+        {
+         "source": "\\cosec",
+         "display": false,
+         "line": 431
+        },
+        {
+         "source": "\\deg",
+         "display": false,
+         "line": 431
+        },
+        {
+         "source": "\\sec",
+         "display": false,
+         "line": 431
+        },
+        {
+         "source": "\\arccos",
+         "display": false,
+         "line": 432
+        },
+        {
+         "source": "\\cosh",
+         "display": false,
+         "line": 432
+        },
+        {
+         "source": "\\dim",
+         "display": false,
+         "line": 432
+        },
+        {
+         "source": "\\sin",
+         "display": false,
+         "line": 432
+        },
+        {
+         "source": "\\arctan",
+         "display": false,
+         "line": 433
+        },
+        {
+         "source": "\\cot",
+         "display": false,
+         "line": 433
+        },
+        {
+         "source": "\\exp",
+         "display": false,
+         "line": 433
+        },
+        {
+         "source": "\\sinh",
+         "display": false,
+         "line": 433
+        },
+        {
+         "source": "\\arctg",
+         "display": false,
+         "line": 434
+        },
+        {
+         "source": "\\cotg",
+         "display": false,
+         "line": 434
+        },
+        {
+         "source": "\\hom",
+         "display": false,
+         "line": 434
+        },
+        {
+         "source": "\\sh",
+         "display": false,
+         "line": 434
+        },
+        {
+         "source": "\\arcctg",
+         "display": false,
+         "line": 435
+        },
+        {
+         "source": "\\coth",
+         "display": false,
+         "line": 435
+        },
+        {
+         "source": "\\ker",
+         "display": false,
+         "line": 435
+        },
+        {
+         "source": "\\tan",
+         "display": false,
+         "line": 435
+        },
+        {
+         "source": "\\arg",
+         "display": false,
+         "line": 436
+        },
+        {
+         "source": "\\csc",
+         "display": false,
+         "line": 436
+        },
+        {
+         "source": "\\lg",
+         "display": false,
+         "line": 436
+        },
+        {
+         "source": "\\tanh",
+         "display": false,
+         "line": 436
+        },
+        {
+         "source": "\\ch",
+         "display": false,
+         "line": 437
+        },
+        {
+         "source": "\\ctg",
+         "display": false,
+         "line": 437
+        },
+        {
+         "source": "\\ln",
+         "display": false,
+         "line": 437
+        },
+        {
+         "source": "\\tg",
+         "display": false,
+         "line": 437
+        },
+        {
+         "source": "\\cos",
+         "display": false,
+         "line": 438
+        },
+        {
+         "source": "\\cth",
+         "display": false,
+         "line": 438
+        },
+        {
+         "source": "\\log",
+         "display": false,
+         "line": 438
+        },
+        {
+         "source": "\\th",
+         "display": false,
+         "line": 438
+        },
+        {
+         "source": "\\operatorname{f}",
+         "display": false,
+         "line": 439
+        },
+        {
+         "source": "\\argmax",
+         "display": false,
+         "line": 440
+        },
+        {
+         "source": "\\injlim",
+         "display": false,
+         "line": 440
+        },
+        {
+         "source": "\\min",
+         "display": false,
+         "line": 440
+        },
+        {
+         "source": "\\varinjlim",
+         "display": false,
+         "line": 440
+        },
+        {
+         "source": "\\argmin",
+         "display": false,
+         "line": 441
+        },
+        {
+         "source": "\\lim",
+         "display": false,
+         "line": 441
+        },
+        {
+         "source": "\\plim",
+         "display": false,
+         "line": 441
+        },
+        {
+         "source": "\\varliminf",
+         "display": false,
+         "line": 441
+        },
+        {
+         "source": "\\det",
+         "display": false,
+         "line": 442
+        },
+        {
+         "source": "\\liminf",
+         "display": false,
+         "line": 442
+        },
+        {
+         "source": "\\Pr",
+         "display": false,
+         "line": 442
+        },
+        {
+         "source": "\\varlimsup",
+         "display": false,
+         "line": 442
+        },
+        {
+         "source": "\\gcd",
+         "display": false,
+         "line": 443
+        },
+        {
+         "source": "\\limsup",
+         "display": false,
+         "line": 443
+        },
+        {
+         "source": "\\projlim",
+         "display": false,
+         "line": 443
+        },
+        {
+         "source": "\\varprojlim",
+         "display": false,
+         "line": 443
+        },
+        {
+         "source": "\\inf",
+         "display": false,
+         "line": 444
+        },
+        {
+         "source": "\\max",
+         "display": false,
+         "line": 444
+        },
+        {
+         "source": "\\sup",
+         "display": false,
+         "line": 444
+        },
+        {
+         "source": "\\operatorname*{f}",
+         "display": false,
+         "line": 445
+        },
+        {
+         "source": "\\operatornamewithlimits{f}",
+         "display": false,
+         "line": 445
+        }
+       ]
+      },
+      {
+       "title": "\\sqrt",
+       "examples": [
+        {
+         "source": "\\sqrt{x}",
+         "display": false,
+         "line": 451
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Relations",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\doteqdot",
+         "display": false,
+         "line": 461
+        },
+        {
+         "source": "\\lessapprox",
+         "display": false,
+         "line": 461
+        },
+        {
+         "source": "\\smile",
+         "display": false,
+         "line": 461
+        },
+        {
+         "source": "\\eqcirc",
+         "display": false,
+         "line": 462
+        },
+        {
+         "source": "\\lesseqgtr",
+         "display": false,
+         "line": 462
+        },
+        {
+         "source": "\\sqsubset",
+         "display": false,
+         "line": 462
+        },
+        {
+         "source": "\\eqcolon",
+         "display": false,
+         "line": 463
+        },
+        {
+         "source": "\\minuscolon",
+         "display": false,
+         "line": 463
+        },
+        {
+         "source": "\\lesseqqgtr",
+         "display": false,
+         "line": 463
+        },
+        {
+         "source": "\\sqsubseteq",
+         "display": false,
+         "line": 463
+        },
+        {
+         "source": "\\eqcolon\n\\minuscolon",
+         "display": true,
+         "line": 463
+        },
+        {
+         "source": "\\Eqcolon",
+         "display": false,
+         "line": 464
+        },
+        {
+         "source": "\\minuscoloncolon",
+         "display": false,
+         "line": 464
+        },
+        {
+         "source": "\\lessgtr",
+         "display": false,
+         "line": 464
+        },
+        {
+         "source": "\\sqsupset",
+         "display": false,
+         "line": 464
+        },
+        {
+         "source": "\\Eqcolon\n\\minuscoloncolon",
+         "display": true,
+         "line": 464
+        },
+        {
+         "source": "\\approx",
+         "display": false,
+         "line": 465
+        },
+        {
+         "source": "\\eqqcolon",
+         "display": false,
+         "line": 465
+        },
+        {
+         "source": "\\equalscolon",
+         "display": false,
+         "line": 465
+        },
+        {
+         "source": "\\lesssim",
+         "display": false,
+         "line": 465
+        },
+        {
+         "source": "\\sqsupseteq",
+         "display": false,
+         "line": 465
+        },
+        {
+         "source": "\\eqqcolon\n\\equalscolon",
+         "display": true,
+         "line": 465
+        },
+        {
+         "source": "\\approxcolon",
+         "display": false,
+         "line": 466
+        },
+        {
+         "source": "\\Eqqcolon",
+         "display": false,
+         "line": 466
+        },
+        {
+         "source": "\\equalscoloncolon",
+         "display": false,
+         "line": 466
+        },
+        {
+         "source": "\\ll",
+         "display": false,
+         "line": 466
+        },
+        {
+         "source": "\\Subset",
+         "display": false,
+         "line": 466
+        },
+        {
+         "source": "\\Eqqcolon\n\\equalscoloncolon",
+         "display": true,
+         "line": 466
+        },
+        {
+         "source": "\\approxcoloncolon",
+         "display": false,
+         "line": 467
+        },
+        {
+         "source": "\\eqsim",
+         "display": false,
+         "line": 467
+        },
+        {
+         "source": "\\lll",
+         "display": false,
+         "line": 467
+        },
+        {
+         "source": "\\sub",
+         "display": false,
+         "line": 467
+        },
+        {
+         "source": "\\approxeq",
+         "display": false,
+         "line": 468
+        },
+        {
+         "source": "\\eqslantgtr",
+         "display": false,
+         "line": 468
+        },
+        {
+         "source": "\\llless",
+         "display": false,
+         "line": 468
+        },
+        {
+         "source": "\\subseteq",
+         "display": false,
+         "line": 468
+        },
+        {
+         "source": "\\sube",
+         "display": false,
+         "line": 468
+        },
+        {
+         "source": "\\asymp",
+         "display": false,
+         "line": 469
+        },
+        {
+         "source": "\\eqslantless",
+         "display": false,
+         "line": 469
+        },
+        {
+         "source": "\\lt",
+         "display": false,
+         "line": 469
+        },
+        {
+         "source": "\\subseteqq",
+         "display": false,
+         "line": 469
+        },
+        {
+         "source": "\\backepsilon",
+         "display": false,
+         "line": 470
+        },
+        {
+         "source": "\\equiv",
+         "display": false,
+         "line": 470
+        },
+        {
+         "source": "\\succ",
+         "display": false,
+         "line": 470
+        },
+        {
+         "source": "\\backsim",
+         "display": false,
+         "line": 471
+        },
+        {
+         "source": "\\fallingdotseq",
+         "display": false,
+         "line": 471
+        },
+        {
+         "source": "\\models",
+         "display": false,
+         "line": 471
+        },
+        {
+         "source": "\\succapprox",
+         "display": false,
+         "line": 471
+        },
+        {
+         "source": "\\backsimeq",
+         "display": false,
+         "line": 472
+        },
+        {
+         "source": "\\frown",
+         "display": false,
+         "line": 472
+        },
+        {
+         "source": "\\multimap",
+         "display": false,
+         "line": 472
+        },
+        {
+         "source": "\\succcurlyeq",
+         "display": false,
+         "line": 472
+        },
+        {
+         "source": "\\between",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "\\ge",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "\\origof",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "\\succeq",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "\\bowtie",
+         "display": false,
+         "line": 474
+        },
+        {
+         "source": "\\geq",
+         "display": false,
+         "line": 474
+        },
+        {
+         "source": "\\owns",
+         "display": false,
+         "line": 474
+        },
+        {
+         "source": "\\succsim",
+         "display": false,
+         "line": 474
+        },
+        {
+         "source": "\\bumpeq",
+         "display": false,
+         "line": 475
+        },
+        {
+         "source": "\\geqq",
+         "display": false,
+         "line": 475
+        },
+        {
+         "source": "\\parallel",
+         "display": false,
+         "line": 475
+        },
+        {
+         "source": "\\Supset",
+         "display": false,
+         "line": 475
+        },
+        {
+         "source": "\\Bumpeq",
+         "display": false,
+         "line": 476
+        },
+        {
+         "source": "\\geqslant",
+         "display": false,
+         "line": 476
+        },
+        {
+         "source": "\\perp",
+         "display": false,
+         "line": 476
+        },
+        {
+         "source": "\\circeq",
+         "display": false,
+         "line": 477
+        },
+        {
+         "source": "\\gg",
+         "display": false,
+         "line": 477
+        },
+        {
+         "source": "\\pitchfork",
+         "display": false,
+         "line": 477
+        },
+        {
+         "source": "\\supseteq",
+         "display": false,
+         "line": 477
+        },
+        {
+         "source": "\\supe",
+         "display": false,
+         "line": 477
+        },
+        {
+         "source": "\\colonapprox",
+         "display": false,
+         "line": 478
+        },
+        {
+         "source": "\\ggg",
+         "display": false,
+         "line": 478
+        },
+        {
+         "source": "\\prec",
+         "display": false,
+         "line": 478
+        },
+        {
+         "source": "\\supseteqq",
+         "display": false,
+         "line": 478
+        },
+        {
+         "source": "\\Colonapprox",
+         "display": false,
+         "line": 479
+        },
+        {
+         "source": "\\coloncolonapprox",
+         "display": false,
+         "line": 479
+        },
+        {
+         "source": "\\gggtr",
+         "display": false,
+         "line": 479
+        },
+        {
+         "source": "\\precapprox",
+         "display": false,
+         "line": 479
+        },
+        {
+         "source": "\\thickapprox",
+         "display": false,
+         "line": 479
+        },
+        {
+         "source": "\\Colonapprox\n\\coloncolonapprox",
+         "display": true,
+         "line": 479
+        },
+        {
+         "source": "\\coloneq",
+         "display": false,
+         "line": 480
+        },
+        {
+         "source": "\\colonminus",
+         "display": false,
+         "line": 480
+        },
+        {
+         "source": "\\gt",
+         "display": false,
+         "line": 480
+        },
+        {
+         "source": "\\preccurlyeq",
+         "display": false,
+         "line": 480
+        },
+        {
+         "source": "\\thicksim",
+         "display": false,
+         "line": 480
+        },
+        {
+         "source": "\\coloneq\n\\colonminus",
+         "display": true,
+         "line": 480
+        },
+        {
+         "source": "\\Coloneq",
+         "display": false,
+         "line": 481
+        },
+        {
+         "source": "\\coloncolonminus",
+         "display": false,
+         "line": 481
+        },
+        {
+         "source": "\\gtrapprox",
+         "display": false,
+         "line": 481
+        },
+        {
+         "source": "\\preceq",
+         "display": false,
+         "line": 481
+        },
+        {
+         "source": "\\trianglelefteq",
+         "display": false,
+         "line": 481
+        },
+        {
+         "source": "\\Coloneq\n\\coloncolonminus",
+         "display": true,
+         "line": 481
+        },
+        {
+         "source": "\\coloneqq",
+         "display": false,
+         "line": 482
+        },
+        {
+         "source": "\\colonequals",
+         "display": false,
+         "line": 482
+        },
+        {
+         "source": "\\gtreqless",
+         "display": false,
+         "line": 482
+        },
+        {
+         "source": "\\precsim",
+         "display": false,
+         "line": 482
+        },
+        {
+         "source": "\\triangleq",
+         "display": false,
+         "line": 482
+        },
+        {
+         "source": "\\coloneqq\n\\colonequals",
+         "display": true,
+         "line": 482
+        },
+        {
+         "source": "\\Coloneqq",
+         "display": false,
+         "line": 483
+        },
+        {
+         "source": "\\coloncolonequals",
+         "display": false,
+         "line": 483
+        },
+        {
+         "source": "\\gtreqqless",
+         "display": false,
+         "line": 483
+        },
+        {
+         "source": "\\propto",
+         "display": false,
+         "line": 483
+        },
+        {
+         "source": "\\trianglerighteq",
+         "display": false,
+         "line": 483
+        },
+        {
+         "source": "\\Coloneqq\n\\coloncolonequals",
+         "display": true,
+         "line": 483
+        },
+        {
+         "source": "\\colonsim",
+         "display": false,
+         "line": 484
+        },
+        {
+         "source": "\\gtrless",
+         "display": false,
+         "line": 484
+        },
+        {
+         "source": "\\risingdotseq",
+         "display": false,
+         "line": 484
+        },
+        {
+         "source": "\\varpropto",
+         "display": false,
+         "line": 484
+        },
+        {
+         "source": "\\Colonsim",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "\\coloncolonsim",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "\\gtrsim",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "\\shortmid",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "\\vartriangle",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "\\Colonsim\n\\coloncolonsim",
+         "display": true,
+         "line": 485
+        },
+        {
+         "source": "\\cong",
+         "display": false,
+         "line": 486
+        },
+        {
+         "source": "\\imageof",
+         "display": false,
+         "line": 486
+        },
+        {
+         "source": "\\shortparallel",
+         "display": false,
+         "line": 486
+        },
+        {
+         "source": "\\vartriangleleft",
+         "display": false,
+         "line": 486
+        },
+        {
+         "source": "\\curlyeqprec",
+         "display": false,
+         "line": 487
+        },
+        {
+         "source": "\\sim",
+         "display": false,
+         "line": 487
+        },
+        {
+         "source": "\\vartriangleright",
+         "display": false,
+         "line": 487
+        },
+        {
+         "source": "\\curlyeqsucc",
+         "display": false,
+         "line": 488
+        },
+        {
+         "source": "\\Join",
+         "display": false,
+         "line": 488
+        },
+        {
+         "source": "\\simcolon",
+         "display": false,
+         "line": 488
+        },
+        {
+         "source": "\\vcentcolon",
+         "display": false,
+         "line": 488
+        },
+        {
+         "source": "\\ratio",
+         "display": false,
+         "line": 488
+        },
+        {
+         "source": "\\vcentcolon\n\\ratio",
+         "display": true,
+         "line": 488
+        },
+        {
+         "source": "\\dashv",
+         "display": false,
+         "line": 489
+        },
+        {
+         "source": "\\le",
+         "display": false,
+         "line": 489
+        },
+        {
+         "source": "\\simcoloncolon",
+         "display": false,
+         "line": 489
+        },
+        {
+         "source": "\\vdash",
+         "display": false,
+         "line": 489
+        },
+        {
+         "source": "\\dblcolon",
+         "display": false,
+         "line": 490
+        },
+        {
+         "source": "\\coloncolon",
+         "display": false,
+         "line": 490
+        },
+        {
+         "source": "\\leq",
+         "display": false,
+         "line": 490
+        },
+        {
+         "source": "\\simeq",
+         "display": false,
+         "line": 490
+        },
+        {
+         "source": "\\vDash",
+         "display": false,
+         "line": 490
+        },
+        {
+         "source": "\\dblcolon\n\\coloncolon",
+         "display": true,
+         "line": 490
+        },
+        {
+         "source": "\\doteq",
+         "display": false,
+         "line": 491
+        },
+        {
+         "source": "\\leqq",
+         "display": false,
+         "line": 491
+        },
+        {
+         "source": "\\smallfrown",
+         "display": false,
+         "line": 491
+        },
+        {
+         "source": "\\Vdash",
+         "display": false,
+         "line": 491
+        },
+        {
+         "source": "\\Doteq",
+         "display": false,
+         "line": 492
+        },
+        {
+         "source": "\\leqslant",
+         "display": false,
+         "line": 492
+        },
+        {
+         "source": "\\smallsmile",
+         "display": false,
+         "line": 492
+        },
+        {
+         "source": "\\Vvdash",
+         "display": false,
+         "line": 492
+        }
+       ]
+      },
+      {
+       "title": "Negated Relations",
+       "examples": [
+        {
+         "source": "\\gnapprox",
+         "display": false,
+         "line": 502
+        },
+        {
+         "source": "\\ngeqslant",
+         "display": false,
+         "line": 502
+        },
+        {
+         "source": "\\nsubseteq",
+         "display": false,
+         "line": 502
+        },
+        {
+         "source": "\\precneqq",
+         "display": false,
+         "line": 502
+        },
+        {
+         "source": "\\gneq",
+         "display": false,
+         "line": 503
+        },
+        {
+         "source": "\\ngtr",
+         "display": false,
+         "line": 503
+        },
+        {
+         "source": "\\nsubseteqq",
+         "display": false,
+         "line": 503
+        },
+        {
+         "source": "\\precnsim",
+         "display": false,
+         "line": 503
+        },
+        {
+         "source": "\\gneqq",
+         "display": false,
+         "line": 504
+        },
+        {
+         "source": "\\nleq",
+         "display": false,
+         "line": 504
+        },
+        {
+         "source": "\\nsucc",
+         "display": false,
+         "line": 504
+        },
+        {
+         "source": "\\subsetneq",
+         "display": false,
+         "line": 504
+        },
+        {
+         "source": "\\gnsim",
+         "display": false,
+         "line": 505
+        },
+        {
+         "source": "\\nleqq",
+         "display": false,
+         "line": 505
+        },
+        {
+         "source": "\\nsucceq",
+         "display": false,
+         "line": 505
+        },
+        {
+         "source": "\\subsetneqq",
+         "display": false,
+         "line": 505
+        },
+        {
+         "source": "\\gvertneqq",
+         "display": false,
+         "line": 506
+        },
+        {
+         "source": "\\nleqslant",
+         "display": false,
+         "line": 506
+        },
+        {
+         "source": "\\nsupseteq",
+         "display": false,
+         "line": 506
+        },
+        {
+         "source": "\\succnapprox",
+         "display": false,
+         "line": 506
+        },
+        {
+         "source": "\\lnapprox",
+         "display": false,
+         "line": 507
+        },
+        {
+         "source": "\\nless",
+         "display": false,
+         "line": 507
+        },
+        {
+         "source": "\\nsupseteqq",
+         "display": false,
+         "line": 507
+        },
+        {
+         "source": "\\succneqq",
+         "display": false,
+         "line": 507
+        },
+        {
+         "source": "\\lneq",
+         "display": false,
+         "line": 508
+        },
+        {
+         "source": "\\nmid",
+         "display": false,
+         "line": 508
+        },
+        {
+         "source": "\\ntriangleleft",
+         "display": false,
+         "line": 508
+        },
+        {
+         "source": "\\succnsim",
+         "display": false,
+         "line": 508
+        },
+        {
+         "source": "\\lneqq",
+         "display": false,
+         "line": 509
+        },
+        {
+         "source": "\\ntrianglelefteq",
+         "display": false,
+         "line": 509
+        },
+        {
+         "source": "\\supsetneq",
+         "display": false,
+         "line": 509
+        },
+        {
+         "source": "\\lnsim",
+         "display": false,
+         "line": 510
+        },
+        {
+         "source": "\\ntriangleright",
+         "display": false,
+         "line": 510
+        },
+        {
+         "source": "\\supsetneqq",
+         "display": false,
+         "line": 510
+        },
+        {
+         "source": "\\lvertneqq",
+         "display": false,
+         "line": 511
+        },
+        {
+         "source": "\\nparallel",
+         "display": false,
+         "line": 511
+        },
+        {
+         "source": "\\ntrianglerighteq",
+         "display": false,
+         "line": 511
+        },
+        {
+         "source": "\\varsubsetneq",
+         "display": false,
+         "line": 511
+        },
+        {
+         "source": "\\ncong",
+         "display": false,
+         "line": 512
+        },
+        {
+         "source": "\\nprec",
+         "display": false,
+         "line": 512
+        },
+        {
+         "source": "\\nvdash",
+         "display": false,
+         "line": 512
+        },
+        {
+         "source": "\\varsubsetneqq",
+         "display": false,
+         "line": 512
+        },
+        {
+         "source": "\\ne",
+         "display": false,
+         "line": 513
+        },
+        {
+         "source": "\\npreceq",
+         "display": false,
+         "line": 513
+        },
+        {
+         "source": "\\nvDash",
+         "display": false,
+         "line": 513
+        },
+        {
+         "source": "\\varsupsetneq",
+         "display": false,
+         "line": 513
+        },
+        {
+         "source": "\\neq",
+         "display": false,
+         "line": 514
+        },
+        {
+         "source": "\\nshortmid",
+         "display": false,
+         "line": 514
+        },
+        {
+         "source": "\\nVDash",
+         "display": false,
+         "line": 514
+        },
+        {
+         "source": "\\varsupsetneqq",
+         "display": false,
+         "line": 514
+        },
+        {
+         "source": "\\ngeq",
+         "display": false,
+         "line": 515
+        },
+        {
+         "source": "\\nshortparallel",
+         "display": false,
+         "line": 515
+        },
+        {
+         "source": "\\nVdash",
+         "display": false,
+         "line": 515
+        },
+        {
+         "source": "\\ngeqq",
+         "display": false,
+         "line": 516
+        },
+        {
+         "source": "\\nsim",
+         "display": false,
+         "line": 516
+        },
+        {
+         "source": "\\precnapprox",
+         "display": false,
+         "line": 516
+        }
+       ]
+      },
+      {
+       "title": "Arrows",
+       "examples": [
+        {
+         "source": "\\circlearrowleft",
+         "display": false,
+         "line": 524
+        },
+        {
+         "source": "\\leftharpoonup",
+         "display": false,
+         "line": 524
+        },
+        {
+         "source": "\\rArr",
+         "display": false,
+         "line": 524
+        },
+        {
+         "source": "\\circlearrowright",
+         "display": false,
+         "line": 525
+        },
+        {
+         "source": "\\leftleftarrows",
+         "display": false,
+         "line": 525
+        },
+        {
+         "source": "\\rarr",
+         "display": false,
+         "line": 525
+        },
+        {
+         "source": "\\curvearrowleft",
+         "display": false,
+         "line": 526
+        },
+        {
+         "source": "\\restriction",
+         "display": false,
+         "line": 526
+        },
+        {
+         "source": "\\curvearrowright",
+         "display": false,
+         "line": 527
+        },
+        {
+         "source": "\\Leftrightarrow",
+         "display": false,
+         "line": 527
+        },
+        {
+         "source": "\\rightarrow",
+         "display": false,
+         "line": 527
+        },
+        {
+         "source": "\\Darr",
+         "display": false,
+         "line": 528
+        },
+        {
+         "source": "\\leftrightarrows",
+         "display": false,
+         "line": 528
+        },
+        {
+         "source": "\\Rightarrow",
+         "display": false,
+         "line": 528
+        },
+        {
+         "source": "\\dArr",
+         "display": false,
+         "line": 529
+        },
+        {
+         "source": "\\leftrightharpoons",
+         "display": false,
+         "line": 529
+        },
+        {
+         "source": "\\rightarrowtail",
+         "display": false,
+         "line": 529
+        },
+        {
+         "source": "\\darr",
+         "display": false,
+         "line": 530
+        },
+        {
+         "source": "\\leftrightsquigarrow",
+         "display": false,
+         "line": 530
+        },
+        {
+         "source": "\\rightharpoondown",
+         "display": false,
+         "line": 530
+        },
+        {
+         "source": "\\dashleftarrow",
+         "display": false,
+         "line": 531
+        },
+        {
+         "source": "\\Lleftarrow",
+         "display": false,
+         "line": 531
+        },
+        {
+         "source": "\\rightharpoonup",
+         "display": false,
+         "line": 531
+        },
+        {
+         "source": "\\dashrightarrow",
+         "display": false,
+         "line": 532
+        },
+        {
+         "source": "\\longleftarrow",
+         "display": false,
+         "line": 532
+        },
+        {
+         "source": "\\rightleftarrows",
+         "display": false,
+         "line": 532
+        },
+        {
+         "source": "\\Longleftarrow",
+         "display": false,
+         "line": 533
+        },
+        {
+         "source": "\\rightleftharpoons",
+         "display": false,
+         "line": 533
+        },
+        {
+         "source": "\\longleftrightarrow",
+         "display": false,
+         "line": 534
+        },
+        {
+         "source": "\\rightrightarrows",
+         "display": false,
+         "line": 534
+        },
+        {
+         "source": "\\downdownarrows",
+         "display": false,
+         "line": 535
+        },
+        {
+         "source": "\\Longleftrightarrow",
+         "display": false,
+         "line": 535
+        },
+        {
+         "source": "\\rightsquigarrow",
+         "display": false,
+         "line": 535
+        },
+        {
+         "source": "\\downharpoonleft",
+         "display": false,
+         "line": 536
+        },
+        {
+         "source": "\\longmapsto",
+         "display": false,
+         "line": 536
+        },
+        {
+         "source": "\\Rrightarrow",
+         "display": false,
+         "line": 536
+        },
+        {
+         "source": "\\downharpoonright",
+         "display": false,
+         "line": 537
+        },
+        {
+         "source": "\\longrightarrow",
+         "display": false,
+         "line": 537
+        },
+        {
+         "source": "\\Rsh",
+         "display": false,
+         "line": 537
+        },
+        {
+         "source": "\\Longrightarrow",
+         "display": false,
+         "line": 538
+        },
+        {
+         "source": "\\searrow",
+         "display": false,
+         "line": 538
+        },
+        {
+         "source": "\\Harr",
+         "display": false,
+         "line": 539
+        },
+        {
+         "source": "\\looparrowleft",
+         "display": false,
+         "line": 539
+        },
+        {
+         "source": "\\swarrow",
+         "display": false,
+         "line": 539
+        },
+        {
+         "source": "\\hArr",
+         "display": false,
+         "line": 540
+        },
+        {
+         "source": "\\looparrowright",
+         "display": false,
+         "line": 540
+        },
+        {
+         "source": "\\harr",
+         "display": false,
+         "line": 541
+        },
+        {
+         "source": "\\Lrarr",
+         "display": false,
+         "line": 541
+        },
+        {
+         "source": "\\twoheadleftarrow",
+         "display": false,
+         "line": 541
+        },
+        {
+         "source": "\\hookleftarrow",
+         "display": false,
+         "line": 542
+        },
+        {
+         "source": "\\lrArr",
+         "display": false,
+         "line": 542
+        },
+        {
+         "source": "\\twoheadrightarrow",
+         "display": false,
+         "line": 542
+        },
+        {
+         "source": "\\hookrightarrow",
+         "display": false,
+         "line": 543
+        },
+        {
+         "source": "\\lrarr",
+         "display": false,
+         "line": 543
+        },
+        {
+         "source": "\\Uarr",
+         "display": false,
+         "line": 543
+        },
+        {
+         "source": "\\Lsh",
+         "display": false,
+         "line": 544
+        },
+        {
+         "source": "\\uArr",
+         "display": false,
+         "line": 544
+        },
+        {
+         "source": "\\uarr",
+         "display": false,
+         "line": 545
+        },
+        {
+         "source": "\\nearrow",
+         "display": false,
+         "line": 546
+        },
+        {
+         "source": "\\Larr",
+         "display": false,
+         "line": 547
+        },
+        {
+         "source": "\\nleftarrow",
+         "display": false,
+         "line": 547
+        },
+        {
+         "source": "\\lArr",
+         "display": false,
+         "line": 548
+        },
+        {
+         "source": "\\nLeftarrow",
+         "display": false,
+         "line": 548
+        },
+        {
+         "source": "\\larr",
+         "display": false,
+         "line": 549
+        },
+        {
+         "source": "\\nleftrightarrow",
+         "display": false,
+         "line": 549
+        },
+        {
+         "source": "\\leadsto",
+         "display": false,
+         "line": 550
+        },
+        {
+         "source": "\\nLeftrightarrow",
+         "display": false,
+         "line": 550
+        },
+        {
+         "source": "\\upharpoonleft",
+         "display": false,
+         "line": 550
+        },
+        {
+         "source": "\\leftarrow",
+         "display": false,
+         "line": 551
+        },
+        {
+         "source": "\\nrightarrow",
+         "display": false,
+         "line": 551
+        },
+        {
+         "source": "\\upharpoonright",
+         "display": false,
+         "line": 551
+        },
+        {
+         "source": "\\Leftarrow",
+         "display": false,
+         "line": 552
+        },
+        {
+         "source": "\\nRightarrow",
+         "display": false,
+         "line": 552
+        },
+        {
+         "source": "\\upuparrows",
+         "display": false,
+         "line": 552
+        },
+        {
+         "source": "\\leftarrowtail",
+         "display": false,
+         "line": 553
+        },
+        {
+         "source": "\\nwarrow",
+         "display": false,
+         "line": 553
+        },
+        {
+         "source": "\\mapsfrom",
+         "display": false,
+         "line": 553
+        },
+        {
+         "source": "\\leftharpoondown",
+         "display": false,
+         "line": 554
+        },
+        {
+         "source": "\\Rarr",
+         "display": false,
+         "line": 554
+        },
+        {
+         "source": "\\xleftarrow{abc}",
+         "display": false,
+         "line": 562
+        },
+        {
+         "source": "\\xrightarrow[under]{over}",
+         "display": false,
+         "line": 562
+        },
+        {
+         "source": "\\xLeftarrow{abc}",
+         "display": false,
+         "line": 563
+        },
+        {
+         "source": "\\xRightarrow{abc}",
+         "display": false,
+         "line": 563
+        },
+        {
+         "source": "\\xleftrightarrow{abc}",
+         "display": false,
+         "line": 564
+        },
+        {
+         "source": "\\xLeftrightarrow{abc}",
+         "display": false,
+         "line": 564
+        },
+        {
+         "source": "\\xhookleftarrow{abc}",
+         "display": false,
+         "line": 565
+        },
+        {
+         "source": "\\xhookrightarrow{abc}",
+         "display": false,
+         "line": 565
+        },
+        {
+         "source": "\\xtwoheadleftarrow{abc}",
+         "display": false,
+         "line": 566
+        },
+        {
+         "source": "\\xtwoheadrightarrow{abc}",
+         "display": false,
+         "line": 566
+        },
+        {
+         "source": "\\xleftharpoonup{abc}",
+         "display": false,
+         "line": 567
+        },
+        {
+         "source": "\\xrightharpoonup{abc}",
+         "display": false,
+         "line": 567
+        },
+        {
+         "source": "\\xleftharpoondown{abc}",
+         "display": false,
+         "line": 568
+        },
+        {
+         "source": "\\xrightharpoondown{abc}",
+         "display": false,
+         "line": 568
+        },
+        {
+         "source": "\\xleftrightharpoons{abc}",
+         "display": false,
+         "line": 569
+        },
+        {
+         "source": "\\xrightleftharpoons{abc}",
+         "display": false,
+         "line": 569
+        },
+        {
+         "source": "\\xtofrom{abc}",
+         "display": false,
+         "line": 570
+        },
+        {
+         "source": "\\xmapsto{abc}",
+         "display": false,
+         "line": 570
+        },
+        {
+         "source": "\\xlongequal{abc}",
+         "display": false,
+         "line": 571
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Special Notation",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\bra{\\phi}",
+         "display": false,
+         "line": 581
+        },
+        {
+         "source": "\\ket{\\psi}",
+         "display": false,
+         "line": 581
+        },
+        {
+         "source": "\\braket{\\phi|\\psi}",
+         "display": false,
+         "line": 581
+        },
+        {
+         "source": "\\Bra{\\phi}",
+         "display": false,
+         "line": 582
+        },
+        {
+         "source": "\\Ket{\\psi}",
+         "display": false,
+         "line": 582
+        },
+        {
+         "source": "\\Braket{ ϕ | \\frac{∂^2}{∂ t^2} | ψ }",
+         "display": false,
+         "line": 582
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Style, Color, Size, and Font",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\color{blue} F=ma",
+         "display": false,
+         "line": 593
+        },
+        {
+         "source": "\\textcolor{#228B22}{F=ma}",
+         "display": false,
+         "line": 598
+        },
+        {
+         "source": "\\colorbox{aqua}{$F=ma$}",
+         "display": false,
+         "line": 599
+        },
+        {
+         "source": "\\fcolorbox{red}{aqua}{$F=ma$}",
+         "display": false,
+         "line": 600
+        },
+        {
+         "source": "\\mathrm{Ab0}",
+         "display": false,
+         "line": 610
+        },
+        {
+         "source": "\\mathbf{Ab0}",
+         "display": false,
+         "line": 610
+        },
+        {
+         "source": "\\mathsf{Ab0}",
+         "display": false,
+         "line": 610
+        },
+        {
+         "source": "\\mathnormal{Ab0}",
+         "display": false,
+         "line": 611
+        },
+        {
+         "source": "\\textbf{Ab0}",
+         "display": false,
+         "line": 611
+        },
+        {
+         "source": "\\textsf{Ab0}",
+         "display": false,
+         "line": 611
+        },
+        {
+         "source": "\\textrm{Ab0}",
+         "display": false,
+         "line": 612
+        },
+        {
+         "source": "\\bf Ab0",
+         "display": false,
+         "line": 612
+        },
+        {
+         "source": "\\sf Ab0",
+         "display": false,
+         "line": 612
+        },
+        {
+         "source": "\\rm Ab0",
+         "display": false,
+         "line": 613
+        },
+        {
+         "source": "\\bold{Ab0}",
+         "display": false,
+         "line": 613
+        },
+        {
+         "source": "\\mathsfit{Ab0}",
+         "display": false,
+         "line": 613
+        },
+        {
+         "source": "\\textnormal{Ab0}",
+         "display": false,
+         "line": 614
+        },
+        {
+         "source": "\\boldsymbol{Ab0}",
+         "display": false,
+         "line": 614
+        },
+        {
+         "source": "\\Bbb{AB}",
+         "display": false,
+         "line": 614
+        },
+        {
+         "source": "\\text{Ab0}",
+         "display": false,
+         "line": 615
+        },
+        {
+         "source": "\\bm{Ab0}",
+         "display": false,
+         "line": 615
+        },
+        {
+         "source": "\\mathbb{AB}",
+         "display": false,
+         "line": 615
+        },
+        {
+         "source": "\\textup{Ab0}",
+         "display": false,
+         "line": 616
+        },
+        {
+         "source": "\\textmd{Ab0}",
+         "display": false,
+         "line": 616
+        },
+        {
+         "source": "\\frak{Ab0}",
+         "display": false,
+         "line": 616
+        },
+        {
+         "source": "\\mathit{Ab0}",
+         "display": false,
+         "line": 617
+        },
+        {
+         "source": "\\mathtt{Ab0}",
+         "display": false,
+         "line": 617
+        },
+        {
+         "source": "\\mathfrak{Ab0}",
+         "display": false,
+         "line": 617
+        },
+        {
+         "source": "\\textit{Ab0}",
+         "display": false,
+         "line": 618
+        },
+        {
+         "source": "\\texttt{Ab0}",
+         "display": false,
+         "line": 618
+        },
+        {
+         "source": "\\mathcal{AB0}",
+         "display": false,
+         "line": 618
+        },
+        {
+         "source": "\\it Ab0",
+         "display": false,
+         "line": 619
+        },
+        {
+         "source": "\\tt Ab0",
+         "display": false,
+         "line": 619
+        },
+        {
+         "source": "\\cal AB0",
+         "display": false,
+         "line": 619
+        },
+        {
+         "source": "\\emph{Ab0}",
+         "display": false,
+         "line": 620
+        },
+        {
+         "source": "\\mathscr{AB}",
+         "display": false,
+         "line": 620
+        },
+        {
+         "source": "\\textsf{\\textbf{H}}",
+         "display": false,
+         "line": 622
+        },
+        {
+         "source": "\\mathsf{\\mathbf{H}}",
+         "display": false,
+         "line": 622
+        },
+        {
+         "source": "\\Huge AB",
+         "display": false,
+         "line": 630
+        },
+        {
+         "source": "\\normalsize AB",
+         "display": false,
+         "line": 630
+        },
+        {
+         "source": "\\huge AB",
+         "display": false,
+         "line": 631
+        },
+        {
+         "source": "\\small AB",
+         "display": false,
+         "line": 631
+        },
+        {
+         "source": "\\LARGE AB",
+         "display": false,
+         "line": 632
+        },
+        {
+         "source": "\\footnotesize AB",
+         "display": false,
+         "line": 632
+        },
+        {
+         "source": "\\Large AB",
+         "display": false,
+         "line": 633
+        },
+        {
+         "source": "\\scriptsize AB",
+         "display": false,
+         "line": 633
+        },
+        {
+         "source": "\\large AB",
+         "display": false,
+         "line": 634
+        },
+        {
+         "source": "\\tiny AB",
+         "display": false,
+         "line": 634
+        },
+        {
+         "source": "\\displaystyle\\sum_{i=1}^n",
+         "display": true,
+         "line": 641
+        },
+        {
+         "source": "\\textstyle\\sum_{i=1}^n",
+         "display": false,
+         "line": 642
+        },
+        {
+         "source": "\\scriptstyle x",
+         "display": false,
+         "line": 643
+        },
+        {
+         "source": "\\scriptscriptstyle x",
+         "display": false,
+         "line": 644
+        },
+        {
+         "source": "\\lim\\limits_x",
+         "display": false,
+         "line": 645
+        },
+        {
+         "source": "\\lim\\nolimits_x",
+         "display": false,
+         "line": 646
+        },
+        {
+         "source": "\\verb!x^2!",
+         "display": false,
+         "line": 647
+        },
+        {
+         "source": "\\text{…}",
+         "display": false,
+         "line": 649
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Symbols and Punctuation",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\dots",
+         "display": false,
+         "line": 655
+        },
+        {
+         "source": "\\KaTeX",
+         "display": false,
+         "line": 655
+        },
+        {
+         "source": "\\%",
+         "display": false,
+         "line": 656
+        },
+        {
+         "source": "\\cdots",
+         "display": false,
+         "line": 656
+        },
+        {
+         "source": "\\LaTeX",
+         "display": false,
+         "line": 656
+        },
+        {
+         "source": "\\#",
+         "display": false,
+         "line": 657
+        },
+        {
+         "source": "\\ddots",
+         "display": false,
+         "line": 657
+        },
+        {
+         "source": "\\TeX",
+         "display": false,
+         "line": 657
+        },
+        {
+         "source": "\\&",
+         "display": false,
+         "line": 658
+        },
+        {
+         "source": "\\ldots",
+         "display": false,
+         "line": 658
+        },
+        {
+         "source": "\\_",
+         "display": false,
+         "line": 659
+        },
+        {
+         "source": "\\vdots",
+         "display": false,
+         "line": 659
+        },
+        {
+         "source": "\\infty",
+         "display": false,
+         "line": 659
+        },
+        {
+         "source": "\\text{\\textunderscore}",
+         "display": false,
+         "line": 660
+        },
+        {
+         "source": "\\dotsb",
+         "display": false,
+         "line": 660
+        },
+        {
+         "source": "\\infin",
+         "display": false,
+         "line": 660
+        },
+        {
+         "source": "\\text{--}",
+         "display": false,
+         "line": 661
+        },
+        {
+         "source": "\\dotsc",
+         "display": false,
+         "line": 661
+        },
+        {
+         "source": "\\checkmark",
+         "display": false,
+         "line": 661
+        },
+        {
+         "source": "\\text{\\textendash}",
+         "display": false,
+         "line": 662
+        },
+        {
+         "source": "\\dotsi",
+         "display": false,
+         "line": 662
+        },
+        {
+         "source": "\\dag",
+         "display": false,
+         "line": 662
+        },
+        {
+         "source": "\\text{---}",
+         "display": false,
+         "line": 663
+        },
+        {
+         "source": "\\dotsm",
+         "display": false,
+         "line": 663
+        },
+        {
+         "source": "\\dagger",
+         "display": false,
+         "line": 663
+        },
+        {
+         "source": "\\text{\\textemdash}",
+         "display": false,
+         "line": 664
+        },
+        {
+         "source": "\\dotso",
+         "display": false,
+         "line": 664
+        },
+        {
+         "source": "\\text{\\textdagger}",
+         "display": false,
+         "line": 664
+        },
+        {
+         "source": "\\text{\\textasciitilde}",
+         "display": false,
+         "line": 665
+        },
+        {
+         "source": "\\sdot",
+         "display": false,
+         "line": 665
+        },
+        {
+         "source": "\\ddag",
+         "display": false,
+         "line": 665
+        },
+        {
+         "source": "\\text{\\textasciicircum}",
+         "display": false,
+         "line": 666
+        },
+        {
+         "source": "\\mathellipsis",
+         "display": false,
+         "line": 666
+        },
+        {
+         "source": "\\ddagger",
+         "display": false,
+         "line": 666
+        },
+        {
+         "source": "\\text{\\textellipsis}",
+         "display": false,
+         "line": 667
+        },
+        {
+         "source": "\\text{\\textdaggerdbl}",
+         "display": false,
+         "line": 667
+        },
+        {
+         "source": "\\text{\\textquoteleft}",
+         "display": false,
+         "line": 668
+        },
+        {
+         "source": "\\Box",
+         "display": false,
+         "line": 668
+        },
+        {
+         "source": "\\Dagger",
+         "display": false,
+         "line": 668
+        },
+        {
+         "source": "\\lq",
+         "display": false,
+         "line": 669
+        },
+        {
+         "source": "\\square",
+         "display": false,
+         "line": 669
+        },
+        {
+         "source": "\\angle",
+         "display": false,
+         "line": 669
+        },
+        {
+         "source": "\\text{\\textquoteright}",
+         "display": false,
+         "line": 670
+        },
+        {
+         "source": "\\blacksquare",
+         "display": false,
+         "line": 670
+        },
+        {
+         "source": "\\measuredangle",
+         "display": false,
+         "line": 670
+        },
+        {
+         "source": "\\rq",
+         "display": false,
+         "line": 671
+        },
+        {
+         "source": "\\triangle",
+         "display": false,
+         "line": 671
+        },
+        {
+         "source": "\\sphericalangle",
+         "display": false,
+         "line": 671
+        },
+        {
+         "source": "\\text{\\textquotedblleft}",
+         "display": false,
+         "line": 672
+        },
+        {
+         "source": "\\triangledown",
+         "display": false,
+         "line": 672
+        },
+        {
+         "source": "\\top",
+         "display": false,
+         "line": 672
+        },
+        {
+         "source": "\\triangleleft",
+         "display": false,
+         "line": 673
+        },
+        {
+         "source": "\\bot",
+         "display": false,
+         "line": 673
+        },
+        {
+         "source": "\\text{\\textquotedblright}",
+         "display": false,
+         "line": 674
+        },
+        {
+         "source": "\\triangleright",
+         "display": false,
+         "line": 674
+        },
+        {
+         "source": "\\$",
+         "display": false,
+         "line": 674
+        },
+        {
+         "source": "\\colon",
+         "display": false,
+         "line": 675
+        },
+        {
+         "source": "\\bigtriangledown",
+         "display": false,
+         "line": 675
+        },
+        {
+         "source": "\\text{\\textdollar}",
+         "display": false,
+         "line": 675
+        },
+        {
+         "source": "\\backprime",
+         "display": false,
+         "line": 676
+        },
+        {
+         "source": "\\bigtriangleup",
+         "display": false,
+         "line": 676
+        },
+        {
+         "source": "\\pounds",
+         "display": false,
+         "line": 676
+        },
+        {
+         "source": "\\prime",
+         "display": false,
+         "line": 677
+        },
+        {
+         "source": "\\blacktriangle",
+         "display": false,
+         "line": 677
+        },
+        {
+         "source": "\\mathsterling",
+         "display": false,
+         "line": 677
+        },
+        {
+         "source": "\\text{\\textless}",
+         "display": false,
+         "line": 678
+        },
+        {
+         "source": "\\blacktriangledown",
+         "display": false,
+         "line": 678
+        },
+        {
+         "source": "\\text{\\textsterling}",
+         "display": false,
+         "line": 678
+        },
+        {
+         "source": "\\text{\\textgreater}",
+         "display": false,
+         "line": 679
+        },
+        {
+         "source": "\\blacktriangleleft",
+         "display": false,
+         "line": 679
+        },
+        {
+         "source": "\\yen",
+         "display": false,
+         "line": 679
+        },
+        {
+         "source": "\\text{\\textbar}",
+         "display": false,
+         "line": 680
+        },
+        {
+         "source": "\\blacktriangleright",
+         "display": false,
+         "line": 680
+        },
+        {
+         "source": "\\surd",
+         "display": false,
+         "line": 680
+        },
+        {
+         "source": "\\text{\\textbardbl}",
+         "display": false,
+         "line": 681
+        },
+        {
+         "source": "\\diamond",
+         "display": false,
+         "line": 681
+        },
+        {
+         "source": "\\degree",
+         "display": false,
+         "line": 681
+        },
+        {
+         "source": "\\text{\\textbraceleft}",
+         "display": false,
+         "line": 682
+        },
+        {
+         "source": "\\Diamond",
+         "display": false,
+         "line": 682
+        },
+        {
+         "source": "\\text{\\textdegree}",
+         "display": false,
+         "line": 682
+        },
+        {
+         "source": "\\text{\\textbraceright}",
+         "display": false,
+         "line": 683
+        },
+        {
+         "source": "\\lozenge",
+         "display": false,
+         "line": 683
+        },
+        {
+         "source": "\\mho",
+         "display": false,
+         "line": 683
+        },
+        {
+         "source": "\\text{\\textbackslash}",
+         "display": false,
+         "line": 684
+        },
+        {
+         "source": "\\blacklozenge",
+         "display": false,
+         "line": 684
+        },
+        {
+         "source": "\\diagdown",
+         "display": false,
+         "line": 684
+        },
+        {
+         "source": "\\text{\\P}",
+         "display": false,
+         "line": 685
+        },
+        {
+         "source": "\\P",
+         "display": false,
+         "line": 685
+        },
+        {
+         "source": "\\star",
+         "display": false,
+         "line": 685
+        },
+        {
+         "source": "\\diagup",
+         "display": false,
+         "line": 685
+        },
+        {
+         "source": "\\text{\\S}",
+         "display": false,
+         "line": 686
+        },
+        {
+         "source": "\\S",
+         "display": false,
+         "line": 686
+        },
+        {
+         "source": "\\bigstar",
+         "display": false,
+         "line": 686
+        },
+        {
+         "source": "\\flat",
+         "display": false,
+         "line": 686
+        },
+        {
+         "source": "\\text{\\sect}",
+         "display": false,
+         "line": 687
+        },
+        {
+         "source": "\\clubsuit",
+         "display": false,
+         "line": 687
+        },
+        {
+         "source": "\\natural",
+         "display": false,
+         "line": 687
+        },
+        {
+         "source": "\\copyright",
+         "display": false,
+         "line": 688
+        },
+        {
+         "source": "\\clubs",
+         "display": false,
+         "line": 688
+        },
+        {
+         "source": "\\sharp",
+         "display": false,
+         "line": 688
+        },
+        {
+         "source": "\\circledR",
+         "display": false,
+         "line": 689
+        },
+        {
+         "source": "\\diamondsuit",
+         "display": false,
+         "line": 689
+        },
+        {
+         "source": "\\heartsuit",
+         "display": false,
+         "line": 689
+        },
+        {
+         "source": "\\text{\\textregistered}",
+         "display": false,
+         "line": 690
+        },
+        {
+         "source": "\\diamonds",
+         "display": false,
+         "line": 690
+        },
+        {
+         "source": "\\hearts",
+         "display": false,
+         "line": 690
+        },
+        {
+         "source": "\\circledS",
+         "display": false,
+         "line": 691
+        },
+        {
+         "source": "\\spadesuit",
+         "display": false,
+         "line": 691
+        },
+        {
+         "source": "\\spades",
+         "display": false,
+         "line": 691
+        },
+        {
+         "source": "\\text{\\textcircled a}",
+         "display": false,
+         "line": 692
+        },
+        {
+         "source": "\\maltese",
+         "display": false,
+         "line": 692
+        },
+        {
+         "source": "\\minuso",
+         "display": false,
+         "line": 692
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Units",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\rule{1em}{1em}",
+         "display": false,
+         "line": 732
+        },
+        {
+         "source": "\\scriptscriptstyle\\rule{1em}{1em}",
+         "display": false,
+         "line": 732
+        },
+        {
+         "source": "\\huge\\rule{1em}{1em}",
+         "display": false,
+         "line": 732
+        },
+        {
+         "source": "\\rule{18mu}{18mu}",
+         "display": false,
+         "line": 733
+        },
+        {
+         "source": "\\scriptscriptstyle\\rule{18mu}{18mu}",
+         "display": false,
+         "line": 733
+        },
+        {
+         "source": "\\huge\\rule{18mu}{18mu}",
+         "display": false,
+         "line": 733
+        },
+        {
+         "source": "\\rule{10pt}{10pt}",
+         "display": false,
+         "line": 734
+        },
+        {
+         "source": "\\scriptscriptstyle\\rule{10pt}{10pt}",
+         "display": false,
+         "line": 734
+        },
+        {
+         "source": "\\huge\\rule{10pt}{10pt}",
+         "display": false,
+         "line": 734
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "title": "Support Table",
+   "file": "support_table.md",
+   "sections": [
+    {
+     "title": "Symbols",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "n!",
+         "display": false,
+         "line": 23
+        },
+        {
+         "source": "a\\!b",
+         "display": false,
+         "line": 24
+        },
+        {
+         "source": "\\def\\sqr#1{#1^2} \\sqr{y}",
+         "display": false,
+         "line": 25
+        },
+        {
+         "source": "%this is a comment",
+         "display": false,
+         "line": 27
+        },
+        {
+         "source": "\\begin{matrix} a & b\\cr c & d \\end{matrix}",
+         "display": true,
+         "line": 29
+        },
+        {
+         "source": "\\text{\\'{a}}",
+         "display": false,
+         "line": 32
+        },
+        {
+         "source": "\\text{\\(\\frac a b\\)}",
+         "display": false,
+         "line": 35
+        },
+        {
+         "source": "a\\ b",
+         "display": false,
+         "line": 36
+        },
+        {
+         "source": "\\text{\\\"{a}}",
+         "display": false,
+         "line": 37
+        },
+        {
+         "source": "a\\,\\,{b}",
+         "display": false,
+         "line": 39
+        },
+        {
+         "source": "\\text{\\.{a}}",
+         "display": false,
+         "line": 40
+        },
+        {
+         "source": "a\\:\\:{b}",
+         "display": false,
+         "line": 41
+        },
+        {
+         "source": "\\;\\;{b}",
+         "display": false,
+         "line": 42
+        },
+        {
+         "source": "a\\;\\;{b}",
+         "display": false,
+         "line": 42
+        },
+        {
+         "source": "x_i",
+         "display": false,
+         "line": 43
+        },
+        {
+         "source": "\\text{\\={a}}",
+         "display": false,
+         "line": 47
+        },
+        {
+         "source": "a\\>\\>{b}",
+         "display": false,
+         "line": 49
+        },
+        {
+         "source": "{a}",
+         "display": false,
+         "line": 52
+        },
+        {
+         "source": "\\{",
+         "display": false,
+         "line": 54
+        },
+        {
+         "source": "\\}",
+         "display": false,
+         "line": 55
+        },
+        {
+         "source": "\\text{no~no~no~breaks}",
+         "display": false,
+         "line": 58
+        },
+        {
+         "source": "\\text{\\~{a}}",
+         "display": false,
+         "line": 59
+        },
+        {
+         "source": "\\begin{matrix} a & b\\\\ c & d\\end{matrix}",
+         "display": true,
+         "line": 60
+        },
+        {
+         "source": "x^i",
+         "display": false,
+         "line": 61
+        },
+        {
+         "source": "\\text{\\^{a}}",
+         "display": false,
+         "line": 62
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "A",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\AA}",
+         "display": false,
+         "line": 68
+        },
+        {
+         "source": "\\text{\\aa}",
+         "display": false,
+         "line": 69
+        },
+        {
+         "source": "{a \\above{2pt} b+1}",
+         "display": false,
+         "line": 70
+        },
+        {
+         "source": "\\acute e",
+         "display": false,
+         "line": 72
+        },
+        {
+         "source": "\\text{\\AE}",
+         "display": false,
+         "line": 73
+        },
+        {
+         "source": "\\text{\\ae}",
+         "display": false,
+         "line": 74
+        },
+        {
+         "source": "\\begin{align}a&=b+c\\\\d+e&=f\\end{align}",
+         "display": true,
+         "line": 78
+        },
+        {
+         "source": "\\begin{align*}a&=b+c\\\\d+e&=f\\end{align*}",
+         "display": true,
+         "line": 79
+        },
+        {
+         "source": "\\begin{align*}\na&=b+c \\\\\nd+e&=f\n\\end{align*}",
+         "display": true,
+         "line": 79
+        },
+        {
+         "source": "\\begin{aligned}a&=b+c\\\\d+e&=f\\end{aligned}",
+         "display": true,
+         "line": 80
+        },
+        {
+         "source": "\\begin{aligned}\na&=b+c \\\\\nd+e&=f\n\\end{aligned}",
+         "display": true,
+         "line": 80
+        },
+        {
+         "source": "\\begin{alignat}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignat}",
+         "display": true,
+         "line": 81
+        },
+        {
+         "source": "\\begin{alignat*}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignat*}",
+         "display": true,
+         "line": 82
+        },
+        {
+         "source": "\\begin{alignat*}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignat*}",
+         "display": true,
+         "line": 82
+        },
+        {
+         "source": "\\begin{alignedat}{2}10&x+&3&y=2\\\\3&x+&13&y=4\\end{alignedat}",
+         "display": true,
+         "line": 83
+        },
+        {
+         "source": "\\begin{alignedat}{2}\n10&x+ &3&y = 2 \\\\\n 3&x+&13&y = 4\n\\end{alignedat}",
+         "display": true,
+         "line": 83
+        },
+        {
+         "source": "\\begin{array}{cc}a&b\\\\c&d\\end{array}",
+         "display": true,
+         "line": 106
+        },
+        {
+         "source": "{array}",
+         "display": false,
+         "line": 107
+        },
+        {
+         "source": "\\def\\arraystretch{1.5}\\begin{array}{cc}a&b\\\\c&d\\end{array}",
+         "display": true,
+         "line": 108
+        },
+        {
+         "source": "\\def\\arraystretch{1.5}\n\\begin{array}{cc}\na & b \\\\\nc & d\n\\end{array}",
+         "display": true,
+         "line": 108
+        },
+        {
+         "source": "\\Vert",
+         "display": false,
+         "line": 109
+        },
+        {
+         "source": "\\vert",
+         "display": false,
+         "line": 110
+        },
+        {
+         "source": "{a \\atop b}",
+         "display": false,
+         "line": 113
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\bar{y}",
+         "display": false,
+         "line": 125
+        },
+        {
+         "source": "\\Bbb{ABC}",
+         "display": false,
+         "line": 127
+        },
+        {
+         "source": "\\bcancel{5}",
+         "display": false,
+         "line": 130
+        },
+        {
+         "source": "\\bf AaBb12",
+         "display": false,
+         "line": 138
+        },
+        {
+         "source": "\\big(\\big)",
+         "display": false,
+         "line": 140
+        },
+        {
+         "source": "\\Big(\\Big)",
+         "display": false,
+         "line": 141
+        },
+        {
+         "source": "\\bigg(\\bigg)",
+         "display": false,
+         "line": 145
+        },
+        {
+         "source": "\\Bigg(\\Bigg)",
+         "display": false,
+         "line": 146
+        },
+        {
+         "source": "\\biggl(",
+         "display": false,
+         "line": 147
+        },
+        {
+         "source": "\\Biggl(",
+         "display": false,
+         "line": 148
+        },
+        {
+         "source": "\\biggm\\vert",
+         "display": false,
+         "line": 149
+        },
+        {
+         "source": "\\Biggm\\vert",
+         "display": false,
+         "line": 150
+        },
+        {
+         "source": "\\biggr)",
+         "display": false,
+         "line": 151
+        },
+        {
+         "source": "\\Biggr)",
+         "display": false,
+         "line": 152
+        },
+        {
+         "source": "\\bigl(",
+         "display": false,
+         "line": 153
+        },
+        {
+         "source": "\\Bigl(",
+         "display": false,
+         "line": 154
+        },
+        {
+         "source": "\\bigm\\vert",
+         "display": false,
+         "line": 155
+        },
+        {
+         "source": "\\Bigm\\vert",
+         "display": false,
+         "line": 156
+        },
+        {
+         "source": "\\bigr)",
+         "display": false,
+         "line": 162
+        },
+        {
+         "source": "\\Bigr)",
+         "display": false,
+         "line": 163
+        },
+        {
+         "source": "\\binom n k",
+         "display": false,
+         "line": 172
+        },
+        {
+         "source": "\\bm{AaBb}",
+         "display": false,
+         "line": 179
+        },
+        {
+         "source": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}",
+         "display": true,
+         "line": 180
+        },
+        {
+         "source": "\\begin{Bmatrix*}[r]0&-1\\\\-1&0\\end{Bmatrix*}",
+         "display": true,
+         "line": 181
+        },
+        {
+         "source": "\\begin{Bmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{Bmatrix*}",
+         "display": true,
+         "line": 181
+        },
+        {
+         "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+         "display": true,
+         "line": 182
+        },
+        {
+         "source": "\\begin{bmatrix*}[r]0&-1\\\\-1&0\\end{bmatrix*}",
+         "display": true,
+         "line": 183
+        },
+        {
+         "source": "\\begin{bmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{bmatrix*}",
+         "display": true,
+         "line": 183
+        },
+        {
+         "source": "a \\bmod b",
+         "display": false,
+         "line": 184
+        },
+        {
+         "source": "\\bold{AaBb123}",
+         "display": false,
+         "line": 185
+        },
+        {
+         "source": "\\boldsymbol{AaBb}",
+         "display": false,
+         "line": 186
+        },
+        {
+         "source": "\\boxed{ab}",
+         "display": false,
+         "line": 191
+        },
+        {
+         "source": "\\Bra{\\psi}",
+         "display": false,
+         "line": 195
+        },
+        {
+         "source": "\\bra{\\psi}",
+         "display": false,
+         "line": 196
+        },
+        {
+         "source": "{n\\brace k}",
+         "display": false,
+         "line": 199
+        },
+        {
+         "source": "{n\\brack k}",
+         "display": false,
+         "line": 201
+        },
+        {
+         "source": "\\breve{eu}",
+         "display": false,
+         "line": 202
+        },
+        {
+         "source": "\\bull",
+         "display": false,
+         "line": 204
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "C",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\cal AaBb123",
+         "display": false,
+         "line": 214
+        },
+        {
+         "source": "\\cancel{5}",
+         "display": false,
+         "line": 215
+        },
+        {
+         "source": "\\begin{cases}a&\\text{if }b\\\\c&\\text{if }d\\end{cases}",
+         "display": true,
+         "line": 219
+        },
+        {
+         "source": "\\begin{cases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{cases}",
+         "display": true,
+         "line": 219
+        },
+        {
+         "source": "{cases}",
+         "display": false,
+         "line": 220
+        },
+        {
+         "source": "\\begin{CD}\nA  @>a>>  B  \\\\\n@VbVV    @AAcA \\\\\nC  @=     D\n\\end{CD}",
+         "display": true,
+         "line": 221
+        },
+        {
+         "source": "{\\mathrm{C}{\\vphantom{X}}_{\\smash[t]{6}}\\mathrm{H}{\\vphantom{X}}_{\\smash[t]{5}}{-}\\mathrm{CHO}}",
+         "display": false,
+         "line": 225
+        },
+        {
+         "source": "a\\centerdot b",
+         "display": false,
+         "line": 227
+        },
+        {
+         "source": "\\cfrac{2}{1+\\cfrac{2}{1+\\cfrac{2}{1}}}",
+         "display": false,
+         "line": 230
+        },
+        {
+         "source": "\\char\"263a",
+         "display": false,
+         "line": 231
+        },
+        {
+         "source": "\\check{oe}",
+         "display": false,
+         "line": 232
+        },
+        {
+         "source": "{n+1 \\choose k+2}",
+         "display": false,
+         "line": 237
+        },
+        {
+         "source": "\\color{#0000FF} AaBb123",
+         "display": false,
+         "line": 268
+        },
+        {
+         "source": "\\colorbox{red}{Black on red}",
+         "display": false,
+         "line": 269
+        },
+        {
+         "source": "\\begin{matrix}\na & b \\cr\nc & d\n\\end{matrix}",
+         "display": true,
+         "line": 283
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "D",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\begin{darray}{cc}\na & b \\\\\nc & d\n\\end{darray}",
+         "display": true,
+         "line": 308
+        },
+        {
+         "source": "\\begin{darray}{cc}a&b\\\\c&d\\end{darray}",
+         "display": true,
+         "line": 308
+        },
+        {
+         "source": "\\dbinom n k",
+         "display": false,
+         "line": 312
+        },
+        {
+         "source": "\\begin{dcases}a&\\text{if }b\\\\c&\\text{if }d\\end{dcases}",
+         "display": true,
+         "line": 314
+        },
+        {
+         "source": "\\begin{dcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{dcases}",
+         "display": true,
+         "line": 314
+        },
+        {
+         "source": "\\ddddot x",
+         "display": false,
+         "line": 317
+        },
+        {
+         "source": "\\dddot x",
+         "display": false,
+         "line": 318
+        },
+        {
+         "source": "\\ddot x",
+         "display": false,
+         "line": 319
+        },
+        {
+         "source": "\\def\\foo{x^2} \\foo + \\foo",
+         "display": false,
+         "line": 322
+        },
+        {
+         "source": "\\dfrac{a-1}{b-1}",
+         "display": false,
+         "line": 331
+        },
+        {
+         "source": "\\displaystyle\\sum_0^n",
+         "display": true,
+         "line": 340
+        },
+        {
+         "source": "\\dot x",
+         "display": false,
+         "line": 343
+        },
+        {
+         "source": "x_1 + \\dots + x_n",
+         "display": false,
+         "line": 348
+        },
+        {
+         "source": "x_1 +\\dotsb + x_n",
+         "display": false,
+         "line": 349
+        },
+        {
+         "source": "x,\\dotsc,y",
+         "display": false,
+         "line": 350
+        },
+        {
+         "source": "\\int_{A_1}\\int_{A_2}\\dotsi",
+         "display": false,
+         "line": 351
+        },
+        {
+         "source": "x_1 x_2 \\dotsm x_n",
+         "display": false,
+         "line": 352
+        },
+        {
+         "source": "\\begin{drcases}a&\\text{if }b\\\\c&\\text{if }d\\end{drcases}",
+         "display": true,
+         "line": 362
+        },
+        {
+         "source": "\\begin{drcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{drcases}",
+         "display": true,
+         "line": 362
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "E",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\def\\foo{a}\\edef\\fcopy{\\foo}\\def\\foo{}\\fcopy",
+         "display": false,
+         "line": 368
+        },
+        {
+         "source": "\\emph{nested \\emph{emphasis}}",
+         "display": false,
+         "line": 372
+        },
+        {
+         "source": "a\\enspace b",
+         "display": false,
+         "line": 378
+        },
+        {
+         "source": "\\begin{equation}a = b + c\\end{equation}",
+         "display": true,
+         "line": 386
+        },
+        {
+         "source": "\\begin{equation}\na = b + c\n\\end{equation}",
+         "display": true,
+         "line": 386
+        },
+        {
+         "source": "\\begin{equation*}a = b + c\\end{equation*}",
+         "display": true,
+         "line": 387
+        },
+        {
+         "source": "\\begin{equation*}\na = b + c\n\\end{equation*}",
+         "display": true,
+         "line": 387
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\fbox{Hi there!}",
+         "display": false,
+         "line": 412
+        },
+        {
+         "source": "\\fcolorbox{red}{aqua}{A}",
+         "display": false,
+         "line": 413
+        },
+        {
+         "source": "\\footnotesize footnotesize",
+         "display": false,
+         "line": 417
+        },
+        {
+         "source": "\\frac a b",
+         "display": false,
+         "line": 419
+        },
+        {
+         "source": "\\frak{AaBb}",
+         "display": false,
+         "line": 420
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "G",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\begin{gather}a=b\\\\e=b+c\\end{gather}",
+         "display": true,
+         "line": 431
+        },
+        {
+         "source": "\\begin{gathered}a=b\\\\e=b+c\\end{gathered}",
+         "display": true,
+         "line": 432
+        },
+        {
+         "source": "\\begin{gathered}\na=b \\\\ \ne=b+c\n\\end{gathered}",
+         "display": true,
+         "line": 432
+        },
+        {
+         "source": "\\gdef\\sqr#1{#1^2} \\sqr{y} + \\sqr{y}",
+         "display": false,
+         "line": 434
+        },
+        {
+         "source": "\\genfrac ( ] {2pt}{0}a{a+1}",
+         "display": false,
+         "line": 439
+        },
+        {
+         "source": "\\global\\def\\add#1#2{#1+#2} \\add 2 3",
+         "display": false,
+         "line": 448
+        },
+        {
+         "source": "\\grave{eu}",
+         "display": false,
+         "line": 453
+        },
+        {
+         "source": "a \\gt b",
+         "display": false,
+         "line": 454
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "H",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\H{a}}",
+         "display": false,
+         "line": 467
+        },
+        {
+         "source": "\\hat{\\theta}",
+         "display": false,
+         "line": 471
+        },
+        {
+         "source": "\\hbox{$x^2$}",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "x^2",
+         "display": false,
+         "line": 473
+        },
+        {
+         "source": "\\begin{matrix}a&b\\\\ \\hdashline c &d\\end{matrix}",
+         "display": true,
+         "line": 475
+        },
+        {
+         "source": "\\begin{matrix}\na & b \\\\\n\\hdashline\nc & d\n\\end{matrix}",
+         "display": true,
+         "line": 475
+        },
+        {
+         "source": "\\begin{matrix}a&b\\\\ \\hline c &d\\end{matrix}",
+         "display": true,
+         "line": 480
+        },
+        {
+         "source": "\\begin{matrix}\na & b \\\\ \\hline\nc & d\n\\end{matrix}",
+         "display": true,
+         "line": 480
+        },
+        {
+         "source": "a\\hphantom{bc}d",
+         "display": false,
+         "line": 484
+        },
+        {
+         "source": "trust",
+         "display": false,
+         "line": 485
+        },
+        {
+         "source": "w\\hskip1em i\\hskip2em d",
+         "display": false,
+         "line": 486
+        },
+        {
+         "source": "strict",
+         "display": false,
+         "line": 489
+        },
+        {
+         "source": "\\huge huge",
+         "display": false,
+         "line": 493
+        },
+        {
+         "source": "\\Huge Huge",
+         "display": false,
+         "line": 494
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "I",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\i}",
+         "display": false,
+         "line": 500
+        },
+        {
+         "source": "A\\iff B",
+         "display": false,
+         "line": 504
+        },
+        {
+         "source": "P\\impliedby Q",
+         "display": false,
+         "line": 514
+        },
+        {
+         "source": "P\\implies Q",
+         "display": false,
+         "line": 515
+        },
+        {
+         "source": "\\includegraphics[height=0.8em, totalheight=0.9em, width=0.9em, alt=KA logo]{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}",
+         "display": false,
+         "line": 517
+        },
+        {
+         "source": "\\injlim",
+         "display": false,
+         "line": 521
+        },
+        {
+         "source": "{\\it AaBb}",
+         "display": false,
+         "line": 528
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "JK",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\j}",
+         "display": false,
+         "line": 535
+        },
+        {
+         "source": "I\\kern-2.5pt R",
+         "display": false,
+         "line": 542
+        },
+        {
+         "source": "\\Ket{\\psi}",
+         "display": false,
+         "line": 543
+        },
+        {
+         "source": "\\ket{\\psi}",
+         "display": false,
+         "line": 544
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "L",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\lang A\\rangle",
+         "display": false,
+         "line": 558
+        },
+        {
+         "source": "\\langle A\\rangle",
+         "display": false,
+         "line": 559
+        },
+        {
+         "source": "\\large large",
+         "display": false,
+         "line": 563
+        },
+        {
+         "source": "\\Large Large",
+         "display": false,
+         "line": 564
+        },
+        {
+         "source": "\\LARGE LARGE",
+         "display": false,
+         "line": 565
+        },
+        {
+         "source": "\\lBrace",
+         "display": false,
+         "line": 567
+        },
+        {
+         "source": "\\left\\lbrace \\dfrac ab \\right.",
+         "display": false,
+         "line": 575
+        },
+        {
+         "source": "\\lim\\limits_x",
+         "display": false,
+         "line": 607
+        },
+        {
+         "source": "{=}\\llap{/\\,}",
+         "display": false,
+         "line": 610
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "M",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\mathbb{AB}",
+         "display": false,
+         "line": 657
+        },
+        {
+         "source": "\\mathbf{AaBb123}",
+         "display": false,
+         "line": 658
+        },
+        {
+         "source": "a\\mathbin{!}b",
+         "display": false,
+         "line": 659
+        },
+        {
+         "source": "\\mathcal{AaBb123}",
+         "display": false,
+         "line": 660
+        },
+        {
+         "source": "a\\mathchoice{\\,}{\\,\\,}{\\,\\,\\,}{\\,\\,\\,\\,}b",
+         "display": false,
+         "line": 661
+        },
+        {
+         "source": "\\sum_{\\mathclap{1\\le i\\le n}} x_{i}",
+         "display": false,
+         "line": 662
+        },
+        {
+         "source": "\\displaystyle\\sum_{\\mathclap{1\\le i\\le n}} x_{i}",
+         "display": true,
+         "line": 662
+        },
+        {
+         "source": "a + (b\\mathclose\\gt + c",
+         "display": false,
+         "line": 663
+        },
+        {
+         "source": "\\mathfrak{AaBb}",
+         "display": false,
+         "line": 665
+        },
+        {
+         "source": "ab\\mathinner{\\text{inside}}cd",
+         "display": false,
+         "line": 666
+        },
+        {
+         "source": "\\mathit{AaBb}",
+         "display": false,
+         "line": 667
+        },
+        {
+         "source": "{=}\\mathllap{/\\,}",
+         "display": false,
+         "line": 668
+        },
+        {
+         "source": "\\mathnormal{AaBb}",
+         "display": false,
+         "line": 669
+        },
+        {
+         "source": "\\mathop{\\star}_a^b",
+         "display": false,
+         "line": 670
+        },
+        {
+         "source": "a + \\mathopen\\lt b) + c",
+         "display": false,
+         "line": 671
+        },
+        {
+         "source": "1\\mathord{,}234{,}567",
+         "display": false,
+         "line": 672
+        },
+        {
+         "source": "A\\mathpunct{-}B",
+         "display": false,
+         "line": 673
+        },
+        {
+         "source": "\\mathreflectbox{x^2}",
+         "display": false,
+         "line": 674
+        },
+        {
+         "source": "a \\mathrel{\\#} b",
+         "display": false,
+         "line": 675
+        },
+        {
+         "source": "\\mathrlap{\\,/}{=}",
+         "display": false,
+         "line": 676
+        },
+        {
+         "source": "\\mathring{a}",
+         "display": false,
+         "line": 677
+        },
+        {
+         "source": "\\mathrm{AaBb123}",
+         "display": false,
+         "line": 678
+        },
+        {
+         "source": "\\mathscr{AaBb123}",
+         "display": false,
+         "line": 679
+        },
+        {
+         "source": "\\mathsf{AaBb123}",
+         "display": false,
+         "line": 680
+        },
+        {
+         "source": "\\sqrt{\\mathstrut a}",
+         "display": false,
+         "line": 682
+        },
+        {
+         "source": "\\mathtt{AaBb123}",
+         "display": false,
+         "line": 684
+        },
+        {
+         "source": "{matrix}",
+         "display": false,
+         "line": 685
+        },
+        {
+         "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+         "display": true,
+         "line": 686
+        },
+        {
+         "source": "\\begin{matrix*}[r]0&-1\\\\-1&0\\end{matrix*}",
+         "display": true,
+         "line": 687
+        },
+        {
+         "source": "\\begin{matrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{matrix*}",
+         "display": true,
+         "line": 687
+        },
+        {
+         "source": "a\\medspace b",
+         "display": false,
+         "line": 693
+        },
+        {
+         "source": "\\{x∈ℝ\\mid x>0\\}",
+         "display": false,
+         "line": 695
+        },
+        {
+         "source": "P\\left(A\\middle\\vert B\\right)",
+         "display": false,
+         "line": 696
+        },
+        {
+         "source": "a\\mkern18mu b",
+         "display": false,
+         "line": 702
+        },
+        {
+         "source": "3\\equiv 5 \\mod 2",
+         "display": false,
+         "line": 704
+        },
+        {
+         "source": "a\\mskip{10mu}b",
+         "display": false,
+         "line": 709
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "N",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "a\\negmedspace b",
+         "display": false,
+         "line": 725
+        },
+        {
+         "source": "a\\negthickspace b",
+         "display": false,
+         "line": 730
+        },
+        {
+         "source": "a\\negthinspace b",
+         "display": false,
+         "line": 731
+        },
+        {
+         "source": "\\newcommand\\chk{\\checkmark} \\chk",
+         "display": false,
+         "line": 733
+        },
+        {
+         "source": "a\\newline b",
+         "display": false,
+         "line": 736
+        },
+        {
+         "source": "a\\nobreakspace b",
+         "display": false,
+         "line": 753
+        },
+        {
+         "source": "\\lim\\nolimits_x",
+         "display": false,
+         "line": 755
+        },
+        {
+         "source": "\\begin{align}a&=b+c\\nonumber\\\\d+e&=f\\end{align}",
+         "display": true,
+         "line": 756
+        },
+        {
+         "source": "\\begin{align}\na&=b+c \\nonumber\\\\\nd+e&=f\n\\end{align}",
+         "display": true,
+         "line": 756
+        },
+        {
+         "source": "\\normalsize normalsize",
+         "display": false,
+         "line": 758
+        },
+        {
+         "source": "\\not =",
+         "display": false,
+         "line": 759
+        },
+        {
+         "source": "\\begin{align}a&=b+c\\notag\\\\d+e&=f\\end{align}",
+         "display": true,
+         "line": 760
+        },
+        {
+         "source": "\\begin{align}\na&=b+c \\notag\\\\\nd+e&=f\n\\end{align}",
+         "display": true,
+         "line": 760
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "O",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\O}",
+         "display": false,
+         "line": 793
+        },
+        {
+         "source": "\\text{\\o}",
+         "display": false,
+         "line": 794
+        },
+        {
+         "source": "\\text{\\OE}",
+         "display": false,
+         "line": 796
+        },
+        {
+         "source": "\\text{\\oe}",
+         "display": false,
+         "line": 797
+        },
+        {
+         "source": "\\operatorname{asin} x",
+         "display": false,
+         "line": 808
+        },
+        {
+         "source": "\\operatorname*{asin}\\limits_y x",
+         "display": false,
+         "line": 809
+        },
+        {
+         "source": "\\operatornamewithlimits{asin}\\limits_y x",
+         "display": false,
+         "line": 810
+        },
+        {
+         "source": "{a+1 \\over b+2}+c",
+         "display": false,
+         "line": 816
+        },
+        {
+         "source": "\\overbrace{x+⋯+x}^{n\\text{ times}}",
+         "display": false,
+         "line": 817
+        },
+        {
+         "source": "\\overbracket{x+⋯+x}^{n\\text{ times}}",
+         "display": false,
+         "line": 818
+        },
+        {
+         "source": "\\overgroup{AB}",
+         "display": false,
+         "line": 819
+        },
+        {
+         "source": "\\overleftarrow{AB}",
+         "display": false,
+         "line": 820
+        },
+        {
+         "source": "\\overleftharpoon{AB}",
+         "display": false,
+         "line": 821
+        },
+        {
+         "source": "\\overleftrightarrow{AB}",
+         "display": false,
+         "line": 822
+        },
+        {
+         "source": "\\overline{\\text{a long argument}}",
+         "display": false,
+         "line": 823
+        },
+        {
+         "source": "\\overlinesegment{AB}",
+         "display": false,
+         "line": 824
+        },
+        {
+         "source": "\\Overrightarrow{AB}",
+         "display": false,
+         "line": 826
+        },
+        {
+         "source": "\\overrightarrow{AB}",
+         "display": false,
+         "line": 827
+        },
+        {
+         "source": "\\overrightharpoon{ac}",
+         "display": false,
+         "line": 828
+        },
+        {
+         "source": "\\overset{!}{=}",
+         "display": false,
+         "line": 829
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "P",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\P}",
+         "display": false,
+         "line": 837
+        },
+        {
+         "source": "\\Gamma^{\\phantom{i}j}_{i\\phantom{j}k}",
+         "display": false,
+         "line": 843
+        },
+        {
+         "source": "\\phase{-78^\\circ}",
+         "display": false,
+         "line": 844
+        },
+        {
+         "source": "{pmatrix}",
+         "display": false,
+         "line": 854
+        },
+        {
+         "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+         "display": true,
+         "line": 855
+        },
+        {
+         "source": "\\begin{pmatrix*}[r]0&-1\\\\-1&0\\end{pmatrix*}",
+         "display": true,
+         "line": 856
+        },
+        {
+         "source": "\\begin{pmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{pmatrix*}",
+         "display": true,
+         "line": 856
+        },
+        {
+         "source": "\\pmb{\\mu}",
+         "display": false,
+         "line": 857
+        },
+        {
+         "source": "x\\pmod a",
+         "display": false,
+         "line": 858
+        },
+        {
+         "source": "x \\pod a",
+         "display": false,
+         "line": 859
+        },
+        {
+         "source": "\\projlim",
+         "display": false,
+         "line": 872
+        },
+        {
+         "source": "\\providecommand\\greet{\\text{Hello}} \\greet",
+         "display": false,
+         "line": 874
+        },
+        {
+         "source": "{123~\\mathchoice{\\textstyle\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}}",
+         "display": false,
+         "line": 877
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "QR",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\Bbb{Q}",
+         "display": false,
+         "line": 883
+        },
+        {
+         "source": "a\\qquad\\qquad{b}",
+         "display": false,
+         "line": 884
+        },
+        {
+         "source": "a\\quad\\quad{b}",
+         "display": false,
+         "line": 885
+        },
+        {
+         "source": "\\text{\\r{a}}",
+         "display": false,
+         "line": 887
+        },
+        {
+         "source": "h\\raisebox{2pt}{$ighe$}r",
+         "display": false,
+         "line": 889
+        },
+        {
+         "source": "h\\raisebox{2pt}{ighe}r",
+         "display": false,
+         "line": 889
+        },
+        {
+         "source": "\\langle A\\rang",
+         "display": false,
+         "line": 890
+        },
+        {
+         "source": "\\rBrace",
+         "display": false,
+         "line": 896
+        },
+        {
+         "source": "\\begin{rcases}a&\\text{if }b\\\\c&\\text{if }d\\end{rcases}",
+         "display": true,
+         "line": 899
+        },
+        {
+         "source": "\\begin{rcases}\na &\\text{if } b  \\\\\nc &\\text{if } d\n\\end{rcases}",
+         "display": true,
+         "line": 899
+        },
+        {
+         "source": "\\reflectbox{$x^2$}",
+         "display": false,
+         "line": 906
+        },
+        {
+         "source": "\\def\\hail{Hi!}\\renewcommand\\hail{\\text{Ahoy!}} \\hail",
+         "display": false,
+         "line": 908
+        },
+        {
+         "source": "\\def\\hail{Hi!}",
+         "display": false,
+         "line": 908
+        },
+        {
+         "source": "\\def\\hail{Hi!}\n\\renewcommand\\hail{\\text{Ahoy!}}\n\\hail",
+         "display": true,
+         "line": 908
+        },
+        {
+         "source": "\\left.\\dfrac a b\\right)",
+         "display": false,
+         "line": 917
+        },
+        {
+         "source": "\\rlap{\\,/}{=}",
+         "display": false,
+         "line": 929
+        },
+        {
+         "source": "\\rm AaBb12",
+         "display": false,
+         "line": 930
+        },
+        {
+         "source": "x\\rule[6pt]{2ex}{1ex}x",
+         "display": false,
+         "line": 941
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "S",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\S}",
+         "display": false,
+         "line": 949
+        },
+        {
+         "source": "\\scriptscriptstyle \\frac cd",
+         "display": false,
+         "line": 955
+        },
+        {
+         "source": "\\scriptsize scriptsize",
+         "display": false,
+         "line": 956
+        },
+        {
+         "source": "\\frac ab + {\\scriptstyle \\frac cd}",
+         "display": false,
+         "line": 957
+        },
+        {
+         "source": "\\text{\\sect}",
+         "display": false,
+         "line": 961
+        },
+        {
+         "source": "\\Set{ x | x<\\frac 1 2}",
+         "display": false,
+         "line": 963
+        },
+        {
+         "source": "\\sf AaBb123",
+         "display": false,
+         "line": 966
+        },
+        {
+         "source": "\\sixptsize sixptsize",
+         "display": false,
+         "line": 981
+        },
+        {
+         "source": "\\small small",
+         "display": false,
+         "line": 986
+        },
+        {
+         "source": "\\left(x^{\\smash{2}}\\right)",
+         "display": false,
+         "line": 992
+        },
+        {
+         "source": "\\text{\\sout{abc}}",
+         "display": false,
+         "line": 995
+        },
+        {
+         "source": "\\space",
+         "display": false,
+         "line": 996
+        },
+        {
+         "source": "a\\space b",
+         "display": false,
+         "line": 997
+        },
+        {
+         "source": "\\sqrt[3]{x}",
+         "display": false,
+         "line": 1005
+        },
+        {
+         "source": "\\text{\\ss}",
+         "display": false,
+         "line": 1010
+        },
+        {
+         "source": "\\stackrel{!}{=}",
+         "display": false,
+         "line": 1011
+        },
+        {
+         "source": "\\sum_{\\substack{0<i<m\\\\0<j<n}}",
+         "display": true,
+         "line": 1026
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "T",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\tag{3.1c} a^2+b^2=c^2",
+         "display": true,
+         "line": 1051
+        },
+        {
+         "source": "\\tag*{3.1c} a^2+b^2=c^2",
+         "display": true,
+         "line": 1052
+        },
+        {
+         "source": "\\tbinom n k",
+         "display": false,
+         "line": 1057
+        },
+        {
+         "source": "\\text{ yes }\\&\\text{ no }",
+         "display": false,
+         "line": 1059
+        },
+        {
+         "source": "\\text{\\textasciitilde}",
+         "display": false,
+         "line": 1060
+        },
+        {
+         "source": "\\text{\\textasciicircum}",
+         "display": false,
+         "line": 1061
+        },
+        {
+         "source": "\\text{\\textbackslash}",
+         "display": false,
+         "line": 1062
+        },
+        {
+         "source": "\\text{\\textbar}",
+         "display": false,
+         "line": 1063
+        },
+        {
+         "source": "\\text{\\textbardbl}",
+         "display": false,
+         "line": 1064
+        },
+        {
+         "source": "\\textbf{AaBb123}",
+         "display": false,
+         "line": 1065
+        },
+        {
+         "source": "\\text{\\textbraceleft}",
+         "display": false,
+         "line": 1066
+        },
+        {
+         "source": "\\text{\\textbraceright}",
+         "display": false,
+         "line": 1067
+        },
+        {
+         "source": "\\text{\\textcircled a}",
+         "display": false,
+         "line": 1068
+        },
+        {
+         "source": "\\textcolor{blue}{F=ma}",
+         "display": false,
+         "line": 1069
+        },
+        {
+         "source": "\\text{\\textdagger}",
+         "display": false,
+         "line": 1070
+        },
+        {
+         "source": "\\text{\\textdaggerdbl}",
+         "display": false,
+         "line": 1071
+        },
+        {
+         "source": "\\text{\\textdegree}",
+         "display": false,
+         "line": 1072
+        },
+        {
+         "source": "\\text{\\textdollar}",
+         "display": false,
+         "line": 1073
+        },
+        {
+         "source": "\\text{\\textellipsis}",
+         "display": false,
+         "line": 1074
+        },
+        {
+         "source": "\\text{\\textemdash}",
+         "display": false,
+         "line": 1075
+        },
+        {
+         "source": "\\text{\\textendash}",
+         "display": false,
+         "line": 1076
+        },
+        {
+         "source": "\\text{\\textgreater}",
+         "display": false,
+         "line": 1077
+        },
+        {
+         "source": "\\textit{AaBb}",
+         "display": false,
+         "line": 1078
+        },
+        {
+         "source": "\\text{\\textless}",
+         "display": false,
+         "line": 1079
+        },
+        {
+         "source": "\\textmd{AaBb123}",
+         "display": false,
+         "line": 1080
+        },
+        {
+         "source": "\\textnormal{AB}",
+         "display": false,
+         "line": 1081
+        },
+        {
+         "source": "\\text{\\textquotedblleft}",
+         "display": false,
+         "line": 1082
+        },
+        {
+         "source": "\\text{\\textquotedblright}",
+         "display": false,
+         "line": 1083
+        },
+        {
+         "source": "\\text{\\textquoteleft}",
+         "display": false,
+         "line": 1084
+        },
+        {
+         "source": "\\text{\\textquoteright}",
+         "display": false,
+         "line": 1085
+        },
+        {
+         "source": "\\text{\\textregistered}",
+         "display": false,
+         "line": 1086
+        },
+        {
+         "source": "\\textrm{AaBb123}",
+         "display": false,
+         "line": 1087
+        },
+        {
+         "source": "\\textsf{AaBb123}",
+         "display": false,
+         "line": 1089
+        },
+        {
+         "source": "\\text{\\textsterling}",
+         "display": false,
+         "line": 1091
+        },
+        {
+         "source": "\\textstyle\\sum_0^n",
+         "display": false,
+         "line": 1092
+        },
+        {
+         "source": "\\texttt{AaBb123}",
+         "display": false,
+         "line": 1094
+        },
+        {
+         "source": "\\text{\\textunderscore}",
+         "display": false,
+         "line": 1095
+        },
+        {
+         "source": "\\textup{AaBb123}",
+         "display": false,
+         "line": 1096
+        },
+        {
+         "source": "\\tfrac ab",
+         "display": false,
+         "line": 1098
+        },
+        {
+         "source": "a\\thickspace b",
+         "display": false,
+         "line": 1107
+        },
+        {
+         "source": "a\\thinspace b",
+         "display": false,
+         "line": 1108
+        },
+        {
+         "source": "\\tilde M",
+         "display": false,
+         "line": 1109
+        },
+        {
+         "source": "\\tiny",
+         "display": false,
+         "line": 1111
+        },
+        {
+         "source": "\\tiny tiny",
+         "display": false,
+         "line": 1112
+        },
+        {
+         "source": "{\\tt AaBb123}",
+         "display": false,
+         "line": 1123
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "U",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\u{a}}",
+         "display": false,
+         "line": 1131
+        },
+        {
+         "source": "\\underbar{X}",
+         "display": false,
+         "line": 1136
+        },
+        {
+         "source": "\\underbrace{x+⋯+x}_{n\\text{ times}}",
+         "display": false,
+         "line": 1137
+        },
+        {
+         "source": "\\underbracket{x+⋯+x}_{n\\text{ times}}",
+         "display": false,
+         "line": 1138
+        },
+        {
+         "source": "\\undergroup{AB}",
+         "display": false,
+         "line": 1139
+        },
+        {
+         "source": "\\underleftarrow{AB}",
+         "display": false,
+         "line": 1140
+        },
+        {
+         "source": "\\underleftrightarrow{AB}",
+         "display": false,
+         "line": 1141
+        },
+        {
+         "source": "\\underrightarrow{AB}",
+         "display": false,
+         "line": 1142
+        },
+        {
+         "source": "\\underline{\\text{a long argument}}",
+         "display": false,
+         "line": 1143
+        },
+        {
+         "source": "\\underlinesegment{AB}",
+         "display": false,
+         "line": 1144
+        },
+        {
+         "source": "\\underset{!}{=}",
+         "display": false,
+         "line": 1147
+        },
+        {
+         "source": "\\footnotesize\\url{https://katex.org/}",
+         "display": false,
+         "line": 1165
+        },
+        {
+         "source": "\\utilde{AB}",
+         "display": false,
+         "line": 1166
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "V",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\text{\\v{a}}",
+         "display": false,
+         "line": 1172
+        },
+        {
+         "source": "\\varinjlim",
+         "display": false,
+         "line": 1177
+        },
+        {
+         "source": "\\varliminf",
+         "display": false,
+         "line": 1180
+        },
+        {
+         "source": "\\varlimsup",
+         "display": false,
+         "line": 1181
+        },
+        {
+         "source": "\\varprojlim",
+         "display": false,
+         "line": 1188
+        },
+        {
+         "source": "\\mathrel{\\vcentcolon =}",
+         "display": false,
+         "line": 1206
+        },
+        {
+         "source": "a+\\left(\\vcenter{\\hbox{$\\frac{\\frac a b}c$}}\\right)",
+         "display": false,
+         "line": 1207
+        },
+        {
+         "source": "a+\\left(\\vcenter{\\frac{\\frac a b}c}\\right)",
+         "display": false,
+         "line": 1208
+        },
+        {
+         "source": "\\vec{F}",
+         "display": false,
+         "line": 1213
+        },
+        {
+         "source": "\\verb!\\frac a b!",
+         "display": false,
+         "line": 1216
+        },
+        {
+         "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+         "display": true,
+         "line": 1222
+        },
+        {
+         "source": "\\begin{Vmatrix*}[r]0&-1\\\\-1&0\\end{Vmatrix*}",
+         "display": true,
+         "line": 1223
+        },
+        {
+         "source": "\\begin{Vmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{Vmatrix*}",
+         "display": true,
+         "line": 1223
+        },
+        {
+         "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+         "display": true,
+         "line": 1224
+        },
+        {
+         "source": "\\begin{vmatrix*}[r]0&-1\\\\-1&0\\end{vmatrix*}",
+         "display": true,
+         "line": 1225
+        },
+        {
+         "source": "\\begin{vmatrix*}[r]\n0 & -1 \\\\\n-1 & 0\n\\end{vmatrix*}",
+         "display": true,
+         "line": 1225
+        },
+        {
+         "source": "\\overline{\\vphantom{M}a}",
+         "display": false,
+         "line": 1226
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "W",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\widecheck{AB}",
+         "display": false,
+         "line": 1235
+        },
+        {
+         "source": "\\widehat{AB}",
+         "display": false,
+         "line": 1236
+        },
+        {
+         "source": "\\widetilde{AB}",
+         "display": false,
+         "line": 1238
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "X",
+     "groups": [
+      {
+       "title": "",
+       "examples": [
+        {
+         "source": "\\xcancel{ABC}",
+         "display": false,
+         "line": 1246
+        },
+        {
+         "source": "\\def\\foo{a}\\xdef\\fcopy{\\foo}\\def\\foo{}\\fcopy",
+         "display": false,
+         "line": 1247
+        },
+        {
+         "source": "\\xhookleftarrow{abc}",
+         "display": false,
+         "line": 1250
+        },
+        {
+         "source": "\\xhookrightarrow{abc}",
+         "display": false,
+         "line": 1251
+        },
+        {
+         "source": "\\xLeftarrow{abc}",
+         "display": false,
+         "line": 1252
+        },
+        {
+         "source": "\\xleftarrow{abc}",
+         "display": false,
+         "line": 1253
+        },
+        {
+         "source": "\\xleftharpoondown{abc}",
+         "display": false,
+         "line": 1254
+        },
+        {
+         "source": "\\xleftharpoonup{abc}",
+         "display": false,
+         "line": 1255
+        },
+        {
+         "source": "\\xLeftrightarrow{abc}",
+         "display": false,
+         "line": 1256
+        },
+        {
+         "source": "\\xleftrightarrow{abc}",
+         "display": false,
+         "line": 1257
+        },
+        {
+         "source": "\\xleftrightharpoons{abc}",
+         "display": false,
+         "line": 1258
+        },
+        {
+         "source": "\\xlongequal{abc}",
+         "display": false,
+         "line": 1259
+        },
+        {
+         "source": "\\xmapsto{abc}",
+         "display": false,
+         "line": 1260
+        },
+        {
+         "source": "\\xRightarrow{abc}",
+         "display": false,
+         "line": 1261
+        },
+        {
+         "source": "\\xrightarrow{abc}",
+         "display": false,
+         "line": 1262
+        },
+        {
+         "source": "\\xrightharpoondown{abc}",
+         "display": false,
+         "line": 1263
+        },
+        {
+         "source": "\\xrightharpoonup{abc}",
+         "display": false,
+         "line": 1264
+        },
+        {
+         "source": "\\xrightleftharpoons{abc}",
+         "display": false,
+         "line": 1265
+        },
+        {
+         "source": "\\xtofrom{abc}",
+         "display": false,
+         "line": 1266
+        },
+        {
+         "source": "\\xtwoheadleftarrow{abc}",
+         "display": false,
+         "line": 1267
+        },
+        {
+         "source": "\\xtwoheadrightarrow{abc}",
+         "display": false,
+         "line": 1268
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

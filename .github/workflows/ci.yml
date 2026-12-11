@@ -87,3 +87,23 @@ jobs:
         run: bash Scripts/CI/test.sh
       - name: Downstream floor client (macOS 15 and iOS 18 Simulator)
         run: bash Scripts/CI/platform-floor-client.sh
+  gallery:
+    name: SwiftMath Gallery (macOS, iOS)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Package (macOS)
+        run: swift build --package-path Examples/SwiftMathGallery
+      - name: App (iOS Simulator)
+        run: |
+          xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/gallery-ios" \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: App (macOS)
+        run: |
+          xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \
+            -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/gallery-macos" \
+            CODE_SIGNING_ALLOWED=NO build

@@ -16,7 +16,10 @@ public struct MathDisplayListView: View {
     public init(artifact: QuartzPDFArtifact, accessibilityDescription: String) {
         self.init(artifact: artifact, accessibilityDescription: accessibilityDescription, tintsWithPrimary: true)
     }
-    package init(artifact: QuartzPDFArtifact, accessibilityDescription: String, tintsWithPrimary: Bool) {
+    /// - Parameter tintsWithPrimary: true draws in the environment's primary colour,
+    ///   for a formula drawn in black; false keeps the colours of the artifact, for a
+    ///   formula that sets its own colours (draw one artifact per appearance then).
+    public init(artifact: QuartzPDFArtifact, accessibilityDescription: String, tintsWithPrimary: Bool) {
         self.artifact = artifact
         self.accessibilityDescription = accessibilityDescription
         self.tintsWithPrimary = tintsWithPrimary

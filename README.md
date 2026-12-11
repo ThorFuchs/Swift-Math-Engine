@@ -69,6 +69,10 @@ Both OpenType backends draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Ple
 
 Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and lay out the same display lists: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names).
 
+### Gallery
+
+[Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS that draws every example of KaTeX's documentation live, with any of the three backends or all three side by side, and has a playground for your own formulas. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
+
 ### Source profile
 
 There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. On the OpenType backends the layout tries the established, structural, brace-label and shared layouts in turn; a layout that cannot place the input hands over to the next. Errors in the source, the request, the resources or drawing are final.
