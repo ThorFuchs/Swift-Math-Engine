@@ -458,6 +458,11 @@ package struct CoreExporter: CoreExporting {
                                       (0xe000...0xf8ff).contains($0.value) || (0xf0000...0xffffd).contains($0.value)
                                           || (0x100000...0x10fffd).contains($0.value)
                                   }) else { throw CoreFailure.unsupported("Font recipe is outside this exact registry or lacks portable logical text") }
+                            if let leaf = node.textIntent?.leafContent {
+                                // KaTeX's text mode keeps the styled Unicode character in mtext.
+                                tag = "mtext"; content = [.raw(try XMLWriter.escape(leaf.logicalText))]
+                                break
+                            }
                             switch (role, atomClass) {
                             case (.identifier, .ordinary):
                                 tag = "mi"

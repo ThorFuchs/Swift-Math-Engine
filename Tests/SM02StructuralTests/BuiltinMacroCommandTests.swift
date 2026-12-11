@@ -39,6 +39,13 @@ final class BuiltinMacroCommandTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"\raisebox{1em}"#))
     }
 
+    func testStyledUnicodeLettersInText() throws {
+        XCTAssertTrue(try plain(#"\text{𝐀}"#).contains("<mtext>𝐀</mtext>"))
+        XCTAssertTrue(try plain(#"\text{a𝔄b}"#).contains("<mtext>𝔄</mtext>"))
+        XCTAssertTrue(try plain(#"\textbf{𝟎}"#).contains("<mtext>𝟎</mtext>"))
+        XCTAssertTrue(try plain(#"\text{ℝ}"#).contains("<mtext>R</mtext>"))
+    }
+
     func testMathChoicePicksByStyle() throws {
         XCTAssertEqual(try body(#"a\mathchoice{D}{T}{S}{SS}b"#), try body(#"a{T}b"#))
         XCTAssertEqual(try body(#"\displaystyle\mathchoice{D}{T}{S}{SS}"#), try body(#"\displaystyle{D}"#))

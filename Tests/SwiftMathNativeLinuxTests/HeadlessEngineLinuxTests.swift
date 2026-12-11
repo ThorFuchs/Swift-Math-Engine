@@ -217,6 +217,19 @@ final class HeadlessEngineLinuxTests: XCTestCase {
         }
     }
 
+    func testStyledUnicodeLettersInTextOnEveryBackend() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            func width(_ tex: String) throws -> Double {
+                try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
+            }
+            // In text, a styled Unicode letter is the same glyph as in math.
+            XCTAssertEqual(try width(#"\text{𝔄}"#), try width("𝔄"), accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try width(#"\text{𝐀𝟎}"#), try width("𝐀𝟎"), accuracy: 1e-6, "\(backend)")
+            XCTAssertEqual(try width(#"\text{ℝ}"#), try width(#"\mathbb{R}"#), accuracy: 1e-6, "\(backend)")
+        }
+    }
+
     func testMathMLAndFailures() throws {
         let engine = HeadlessEngine()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))

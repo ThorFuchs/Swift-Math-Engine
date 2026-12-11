@@ -45,7 +45,8 @@ package struct SharedOpenTypeTextProjector: Sendable {
             switch node.kind {
             case .atom(_, _, let cls, let variant):
                 let scalars: [UInt32]
-                if let leaf = node.textIntent?.leafContent {
+                // A styled Unicode letter in text is drawn as its math recipe.
+                if let leaf = node.textIntent?.leafContent, node.fontRecipe == nil {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
                           scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
@@ -58,7 +59,8 @@ package struct SharedOpenTypeTextProjector: Sendable {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared math leaf outside the pinned logical map")
                     }
                 }
-                atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: cls, variant: variant, textStyle: styles[node.id]))
+                atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: cls, variant: variant,
+                                   textStyle: node.fontRecipe == nil ? styles[node.id] : nil))
             case .row, .group: break
             case .scripts, .fraction, .radical: break
             case .table: break

@@ -37,6 +37,10 @@ final class TeXTextFrame: TeXParseFrame {
         "\\it": .init(family: .roman, shape: .italic), "\\sf": .init(family: .sans), "\\tt": .init(family: .monospace)
     ]
 
+    static let doubleStruckLetters: [String: String] = [
+        "ℂ": "C", "ℍ": "H", "ℕ": "N", "ℙ": "P", "ℚ": "Q", "ℝ": "R", "ℤ": "Z"
+    ]
+
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         let source = p.request.sources.primary
@@ -134,10 +138,23 @@ final class TeXTextFrame: TeXParseFrame {
                 return
             }
             let logical: String, kind: TextNodeIntent.LeafKind
+            var wide: FontAtomRecipe? = nil
             if token.isSpace || spelling == "\\ " || spelling == "\\space" || spelling == "\\nobreakspace" {
                 logical = "\u{00a0}"; kind = .space
             } else if ["\\%", "\\$", "\\{", "\\}", "\\_", "\\#", "\\&"].contains(spelling) {
                 logical = String(spelling.dropFirst()); kind = .ordinary
+            } else if let symbol = p.symbols[Array(spelling.utf8)], let id = symbol.fontRecipeID,
+                      let recipe = p.registry.fontRecipe(id: id), recipe.sourceKind == .wideLiteral {
+                // KaTeX's wide-character.ts: a styled Unicode letter or digit
+                // keeps its own font in text, drawn as its math recipe.
+                wide = recipe; logical = spelling; kind = .ordinary
+            } else if let letter = Self.doubleStruckLetters[spelling], let symbol = p.symbols[Array(letter.utf8)],
+                      let recipe = try p.fontRecipes[FontRecipeKey(source: FontSourceAtom(text: symbol.text, role: symbol.role,
+                          atomClass: symbol.atomClass, variant: symbol.variant, compatibilityFace: symbol.compatibilityFace,
+                          coreText: symbol.coreText), alphabet: .doubleStruck)] {
+                // KaTeX's symbols.ts: the BMP double-struck letters are AMS
+                // capitals in text, so their MathML text is the plain letter.
+                wide = recipe; logical = letter; kind = .ordinary
             } else {
                 let safeASCII = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy {
                     (48...57).contains($0.value) || (65...90).contains($0.value) || (97...122).contains($0.value)
@@ -153,8 +170,11 @@ final class TeXTextFrame: TeXParseFrame {
             }
             let span = try source.span(token.spellingRange)
             p.cursor += 1
-            let leaf = try p.builder.append(.atom(text: logical, role: .text, atomClass: .ordinary, variant: .normal),
-                origin: .init(spans: [span], recipeID: "text-leaf"),
+            let atom: NotationKind = wide.map { .atom(text: $0.physicalText, role: $0.source.role,
+                atomClass: $0.source.atomClass, variant: $0.source.variant) }
+                ?? .atom(text: logical, role: .text, atomClass: .ordinary, variant: .normal)
+            let leaf = try p.builder.append(atom,
+                origin: .init(spans: [span], recipeID: "text-leaf"), fontRecipe: wide,
                 textIntent: .leaf(kind: kind, authoredSpan: span, logicalText: logical))
             try add(leaf, parser: p)
         }

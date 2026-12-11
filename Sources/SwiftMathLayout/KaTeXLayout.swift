@@ -693,7 +693,8 @@ struct Worker {
         var box: Box
         switch node.kind {
             case .atom(let text, let role, let atomClass, let variant):
-                if let textSpace, let leaf = node.textIntent?.leafContent {
+                // A styled Unicode letter in text is drawn by its math font recipe.
+                if let textSpace, let leaf = node.textIntent?.leafContent, node.fontRecipe == nil {
                     box = try layoutTextLeaf(node, text: text, leaf: leaf, style: style, textStyles: textStyles, textSpace: textSpace)
                     break
                 }
