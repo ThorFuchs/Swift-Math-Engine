@@ -7,7 +7,9 @@ struct TextMacroCommandScanner {
         work: inout TextMacroWorkBudget, arena: [UInt32: TextMacroTokenReference], allowLargeArity: Bool = false) throws -> TextMacroScannedDefinition {
         let name = try TextMacroArgumentScanner.scan(&input, delimiters: [], work: &work, validatedArena: arena)
         guard name.argumentIDs.count == 1, let nameID = name.argumentIDs.first,
-              let nameToken = arena[nameID], nameToken.spelling.hasPrefix("\\"), nameToken.spelling.utf8.count > 1 else {
+              let nameToken = arena[nameID],
+              allowLargeArity ? !["{", "}", "$", "&", "#", "^", "_", " "].contains(nameToken.spelling)
+                : nameToken.spelling.hasPrefix("\\") && nameToken.spelling.utf8.count > 1 else {
             throw ContractError.invalid("Command declaration requires one control-sequence name")
         }
         var arityIDs: [UInt32] = [], arity = 0

@@ -67,8 +67,32 @@ final class MacroExpansionTests: XCTestCase {
         }
     }
 
+    func testTeXPrimitivesMatchTheDirectSource() throws {
+        let cases: [(String, String)] = [
+            (#"\global\let\f=a\f"#, "a"), (#"\let\foo\alpha\foo"#, #"\alpha"#), (#"\let\f= a\f"#, "a"),
+            (#"{\global\let\f=a}\f"#, "{}a"), (#"\global\long\def\f{a}\f"#, "a"), (#"\long\def\f{a}\f"#, "a"),
+            (#"\def\a{b}\let\c\a\def\a{d}\c\a"#, "bd"), (#"\let\bgroup={\bgroup a}"#, "{a}"),
+            (#"\futurelet\foo\bar x"#, #"\bar x"#), (#"\global\futurelet\f a b\f"#, "ab"), (#"\futurelet\f ab\f"#, "abb"),
+            (#"\@ifnextchar{x}{y}{z}x"#, "yx"), (#"\@ifnextchar{x}{y}{z} w"#, "zw"),
+            (#"\char"41"#, #"\mathrm{A}"#), (#"\char'101"#, #"\mathrm{A}"#), (#"\char65"#, #"\mathrm{A}"#),
+            (#"\char`a"#, #"\mathrm{a}"#), (#"\@char{66}"#, #"\mathrm{B}"#), (#"\char"2B"#, "+"),
+            (#"\message{x}y"#, "y"), (#"\errmessage x y"#, "y"), (#"\show\x y"#, "y"), (#"\noexpand\alpha"#, #"\alpha"#),
+            (#"\def\f{a}\noexpand\f b"#, "b"), (#"\providecommand{x}{y}x"#, "x"), (#"\renewcommand{x}{y}x"#, "y"),
+            (#"\expandafter"#, ""), (#"\expandafter x"#, "x"), (#"\let x"#, ""), (#"\futurelet x"#, ""), (#"\noexpand"#, "")]
+        for (wrapped, direct) in cases {
+            guard case .compiled(let a) = try compile(wrapped), case .compiled(let b) = try compile(direct) else {
+                return XCTFail("Both must compile: \(wrapped)")
+            }
+            XCTAssertEqual(a.draft.nodes.map(\.kind), b.draft.nodes.map(\.kind), wrapped)
+        }
+        for source in [#"\global x"#, #"\global\newcommand{\f}{x}"#, #"\let"#, #"\let{=a"#, #"\char"G"#, #"\char"#,
+                       #"\@char{x}"#, #"\newcommand{x}{y}"#, #"{\let\f=a}\f"#] {
+            try assertRejectsAndRecovers(source)
+        }
+    }
+
     func testMalformedSourcesRejectAndTheCompilerRecovers() throws {
-        for source in [#"\TextOrMath{x}"#, #"\expandafter x\undefined"#, #"\expandafter"#, #"\expandafter x\noexpand\a"#,
+        for source in [#"\TextOrMath{x}"#, #"\expandafter x\undefined"#, #"\expandafter x\noexpand\a"#,
                        #"\edef\f{\iff}\f"#, #"\edef\f{\noexpand\unknown}\f"#, #"\edef\f{\expandafter}\f"#,
                        #"\newcommand{\f}[999999999999999999999999999]{x}"#, #"\newcommand{\frac}{x}"#,
                        #"\renewcommand{\notreal}{x}"#, #"\newcommand{\f}{x}\newcommand{\f}{y}"#, #"\edef\f{\notreal}"#,

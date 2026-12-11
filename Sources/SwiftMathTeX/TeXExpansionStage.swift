@@ -9,13 +9,19 @@ enum TeXExpansionStage {
     static let definitionPrimitives: Set<String> = ["\\def", "\\gdef", "\\edef", "\\xdef",
                                                      "\\newcommand", "\\renewcommand", "\\providecommand"]
     static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]
+    /// KaTeX's assignment prefixes and primitives that act on the token stream.
+    static let assignmentPrimitives: Set<String> = ["\\global", "\\long", "\\let", "\\futurelet", "\\noexpand"]
+    /// What KaTeX's \global and \long may prefix.
+    static let prefixable: Set<String> = ["\\global", "\\long", "\\def", "\\gdef", "\\edef", "\\xdef", "\\let", "\\futurelet"]
     /// Commands whose first braced argument is raw data, never expanded.
     static let rawArgumentCommands: Set<String> = ["\\url", "\\href"]
 
     /// True when expansion cannot change the tape: no definition and no
     /// selected builtin. The authored tape is then the parser's input as is.
     static func isIdentity(_ tape: TeXParserTokenTape) -> Bool {
-        !tape.spellings.contains { definitionPrimitives.contains($0) || expandedControls.contains($0) }
+        !tape.spellings.contains {
+            definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
+        }
     }
 
     /// Expansion failures are source failures at the token being expanded.
@@ -45,31 +51,81 @@ enum TeXExpansionStage {
         var groups: [Bool] = []
         var textArgumentPending = false, rawArgumentPending = false
         var textMath = false
-        func emit(_ reference: TextMacroTokenReference, as spelling: String? = nil) throws {
+        // A pending \global or \long prefix, and whether it includes \global.
+        var prefixed = false, globalPrefix = false
+        func emit(_ reference: TextMacroTokenReference, as spelling: String? = nil, space: Bool? = nil) throws {
             guard tokens.count < budgets.tokens else {
                 throw ContractError.limitExceeded("expanded tokens")
             }
-            tokens.append(monotone(try state.parserToken(for: reference), after: tokens.last))
+            var token = try state.parserToken(for: reference)
+            if let space { token = TeXToken(range: token.range, spellingRange: token.spellingRange, isSpace: space) }
+            tokens.append(monotone(token, after: tokens.last))
             spellings.append(spelling ?? reference.spelling)
         }
         while true {
             let inText = (groups.last ?? false) && !textMath
             if let next = stream.peek() { position = try state.parserToken(for: next).spellingRange }
-            guard let head = try state.expandedHead(in: &stream, builtinControls: !inText) else { break }
-            if definitionPrimitives.contains(head.spelling) {
-                guard let command = try state.pop(from: &stream) else { break }
-                try state.define(command: command, input: &stream, expandedControls: true, builtinControls: !inText)
+            guard let head = try state.expandedHead(in: &stream, builtinControls: !inText) else {
+                if prefixed { throw ContractError.invalid("Invalid token after macro prefix") }
+                break
+            }
+            if prefixed, !prefixable.contains(head.spelling) { throw ContractError.invalid("Invalid token after macro prefix") }
+            if head.spelling == "\\global" || head.spelling == "\\long" {
+                _ = try state.pop(from: &stream)
+                prefixed = true
+                globalPrefix = globalPrefix || head.spelling == "\\global"
                 continue
             }
-            guard let token = try state.pop(from: &stream) else { break }
-            if token.spelling == "\\cdots", !inText,
+            if definitionPrimitives.contains(head.spelling) {
+                guard let command = try state.pop(from: &stream) else { break }
+                try state.define(command: command, input: &stream, expandedControls: true, builtinControls: !inText,
+                                 forceGlobal: globalPrefix)
+                prefixed = false; globalPrefix = false
+                continue
+            }
+            if head.spelling == "\\let" || head.spelling == "\\futurelet" {
+                _ = try state.pop(from: &stream)
+                guard let name = try state.pop(from: &stream) else { throw ContractError.invalid("Expected a control sequence") }
+                if head.spelling == "\\let" {
+                    // \let\name=value: spaces, then an optional = and one optional space.
+                    while stream.peek()?.spelling == " " { _ = try state.pop(from: &stream) }
+                    var value = try state.pop(from: &stream)
+                    if value?.spelling == "=" {
+                        value = try state.pop(from: &stream)
+                        if value?.spelling == " " { value = try state.pop(from: &stream) }
+                    }
+                    try state.letAssign(name: name, value: value, global: globalPrefix)
+                } else {
+                    // \futurelet\name ab: the name takes b's meaning, then a b are read.
+                    let middle = try state.pop(from: &stream), value = try state.pop(from: &stream)
+                    try state.letAssign(name: name, value: value, global: globalPrefix)
+                    try state.push([middle, value].compactMap { $0 }, onto: &stream)
+                }
+                prefixed = false; globalPrefix = false
+                continue
+            }
+            if head.spelling == "\\noexpand" {
+                // An expandable target stands for \relax, which draws nothing.
+                _ = try state.pop(from: &stream)
+                guard let target = try state.pop(from: &stream) else { continue }
+                if state.hasAuthoredDefinition(target.spelling) || state.letBinding(of: target.spelling) != nil
+                    || KaTeX0191BuiltinMacros.contains(target.spelling) || expandedControls.contains(target.spelling) { continue }
+                try emit(target)
+                continue
+            }
+            guard let popped = try state.pop(from: &stream) else { break }
+            // A name let to a token reads as that token, at the name's place.
+            let binding = state.letBinding(of: popped.spelling)
+            let spelling = binding?.spelling ?? popped.spelling
+            let token = popped
+            if spelling == "\\cdots", !inText,
                KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil, future: stream.peek()?.spelling) == [.centered] {
                 // KaTeX's \cdots is \@cdots unless a closing token follows.
                 try emit(token, as: "\\@cdots")
                 continue
             }
-            try emit(token)
-            if rawArgumentPending, token.spelling == "{" {
+            try emit(token, as: spelling, space: try binding.map { try state.parserToken(for: $0).isSpace })
+            if rawArgumentPending, spelling == "{" {
                 // Copy the raw argument verbatim, through its closing brace.
                 rawArgumentPending = false
                 var depth = 1
@@ -79,7 +135,7 @@ enum TeXExpansionStage {
                 }
                 continue
             }
-            switch token.spelling {
+            switch spelling {
             case "{":
                 groups.append(textArgumentPending || inText)
                 textArgumentPending = false

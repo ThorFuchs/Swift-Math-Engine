@@ -11,9 +11,25 @@ enum KaTeXBuiltinMacroStage {
         "\\html@mathml": (2, 0), "\\TextOrMath": (2, 1), "\\@firstoftwo": (2, 0), "\\@secondoftwo": (2, 1),
         "\\@ifstar": (2, 0)]
 
+    /// KaTeX's macros that read the token stream itself rather than expand a
+    /// fixed replacement.
+    private static let primitives: Set<String> = ["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
+                                                  "\\@ifnextchar"]
+
     static func applies(to tape: TeXParserTokenTape) -> Bool {
         tape.spellings.contains { KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil
-            || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
+            || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
+    }
+
+    /// The source that draws KaTeX's \@char{code}: a textord, so a letter is upright.
+    private static func characterSource(_ code: Int) -> String? {
+        guard code >= 0x20, code != 0x7f, let scalar = Unicode.Scalar(code) else { return nil }
+        let escaped: [Character: String] = ["{": "\\{", "}": "\\}", "\\": "\\backslash ", "#": "\\#", "$": "\\$",
+            "%": "\\%", "&": "\\&", "_": "\\_", "^": "\\text{\\textasciicircum}", "~": "\\text{\\textasciitilde}",
+            " ": "\\ "]
+        let character = Character(scalar)
+        if let source = escaped[character] { return source }
+        return scalar.properties.isAlphabetic && scalar.isASCII ? "\\mathrm{\(character)}" : String(character)
     }
 
     static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets) throws -> TeXParserTokenTape {
@@ -50,6 +66,73 @@ enum KaTeXBuiltinMacroStage {
             // \relax is a no-op; \allowbreak and \nobreak are glyphless spacing
             // symbols whose only effect, a line-break hint, has no meaning here.
             if ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) { continue }
+            if primitives.contains(head.spelling) {
+                steps += 1
+                guard steps <= budgets.expansionSteps else {
+                    throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expansion steps",
+                                     range: head.token.spellingRange)
+                }
+                let site = head.token.spellingRange
+                func failure(_ message: String) -> TeXFailure { TeXFailure(code: .invalidSyntax, message: message, range: site) }
+                var source = ""
+                switch head.spelling {
+                case "\\message", "\\errmessage":
+                    _ = try argument(for: head) // KaTeX logs the argument and draws nothing
+                case "\\show":
+                    _ = pending.popLast()
+                case "\\@ifnextchar":
+                    // The second argument if the next token is the first, else the third.
+                    let test = try argument(for: head), yes = try argument(for: head), no = try argument(for: head)
+                    while let next = pending.last, next.token.isSpace { pending.removeLast() }
+                    let matches = test.count == 1 && test[0].spelling == pending.last?.spelling
+                    pending += (matches ? yes : no).reversed()
+                    continue
+                case "\\@char":
+                    let digits = try argument(for: head).map(\.spelling).joined()
+                    guard let code = Int(digits) else { throw failure("\\@char has non-numeric argument") }
+                    guard let text = characterSource(code) else { throw failure("\\@char with invalid code point " + digits) }
+                    source = text
+                default: // \char: a decimal, 'octal, "hex or `character code
+                    guard var token = pending.popLast() else { throw failure("Missing character code for \\char") }
+                    var code: Int
+                    let base: Int?
+                    switch token.spelling {
+                    case "'": base = 8
+                    case "\"": base = 16
+                    case "`": base = nil
+                    default: base = 10
+                    }
+                    if let base {
+                        if base != 10 {
+                            guard let next = pending.popLast() else { throw failure("Missing character code for \\char") }
+                            token = next
+                        }
+                        guard let digit = token.spelling.count == 1 ? token.spelling.first?.hexDigitValue : nil, digit < base else {
+                            throw failure("Invalid base-\(base) digit " + token.spelling)
+                        }
+                        code = digit
+                        while let next = pending.last, next.spelling.count == 1, let digit = next.spelling.first?.hexDigitValue,
+                              digit < base {
+                            code = code * base + digit
+                            guard code <= 0x10ffff else { throw failure("\\char code out of range") }
+                            pending.removeLast()
+                        }
+                    } else {
+                        guard let next = pending.popLast() else { throw failure("Missing character code for \\char") }
+                        let spelling = next.spelling.hasPrefix("\\") ? String(next.spelling.dropFirst()) : next.spelling
+                        guard let scalar = spelling.unicodeScalars.first else { throw failure("Missing character code for \\char") }
+                        code = Int(scalar.value)
+                    }
+                    guard let text = characterSource(code) else { throw failure("\\char with invalid code point \(code)") }
+                    source = text
+                }
+                let lexer = TeXLexer(bytes: Array(source.utf8), tokenBudget: budgets.tokens)
+                let generated = try lexer.scan()
+                pending += generated.map {
+                    (TeXToken(range: site, spellingRange: site, isSpace: $0.isSpace), lexer.spelling($0))
+                }.reversed()
+                continue
+            }
             guard choice != nil || body != nil else {
                 var spelling = head.spelling
                 if spelling == "\\cdots", KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil,
