@@ -261,7 +261,7 @@ package struct CoreExporter: CoreExporting {
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
             // introduce a group barrier or change body class/style/spacing.
-            case .row: return node.mathSize == nil && node.color == nil
+            case .row: return node.mathSize == nil && node.color == nil && node.link == nil
             case .group: return node.fontScope != nil || node.mathStyle != nil
             default: return false
             }
@@ -659,6 +659,10 @@ package struct CoreExporter: CoreExporting {
                         if let color = node.color {
                             // KaTeX color.js: mathcolor carries the color as authored.
                             attributes += " mathcolor=\"" + (try XMLWriter.escape(color.spelling)) + "\""
+                        }
+                        if let link = node.link {
+                            // KaTeX href.ts: the body row carries the link.
+                            attributes += " href=\"" + (try XMLWriter.escape(link)) + "\""
                         }
                         if fontContext, let size = node.mathSize {
                             // KaTeX sizing.js: the absolute size multiplier, not a relative step.

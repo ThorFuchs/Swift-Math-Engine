@@ -426,4 +426,15 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
         let failed = try engine.render(.init(tex: #"\sqrt{"#, output: .presentationMathML, options: .init(throwOnError: false)))
         XCTAssertTrue(String(decoding: failed.data, as: UTF8.self).contains(##"<mtext mathcolor="#cc0000">\sqrt{</mtext>"##))
     }
+
+    func testTrustedLinksDrawTheirBody() throws {
+        let engine = HeadlessEngine()
+        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+            let link = try engine.render(.init(tex: #"x+\href{https://katex.org}{y^2}"#, output: .svg(backend), options: .init(trust: .all)))
+            let plain = try engine.render(.init(tex: "x+y^2", output: .svg(backend)))
+            XCTAssertEqual(link.data, plain.data, "\(backend)")
+        }
+        let mathML = try engine.render(.init(tex: #"\url{https://a.b}"#, output: .presentationMathML, options: .init(trust: .links)))
+        XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains(#"href="https://a.b""#))
+    }
 }

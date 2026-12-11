@@ -46,4 +46,34 @@ final class RenderOptionsTests: XCTestCase {
         // A formula that compiles is unaffected.
         XCTAssertEqual(try markup("x", .init(throwOnError: false)), try markup("x", .init()))
     }
+
+    func testTrustLetsLinksAndHTMLCommandsTakeEffect() throws {
+        // Untrusted, as by default: the command's name in the error colour.
+        let untrusted = try markup(#"\href{https://katex.org}{x}"#, .init(errorColor: "#00f"))
+        XCTAssertTrue(untrusted.contains(##"mathcolor="#0000ff""##)); XCTAssertFalse(untrusted.contains("href="))
+        // Trusted: KaTeX's href.ts puts the link on the body's row.
+        let link = try markup(#"a+\href{https://katex.org}{x^2}"#, .init(trust: .all))
+        XCTAssertTrue(link.contains(#"<mrow href="https://katex.org"><msup><mi>x</mi><mn>2</mn></msup></mrow>"#), link)
+        // \url draws its URL in typewriter type; a backslash escapes # $ % & ~ _ ^ { }.
+        let url = try markup(#"\url{https://a.b/\%7e}"#, .init(trust: .all))
+        XCTAssertTrue(url.contains(#"href="https://a.b/%7e""#)); XCTAssertTrue(url.contains("monospace"))
+        // The html commands draw their body; their attributes exist only in HTML.
+        XCTAssertEqual(body(try markup(#"a\htmlClass{c}{b}"#, .init(trust: .all))).contains(">b<"), true)
+        XCTAssertThrowsError(try markup(#"\htmlData{key}{b}"#, .init(trust: .all)))
+        XCTAssertNoThrow(try markup(#"\htmlData{a=1, b=x{,}y}{b}"#, .init(trust: .all)))
+        // A policy limits the commands and the protocols.
+        XCTAssertFalse(try markup(#"\href{javascript:x}{y}"#, .init(trust: .links)).contains("href="))
+        XCTAssertTrue(try markup(#"\href{/docs}{y}"#, .init(trust: .links)).contains(#"href="/docs""#))
+        XCTAssertFalse(try markup(#"\htmlId{i}{y}"#, .init(trust: .links)).contains(">y<"))
+        // An encoded colon is never trusted.
+        XCTAssertFalse(try markup(#"\href{javascript&colon;x}{y}"#, .init(trust: .all)).contains("href="))
+        XCTAssertThrowsError(try markup("x", .init(trust: .init(commands: [#"\includegraphics"#]))))
+    }
+
+    func testProtocolFromURLFollowsKaTeX() {
+        let cases: [(String, String?)] = [("https://x", "https"), (" \tHTTP:x", "http"), ("/a:b", "_relative"), ("a?b:c", "_relative"),
+            ("x", "_relative"), ("java&colon;x", nil), ("a&#58;b", nil), ("a&#x003A;b", nil), ("1a:b", nil), ("a b:c", nil),
+            ("c++.-1:x", "c++.-1")]
+        for (url, expected) in cases { XCTAssertEqual(TrustPolicy.protocol(of: url), expected, url) }
+    }
 }

@@ -17,11 +17,15 @@ public struct RenderOptions: Sendable, Hashable {
     /// MathML only: keep the source span and node id of every element
     /// (`data-origin`, `data-node`) and the classification attributes.
     public var provenance: Bool
+    /// Which of `\href`, `\url` and the `\html…` commands take effect;
+    /// none by default, as in KaTeX. A trusted link becomes an `href` in
+    /// MathML; the native outputs draw its body.
+    public var trust: TrustPolicy
 
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
-                provenance: Bool = false) {
+                provenance: Bool = false, trust: TrustPolicy = .none) {
         self.macros = macros; self.throwOnError = throwOnError; self.errorColor = errorColor
-        self.provenance = provenance
+        self.provenance = provenance; self.trust = trust
     }
 
     /// Checks what a request cannot carry: a macro name that is not one
@@ -35,6 +39,9 @@ public struct RenderOptions: Sendable, Hashable {
             }
         }
         guard Self.hexColor(errorColor) != nil else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
+        for command in trust.commands where !TrustPolicy.commands.contains(command) {
+            throw ContractError.invalid("Not a command that needs trust: " + command)
+        }
     }
 
     /// The colour as `#rrggbb`, or nil.

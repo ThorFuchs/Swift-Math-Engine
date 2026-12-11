@@ -50,8 +50,9 @@ let png = try HeadlessEngine().render(HeadlessRequest(tex: #"\RR^n"#, output: .p
 - `macros` behave like KaTeX's own builtins: a definition in the source of the same name wins.
 - With `throwOnError: false`, a formula that does not parse renders as its source text in `errorColor`, and the errors are in the result's `diagnostics`.
 - `provenance: true` (MathML) keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
+- `trust` decides, as in KaTeX, whether `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle` and `\htmlData` take effect. By default nothing is trusted and these commands draw their name in `errorColor`. `.links` trusts `\href` and `\url` for http, https, mailto and relative URLs; `.all` is KaTeX's `trust: true`; `TrustPolicy(commands:protocols:)` picks both sets. A trusted link becomes an `href` on its row in MathML; the PNG, SVG, PDF and SwiftUI outputs draw its body without a link. The `\html…` commands draw their body, as in KaTeX's MathML output: their attributes exist only in HTML. `\includegraphics` stays untrusted, since an image cannot be drawn.
 
-The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color` and `--provenance`.
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance` and `--trust` (KaTeX's `trust: true`).
 
 ```swift
 import SwiftMathNative

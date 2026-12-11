@@ -20,14 +20,15 @@ import SwiftMathNative
     ///   - mode: `.display` for a displayed formula, `.inline` for one inside text.
     ///   - backend: the fonts to draw with.
     ///   - pointSize: the nominal size of the formula's text.
+    ///   - options: KaTeX's render options: macros, `throwOnError`, `errorColor` and `trust`.
     ///   - accessibilityLabel: what assistive technologies read; defaults to the input.
     public init(_ tex: String, mode: HeadlessMode = .inline, backend: HeadlessBackend = .openType,
-                pointSize: Double = 20, accessibilityLabel: String? = nil) {
+                pointSize: Double = 20, options: RenderOptions = .init(), accessibilityLabel: String? = nil) {
         label = accessibilityLabel ?? tex
         let engine = HeadlessEngine()
         func artifact(_ foreground: HeadlessColor) throws -> HeadlessResult {
             try engine.render(.init(tex: tex, mode: mode, output: .pdf(backend), pointSize: pointSize, padding: 0,
-                                    foreground: foreground))
+                                    foreground: foreground, options: options))
         }
         // Each stored constant is assigned once, after the throwing work.
         let drawn: (light: QuartzPDFArtifact?, dark: QuartzPDFArtifact?, paints: Bool, failure: HeadlessFailure?)

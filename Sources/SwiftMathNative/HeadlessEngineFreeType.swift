@@ -53,7 +53,7 @@ public struct HeadlessEngine: Sendable {
                 backend: backend, outputs: [output], pointSize: request.pointSize, padding: request.padding,
                 color: (f.red, f.green, f.blue, f.alpha), background: (b.red, b.green, b.blue, b.alpha),
                 maxPixels: request.maxPixels, documentID: request.documentID, revision: request.revision, budgets: request.budgets,
-                macros: request.options.macros)
+                options: request.options)
         } catch let failure as FreeTypeEngine.Failure {
             throw HeadlessFailure(HeadlessStage(rawValue: failure.stage.rawValue) ?? .drawing, failure.message, diagnostics: failure.diagnostics)
         }
@@ -90,7 +90,7 @@ public struct HeadlessEngine: Sendable {
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
                                mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
-                               macros: request.options.macros)
+                               macros: request.options.macros, trust: request.options.trust, errorColor: request.options.errorColor)
         }
         let compiler = TeXCompiler(registry: registry)
         let document: ValidatedNotationDocument

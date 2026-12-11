@@ -5,9 +5,23 @@ import SwiftMathModel
 package enum KaTeXErrorSource {
     /// TeX that draws `text` verbatim in `color` (`#rrggbb`).
     package static func source(for text: String, color: String) -> String {
-        let escaped: [Character: String] = ["\\": "\\textbackslash{}", "{": "\\{", "}": "\\}", "$": "\\$", "&": "\\&",
-            "#": "\\#", "%": "\\%", "_": "\\_", "^": "\\textasciicircum{}", "~": "\\textasciitilde{}",
+        "\\textcolor{" + color + "}{\\text{" + textMode(text) + "}}"
+    }
+
+    /// TeX that sets `text` character for character in text mode.
+    package static func textMode(_ text: String) -> String {
+        let escaped: [Character: String] = ["\\": "\\textbackslash ", "{": "\\{", "}": "\\}", "$": "\\$", "&": "\\&",
+            "#": "\\#", "%": "\\%", "_": "\\_", "^": "\\textasciicircum ", "~": "\\textasciitilde ",
             "\n": " ", "\r": " ", "\t": " "]
-        return "\\textcolor{" + color + "}{\\text{" + text.map { escaped[$0] ?? String($0) }.joined() + "}}"
+        // A control word ends at a space, which the lexer drops; before a
+        // space of the text an empty group ends it instead.
+        let characters = Array(text)
+        return characters.indices.map { index in
+            guard var out = escaped[characters[index]] else { return String(characters[index]) }
+            if out.hasSuffix(" "), index + 1 < characters.count, characters[index + 1].isWhitespace {
+                out = out.dropLast() + "{}"
+            }
+            return out
+        }.joined()
     }
 }

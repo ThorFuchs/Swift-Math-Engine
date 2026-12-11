@@ -110,6 +110,9 @@ final class TeXGroupFrame: TeXParseFrame {
         if let arrow = ExtensibleArrow(command: spelling) {
             try m.push(TeXArrowFrame(arrow: arrow, spelling: spelling, token: token, depth: depth, primitive: primitive)); return
         }
+        if spelling == "\\@href" || spelling == "\\@enclosing" {
+            try m.push(TeXLinkFrame(link: spelling == "\\@href", token: token, depth: depth, primitive: primitive)); return
+        }
         if let colors = TeXFrameBoxFrame.commands[spelling] {
             try m.push(TeXFrameBoxFrame(spelling: spelling, colors: colors, token: token, depth: depth, primitive: primitive)); return
         }
@@ -271,6 +274,40 @@ final class TeXColorFrame: TeXParseFrame {
             throw TeXFailure(code: .invalidSyntax, message: "Invalid color: '" + text + "'", range: window.range)
         }
         return color
+    }
+}
+
+/// A trusted \href, \url or \html command after the builtin macro stage:
+/// \@href{url}{body} or \@enclosing{body}. The body is an ordargument, as
+/// with \textcolor: its atoms join the enclosing list.
+final class TeXLinkFrame: TeXParseFrame {
+    let link: Bool
+    let token: TeXToken
+    let depth: Int
+    let primitive: Bool
+    private var url: String?
+    private var started = false
+    init(link: Bool, token: TeXToken, depth: Int, primitive: Bool) {
+        self.link = link; self.token = token; self.depth = depth; self.primitive = primitive
+    }
+    func step(_ m: TeXParseMachine) throws {
+        let p = m.parser
+        guard started else {
+            let spelling = link ? "\\href" : "\\html"
+            guard !primitive else { throw p.failure(.invalidSyntax, "Function " + spelling + " requires braces as a primitive/script argument") }
+            p.cursor += 1; started = true
+            if link {
+                let window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
+                url = (p.cursor..<p.limit).map { p.text(at: $0) }.joined()
+                p.limit = window.outerLimit; p.cursor = window.after
+            }
+            try m.descend(self, TeXScannedBodyFrame(optional: false, depth: depth + 1))
+            return
+        }
+        let argument = try m.takeBody()
+        m.finishNode(try p.builder.append(.row([argument.body]), origin: .init(spans: [p.request.sources.primary.span(
+            token.range.lowerBound..<max(argument.range.upperBound, token.range.upperBound))],
+            recipeID: link ? "href" : "html"), link: url))
     }
 }
 

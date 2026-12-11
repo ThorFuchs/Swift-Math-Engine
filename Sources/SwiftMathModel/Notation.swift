@@ -120,6 +120,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let mathChoice: Bool?
     /// A color command's paint for this row and everything inside it.
     package let color: MathColor?
+    /// KaTeX's href.ts: a trusted link's target for this row; MathML only.
+    package let link: String?
     package let atomClassOverride: AtomClass?
     package let fontRecipe: FontAtomRecipe?
     package let operatorIntent: OperatorIntent?
@@ -141,7 +143,8 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
                 negatedRelationIntent: NegatedRelationIntent? = nil,
                 textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
-                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil) {
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil, link: String? = nil) {
+        self.link = link
         self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern; self.rule = rule; self.mathChoice = mathChoice
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
@@ -249,6 +252,13 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 guard case .row(let children) = node.kind, children.count == 1, node.mathStyle == nil, node.mathSize == nil,
                       node.fontScope == nil, node.textIntent == nil else {
                     throw ContractError.invalid("A color applies to a one-body row")
+                }
+            }
+            if let link = node.link {
+                guard case .row(let children) = node.kind, children.count == 1, node.color == nil, node.mathStyle == nil,
+                      node.mathSize == nil, node.fontScope == nil, node.textIntent == nil, !link.isEmpty,
+                      link.utf8.count <= budgets.sourceBytes else {
+                    throw ContractError.invalid("A link applies to a one-body row")
                 }
             }
             if node.boxIntent != nil {
@@ -461,30 +471,41 @@ package struct CompileRequest: Codable, Hashable, Sendable {
     package let budgets: EngineBudgets
     /// Macros from the render options, expanded like KaTeX's builtins.
     package let macros: [String: String]
+    /// The render options' trust policy and error colour (`#rrggbb`), for
+    /// the commands that need trust.
+    package let trust: TrustPolicy
+    package let errorColor: String
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                budgets: EngineBudgets = .init(), macros: [String: String] = [:]) throws {
+                budgets: EngineBudgets = .init(), macros: [String: String] = [:],
+                trust: TrustPolicy = .none, errorColor: String = "#cc0000") throws {
         try sources.validate(budgets: budgets)
         guard macros.reduce(0, { $0 + $1.key.utf8.count + $1.value.utf8.count }) <= budgets.sourceBytes else {
             throw ContractError.limitExceeded("macro bytes")
         }
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
         self.macros = macros
+        guard let color = RenderOptions.hexColor(errorColor) else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
+        self.trust = trust; self.errorColor = color
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros, trust, errorColor }
     package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
                       mode: c.decode(MathMode.self, forKey: .mode),
                       budgets: c.decode(EngineBudgets.self, forKey: .budgets),
-                      macros: c.decodeIfPresent([String: String].self, forKey: .macros) ?? [:])
+                      macros: c.decodeIfPresent([String: String].self, forKey: .macros) ?? [:],
+                      trust: c.decodeIfPresent(TrustPolicy.self, forKey: .trust) ?? .none,
+                      errorColor: c.decodeIfPresent(String.self, forKey: .errorColor) ?? "#cc0000")
     }
-    /// Requests without macros encode as before.
+    /// Requests with the default options encode as before.
     package func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(sources, forKey: .sources); try c.encode(registry, forKey: .registry)
         try c.encode(mode, forKey: .mode); try c.encode(budgets, forKey: .budgets)
         if !macros.isEmpty { try c.encode(macros, forKey: .macros) }
+        if trust != .none { try c.encode(trust, forKey: .trust) }
+        if errorColor != "#cc0000" { try c.encode(errorColor, forKey: .errorColor) }
     }
 }
 

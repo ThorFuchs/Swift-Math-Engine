@@ -17,6 +17,7 @@ usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
                        text in the error colour instead of failing
   --error-color RGB    error colour, #rgb or #rrggbb (default #cc0000)
   --provenance         MathML: keep the source span of every element
+  --trust              let \\href, \\url and the \\html commands take effect
   --backend NAME       katex, stix (default) or plex
   --size POINTS        nominal size, 1 to 512 (default 20)
   --padding POINTS     space around the formula (default 2)
@@ -94,6 +95,7 @@ while index < args.count {
     case "--no-throw": options.throwOnError = false; renderOptions.insert(arg)
     case "--error-color": options.errorColor = value()
     case "--provenance": options.provenance = true; renderOptions.insert(arg)
+    case "--trust": options.trust = .all; renderOptions.insert(arg)
     case "--format": format = value()
     case "-o", "--output": output = value()
     case "--stylesheet": stylesheet = value()

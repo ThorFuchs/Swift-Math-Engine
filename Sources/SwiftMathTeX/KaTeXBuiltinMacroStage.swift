@@ -20,6 +20,10 @@ enum KaTeXBuiltinMacroStage {
     /// KaTeX's commands that need its `trust` setting, with their argument
     /// counts. Untrusted, as by default, KaTeX draws the command's name in its
     /// error colour and drops the arguments (src/Parser.ts formatUnsupportedCmd).
+    /// Trusted, \href{url}{body} becomes the parser's \@href{url}{body}, \url{url}
+    /// \@href{url}{\texttt{url}} (src/functions/href.ts), and the \html commands
+    /// \@enclosing{body}: their attributes exist only in KaTeX's HTML output
+    /// (src/functions/html.ts).
     private static let untrusted: [String: Int] = ["\\href": 2, "\\url": 1, "\\htmlClass": 2, "\\htmlId": 2,
                                                    "\\htmlStyle": 2, "\\htmlData": 2, "\\includegraphics": 1]
 
@@ -40,6 +44,33 @@ enum KaTeXBuiltinMacroStage {
     static func applies(to tape: TeXParserTokenTape, macros: [String: String] = [:]) -> Bool {
         tape.spellings.contains { macros[$0] != nil || KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
             || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
+    }
+
+    /// Parser.ts parseUrlGroup: `\x` stands for x when x is one of #$%&~_^{}.
+    static func unescapedURL(_ raw: String) -> String {
+        var out = "", escape = false
+        for character in raw {
+            if escape {
+                if !"#$%&~_^{}".contains(character) { out.append("\\") }
+                out.append(character); escape = false
+            } else if character == "\\" { escape = true } else { out.append(character) }
+        }
+        if escape { out.append("\\") }
+        return out
+    }
+
+    /// html.ts: every comma-separated item of \htmlData's first argument,
+    /// `{,}` being a literal comma, is a key=value pair.
+    static func checkData(_ raw: String, at site: Range<Int>) throws {
+        var items = [""], rest = Substring(raw)
+        while let character = rest.first {
+            if rest.hasPrefix("{,}") { items[items.count - 1] += ","; rest = rest.dropFirst(3); continue }
+            if character == "," { items.append("") } else { items[items.count - 1].append(character) }
+            rest = rest.dropFirst()
+        }
+        if let item = items.first(where: { !$0.contains("=") }) {
+            throw TeXFailure(code: .invalidSyntax, message: "\\htmlData key/value '" + item + "' missing equals sign", range: site)
+        }
     }
 
     /// Whether a token is a whole \verb token of the lexer.
@@ -73,7 +104,7 @@ enum KaTeXBuiltinMacroStage {
     /// `macros` are the render options' macros; like KaTeX's, they take
     /// precedence over its builtins.
     static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets, display: Bool = false,
-                       macros: [String: String] = [:],
+                       macros: [String: String] = [:], trust: TrustPolicy = .none, errorColor: String = "#cc0000",
                        family: (String) -> KaTeX0191Dots.AtomFamily? = { _ in nil }) throws -> TeXParserTokenTape {
         guard applies(to: tape, macros: macros) || breaksLines(tape) else { return tape }
         typealias Item = (token: TeXToken, spelling: String)
@@ -141,14 +172,46 @@ enum KaTeXBuiltinMacroStage {
                 var source = ""
                 switch head.spelling {
                 case let name where untrusted[name] != nil:
+                    let unsupported = "\\textcolor{" + errorColor + "}{\\text{\\textbackslash " + name.dropFirst() + "}}"
                     if name == "\\includegraphics" {
                         while let next = pending.last, next.token.isSpace { pending.removeLast() }
                         if pending.last?.spelling == "[" {
                             while let next = pending.popLast(), next.spelling != "]" {}
                         }
+                        _ = try argument(for: head)
+                        source = unsupported
+                        break
                     }
-                    for _ in 0..<untrusted[name]! { _ = try argument(for: head) }
-                    source = "\\textcolor{#cc0000}{\\text{\\textbackslash " + name.dropFirst() + "}}"
+                    // The first argument is raw: the lexer kept its text whole.
+                    let raw = try argument(for: head).map(\.spelling).joined()
+                    let link = name == "\\href" || name == "\\url"
+                    // Parser.ts parseUrlGroup: a backslash escapes one of #$%&~_^{}.
+                    let url = link ? Self.unescapedURL(raw) : nil
+                    if name == "\\htmlData" { try Self.checkData(raw, at: site) }
+                    let body = name == "\\url" ? [] : try argument(for: head)
+                    guard trust.allows(name, url: url) else { source = unsupported; break }
+                    func emit(_ spelling: String) throws {
+                        guard tokens.count < budgets.tokens else {
+                            throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expanded tokens", range: site)
+                        }
+                        tokens.append(TeXExpansionStage.monotone(TeXToken(range: site, spellingRange: site, isSpace: false), after: tokens.last))
+                        spellings.append(spelling)
+                    }
+                    if let url {
+                        for spelling in ["\\@href", "{", url, "}"] { try emit(spelling) }
+                    } else {
+                        try emit("\\@enclosing")
+                    }
+                    let lexer = TeXLexer(bytes: Array("{}".utf8), tokenBudget: budgets.tokens)
+                    let braces = try lexer.scan().map { (TeXToken(range: site, spellingRange: site, isSpace: $0.isSpace), lexer.spelling($0)) }
+                    var content = body
+                    if name == "\\url" {
+                        let texttt = TeXLexer(bytes: Array(("\\texttt{" + KaTeXErrorSource.textMode(url ?? "") + "}").utf8),
+                                              tokenBudget: budgets.tokens)
+                        content = try texttt.scan().map { (TeXToken(range: site, spellingRange: site, isSpace: $0.isSpace), texttt.spelling($0)) }
+                    }
+                    pending += ([braces[0]] + content + [braces[1]]).reversed()
+                    continue
                 case "\\message", "\\errmessage":
                     _ = try argument(for: head) // KaTeX logs the argument and draws nothing
                 case "\\show":

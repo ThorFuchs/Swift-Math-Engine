@@ -63,7 +63,7 @@ public struct MathMLEngine: Sendable {
             let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: text, profile: .katex0191)
             do {
                 return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode,
-                                          budgets: budgets, macros: options.macros)
+                                          budgets: budgets, macros: options.macros, trust: options.trust, errorColor: options.errorColor)
             } catch {
                 throw MathMLFailure(.request, String(describing: error))
             }
