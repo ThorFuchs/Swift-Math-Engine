@@ -19,6 +19,14 @@ enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         case .mathML: "MathML"
         }
     }
+    var symbol: String {
+        switch self {
+        case .pdf: "doc.richtext"
+        case .svg: "square.on.circle"
+        case .png: "photo"
+        case .mathML: "chevron.left.forwardslash.chevron.right"
+        }
+    }
     var type: UTType {
         switch self {
         case .pdf: .pdf

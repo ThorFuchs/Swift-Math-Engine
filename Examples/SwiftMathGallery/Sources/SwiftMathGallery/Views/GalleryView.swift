@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The whole gallery: KaTeX's documentation in the sidebar, its examples drawn
-/// live by SwiftMath in the detail, and a playground for your own formulas.
+/// live by SwiftMath in the detail, a playground for your own formulas, and an
+/// inspector that measures whatever you pick.
 public struct GalleryView: View {
     @State private var model = GalleryModel()
 
@@ -10,14 +11,19 @@ public struct GalleryView: View {
     public var body: some View {
         NavigationSplitView {
             Sidebar(model: model)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 250, max: 320)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 340)
         } detail: {
             NavigationStack {
                 Detail(model: model)
+                    .inspector(isPresented: $model.showsInspector) {
+                        InspectorView(model: model)
+                            .inspectorColumnWidth(min: 280, ideal: 320, max: 420)
+                    }
             }
         }
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search commands")
         .toolbar { GalleryToolbar(model: model) }
+        .focusedSceneValue(\.galleryModel, model)
     }
 }
 
@@ -30,6 +36,8 @@ private struct Detail: View {
                         examples: model.searchResults, showsSection: true)
         } else {
             switch model.selection {
+            case .home:
+                HomeView(model: model)
             case .playground:
                 PlaygroundView(model: model)
             case .section(let page, let index):
@@ -51,17 +59,18 @@ private struct Sidebar: View {
 
     var body: some View {
         List(selection: $model.selection) {
-            Label("Playground", systemImage: "pencil.and.scribble")
-                .tag(SidebarItem.playground)
+            Section {
+                Label("Home", systemImage: "sparkles")
+                    .tag(SidebarItem.home)
+                Label("Playground", systemImage: "pencil.and.scribble")
+                    .tag(SidebarItem.playground)
+            }
             ForEach(model.catalogue.pages) { page in
                 Section(page.title) {
                     ForEach(Array(page.sections.enumerated()), id: \.offset) { index, section in
-                        HStack {
-                            Text(section.title)
-                            Spacer()
-                            Text("\(section.count)").foregroundStyle(.secondary).monospacedDigit()
-                        }
-                        .tag(SidebarItem.section(page: page.id, index: index))
+                        Label(section.title, systemImage: section.symbol)
+                            .badge(section.count)
+                            .tag(SidebarItem.section(page: page.id, index: index))
                     }
                 }
             }
@@ -70,27 +79,45 @@ private struct Sidebar: View {
     }
 }
 
+/// Engine, comparison and size in one Liquid Glass group, the inspector in
+/// its own.
 struct GalleryToolbar: ToolbarContent {
     @Bindable var model: GalleryModel
 
     var body: some ToolbarContent {
-        ToolbarItemGroup(placement: .primaryAction) {
+        ToolbarItem(placement: .primaryAction) {
             Picker("Engine", selection: $model.engine) {
                 ForEach(GalleryEngine.allCases) { Text($0.title).tag($0) }
             }
+            #if os(macOS)
+            .pickerStyle(.segmented)
+            #else
             .pickerStyle(.menu)
+            #endif
             .disabled(model.compare)
-            Toggle(isOn: $model.compare) {
+            .help("The engine that draws every formula")
+        }
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+        ToolbarItemGroup(placement: .primaryAction) {
+            Toggle(isOn: $model.compare.animation(.smooth)) {
                 Label("Compare engines", systemImage: "rectangle.split.3x1")
             }
             .help("Draw every formula with all three engines side by side")
             Menu {
                 Picker("Size", selection: $model.pointSize) {
-                    ForEach([16.0, 22, 28, 36], id: \.self) { Text("\(Int($0)) pt").tag($0) }
+                    ForEach(GalleryModel.pointSizes, id: \.self) { Text("\(Int($0)) pt").tag($0) }
                 }
             } label: {
                 Label("Size", systemImage: "textformat.size")
             }
+            .help("Formula size")
+        }
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+        ToolbarItem(placement: .primaryAction) {
+            Button("Inspector", systemImage: "sidebar.trailing") {
+                withAnimation(.smooth) { model.showsInspector.toggle() }
+            }
+            .help("Show the measurements of the formula you pick")
         }
     }
 }

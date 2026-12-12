@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 import SwiftMathSwiftUI
 
 /// The three native engines of SwiftMath.
@@ -11,6 +12,14 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .kaTeXFonts: "KaTeX fonts"
         case .stixTwo: "STIX Two"
         case .ibmPlex: "IBM Plex"
+        }
+    }
+    /// A colour for the engine's label.
+    var tint: Color {
+        switch self {
+        case .kaTeXFonts: .blue
+        case .stixTwo: .purple
+        case .ibmPlex: .teal
         }
     }
     var font: MathFont {

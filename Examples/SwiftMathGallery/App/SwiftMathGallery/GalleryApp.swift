@@ -9,7 +9,8 @@ struct GalleryApp: App {
             GalleryView()
         }
         #if os(macOS)
-        .defaultSize(width: 1280, height: 860)
+        .defaultSize(width: 1320, height: 880)
         #endif
+        .commands { GalleryCommands() }
     }
 }

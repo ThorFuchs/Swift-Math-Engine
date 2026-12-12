@@ -101,7 +101,7 @@ Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz an
 
 ### Gallery
 
-[Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS that draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, and has a playground for your own formulas. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
+[Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass, that draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, and has a playground for your own formulas and an inspector for their measurements. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
 
 ### Source profile
 
