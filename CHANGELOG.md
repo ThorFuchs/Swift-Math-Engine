@@ -34,6 +34,10 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 
 - `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage, and records progress.
 
+### Tests
+
+- The test inputs the suite reads live in `Tests/Fixtures`. Tests that write evidence write to a temporary directory unless an evidence variable names one; nothing is written into the checkout. `Scripts/CI/test.sh` no longer links folders into the checkout.
+
 ## 0.1.0 (2026-12-09)
 
 First tagged release. It is an early development release, made so that clients can depend on a version range.

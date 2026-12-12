@@ -1,6 +1,6 @@
 # Platforms
 
-This is the current platform statement for the package. The milestone records under `Docs/SM*` describe what was true when each milestone was qualified. They are kept unchanged as history, and some of them still name macOS 27.
+This is the current platform statement for the package.
 
 ## Toolchain
 

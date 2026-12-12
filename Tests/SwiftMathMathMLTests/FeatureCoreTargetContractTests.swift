@@ -218,10 +218,9 @@ private struct M05FeatureLedger {
     let lane: String
     var rows: [[String: Any]] = []
     init(_ lane: String) throws {
-        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        guard let path = ProcessInfo.processInfo.environment["RHOE_M05_EVIDENCE_DIR"] else { throw M02RuleError(description: "Set fresh owned RHOE_M05_EVIDENCE_DIR") }
-        let base = URL(fileURLWithPath: path).standardizedFileURL
-        try m02Require(base.path.hasPrefix(repo.appendingPathComponent("Research/MathML/M05/Evidence").standardizedFileURL.path + "/"), "M05 evidence only")
+        // Evidence goes to RHOE_M05_EVIDENCE_DIR when set, otherwise to a fresh temporary directory.
+        let base = ProcessInfo.processInfo.environment["RHOE_M05_EVIDENCE_DIR"].map { URL(fileURLWithPath: $0).standardizedFileURL }
+            ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m05-" + UUID().uuidString)
         self.lane = lane; directory = base.appendingPathComponent(lane)
         try m02Require(!FileManager.default.fileExists(atPath: directory.path), "Preserve every original attempt")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

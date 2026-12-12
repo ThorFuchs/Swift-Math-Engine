@@ -12,7 +12,7 @@ private struct MacroProbeFile: Decodable {
 @Test func headlessS2MacroGapMatrixAndSameEngineRecovery() throws {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let cases = try JSONDecoder().decode(MacroProbeFile.self,
-        from: Data(contentsOf: root.appendingPathComponent("Specs/RC1/S2/MACRO_CASES.json"))).cases
+        from: Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/TeX/MACRO_CASES.json"))).cases
     let engine = HeadlessEngine()
     var rows: [[String: Any]] = []
     for item in cases {

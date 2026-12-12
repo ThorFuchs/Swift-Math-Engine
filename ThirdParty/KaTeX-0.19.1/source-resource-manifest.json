@@ -4,7 +4,7 @@
   "archives": [
     {
       "url": "https://codeload.github.com/KaTeX/KaTeX/tar.gz/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
-      "destination": "/Users/thorfuchs/Projects/RhoeMath/.worktrees/e00/ThirdParty/KaTeX-0.19.1/source.tar.gz",
+      "destination": "ThirdParty/KaTeX-0.19.1/source.tar.gz",
       "startedAtUTC": "2026-10-27T12:40:38.068142+00:00",
       "status": 200,
       "finalURL": "https://codeload.github.com/KaTeX/KaTeX/tar.gz/8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
@@ -33,7 +33,7 @@
     },
     {
       "url": "https://github.com/KaTeX/KaTeX/releases/download/v0.19.1/katex.tar.gz",
-      "destination": "/Users/thorfuchs/Projects/RhoeMath/.worktrees/e00/ThirdParty/KaTeX-0.19.1/distribution.tar.gz",
+      "destination": "ThirdParty/KaTeX-0.19.1/distribution.tar.gz",
       "startedAtUTC": "2026-10-27T12:40:43.691030+00:00",
       "status": 200,
       "finalURL": "https://release-assets.githubusercontent.com/github-production-release-asset/11195700/81331827-0520-439b-8adb-babf2050994c",

@@ -136,7 +136,7 @@ final class TableGeometryTests: XCTestCase {
         XCTAssertThrowsError(try measure([[cell(.greatestFiniteMagnitude,1,1),cell(.greatestFiniteMagnitude,1,1)]],align:[0,0],before:[0,0],after:[0,0]))
     }
     func testIndependentA12FrozenGeometryVectorsAt20And40DrawingPoints() throws {
-        let url=C04Support.repository.appendingPathComponent("Specs/A12/geometry.expected.json")
+        let url=C04Support.repository.appendingPathComponent("Tests/Fixtures/Layout/table-geometry.expected.json")
         let oracle=try JSONDecoder().decode(IndependentVectors.self,from:Data(contentsOf:url))
         XCTAssertEqual(oracle.samples.count,6)
         for sample in oracle.samples {for nominal in [20.0,40.0] {

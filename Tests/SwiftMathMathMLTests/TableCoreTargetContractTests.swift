@@ -229,7 +229,7 @@ private struct M02T2Controls: Decodable { let controls: [M02T2Control] }
 
 extension M02TableCoreTargetContractTests {
     private func t2Seeds() throws -> [String: String] {
-        let data = try Data(contentsOf: repo.appendingPathComponent("Launch/W13/common/TABLE_SEEDS.json"))
+        let data = try Data(contentsOf: repo.appendingPathComponent("Tests/Fixtures/MathML/TABLE_SEEDS.json"))
         let seeds = try JSONDecoder().decode(M02TableSeeds.self, from: data)
         return Dictionary(uniqueKeysWithValues: seeds.cases.map { ($0.id, $0.source) })
     }

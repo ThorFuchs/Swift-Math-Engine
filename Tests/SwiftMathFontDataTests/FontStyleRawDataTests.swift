@@ -10,7 +10,7 @@ final class FontStyleRawDataTests: XCTestCase {
         struct Observation: Decodable { let face: String; let scalar: UInt32; let raw: [Double]? }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: root.appendingPathComponent(
-            "Coordination/W01/Outbox/C/C08/Reference/font-planes.json")))
+            "Tests/Fixtures/FontData/font-planes.json")))
         XCTAssertEqual(reference.faces.count, 20)
         XCTAssertEqual(reference.faces.filter(\.rawMetricFamily).count, 18)
         // The twenty KaTeX faces and the one fixed fallback face.

@@ -23,7 +23,7 @@ enum ASCIICoverage {
         ]
     }
     static func candidate() throws -> RegistrySnapshot {
-        let data = try Data(contentsOf: RegistryCoverage.repository.appendingPathComponent("Specs/A04/registry.candidate.json"))
+        let data = try Data(contentsOf: RegistryCoverage.repository.appendingPathComponent("Tests/Fixtures/Registry/A04.registry.json"))
         let digest = RegistryCoverage.digest(data)
         try RegistryCoverage.require(digest == "56976dafd4cea06a153bf2206960e8cb2ea224409455ae37db2682f80347a05c", "A04 candidate bytes")
         let manifest = try JSONDecoder().decode(RegistryManifest.self, from: data)

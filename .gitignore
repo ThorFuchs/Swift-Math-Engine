@@ -61,11 +61,8 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
 
-# Runtime output that tests write into the checkout when no evidence directory is set
+__pycache__/
+
+# Lab-only runtime output from older local runs (not written by the tests any more).
 /Research/MathML/M12/Evidence/
 /Research/MathML/M12/W2*/Runtime/
-# Symlinks that Scripts/CI/test.sh creates while it runs.
-/Evidence
-/Research/MathML/M02/Evidence/E13-joined-primary-frameworks
-/Research/MathML/M0[2357]/Evidence/output
-__pycache__/

@@ -1,0 +1,450 @@
+{
+  "kind": "RC1.S2.MacroDifferentialAuditInputs.v1",
+  "scope": "Curated finite witnesses, not a representative sample or full macro denominator.",
+  "cases": [
+    {
+      "id": "identity",
+      "family": "baseline",
+      "source": "x+1",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "zero",
+      "family": "definition",
+      "source": "\\def\\f{x}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "empty",
+      "family": "definition",
+      "source": "\\def\\f{}a\\f b",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "replace",
+      "family": "definition",
+      "source": "\\def\\f{x}\\def\\f{y}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "global",
+      "family": "scope",
+      "source": "{\\gdef\\f{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "local-shadow",
+      "family": "scope",
+      "source": "\\def\\f{x}{\\def\\f{y}\\f}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "local-leak",
+      "family": "scope",
+      "source": "{\\def\\f{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "nested-global",
+      "family": "scope",
+      "source": "\\def\\f{x}{{\\gdef\\f{y}}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "one-braced",
+      "family": "arguments",
+      "source": "\\def\\f#1{#1}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "one-unbraced",
+      "family": "arguments",
+      "source": "\\def\\f#1{#1}\\f x",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "two-reorder",
+      "family": "arguments",
+      "source": "\\def\\f#1#2{#2+#1}\\f{a}{b}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "repeated",
+      "family": "arguments",
+      "source": "\\def\\f#1{#1+#1}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "unused",
+      "family": "arguments",
+      "source": "\\def\\f#1#2{#1}\\f{x}{y}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "empty-arg",
+      "family": "arguments",
+      "source": "\\def\\f#1{#1}\\f{}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "delimited",
+      "family": "arguments",
+      "source": "\\def\\f#1,#2;{#2+#1}\\f a,b;",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "prefix-delimiter",
+      "family": "arguments",
+      "source": "\\def\\f a#1;{#1}\\f a x;",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "terminal-hash",
+      "family": "arguments",
+      "source": "\\def\\f#1#{#1}\\f1^{23}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "bad-order",
+      "family": "arguments",
+      "source": "\\def\\f#2{#2}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "missing-argument",
+      "family": "arguments",
+      "source": "\\def\\f#1{#1}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "nested",
+      "family": "expansion",
+      "source": "\\def\\a{\\b}\\def\\b{x}\\a",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "nested-args",
+      "family": "expansion",
+      "source": "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "recursive",
+      "family": "expansion",
+      "source": "\\def\\f{\\f}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "mutual-recursion",
+      "family": "expansion",
+      "source": "\\def\\f{\\g}\\def\\g{\\f}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "undefined",
+      "family": "expansion",
+      "source": "\\unknowncontrol",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "newcommand",
+      "family": "declaration",
+      "source": "\\newcommand{\\f}[1]{#1^2}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "renewcommand",
+      "family": "declaration",
+      "source": "\\newcommand{\\f}{x}\\renewcommand{\\f}{y}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "provide-existing",
+      "family": "declaration",
+      "source": "\\newcommand{\\f}{x}\\providecommand{\\f}{y}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "provide-new",
+      "family": "declaration",
+      "source": "\\providecommand{\\f}{x}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "redefine-error",
+      "family": "declaration",
+      "source": "\\newcommand{\\f}{x}\\newcommand{\\f}{y}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "renew-missing",
+      "family": "declaration",
+      "source": "\\renewcommand{\\notreal}{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "new-builtin",
+      "family": "declaration",
+      "source": "\\newcommand{\\frac}{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "computed-arity",
+      "family": "declaration",
+      "source": "\\def\\n{2}\\newcommand{\\f}[\\n]{#1+#2}\\f{a}{b}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "arity-ten",
+      "family": "declaration",
+      "source": "\\newcommand{\\f}[10]{#1}\\f1234567890",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-literal",
+      "family": "expanded-definition",
+      "source": "\\edef\\f{x}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-capture",
+      "family": "expanded-definition",
+      "source": "\\def\\a{x}\\edef\\f{\\a}\\def\\a{y}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "xdef-global",
+      "family": "expanded-definition",
+      "source": "{\\xdef\\f{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-frac",
+      "family": "expanded-definition",
+      "source": "\\edef\\f{\\frac{x}{y}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-greek",
+      "family": "expanded-definition",
+      "source": "\\edef\\f{\\alpha}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-terminal",
+      "family": "expanded-definition",
+      "source": "\\edef\\f#1#{#1}\\f1^{23}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-unported-builtin",
+      "family": "expanded-definition",
+      "source": "\\edef\\f{\\iff}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "edef-undefined",
+      "family": "expanded-definition",
+      "source": "\\edef\\f{\\unknowncontrol}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "noexpand-edef",
+      "family": "controls",
+      "source": "\\def\\a{x}\\edef\\f{\\noexpand\\a}\\def\\a{y}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "noexpand-direct",
+      "family": "controls",
+      "source": "\\def\\a{x}\\noexpand\\a",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "noexpand-inert",
+      "family": "controls",
+      "source": "\\edef\\f{\\noexpand\\frac{x}{y}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "expandafter",
+      "family": "controls",
+      "source": "\\def\\a{\\b}\\def\\b{x}\\expandafter\\def\\a{y}\\b",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "expandafter-nested",
+      "family": "controls",
+      "source": "\\def\\a{\\b}\\def\\b{x}\\expandafter\\expandafter\\expandafter\\def\\a{y}\\b",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "expandafter-builtin",
+      "family": "controls",
+      "source": "\\expandafter x\\TextOrMath{a}{b}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "expandafter-noexpand",
+      "family": "controls",
+      "source": "\\def\\a{x}\\expandafter x\\noexpand\\a",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "expandafter-undefined",
+      "family": "controls",
+      "source": "\\expandafter x\\unknowncontrol",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "global-prefix",
+      "family": "controls",
+      "source": "{\\global\\def\\f{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "long-prefix",
+      "family": "controls",
+      "source": "\\long\\def\\f{x}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "let",
+      "family": "controls",
+      "source": "\\def\\a{x}\\let\\b=\\a\\b",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "futurelet",
+      "family": "controls",
+      "source": "\\def\\a{x}\\futurelet\\b\\a\\a",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-textormath",
+      "family": "builtins",
+      "source": "\\TextOrMath{x}{y}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-first",
+      "family": "builtins",
+      "source": "\\@firstoftwo{x}{y}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-second",
+      "family": "builtins",
+      "source": "\\@secondoftwo{x}{y}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-ifnext",
+      "family": "builtins",
+      "source": "\\@ifnextchar x{a}{b}x",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-ifstar",
+      "family": "builtins",
+      "source": "\\@ifstar{x}{y}*",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-iff",
+      "family": "builtins",
+      "source": "\\iff",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-dots",
+      "family": "builtins",
+      "source": "\\dots",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-thinspace",
+      "family": "builtins",
+      "source": "x\\thinspace y",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-neq",
+      "family": "builtins",
+      "source": "x\\neq y",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-notin",
+      "family": "builtins",
+      "source": "x\\notin y",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-bgroup",
+      "family": "builtins",
+      "source": "\\bgroup x\\egroup",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "builtin-char",
+      "family": "builtins",
+      "source": "\\char65",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "fraction",
+      "family": "composition",
+      "source": "\\def\\f#1{\\frac{#1}{2}}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "indexed-root",
+      "family": "composition",
+      "source": "\\def\\f#1{\\sqrt[3]{#1}}\\f{x}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "font",
+      "family": "composition",
+      "source": "\\def\\f{\\mathbf{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "text",
+      "family": "composition",
+      "source": "\\def\\f{\\text{hi}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "text-contains-macro",
+      "family": "composition",
+      "source": "\\text{\\def\\f{x}\\f}",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "accent",
+      "family": "composition",
+      "source": "\\def\\f{\\hat{x}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "fences",
+      "family": "composition",
+      "source": "\\def\\f{\\left(x\\right)}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "operator",
+      "family": "composition",
+      "source": "\\def\\f{\\sum_{i}}\\f",
+      "requestedMode": "inline-math"
+    },
+    {
+      "id": "array",
+      "family": "composition",
+      "source": "\\def\\f{\\begin{matrix}x\\end{matrix}}\\f",
+      "requestedMode": "inline-math"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Swift Math Engine compiles supported TeX input into validated mathematical notation, from which applications can derive MathML, mathematical layout and native artwork. It separates compilation, notation, font resources, layout and presentation, allowing consumers to select the products they need.
 
-[Architecture](Docs/SM00/ARCHITECTURE.md) · [Platforms](Docs/PLATFORMS.md) · [Qualification records](Docs/SM02.4.3-R1/README.md) · [Licence](LICENSE)
+[Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Licence](LICENSE)
 
 ## Development status
 
@@ -112,13 +112,13 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
 
-Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md), [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) and [external-client dependency admission record](Docs/SM02.4.3-R1/README.md) for precise source identities, platform scope, limitations and verification procedures.
+Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md) and [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) for platform scope, limitations and what CI verifies.
 
-Run the test suite with `bash Scripts/CI/test.sh`. It restores the test fixtures first, which a bare `swift test` does not. Historical test receipts must not be interpreted as release admission.
+Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`.
 
 ## Licence
 
-Original project code is licensed under [Apache-2.0](LICENSE). Imported and bundled components, including font and notation resources, retain their applicable licence and notice requirements. See the [rights and notices record](Docs/SM02.4.3/RightsAndNotices.md).
+Original project code is licensed under [Apache-2.0](LICENSE). Imported and bundled components, including font and notation resources, retain their applicable licence and notice requirements. Their licences ship next to them: the KaTeX licence and font licence in `Sources/SwiftMathKaTeXResources/Resources`, and the STIX Two and IBM Plex OFL texts in `Sources/SwiftMathOpenTypeResources/Resources`.
 
 ## Related projects
 

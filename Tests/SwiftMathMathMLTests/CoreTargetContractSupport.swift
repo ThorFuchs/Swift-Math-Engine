@@ -281,13 +281,9 @@ struct M02Ledger {
     var rows: [[String: Any]] = []
     init(_ lane: String) throws {
         self.lane = lane
-        guard let root = ProcessInfo.processInfo.environment["RHOE_M02_EVIDENCE_DIR"] else {
-            throw M02RuleError(description: "Set fresh owned RHOE_M02_EVIDENCE_DIR")
-        }
-        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let allowed = repo.appendingPathComponent("Research/MathML/M02/Evidence").standardizedFileURL.path + "/"
-        let base = URL(fileURLWithPath: root).standardizedFileURL
-        try m02Require(base.path.hasPrefix(allowed), "Evidence destination must be owned M02 path")
+        // Evidence goes to RHOE_M02_EVIDENCE_DIR when set, otherwise to a fresh temporary directory.
+        let base = ProcessInfo.processInfo.environment["RHOE_M02_EVIDENCE_DIR"].map { URL(fileURLWithPath: $0).standardizedFileURL }
+            ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m02-" + UUID().uuidString)
         directory = base.appendingPathComponent(lane)
         try m02Require(!FileManager.default.fileExists(atPath: directory.path), "Never overwrite an attempt")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

@@ -124,7 +124,7 @@ final class MacroExpansionTests: XCTestCase {
         struct Inputs: Decodable { struct Item: Decodable { let id, source: String }; let cases: [Item] }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         for file in ["MACRO_AUDIT_CASES.json", "MACRO_CASES.json"] {
-            let input = try JSONDecoder().decode(Inputs.self, from: Data(contentsOf: root.appendingPathComponent("Specs/RC1/S2/" + file)))
+            let input = try JSONDecoder().decode(Inputs.self, from: Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/TeX/" + file)))
             XCTAssertFalse(input.cases.isEmpty)
             for (index, item) in input.cases.enumerated() {
                 if case .rejected(let errors) = try compile(item.source, revision: UInt64(index + 1)) {

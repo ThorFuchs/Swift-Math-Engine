@@ -35,7 +35,7 @@ private enum M13Contract {
             self.sourcePrefix = sourcePrefix
             self.countTag = countTag
             let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["RHOE_M13_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
-                ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W24/Runtime")
+                ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w24")
             directory = parent.appendingPathComponent(label + "-" + UUID().uuidString)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
@@ -101,7 +101,7 @@ private enum M13Contract {
 @Test func m13W24ActualRelationsRetainCanonicalMeaningAndRefuseOldTargets() throws {
     var run = try M13Contract.Run("relations")
     // The released W24 presentation policy is retired; these checks run on the live W26 presentation.
-    let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Structural01/presentation.css"), encoding: .utf8)
+    let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"), encoding: .utf8)
     #expect(run.exporter.producerRevision == CoreExporter.presentationW26Revision)
     #expect(run.exporter.producerRevision(for: .candidate2025) == nil)
     for (index, spelling) in RelationBuiltinDefinition.names.enumerated() {
@@ -220,7 +220,7 @@ private enum M13Contract {
 private enum M25Contract {
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M25_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
-            ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W25/Runtime")
+            ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w25")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M25.", countTag: "M25_METHOD_COUNTS")
     }
     static func element(_ id: NodeID, in xml: XMLDocument) throws -> XMLElement {
@@ -467,14 +467,14 @@ private enum M26Contract {
     static let cssSHA256 = "2d8452bdc2c1155221a8700825df1c5b505252ae7147ee022b2bf107167ea466"
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["RHOE_M26_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
-            ?? M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Runtime")
+            ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w26")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M26.", countTag: "M26_METHOD_COUNTS")
     }
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
         #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
         #expect(M12Contract.sha(Data(bundle.css.utf8)) == cssSHA256)
-        let fixture = try Data(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Structural01/presentation.css"))
+        let fixture = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
         #expect(Data(bundle.css.utf8) == fixture)
         let xml = try XMLDocument(xmlString: bundle.markup)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == document.draft.sources.primary.text)
@@ -637,7 +637,7 @@ private enum M26Contract {
         let document = try run.compile(source, stem: "supported-\(index)")
         let bundle = try M12Contract.exported(run.export(document, stem: "supported-\(index)"))
         // Only these documents carry the added rules; the pinned W26 bytes stay their prefix.
-        let pinned = try Data(contentsOf: M12Contract.root.appendingPathComponent("Research/MathML/M12/W26/Structural01/presentation.css"))
+        let pinned = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
         #expect(Data(bundle.css.utf8).starts(with: pinned) && bundle.css.utf8.count > pinned.count)
         #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
         _ = try XMLDocument(xmlString: bundle.markup)

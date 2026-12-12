@@ -19,7 +19,7 @@ enum C04Support {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
     static func candidate() throws -> RegistrySnapshot {
-        let data = try Data(contentsOf: repository.appendingPathComponent("Specs/A03/registry.candidate.json"))
+        let data = try Data(contentsOf: repository.appendingPathComponent("Tests/Fixtures/Registry/A03.registry.json"))
         let hash = "26f33092b9ff90c9465c32b0fbbe7cb7a5a945ce0c35772047ba1926c554bcbf"
         guard sha256Hex(data) == hash else { throw ContractError.invalid("Exact candidate bytes changed") }
         return try .init(identity: .init(revision: "A03.six-symbols.candidate.v1", digest: SHA256Digest(hash)),
