@@ -335,6 +335,10 @@ struct Worker {
                                 nodes: nodes, decorationBudget: &decorationBudget)
             case .atom:
                 box = try layoutAtom(node, style: style, nodes: nodes, textStyles: textStyles, nameScopes: nameScopes)
+                // buildCommon.makeSymbol: a symbol in text mode has no italic correction.
+                if node.textIntent?.leafContent != nil && box.italic != 0 {
+                    box.width -= box.italic; box.italic = 0
+                }
             case .group(let body) where node.boxIntent != nil:
                 box = try boxCommand(node.boxIntent!, body: try child(body), style: style, node: node.id)
             case .group:

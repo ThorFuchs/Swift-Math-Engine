@@ -1,10 +1,10 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4291,
-  "differs": 12,
+  "match": 4430,
+  "differs": 10,
   "unmeasured": 55,
-  "fallback": 249
+  "fallback": 112
  },
  "entries": [
   {
@@ -6938,7 +6938,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2657
+    "width": 0.1501
    }
   },
   {
@@ -6960,11 +6960,11 @@
    "label": "Bold Italic | $\\text{𝑨-𝒁 𝒂-𝒛}$      | Sa",
    "source": "\\text{𝑨-𝒁 𝒂-𝒛}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1121
+    "width": 0.0002
    }
   },
   {
@@ -6986,11 +6986,11 @@
    "label": "Script      | $\\text{𝒜-𝒵}$         | San",
    "source": "\\text{𝒜-𝒵}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.4695
+    "width": -0.0001
    }
   },
   {
@@ -6999,11 +6999,11 @@
    "label": "Script      | $\\text{𝒜-𝒵}$         | San",
    "source": "\\text{𝘈-𝘡 𝘢-𝘻}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2164
+    "width": -0.0008
    }
   },
   {
@@ -21462,7 +21462,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0597
+    "width": -0.1626
    }
   },
   {
@@ -21640,11 +21640,11 @@
    "label": "symbols.text 𝒯",
    "source": "\\text{𝒯}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2907
+    "width": -0.0002
    }
   },
   {
@@ -21666,11 +21666,11 @@
    "label": "symbols.text 𝑻",
    "source": "\\text{𝑻}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1594
+    "width": -0.0004
    }
   },
   {
@@ -21913,11 +21913,11 @@
    "label": "symbols.text 𝐯",
    "source": "\\text{𝐯}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0158
+    "width": -0.0002
    }
   },
   {
@@ -22360,11 +22360,11 @@
    "label": "symbols.text 𝑪",
    "source": "\\text{𝑪}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0696
+    "width": -0.0002
    }
   },
   {
@@ -22412,11 +22412,11 @@
    "label": "symbols.text 𝘲",
    "source": "\\text{𝘲}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0412
+    "width": -0.0005
    }
   },
   {
@@ -22741,7 +22741,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.0568
+    "width": 0.0291
    }
   },
   {
@@ -22919,11 +22919,11 @@
    "label": "symbols.text 𝒣",
    "source": "\\text{𝒣}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.297
+    "width": 0.0001
    }
   },
   {
@@ -23413,11 +23413,11 @@
    "label": "symbols.text 𝗩",
    "source": "\\text{𝗩}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0156
+    "width": 0.0003
    }
   },
   {
@@ -23851,11 +23851,11 @@
    "label": "symbols.text 𝘋",
    "source": "\\text{𝘋}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0756
+    "width": 0.0001
    }
   },
   {
@@ -24253,11 +24253,11 @@
    "label": "symbols.text 𝗴",
    "source": "\\text{𝗴}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0153
+    "width": -0.0
    }
   },
   {
@@ -24630,11 +24630,11 @@
    "label": "symbols.text 𝘒",
    "source": "\\text{𝘒}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1202
+    "width": 0.0004
    }
   },
   {
@@ -24798,11 +24798,11 @@
    "label": "symbols.text 𝘉",
    "source": "\\text{𝘉}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0826
+    "width": -0.0004
    }
   },
   {
@@ -24824,11 +24824,11 @@
    "label": "symbols.text 𝘟",
    "source": "\\text{𝘟}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1333
+    "width": -0.0004
    }
   },
   {
@@ -25201,11 +25201,11 @@
    "label": "symbols.text 𝒡",
    "source": "\\text{𝒡}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1367
+    "width": 0.0004
    }
   },
   {
@@ -25409,11 +25409,11 @@
    "label": "symbols.text 𝒠",
    "source": "\\text{𝒠}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1853
+    "width": -0.0005
    }
   },
   {
@@ -25435,11 +25435,11 @@
    "label": "symbols.text 𝒰",
    "source": "\\text{𝒰}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2581
+    "width": -0.0001
    }
   },
   {
@@ -25603,11 +25603,11 @@
    "label": "symbols.text 𝒳",
    "source": "\\text{𝒳}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2604
+    "width": 0.0004
    }
   },
   {
@@ -25810,11 +25810,11 @@
    "label": "symbols.text 𝘤",
    "source": "\\text{𝘤}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0837
+    "width": 0.0004
    }
   },
   {
@@ -25836,11 +25836,11 @@
    "label": "symbols.text 𝒗",
    "source": "\\text{𝒗}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0365
+    "width": -0.0005
    }
   },
   {
@@ -25992,11 +25992,11 @@
    "label": "symbols.text \\yen",
    "source": "\\text{\\yen}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.025
+    "width": 0.0
    }
   },
   {
@@ -26638,11 +26638,11 @@
    "label": "symbols.text 𝘄",
    "source": "\\text{𝘄}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0156
+    "width": 0.0003
    }
   },
   {
@@ -26703,11 +26703,11 @@
    "label": "symbols.text 𝒌",
    "source": "\\text{𝒌}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0181
+    "width": -0.0004
    }
   },
   {
@@ -26807,11 +26807,11 @@
    "label": "symbols.text 𝘱",
    "source": "\\text{𝘱}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0384
+    "width": -0.0005
    }
   },
   {
@@ -26950,11 +26950,11 @@
    "label": "symbols.text 𝗪",
    "source": "\\text{𝗪}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0151
+    "width": -0.0002
    }
   },
   {
@@ -27180,11 +27180,11 @@
    "label": "symbols.text 𝑿",
    "source": "\\text{𝑿}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0779
+    "width": 0.0001
    }
   },
   {
@@ -27378,7 +27378,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1638
+    "width": 0.0854
    }
   },
   {
@@ -27387,11 +27387,11 @@
    "label": "symbols.text 𝘻",
    "source": "\\text{𝘻}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0872
+    "width": -0.0003
    }
   },
   {
@@ -27608,11 +27608,11 @@
    "label": "symbols.text 𝘪",
    "source": "\\text{𝘪}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.097
+    "width": -0.0002
    }
   },
   {
@@ -27647,11 +27647,11 @@
    "label": "symbols.text 𝘗",
    "source": "\\text{𝘗}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0828
+    "width": -0.0001
    }
   },
   {
@@ -27933,11 +27933,11 @@
    "label": "symbols.text 𝘎",
    "source": "\\text{𝘎}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1195
+    "width": -0.0004
    }
   },
   {
@@ -28547,7 +28547,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.062
+    "width": 0.0423
    }
   },
   {
@@ -28686,11 +28686,11 @@
    "label": "symbols.text 𝑱",
    "source": "\\text{𝑱}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1008
+    "width": 0.0001
    }
   },
   {
@@ -28725,11 +28725,11 @@
    "label": "symbols.text 𝒚",
    "source": "\\text{𝒚}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0371
+    "width": 0.0001
    }
   },
   {
@@ -28997,11 +28997,11 @@
    "label": "symbols.text 𝑽",
    "source": "\\text{𝑽}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2552
+    "width": -0.0004
    }
   },
   {
@@ -29162,11 +29162,11 @@
    "label": "symbols.text 𝘛",
    "source": "\\text{𝘛}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1331
+    "width": -0.0006
    }
   },
   {
@@ -29214,11 +29214,11 @@
    "label": "symbols.text 𝑭",
    "source": "\\text{𝑭}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1596
+    "width": -0.0002
    }
   },
   {
@@ -29331,11 +29331,11 @@
    "label": "symbols.text 𝑦",
    "source": "\\text{𝑦}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": 0.0401
+    "width": 0.0042
    }
   },
   {
@@ -29721,11 +29721,11 @@
    "label": "symbols.text 𝘶",
    "source": "\\text{𝘶}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0412
+    "width": -0.0005
    }
   },
   {
@@ -29760,11 +29760,11 @@
    "label": "symbols.text 𝑵",
    "source": "\\text{𝑵}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1144
+    "width": 0.0002
    }
   },
   {
@@ -29903,11 +29903,11 @@
    "label": "symbols.text 𝘩",
    "source": "\\text{𝘩}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0173
+    "width": -0.0005
    }
   },
   {
@@ -30124,11 +30124,11 @@
    "label": "symbols.text 𝑂",
    "source": "\\text{𝑂}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0234
+    "width": -0.0043
    }
   },
   {
@@ -30436,11 +30436,11 @@
    "label": "symbols.text 𝘕",
    "source": "\\text{𝘕}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0813
+    "width": 0.0003
    }
   },
   {
@@ -30609,7 +30609,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1028
+    "width": -0.0361
    }
   },
   {
@@ -30774,11 +30774,11 @@
    "label": "symbols.text 𝑰",
    "source": "\\text{𝑰}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0778
+    "width": 0.0
    }
   },
   {
@@ -30874,11 +30874,11 @@
    "label": "symbols.text 𝒲",
    "source": "\\text{𝒲}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2755
+    "width": 0.0003
    }
   },
   {
@@ -30891,7 +30891,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.0788
+    "width": 0.0519
    }
   },
   {
@@ -31961,11 +31961,11 @@
    "label": "symbols.text 𝗋",
    "source": "\\text{𝗋}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0136
+    "width": -0.0003
    }
   },
   {
@@ -32247,11 +32247,11 @@
    "label": "symbols.text 𝒩",
    "source": "\\text{𝒩}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.3519
+    "width": -0.0006
    }
   },
   {
@@ -32299,11 +32299,11 @@
    "label": "symbols.text 𝗿",
    "source": "\\text{𝗿}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0154
+    "width": 0.0002
    }
   },
   {
@@ -32793,11 +32793,11 @@
    "label": "symbols.text 𝒪",
    "source": "\\text{𝒪}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0806
+    "width": -0.0002
    }
   },
   {
@@ -33932,11 +33932,11 @@
    "label": "symbols.text 𝐲",
    "source": "\\text{𝐲}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0158
+    "width": -0.0002
    }
   },
   {
@@ -33949,7 +33949,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0045
+    "width": 0.0003
    }
   },
   {
@@ -34066,7 +34066,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.141
+    "width": 0.0695
    }
   },
   {
@@ -34513,7 +34513,7 @@
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.162
+    "width": 0.1047
    }
   },
   {
@@ -34548,11 +34548,11 @@
    "label": "symbols.text 𝗒",
    "source": "\\text{𝗒}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.014
+    "width": 0.0001
    }
   },
   {
@@ -35041,11 +35041,11 @@
    "label": "symbols.text 𝑴",
    "source": "\\text{𝑴}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1142
+    "width": -0.0
    }
   },
   {
@@ -35227,7 +35227,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0089
+    "width": 0.0001
    }
   },
   {
@@ -35878,11 +35878,11 @@
    "label": "symbols.text 𝗐",
    "source": "\\text{𝗐}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0142
+    "width": 0.0004
    }
   },
   {
@@ -35960,7 +35960,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1517
+    "width": 0.0802
    }
   },
   {
@@ -35973,7 +35973,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.0998
+    "width": 0.0559
    }
   },
   {
@@ -36112,11 +36112,11 @@
    "label": "symbols.text 𝘦",
    "source": "\\text{𝘦}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0681
+    "width": 0.0004
    }
   },
   {
@@ -36190,11 +36190,11 @@
    "label": "symbols.text 𝑶",
    "source": "\\text{𝑶}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0315
+    "width": -0.0005
    }
   },
   {
@@ -36259,7 +36259,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1007
+    "width": 0.0729
    }
   },
   {
@@ -36346,11 +36346,11 @@
    "label": "symbols.text 𝘔",
    "source": "\\text{𝘔}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0809
+    "width": -0.0001
    }
   },
   {
@@ -36485,11 +36485,11 @@
    "label": "symbols.text 𝒝",
    "source": "\\text{𝒝}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0403
+    "width": -0.0006
    }
   },
   {
@@ -36562,11 +36562,11 @@
    "label": "symbols.text 𝘺",
    "source": "\\text{𝘺}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.1084
+    "width": 0.0001
    }
   },
   {
@@ -36666,11 +36666,11 @@
    "label": "symbols.text 𝒒",
    "source": "\\text{𝒒}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.037
+    "width": -0.0
    }
   },
   {
@@ -36679,11 +36679,11 @@
    "label": "symbols.text 𝘫",
    "source": "\\text{𝘫}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": 0.0911
+    "width": -0.0005
    }
   },
   {
@@ -36809,11 +36809,11 @@
    "label": "symbols.text 𝒬",
    "source": "\\text{𝒬}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0327
+    "width": -0.0003
    }
   },
   {
@@ -37901,11 +37901,11 @@
    "label": "symbols.text 𝘷",
    "source": "\\text{𝘷}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1084
+    "width": 0.0001
    }
   },
   {
@@ -38343,11 +38343,11 @@
    "label": "symbols.text 𝘡",
    "source": "\\text{𝘡}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1198
+    "width": -0.0
    }
   },
   {
@@ -38469,11 +38469,11 @@
    "label": "symbols.text 𝖿",
    "source": "\\text{𝖿}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0689
+    "width": -0.0005
    }
   },
   {
@@ -38729,11 +38729,11 @@
    "label": "symbols.text 𝘭",
    "source": "\\text{𝘭}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0946
+    "width": -0.0002
    }
   },
   {
@@ -39418,11 +39418,11 @@
    "label": "symbols.text 𝒓",
    "source": "\\text{𝒓}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0316
+    "width": -0.0003
    }
   },
   {
@@ -39496,11 +39496,11 @@
    "label": "symbols.text 𝒭",
    "source": "\\text{𝒭}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0625
+    "width": -0.0001
    }
   },
   {
@@ -39773,7 +39773,7 @@
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.2901
+    "width": 0.1825
    }
   },
   {
@@ -39860,11 +39860,11 @@
    "label": "symbols.text 𝘆",
    "source": "\\text{𝘆}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0153
+    "width": 0.0
    }
   },
   {
@@ -40237,11 +40237,11 @@
    "label": "symbols.text 𝒋",
    "source": "\\text{𝒋}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": 0.0619
+    "width": -0.0003
    }
   },
   {
@@ -40705,11 +40705,11 @@
    "label": "symbols.text 𝒢",
    "source": "\\text{𝒢}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1727
+    "width": -0.0005
    }
   },
   {
@@ -40795,11 +40795,11 @@
    "label": "symbols.text 𝗳",
    "source": "\\text{𝗳}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0764
+    "width": -0.0
    }
   },
   {
@@ -41064,11 +41064,11 @@
    "label": "symbols.text 𝘹",
    "source": "\\text{𝘹}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0918
+    "width": 0.0001
    }
   },
   {
@@ -41259,11 +41259,11 @@
    "label": "symbols.text 𝑫",
    "source": "\\text{𝑫}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.032
+    "width": 0.0001
    }
   },
   {
@@ -41298,11 +41298,11 @@
    "label": "symbols.text 𝒇",
    "source": "\\text{𝒇}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.1103
+    "width": -0.0001
    }
   },
   {
@@ -41354,7 +41354,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1087
+    "width": 0.0511
    }
   },
   {
@@ -41454,11 +41454,11 @@
    "label": "symbols.text 𝒥",
    "source": "\\text{𝒥}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": -0.0,
-    "width": 0.1915
+    "width": -0.0004
    }
   },
   {
@@ -41506,11 +41506,11 @@
    "label": "symbols.text 𝘮",
    "source": "\\text{𝘮}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0181
+    "width": 0.0003
    }
   },
   {
@@ -41662,11 +41662,11 @@
    "label": "symbols.text 𝐰",
    "source": "\\text{𝐰}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0154
+    "width": -0.0005
    }
   },
   {
@@ -41744,7 +41744,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1821
+    "width": 0.0731
    }
   },
   {
@@ -42138,11 +42138,11 @@
    "label": "symbols.text 𝒦",
    "source": "\\text{𝒦}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.3122
+    "width": -0.0004
    }
   },
   {
@@ -42840,11 +42840,11 @@
    "label": "symbols.text 𝑇",
    "source": "\\text{𝑇}",
    "mode": "inline",
-   "status": "match",
+   "status": "fallback",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0072
+    "width": -0.1317
    }
   },
   {
@@ -42957,11 +42957,11 @@
    "label": "symbols.text 𝗀",
    "source": "\\text{𝗀}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0139
+    "width": 0.0
    }
   },
   {
@@ -42970,11 +42970,11 @@
    "label": "symbols.text 𝘘",
    "source": "\\text{𝘘}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0.0,
-    "width": 0.0756
+    "width": 0.0001
    }
   },
   {
@@ -43182,7 +43182,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.092
+    "width": 0.0606
    }
   },
   {
@@ -43334,11 +43334,11 @@
    "label": "symbols.text ¥",
    "source": "\\text{¥}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.025
+    "width": 0.0
    }
   },
   {
@@ -43646,11 +43646,11 @@
    "label": "symbols.text 𝘥",
    "source": "\\text{𝘥}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0944
+    "width": -0.0005
    }
   },
   {
@@ -43737,11 +43737,11 @@
    "label": "symbols.text 𝘖",
    "source": "\\text{𝘖}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0756
+    "width": 0.0001
    }
   },
   {
@@ -43906,11 +43906,11 @@
    "label": "symbols.text 𝘧",
    "source": "\\text{𝘧}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2165
+    "width": -0.0005
    }
   },
   {
@@ -43958,7 +43958,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1319
+    "width": 0.0534
    }
   },
   {
@@ -44283,7 +44283,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1257
+    "width": 0.0295
    }
   },
   {
@@ -44890,11 +44890,11 @@
    "label": "symbols.text 𝐟",
    "source": "\\text{𝐟}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1093
+    "width": 0.0003
    }
   },
   {
@@ -45202,11 +45202,11 @@
    "label": "symbols.text 𝑬",
    "source": "\\text{𝑬}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0545
+    "width": -0.0
    }
   },
   {
@@ -45579,11 +45579,11 @@
    "label": "symbols.text 𝐶",
    "source": "\\text{𝐶}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0702
+    "width": -0.0014
    }
   },
   {
@@ -45605,11 +45605,11 @@
    "label": "symbols.text 𝒫",
    "source": "\\text{𝒫}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0803
+    "width": -0.0005
    }
   },
   {
@@ -45838,11 +45838,11 @@
    "label": "symbols.text 𝒮",
    "source": "\\text{𝒮}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1915
+    "width": -0.0003
    }
   },
   {
@@ -46311,11 +46311,11 @@
    "label": "symbols.text 𝘞",
    "source": "\\text{𝘞}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1619
+    "width": 0.0004
    }
   },
   {
@@ -46558,11 +46558,11 @@
    "label": "symbols.text 𝐘",
    "source": "\\text{𝐘}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0292
+    "width": 0.0004
    }
   },
   {
@@ -46610,11 +46610,11 @@
    "label": "symbols.text 𝑺",
    "source": "\\text{𝑺}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0535
+    "width": -0.0004
    }
   },
   {
@@ -46922,11 +46922,11 @@
    "label": "symbols.text 𝒨",
    "source": "\\text{𝒨}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.16
+    "width": 0.0002
    }
   },
   {
@@ -46990,7 +46990,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0094
+    "width": -0.0005
    }
   },
   {
@@ -47203,11 +47203,11 @@
    "label": "symbols.text 𝑷",
    "source": "\\text{𝑷}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1597
+    "width": -0.0001
    }
   },
   {
@@ -47220,7 +47220,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": 0.0223
+    "width": -0.0136
    }
   },
   {
@@ -47429,11 +47429,11 @@
    "label": "symbols.text 𝘣",
    "source": "\\text{𝘣}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0301
+    "width": -0.0005
    }
   },
   {
@@ -47637,11 +47637,11 @@
    "label": "symbols.text 𝘰",
    "source": "\\text{𝘰}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0661
+    "width": 0.0
    }
   },
   {
@@ -47719,7 +47719,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1177
+    "width": 0.0601
    }
   },
   {
@@ -47832,11 +47832,11 @@
    "label": "symbols.text 𝒵",
    "source": "\\text{𝒵}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2406
+    "width": 0.0002
    }
   },
   {
@@ -47845,11 +47845,11 @@
    "label": "symbols.text 𝒛",
    "source": "\\text{𝒛}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0422
+    "width": 0.0
    }
   },
   {
@@ -47897,11 +47897,11 @@
    "label": "symbols.text 𝒴",
    "source": "\\text{𝒴}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2935
+    "width": -0.0004
    }
   },
   {
@@ -48508,11 +48508,11 @@
    "label": "symbols.text 𝐖",
    "source": "\\text{𝐖}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0158
+    "width": -0.0001
    }
   },
   {
@@ -49002,11 +49002,11 @@
    "label": "symbols.text 𝘑",
    "source": "\\text{𝘑}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.081
+    "width": 0.0001
    }
   },
   {
@@ -50077,11 +50077,11 @@
    "label": "symbols.text 𝐠",
    "source": "\\text{𝐠}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0159
+    "width": -0.0
    }
   },
   {
@@ -50979,11 +50979,11 @@
    "label": "symbols.text 𝒟",
    "source": "\\text{𝒟}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0942
+    "width": 0.0004
    }
   },
   {
@@ -51096,11 +51096,11 @@
    "label": "symbols.text 𝒜",
    "source": "\\text{𝒜}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2287
+    "width": -0.0005
    }
   },
   {
@@ -51122,11 +51122,11 @@
    "label": "symbols.text 𝒈",
    "source": "\\text{𝒈}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.0368
+    "width": -0.0003
    }
   },
   {
@@ -51200,11 +51200,11 @@
    "label": "symbols.text 𝒘",
    "source": "\\text{𝒘}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0282
+    "width": 0.0004
    }
   },
   {
@@ -51365,11 +51365,11 @@
    "label": "symbols.text 𝘬",
    "source": "\\text{𝘬}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0832
+    "width": -0.0002
    }
   },
   {
@@ -51469,11 +51469,11 @@
    "label": "symbols.text 𝘵",
    "source": "\\text{𝘵}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0722
+    "width": -0.0001
    }
   },
   {
@@ -52418,11 +52418,11 @@
    "label": "symbols.text 𝘐",
    "source": "\\text{𝘐}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1335
+    "width": -0.0003
    }
   },
   {
@@ -52431,11 +52431,11 @@
    "label": "symbols.text 𝒁",
    "source": "\\text{𝒁}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0694
+    "width": -0.0004
    }
   },
   {
@@ -52717,11 +52717,11 @@
    "label": "symbols.text 𝘜",
    "source": "\\text{𝘜}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0804
+    "width": -0.0005
    }
   },
   {
@@ -53410,11 +53410,11 @@
    "label": "symbols.text 𝒧",
    "source": "\\text{𝒧}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1916
+    "width": -0.0003
    }
   },
   {
@@ -53825,11 +53825,11 @@
    "label": "symbols.text 𝘌",
    "source": "\\text{𝘌}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.12
+    "width": 0.0002
    }
   },
   {
@@ -53955,11 +53955,11 @@
    "label": "symbols.text 𝑯",
    "source": "\\text{𝑯}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0826
+    "width": 0.0003
    }
   },
   {
@@ -54414,11 +54414,11 @@
    "label": "symbols.text 𝑲",
    "source": "\\text{𝑲}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0699
+    "width": 0.0001
    }
   },
   {
@@ -54444,7 +54444,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0487
+    "width": -0.0603
    }
   },
   {
@@ -54470,7 +54470,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": 0.0528
+    "width": 0.0169
    }
   },
   {
@@ -54578,11 +54578,11 @@
    "label": "symbols.text 𝘨",
    "source": "\\text{𝘨}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": 0.1084
+    "width": 0.0
    }
   },
   {
@@ -54777,7 +54777,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0842
+    "width": -0.0547
    }
   },
   {
@@ -54864,11 +54864,11 @@
    "label": "symbols.text 𝗬",
    "source": "\\text{𝗬}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0278
+    "width": 0.0003
    }
   },
   {
@@ -54929,11 +54929,11 @@
    "label": "symbols.text 𝘃",
    "source": "\\text{𝘃}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0153
+    "width": 0.0
    }
   },
   {
@@ -55072,11 +55072,11 @@
    "label": "symbols.text 𝗏",
    "source": "\\text{𝗏}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.014
+    "width": 0.0001
    }
   },
   {
@@ -55358,11 +55358,11 @@
    "label": "symbols.text 𝘚",
    "source": "\\text{𝘚}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0915
+    "width": -0.0005
    }
   },
   {
@@ -55501,11 +55501,11 @@
    "label": "symbols.text 𝘝",
    "source": "\\text{𝘝}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1611
+    "width": -0.0004
    }
   },
   {
@@ -55605,11 +55605,11 @@
    "label": "symbols.text 𝘍",
    "source": "\\text{𝘍}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1342
+    "width": 0.0005
    }
   },
   {
@@ -55661,7 +55661,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1694
+    "width": 0.0881
    }
   },
   {
@@ -55700,7 +55700,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1288
+    "width": -0.0101
    }
   },
   {
@@ -55908,7 +55908,7 @@
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.0606
+    "width": 0.0247
    }
   },
   {
@@ -56203,11 +56203,11 @@
    "label": "symbols.text 𝒱",
    "source": "\\text{𝒱}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2752
+    "width": -0.0
    }
   },
   {
@@ -56333,11 +56333,11 @@
    "label": "symbols.text 𝐕",
    "source": "\\text{𝐕}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0164
+    "width": 0.0004
    }
   },
   {
@@ -56524,11 +56524,11 @@
    "label": "symbols.text 𝖶",
    "source": "\\text{𝖶}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0143
+    "width": 0.0004
    }
   },
   {
@@ -56797,11 +56797,11 @@
    "label": "symbols.text 𝒞",
    "source": "\\text{𝒞}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1691
+    "width": 0.0002
    }
   },
   {
@@ -56966,11 +56966,11 @@
    "label": "symbols.text 𝑩",
    "source": "\\text{𝑩}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0488
+    "width": 0.0004
    }
   },
   {
@@ -57200,11 +57200,11 @@
    "label": "symbols.text 𝘙",
    "source": "\\text{𝘙}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0827
+    "width": -0.0002
    }
   },
   {
@@ -57434,11 +57434,11 @@
    "label": "symbols.text 𝘠",
    "source": "\\text{𝘠}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1722
+    "width": -0.0004
    }
   },
   {
@@ -57469,11 +57469,11 @@
    "label": "symbols.text 𝒤",
    "source": "\\text{𝒤}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1919
+    "width": -0.0
    }
   },
   {
@@ -57877,11 +57877,11 @@
    "label": "symbols.text 𝘸",
    "source": "\\text{𝘸}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1087
+    "width": 0.0004
    }
   },
   {
@@ -57998,7 +57998,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1694
+    "width": 0.0604
    }
   },
   {
@@ -58029,11 +58029,11 @@
    "label": "symbols.text 𝖵",
    "source": "\\text{𝖵}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0135
+    "width": -0.0004
    }
   },
   {
@@ -58042,11 +58042,11 @@
    "label": "symbols.text 𝘏",
    "source": "\\text{𝘏}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0813
+    "width": 0.0003
    }
   },
   {
@@ -58172,11 +58172,11 @@
    "label": "symbols.text 𝘯",
    "source": "\\text{𝘯}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0173
+    "width": -0.0005
    }
   },
   {
@@ -58393,11 +58393,11 @@
    "label": "symbols.text 𝑼",
    "source": "\\text{𝑼}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1145
+    "width": 0.0003
    }
   },
   {
@@ -58575,11 +58575,11 @@
    "label": "symbols.text 𝑾",
    "source": "\\text{𝑾}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1598
+    "width": 0.0001
    }
   },
   {
@@ -58618,7 +58618,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0624
+    "width": -0.1598
    }
   },
   {
@@ -58644,7 +58644,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.038
+    "width": 0.0303
    }
   },
   {
@@ -58692,11 +58692,11 @@
    "label": "symbols.text 𝘳",
    "source": "\\text{𝘳}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.108
+    "width": -0.0003
    }
   },
   {
@@ -58731,11 +58731,11 @@
    "label": "symbols.text 𝖸",
    "source": "\\text{𝖸}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0246
+    "width": -0.0004
    }
   },
   {
@@ -58805,11 +58805,11 @@
    "label": "symbols.text 𝒀",
    "source": "\\text{𝒀}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.255
+    "width": -0.0005
    }
   },
   {
@@ -59030,7 +59030,7 @@
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1045
+    "width": 0.0543
    }
   },
   {
@@ -59256,11 +59256,11 @@
    "label": "symbols.text 𝘊",
    "source": "\\text{𝘊}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1197
+    "width": -0.0001
    }
   },
   {
@@ -59399,11 +59399,11 @@
    "label": "symbols.text 𝘴",
    "source": "\\text{𝘴}",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.078
+    "width": 0.0002
    }
   }
  ]
