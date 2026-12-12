@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's phantom, smash and lap commands (phantom.js, smash.js, lap.js).
 final class BoxCommandTests: XCTestCase {

@@ -48,7 +48,7 @@ struct M02TableCoreTargetContractTests {
         try m02Require(bundle.stylesheetRevision == "W13.B.Core.tables.v1", "Distinct table producer")
         try m02Require(doc.draft.producer == .compatibilityCompiler(revision: "W13.B.TeX.tables.v1"), "Exact table source producer")
         try m02Require(bundle.diagnostics.contains {
-            $0.code == .fidelityLoss && $0.severity == .warning && $0.backend == .core && $0.featureID == "core-tables"
+            $0.code == .fidelityLoss && $0.severity == .warning && $0.component == .mathML && $0.featureID == "core-tables"
         }, "Explicit table geometry/browser fidelity warning")
         let tables = doc.draft.nodes.filter { if case .table = $0.kind { true } else { false } }
         try m02Require(tables.count == (control.id == "probe:nested" ? 2 : 1), "Independent table count")
@@ -248,7 +248,7 @@ extension M02TableCoreTargetContractTests {
             && doc.draft.registry.digest.hex == "76e19710ba23b5d9679bc77415f4763b2cd603e1b2815376a5a58fd72ea2dbb4", "Exact T2 context")
         try m02Require(doc.draft.producer == .compatibilityCompiler(revision: "W13.B.TeX.tables.v2")
             && bundle.stylesheetRevision == "W13.B.Core.tables.v2", "Distinct T2 source/Core producers")
-        try m02Require(bundle.diagnostics.contains { $0.code == .fidelityLoss && $0.severity == .warning && $0.backend == .core },
+        try m02Require(bundle.diagnostics.contains { $0.code == .fidelityLoss && $0.severity == .warning && $0.component == .mathML },
             "T2 logical table fidelity warning")
         try m02Require(TableContract.alignmentPrefixRecipeID == "W13.table.alignment-prefix.v1", "Exact shared prefix contract")
         let nodes = Dictionary(uniqueKeysWithValues: doc.draft.nodes.map { ($0.id, $0) })

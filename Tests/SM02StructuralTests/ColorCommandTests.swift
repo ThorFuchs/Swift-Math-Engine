@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 import SwiftMathModel
 
 /// KaTeX's \color and \textcolor (src/functions/color.js, Parser.parseColorGroup).

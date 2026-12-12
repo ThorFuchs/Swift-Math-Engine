@@ -10,7 +10,7 @@ import SwiftMathContractFixtures
     let resources = try ContractFixtures.drawingResources()
     let engine = MathEngine()
     guard case .unavailable(let diagnostics) = try engine.compile(request) else { Issue.record("Absent compiler succeeded"); return }
-    #expect(diagnostics.first?.backend == .source)
+    #expect(diagnostics.first?.component == .source)
     guard case .unavailable = try engine.prepare(.init(profile: .katex019, resources: resources)),
           case .unavailable = try engine.layout(.init(notation: notation, profile: .katex019, nominalSize: DrawingPoints(20), resources: resources)),
           case .unavailable = try engine.export(notation) else { Issue.record("Absent backend succeeded"); return }

@@ -34,11 +34,11 @@ func runProfile() throws {
             physicalRoleData: OpenTypeMathResources.accentRolesData(.stixTwo), decorationRoleData: OpenTypeMathResources.decorationRolesData(.stixTwo))
         try owner.close()
     }
-    let engine = HeadlessEngine()
-    for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+    let engine = FormulaRenderer()
+    for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
         for (label, source) in [("x", "x"), ("fraction", "\\frac{a}{b}+\\sqrt{x}"), ("text fallback", "\\text{a}x"), ("rejected", "\\notacommand")] {
             time("render \(backend.rawValue) \(label)", 10) {
-                do { _ = try engine.render(HeadlessRequest(tex: source, output: .pdf(backend))) } catch is HeadlessFailure {}
+                do { _ = try engine.render(RenderRequest(tex: source, output: .pdf(backend))) } catch is RenderFailure {}
             }
         }
     }

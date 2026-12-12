@@ -4,9 +4,29 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 
 ## Unreleased
 
+### Breaking changes before 1.0
+
+The API review before 1.0.0-rc.1 renamed and trimmed the public API. There are no deprecated aliases: 1.0 starts with the new names only.
+
+- The product and module `SwiftMathStructural` is now `SwiftMathML`.
+- Native rendering types lose the `Headless` prefix: `HeadlessEngine` → `FormulaRenderer`, `HeadlessRequest` → `RenderRequest`, `HeadlessResult` → `RenderResult`, `HeadlessFailure` → `RenderFailure`, `HeadlessStage` → `RenderFailure.Stage`, `HeadlessOutput` → `OutputFormat`, `HeadlessColor` → `RGBAColor`, `HeadlessViewport` → `RenderViewport`, `HeadlessTextFace` → `TextFace`, `HeadlessOpenTypeResources` → `MathFontResources`, `HeadlessOpenTypeFontData` → `MathFontData`. `FormulaRenderer(openTypeResources:)` is `FormulaRenderer(fontResources:)`.
+- `HeadlessBackend` is `MathFont`, and its case `.openType` is `.stixTwo` (with `.kaTeXFonts` and `.ibmPlex`). `RenderResult.backend` is `font`; `MathView(_:font:…)` replaces the `backend:` label. The CLI option `--backend` is `--font katex|stix|plex`; the aliases `opentype` and `ibm-plex` are gone.
+- `HeadlessMode` is gone: requests take the model's `MathMode`. The typealias `HeadlessBudgets` is gone: use `EngineBudgets`.
+- `QuartzPDFArtifact` is `RenderedFormula`, `QuartzCoordinates` is `RenderedFormula.Coordinates`, `FormulaViewport` is `RenderedFormula.Viewport`, and `RenderResult.nativePDF` is `renderedFormula`.
+- `MathDisplayListView` is `RenderedFormulaView`, with one initializer: `RenderedFormulaView(_:accessibilityLabel:tintsWithPrimary:)`, where `tintsWithPrimary` defaults to true as before.
+- The model's `Backend` enum is `Diagnostic.Component`, and `Diagnostic.backend` is `component`. Its cases `quartz` and `core` are `drawing` and `mathML`.
+- `TrustPolicy.commands` (the static set of commands that need trust) is `TrustPolicy.trustableCommands`; the instance property `commands` is unchanged.
+- `RenderResult` has one `revision` string for cache keys in place of `compilerProducer`, `rendererRevision` and `mathMLProducer`. Its format is not part of the API.
+- `SourceKey` is no longer public, and neither are `SourceSpan.source`, `SourceSpan.init`, or `documentID` and `revision` on `RenderRequest`. A span is its UTF-8 `start` and `end`.
+- The initializers of `Measure`, `MathPoint`, `MathRect` and `FormulaMetrics` are no longer public: these values come from the engine.
+
+### Strict mode
+
+- SwiftMath has no `strict` option; the `RenderOptions` documentation and the README now say how it behaves. KaTeX's non-strict constructs that SwiftMath implements, such as a trailing `%` comment, are accepted without a warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in math mode are rejected as unsupported, where KaTeX's default accepts them with a warning.
+
 ### Render options
 
-- `maxExpand` (default 1000, as in KaTeX) bounds the macro expansions of one formula; `nil` lifts KaTeX's limit. `globalGroup` makes definitions outside any group global. `MathMLDocument.macros` and `HeadlessResult.macros` return the caller's macros with the formula's global definitions, to pass to the next formula. The CLI has `--max-expand`.
+- `maxExpand` (default 1000, as in KaTeX) bounds the macro expansions of one formula; `nil` lifts KaTeX's limit. `globalGroup` makes definitions outside any group global. `MathMLDocument.macros` and `RenderResult.macros` return the caller's macros with the formula's global definitions, to pass to the next formula. The CLI has `--max-expand`.
 
 ### Source profile
 
@@ -27,19 +47,19 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 
 ### Performance
 
-- `MathMLEngine.render` reads the registry and builds its compiler and exporters once per process instead of on every call. Short formulas render about 50 times faster. `HeadlessEngine` shares the registry and the compiler's font-recipe index in the same way.
-- `HeadlessEngine` prepares fonts once per process instead of on every render. Before, each render read and hashed the font files, decoded the STIX MATH table, measured hundreds of glyphs with CoreText and recomputed the registry selections. Those results depend only on the pinned fonts and the registry; font owners are still created per request and stay bound to their thread.
+- `MathMLEngine.render` reads the registry and builds its compiler and exporters once per process instead of on every call. Short formulas render about 50 times faster. `FormulaRenderer` shares the registry and the compiler's font-recipe index in the same way.
+- `FormulaRenderer` prepares fonts once per process instead of on every render. Before, each render read and hashed the font files, decoded the STIX MATH table, measured hundreds of glyphs with CoreText and recomputed the registry selections. Those results depend only on the pinned fonts and the registry; font owners are still created per request and stay bound to their thread.
 
 ### Coverage
 
 - CI runs a KaTeX 0.19.1 coverage gate on every push (`Tools/Coverage`). It renders about 41,000 KaTeX-accepted inputs through the public `MathMLEngine`, compares the result with `Docs/Coverage/ledger.json`, and fails on any regression or unrecorded gain.
 - Coverage is 1,891 of 2,934 command surfaces, 823 of 1,245 documentation examples and 199 of 217 fixtures.
-- A second gate on macOS renders the same inputs through `HeadlessEngine` as PDF with both backends and checks them against `Docs/Coverage/ledger-native-katex-fonts.json` and `ledger-native-opentype.json`. Native coverage is 1,861 surfaces with the KaTeX fonts and 1,852 with OpenType.
+- A second gate on macOS renders the same inputs through `FormulaRenderer` as PDF with the KaTeX fonts and STIX Two and checks them against `Docs/Coverage/ledger-native-katex-fonts.json` and `ledger-native-opentype.json`. Native coverage is 1,861 surfaces with the KaTeX fonts and 1,852 with STIX Two.
 
 ### Documentation
 
 - `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage, and records progress.
-- DocC documentation for `SwiftMathStructural`, `SwiftMathNative` and `SwiftMathSwiftUI`: an overview of each product and a documentation comment on every public declaration. `Scripts/CI/docs.sh` builds it; CI builds it on Linux and macOS with warnings as errors, and `Tools/API/api.py` fails on an undocumented public declaration.
+- DocC documentation for `SwiftMathML`, `SwiftMathNative` and `SwiftMathSwiftUI`: an overview of each product and a documentation comment on every public declaration. `Scripts/CI/docs.sh` builds it; CI builds it on Linux and macOS with warnings as errors, and `Tools/API/api.py` fails on an undocumented public declaration.
 - `NOTICE` lists the bundled third-party material and its licences. `SECURITY.md` says how to report a vulnerability and what counts as one. `CONTRIBUTING.md` lists the checks CI runs and how to update what they record.
 
 ### Tests

@@ -6,16 +6,16 @@ import SwiftMathModel
 
 /// The ibmPlex backend draws the OpenType layouts with IBM Plex Math and IBM
 /// Plex Serif, Sans and Mono, and never with a STIX face.
-final class HeadlessIBMPlexTests: XCTestCase {
+final class RendererIBMPlexTests: XCTestCase {
     private let plexMath = "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a"
 
-    private func render(_ tex: String, mode: HeadlessMode = .display) throws -> HeadlessResult {
-        let result = try HeadlessEngine().render(HeadlessRequest(tex: tex, mode: mode, output: .pdf(.ibmPlex)))
+    private func render(_ tex: String, mode: MathMode = .display) throws -> RenderResult {
+        let result = try FormulaRenderer().render(RenderRequest(tex: tex, mode: mode, output: .pdf(.ibmPlex)))
         XCTAssertNotNil(CGPDFDocument(try XCTUnwrap(CGDataProvider(data: result.data as CFData))), tex)
         return result
     }
 
-    private func assertNoSTIX(_ result: HeadlessResult, _ tex: String) throws {
+    private func assertNoSTIX(_ result: RenderResult, _ tex: String) throws {
         let stix = try [OpenTypeMathContract.stixFont()] + OpenTypeTextFace.allCases.filter { $0.isRoman(for: .stixTwo) }.map { try $0.resource() }
         XCTAssertTrue(Set(result.fontResources).isDisjoint(with: stix), tex)
     }
@@ -41,7 +41,7 @@ final class HeadlessIBMPlexTests: XCTestCase {
     func testPlexAndSTIXDrawTheSameSourceDifferently() throws {
         let tex = #"\int_0^1 f(x)\,dx"#
         let plex = try render(tex)
-        let stix = try HeadlessEngine().render(HeadlessRequest(tex: tex, mode: .display, output: .pdf(.openType)))
+        let stix = try FormulaRenderer().render(RenderRequest(tex: tex, mode: .display, output: .pdf(.stixTwo)))
         XCTAssertNotEqual(plex.fontResources.first, stix.fontResources.first)
         XCTAssertNotEqual(plex.data, stix.data)
     }

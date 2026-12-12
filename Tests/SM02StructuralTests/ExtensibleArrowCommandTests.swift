@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 import SwiftMathModel
 
 /// KaTeX's extensible arrows (src/functions/arrow.ts).

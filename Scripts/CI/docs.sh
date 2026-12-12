@@ -15,10 +15,10 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
-    modules=(SwiftMathStructural SwiftMathNative SwiftMathSwiftUI)
+    modules=(SwiftMathML SwiftMathNative SwiftMathSwiftUI)
     docc=(xcrun docc)
 else
-    modules=(SwiftMathStructural SwiftMathNative)
+    modules=(SwiftMathML SwiftMathNative)
     docc=(docc)
 fi
 

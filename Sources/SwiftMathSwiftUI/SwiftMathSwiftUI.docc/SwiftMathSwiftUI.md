@@ -19,7 +19,7 @@ struct Formula: View {
 }
 ```
 
-`MathView` draws its formula once, when it is created. To draw formulas ahead of time, for example on a background thread, render them with `HeadlessEngine` as PDF and show ``HeadlessResult/nativePDF`` with ``MathDisplayListView``.
+`MathView` draws its formula once, when it is created. To draw formulas ahead of time, for example on a background thread, render them with `FormulaRenderer` as PDF and show ``RenderResult/renderedFormula`` with ``RenderedFormulaView``.
 
 This module re-exports `SwiftMathNative`. It is available on macOS and iOS.
 
@@ -28,4 +28,4 @@ This module re-exports `SwiftMathNative`. It is available on macOS and iOS.
 ### Views
 
 - ``MathView``
-- ``MathDisplayListView``
+- ``RenderedFormulaView``

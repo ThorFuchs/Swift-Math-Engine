@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's \mathord, \mathbin, \mathrel, \mathopen, \mathclose, \mathpunct,
 /// \mathinner and \@binrel (src/functions/mclass.ts).

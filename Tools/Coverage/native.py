@@ -4,7 +4,7 @@
 Usage: python3 Tools/Coverage/native.py [--update | --profile | --dump-measurements]
 
 Builds NativeCoverageProbe in release mode, renders every input of corpus.jsonl through
-the public HeadlessEngine as PDF with the KaTeX fonts, with OpenType (STIX Two) and
+the public FormulaRenderer as PDF with the KaTeX fonts, with OpenType (STIX Two) and
 with IBM Plex, and compares each backend with its ledger in Docs/Coverage (see ledger.py)
 and with its golden corpus (see golden.py). With --update the ledgers and golden files
 are rewritten from this run. --profile only times the font owners and a few whole
@@ -27,7 +27,7 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 CORPUS = os.path.join(HERE, 'corpus.jsonl')
 SHARD = 4000
 TIMEOUT = 1200
-BACKENDS = ('kaTeXFonts', 'openType', 'ibmPlex')
+BACKENDS = ('kaTeXFonts', 'stixTwo', 'ibmPlex')
 LAUNCH = shlex.split(os.environ.get('PROBE_LAUNCH', ''))
 
 def inputs():

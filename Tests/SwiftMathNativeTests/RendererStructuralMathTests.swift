@@ -4,16 +4,16 @@ import SwiftMathNative
 import SwiftMathModel
 import SwiftMathOpenTypeResources
 
-final class HeadlessStructuralMathTests: XCTestCase {
+final class RendererStructuralMathTests: XCTestCase {
     /// Generalized fractions, tables, stretchy delimiters and wide accents draw
     /// with the one OpenType layout (ADR 0001, phase B).
     func testStructuralMathUsesTheOneOpenTypeLayout() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         for source in [#"\hat{x}"#, #"\binom{n}{k}"#, #"\begin{pmatrix}a&b\\c&d\end{pmatrix}"#,
                        #"\left\{x\middle|x>0\right\}"#, #"\widehat{x+y+z}"#, #"\substack{a\\b}"#] {
-            let result = try engine.render(.init(tex: source, mode: .display, output: .pdf(.openType)))
+            let result = try engine.render(.init(tex: source, mode: .display, output: .pdf(.stixTwo)))
             XCTAssertEqual(result.layoutProfile, .openTypeSharedText)
-            XCTAssertEqual(result.backend, .openType)
+            XCTAssertEqual(result.font, .stixTwo)
             XCTAssertEqual(result.sourceDocument.text, source)
             XCTAssertEqual(result.registry, try W24Contract.sourceRegistry)
             XCTAssertEqual(result.fontResources.first?.binarySHA256.hex,
@@ -24,9 +24,9 @@ final class HeadlessStructuralMathTests: XCTestCase {
     }
 
     func testMissingSuppliedMathFontIsAResourceFailure() throws {
-        let supplied = HeadlessEngine(openTypeResources: .supplied(.init(math: nil)))
-        XCTAssertThrowsError(try supplied.render(.init(tex: "x", output: .pdf(.openType)))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .resources)
+        let supplied = FormulaRenderer(fontResources: .supplied(.init(math: nil)))
+        XCTAssertThrowsError(try supplied.render(.init(tex: "x", output: .pdf(.stixTwo)))) { error in
+            XCTAssertEqual((error as? RenderFailure)?.stage, .resources)
         }
     }
 }

@@ -28,8 +28,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PLATFORM = 'macos' if sys.platform == 'darwin' else 'linux'
 MODULES = {
-    'linux': ['SwiftMathModel', 'SwiftMathNative', 'SwiftMathStructural'],
-    'macos': ['SwiftMathModel', 'SwiftMathNative', 'SwiftMathQuartz', 'SwiftMathStructural', 'SwiftMathSwiftUI'],
+    'linux': ['SwiftMathModel', 'SwiftMathNative', 'SwiftMathML'],
+    'macos': ['SwiftMathModel', 'SwiftMathNative', 'SwiftMathQuartz', 'SwiftMathML', 'SwiftMathSwiftUI'],
 }[PLATFORM]
 BASELINE = os.path.join(ROOT, 'Docs', 'API', PLATFORM)
 # Marker conformances the compiler adds on its own; Sendable already implies SendableMetatype.

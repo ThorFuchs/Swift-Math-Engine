@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's \overset, \underset and \stackrel (src/functions/mclass.ts).
 final class StackedScriptCommandTests: XCTestCase {

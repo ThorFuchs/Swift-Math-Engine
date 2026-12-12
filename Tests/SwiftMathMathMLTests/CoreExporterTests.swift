@@ -193,6 +193,6 @@ private func changing(_ fixed: ValidatedNotationDocument, mode: MathMode? = nil,
         Issue.record("Oversized escaped markup published"); return
     }
     #expect(diagnostics.first?.code == .resourceExhausted)
-    #expect(diagnostics.first?.backend == .core)
+    #expect(diagnostics.first?.component == .mathML)
     #expect(diagnostics.first?.spans == old.origin.spans)
 }

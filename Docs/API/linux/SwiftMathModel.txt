@@ -1,17 +1,3 @@
-Backend.core: case core
-Backend.init(rawValue:): init?(rawValue: String)
-Backend.layout: case layout
-Backend.notation: case notation
-Backend.quartz: case quartz
-Backend.resources: case resources
-Backend.source: case source
-Backend: conforms to Swift.Decodable
-Backend: conforms to Swift.Encodable
-Backend: conforms to Swift.Equatable
-Backend: conforms to Swift.Hashable
-Backend: conforms to Swift.RawRepresentable
-Backend: conforms to Swift.Sendable
-Backend: enum Backend
 ContractError.invalid(_:): case invalid(String)
 ContractError.limitExceeded(_:): case limitExceeded(String)
 ContractError: conforms to Swift.Equatable
@@ -35,6 +21,20 @@ Diagnostic.Code: conforms to Swift.Hashable
 Diagnostic.Code: conforms to Swift.RawRepresentable
 Diagnostic.Code: conforms to Swift.Sendable
 Diagnostic.Code: enum Code
+Diagnostic.Component.drawing: case drawing
+Diagnostic.Component.init(rawValue:): init?(rawValue: String)
+Diagnostic.Component.layout: case layout
+Diagnostic.Component.mathML: case mathML
+Diagnostic.Component.notation: case notation
+Diagnostic.Component.resources: case resources
+Diagnostic.Component.source: case source
+Diagnostic.Component: conforms to Swift.Decodable
+Diagnostic.Component: conforms to Swift.Encodable
+Diagnostic.Component: conforms to Swift.Equatable
+Diagnostic.Component: conforms to Swift.Hashable
+Diagnostic.Component: conforms to Swift.RawRepresentable
+Diagnostic.Component: conforms to Swift.Sendable
+Diagnostic.Component: enum Component
 Diagnostic.Severity.error: case error
 Diagnostic.Severity.init(rawValue:): init?(rawValue: String)
 Diagnostic.Severity.note: case note
@@ -46,8 +46,8 @@ Diagnostic.Severity: conforms to Swift.Hashable
 Diagnostic.Severity: conforms to Swift.RawRepresentable
 Diagnostic.Severity: conforms to Swift.Sendable
 Diagnostic.Severity: enum Severity
-Diagnostic.backend: let backend: Backend
 Diagnostic.code: let code: Code
+Diagnostic.component: let component: Component
 Diagnostic.featureID: let featureID: String?
 Diagnostic.init(from:): init(from decoder: any Decoder) throws
 Diagnostic.message: let message: String
@@ -81,7 +81,6 @@ EngineBudgets: struct EngineBudgets
 FormulaMetrics.advance: let advance: DrawingPoints
 FormulaMetrics.ascent: let ascent: DrawingPoints
 FormulaMetrics.descent: let descent: DrawingPoints
-FormulaMetrics.init(advance:ascent:descent:mathAxis:inkBounds:): init(advance: DrawingPoints, ascent: DrawingPoints, descent: DrawingPoints, mathAxis: DrawingPoints, inkBounds: MathRect) throws
 FormulaMetrics.init(from:): init(from decoder: any Decoder) throws
 FormulaMetrics.inkBounds: let inkBounds: MathRect
 FormulaMetrics.mathAxis: let mathAxis: DrawingPoints
@@ -102,7 +101,6 @@ MathMode: conforms to Swift.RawRepresentable
 MathMode: conforms to Swift.Sendable
 MathMode: enum MathMode
 MathPoint.init(from:): init(from decoder: any Decoder) throws
-MathPoint.init(x:y:): init(x: DrawingPoints, y: DrawingPoints)
 MathPoint.x: let x: DrawingPoints
 MathPoint.y: let y: DrawingPoints
 MathPoint: conforms to Swift.Decodable
@@ -113,7 +111,6 @@ MathPoint: conforms to Swift.Sendable
 MathPoint: struct MathPoint
 MathRect.height: let height: DrawingPoints
 MathRect.init(from:): init(from decoder: any Decoder) throws
-MathRect.init(origin:width:height:): init(origin: MathPoint, width: DrawingPoints, height: DrawingPoints) throws
 MathRect.origin: let origin: MathPoint
 MathRect.width: let width: DrawingPoints
 MathRect: conforms to Swift.Decodable
@@ -125,7 +122,6 @@ MathRect: struct MathRect
 MathUnit: conforms to Swift.Sendable
 MathUnit: protocol MathUnit : Sendable
 Measure.encode(to:): func encode(to encoder: any Encoder) throws
-Measure.init(_:): init(_ value: Double) throws
 Measure.init(from:): init(from decoder: any Decoder) throws
 Measure.value: let value: Double
 Measure.zero: static var zero: `Self` { get }
@@ -153,20 +149,8 @@ RenderOptions: conforms to Swift.Equatable
 RenderOptions: conforms to Swift.Hashable
 RenderOptions: conforms to Swift.Sendable
 RenderOptions: struct RenderOptions
-SourceKey.documentID: let documentID: String
-SourceKey.init(documentID:revision:): init(documentID: String, revision: UInt64)
-SourceKey.init(from:): init(from decoder: any Decoder) throws
-SourceKey.revision: let revision: UInt64
-SourceKey: conforms to Swift.Decodable
-SourceKey: conforms to Swift.Encodable
-SourceKey: conforms to Swift.Equatable
-SourceKey: conforms to Swift.Hashable
-SourceKey: conforms to Swift.Sendable
-SourceKey: struct SourceKey
 SourceSpan.end: let end: Int
 SourceSpan.init(from:): init(from decoder: any Decoder) throws
-SourceSpan.init(source:start:end:): init(source: SourceKey, start: Int, end: Int)
-SourceSpan.source: let source: SourceKey
 SourceSpan.start: let start: Int
 SourceSpan: conforms to Swift.Decodable
 SourceSpan: conforms to Swift.Encodable
@@ -175,13 +159,13 @@ SourceSpan: conforms to Swift.Hashable
 SourceSpan: conforms to Swift.Sendable
 SourceSpan: struct SourceSpan
 TrustPolicy.all: static let all: TrustPolicy
-TrustPolicy.commands: static let commands: Set<String>
 TrustPolicy.commands: var commands: Set<String>
 TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)
 TrustPolicy.init(from:): init(from decoder: any Decoder) throws
 TrustPolicy.links: static let links: TrustPolicy
 TrustPolicy.none: static let none: TrustPolicy
 TrustPolicy.protocols: var protocols: Set<String>?
+TrustPolicy.trustableCommands: static let trustableCommands: Set<String>
 TrustPolicy: conforms to Swift.Decodable
 TrustPolicy: conforms to Swift.Encodable
 TrustPolicy: conforms to Swift.Equatable

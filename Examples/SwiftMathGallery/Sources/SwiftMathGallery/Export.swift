@@ -42,18 +42,18 @@ enum Export {
     /// The file's bytes: vector PDF and SVG, PNG at three pixels per point,
     /// or Presentation MathML (which needs no engine).
     static func data(_ request: ExportRequest) throws -> Data {
-        let output: HeadlessOutput = switch request.format {
-        case .pdf: .pdf(request.engine.backend)
-        case .svg: .svg(request.engine.backend)
-        case .png: .png(request.engine.backend, pixelsPerPoint: 3)
+        let output: OutputFormat = switch request.format {
+        case .pdf: .pdf(request.engine.font)
+        case .svg: .svg(request.engine.font)
+        case .png: .png(request.engine.font, pixelsPerPoint: 3)
         case .mathML: .presentationMathML
         }
-        return try HeadlessEngine().render(HeadlessRequest(tex: request.source, mode: request.display ? .display : .inline,
+        return try FormulaRenderer().render(RenderRequest(tex: request.source, mode: request.display ? .display : .inline,
             output: output, pointSize: request.pointSize, padding: 4)).data
     }
 
     static func mathML(_ source: String, display: Bool) throws -> String {
-        let data = try HeadlessEngine().render(HeadlessRequest(tex: source, mode: display ? .display : .inline,
+        let data = try FormulaRenderer().render(RenderRequest(tex: source, mode: display ? .display : .inline,
                                                                output: .presentationMathML)).data
         return String(decoding: data, as: UTF8.self)
     }
@@ -77,7 +77,7 @@ private struct ExportSheet: ViewModifier {
             .onChange(of: request?.id) {
                 guard let request else { return }
                 do { document = ExportDocument(data: try Export.data(request)) }
-                catch { failure = (error as? HeadlessFailure)?.message ?? String(describing: error); self.request = nil }
+                catch { failure = (error as? RenderFailure)?.message ?? String(describing: error); self.request = nil }
             }
             .fileExporter(isPresented: Binding(get: { document != nil }, set: { if !$0 { document = nil; request = nil } }),
                           document: document, contentType: request?.format.type ?? .pdf,

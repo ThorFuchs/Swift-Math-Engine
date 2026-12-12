@@ -9,56 +9,56 @@ Draw TeX formulas as SVG, PDF or PNG with KaTeX's fonts, STIX Two or IBM Plex.
 ```swift
 import SwiftMathNative
 
-let request = HeadlessRequest(tex: #"\int_0^1 x^2\,dx = \frac{1}{3}"#, mode: .display,
-                              output: .svg(.kaTeXFonts), pointSize: 24)
-let result = try HeadlessEngine().render(request)
+let request = RenderRequest(tex: #"\int_0^1 x^2\,dx = \frac{1}{3}"#, mode: .display,
+                            output: .svg(.kaTeXFonts), pointSize: 24)
+let result = try FormulaRenderer().render(request)
 // result.data is the SVG; result.viewport says where its baseline is.
 ```
 
-### Backends
+### Fonts
 
-``HeadlessBackend`` chooses the layout and fonts:
+``MathFont`` chooses the fonts and the layout that goes with them:
 
-- ``HeadlessBackend/kaTeXFonts`` uses KaTeX's own layout and fonts. Its output follows KaTeX most closely; a CI gate compares it with KaTeX itself.
-- ``HeadlessBackend/openType`` lays out with the OpenType MATH table of STIX Two.
-- ``HeadlessBackend/ibmPlex`` uses the same OpenType layout with IBM Plex Math.
+- ``MathFont/kaTeXFonts`` uses KaTeX's own layout and fonts. Its output follows KaTeX most closely; a CI gate compares it with KaTeX itself.
+- ``MathFont/stixTwo`` lays out with the OpenType MATH table of STIX Two.
+- ``MathFont/ibmPlex`` uses the same OpenType layout with IBM Plex Math.
 
 ### Outputs
 
-``HeadlessOutput`` picks SVG, PDF, PNG or Presentation MathML. SVG draws glyphs as paths and needs no fonts where it is shown. PDF embeds the fonts. PNG takes a scale in pixels per point, and ``HeadlessRequest/maxPixels`` bounds its size.
+``OutputFormat`` picks SVG, PDF, PNG or Presentation MathML. SVG draws glyphs as paths and needs no fonts where it is shown. PDF embeds the fonts. PNG takes a scale in pixels per point, and ``RenderRequest/maxPixels`` bounds its size.
 
 ### Placing a formula in text
 
-``HeadlessResult/metrics`` gives the formula's advance, ascent and descent in points, and ``HeadlessResult/viewport`` the frame of the output and the start of its baseline. Align that point with the baseline of the surrounding text.
+``RenderResult/metrics`` gives the formula's advance, ascent and descent in points, and ``RenderResult/viewport`` the frame of the output and the start of its baseline. Align that point with the baseline of the surrounding text.
 
 ### Untrusted input
 
-Every limit of a render is in ``HeadlessBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``HeadlessFailure`` instead of using more time or memory.
+Every limit of a render is in ``EngineBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``RenderFailure`` instead of using more time or memory.
 
 ## Topics
 
 ### Rendering
 
-- ``HeadlessEngine``
-- ``HeadlessRequest``
-- ``HeadlessResult``
-- ``HeadlessFailure``
-- ``HeadlessStage``
+- ``FormulaRenderer``
+- ``RenderRequest``
+- ``RenderResult``
+- ``RenderFailure``
+- ``RenderFailure.Stage``
 
 ### Output
 
-- ``HeadlessOutput``
-- ``HeadlessBackend``
-- ``HeadlessMode``
-- ``HeadlessColor``
-- ``HeadlessViewport``
+- ``OutputFormat``
+- ``MathFont``
+- ``MathMode``
+- ``RGBAColor``
+- ``RenderViewport``
 
-### Fonts
+### Font files
 
-- ``HeadlessOpenTypeResources``
-- ``HeadlessOpenTypeFontData``
-- ``HeadlessTextFace``
+- ``MathFontResources``
+- ``MathFontData``
+- ``TextFace``
 
 ### Limits
 
-- ``HeadlessBudgets``
+- ``EngineBudgets``

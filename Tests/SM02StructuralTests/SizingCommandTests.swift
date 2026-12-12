@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's sizing commands (\tiny … \Huge), src/functions/sizing.js.
 final class SizingCommandTests: XCTestCase {

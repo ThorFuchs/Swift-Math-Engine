@@ -93,21 +93,6 @@ package enum MathSize: Int, Codable, Hashable, Sendable, CaseIterable {
     /// The style whose font-metric set KaTeX uses at this size (getGlobalMetrics).
     package var metricStyle: MathStyle { rawValue >= 5 ? .text : rawValue >= 3 ? .script : .scriptScript }
 }
-/// The part of the engine that reported a ``Diagnostic``.
-public enum Backend: String, Codable, Hashable, Sendable {
-    /// The TeX parser and macro expander.
-    case source
-    /// The checked formula tree the parser builds.
-    case notation
-    /// Font loading and checking.
-    case resources
-    /// Native layout.
-    case layout
-    /// Native drawing.
-    case quartz
-    /// MathML export.
-    case core
-}
 package enum CapabilityState: String, Codable, Hashable, Sendable {
     case notImplemented, supported, unsupported, unverified, requiresCSS
 }
@@ -188,12 +173,27 @@ public struct Diagnostic: Codable, Hashable, Sendable {
         /// The task running the render was cancelled.
         case cancelled
     }
+    /// The part of the engine that reported a diagnostic.
+    public enum Component: String, Codable, Hashable, Sendable {
+        /// The TeX parser and macro expander.
+        case source
+        /// The checked formula tree the parser builds.
+        case notation
+        /// Font loading and checking.
+        case resources
+        /// Native layout.
+        case layout
+        /// Native drawing.
+        case drawing
+        /// MathML export.
+        case mathML
+    }
     /// What kind of problem this is.
     public let code: Code
     /// How serious it is.
     public let severity: Severity
     /// The part of the engine that reported it.
-    public let backend: Backend
+    public let component: Component
     package let sourceProfile: SourceProfile
     /// The engine's identifier for the feature concerned, when there is one.
     /// It helps to report a problem; it is not stable across releases.
@@ -202,9 +202,9 @@ public struct Diagnostic: Codable, Hashable, Sendable {
     public let spans: [SourceSpan]
     /// A description for people.
     public let message: String
-    package init(code: Code, severity: Severity, backend: Backend, sourceProfile: SourceProfile,
+    package init(code: Code, severity: Severity, component: Component, sourceProfile: SourceProfile,
                 featureID: String? = nil, spans: [SourceSpan] = [], message: String) {
-        self.code = code; self.severity = severity; self.backend = backend; self.sourceProfile = sourceProfile
+        self.code = code; self.severity = severity; self.component = component; self.sourceProfile = sourceProfile
         self.featureID = featureID; self.spans = spans; self.message = message
     }
 }

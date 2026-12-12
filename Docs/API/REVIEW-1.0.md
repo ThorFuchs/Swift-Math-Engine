@@ -4,7 +4,11 @@ Grundlage: die Baselines in `Docs/API/macos/` (fünf Module, 1292 Zeilen inklusi
 Vor 1.0.0 darf jede Minor-Version die API brechen; danach braucht jede Entfernung oder Umbenennung
 eine neue Hauptversion. Umbenennen ist also jetzt billig und später teuer.
 
-Jeder Punkt hat eine Empfehlung. Entscheide pro Punkt: **übernehmen**, **anders** oder **so lassen**.
+**Status: umgesetzt.** Alle Empfehlungen wurden so übernommen. A8 heißt jetzt `SwiftMathML`. Abweichung bei A6: `tintsWithPrimary` hat den Default `true`, wie das bisherige kurze Init; `false` hätte das Verhalten bestehender Aufrufer still geändert. Bei C2 ist die Doku ergänzt (`RenderOptions`, README, DocC). Der Abgleich mit KaTeX 0.19.1 zeigt:
+- Ein `%`-Kommentar wird ohne Warnung angenommen, wie bei `strict: "ignore"`.
+- Akzentuierte Unicode-Buchstaben im Mathemodus (`é` außerhalb von `\text`) lehnen wir als nicht unterstützt ab. KaTeX' Default nimmt sie mit Warnung an. Das ist eine Paritätslücke, kein Strict-Verhalten.
+
+Die Liste der Brüche steht im CHANGELOG unter „Breaking changes before 1.0“.
 
 ## A. Namen
 

@@ -39,8 +39,8 @@ func inkedPixels(_ image: CGImage) throws -> Int {
 let system = ProcessInfo.processInfo.operatingSystemVersionString
 print("system: \(system)")
 let formula = #"\int_0^1 \frac{x^2}{\sqrt{1+x}}\,dx + \left(\sum_{k=1}^n \binom{n}{k}\right) \text{ for } \mathbb{R}"#
-let engine = HeadlessEngine()
-let backends: [HeadlessBackend] = [.kaTeXFonts, .openType, .ibmPlex]
+let engine = FormulaRenderer()
+let backends: [MathFont] = [.kaTeXFonts, .stixTwo, .ibmPlex]
 
 for backend in backends {
     check("png \(backend.rawValue)") {
@@ -73,7 +73,7 @@ for backend in backends {
 MainActor.assumeIsolated {
     for backend in backends {
         check("MathView \(backend.rawValue)") {
-            let view = MathView(formula, mode: .display, backend: backend)
+            let view = MathView(formula, mode: .display, font: backend)
             if let failure = view.renderingFailure { throw Failed(description: "\(failure.stage): \(failure.message)") }
             let renderer = ImageRenderer(content: view.padding(4).background(Color.white))
             renderer.scale = 2

@@ -1,5 +1,11 @@
 /// KaTeX's render options (https://katex.org/docs/options), shared by every
 /// output. The display mode and the budgets are separate parameters.
+///
+/// There is no `strict` option. KaTeX's non-strict constructs that SwiftMath
+/// implements, such as a trailing `%` comment, are accepted without a
+/// warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in
+/// math mode (an `é` outside `\text`) are rejected as unsupported, where
+/// KaTeX's default accepts them with a warning.
 public struct RenderOptions: Sendable, Hashable {
     /// Macros available to every formula, as in KaTeX's `macros`: a name such
     /// as `\RR` and its replacement text, with `#1` to `#9` for arguments.
@@ -93,7 +99,7 @@ public struct RenderOptions: Sendable, Hashable {
         guard !maxSize.isNaN, !minRuleThickness.isNaN, minRuleThickness.isFinite else {
             throw ContractError.invalid("maxSize and minRuleThickness must be numbers")
         }
-        for command in trust.commands where !TrustPolicy.commands.contains(command) {
+        for command in trust.commands where !TrustPolicy.trustableCommands.contains(command) {
             throw ContractError.invalid("Not a command that needs trust: " + command)
         }
     }

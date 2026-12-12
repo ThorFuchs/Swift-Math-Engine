@@ -1,7 +1,7 @@
 import XCTest
 import SwiftMathCatalog
 import SwiftMathMathML
-import SwiftMathStructural
+import SwiftMathML
 
 /// The single public profile: every internal route in a fixed order.
 final class MathMLEngineTests: XCTestCase {

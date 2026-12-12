@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's render options (https://katex.org/docs/options) on the MathML engine.
 final class RenderOptionsTests: XCTestCase {

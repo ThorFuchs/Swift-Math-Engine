@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the qualification probes built by build.sh on this system: the MathML
-# coverage gate, the native coverage gate with all three backends against the
+# coverage gate, the native coverage gate with all three fonts against the
 # golden corpus, and the output and SwiftUI checks.
 #
 #   bash Tools/Qualification/run.sh macos <archive.tar.gz>

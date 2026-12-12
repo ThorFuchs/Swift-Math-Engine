@@ -5,36 +5,31 @@ import CoreGraphics
 
 /// Shows a formula that was already drawn as PDF, as vector graphics.
 ///
-/// Draw the artifact first, for example as ``HeadlessResult/nativePDF``, then
+/// Draw the formula first, for example as ``RenderResult/renderedFormula``, then
 /// show it with this view. ``MathView`` does both steps for you.
-public struct MathDisplayListView: View {
-    /// The drawn formula.
-    public let artifact: QuartzPDFArtifact
-    /// What VoiceOver reads for the formula.
-    public let accessibilityDescription: String
+public struct RenderedFormulaView: View {
+    private let formula: RenderedFormula
+    private let label: String
+    private let tintsWithPrimary: Bool
 
-    /// Draws in the environment's primary colour; false keeps the colours the formula sets itself.
-    let tintsWithPrimary: Bool
-
-    /// A view that draws the artifact in the environment's primary colour.
-    public init(artifact: QuartzPDFArtifact, accessibilityDescription: String) {
-        self.init(artifact: artifact, accessibilityDescription: accessibilityDescription, tintsWithPrimary: true)
-    }
-    /// A view that draws the artifact, tinted or in its own colours.
+    /// A view that shows a drawn formula.
     ///
-    /// - Parameter tintsWithPrimary: true draws in the environment's primary colour,
-    ///   for a formula drawn in black; false keeps the colours of the artifact, for a
-    ///   formula that sets its own colours (draw one artifact per appearance then).
-    public init(artifact: QuartzPDFArtifact, accessibilityDescription: String, tintsWithPrimary: Bool) {
-        self.artifact = artifact
-        self.accessibilityDescription = accessibilityDescription
+    /// - Parameters:
+    ///   - formula: the drawn formula.
+    ///   - accessibilityLabel: what assistive technologies read for the formula.
+    ///   - tintsWithPrimary: true draws in the environment's primary colour, for a
+    ///     formula drawn in black; false keeps the formula's own colours, for one
+    ///     that sets them (draw one formula per appearance then).
+    public init(_ formula: RenderedFormula, accessibilityLabel: String, tintsWithPrimary: Bool = true) {
+        self.formula = formula
+        self.label = accessibilityLabel
         self.tintsWithPrimary = tintsWithPrimary
     }
 
     /// The formula, sized to its frame.
     public var body: some View {
-        let data = artifact.data
-        let viewport = artifact.viewport
+        let data = formula.data
+        let viewport = formula.viewport
         Canvas(rendersAsynchronously: false) { graphics, _ in
             graphics.withCGContext { context in
                 guard let provider = CGDataProvider(data: data as CFData),
@@ -55,6 +50,6 @@ public struct MathDisplayListView: View {
         .alignmentGuide(.firstTextBaseline) { _ in viewport.baseline.y }
         .alignmentGuide(.lastTextBaseline) { _ in viewport.baseline.y }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(accessibilityDescription))
+        .accessibilityLabel(Text(label))
     }
 }

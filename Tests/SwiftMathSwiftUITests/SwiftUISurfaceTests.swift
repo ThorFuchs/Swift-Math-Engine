@@ -21,7 +21,7 @@ final class SwiftUISurfaceTests: XCTestCase {
             try fonts.close()
             var previousAlpha: [UInt8]?
             for scheme in [ColorScheme.light, .dark] {
-                let view = MathDisplayListView(artifact: artifact, accessibilityDescription: "Drawing fixture")
+                let view = RenderedFormulaView(artifact, accessibilityLabel: "Drawing fixture")
                     .environment(\.colorScheme, scheme)
                 let renderer = ImageRenderer(content: view)
                 renderer.scale = 2
@@ -58,7 +58,7 @@ final class SwiftUISurfaceTests: XCTestCase {
                 let renderer = ImageRenderer(content:
                     HStack(alignment: alignment, spacing: 0) {
                         Color.red.frame(width: 2, height: 2).alignmentGuide(alignment) { _ in 1 }
-                        MathDisplayListView(artifact: artifact, accessibilityDescription: "Baseline fixture")
+                        RenderedFormulaView(artifact, accessibilityLabel: "Baseline fixture")
                     })
                 renderer.scale = 1
                 let image = try XCTUnwrap(renderer.cgImage)
@@ -97,7 +97,7 @@ final class SwiftUISurfaceTests: XCTestCase {
             let other = try QuartzRenderer.pdf(ContractFixtures.glyphRuleDisplayList(), fonts: fonts)
             XCTAssertThrowsError(try MathFormulaView(outcome: .laidOut(layout), artifact: other,
                 accessibilityDescription: "Wrong list"))
-            let diagnostic = Diagnostic(code: .resourceMismatch, severity: .error, backend: .quartz,
+            let diagnostic = Diagnostic(code: .resourceMismatch, severity: .error, component: .drawing,
                 sourceProfile: .katex019, message: "Exact font unavailable")
             let failed = try MathFormulaView(outcome: .laidOut(layout), accessibilityDescription: "Failed",
                                               drawDiagnostics: [diagnostic])

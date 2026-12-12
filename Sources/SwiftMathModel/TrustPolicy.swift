@@ -9,15 +9,15 @@
 public struct TrustPolicy: Sendable, Hashable, Codable {
     /// The commands a policy can trust. `\includegraphics` is not among
     /// them: an image cannot be drawn, so it stays untrusted.
-    public static let commands: Set<String> = ["\\href", "\\url", "\\htmlClass", "\\htmlId", "\\htmlStyle", "\\htmlData"]
+    public static let trustableCommands: Set<String> = ["\\href", "\\url", "\\htmlClass", "\\htmlId", "\\htmlStyle", "\\htmlData"]
 
-    /// The trusted commands, each one of `TrustPolicy.commands`.
+    /// The trusted commands, each one of ``trustableCommands``.
     public var commands: Set<String>
     /// For `\href` and `\url`: the allowed protocols in lower case, with
     /// `_relative` for a URL without one. Nil allows every valid protocol.
     public var protocols: Set<String>?
 
-    /// A policy that trusts `commands`, each one of ``TrustPolicy/commands-type.property``, and
+    /// A policy that trusts `commands`, each one of ``trustableCommands``, and
     /// for links the `protocols`; nil allows every valid protocol.
     public init(commands: Set<String>, protocols: Set<String>? = nil) {
         self.commands = commands; self.protocols = protocols
@@ -26,7 +26,7 @@ public struct TrustPolicy: Sendable, Hashable, Codable {
     /// KaTeX's default: nothing is trusted.
     public static let none = TrustPolicy(commands: [])
     /// KaTeX's `trust: true`: every command, every valid protocol.
-    public static let all = TrustPolicy(commands: commands)
+    public static let all = TrustPolicy(commands: trustableCommands)
     /// Links to the web and to mail, and relative links.
     public static let links = TrustPolicy(commands: ["\\href", "\\url"], protocols: ["http", "https", "mailto", "_relative"])
 

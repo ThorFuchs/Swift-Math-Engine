@@ -7,7 +7,7 @@ The package declares macOS 15 and iOS 18 as its floors, but it needs Xcode 27 to
 | Probe | Checks |
 | --- | --- |
 | `CoverageProbe` | Every corpus input through `MathMLEngine`, against the MathML ledger and golden corpus (`Tools/Coverage/run.sh`). |
-| `NativeCoverageProbe` | Every corpus input through `HeadlessEngine` as PDF with the KaTeX fonts, OpenType and IBM Plex, against the native ledgers and golden corpus (`Tools/Coverage/native.py`). The golden hash covers the drawing of the display list, so Core Text measurements must match those on the current system. |
+| `NativeCoverageProbe` | Every corpus input through `FormulaRenderer` as PDF with the KaTeX fonts, OpenType and IBM Plex, against the native ledgers and golden corpus (`Tools/Coverage/native.py`). The golden hash covers the drawing of the display list, so Core Text measurements must match those on the current system. |
 | `RuntimeQualificationProbe` | PNG, SVG and PDF output on every backend, decoded again with ImageIO and Core Graphics, and `MathView` drawn with SwiftUI's `ImageRenderer`. |
 
 The golden files are recorded on the current system. A difference on a floor system means that the engine draws differently there, and fails the run.

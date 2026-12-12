@@ -13,10 +13,10 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .ibmPlex: "IBM Plex"
         }
     }
-    var backend: HeadlessBackend {
+    var font: MathFont {
         switch self {
         case .kaTeXFonts: .kaTeXFonts
-        case .stixTwo: .openType
+        case .stixTwo: .stixTwo
         case .ibmPlex: .ibmPlex
         }
     }
@@ -36,10 +36,10 @@ struct FormulaKey: Hashable, Sendable {
     }
 }
 
-struct RenderedFormula: Sendable {
-    let light: QuartzPDFArtifact
+struct DrawnFormula: Sendable {
+    let light: RenderedFormula
     /// Only for a formula that sets its own colours.
-    let dark: QuartzPDFArtifact?
+    let dark: RenderedFormula?
     let metrics: FormulaMetrics?
     let milliseconds: Double
 }
@@ -49,7 +49,7 @@ struct FormulaFailure: Sendable {
     let message: String
     let spans: [Range<Int>]
     init(_ message: String, spans: [Range<Int>] = []) { self.message = message; self.spans = spans }
-    init(_ failure: HeadlessFailure) {
+    init(_ failure: RenderFailure) {
         let detail = failure.diagnostics.first?.message
         message = detail.map { failure.message + ": " + $0 } ?? failure.message
         spans = failure.diagnostics.flatMap(\.spans).map { $0.start..<max($0.start, $0.end) }
@@ -57,7 +57,7 @@ struct FormulaFailure: Sendable {
 }
 
 enum FormulaState: Sendable {
-    case rendered(RenderedFormula)
+    case rendered(DrawnFormula)
     case failed(FormulaFailure)
 }
 
@@ -89,22 +89,22 @@ enum FormulaState: Sendable {
     }
 
     nonisolated static func render(_ key: FormulaKey) -> FormulaState {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let start = ContinuousClock.now
-        func pdf(_ foreground: HeadlessColor) throws -> HeadlessResult {
-            try engine.render(HeadlessRequest(tex: key.source, mode: key.display ? .display : .inline,
-                output: .pdf(key.engine.backend), pointSize: key.pointSize, padding: 0, foreground: foreground))
+        func pdf(_ foreground: RGBAColor) throws -> RenderResult {
+            try engine.render(RenderRequest(tex: key.source, mode: key.display ? .display : .inline,
+                output: .pdf(key.engine.font), pointSize: key.pointSize, padding: 0, foreground: foreground))
         }
         do {
             let light = try pdf(.black)
-            let dark = key.setsOwnColors ? try pdf(HeadlessColor(red: 1, green: 1, blue: 1)).nativePDF : nil
-            guard let artifact = light.nativePDF else {
+            let dark = key.setsOwnColors ? try pdf(RGBAColor(red: 1, green: 1, blue: 1)).renderedFormula : nil
+            guard let artifact = light.renderedFormula else {
                 return .failed(FormulaFailure("No PDF was drawn"))
             }
             let elapsed = ContinuousClock.now - start
             let ms = Double(elapsed.components.seconds) * 1000 + Double(elapsed.components.attoseconds) / 1e15
             return .rendered(.init(light: artifact, dark: dark, metrics: light.metrics, milliseconds: ms))
-        } catch let failure as HeadlessFailure {
+        } catch let failure as RenderFailure {
             return .failed(FormulaFailure(failure))
         } catch {
             return .failed(FormulaFailure(String(describing: error)))

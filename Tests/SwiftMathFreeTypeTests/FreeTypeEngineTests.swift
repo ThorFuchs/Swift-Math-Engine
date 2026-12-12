@@ -11,7 +11,7 @@ final class FreeTypeEngineTests: XCTestCase {
     func testEveryBackendDrawsSVGPNGAndPDF() throws {
         let engine = try FreeTypeEngine()
         let directory = ProcessInfo.processInfo.environment["FREETYPE_OUTPUT"].map { URL(fileURLWithPath: $0) }
-        for backend in [FreeTypeEngine.Backend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [FreeTypeEngine.Backend.kaTeXFonts, .stixTwo, .ibmPlex] {
             for (index, source) in samples.enumerated() {
                 let results = try engine.render(source, mode: .display, backend: backend, outputs: [.svg, .png(pixelsPerPoint: 2), .pdf])
                 let svg = String(decoding: results[0].data, as: UTF8.self)
@@ -32,7 +32,7 @@ final class FreeTypeEngineTests: XCTestCase {
 
     func testSourceFailureIsReportedAtTheSourceStage() throws {
         let engine = try FreeTypeEngine()
-        XCTAssertThrowsError(try engine.render(#"x^"#, backend: .openType, outputs: [.svg])) { error in
+        XCTAssertThrowsError(try engine.render(#"x^"#, backend: .stixTwo, outputs: [.svg])) { error in
             XCTAssertEqual((error as? FreeTypeEngine.Failure)?.stage, .source)
         }
     }

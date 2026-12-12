@@ -3,9 +3,9 @@ import CoreGraphics
 import SwiftMathNative
 import SwiftMathModel
 
-final class HeadlessBraceLabelTests: XCTestCase {
+final class RendererBraceLabelTests: XCTestCase {
     func testSharedSourceAlsoProducesCompatibilityPDFAndMathML() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         for source in [#"\overbrace{x}^{n}"#, #"\underbrace{x}_{n}"#,
                        #"\overbracket{x}^{n}"#, #"\underbracket{x}_{n}"#] {
             let pdf = try engine.render(.init(source: source, mode: .display, output: .pdf(.kaTeXFonts)))
@@ -18,12 +18,12 @@ final class HeadlessBraceLabelTests: XCTestCase {
         }
     }
     func testBraceLabelsDrawWithTheOneOpenTypeLayout() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let cases = [#"\overbrace{x}^{n}"#, #"\underbrace{x}_{n}"#,
                      #"\overbracket{x}^{n}"#, #"\underbracket{x}_{n}"#,
                      #"\overbrace{x}^{abcdefgh}"#, #"\underbrace{x+y}_{n}"#]
         for source in cases {
-            for backend in [HeadlessBackend.openType, .ibmPlex] {
+            for backend in [MathFont.stixTwo, .ibmPlex] {
                 let output = try engine.render(.init(tex: source, mode: .display, output: .pdf(backend)))
                 XCTAssertEqual(output.layoutProfile, .openTypeSharedText, source)
                 XCTAssertEqual(output.sourceDocument.text, source)

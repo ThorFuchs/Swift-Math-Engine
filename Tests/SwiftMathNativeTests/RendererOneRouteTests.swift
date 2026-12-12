@@ -7,11 +7,11 @@ import SwiftMathModel
 /// Macro expansion runs before parsing, and one grammar reads math and text
 /// (ADR 0001). These cases once ran on a separate macro route; they now run
 /// on the single public profile, on every backend and in MathML.
-final class HeadlessOneRouteTests: XCTestCase {
-    private let engine = HeadlessEngine()
+final class RendererOneRouteTests: XCTestCase {
+    private let engine = FormulaRenderer()
 
     private struct Rendered {
-        let result: HeadlessResult
+        let result: RenderResult
         var nodes: [NotationNode] { result.nativeLayout?.request.notation.draft.nodes ?? [] }
         var runs: [GlyphRun] {
             (result.nativeLayout?.displayList.operations ?? []).compactMap { if case .glyphs(let run) = $0 { run } else { nil } }
@@ -22,7 +22,7 @@ final class HeadlessOneRouteTests: XCTestCase {
         }
     }
 
-    private func pdf(_ tex: String, _ backend: HeadlessBackend, mode: HeadlessMode = .inline,
+    private func pdf(_ tex: String, _ backend: MathFont, mode: MathMode = .inline,
                      file: StaticString = #filePath, line: UInt = #line) throws -> Rendered {
         let result = try engine.render(.init(tex: tex, mode: mode, output: .pdf(backend)))
         let document = CGDataProvider(data: result.data as CFData).flatMap(CGPDFDocument.init)
@@ -31,14 +31,14 @@ final class HeadlessOneRouteTests: XCTestCase {
         return Rendered(result: result)
     }
 
-    private func markup(_ tex: String, mode: HeadlessMode = .inline) throws -> String {
+    private func markup(_ tex: String, mode: MathMode = .inline) throws -> String {
         String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .presentationMathML)).data, as: UTF8.self)
     }
 
-    private func rejects(_ tex: String, budgets: HeadlessBudgets = .init(), file: StaticString = #filePath, line: UInt = #line) {
+    private func rejects(_ tex: String, budgets: EngineBudgets = .init(), file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .presentationMathML, budgets: budgets)), tex,
                              file: file, line: line) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .source, tex, file: file, line: line)
+            XCTAssertEqual((error as? RenderFailure)?.stage, .source, tex, file: file, line: line)
         }
     }
 
@@ -59,7 +59,7 @@ final class HeadlessOneRouteTests: XCTestCase {
                 ("\\def\\v{" + letters + "}\\textbf{\\textit{\\v}}", "Main-BoldItalic", .boldItalic),
             ]
             for (tex, kaTeXName, stixFace) in cases {
-                for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+                for backend in [MathFont.kaTeXFonts, .stixTwo] {
                     let rendered = try pdf(tex, backend)
                     XCTAssertEqual(rendered.text, letters, tex)
                     let face = backend == .kaTeXFonts ? kaTeXFace(kaTeXName) : try stixFace.resource().id
@@ -109,11 +109,11 @@ final class HeadlessOneRouteTests: XCTestCase {
     /// faces may compose letter and mark into one glyph, so the mark shows as
     /// a taller formula than the bare letter.
     func testTextAccentCommandsOnEveryBackend() throws {
-        func ascent(_ tex: String, _ backend: HeadlessBackend) throws -> Double {
+        func ascent(_ tex: String, _ backend: MathFont) throws -> Double {
             try XCTUnwrap(try pdf(tex, backend).result.nativeLayout).displayList.metrics.ascent.value
         }
         for tex in [#"\text{\'{a}}"#, #"\text{\"a}"#, #"\text{\r a}"#, #"\text{\v{a}}"#] {
-            for backend in tex == #"\text{\'{a}}"# ? [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] : [.kaTeXFonts, .openType] {
+            for backend in tex == #"\text{\'{a}}"# ? [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] : [.kaTeXFonts, .stixTwo] {
                 XCTAssertGreaterThan(try ascent(tex, backend), try ascent(#"\text{a}"#, backend) + 0.5, "\(tex) \(backend)")
             }
         }
@@ -128,7 +128,7 @@ final class HeadlessOneRouteTests: XCTestCase {
                      (#"\def\a{hi}\def\b{\a}\text{\b}"#, "hi"), (#"\def\f#1{#1#1}\text{\f{a}}"#, "aa"),
                      (#"\text{\def\f{x}\f}"#, "x"), (#"\text{\TextOrMath{x}{y}}"#, "x")]
         for (tex, expected) in cases {
-            for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+            for backend in [MathFont.kaTeXFonts, .stixTwo] {
                 let rendered = try pdf(tex, backend)
                 XCTAssertEqual(rendered.text, expected, tex)
                 let fonts = Set(rendered.runs.map(\.font))
@@ -151,9 +151,9 @@ final class HeadlessOneRouteTests: XCTestCase {
 
     /// OpenType draws STIX Two Math with the twelve text faces when text is present.
     func testOpenTypeTextUsesTheMathAndTextFaces() throws {
-        let math = try pdf(#"\underbrace{x_1+\cdots+x_n}_{S}"#, .openType, mode: .display)
+        let math = try pdf(#"\underbrace{x_1+\cdots+x_n}_{S}"#, .stixTwo, mode: .display)
         XCTAssertEqual(math.result.fontResources.first?.binarySHA256.hex, "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c")
-        let text = try pdf(#"\overbrace{a+\cdots+a}^{n\text{ terms}}"#, .openType, mode: .display)
+        let text = try pdf(#"\overbrace{a+\cdots+a}^{n\text{ terms}}"#, .stixTwo, mode: .display)
         XCTAssertEqual(text.result.fontResources.count, 1 + OpenTypeMathFace.stixTwo.textFaces.count)
     }
 
@@ -178,12 +178,12 @@ final class HeadlessOneRouteTests: XCTestCase {
             (#"\def\f{\begin{matrix}a&b\\c&d\end{matrix}}\f"#, []), (#"\def\f{\hat{x}}\f"#, []), (#"\def\f{\sum_{i}}\f"#, []),
         ]
         for (tex, expected) in cases {
-            for backend in [HeadlessBackend.kaTeXFonts, .openType] { _ = try pdf(tex, backend) }
+            for backend in [MathFont.kaTeXFonts, .stixTwo] { _ = try pdf(tex, backend) }
             let xml = try markup(tex)
             XCTAssertTrue(xml.contains("<math"), xml)
             for fragment in expected { XCTAssertTrue(xml.contains(fragment), "\(tex): \(xml)") }
         }
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] { _ = try pdf(#"\overrightarrow{xy}"#, backend) }
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] { _ = try pdf(#"\overrightarrow{xy}"#, backend) }
         for tex in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#, #"\cdots,"#] { rejects(tex) }
         rejects(#"\big{(}"#, budgets: .init(tokens: 1))
     }
@@ -191,8 +191,8 @@ final class HeadlessOneRouteTests: XCTestCase {
     /// The lab expressions in both modes, with braces, dots and text.
     func testLabExpressionsInBothModes() throws {
         for tex in [#"\underbrace{x_1+\cdots+x_n}_{S}"#, #"\overbrace{a+\cdots+a}^{n\text{ terms}}"#] {
-            for mode in [HeadlessMode.inline, .display] {
-                for backend in [HeadlessBackend.kaTeXFonts, .openType] { _ = try pdf(tex, backend, mode: mode) }
+            for mode in [MathMode.inline, .display] {
+                for backend in [MathFont.kaTeXFonts, .stixTwo] { _ = try pdf(tex, backend, mode: mode) }
                 let xml = try markup(tex, mode: mode)
                 XCTAssertTrue(xml.contains("<munder") || xml.contains("<mover"), xml)
                 XCTAssertTrue(xml.contains("⋯"), xml)
@@ -213,7 +213,7 @@ final class HeadlessOneRouteTests: XCTestCase {
             (#"\def\f#1{#1}x\f{\notin}A"#, "∉"),
         ]
         for (tex, expected) in cases {
-            for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+            for backend in [MathFont.kaTeXFonts, .stixTwo] {
                 let rendered = try pdf(tex, backend)
                 XCTAssertTrue(rendered.nodes.contains { $0.negatedRelationIntent != nil }, tex)
             }
@@ -237,10 +237,10 @@ final class HeadlessOneRouteTests: XCTestCase {
                        #"x\enspace y"#, #"x\enskip y"#, #"x\quad y"#, #"x\qquad y"#, #"\def\s{\quad}x\s y"#,
                        #"x=1\quad\text{for }n>0"#, #"n>0\quad\text{and}\quad x\in A"#, #"x\quad\langle a\rangle"#]
         for tex in sources {
-            for backend in [HeadlessBackend.kaTeXFonts, .openType] { _ = try pdf(tex, backend) }
+            for backend in [MathFont.kaTeXFonts, .stixTwo] { _ = try pdf(tex, backend) }
             XCTAssertTrue(try markup(tex).contains("mspace"), tex)
         }
-        for backend in [HeadlessBackend.kaTeXFonts, .openType] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo] {
             let plain = try XCTUnwrap(try pdf("xy", backend).result.nativeLayout).displayList.metrics.advance.value
             let spaced = try XCTUnwrap(try pdf(#"x\quad y"#, backend).result.nativeLayout).displayList.metrics.advance.value
             XCTAssertGreaterThan(spaced, plain)
@@ -249,7 +249,7 @@ final class HeadlessOneRouteTests: XCTestCase {
 
     func testAngleDelimiters() throws {
         for tex in [#"\langle a+b\rangle+(x_i)+[y^2]+|z|"#, "⟨a⟩"] {
-            for backend in [HeadlessBackend.kaTeXFonts, .openType] { _ = try pdf(tex, backend, mode: .display) }
+            for backend in [MathFont.kaTeXFonts, .stixTwo] { _ = try pdf(tex, backend, mode: .display) }
             let xml = try markup(tex, mode: .display)
             XCTAssertTrue(xml.contains("⟨") && xml.contains("⟩"), xml)
         }

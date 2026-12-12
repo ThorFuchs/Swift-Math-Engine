@@ -1,13 +1,13 @@
-# ``SwiftMathStructural``
+# ``SwiftMathML``
 
 Convert TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
 
 ## Overview
 
-`SwiftMathStructural` is the portable entry point of Swift Math Engine. It parses the TeX that KaTeX accepts, with KaTeX's macros, environments and render options, and writes Presentation MathML with the stylesheet the markup needs. It runs on macOS, iOS and Linux and draws nothing, so it needs no fonts.
+`SwiftMathML` is the portable entry point of Swift Math Engine. It parses the TeX that KaTeX accepts, with KaTeX's macros, environments and render options, and writes Presentation MathML with the stylesheet the markup needs. It runs on macOS, iOS and Linux and draws nothing, so it needs no fonts.
 
 ```swift
-import SwiftMathStructural
+import SwiftMathML
 
 let document = try MathMLEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
 html += document.markup          // <math …>…</math>
@@ -19,6 +19,8 @@ To draw formulas as SVG, PDF or PNG, use `SwiftMathNative`; to show them in Swif
 ### Options and errors
 
 ``RenderOptions`` holds KaTeX's render options: macros, `throwOnError` and `errorColor`, `trust`, `maxSize`, `maxExpand` and the others. By default a formula that does not parse throws ``MathMLFailure``. With `throwOnError` set to false it renders as its source text in the error colour, and its errors are in ``MathMLDocument/diagnostics``.
+
+There is no `strict` option. KaTeX's non-strict constructs that SwiftMath implements, such as a trailing `%` comment, are accepted without a warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in math mode (an `é` outside `\text`) are rejected as unsupported, where KaTeX's default accepts them with a warning.
 
 ``EngineBudgets`` bounds the work of one render, so that formulas from untrusted sources cannot exhaust time or memory. The defaults suit such input.
 
@@ -45,8 +47,6 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 
 - ``Diagnostic``
 - ``SourceSpan``
-- ``SourceKey``
-- ``Backend``
 - ``ContractError``
 
 ### Geometry

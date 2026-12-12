@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's old font switches (\rm, \bf, \it, \sf, \tt, \cal) and brace groups in text.
 final class OldFontSwitchTests: XCTestCase {

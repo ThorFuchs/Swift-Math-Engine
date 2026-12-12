@@ -13,7 +13,7 @@ public struct Measure<Unit: MathUnit>: Codable, Hashable, Sendable {
     /// The length as a number of units.
     public let value: Double
     /// A length; throws ``ContractError/invalid(_:)`` for an infinite or NaN value.
-    public init(_ value: Double) throws {
+    package init(_ value: Double) throws {
         guard value.isFinite else { throw ContractError.invalid("Nonfinite dimension") }
         self.value = value
     }
@@ -42,7 +42,7 @@ public struct MathPoint: Codable, Hashable, Sendable {
     /// The distance above the baseline; negative below it.
     public let y: DrawingPoints
     /// A point from its coordinates.
-    public init(x: DrawingPoints, y: DrawingPoints) { self.x = x; self.y = y }
+    package init(x: DrawingPoints, y: DrawingPoints) { self.x = x; self.y = y }
 }
 
 /// A rectangle in the coordinates of ``MathPoint``.
@@ -54,12 +54,12 @@ public struct MathRect: Codable, Hashable, Sendable {
     /// The height; not negative.
     public let height: DrawingPoints
     /// A rectangle; throws ``ContractError/invalid(_:)`` for a negative width or height.
-    public init(origin: MathPoint, width: DrawingPoints, height: DrawingPoints) throws {
+    package init(origin: MathPoint, width: DrawingPoints, height: DrawingPoints) throws {
         guard width.value >= 0, height.value >= 0 else { throw ContractError.invalid("Negative rectangle extent") }
         self.origin = origin; self.width = width; self.height = height
     }
     private enum CodingKeys: String, CodingKey { case origin, width, height }
-    /// Decodes a rectangle and checks it as ``init(origin:width:height:)`` does.
+    /// Decodes a rectangle; throws ``ContractError/invalid(_:)`` for a negative width or height.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(origin: c.decode(MathPoint.self, forKey: .origin),
@@ -84,7 +84,7 @@ public struct FormulaMetrics: Codable, Hashable, Sendable {
     public let inkBounds: MathRect
     /// Metrics from their parts; throws ``ContractError/invalid(_:)`` for a
     /// negative advance, ascent or descent.
-    public init(advance: DrawingPoints, ascent: DrawingPoints, descent: DrawingPoints,
+    package init(advance: DrawingPoints, ascent: DrawingPoints, descent: DrawingPoints,
                 mathAxis: DrawingPoints, inkBounds: MathRect) throws {
         guard advance.value >= 0, ascent.value >= 0, descent.value >= 0 else {
             throw ContractError.invalid("Negative formula advance/ascent/descent")

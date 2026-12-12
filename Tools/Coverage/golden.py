@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GOLDEN = os.path.normpath(os.path.join(HERE, '..', '..', 'Docs', 'Coverage', 'golden'))
 TARGETS = {'mathml': ('mathml.txt', None),
            'native-katex-fonts': ('native-katex-fonts.txt', 'kaTeXFonts'),
-           'native-opentype': ('native-opentype.txt', 'openType'),
+           'native-opentype': ('native-opentype.txt', 'stixTwo'),
            'native-ibm-plex': ('native-ibm-plex.txt', 'ibmPlex')}
 SHOWN = 15
 

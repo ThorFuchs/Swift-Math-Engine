@@ -38,7 +38,7 @@ package struct TeXCompiler: CompatibilityCompiling {
     package func compile(_ request: CompileRequest) throws -> CompileOutcome {
         let source = request.sources.primary
         func reject(_ code: Diagnostic.Code, _ message: String, _ range: Range<Int>) -> CompileOutcome {
-            .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,
+            .rejected([.init(code: code, severity: .error, component: .source, sourceProfile: source.profile,
                 spans: [.init(source: source.key, start: range.lowerBound, end: range.upperBound)], message: message)])
         }
         guard request.registry == registry.identity, source.profile == registry.manifest.sourceProfile else {
@@ -66,7 +66,7 @@ package struct TeXCompiler: CompatibilityCompiling {
         } catch ContractError.limitExceeded(let budget) {
             return reject(.resourceExhausted, "Notation/source budget exhausted: " + budget, parser?.currentRange ?? 0..<0)
         } catch ContractError.invalid(let message) {
-            return .rejected([.init(code: .invalidNotation, severity: .error, backend: .notation,
+            return .rejected([.init(code: .invalidNotation, severity: .error, component: .notation,
                 sourceProfile: source.profile, spans: [], message: message)])
         }
     }

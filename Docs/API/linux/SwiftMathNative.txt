@@ -1,17 +1,3 @@
-Backend.core: case core
-Backend.init(rawValue:): init?(rawValue: String)
-Backend.layout: case layout
-Backend.notation: case notation
-Backend.quartz: case quartz
-Backend.resources: case resources
-Backend.source: case source
-Backend: conforms to Swift.Decodable
-Backend: conforms to Swift.Encodable
-Backend: conforms to Swift.Equatable
-Backend: conforms to Swift.Hashable
-Backend: conforms to Swift.RawRepresentable
-Backend: conforms to Swift.Sendable
-Backend: enum Backend
 ContractError.invalid(_:): case invalid(String)
 ContractError.limitExceeded(_:): case limitExceeded(String)
 ContractError: conforms to Swift.Equatable
@@ -35,6 +21,20 @@ Diagnostic.Code: conforms to Swift.Hashable
 Diagnostic.Code: conforms to Swift.RawRepresentable
 Diagnostic.Code: conforms to Swift.Sendable
 Diagnostic.Code: enum Code
+Diagnostic.Component.drawing: case drawing
+Diagnostic.Component.init(rawValue:): init?(rawValue: String)
+Diagnostic.Component.layout: case layout
+Diagnostic.Component.mathML: case mathML
+Diagnostic.Component.notation: case notation
+Diagnostic.Component.resources: case resources
+Diagnostic.Component.source: case source
+Diagnostic.Component: conforms to Swift.Decodable
+Diagnostic.Component: conforms to Swift.Encodable
+Diagnostic.Component: conforms to Swift.Equatable
+Diagnostic.Component: conforms to Swift.Hashable
+Diagnostic.Component: conforms to Swift.RawRepresentable
+Diagnostic.Component: conforms to Swift.Sendable
+Diagnostic.Component: enum Component
 Diagnostic.Severity.error: case error
 Diagnostic.Severity.init(rawValue:): init?(rawValue: String)
 Diagnostic.Severity.note: case note
@@ -46,8 +46,8 @@ Diagnostic.Severity: conforms to Swift.Hashable
 Diagnostic.Severity: conforms to Swift.RawRepresentable
 Diagnostic.Severity: conforms to Swift.Sendable
 Diagnostic.Severity: enum Severity
-Diagnostic.backend: let backend: Backend
 Diagnostic.code: let code: Diagnostic.Code
+Diagnostic.component: let component: Diagnostic.Component
 Diagnostic.featureID: let featureID: String?
 Diagnostic.init(from:): init(from decoder: any Decoder) throws
 Diagnostic.message: let message: String
@@ -81,7 +81,6 @@ EngineBudgets: struct EngineBudgets
 FormulaMetrics.advance: let advance: DrawingPoints
 FormulaMetrics.ascent: let ascent: DrawingPoints
 FormulaMetrics.descent: let descent: DrawingPoints
-FormulaMetrics.init(advance:ascent:descent:mathAxis:inkBounds:): init(advance: DrawingPoints, ascent: DrawingPoints, descent: DrawingPoints, mathAxis: DrawingPoints, inkBounds: MathRect) throws
 FormulaMetrics.init(from:): init(from decoder: any Decoder) throws
 FormulaMetrics.inkBounds: let inkBounds: MathRect
 FormulaMetrics.mathAxis: let mathAxis: DrawingPoints
@@ -91,121 +90,30 @@ FormulaMetrics: conforms to Swift.Equatable
 FormulaMetrics: conforms to Swift.Hashable
 FormulaMetrics: conforms to Swift.Sendable
 FormulaMetrics: struct FormulaMetrics
-HeadlessBackend.ibmPlex: case ibmPlex
-HeadlessBackend.init(rawValue:): init?(rawValue: String)
-HeadlessBackend.kaTeXFonts: case kaTeXFonts
-HeadlessBackend.openType: case openType
-HeadlessBackend: conforms to Swift.Equatable
-HeadlessBackend: conforms to Swift.Hashable
-HeadlessBackend: conforms to Swift.RawRepresentable
-HeadlessBackend: conforms to Swift.Sendable
-HeadlessBackend: enum HeadlessBackend
-HeadlessBudgets: typealias HeadlessBudgets = EngineBudgets
-HeadlessColor.alpha: let alpha: Double
-HeadlessColor.black: static let black: HeadlessColor
-HeadlessColor.blue: let blue: Double
-HeadlessColor.clear: static let clear: HeadlessColor
-HeadlessColor.green: let green: Double
-HeadlessColor.init(red:green:blue:alpha:): init(red: Double, green: Double, blue: Double, alpha: Double = 1)
-HeadlessColor.red: let red: Double
-HeadlessColor: conforms to Swift.Sendable
-HeadlessColor: struct HeadlessColor
-HeadlessEngine.init(openTypeResources:): init(openTypeResources: HeadlessOpenTypeResources = .packaged)
-HeadlessEngine.openTypeResources: let openTypeResources: HeadlessOpenTypeResources
-HeadlessEngine.render(_:): func render(_ request: HeadlessRequest) throws -> HeadlessResult
-HeadlessEngine.write(_:to:): @discardableResult func write(_ request: HeadlessRequest, to url: URL) throws -> HeadlessResult
-HeadlessEngine: conforms to Swift.Sendable
-HeadlessEngine: struct HeadlessEngine
-HeadlessFailure.diagnostics: let diagnostics: [Diagnostic]
-HeadlessFailure.message: let message: String
-HeadlessFailure.stage: let stage: HeadlessStage
-HeadlessFailure: conforms to Swift.Error
-HeadlessFailure: conforms to Swift.Sendable
-HeadlessFailure: struct HeadlessFailure
-HeadlessMode.display: case display
-HeadlessMode.init(rawValue:): init?(rawValue: String)
-HeadlessMode.inline: case inline
-HeadlessMode: conforms to Swift.Equatable
-HeadlessMode: conforms to Swift.Hashable
-HeadlessMode: conforms to Swift.RawRepresentable
-HeadlessMode: conforms to Swift.Sendable
-HeadlessMode: enum HeadlessMode
-HeadlessOpenTypeFontData.init(math:textFaces:): init(math: Data?, textFaces: [HeadlessTextFace : Data] = [:])
-HeadlessOpenTypeFontData.math: let math: Data?
-HeadlessOpenTypeFontData.textFaces: let textFaces: [HeadlessTextFace : Data]
-HeadlessOpenTypeFontData: conforms to Swift.Sendable
-HeadlessOpenTypeFontData: struct HeadlessOpenTypeFontData
-HeadlessOpenTypeResources.packaged: case packaged
-HeadlessOpenTypeResources.supplied(_:): case supplied(HeadlessOpenTypeFontData)
-HeadlessOpenTypeResources: conforms to Swift.Sendable
-HeadlessOpenTypeResources: enum HeadlessOpenTypeResources
-HeadlessOutput.pdf(_:): case pdf(HeadlessBackend)
-HeadlessOutput.png(_:pixelsPerPoint:): case png(HeadlessBackend, pixelsPerPoint: Double)
-HeadlessOutput.presentationMathML: case presentationMathML
-HeadlessOutput.svg(_:): case svg(HeadlessBackend)
-HeadlessOutput: conforms to Swift.Sendable
-HeadlessOutput: enum HeadlessOutput
-HeadlessRequest.background: let background: HeadlessColor
-HeadlessRequest.budgets: let budgets: HeadlessBudgets
-HeadlessRequest.documentID: let documentID: String
-HeadlessRequest.foreground: let foreground: HeadlessColor
-HeadlessRequest.init(tex:mode:output:pointSize:padding:foreground:background:maxPixels:budgets:options:documentID:revision:): init(tex source: String, mode: HeadlessMode = .inline, output: HeadlessOutput, pointSize: Double = 20, padding: Double = 2, foreground: HeadlessColor = .black, background: HeadlessColor = .clear, maxPixels: Int = 16_777_216, budgets: HeadlessBudgets = .init(), options: RenderOptions = .init(), documentID: String = "headless", revision: UInt64 = 0)
-HeadlessRequest.maxPixels: let maxPixels: Int
-HeadlessRequest.mode: let mode: HeadlessMode
-HeadlessRequest.options: let options: RenderOptions
-HeadlessRequest.output: let output: HeadlessOutput
-HeadlessRequest.padding: let padding: Double
-HeadlessRequest.pointSize: let pointSize: Double
-HeadlessRequest.revision: let revision: UInt64
-HeadlessRequest.source: let source: String
-HeadlessRequest: conforms to Swift.Sendable
-HeadlessRequest: struct HeadlessRequest
-HeadlessResult.backend: let backend: HeadlessBackend?
-HeadlessResult.compilerProducer: let compilerProducer: String
-HeadlessResult.data: var data: Data { get }
-HeadlessResult.diagnostics: var diagnostics: [Diagnostic] { get }
-HeadlessResult.macros: var macros: [String : String] { get }
-HeadlessResult.mathMLProducer: let mathMLProducer: String?
-HeadlessResult.mediaType: let mediaType: String
-HeadlessResult.metrics: let metrics: FormulaMetrics?
-HeadlessResult.rendererRevision: let rendererRevision: String?
-HeadlessResult.stylesheet: let stylesheet: String?
-HeadlessResult.viewport: let viewport: HeadlessViewport?
-HeadlessResult: conforms to Swift.Sendable
-HeadlessResult: struct HeadlessResult
-HeadlessStage.cancelled: case cancelled
-HeadlessStage.drawing: case drawing
-HeadlessStage.init(rawValue:): init?(rawValue: String)
-HeadlessStage.layout: case layout
-HeadlessStage.mathML: case mathML
-HeadlessStage.output: case output
-HeadlessStage.projection: case projection
-HeadlessStage.request: case request
-HeadlessStage.resources: case resources
-HeadlessStage.source: case source
-HeadlessStage: conforms to Swift.Equatable
-HeadlessStage: conforms to Swift.Hashable
-HeadlessStage: conforms to Swift.RawRepresentable
-HeadlessStage: conforms to Swift.Sendable
-HeadlessStage: enum HeadlessStage
-HeadlessTextFace.bold: case bold
-HeadlessTextFace.boldItalic: case boldItalic
-HeadlessTextFace.init(rawValue:): init?(rawValue: String)
-HeadlessTextFace.italic: case italic
-HeadlessTextFace.regular: case regular
-HeadlessTextFace: conforms to Swift.Equatable
-HeadlessTextFace: conforms to Swift.Hashable
-HeadlessTextFace: conforms to Swift.RawRepresentable
-HeadlessTextFace: conforms to Swift.Sendable
-HeadlessTextFace: enum HeadlessTextFace
-HeadlessViewport.baselineX: let baselineX: Double
-HeadlessViewport.baselineY: let baselineY: Double
-HeadlessViewport.height: let height: Double
-HeadlessViewport.pixelHeight: let pixelHeight: Int?
-HeadlessViewport.pixelWidth: let pixelWidth: Int?
-HeadlessViewport.width: let width: Double
-HeadlessViewport: conforms to Swift.Sendable
-HeadlessViewport: struct HeadlessViewport
+FormulaRenderer.fontResources: let fontResources: MathFontResources
+FormulaRenderer.init(fontResources:): init(fontResources: MathFontResources = .packaged)
+FormulaRenderer.render(_:): func render(_ request: RenderRequest) throws -> RenderResult
+FormulaRenderer.write(_:to:): @discardableResult func write(_ request: RenderRequest, to url: URL) throws -> RenderResult
+FormulaRenderer: conforms to Swift.Sendable
+FormulaRenderer: struct FormulaRenderer
+MathFont.ibmPlex: case ibmPlex
+MathFont.init(rawValue:): init?(rawValue: String)
+MathFont.kaTeXFonts: case kaTeXFonts
+MathFont.stixTwo: case stixTwo
+MathFont: conforms to Swift.Equatable
+MathFont: conforms to Swift.Hashable
+MathFont: conforms to Swift.RawRepresentable
+MathFont: conforms to Swift.Sendable
+MathFont: enum MathFont
+MathFontData.init(math:textFaces:): init(math: Data?, textFaces: [TextFace : Data] = [:])
+MathFontData.math: let math: Data?
+MathFontData.textFaces: let textFaces: [TextFace : Data]
+MathFontData: conforms to Swift.Sendable
+MathFontData: struct MathFontData
+MathFontResources.packaged: case packaged
+MathFontResources.supplied(_:): case supplied(MathFontData)
+MathFontResources: conforms to Swift.Sendable
+MathFontResources: enum MathFontResources
 MathMode.display: case display
 MathMode.init(rawValue:): init?(rawValue: String)
 MathMode.inline: case inline
@@ -217,7 +125,6 @@ MathMode: conforms to Swift.RawRepresentable
 MathMode: conforms to Swift.Sendable
 MathMode: enum MathMode
 MathPoint.init(from:): init(from decoder: any Decoder) throws
-MathPoint.init(x:y:): init(x: DrawingPoints, y: DrawingPoints)
 MathPoint.x: let x: DrawingPoints
 MathPoint.y: let y: DrawingPoints
 MathPoint: conforms to Swift.Decodable
@@ -228,7 +135,6 @@ MathPoint: conforms to Swift.Sendable
 MathPoint: struct MathPoint
 MathRect.height: let height: DrawingPoints
 MathRect.init(from:): init(from decoder: any Decoder) throws
-MathRect.init(origin:width:height:): init(origin: MathPoint, width: DrawingPoints, height: DrawingPoints) throws
 MathRect.origin: let origin: MathPoint
 MathRect.width: let width: DrawingPoints
 MathRect: conforms to Swift.Decodable
@@ -240,7 +146,6 @@ MathRect: struct MathRect
 MathUnit: conforms to Swift.Sendable
 MathUnit: protocol MathUnit : Sendable
 Measure.encode(to:): func encode(to encoder: any Encoder) throws
-Measure.init(_:): init(_ value: Double) throws
 Measure.init(from:): init(from decoder: any Decoder) throws
 Measure.value: let value: Double
 Measure.zero: static var zero: Measure<Unit> { get }
@@ -250,6 +155,42 @@ Measure: conforms to Swift.Equatable
 Measure: conforms to Swift.Hashable
 Measure: conforms to Swift.Sendable
 Measure: struct Measure<Unit> where Unit : MathUnit
+OutputFormat.pdf(_:): case pdf(MathFont)
+OutputFormat.png(_:pixelsPerPoint:): case png(MathFont, pixelsPerPoint: Double)
+OutputFormat.presentationMathML: case presentationMathML
+OutputFormat.svg(_:): case svg(MathFont)
+OutputFormat: conforms to Swift.Sendable
+OutputFormat: enum OutputFormat
+RGBAColor.alpha: let alpha: Double
+RGBAColor.black: static let black: RGBAColor
+RGBAColor.blue: let blue: Double
+RGBAColor.clear: static let clear: RGBAColor
+RGBAColor.green: let green: Double
+RGBAColor.init(red:green:blue:alpha:): init(red: Double, green: Double, blue: Double, alpha: Double = 1)
+RGBAColor.red: let red: Double
+RGBAColor: conforms to Swift.Sendable
+RGBAColor: struct RGBAColor
+RenderFailure.Stage.cancelled: case cancelled
+RenderFailure.Stage.drawing: case drawing
+RenderFailure.Stage.init(rawValue:): init?(rawValue: String)
+RenderFailure.Stage.layout: case layout
+RenderFailure.Stage.mathML: case mathML
+RenderFailure.Stage.output: case output
+RenderFailure.Stage.projection: case projection
+RenderFailure.Stage.request: case request
+RenderFailure.Stage.resources: case resources
+RenderFailure.Stage.source: case source
+RenderFailure.Stage: conforms to Swift.Equatable
+RenderFailure.Stage: conforms to Swift.Hashable
+RenderFailure.Stage: conforms to Swift.RawRepresentable
+RenderFailure.Stage: conforms to Swift.Sendable
+RenderFailure.Stage: enum Stage
+RenderFailure.diagnostics: let diagnostics: [Diagnostic]
+RenderFailure.message: let message: String
+RenderFailure.stage: let stage: Stage
+RenderFailure: conforms to Swift.Error
+RenderFailure: conforms to Swift.Sendable
+RenderFailure: struct RenderFailure
 RenderOptions.colorIsTextColor: var colorIsTextColor: Bool
 RenderOptions.errorColor: var errorColor: String
 RenderOptions.fleqn: var fleqn: Bool
@@ -268,20 +209,40 @@ RenderOptions: conforms to Swift.Equatable
 RenderOptions: conforms to Swift.Hashable
 RenderOptions: conforms to Swift.Sendable
 RenderOptions: struct RenderOptions
-SourceKey.documentID: let documentID: String
-SourceKey.init(documentID:revision:): init(documentID: String, revision: UInt64)
-SourceKey.init(from:): init(from decoder: any Decoder) throws
-SourceKey.revision: let revision: UInt64
-SourceKey: conforms to Swift.Decodable
-SourceKey: conforms to Swift.Encodable
-SourceKey: conforms to Swift.Equatable
-SourceKey: conforms to Swift.Hashable
-SourceKey: conforms to Swift.Sendable
-SourceKey: struct SourceKey
+RenderRequest.background: let background: RGBAColor
+RenderRequest.budgets: let budgets: EngineBudgets
+RenderRequest.foreground: let foreground: RGBAColor
+RenderRequest.init(tex:mode:output:pointSize:padding:foreground:background:maxPixels:budgets:options:): init(tex source: String, mode: MathMode = .inline, output: OutputFormat, pointSize: Double = 20, padding: Double = 2, foreground: RGBAColor = .black, background: RGBAColor = .clear, maxPixels: Int = 16_777_216, budgets: EngineBudgets = .init(), options: RenderOptions = .init())
+RenderRequest.maxPixels: let maxPixels: Int
+RenderRequest.mode: let mode: MathMode
+RenderRequest.options: let options: RenderOptions
+RenderRequest.output: let output: OutputFormat
+RenderRequest.padding: let padding: Double
+RenderRequest.pointSize: let pointSize: Double
+RenderRequest.source: let source: String
+RenderRequest: conforms to Swift.Sendable
+RenderRequest: struct RenderRequest
+RenderResult.data: var data: Data { get }
+RenderResult.diagnostics: var diagnostics: [Diagnostic] { get }
+RenderResult.font: let font: MathFont?
+RenderResult.macros: var macros: [String : String] { get }
+RenderResult.mediaType: let mediaType: String
+RenderResult.metrics: let metrics: FormulaMetrics?
+RenderResult.revision: var revision: String { get }
+RenderResult.stylesheet: let stylesheet: String?
+RenderResult.viewport: let viewport: RenderViewport?
+RenderResult: conforms to Swift.Sendable
+RenderResult: struct RenderResult
+RenderViewport.baselineX: let baselineX: Double
+RenderViewport.baselineY: let baselineY: Double
+RenderViewport.height: let height: Double
+RenderViewport.pixelHeight: let pixelHeight: Int?
+RenderViewport.pixelWidth: let pixelWidth: Int?
+RenderViewport.width: let width: Double
+RenderViewport: conforms to Swift.Sendable
+RenderViewport: struct RenderViewport
 SourceSpan.end: let end: Int
 SourceSpan.init(from:): init(from decoder: any Decoder) throws
-SourceSpan.init(source:start:end:): init(source: SourceKey, start: Int, end: Int)
-SourceSpan.source: let source: SourceKey
 SourceSpan.start: let start: Int
 SourceSpan: conforms to Swift.Decodable
 SourceSpan: conforms to Swift.Encodable
@@ -289,14 +250,24 @@ SourceSpan: conforms to Swift.Equatable
 SourceSpan: conforms to Swift.Hashable
 SourceSpan: conforms to Swift.Sendable
 SourceSpan: struct SourceSpan
+TextFace.bold: case bold
+TextFace.boldItalic: case boldItalic
+TextFace.init(rawValue:): init?(rawValue: String)
+TextFace.italic: case italic
+TextFace.regular: case regular
+TextFace: conforms to Swift.Equatable
+TextFace: conforms to Swift.Hashable
+TextFace: conforms to Swift.RawRepresentable
+TextFace: conforms to Swift.Sendable
+TextFace: enum TextFace
 TrustPolicy.all: static let all: TrustPolicy
-TrustPolicy.commands: static let commands: Set<String>
 TrustPolicy.commands: var commands: Set<String>
 TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)
 TrustPolicy.init(from:): init(from decoder: any Decoder) throws
 TrustPolicy.links: static let links: TrustPolicy
 TrustPolicy.none: static let none: TrustPolicy
 TrustPolicy.protocols: var protocols: Set<String>?
+TrustPolicy.trustableCommands: static let trustableCommands: Set<String>
 TrustPolicy: conforms to Swift.Decodable
 TrustPolicy: conforms to Swift.Encodable
 TrustPolicy: conforms to Swift.Equatable

@@ -84,7 +84,7 @@ package struct KaTeXLayout: MathLayingOut {
         return nil
     }
     private func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = [], sourceProfile: SourceProfile = .katex019) -> Diagnostic {
-        .init(code: code, severity: .error, backend: .layout, sourceProfile: sourceProfile, spans: spans, message: message)
+        .init(code: code, severity: .error, component: .layout, sourceProfile: sourceProfile, spans: spans, message: message)
     }
 }
 

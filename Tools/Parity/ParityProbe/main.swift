@@ -58,7 +58,7 @@ let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="h
     let decoder = JSONDecoder()
     let samples = try String(contentsOfFile: samplesPath, encoding: .utf8).split(separator: "\n")
         .map { try decoder.decode(Sample.self, from: Data($0.utf8)) }
-    let ours = HeadlessEngine()
+    let ours = FormulaRenderer()
     let size = 100.0
     var rows: [Row] = []
     for sample in samples {
@@ -87,7 +87,7 @@ let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="h
         }
         if let mode = row.mode {
             do {
-                let result = try ours.render(HeadlessRequest(tex: sample.source, mode: mode == "display" ? .display : .inline,
+                let result = try ours.render(RenderRequest(tex: sample.source, mode: mode == "display" ? .display : .inline,
                                                              output: .svg(.kaTeXFonts), pointSize: size))
                 if let m = result.metrics {
                     row.ours = Box(width: m.advance.value / size, height: m.ascent.value / size, depth: m.descent.value / size)

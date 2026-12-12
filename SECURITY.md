@@ -4,7 +4,7 @@
 
 Please report vulnerabilities privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability**. Do not open a public issue for them.
 
-Include the input that triggers the problem (the TeX source, the render options and budgets, and the product: `SwiftMathStructural`, `SwiftMathNative` or `SwiftMathSwiftUI`), the platform, and what happens. The maintainer aims to answer within a week. Once a fix is released, the advisory is published with credit to the reporter unless they prefer otherwise.
+Include the input that triggers the problem (the TeX source, the render options and budgets, and the product: `SwiftMathML`, `SwiftMathNative` or `SwiftMathSwiftUI`), the platform, and what happens. The maintainer aims to answer within a week. Once a fix is released, the advisory is published with credit to the reporter unless they prefer otherwise.
 
 ## Supported versions
 

@@ -6,11 +6,11 @@ import SwiftMathQuartz
 /// L/E create an artifact only for the exact laid-out result they present.
 package struct MathFormulaView: View {
     package let outcome: NativeOutcome
-    package let artifact: QuartzPDFArtifact?
+    package let artifact: RenderedFormula?
     package let accessibilityDescription: String
     package let drawDiagnostics: [Diagnostic]
 
-    package init(outcome: NativeOutcome, artifact: QuartzPDFArtifact? = nil,
+    package init(outcome: NativeOutcome, artifact: RenderedFormula? = nil,
                 accessibilityDescription: String, drawDiagnostics: [Diagnostic] = []) throws {
         if let artifact {
             guard case .laidOut(let layout) = outcome, layout.displayList == artifact.receipt.displayList,
@@ -44,7 +44,7 @@ package struct MathFormulaView: View {
 
     package var body: some View {
         if let artifact {
-            MathDisplayListView(artifact: artifact, accessibilityDescription: accessibilityDescription)
+            RenderedFormulaView(artifact, accessibilityLabel: accessibilityDescription)
         } else {
             ContentUnavailableView {
                 Label(status, systemImage: "function")

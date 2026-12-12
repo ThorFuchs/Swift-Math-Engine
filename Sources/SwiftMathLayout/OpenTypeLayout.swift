@@ -95,7 +95,7 @@ package struct OpenTypeLayout: MathLayingOut {
         }
     }
     private func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
-        .init(code:code,severity:.error,backend:.layout,sourceProfile:projection.document.draft.sources.primary.profile,spans:spans,message:message)
+        .init(code:code,severity:.error,component: .layout,sourceProfile:projection.document.draft.sources.primary.profile,spans:spans,message:message)
     }
 }
 

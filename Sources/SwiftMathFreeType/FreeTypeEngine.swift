@@ -10,14 +10,14 @@ import SwiftMathSVG
 import SwiftMathEngine
 
 /// The one grammar's native route on FreeType, HarfBuzz and Cairo. It follows
-/// HeadlessEngine's latest profile: the same compiler, layouts and route order,
+/// FormulaRenderer's latest profile: the same compiler, layouts and route order,
 /// with FreeType in place of Core Text and Cairo in place of Quartz.
 ///
 /// The engine keeps its font owners between calls and is bound to the thread
 /// that created it.
 package final class FreeTypeEngine {
     package static let revision = "SM07.FreeType.Cairo.display-list.v1"
-    package enum Backend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
+    package enum Backend: String, Sendable { case kaTeXFonts, stixTwo, ibmPlex }
     package enum Output: Sendable { case svg, pdf, png(pixelsPerPoint: Double) }
     package enum Stage: String, Sendable { case request, source, projection, resources, layout, drawing }
     package struct Failure: Error, Sendable {
@@ -93,7 +93,7 @@ package final class FreeTypeEngine {
         }
     }
 
-    /// Compiles and lays out one source, as HeadlessEngine.renderLatest does.
+    /// Compiles and lays out one source, as FormulaRenderer.renderLatest does.
     package func layout(_ source: String, mode: MathMode = .inline, backend: Backend, pointSize: Double = 20) throws -> LayoutResult {
         let document = SourceDocument(key: .init(documentID: "math", revision: 0), text: source, profile: .katex0191)
         return try layout(document, mode: mode, backend: backend, pointSize: pointSize, budgets: .init()) { layout, _ in layout }
@@ -114,10 +114,10 @@ package final class FreeTypeEngine {
             let spaces = try stage(.resources) { try kaTeXTextSpaces(fonts) }
             let outcome = try stage(.layout) { try KaTeXLayout(metrics: fonts.metrics).layoutWithText(document, spaces: spaces, nominalSize: size) }
             return try body(requireLayout(outcome), fonts.outline)
-        case .openType, .ibmPlex:
+        case .stixTwo, .ibmPlex:
             // The text faces are opened only when the formula has text; without
             // text the same layout draws with the math face alone.
-            let face: OpenTypeMathFace = backend == .openType ? .stixTwo : .ibmPlex
+            let face: OpenTypeMathFace = backend == .stixTwo ? .stixTwo : .ibmPlex
             if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
                 return try sharedText(document, face: face, size: size, body: body)
             }

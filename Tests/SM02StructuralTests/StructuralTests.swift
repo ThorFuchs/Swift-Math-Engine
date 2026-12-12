@@ -2,7 +2,7 @@ import XCTest
 import SwiftMathModel
 import SwiftMathCatalog
 import SwiftMathMathML
-import SwiftMathStructural
+import SwiftMathML
 
 final class StructuralTests: XCTestCase {
     func testLiveStagesAndHistoricalRefusals() throws {

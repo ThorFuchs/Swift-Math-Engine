@@ -62,7 +62,7 @@ package struct CoreExporter: CoreExporting {
 
     private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
-            .init(code: code, severity: .error, backend: .core,
+            .init(code: code, severity: .error, component: .mathML,
                   sourceProfile: notation.draft.sources.primary.profile,
                   featureID: registry.manifest.atomContractRevision == FeatureContract.revision ? "core-features" : "core-first-slice",
                   spans: spans ?? node?.origin.spans ?? [], message: message)
@@ -1061,7 +1061,7 @@ package struct CoreExporter: CoreExporting {
                 ? "Direct structural Core export with finite generated table-cell alignment when present; no external stylesheet or exact-font closure is certified."
                 : "Direct structural Core export; no CSS recipe or exact-font closure is required or certified. Browser metrics and KaTeX pixel equivalence are unverified."
             var notes: [Diagnostic] = [
-                    .init(code: .fidelityLoss, severity: .note, backend: .core, sourceProfile: source.profile,
+                    .init(code: .fidelityLoss, severity: .note, component: .mathML, sourceProfile: source.profile,
                         message: structuralNote)
                 ]
             if target == .presentationW23 {
@@ -1075,18 +1075,18 @@ package struct CoreExporter: CoreExporting {
                     }
                 }
                 if !spans.isEmpty {
-                    notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                    notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                         featureID: "presentation-w23-gap-rounding", spans: spans,
                         message: "W23 authored gap values are rounded half-even to eighteen decimal em places; exact source values and owners remain retained."))
                 }
             }
             if !roundedLengthSpans.isEmpty {
-                notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-convergence-rational", spans: roundedLengthSpans,
                     message: "W19 logical rational fraction lengths are rounded half-even to eighteen decimal em places; physical/browser equivalence is unverified."))
             }
             if tableContext, notation.draft.nodes.contains(where: { if case .table = $0.kind { true } else { false } }) {
-                notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-tables", message: "Logical table rows, cell styles and finite text alignment are exported; browser spacing, native geometry and accessibility are unverified."))
             }
             if supportsW24Source {
@@ -1099,13 +1099,13 @@ package struct CoreExporter: CoreExporting {
                     displaySpans += node.origin.spans
                 }
                 if !displaySpans.isEmpty {
-                    notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                    notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                         featureID: "core-display-environments", spans: displaySpans,
                         message: "Authored unnumbered display environment, mode, rows and pair counts remain logical; native/browser spacing, tags/numbering, physical metrics and accessibility are not certified."))
                 }
             }
             if authoringContext, notation.draft.nodes.contains(where: { $0.spaceIntent != nil }) {
-                notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-authoring-spaces", message: "Explicit logical units/styles are exported; target font metrics and browser geometry are unverified."))
             }
             let featureNodes = featureContext ? notation.draft.nodes.filter { $0.decorationIntent != nil || $0.generalizedFractionIntent != nil } : []
@@ -1118,13 +1118,13 @@ package struct CoreExporter: CoreExporting {
                     }
                     featureSpans.append(contentsOf: node.origin.spans)
                 }
-                notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-features", spans: featureSpans,
                     message: (target == .presentationW23 ? outputProducer
                         : supportsW24Source ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
                         + " exports logical decorations, labels and fraction styles/fences; target fonts, stretch shape, skew/attachment, native/physical geometry, accessibility and browser rendering remain unverified."))
                 if supportsW24Source, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
-                    notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
+                    notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                         featureID: "core-continued-fraction-strut", spans: featureSpans,
                         message: "cfrac remains a distinct display fraction; its pinned numerator strut is not encoded as native geometry in logical Core."))
                 }

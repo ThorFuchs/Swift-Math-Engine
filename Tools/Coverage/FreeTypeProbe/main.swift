@@ -27,7 +27,7 @@ for line in try String(contentsOfFile: args[1], encoding: .utf8).split(separator
     let c = try JSONDecoder().decode(Case.self, from: Data(line.utf8))
     for mode in c.modes where seen.insert(mode + "\u{0}" + c.source).inserted { inputs.append((c.source, mode)) }
 }
-let backends: [FreeTypeEngine.Backend] = [.kaTeXFonts, .openType, .ibmPlex]
+let backends: [FreeTypeEngine.Backend] = [.kaTeXFonts, .stixTwo, .ibmPlex]
 let threads = args.count == 4 ? max(1, Int(args[3]) ?? 1) : ProcessInfo.processInfo.activeProcessorCount
 
 final class Results: @unchecked Sendable {

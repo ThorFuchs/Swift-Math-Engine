@@ -17,8 +17,8 @@ package enum QuartzRenderer {
 
     @discardableResult
     package static func draw(_ list: DisplayList, in context: CGContext,
-                            fonts: any NativeFontAccess, viewport: FormulaViewport,
-                            coordinates: QuartzCoordinates, foreground: CGColor) throws -> QuartzDrawReceipt {
+                            fonts: any NativeFontAccess, viewport: RenderedFormula.Viewport,
+                            coordinates: RenderedFormula.Coordinates, foreground: CGColor) throws -> QuartzDrawReceipt {
         guard list.resources == fonts.closure else {
             throw QuartzDrawingError(code: .resourceMismatch, message: "Display list/provider closure mismatch")
         }
