@@ -1163,7 +1163,8 @@ private struct OpenTypeWorker {
             plan = try OpenTypeTableGeometry.planSourceFrame(rows:cells,alignments:intent.columnAlignments,columnGaps:gaps,
                 rowGaps:rowGaps,strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:depthMinima,trailingRowGap:trailingRowGap,
                 horizontalRuleCounts:hcounts,ruleGap:OpenTypeTableRuleGeometry.horizontalRepeatGapEm*ownerSize.value,
-                columnBoundaryGaps:separatorGaps)
+                columnBoundaryGaps:separatorGaps,
+                trailingEmptyRow:diagram ? (jot:3*implicitPoint,extent:strutTop+strutDepth) : nil)
         } else {
             plan = try OpenTypeTableGeometry.plan(rows:cells,alignments:intent.columnAlignments,columnGaps:gaps,
                 rowGaps:rowGaps,strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:depthMinima)
@@ -1175,6 +1176,8 @@ private struct OpenTypeWorker {
             try append(children[index],to:&result,x:placement.x+padding,y:placement.baseline)
         }
         result.logicalBottom = plan.logicalBottom; result.logicalTop = plan.logicalTop
+        // KaTeX's mord around a diagram reaches at least to its baseline.
+        if diagram { result.logicalBottom = min(0,result.logicalBottom ?? 0); result.logicalTop = max(0,result.logicalTop ?? 0) }
         if structural, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
             let strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,

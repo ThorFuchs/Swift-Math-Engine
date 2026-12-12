@@ -125,6 +125,7 @@ extension Worker {
                 beforeGaps: before, afterGaps: after, strutHeight: 0.7 * skip, strutDepth: 0.3 * skip,
                 axis: style.parameters.axis * em,
                 interRowDepth: (intent.isAlignment || intent.environment == .gathered || diagram || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
+                trailingEmptyRow: diagram,
                 rowGaps: rowGaps, horizontalRuleCounts: horizontal, verticalRuleCounts: vertical,
                 ruleThickness: settings.rule(style.parameters.arrayRuleWidth * em, em: em),
                 repeatedHorizontalSeparation: 0.25 * em,
@@ -177,6 +178,7 @@ struct TableLayoutGeometry {
                         beforeGaps: [Double], afterGaps: [Double],
                         strutHeight: Double, strutDepth: Double, axis: Double,
                         interRowDepth: Double = 0,
+                        trailingEmptyRow: Bool = false,
                         rowGaps: [Double] = [],
                         horizontalRuleCounts: [Int] = [], verticalRuleCounts: [Int] = [],
                         ruleThickness: Double = 0,
@@ -287,7 +289,7 @@ struct TableLayoutGeometry {
                 depth = max(depth, minimumDepth)
                 residual = 0
             }
-            if r + 1 < rows.count { depth += interRowDepth }
+            if r + 1 < rows.count || trailingEmptyRow { depth += interRowDepth }
             total += height
             positions.append(total); heights.append(height); depths.append(depth)
             residuals.append(residual)
@@ -296,6 +298,10 @@ struct TableLayoutGeometry {
             try appendHorizontalBoundary(r + 1)
         }
         guard total >= 0 else { throw Unavailable.negativeLogicalExtent }
+        // cd.ts ends every line with a new row, so a diagram closes with an
+        // empty one: it counts in the axis centering but holds no box.
+        let contentBottom = total
+        if trailingEmptyRow { total += strutHeight + strutDepth }
         let offset = total / 2 + axis
         guard offset.isFinite else { throw ContractError.limitExceeded("Nonfinite table axis placement") }
         let baselines = positions.map { offset - $0 }
@@ -363,7 +369,7 @@ struct TableLayoutGeometry {
         }
         result.width = width
         // Struts are logical geometry, not ink and not extra drawing operations.
-        result.height = max(0, offset); result.depth = max(0, total - offset)
+        result.height = max(0, offset); result.depth = max(0, contentBottom - offset)
         if residuals.contains(where: { $0 < 0 }) {
             // Signed residuals move subsequent rows/the logical terminal position;
             // they do not erase the actual row-strut extents at those baselines.

@@ -45,11 +45,12 @@ enum OpenTypeTableGeometry {
                                 strutTop: Double, strutDepth: Double, axis: Double,
                                 rowDepthMinimums: [Double]? = nil,
                                 trailingRowGap: Double = 0, horizontalRuleCounts: [Int]? = nil,
-                                ruleGap: Double = 0, columnBoundaryGaps: [Double]? = nil) throws -> Plan {
+                                ruleGap: Double = 0, columnBoundaryGaps: [Double]? = nil,
+                                trailingEmptyRow: (jot: Double, extent: Double)? = nil) throws -> Plan {
         try layout(rows:rows,alignments:alignments,columnGaps:columnGaps,rowGaps:rowGaps,
                    strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:rowDepthMinimums,
                    sourceFrame:true,trailingRowGap:trailingRowGap,horizontalRuleCounts:horizontalRuleCounts,
-                   ruleGap:ruleGap,columnBoundaryGaps:columnBoundaryGaps)
+                   ruleGap:ruleGap,columnBoundaryGaps:columnBoundaryGaps,trailingEmptyRow:trailingEmptyRow)
     }
 
     private static func layout(rows: [[Cell]], alignments: [TableColumnAlignment],
@@ -57,7 +58,8 @@ enum OpenTypeTableGeometry {
                                strutTop: Double, strutDepth: Double, axis: Double,
                                rowDepthMinimums: [Double]?, sourceFrame: Bool,
                                trailingRowGap: Double, horizontalRuleCounts: [Int]?, ruleGap: Double,
-                               columnBoundaryGaps: [Double]?) throws -> Plan {
+                               columnBoundaryGaps: [Double]?,
+                               trailingEmptyRow: (jot: Double, extent: Double)? = nil) throws -> Plan {
         guard rows.count <= TableContract.maximumRows, alignments.count <= TableContract.maximumColumns,
               [strutTop,strutDepth,axis,trailingRowGap].allSatisfy(\.isFinite), strutTop >= 0, strutDepth >= 0 else {
             throw ContractError.limitExceeded("OpenType table dimensions/strut bounds")
@@ -110,6 +112,14 @@ enum OpenTypeTableGeometry {
         var widths = Array(repeating:0.0,count:alignments.count)
         var tops = Array(repeating:strutTop,count:rows.count)
         var depths = rowDepthMinimums?.map { max(strutDepth,$0) } ?? Array(repeating:strutDepth,count:rows.count)
+        if let trailing = trailingEmptyRow, !depths.isEmpty {
+            // cd.ts closes a diagram with an empty row: \jot deepens the last
+            // drawn row, and the empty row counts only in the centering.
+            guard sourceFrame, [trailing.jot,trailing.extent].allSatisfy({ $0.isFinite && $0 >= 0 }) else {
+                throw ContractError.invalid("OpenType table trailing row requires the source frame")
+            }
+            depths[depths.count-1] += trailing.jot
+        }
         var seen = Set<NodeID>()
         for (r,row) in rows.enumerated() { for (c,cell) in row.enumerated() {
             guard seen.insert(cell.nodeID).inserted else { throw ContractError.invalid("Shared OpenType table cell identity") }
@@ -144,7 +154,7 @@ enum OpenTypeTableGeometry {
                 }
                 guard cursor.isFinite else { throw ContractError.limitExceeded("OpenType table flow overflow") }
             }
-            rawFrameBottom = -cursor
+            rawFrameBottom = -cursor-(trailingEmptyRow?.extent ?? 0)
         } else {
             baselines = [0]
             for r in 1..<rows.count {
