@@ -110,6 +110,10 @@ Phase B is done: each backend has one layout. On OpenType (STIX Two and IBM Plex
 
 So OpenType now runs one layout, the shared one. The text faces are opened only when a formula has text; without text the same layout draws with the math face alone. This keeps supplied fonts working with the math face alone. On the KaTeX fonts, the text-capable layout gives the same display list as the plain one for all 33,142 formulas without text, so it now draws every formula, and the KaTeX-font goldens did not change. The OpenType math selections (`HeadlessOpenTypeMathSelection`) and the internal source routes (`HeadlessInput`) are gone, and `HeadlessEngine.render` is one compile and one layout. `LayoutProbe`, which rebuilt the old routes from dumped Core Text measurements, is replaced by the FreeType probe, which runs the real engine on Linux.
 
+### KaTeX parity
+
+`Tools/Parity` measures one covered example per surface, documentation example and fixture (4,607 samples) with KaTeX 0.19.1 itself, through Swift-KaTeX, and with the KaTeX-font backend: height and depth from the struts of KaTeX's HTML, the width of inline formulas from its WebKit layout. CI on macOS gates the result against `Docs/Coverage/parity-katex-fonts.json`. The first run: 4,174 samples match within 0.01 em (91.7 % of the measured ones), 380 differ, and 53 are empty formulas without a strut (comments, definitions, `\nonumber`). The median difference is 0.0002 em in width and 0 in height and depth. The differences cluster in text-mode symbols (187), math symbols (60), line breaks in inline formulas, `CD` diagrams, and arrays with `\arraystretch`.
+
 ### F3: render options
 
 KaTeX's settings become one `RenderOptions` value that both public entry points accept:
