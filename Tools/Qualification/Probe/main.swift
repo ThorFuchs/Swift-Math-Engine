@@ -11,7 +11,7 @@ import SwiftMathNative
 import SwiftMathSwiftUI
 
 var failures = 0
-func check(_ name: String, _ body: () throws -> String) {
+@MainActor func check(_ name: String, _ body: () throws -> String) {
     do { print("ok    \(name): \(try body())") } catch {
         failures += 1; print("FAIL  \(name): \(error)")
     }
