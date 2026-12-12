@@ -1,0 +1,67 @@
+import Foundation
+import XCTest
+
+/// Runs the built swift-math executable as a user would.
+final class SwiftMathCLITests: XCTestCase {
+    private func run(_ arguments: [String], input: String = "") throws -> (status: Int32, out: Data, err: String) {
+        let bundle = Bundle(for: Self.self).bundleURL
+        let candidates = [bundle.appendingPathComponent("swift-math"),
+                          bundle.deletingLastPathComponent().appendingPathComponent("swift-math")]
+        let executable = try XCTUnwrap(candidates.first { FileManager.default.isExecutableFile(atPath: $0.path) })
+        let process = Process()
+        process.executableURL = executable
+        process.arguments = arguments
+        let stdin = Pipe(), stdout = Pipe(), stderr = Pipe()
+        process.standardInput = stdin; process.standardOutput = stdout; process.standardError = stderr
+        try process.run()
+        try stdin.fileHandleForWriting.write(contentsOf: Data(input.utf8))
+        try stdin.fileHandleForWriting.close()
+        let out = stdout.fileHandleForReading.readDataToEndOfFile()
+        let err = stderr.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        return (process.terminationStatus, out, String(decoding: err, as: UTF8.self))
+    }
+
+    func testVersionAndCheck() throws {
+        let version = try run(["version"])
+        XCTAssertEqual(version.status, 0)
+        XCTAssertTrue(String(decoding: version.out, as: UTF8.self).hasPrefix("swift-math"))
+        let valid = try run(["check", "-"], input: "x+1\n")
+        XCTAssertEqual(valid.status, 0); XCTAssertTrue(valid.out.isEmpty); XCTAssertEqual(valid.err, "")
+        let invalid = try run(["check", "-"], input: #"\frac{a"#)
+        XCTAssertEqual(invalid.status, 2); XCTAssertTrue(invalid.err.contains("error:"))
+        XCTAssertEqual(try run(["render", "-"], input: "x").status, 2)
+        XCTAssertEqual(try run(["render", "--format", "gif"], input: "x").status, 2)
+        XCTAssertEqual(try run(["check", "--backend", "katex"], input: "x").status, 2)
+    }
+
+    func testEveryFormatOnEveryBackend() throws {
+        for backend in ["katex", "stix", "plex"] {
+            let svg = try run(["render", "--format", "svg", "--backend", backend, "--display"], input: #"\sum_{k=1}^n \frac{1}{k^2}"#)
+            XCTAssertEqual(svg.status, 0, svg.err)
+            XCTAssertTrue(String(decoding: svg.out, as: UTF8.self).hasPrefix("<svg"))
+            let png = try run(["render", "--format", "png", "--backend", backend, "--scale", "3", "--background", "ffffff"],
+                              input: #"\text{area } \pi r^2"#)
+            XCTAssertEqual(png.status, 0, png.err)
+            XCTAssertEqual(Array(png.out.prefix(4)), [0x89, 0x50, 0x4e, 0x47])
+            let pdf = try run(["render", "--format", "pdf", "--backend", backend, "--color", "#1f4e79"], input: #"\sqrt{x}"#)
+            XCTAssertEqual(pdf.status, 0, pdf.err)
+            XCTAssertEqual(String(decoding: pdf.out.prefix(5), as: UTF8.self), "%PDF-")
+        }
+    }
+
+    func testFilesAndStylesheet() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let input = root.appendingPathComponent("formula.tex"), output = root.appendingPathComponent("math.xml")
+        let css = root.appendingPathComponent("math.css")
+        try Data(#"\frac{1}{2}"#.utf8).write(to: input)
+        let result = try run(["render", input.path, "--format", "mathml", "-o", output.path, "--stylesheet", css.path])
+        XCTAssertEqual(result.status, 0, result.err)
+        XCTAssertTrue(result.out.isEmpty)
+        XCTAssertTrue(try String(contentsOf: output, encoding: .utf8).contains("<mfrac"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: css.path))
+        XCTAssertEqual(try run(["render", input.path, "--format", "mathml", "--backend", "plex"]).status, 2)
+    }
+}

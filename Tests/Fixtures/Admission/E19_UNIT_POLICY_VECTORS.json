@@ -1,0 +1,3144 @@
+{
+  "kind": "Independent exact-rational proposal vectors, no engine output",
+  "cases": [
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pt",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 10000000
+      },
+      "token": "0.0000001em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pt",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "token": "0.05em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "token": "0.1em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "display",
+      "em": {
+        "numerator": 100000,
+        "denominator": 1
+      },
+      "token": "100000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pt",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 10000000
+      },
+      "token": "0.0000001em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pt",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "token": "0.05em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "token": "0.1em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "text",
+      "em": {
+        "numerator": 100000,
+        "denominator": 1
+      },
+      "token": "100000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pt",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 7000000
+      },
+      "token": "0.000000142857142857em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pt",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 14
+      },
+      "token": "0.071428571428571429em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 7
+      },
+      "token": "0.142857142857142857em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "script",
+      "em": {
+        "numerator": 1000000,
+        "denominator": 7
+      },
+      "token": "142857.142857142857142857em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pt",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 5000000
+      },
+      "token": "0.0000002em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pt",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "token": "0.1em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "token": "0.2em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pt",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 200000,
+        "denominator": 1
+      },
+      "token": "200000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 25400000000
+      },
+      "token": "0.000000284527559055em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 50800
+      },
+      "token": "0.142263779527559055em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 25400
+      },
+      "token": "0.28452755905511811em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "display",
+      "em": {
+        "numerator": 36135000,
+        "denominator": 127
+      },
+      "token": "284527.55905511811023622em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 25400000000
+      },
+      "token": "0.000000284527559055em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 50800
+      },
+      "token": "0.142263779527559055em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 25400
+      },
+      "token": "0.28452755905511811em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "text",
+      "em": {
+        "numerator": 36135000,
+        "denominator": 127
+      },
+      "token": "284527.55905511811023622em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 17780000000
+      },
+      "token": "0.000000406467941507em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 35560
+      },
+      "token": "0.203233970753655793em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 17780
+      },
+      "token": "0.406467941507311586em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "script",
+      "em": {
+        "numerator": 361350000,
+        "denominator": 889
+      },
+      "token": "406467.941507311586051744em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 12700000000
+      },
+      "token": "0.00000056905511811em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 25400
+      },
+      "token": "0.28452755905511811em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 12700
+      },
+      "token": "0.56905511811023622em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 72270000,
+        "denominator": 127
+      },
+      "token": "569055.118110236220472441em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2540000000
+      },
+      "token": "0.000002845275590551em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 5080
+      },
+      "token": "1.422637795275590551em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2540
+      },
+      "token": "2.845275590551181102em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "display",
+      "em": {
+        "numerator": 361350000,
+        "denominator": 127
+      },
+      "token": "2845275.590551181102362205em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2540000000
+      },
+      "token": "0.000002845275590551em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 5080
+      },
+      "token": "1.422637795275590551em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2540
+      },
+      "token": "2.845275590551181102em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "text",
+      "em": {
+        "numerator": 361350000,
+        "denominator": 127
+      },
+      "token": "2845275.590551181102362205em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1778000000
+      },
+      "token": "0.000004064679415073em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 3556
+      },
+      "token": "2.03233970753655793em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1778
+      },
+      "token": "4.064679415073115861em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "script",
+      "em": {
+        "numerator": 3613500000,
+        "denominator": 889
+      },
+      "token": "4064679.415073115860517435em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1270000000
+      },
+      "token": "0.000005690551181102em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2540
+      },
+      "token": "2.845275590551181102em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1270
+      },
+      "token": "5.690551181102362205em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cm",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 722700000,
+        "denominator": 127
+      },
+      "token": "5690551.181102362204724409em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "in",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1000000000
+      },
+      "token": "0.000007227em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "in",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2000
+      },
+      "token": "3.6135em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "display",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1000
+      },
+      "token": "7.227em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "display",
+      "em": {
+        "numerator": 7227000,
+        "denominator": 1
+      },
+      "token": "7227000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "in",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1000000000
+      },
+      "token": "0.000007227em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "in",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 2000
+      },
+      "token": "3.6135em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "text",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1000
+      },
+      "token": "7.227em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "text",
+      "em": {
+        "numerator": 7227000,
+        "denominator": 1
+      },
+      "token": "7227000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "in",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 700000000
+      },
+      "token": "0.000010324285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "in",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1400
+      },
+      "token": "5.162142857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "script",
+      "em": {
+        "numerator": 7227,
+        "denominator": 700
+      },
+      "token": "10.324285714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "script",
+      "em": {
+        "numerator": 72270000,
+        "denominator": 7
+      },
+      "token": "10324285.714285714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "in",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 500000000
+      },
+      "token": "0.000014454em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "in",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 1000
+      },
+      "token": "7.227em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7227,
+        "denominator": 500
+      },
+      "token": "14.454em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "in",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 14454000,
+        "denominator": 1
+      },
+      "token": "14454000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "bp",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000000000
+      },
+      "token": "0.000000100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "bp",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 16000
+      },
+      "token": "0.0501875em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "display",
+      "em": {
+        "numerator": 100375,
+        "denominator": 1
+      },
+      "token": "100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "bp",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000000000
+      },
+      "token": "0.000000100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "bp",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 16000
+      },
+      "token": "0.0501875em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "text",
+      "em": {
+        "numerator": 100375,
+        "denominator": 1
+      },
+      "token": "100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "bp",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 5600000000
+      },
+      "token": "0.000000143392857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "bp",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 11200
+      },
+      "token": "0.071696428571428571em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 5600
+      },
+      "token": "0.143392857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "script",
+      "em": {
+        "numerator": 1003750,
+        "denominator": 7
+      },
+      "token": "143392.857142857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "bp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 4000000000
+      },
+      "token": "0.00000020075em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "bp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 4000
+      },
+      "token": "0.20075em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "bp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 200750,
+        "denominator": 1
+      },
+      "token": "200750em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pc",
+      "style": "display",
+      "em": {
+        "numerator": 3,
+        "denominator": 2500000
+      },
+      "token": "0.0000012em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pc",
+      "style": "display",
+      "em": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "token": "0.6em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "display",
+      "em": {
+        "numerator": 6,
+        "denominator": 5
+      },
+      "token": "1.2em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "display",
+      "em": {
+        "numerator": 1200000,
+        "denominator": 1
+      },
+      "token": "1200000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pc",
+      "style": "text",
+      "em": {
+        "numerator": 3,
+        "denominator": 2500000
+      },
+      "token": "0.0000012em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pc",
+      "style": "text",
+      "em": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "token": "0.6em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "text",
+      "em": {
+        "numerator": 6,
+        "denominator": 5
+      },
+      "token": "1.2em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "text",
+      "em": {
+        "numerator": 1200000,
+        "denominator": 1
+      },
+      "token": "1200000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pc",
+      "style": "script",
+      "em": {
+        "numerator": 3,
+        "denominator": 1750000
+      },
+      "token": "0.000001714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pc",
+      "style": "script",
+      "em": {
+        "numerator": 6,
+        "denominator": 7
+      },
+      "token": "0.857142857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "script",
+      "em": {
+        "numerator": 12,
+        "denominator": 7
+      },
+      "token": "1.714285714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "script",
+      "em": {
+        "numerator": 12000000,
+        "denominator": 7
+      },
+      "token": "1714285.714285714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "pc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 3,
+        "denominator": 1250000
+      },
+      "token": "0.0000024em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "pc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 6,
+        "denominator": 5
+      },
+      "token": "1.2em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 12,
+        "denominator": 5
+      },
+      "token": "2.4em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "pc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 2400000,
+        "denominator": 1
+      },
+      "token": "2400000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "dd",
+      "style": "display",
+      "em": {
+        "numerator": 619,
+        "denominator": 5785000000
+      },
+      "token": "0.000000107000864304em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "dd",
+      "style": "display",
+      "em": {
+        "numerator": 619,
+        "denominator": 11570
+      },
+      "token": "0.053500432152117545em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "display",
+      "em": {
+        "numerator": 619,
+        "denominator": 5785
+      },
+      "token": "0.107000864304235091em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "display",
+      "em": {
+        "numerator": 123800000,
+        "denominator": 1157
+      },
+      "token": "107000.864304235090751945em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "dd",
+      "style": "text",
+      "em": {
+        "numerator": 619,
+        "denominator": 5785000000
+      },
+      "token": "0.000000107000864304em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "dd",
+      "style": "text",
+      "em": {
+        "numerator": 619,
+        "denominator": 11570
+      },
+      "token": "0.053500432152117545em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "text",
+      "em": {
+        "numerator": 619,
+        "denominator": 5785
+      },
+      "token": "0.107000864304235091em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "text",
+      "em": {
+        "numerator": 123800000,
+        "denominator": 1157
+      },
+      "token": "107000.864304235090751945em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "dd",
+      "style": "script",
+      "em": {
+        "numerator": 619,
+        "denominator": 4049500000
+      },
+      "token": "0.000000152858377577em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "dd",
+      "style": "script",
+      "em": {
+        "numerator": 619,
+        "denominator": 8099
+      },
+      "token": "0.076429188788739351em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "script",
+      "em": {
+        "numerator": 1238,
+        "denominator": 8099
+      },
+      "token": "0.152858377577478701em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "script",
+      "em": {
+        "numerator": 1238000000,
+        "denominator": 8099
+      },
+      "token": "152858.377577478701074207em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "dd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 619,
+        "denominator": 2892500000
+      },
+      "token": "0.000000214001728608em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "dd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 619,
+        "denominator": 5785
+      },
+      "token": "0.107000864304235091em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1238,
+        "denominator": 5785
+      },
+      "token": "0.214001728608470182em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "dd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 247600000,
+        "denominator": 1157
+      },
+      "token": "214001.728608470181503889em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cc",
+      "style": "display",
+      "em": {
+        "numerator": 1857,
+        "denominator": 1446250000
+      },
+      "token": "0.000001284010371651em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cc",
+      "style": "display",
+      "em": {
+        "numerator": 3714,
+        "denominator": 5785
+      },
+      "token": "0.642005185825410545em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "display",
+      "em": {
+        "numerator": 7428,
+        "denominator": 5785
+      },
+      "token": "1.284010371650821089em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "display",
+      "em": {
+        "numerator": 1485600000,
+        "denominator": 1157
+      },
+      "token": "1284010.371650821089023336em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cc",
+      "style": "text",
+      "em": {
+        "numerator": 1857,
+        "denominator": 1446250000
+      },
+      "token": "0.000001284010371651em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cc",
+      "style": "text",
+      "em": {
+        "numerator": 3714,
+        "denominator": 5785
+      },
+      "token": "0.642005185825410545em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "text",
+      "em": {
+        "numerator": 7428,
+        "denominator": 5785
+      },
+      "token": "1.284010371650821089em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "text",
+      "em": {
+        "numerator": 1485600000,
+        "denominator": 1157
+      },
+      "token": "1284010.371650821089023336em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cc",
+      "style": "script",
+      "em": {
+        "numerator": 1857,
+        "denominator": 1012375000
+      },
+      "token": "0.00000183430053093em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cc",
+      "style": "script",
+      "em": {
+        "numerator": 7428,
+        "denominator": 8099
+      },
+      "token": "0.917150265464872206em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "script",
+      "em": {
+        "numerator": 14856,
+        "denominator": 8099
+      },
+      "token": "1.834300530929744413em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "script",
+      "em": {
+        "numerator": 14856000000,
+        "denominator": 8099
+      },
+      "token": "1834300.53092974441289048em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "cc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1857,
+        "denominator": 723125000
+      },
+      "token": "0.000002568020743302em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "cc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 7428,
+        "denominator": 5785
+      },
+      "token": "1.284010371650821089em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 14856,
+        "denominator": 5785
+      },
+      "token": "2.568020743301642178em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "cc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 2971200000,
+        "denominator": 1157
+      },
+      "token": "2568020.743301642178046672em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nd",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 1284000000
+      },
+      "token": "0.000000106697819315em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nd",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 2568
+      },
+      "token": "0.053348909657320872em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 1284
+      },
+      "token": "0.106697819314641745em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "display",
+      "em": {
+        "numerator": 34250000,
+        "denominator": 321
+      },
+      "token": "106697.819314641744548287em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nd",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 1284000000
+      },
+      "token": "0.000000106697819315em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nd",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 2568
+      },
+      "token": "0.053348909657320872em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 1284
+      },
+      "token": "0.106697819314641745em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "text",
+      "em": {
+        "numerator": 34250000,
+        "denominator": 321
+      },
+      "token": "106697.819314641744548287em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nd",
+      "style": "script",
+      "em": {
+        "numerator": 137,
+        "denominator": 898800000
+      },
+      "token": "0.000000152425456164em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nd",
+      "style": "script",
+      "em": {
+        "numerator": 685,
+        "denominator": 8988
+      },
+      "token": "0.07621272808188696em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "script",
+      "em": {
+        "numerator": 685,
+        "denominator": 4494
+      },
+      "token": "0.152425456163773921em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "script",
+      "em": {
+        "numerator": 342500000,
+        "denominator": 2247
+      },
+      "token": "152425.456163773920783267em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 137,
+        "denominator": 642000000
+      },
+      "token": "0.000000213395638629em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 137,
+        "denominator": 1284
+      },
+      "token": "0.106697819314641745em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 137,
+        "denominator": 642
+      },
+      "token": "0.213395638629283489em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nd",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 68500000,
+        "denominator": 321
+      },
+      "token": "213395.638629283489096573em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nc",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 107000000
+      },
+      "token": "0.000001280373831776em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nc",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 214
+      },
+      "token": "0.640186915887850467em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "display",
+      "em": {
+        "numerator": 137,
+        "denominator": 107
+      },
+      "token": "1.280373831775700935em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "display",
+      "em": {
+        "numerator": 137000000,
+        "denominator": 107
+      },
+      "token": "1280373.831775700934579439em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nc",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 107000000
+      },
+      "token": "0.000001280373831776em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nc",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 214
+      },
+      "token": "0.640186915887850467em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "text",
+      "em": {
+        "numerator": 137,
+        "denominator": 107
+      },
+      "token": "1.280373831775700935em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "text",
+      "em": {
+        "numerator": 137000000,
+        "denominator": 107
+      },
+      "token": "1280373.831775700934579439em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nc",
+      "style": "script",
+      "em": {
+        "numerator": 137,
+        "denominator": 74900000
+      },
+      "token": "0.000001829105473965em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nc",
+      "style": "script",
+      "em": {
+        "numerator": 685,
+        "denominator": 749
+      },
+      "token": "0.914552736982643525em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "script",
+      "em": {
+        "numerator": 1370,
+        "denominator": 749
+      },
+      "token": "1.829105473965287049em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "script",
+      "em": {
+        "numerator": 1370000000,
+        "denominator": 749
+      },
+      "token": "1829105.473965287049399199em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "nc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 137,
+        "denominator": 53500000
+      },
+      "token": "0.000002560747663551em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "nc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 137,
+        "denominator": 107
+      },
+      "token": "1.280373831775700935em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 274,
+        "denominator": 107
+      },
+      "token": "2.560747663551401869em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "nc",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 274000000,
+        "denominator": 107
+      },
+      "token": "2560747.663551401869158879em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "sp",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 655360000000
+      },
+      "token": "0.000000000001525879em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "sp",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 1310720
+      },
+      "token": "0.000000762939453125em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 655360
+      },
+      "token": "0.00000152587890625em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "display",
+      "em": {
+        "numerator": 3125,
+        "denominator": 2048
+      },
+      "token": "1.52587890625em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "sp",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 655360000000
+      },
+      "token": "0.000000000001525879em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "sp",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 1310720
+      },
+      "token": "0.000000762939453125em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 655360
+      },
+      "token": "0.00000152587890625em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "text",
+      "em": {
+        "numerator": 3125,
+        "denominator": 2048
+      },
+      "token": "1.52587890625em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "sp",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 458752000000
+      },
+      "token": "0.000000000002179827em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "sp",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 917504
+      },
+      "token": "0.000001089913504464em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 458752
+      },
+      "token": "0.000002179827008929em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "script",
+      "em": {
+        "numerator": 15625,
+        "denominator": 7168
+      },
+      "token": "2.179827008928571429em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "sp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 327680000000
+      },
+      "token": "0.000000000003051758em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "sp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 655360
+      },
+      "token": "0.00000152587890625em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 327680
+      },
+      "token": "0.0000030517578125em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "sp",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 3125,
+        "denominator": 1024
+      },
+      "token": "3.0517578125em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "px",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000000000
+      },
+      "token": "0.000000100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "px",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 16000
+      },
+      "token": "0.0501875em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "display",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "display",
+      "em": {
+        "numerator": 100375,
+        "denominator": 1
+      },
+      "token": "100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "px",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000000000
+      },
+      "token": "0.000000100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "px",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 16000
+      },
+      "token": "0.0501875em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "text",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "text",
+      "em": {
+        "numerator": 100375,
+        "denominator": 1
+      },
+      "token": "100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "px",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 5600000000
+      },
+      "token": "0.000000143392857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "px",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 11200
+      },
+      "token": "0.071696428571428571em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "script",
+      "em": {
+        "numerator": 803,
+        "denominator": 5600
+      },
+      "token": "0.143392857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "script",
+      "em": {
+        "numerator": 1003750,
+        "denominator": 7
+      },
+      "token": "143392.857142857142857143em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "px",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 4000000000
+      },
+      "token": "0.00000020075em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "px",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 8000
+      },
+      "token": "0.100375em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 803,
+        "denominator": 4000
+      },
+      "token": "0.20075em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "px",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 200750,
+        "denominator": 1
+      },
+      "token": "200750em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "em",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "token": "0.000001em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "em",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "token": "0.5em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "token": "1em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "display",
+      "em": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "token": "1000000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "em",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "token": "0.000001em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "em",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "token": "0.5em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "token": "1em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "text",
+      "em": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "token": "1000000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "em",
+      "style": "script",
+      "em": {
+        "numerator": 1,
+        "denominator": 700000
+      },
+      "token": "0.000001428571428571em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "em",
+      "style": "script",
+      "em": {
+        "numerator": 5,
+        "denominator": 7
+      },
+      "token": "0.714285714285714286em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "script",
+      "em": {
+        "numerator": 10,
+        "denominator": 7
+      },
+      "token": "1.428571428571428571em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "script",
+      "em": {
+        "numerator": 10000000,
+        "denominator": 7
+      },
+      "token": "1428571.428571428571428571em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "em",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 500000
+      },
+      "token": "0.000002em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "em",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "token": "1em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "token": "2em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "em",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 2000000,
+        "denominator": 1
+      },
+      "token": "2000000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "ex",
+      "style": "display",
+      "em": {
+        "numerator": 431,
+        "denominator": 1000000000
+      },
+      "token": "0.000000431em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "ex",
+      "style": "display",
+      "em": {
+        "numerator": 431,
+        "denominator": 2000
+      },
+      "token": "0.2155em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "display",
+      "em": {
+        "numerator": 431,
+        "denominator": 1000
+      },
+      "token": "0.431em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "display",
+      "em": {
+        "numerator": 431000,
+        "denominator": 1
+      },
+      "token": "431000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "ex",
+      "style": "text",
+      "em": {
+        "numerator": 431,
+        "denominator": 1000000000
+      },
+      "token": "0.000000431em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "ex",
+      "style": "text",
+      "em": {
+        "numerator": 431,
+        "denominator": 2000
+      },
+      "token": "0.2155em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "text",
+      "em": {
+        "numerator": 431,
+        "denominator": 1000
+      },
+      "token": "0.431em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "text",
+      "em": {
+        "numerator": 431000,
+        "denominator": 1
+      },
+      "token": "431000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "ex",
+      "style": "script",
+      "em": {
+        "numerator": 431,
+        "denominator": 700000000
+      },
+      "token": "0.000000615714285714em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "ex",
+      "style": "script",
+      "em": {
+        "numerator": 431,
+        "denominator": 1400
+      },
+      "token": "0.307857142857142857em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "script",
+      "em": {
+        "numerator": 431,
+        "denominator": 700
+      },
+      "token": "0.615714285714285714em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "script",
+      "em": {
+        "numerator": 4310000,
+        "denominator": 7
+      },
+      "token": "615714.285714285714285714em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "ex",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 431,
+        "denominator": 500000000
+      },
+      "token": "0.000000862em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "ex",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 431,
+        "denominator": 1000
+      },
+      "token": "0.431em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 431,
+        "denominator": 500
+      },
+      "token": "0.862em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "ex",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 862000,
+        "denominator": 1
+      },
+      "token": "862000em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mu",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 18000000
+      },
+      "token": "0.000000055555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mu",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 36
+      },
+      "token": "0.027777777777777778em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "display",
+      "em": {
+        "numerator": 1,
+        "denominator": 18
+      },
+      "token": "0.055555555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "display",
+      "em": {
+        "numerator": 500000,
+        "denominator": 9
+      },
+      "token": "55555.555555555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mu",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 18000000
+      },
+      "token": "0.000000055555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mu",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 36
+      },
+      "token": "0.027777777777777778em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "text",
+      "em": {
+        "numerator": 1,
+        "denominator": 18
+      },
+      "token": "0.055555555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "text",
+      "em": {
+        "numerator": 500000,
+        "denominator": 9
+      },
+      "token": "55555.555555555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mu",
+      "style": "script",
+      "em": {
+        "numerator": 1171,
+        "denominator": 18000000000
+      },
+      "token": "0.000000065055555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mu",
+      "style": "script",
+      "em": {
+        "numerator": 1171,
+        "denominator": 36000
+      },
+      "token": "0.032527777777777778em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "script",
+      "em": {
+        "numerator": 1171,
+        "denominator": 18000
+      },
+      "token": "0.065055555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "script",
+      "em": {
+        "numerator": 585500,
+        "denominator": 9
+      },
+      "token": "65055.555555555555555556em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1000000
+      },
+      "unit": "mu",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 23,
+        "denominator": 281250000
+      },
+      "token": "0.000000081777777778em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "unit": "mu",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 46,
+        "denominator": 1125
+      },
+      "token": "0.040888888888888889em"
+    },
+    {
+      "value": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 92,
+        "denominator": 1125
+      },
+      "token": "0.081777777777777778em"
+    },
+    {
+      "value": {
+        "numerator": 1000000,
+        "denominator": 1
+      },
+      "unit": "mu",
+      "style": "scriptScript",
+      "em": {
+        "numerator": 736000,
+        "denominator": 9
+      },
+      "token": "81777.777777777777777778em"
+    }
+  ],
+  "invalidNumericTokensRefused": [
+    "-0em",
+    "1e-6em",
+    "+1em",
+    "NaNem",
+    "Infinityem",
+    "1,5em",
+    "01em",
+    "1.em",
+    "1 em",
+    "1em;color:red",
+    "var(--gap)",
+    "calc(1em + 1px)"
+  ],
+  "boundaryControlsRefused": [
+    "positive-underflow",
+    "magnitude-bound",
+    "negative-output"
+  ]
+}

@@ -1,0 +1,5917 @@
+{
+  "operators": [
+    {
+      "id": "\\coprod",
+      "input": "\\coprod",
+      "canonicalID": "\\coprod",
+      "kind": "symbol",
+      "logicalText": "∐",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigvee",
+      "input": "\\bigvee",
+      "canonicalID": "\\bigvee",
+      "kind": "symbol",
+      "logicalText": "⋁",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigwedge",
+      "input": "\\bigwedge",
+      "canonicalID": "\\bigwedge",
+      "kind": "symbol",
+      "logicalText": "⋀",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\biguplus",
+      "input": "\\biguplus",
+      "canonicalID": "\\biguplus",
+      "kind": "symbol",
+      "logicalText": "⨄",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigcap",
+      "input": "\\bigcap",
+      "canonicalID": "\\bigcap",
+      "kind": "symbol",
+      "logicalText": "⋂",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigcup",
+      "input": "\\bigcup",
+      "canonicalID": "\\bigcup",
+      "kind": "symbol",
+      "logicalText": "⋃",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\intop",
+      "input": "\\intop",
+      "canonicalID": "\\intop",
+      "kind": "symbol",
+      "logicalText": "∫",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\prod",
+      "input": "\\prod",
+      "canonicalID": "\\prod",
+      "kind": "symbol",
+      "logicalText": "∏",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sum",
+      "input": "\\sum",
+      "canonicalID": "\\sum",
+      "kind": "symbol",
+      "logicalText": "∑",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigotimes",
+      "input": "\\bigotimes",
+      "canonicalID": "\\bigotimes",
+      "kind": "symbol",
+      "logicalText": "⨂",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigoplus",
+      "input": "\\bigoplus",
+      "canonicalID": "\\bigoplus",
+      "kind": "symbol",
+      "logicalText": "⨁",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigodot",
+      "input": "\\bigodot",
+      "canonicalID": "\\bigodot",
+      "kind": "symbol",
+      "logicalText": "⨀",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\bigsqcup",
+      "input": "\\bigsqcup",
+      "canonicalID": "\\bigsqcup",
+      "kind": "symbol",
+      "logicalText": "⨆",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\smallint",
+      "input": "\\smallint",
+      "canonicalID": "\\smallint",
+      "kind": "symbol",
+      "logicalText": "∫",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∏",
+      "input": "∏",
+      "canonicalID": "\\prod",
+      "kind": "symbol",
+      "logicalText": "∏",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∐",
+      "input": "∐",
+      "canonicalID": "\\coprod",
+      "kind": "symbol",
+      "logicalText": "∐",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∑",
+      "input": "∑",
+      "canonicalID": "\\sum",
+      "kind": "symbol",
+      "logicalText": "∑",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⋀",
+      "input": "⋀",
+      "canonicalID": "\\bigwedge",
+      "kind": "symbol",
+      "logicalText": "⋀",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⋁",
+      "input": "⋁",
+      "canonicalID": "\\bigvee",
+      "kind": "symbol",
+      "logicalText": "⋁",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⋂",
+      "input": "⋂",
+      "canonicalID": "\\bigcap",
+      "kind": "symbol",
+      "logicalText": "⋂",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⋃",
+      "input": "⋃",
+      "canonicalID": "\\bigcup",
+      "kind": "symbol",
+      "logicalText": "⋃",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⨀",
+      "input": "⨀",
+      "canonicalID": "\\bigodot",
+      "kind": "symbol",
+      "logicalText": "⨀",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⨁",
+      "input": "⨁",
+      "canonicalID": "\\bigoplus",
+      "kind": "symbol",
+      "logicalText": "⨁",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⨂",
+      "input": "⨂",
+      "canonicalID": "\\bigotimes",
+      "kind": "symbol",
+      "logicalText": "⨂",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⨄",
+      "input": "⨄",
+      "canonicalID": "\\biguplus",
+      "kind": "symbol",
+      "logicalText": "⨄",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "⨆",
+      "input": "⨆",
+      "canonicalID": "\\bigsqcup",
+      "kind": "symbol",
+      "logicalText": "⨆",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\mathop",
+      "input": "\\mathop",
+      "canonicalID": "\\mathop",
+      "kind": "mathopBody",
+      "logicalText": "",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arcsin",
+      "input": "\\arcsin",
+      "canonicalID": "\\arcsin",
+      "kind": "builtInName",
+      "logicalText": "arcsin",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arccos",
+      "input": "\\arccos",
+      "canonicalID": "\\arccos",
+      "kind": "builtInName",
+      "logicalText": "arccos",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arctan",
+      "input": "\\arctan",
+      "canonicalID": "\\arctan",
+      "kind": "builtInName",
+      "logicalText": "arctan",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arctg",
+      "input": "\\arctg",
+      "canonicalID": "\\arctg",
+      "kind": "builtInName",
+      "logicalText": "arctg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arcctg",
+      "input": "\\arcctg",
+      "canonicalID": "\\arcctg",
+      "kind": "builtInName",
+      "logicalText": "arcctg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\arg",
+      "input": "\\arg",
+      "canonicalID": "\\arg",
+      "kind": "builtInName",
+      "logicalText": "arg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\ch",
+      "input": "\\ch",
+      "canonicalID": "\\ch",
+      "kind": "builtInName",
+      "logicalText": "ch",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cos",
+      "input": "\\cos",
+      "canonicalID": "\\cos",
+      "kind": "builtInName",
+      "logicalText": "cos",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cosec",
+      "input": "\\cosec",
+      "canonicalID": "\\cosec",
+      "kind": "builtInName",
+      "logicalText": "cosec",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cosh",
+      "input": "\\cosh",
+      "canonicalID": "\\cosh",
+      "kind": "builtInName",
+      "logicalText": "cosh",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cot",
+      "input": "\\cot",
+      "canonicalID": "\\cot",
+      "kind": "builtInName",
+      "logicalText": "cot",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cotg",
+      "input": "\\cotg",
+      "canonicalID": "\\cotg",
+      "kind": "builtInName",
+      "logicalText": "cotg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\coth",
+      "input": "\\coth",
+      "canonicalID": "\\coth",
+      "kind": "builtInName",
+      "logicalText": "coth",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\csc",
+      "input": "\\csc",
+      "canonicalID": "\\csc",
+      "kind": "builtInName",
+      "logicalText": "csc",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\ctg",
+      "input": "\\ctg",
+      "canonicalID": "\\ctg",
+      "kind": "builtInName",
+      "logicalText": "ctg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\cth",
+      "input": "\\cth",
+      "canonicalID": "\\cth",
+      "kind": "builtInName",
+      "logicalText": "cth",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\deg",
+      "input": "\\deg",
+      "canonicalID": "\\deg",
+      "kind": "builtInName",
+      "logicalText": "deg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\dim",
+      "input": "\\dim",
+      "canonicalID": "\\dim",
+      "kind": "builtInName",
+      "logicalText": "dim",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\exp",
+      "input": "\\exp",
+      "canonicalID": "\\exp",
+      "kind": "builtInName",
+      "logicalText": "exp",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\hom",
+      "input": "\\hom",
+      "canonicalID": "\\hom",
+      "kind": "builtInName",
+      "logicalText": "hom",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\ker",
+      "input": "\\ker",
+      "canonicalID": "\\ker",
+      "kind": "builtInName",
+      "logicalText": "ker",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\lg",
+      "input": "\\lg",
+      "canonicalID": "\\lg",
+      "kind": "builtInName",
+      "logicalText": "lg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\ln",
+      "input": "\\ln",
+      "canonicalID": "\\ln",
+      "kind": "builtInName",
+      "logicalText": "ln",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\log",
+      "input": "\\log",
+      "canonicalID": "\\log",
+      "kind": "builtInName",
+      "logicalText": "log",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sec",
+      "input": "\\sec",
+      "canonicalID": "\\sec",
+      "kind": "builtInName",
+      "logicalText": "sec",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sin",
+      "input": "\\sin",
+      "canonicalID": "\\sin",
+      "kind": "builtInName",
+      "logicalText": "sin",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sinh",
+      "input": "\\sinh",
+      "canonicalID": "\\sinh",
+      "kind": "builtInName",
+      "logicalText": "sinh",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sh",
+      "input": "\\sh",
+      "canonicalID": "\\sh",
+      "kind": "builtInName",
+      "logicalText": "sh",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\tan",
+      "input": "\\tan",
+      "canonicalID": "\\tan",
+      "kind": "builtInName",
+      "logicalText": "tan",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\tanh",
+      "input": "\\tanh",
+      "canonicalID": "\\tanh",
+      "kind": "builtInName",
+      "logicalText": "tanh",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\tg",
+      "input": "\\tg",
+      "canonicalID": "\\tg",
+      "kind": "builtInName",
+      "logicalText": "tg",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\th",
+      "input": "\\th",
+      "canonicalID": "\\th",
+      "kind": "builtInName",
+      "logicalText": "th",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\det",
+      "input": "\\det",
+      "canonicalID": "\\det",
+      "kind": "builtInName",
+      "logicalText": "det",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\gcd",
+      "input": "\\gcd",
+      "canonicalID": "\\gcd",
+      "kind": "builtInName",
+      "logicalText": "gcd",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\inf",
+      "input": "\\inf",
+      "canonicalID": "\\inf",
+      "kind": "builtInName",
+      "logicalText": "inf",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\lim",
+      "input": "\\lim",
+      "canonicalID": "\\lim",
+      "kind": "builtInName",
+      "logicalText": "lim",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\max",
+      "input": "\\max",
+      "canonicalID": "\\max",
+      "kind": "builtInName",
+      "logicalText": "max",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\min",
+      "input": "\\min",
+      "canonicalID": "\\min",
+      "kind": "builtInName",
+      "logicalText": "min",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\Pr",
+      "input": "\\Pr",
+      "canonicalID": "\\Pr",
+      "kind": "builtInName",
+      "logicalText": "Pr",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\sup",
+      "input": "\\sup",
+      "canonicalID": "\\sup",
+      "kind": "builtInName",
+      "logicalText": "sup",
+      "defaultLimits": true,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\int",
+      "input": "\\int",
+      "canonicalID": "\\int",
+      "kind": "symbol",
+      "logicalText": "∫",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\iint",
+      "input": "\\iint",
+      "canonicalID": "\\iint",
+      "kind": "symbol",
+      "logicalText": "∬",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\iiint",
+      "input": "\\iiint",
+      "canonicalID": "\\iiint",
+      "kind": "symbol",
+      "logicalText": "∭",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\oint",
+      "input": "\\oint",
+      "canonicalID": "\\oint",
+      "kind": "symbol",
+      "logicalText": "∮",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\oiint",
+      "input": "\\oiint",
+      "canonicalID": "\\oiint",
+      "kind": "symbol",
+      "logicalText": "∯",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\oiiint",
+      "input": "\\oiiint",
+      "canonicalID": "\\oiiint",
+      "kind": "symbol",
+      "logicalText": "∰",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∫",
+      "input": "∫",
+      "canonicalID": "\\int",
+      "kind": "symbol",
+      "logicalText": "∫",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∬",
+      "input": "∬",
+      "canonicalID": "\\iint",
+      "kind": "symbol",
+      "logicalText": "∬",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∭",
+      "input": "∭",
+      "canonicalID": "\\iiint",
+      "kind": "symbol",
+      "logicalText": "∭",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∮",
+      "input": "∮",
+      "canonicalID": "\\oint",
+      "kind": "symbol",
+      "logicalText": "∮",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∯",
+      "input": "∯",
+      "canonicalID": "\\oiint",
+      "kind": "symbol",
+      "logicalText": "∯",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "∰",
+      "input": "∰",
+      "canonicalID": "\\oiiint",
+      "kind": "symbol",
+      "logicalText": "∰",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": true,
+      "allowedInPrimitiveArgument": true,
+      "evidencePath": "src/functions/op.ts",
+      "evidenceBlobSHA": "aef66b91df333fd013368e7685207044000dfac4"
+    },
+    {
+      "id": "\\operatorname",
+      "input": "\\operatorname",
+      "canonicalID": "\\operatorname",
+      "kind": "operatorNameBody",
+      "logicalText": "",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/operatorname.ts",
+      "evidenceBlobSHA": "bf84b6626ea5cefd235362f5afb4cb66be17760f"
+    },
+    {
+      "id": "\\operatorname*",
+      "input": "\\operatorname*",
+      "canonicalID": "\\operatorname*",
+      "kind": "operatorNameBody",
+      "logicalText": "",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/operatorname.ts",
+      "evidenceBlobSHA": "bf84b6626ea5cefd235362f5afb4cb66be17760f"
+    },
+    {
+      "id": "\\operatornamewithlimits",
+      "input": "\\operatornamewithlimits",
+      "canonicalID": "\\operatornamewithlimits",
+      "kind": "operatorNameBody",
+      "logicalText": "",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "evidencePath": "src/functions/operatorname.ts",
+      "evidenceBlobSHA": "bf84b6626ea5cefd235362f5afb4cb66be17760f"
+    },
+    {
+      "id": "\\limsup",
+      "input": "\\limsup",
+      "canonicalID": "\\limsup",
+      "kind": "operatorNameBody",
+      "logicalText": "limsup",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{lim\\,sup}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\liminf",
+      "input": "\\liminf",
+      "canonicalID": "\\liminf",
+      "kind": "operatorNameBody",
+      "logicalText": "liminf",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{lim\\,inf}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\injlim",
+      "input": "\\injlim",
+      "canonicalID": "\\injlim",
+      "kind": "operatorNameBody",
+      "logicalText": "injlim",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{inj\\,lim}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\projlim",
+      "input": "\\projlim",
+      "canonicalID": "\\projlim",
+      "kind": "operatorNameBody",
+      "logicalText": "projlim",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{proj\\,lim}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\argmin",
+      "input": "\\argmin",
+      "canonicalID": "\\argmin",
+      "kind": "operatorNameBody",
+      "logicalText": "argmin",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{arg\\,min}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\argmax",
+      "input": "\\argmax",
+      "canonicalID": "\\argmax",
+      "kind": "operatorNameBody",
+      "logicalText": "argmax",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": true,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\operatorname*{arg\\,max}",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    },
+    {
+      "id": "\\plim",
+      "input": "\\plim",
+      "canonicalID": "\\plim",
+      "kind": "mathopBody",
+      "logicalText": "plim",
+      "defaultLimits": false,
+      "alwaysHandleSupSub": false,
+      "growsInDisplay": false,
+      "allowedInPrimitiveArgument": false,
+      "expansion": "\\DOTSB\\mathop{\\operatorname{plim}}\\limits",
+      "evidencePath": "src/macros.ts",
+      "evidenceBlobSHA": "02532b2d49256c9c55a5c9ad88c2d0735ee1b58f"
+    }
+  ],
+  "delimiters": [
+    {
+      "id": "(",
+      "input": "(",
+      "logicalText": "(",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lparen",
+      "input": "\\lparen",
+      "logicalText": "(",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": ")",
+      "input": ")",
+      "logicalText": ")",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rparen",
+      "input": "\\rparen",
+      "logicalText": ")",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "[",
+      "input": "[",
+      "logicalText": "[",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lbrack",
+      "input": "\\lbrack",
+      "logicalText": "[",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "]",
+      "input": "]",
+      "logicalText": "]",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rbrack",
+      "input": "\\rbrack",
+      "logicalText": "]",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\{",
+      "input": "\\{",
+      "logicalText": "{",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lbrace",
+      "input": "\\lbrace",
+      "logicalText": "{",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\}",
+      "input": "\\}",
+      "logicalText": "}",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rbrace",
+      "input": "\\rbrace",
+      "logicalText": "}",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lfloor",
+      "input": "\\lfloor",
+      "logicalText": "⌊",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rfloor",
+      "input": "\\rfloor",
+      "logicalText": "⌋",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⌊",
+      "input": "⌊",
+      "logicalText": "⌊",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⌋",
+      "input": "⌋",
+      "logicalText": "⌋",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lceil",
+      "input": "\\lceil",
+      "logicalText": "⌈",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rceil",
+      "input": "\\rceil",
+      "logicalText": "⌉",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⌈",
+      "input": "⌈",
+      "logicalText": "⌈",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⌉",
+      "input": "⌉",
+      "logicalText": "⌉",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "<",
+      "input": "<",
+      "logicalText": "⟨",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": ">",
+      "input": ">",
+      "logicalText": "⟩",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\langle",
+      "input": "\\langle",
+      "logicalText": "⟨",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⟨",
+      "input": "⟨",
+      "logicalText": "⟨",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rangle",
+      "input": "\\rangle",
+      "logicalText": "⟩",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⟩",
+      "input": "⟩",
+      "logicalText": "⟩",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lt",
+      "input": "\\lt",
+      "logicalText": "⟨",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\gt",
+      "input": "\\gt",
+      "logicalText": "⟩",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lvert",
+      "input": "\\lvert",
+      "logicalText": "∣",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rvert",
+      "input": "\\rvert",
+      "logicalText": "∣",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lVert",
+      "input": "\\lVert",
+      "logicalText": "∥",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rVert",
+      "input": "\\rVert",
+      "logicalText": "∥",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lgroup",
+      "input": "\\lgroup",
+      "logicalText": "⟮",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rgroup",
+      "input": "\\rgroup",
+      "logicalText": "⟯",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⟮",
+      "input": "⟮",
+      "logicalText": "⟮",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⟯",
+      "input": "⟯",
+      "logicalText": "⟯",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\lmoustache",
+      "input": "\\lmoustache",
+      "logicalText": "⎰",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\rmoustache",
+      "input": "\\rmoustache",
+      "logicalText": "⎱",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⎰",
+      "input": "⎰",
+      "logicalText": "⎰",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "⎱",
+      "input": "⎱",
+      "logicalText": "⎱",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "/",
+      "input": "/",
+      "logicalText": "/",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\backslash",
+      "input": "\\backslash",
+      "logicalText": "\\",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "|",
+      "input": "|",
+      "logicalText": "∣",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\vert",
+      "input": "\\vert",
+      "logicalText": "∣",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\|",
+      "input": "\\|",
+      "logicalText": "∥",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\Vert",
+      "input": "\\Vert",
+      "logicalText": "∥",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\uparrow",
+      "input": "\\uparrow",
+      "logicalText": "↑",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\Uparrow",
+      "input": "\\Uparrow",
+      "logicalText": "⇑",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\downarrow",
+      "input": "\\downarrow",
+      "logicalText": "↓",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\Downarrow",
+      "input": "\\Downarrow",
+      "logicalText": "⇓",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\updownarrow",
+      "input": "\\updownarrow",
+      "logicalText": "↕",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": "\\Updownarrow",
+      "input": "\\Updownarrow",
+      "logicalText": "⇕",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "id": ".",
+      "input": ".",
+      "logicalText": "",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    }
+  ],
+  "fixedCommands": [
+    {
+      "spelling": "\\bigl",
+      "size": 1,
+      "atomClass": "open",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Bigl",
+      "size": 2,
+      "atomClass": "open",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\biggl",
+      "size": 3,
+      "atomClass": "open",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Biggl",
+      "size": 4,
+      "atomClass": "open",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\bigr",
+      "size": 1,
+      "atomClass": "close",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Bigr",
+      "size": 2,
+      "atomClass": "close",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\biggr",
+      "size": 3,
+      "atomClass": "close",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Biggr",
+      "size": 4,
+      "atomClass": "close",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\bigm",
+      "size": 1,
+      "atomClass": "relation",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Bigm",
+      "size": 2,
+      "atomClass": "relation",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\biggm",
+      "size": 3,
+      "atomClass": "relation",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Biggm",
+      "size": 4,
+      "atomClass": "relation",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\big",
+      "size": 1,
+      "atomClass": "ordinary",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Big",
+      "size": 2,
+      "atomClass": "ordinary",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\bigg",
+      "size": 3,
+      "atomClass": "ordinary",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    },
+    {
+      "spelling": "\\Bigg",
+      "size": 4,
+      "atomClass": "ordinary",
+      "evidencePath": "src/functions/delimsizing.ts",
+      "evidenceBlobSHA": "84f0e59b67b8ac77c370f9fe6d2015e49f6e83ed"
+    }
+  ],
+  "glyphRecipes": [
+    {
+      "id": "W10.glyph:Main-Regular:0028:0028:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Main-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:0029:0029:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Main-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:002F:002F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Main-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:005B:005B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Main-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:005C:005C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Main-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:005D:005D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Main-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:007B:007B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Main-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:007D:007D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Main-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2191:2191:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8593,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8593,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2193:2193:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8595,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8595,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2195:2195:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8597,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8597,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:21D1:21D1:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8657,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8657,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:21D3:21D3:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8659,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8659,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:21D5:21D5:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8661,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8661,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2223:2223:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8739,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8739,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2225:2225:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8741,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8741,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2308:2308:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8968,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8968,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:2309:2309:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8969,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8969,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:230A:230A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8970,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8970,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:230B:230B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 8971,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8971,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:23B0:23B0:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 9136,
+      "metricFace": "Main-Regular",
+      "metricScalar": 9136,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:23B1:23B1:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 9137,
+      "metricFace": "Main-Regular",
+      "metricScalar": 9137,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:27E8:27E8:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 10216,
+      "metricFace": "Main-Regular",
+      "metricScalar": 10216,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:27E9:27E9:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 10217,
+      "metricFace": "Main-Regular",
+      "metricScalar": 10217,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:27EE:27EE:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 10222,
+      "metricFace": "Main-Regular",
+      "metricScalar": 10222,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Main-Regular:27EF:27EF:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 10223,
+      "metricFace": "Main-Regular",
+      "metricScalar": 10223,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:0028:0028:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:0029:0029:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:002F:002F:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:005B:005B:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:005C:005C:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:005D:005D:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:007B:007B:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:007D:007D:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2016:2016:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8214,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8214,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2191:2191:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8593,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8593,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2193:2193:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8595,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8595,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:21D1:21D1:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8657,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8657,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:21D3:21D3:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8659,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8659,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:220F:220F:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8719,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8719,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2210:2210:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8720,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8720,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2211:2211:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8721,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8721,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2223:2223:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8739,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8739,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2225:2225:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8741,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8741,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:222B:222B:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8747,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8747,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:222C:222C:multipleIntegralPhysicalAdvance",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8748,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8748,
+      "metricPolicy": "multipleIntegralPhysicalAdvance",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:222D:222D:multipleIntegralPhysicalAdvance",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8749,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8749,
+      "metricPolicy": "multipleIntegralPhysicalAdvance",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:222E:222E:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8750,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8750,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:22C0:22C0:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8896,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8896,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:22C1:22C1:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8897,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8897,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:22C2:22C2:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8898,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8898,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:22C3:22C3:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8899,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8899,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2308:2308:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8968,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8968,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2309:2309:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8969,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8969,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:230A:230A:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8970,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8970,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:230B:230B:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 8971,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 8971,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:23D0:23D0:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 9168,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 9168,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:27E8:27E8:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10216,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10216,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:27E9:27E9:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10217,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10217,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2A00:2A00:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10752,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10752,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2A01:2A01:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10753,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10753,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2A02:2A02:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10754,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10754,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2A04:2A04:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10756,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10756,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size1-Regular:2A06:2A06:strict",
+      "physicalFace": "Size1-Regular",
+      "physicalScalar": 10758,
+      "metricFace": "Size1-Regular",
+      "metricScalar": 10758,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:0028:0028:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:0029:0029:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:002F:002F:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:005B:005B:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:005C:005C:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:005D:005D:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:007B:007B:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:007D:007D:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:220F:220F:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8719,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8719,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2210:2210:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8720,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8720,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2211:2211:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8721,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8721,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:222B:222B:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8747,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8747,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:222C:222C:multipleIntegralPhysicalAdvance",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8748,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8748,
+      "metricPolicy": "multipleIntegralPhysicalAdvance",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:222D:222D:multipleIntegralPhysicalAdvance",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8749,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8749,
+      "metricPolicy": "multipleIntegralPhysicalAdvance",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:222E:222E:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8750,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8750,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:22C0:22C0:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8896,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8896,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:22C1:22C1:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8897,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8897,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:22C2:22C2:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8898,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8898,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:22C3:22C3:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8899,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8899,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2308:2308:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8968,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8968,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2309:2309:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8969,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8969,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:230A:230A:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8970,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8970,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:230B:230B:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 8971,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 8971,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:27E8:27E8:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10216,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10216,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:27E9:27E9:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10217,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10217,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2A00:2A00:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10752,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10752,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2A01:2A01:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10753,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10753,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2A02:2A02:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10754,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10754,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2A04:2A04:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10756,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10756,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size2-Regular:2A06:2A06:strict",
+      "physicalFace": "Size2-Regular",
+      "physicalScalar": 10758,
+      "metricFace": "Size2-Regular",
+      "metricScalar": 10758,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:0028:0028:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:0029:0029:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:002F:002F:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:005B:005B:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:005C:005C:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:005D:005D:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:007B:007B:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:007D:007D:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:2308:2308:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 8968,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 8968,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:2309:2309:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 8969,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 8969,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:230A:230A:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 8970,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 8970,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:230B:230B:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 8971,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 8971,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:27E8:27E8:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 10216,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 10216,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size3-Regular:27E9:27E9:strict",
+      "physicalFace": "Size3-Regular",
+      "physicalScalar": 10217,
+      "metricFace": "Size3-Regular",
+      "metricScalar": 10217,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:0028:0028:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:0029:0029:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:002F:002F:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:005B:005B:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:005C:005C:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:005D:005D:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:007B:007B:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:007D:007D:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:2308:2308:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 8968,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 8968,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:2309:2309:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 8969,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 8969,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:230A:230A:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 8970,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 8970,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:230B:230B:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 8971,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 8971,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:239B:239B:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9115,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9115,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:239C:239C:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9116,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9116,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:239D:239D:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9117,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9117,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:239E:239E:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9118,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9118,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:239F:239F:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9119,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9119,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A0:23A0:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9120,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9120,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A1:23A1:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9121,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9121,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A2:23A2:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9122,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9122,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A3:23A3:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9123,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A4:23A4:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9124,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9124,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A5:23A5:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9125,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A6:23A6:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9126,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9126,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A7:23A7:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9127,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9127,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A8:23A8:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9128,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9128,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23A9:23A9:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9129,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9129,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23AA:23AA:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9130,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9130,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23AB:23AB:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9131,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9131,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23AC:23AC:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9132,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9132,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:23AD:23AD:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 9133,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 9133,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:27E8:27E8:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 10216,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 10216,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.glyph:Size4-Regular:27E9:27E9:strict",
+      "physicalFace": "Size4-Regular",
+      "physicalScalar": 10217,
+      "metricFace": "Size4-Regular",
+      "metricScalar": 10217,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f"
+    },
+    {
+      "id": "W10.name:Main-Bold:0020:0020:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 32,
+      "metricFace": "Main-Bold",
+      "metricScalar": 32,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": " ",
+        "normalizedText": " ",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0021:0021:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 33,
+      "metricFace": "Main-Bold",
+      "metricScalar": 33,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "!",
+        "normalizedText": "!",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0022:0022:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 34,
+      "metricFace": "Main-Bold",
+      "metricScalar": 34,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "\"",
+        "normalizedText": "\"",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0023:0023:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 35,
+      "metricFace": "Main-Bold",
+      "metricScalar": 35,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "#",
+        "normalizedText": "#",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0024:0024:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 36,
+      "metricFace": "Main-Bold",
+      "metricScalar": 36,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "$",
+        "normalizedText": "$",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0025:0025:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 37,
+      "metricFace": "Main-Bold",
+      "metricScalar": 37,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "%",
+        "normalizedText": "%",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0026:0026:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 38,
+      "metricFace": "Main-Bold",
+      "metricScalar": 38,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "&",
+        "normalizedText": "&",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0027:0027:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 39,
+      "metricFace": "Main-Bold",
+      "metricScalar": 39,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "'",
+        "normalizedText": "'",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0028:0028:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 40,
+      "metricFace": "Main-Bold",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "(",
+        "normalizedText": "(",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0029:0029:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 41,
+      "metricFace": "Main-Bold",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ")",
+        "normalizedText": ")",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002A:002A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 42,
+      "metricFace": "Main-Bold",
+      "metricScalar": 42,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "*",
+        "normalizedText": "*",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002B:002B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 43,
+      "metricFace": "Main-Bold",
+      "metricScalar": 43,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "+",
+        "normalizedText": "+",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002C:002C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 44,
+      "metricFace": "Main-Bold",
+      "metricScalar": 44,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ",",
+        "normalizedText": ",",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002D:002D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 45,
+      "metricFace": "Main-Bold",
+      "metricScalar": 45,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "-",
+        "normalizedText": "-",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002E:002E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 46,
+      "metricFace": "Main-Bold",
+      "metricScalar": 46,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ".",
+        "normalizedText": ".",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:002F:002F:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 47,
+      "metricFace": "Main-Bold",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "/",
+        "normalizedText": "/",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0030:0030:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 48,
+      "metricFace": "Main-Bold",
+      "metricScalar": 48,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "0",
+        "normalizedText": "0",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0031:0031:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 49,
+      "metricFace": "Main-Bold",
+      "metricScalar": 49,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "1",
+        "normalizedText": "1",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0032:0032:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 50,
+      "metricFace": "Main-Bold",
+      "metricScalar": 50,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "2",
+        "normalizedText": "2",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0033:0033:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 51,
+      "metricFace": "Main-Bold",
+      "metricScalar": 51,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "3",
+        "normalizedText": "3",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0034:0034:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 52,
+      "metricFace": "Main-Bold",
+      "metricScalar": 52,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "4",
+        "normalizedText": "4",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0035:0035:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 53,
+      "metricFace": "Main-Bold",
+      "metricScalar": 53,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "5",
+        "normalizedText": "5",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0036:0036:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 54,
+      "metricFace": "Main-Bold",
+      "metricScalar": 54,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "6",
+        "normalizedText": "6",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0037:0037:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 55,
+      "metricFace": "Main-Bold",
+      "metricScalar": 55,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "7",
+        "normalizedText": "7",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0038:0038:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 56,
+      "metricFace": "Main-Bold",
+      "metricScalar": 56,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "8",
+        "normalizedText": "8",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0039:0039:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 57,
+      "metricFace": "Main-Bold",
+      "metricScalar": 57,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "9",
+        "normalizedText": "9",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003A:003A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 58,
+      "metricFace": "Main-Bold",
+      "metricScalar": 58,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ":",
+        "normalizedText": ":",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003B:003B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 59,
+      "metricFace": "Main-Bold",
+      "metricScalar": 59,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ";",
+        "normalizedText": ";",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003C:003C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 60,
+      "metricFace": "Main-Bold",
+      "metricScalar": 60,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "<",
+        "normalizedText": "<",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003D:003D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 61,
+      "metricFace": "Main-Bold",
+      "metricScalar": 61,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "=",
+        "normalizedText": "=",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003E:003E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 62,
+      "metricFace": "Main-Bold",
+      "metricScalar": 62,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ">",
+        "normalizedText": ">",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:003F:003F:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 63,
+      "metricFace": "Main-Bold",
+      "metricScalar": 63,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "?",
+        "normalizedText": "?",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0040:0040:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 64,
+      "metricFace": "Main-Bold",
+      "metricScalar": 64,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "@",
+        "normalizedText": "@",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0041:0041:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 65,
+      "metricFace": "Main-Bold",
+      "metricScalar": 65,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "A",
+        "normalizedText": "A",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0042:0042:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 66,
+      "metricFace": "Main-Bold",
+      "metricScalar": 66,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "B",
+        "normalizedText": "B",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0043:0043:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 67,
+      "metricFace": "Main-Bold",
+      "metricScalar": 67,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "C",
+        "normalizedText": "C",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0044:0044:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 68,
+      "metricFace": "Main-Bold",
+      "metricScalar": 68,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "D",
+        "normalizedText": "D",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0045:0045:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 69,
+      "metricFace": "Main-Bold",
+      "metricScalar": 69,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "E",
+        "normalizedText": "E",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0046:0046:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 70,
+      "metricFace": "Main-Bold",
+      "metricScalar": 70,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "F",
+        "normalizedText": "F",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0047:0047:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 71,
+      "metricFace": "Main-Bold",
+      "metricScalar": 71,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "G",
+        "normalizedText": "G",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0048:0048:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 72,
+      "metricFace": "Main-Bold",
+      "metricScalar": 72,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "H",
+        "normalizedText": "H",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0049:0049:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 73,
+      "metricFace": "Main-Bold",
+      "metricScalar": 73,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "I",
+        "normalizedText": "I",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004A:004A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 74,
+      "metricFace": "Main-Bold",
+      "metricScalar": 74,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "J",
+        "normalizedText": "J",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004B:004B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 75,
+      "metricFace": "Main-Bold",
+      "metricScalar": 75,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "K",
+        "normalizedText": "K",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004C:004C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 76,
+      "metricFace": "Main-Bold",
+      "metricScalar": 76,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "L",
+        "normalizedText": "L",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004D:004D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 77,
+      "metricFace": "Main-Bold",
+      "metricScalar": 77,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "M",
+        "normalizedText": "M",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004E:004E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 78,
+      "metricFace": "Main-Bold",
+      "metricScalar": 78,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "N",
+        "normalizedText": "N",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:004F:004F:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 79,
+      "metricFace": "Main-Bold",
+      "metricScalar": 79,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "O",
+        "normalizedText": "O",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0050:0050:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 80,
+      "metricFace": "Main-Bold",
+      "metricScalar": 80,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "P",
+        "normalizedText": "P",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0051:0051:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 81,
+      "metricFace": "Main-Bold",
+      "metricScalar": 81,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Q",
+        "normalizedText": "Q",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0052:0052:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 82,
+      "metricFace": "Main-Bold",
+      "metricScalar": 82,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "R",
+        "normalizedText": "R",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0053:0053:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 83,
+      "metricFace": "Main-Bold",
+      "metricScalar": 83,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "S",
+        "normalizedText": "S",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0054:0054:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 84,
+      "metricFace": "Main-Bold",
+      "metricScalar": 84,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "T",
+        "normalizedText": "T",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0055:0055:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 85,
+      "metricFace": "Main-Bold",
+      "metricScalar": 85,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "U",
+        "normalizedText": "U",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0056:0056:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 86,
+      "metricFace": "Main-Bold",
+      "metricScalar": 86,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "V",
+        "normalizedText": "V",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0057:0057:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 87,
+      "metricFace": "Main-Bold",
+      "metricScalar": 87,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "W",
+        "normalizedText": "W",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0058:0058:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 88,
+      "metricFace": "Main-Bold",
+      "metricScalar": 88,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "X",
+        "normalizedText": "X",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0059:0059:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 89,
+      "metricFace": "Main-Bold",
+      "metricScalar": 89,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Y",
+        "normalizedText": "Y",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005A:005A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 90,
+      "metricFace": "Main-Bold",
+      "metricScalar": 90,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Z",
+        "normalizedText": "Z",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005B:005B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 91,
+      "metricFace": "Main-Bold",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "[",
+        "normalizedText": "[",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005C:005C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 92,
+      "metricFace": "Main-Bold",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "\\",
+        "normalizedText": "\\",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005D:005D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 93,
+      "metricFace": "Main-Bold",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "]",
+        "normalizedText": "]",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005E:005E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 94,
+      "metricFace": "Main-Bold",
+      "metricScalar": 94,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "^",
+        "normalizedText": "^",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:005F:005F:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 95,
+      "metricFace": "Main-Bold",
+      "metricScalar": 95,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "_",
+        "normalizedText": "_",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0061:0061:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 97,
+      "metricFace": "Main-Bold",
+      "metricScalar": 97,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "a",
+        "normalizedText": "a",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0062:0062:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 98,
+      "metricFace": "Main-Bold",
+      "metricScalar": 98,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "b",
+        "normalizedText": "b",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0063:0063:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 99,
+      "metricFace": "Main-Bold",
+      "metricScalar": 99,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "c",
+        "normalizedText": "c",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0064:0064:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 100,
+      "metricFace": "Main-Bold",
+      "metricScalar": 100,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "d",
+        "normalizedText": "d",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0065:0065:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 101,
+      "metricFace": "Main-Bold",
+      "metricScalar": 101,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "e",
+        "normalizedText": "e",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0066:0066:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 102,
+      "metricFace": "Main-Bold",
+      "metricScalar": 102,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "f",
+        "normalizedText": "f",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0067:0067:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 103,
+      "metricFace": "Main-Bold",
+      "metricScalar": 103,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "g",
+        "normalizedText": "g",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0068:0068:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 104,
+      "metricFace": "Main-Bold",
+      "metricScalar": 104,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "h",
+        "normalizedText": "h",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0069:0069:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 105,
+      "metricFace": "Main-Bold",
+      "metricScalar": 105,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "i",
+        "normalizedText": "i",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006A:006A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 106,
+      "metricFace": "Main-Bold",
+      "metricScalar": 106,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "j",
+        "normalizedText": "j",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006B:006B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 107,
+      "metricFace": "Main-Bold",
+      "metricScalar": 107,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "k",
+        "normalizedText": "k",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006C:006C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 108,
+      "metricFace": "Main-Bold",
+      "metricScalar": 108,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "l",
+        "normalizedText": "l",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006D:006D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 109,
+      "metricFace": "Main-Bold",
+      "metricScalar": 109,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "m",
+        "normalizedText": "m",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006E:006E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 110,
+      "metricFace": "Main-Bold",
+      "metricScalar": 110,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "n",
+        "normalizedText": "n",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:006F:006F:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 111,
+      "metricFace": "Main-Bold",
+      "metricScalar": 111,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "o",
+        "normalizedText": "o",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0070:0070:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 112,
+      "metricFace": "Main-Bold",
+      "metricScalar": 112,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "p",
+        "normalizedText": "p",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0071:0071:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 113,
+      "metricFace": "Main-Bold",
+      "metricScalar": 113,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "q",
+        "normalizedText": "q",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0072:0072:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 114,
+      "metricFace": "Main-Bold",
+      "metricScalar": 114,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "r",
+        "normalizedText": "r",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0073:0073:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 115,
+      "metricFace": "Main-Bold",
+      "metricScalar": 115,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "s",
+        "normalizedText": "s",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0074:0074:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 116,
+      "metricFace": "Main-Bold",
+      "metricScalar": 116,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "t",
+        "normalizedText": "t",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0075:0075:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 117,
+      "metricFace": "Main-Bold",
+      "metricScalar": 117,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "u",
+        "normalizedText": "u",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0076:0076:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 118,
+      "metricFace": "Main-Bold",
+      "metricScalar": 118,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "v",
+        "normalizedText": "v",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0077:0077:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 119,
+      "metricFace": "Main-Bold",
+      "metricScalar": 119,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "w",
+        "normalizedText": "w",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0078:0078:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 120,
+      "metricFace": "Main-Bold",
+      "metricScalar": 120,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "x",
+        "normalizedText": "x",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:0079:0079:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 121,
+      "metricFace": "Main-Bold",
+      "metricScalar": 121,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "y",
+        "normalizedText": "y",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:007A:007A:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 122,
+      "metricFace": "Main-Bold",
+      "metricScalar": 122,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "z",
+        "normalizedText": "z",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:007B:007B:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 123,
+      "metricFace": "Main-Bold",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "{",
+        "normalizedText": "{",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:007C:007C:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 124,
+      "metricFace": "Main-Bold",
+      "metricScalar": 124,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "|",
+        "normalizedText": "|",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:007D:007D:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 125,
+      "metricFace": "Main-Bold",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "}",
+        "normalizedText": "}",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Bold:007E:007E:strict",
+      "physicalFace": "Main-Bold",
+      "physicalScalar": 126,
+      "metricFace": "Main-Bold",
+      "metricScalar": 126,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "~",
+        "normalizedText": "~",
+        "face": "Main-Bold"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0020:0020:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 32,
+      "metricFace": "Main-Regular",
+      "metricScalar": 32,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": " ",
+        "normalizedText": " ",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0021:0021:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 33,
+      "metricFace": "Main-Regular",
+      "metricScalar": 33,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "!",
+        "normalizedText": "!",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0022:0022:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 34,
+      "metricFace": "Main-Regular",
+      "metricScalar": 34,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "\"",
+        "normalizedText": "\"",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0023:0023:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 35,
+      "metricFace": "Main-Regular",
+      "metricScalar": 35,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "#",
+        "normalizedText": "#",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0024:0024:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 36,
+      "metricFace": "Main-Regular",
+      "metricScalar": 36,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "$",
+        "normalizedText": "$",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0025:0025:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 37,
+      "metricFace": "Main-Regular",
+      "metricScalar": 37,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "%",
+        "normalizedText": "%",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0026:0026:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 38,
+      "metricFace": "Main-Regular",
+      "metricScalar": 38,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "&",
+        "normalizedText": "&",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0027:0027:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 39,
+      "metricFace": "Main-Regular",
+      "metricScalar": 39,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "'",
+        "normalizedText": "'",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0028:0028:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 40,
+      "metricFace": "Main-Regular",
+      "metricScalar": 40,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "(",
+        "normalizedText": "(",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0029:0029:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 41,
+      "metricFace": "Main-Regular",
+      "metricScalar": 41,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ")",
+        "normalizedText": ")",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002A:002A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 42,
+      "metricFace": "Main-Regular",
+      "metricScalar": 42,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "*",
+        "normalizedText": "*",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002A:2217:operatorNameSubstitution",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 42,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8727,
+      "metricPolicy": "operatorNameSubstitution",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "∗",
+        "normalizedText": "*",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002B:002B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 43,
+      "metricFace": "Main-Regular",
+      "metricScalar": 43,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "+",
+        "normalizedText": "+",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002C:002C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 44,
+      "metricFace": "Main-Regular",
+      "metricScalar": 44,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ",",
+        "normalizedText": ",",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002D:002D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 45,
+      "metricFace": "Main-Regular",
+      "metricScalar": 45,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "-",
+        "normalizedText": "-",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002D:2212:operatorNameSubstitution",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 45,
+      "metricFace": "Main-Regular",
+      "metricScalar": 8722,
+      "metricPolicy": "operatorNameSubstitution",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "−",
+        "normalizedText": "-",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002E:002E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 46,
+      "metricFace": "Main-Regular",
+      "metricScalar": 46,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ".",
+        "normalizedText": ".",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:002F:002F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 47,
+      "metricFace": "Main-Regular",
+      "metricScalar": 47,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "/",
+        "normalizedText": "/",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0030:0030:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 48,
+      "metricFace": "Main-Regular",
+      "metricScalar": 48,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "0",
+        "normalizedText": "0",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0031:0031:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 49,
+      "metricFace": "Main-Regular",
+      "metricScalar": 49,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "1",
+        "normalizedText": "1",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0032:0032:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 50,
+      "metricFace": "Main-Regular",
+      "metricScalar": 50,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "2",
+        "normalizedText": "2",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0033:0033:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 51,
+      "metricFace": "Main-Regular",
+      "metricScalar": 51,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "3",
+        "normalizedText": "3",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0034:0034:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 52,
+      "metricFace": "Main-Regular",
+      "metricScalar": 52,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "4",
+        "normalizedText": "4",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0035:0035:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 53,
+      "metricFace": "Main-Regular",
+      "metricScalar": 53,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "5",
+        "normalizedText": "5",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0036:0036:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 54,
+      "metricFace": "Main-Regular",
+      "metricScalar": 54,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "6",
+        "normalizedText": "6",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0037:0037:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 55,
+      "metricFace": "Main-Regular",
+      "metricScalar": 55,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "7",
+        "normalizedText": "7",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0038:0038:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 56,
+      "metricFace": "Main-Regular",
+      "metricScalar": 56,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "8",
+        "normalizedText": "8",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0039:0039:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 57,
+      "metricFace": "Main-Regular",
+      "metricScalar": 57,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "9",
+        "normalizedText": "9",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003A:003A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 58,
+      "metricFace": "Main-Regular",
+      "metricScalar": 58,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ":",
+        "normalizedText": ":",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003B:003B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 59,
+      "metricFace": "Main-Regular",
+      "metricScalar": 59,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ";",
+        "normalizedText": ";",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003C:003C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 60,
+      "metricFace": "Main-Regular",
+      "metricScalar": 60,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "<",
+        "normalizedText": "<",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003D:003D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 61,
+      "metricFace": "Main-Regular",
+      "metricScalar": 61,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "=",
+        "normalizedText": "=",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003E:003E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 62,
+      "metricFace": "Main-Regular",
+      "metricScalar": 62,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": ">",
+        "normalizedText": ">",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:003F:003F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 63,
+      "metricFace": "Main-Regular",
+      "metricScalar": 63,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "?",
+        "normalizedText": "?",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0040:0040:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 64,
+      "metricFace": "Main-Regular",
+      "metricScalar": 64,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "@",
+        "normalizedText": "@",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0041:0041:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 65,
+      "metricFace": "Main-Regular",
+      "metricScalar": 65,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "A",
+        "normalizedText": "A",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0042:0042:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 66,
+      "metricFace": "Main-Regular",
+      "metricScalar": 66,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "B",
+        "normalizedText": "B",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0043:0043:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 67,
+      "metricFace": "Main-Regular",
+      "metricScalar": 67,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "C",
+        "normalizedText": "C",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0044:0044:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 68,
+      "metricFace": "Main-Regular",
+      "metricScalar": 68,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "D",
+        "normalizedText": "D",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0045:0045:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 69,
+      "metricFace": "Main-Regular",
+      "metricScalar": 69,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "E",
+        "normalizedText": "E",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0046:0046:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 70,
+      "metricFace": "Main-Regular",
+      "metricScalar": 70,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "F",
+        "normalizedText": "F",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0047:0047:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 71,
+      "metricFace": "Main-Regular",
+      "metricScalar": 71,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "G",
+        "normalizedText": "G",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0048:0048:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 72,
+      "metricFace": "Main-Regular",
+      "metricScalar": 72,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "H",
+        "normalizedText": "H",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0049:0049:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 73,
+      "metricFace": "Main-Regular",
+      "metricScalar": 73,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "I",
+        "normalizedText": "I",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004A:004A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 74,
+      "metricFace": "Main-Regular",
+      "metricScalar": 74,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "J",
+        "normalizedText": "J",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004B:004B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 75,
+      "metricFace": "Main-Regular",
+      "metricScalar": 75,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "K",
+        "normalizedText": "K",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004C:004C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 76,
+      "metricFace": "Main-Regular",
+      "metricScalar": 76,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "L",
+        "normalizedText": "L",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004D:004D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 77,
+      "metricFace": "Main-Regular",
+      "metricScalar": 77,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "M",
+        "normalizedText": "M",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004E:004E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 78,
+      "metricFace": "Main-Regular",
+      "metricScalar": 78,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "N",
+        "normalizedText": "N",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:004F:004F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 79,
+      "metricFace": "Main-Regular",
+      "metricScalar": 79,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "O",
+        "normalizedText": "O",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0050:0050:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 80,
+      "metricFace": "Main-Regular",
+      "metricScalar": 80,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "P",
+        "normalizedText": "P",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0051:0051:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 81,
+      "metricFace": "Main-Regular",
+      "metricScalar": 81,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Q",
+        "normalizedText": "Q",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0052:0052:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 82,
+      "metricFace": "Main-Regular",
+      "metricScalar": 82,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "R",
+        "normalizedText": "R",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0053:0053:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 83,
+      "metricFace": "Main-Regular",
+      "metricScalar": 83,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "S",
+        "normalizedText": "S",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0054:0054:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 84,
+      "metricFace": "Main-Regular",
+      "metricScalar": 84,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "T",
+        "normalizedText": "T",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0055:0055:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 85,
+      "metricFace": "Main-Regular",
+      "metricScalar": 85,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "U",
+        "normalizedText": "U",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0056:0056:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 86,
+      "metricFace": "Main-Regular",
+      "metricScalar": 86,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "V",
+        "normalizedText": "V",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0057:0057:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 87,
+      "metricFace": "Main-Regular",
+      "metricScalar": 87,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "W",
+        "normalizedText": "W",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0058:0058:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 88,
+      "metricFace": "Main-Regular",
+      "metricScalar": 88,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "X",
+        "normalizedText": "X",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0059:0059:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 89,
+      "metricFace": "Main-Regular",
+      "metricScalar": 89,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Y",
+        "normalizedText": "Y",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005A:005A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 90,
+      "metricFace": "Main-Regular",
+      "metricScalar": 90,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "Z",
+        "normalizedText": "Z",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005B:005B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 91,
+      "metricFace": "Main-Regular",
+      "metricScalar": 91,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "[",
+        "normalizedText": "[",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005C:005C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 92,
+      "metricFace": "Main-Regular",
+      "metricScalar": 92,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "\\",
+        "normalizedText": "\\",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005D:005D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 93,
+      "metricFace": "Main-Regular",
+      "metricScalar": 93,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "]",
+        "normalizedText": "]",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005E:005E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 94,
+      "metricFace": "Main-Regular",
+      "metricScalar": 94,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "^",
+        "normalizedText": "^",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:005F:005F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 95,
+      "metricFace": "Main-Regular",
+      "metricScalar": 95,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "_",
+        "normalizedText": "_",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0061:0061:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 97,
+      "metricFace": "Main-Regular",
+      "metricScalar": 97,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "a",
+        "normalizedText": "a",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0062:0062:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 98,
+      "metricFace": "Main-Regular",
+      "metricScalar": 98,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "b",
+        "normalizedText": "b",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0063:0063:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 99,
+      "metricFace": "Main-Regular",
+      "metricScalar": 99,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "c",
+        "normalizedText": "c",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0064:0064:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 100,
+      "metricFace": "Main-Regular",
+      "metricScalar": 100,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "d",
+        "normalizedText": "d",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0065:0065:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 101,
+      "metricFace": "Main-Regular",
+      "metricScalar": 101,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "e",
+        "normalizedText": "e",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0066:0066:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 102,
+      "metricFace": "Main-Regular",
+      "metricScalar": 102,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "f",
+        "normalizedText": "f",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0067:0067:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 103,
+      "metricFace": "Main-Regular",
+      "metricScalar": 103,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "g",
+        "normalizedText": "g",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0068:0068:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 104,
+      "metricFace": "Main-Regular",
+      "metricScalar": 104,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "h",
+        "normalizedText": "h",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0069:0069:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 105,
+      "metricFace": "Main-Regular",
+      "metricScalar": 105,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "i",
+        "normalizedText": "i",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006A:006A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 106,
+      "metricFace": "Main-Regular",
+      "metricScalar": 106,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "j",
+        "normalizedText": "j",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006B:006B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 107,
+      "metricFace": "Main-Regular",
+      "metricScalar": 107,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "k",
+        "normalizedText": "k",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006C:006C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 108,
+      "metricFace": "Main-Regular",
+      "metricScalar": 108,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "l",
+        "normalizedText": "l",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006D:006D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 109,
+      "metricFace": "Main-Regular",
+      "metricScalar": 109,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "m",
+        "normalizedText": "m",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006E:006E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 110,
+      "metricFace": "Main-Regular",
+      "metricScalar": 110,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "n",
+        "normalizedText": "n",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:006F:006F:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 111,
+      "metricFace": "Main-Regular",
+      "metricScalar": 111,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "o",
+        "normalizedText": "o",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0070:0070:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 112,
+      "metricFace": "Main-Regular",
+      "metricScalar": 112,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "p",
+        "normalizedText": "p",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0071:0071:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 113,
+      "metricFace": "Main-Regular",
+      "metricScalar": 113,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "q",
+        "normalizedText": "q",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0072:0072:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 114,
+      "metricFace": "Main-Regular",
+      "metricScalar": 114,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "r",
+        "normalizedText": "r",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0073:0073:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 115,
+      "metricFace": "Main-Regular",
+      "metricScalar": 115,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "s",
+        "normalizedText": "s",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0074:0074:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 116,
+      "metricFace": "Main-Regular",
+      "metricScalar": 116,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "t",
+        "normalizedText": "t",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0075:0075:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 117,
+      "metricFace": "Main-Regular",
+      "metricScalar": 117,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "u",
+        "normalizedText": "u",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0076:0076:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 118,
+      "metricFace": "Main-Regular",
+      "metricScalar": 118,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "v",
+        "normalizedText": "v",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0077:0077:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 119,
+      "metricFace": "Main-Regular",
+      "metricScalar": 119,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "w",
+        "normalizedText": "w",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0078:0078:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 120,
+      "metricFace": "Main-Regular",
+      "metricScalar": 120,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "x",
+        "normalizedText": "x",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:0079:0079:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 121,
+      "metricFace": "Main-Regular",
+      "metricScalar": 121,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "y",
+        "normalizedText": "y",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:007A:007A:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 122,
+      "metricFace": "Main-Regular",
+      "metricScalar": 122,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "z",
+        "normalizedText": "z",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:007B:007B:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 123,
+      "metricFace": "Main-Regular",
+      "metricScalar": 123,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "{",
+        "normalizedText": "{",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:007C:007C:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 124,
+      "metricFace": "Main-Regular",
+      "metricScalar": 124,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "|",
+        "normalizedText": "|",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:007D:007D:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 125,
+      "metricFace": "Main-Regular",
+      "metricScalar": 125,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "}",
+        "normalizedText": "}",
+        "face": "Main-Regular"
+      }
+    },
+    {
+      "id": "W10.name:Main-Regular:007E:007E:strict",
+      "physicalFace": "Main-Regular",
+      "physicalScalar": 126,
+      "metricFace": "Main-Regular",
+      "metricScalar": 126,
+      "metricPolicy": "strict",
+      "evidencePath": "src/fontMetricsData.js",
+      "evidenceBlobSHA": "255724505a0fc5e9ef674efb5a2325ff47840c7f",
+      "nameKey": {
+        "sourceText": "~",
+        "normalizedText": "~",
+        "face": "Main-Regular"
+      }
+    }
+  ]
+}

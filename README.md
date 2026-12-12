@@ -1,0 +1,133 @@
+# Swift Math Engine
+
+**Native mathematical compilation, structured notation and rendering in Swift.**
+
+Swift Math Engine compiles supported TeX input into validated mathematical notation, from which applications can derive MathML, mathematical layout and native artwork. It separates compilation, notation, font resources, layout and presentation, allowing consumers to select the products they need.
+
+[Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Licence](LICENSE)
+
+## Development status
+
+`0.1.0` is an early development release. Its public API may change in any `0.x` minor release. The implementation and qualification records cover defined notation and layout profiles; they do not establish complete TeX, KaTeX or MathML compatibility.
+
+The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
+
+## Installation
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "0.1.0")
+```
+
+| Product | Platforms | Entry point |
+| --- | --- | --- |
+| `SwiftMathStructural` | macOS 15, iOS 18, Linux | `MathMLEngine`: TeX to Presentation MathML |
+| `SwiftMathNative` | macOS 15, iOS 18, Linux | `HeadlessEngine`: TeX to SVG, PDF, PNG or MathML |
+| `SwiftMathSwiftUI` | macOS 15, iOS 18 | `MathView`, `MathDisplayListView`; re-exports `SwiftMathNative` |
+| `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
+
+All other modules are internal to the package.
+
+## Usage
+
+```swift
+import SwiftMathStructural
+
+let document = try MathMLEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
+print(document.markup)      // <math ...>
+print(document.stylesheet)  // CSS that the markup expects
+```
+
+The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation.
+
+Both engines take KaTeX's render options as `RenderOptions`:
+
+```swift
+let options = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#], throwOnError: false, errorColor: "#cc0000")
+let markup = try MathMLEngine().render(#"\RR^n"#, options: options).markup
+let png = try HeadlessEngine().render(HeadlessRequest(tex: #"\RR^n"#, output: .png(.openType, pixelsPerPoint: 2), options: options))
+```
+
+- `macros` behave like KaTeX's own builtins: a definition in the source of the same name wins.
+- With `throwOnError: false`, a formula that does not parse renders as its source text in `errorColor`, and the errors are in the result's `diagnostics`.
+- `provenance: true` (MathML) keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
+- `trust` decides, as in KaTeX, whether `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle` and `\htmlData` take effect. By default nothing is trusted and these commands draw their name in `errorColor`. `.links` trusts `\href` and `\url` for http, https, mailto and relative URLs; `.all` is KaTeX's `trust: true`; `TrustPolicy(commands:protocols:)` picks both sets. A trusted link becomes an `href` on its row in MathML; the PNG, SVG, PDF and SwiftUI outputs draw its body without a link. The `\html…` commands draw their body, as in KaTeX's MathML output: their attributes exist only in HTML. `\includegraphics` stays untrusted, since an image cannot be drawn.
+- `colorIsTextColor: true` makes `\color{c}{x}` take an argument, like `\textcolor`, as in KaTeX. A `\color` macro of your own wins.
+- `maxSize` caps, in ems of the current size, every length a user gives (`\rule`, `\kern` and the other spaces, `\raisebox`, row gaps). It applies to the PNG, SVG, PDF and SwiftUI outputs; MathML keeps the lengths as written, since the browser sizes them.
+- `minRuleThickness`, in ems, is the thinnest a fraction bar, radical vinculum, overline, underline, box frame or array rule is drawn, in every output.
+- `maxExpand` is the most macro expansions in one formula (default 1000), KaTeX's guard against a macro that expands forever, such as `\def\a{\a}\a`. `nil` lifts KaTeX's limit; the budgets' `expansionSteps` still stops a runaway formula. A `maxExpand` above that budget raises the budget with it.
+- `globalGroup: true` makes the formula's outermost level KaTeX's global group: `\def` and `\newcommand` outside any group then define for later formulas too, as `\gdef` always does. Every result carries `macros`: your macros with the formula's global definitions, as KaTeX leaves them in its `macros` object. Pass them to the next formula to share definitions across a document. A definition that a macro string cannot express (delimited parameters, or a parameter its body never uses) is not carried.
+- `leqno: true` puts equation tags on the left. `fleqn: true` sets tagged display equations flush left in the native outputs; KaTeX applies it only through CSS, so MathML leaves it to the stylesheet.
+
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--max-expand N`, `--leqno` and `--fleqn`.
+
+```swift
+import SwiftMathNative
+
+// SVG, PDF or PNG; the same call on macOS, iOS and Linux.
+let svg = try HeadlessEngine().render(
+    HeadlessRequest(tex: #"\frac{1}{\sqrt{x}}"#, mode: .display, output: .svg(.openType)))
+try svg.data.write(to: URL(fileURLWithPath: "formula.svg"))
+```
+
+```swift
+import SwiftMathSwiftUI
+
+HStack(alignment: .firstTextBaseline) {
+    Text("Area")
+    MathView(#"\pi r^2"#, backend: .ibmPlex, pointSize: 17)
+}
+```
+
+```bash
+echo '\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}' | swift run swift-math render --format png --display -o gauss.png
+```
+
+Native output has three backends:
+
+- `.kaTeXFonts`: the KaTeX fonts.
+- `.openType`: STIX Two Math and STIX Two Text.
+- `.ibmPlex`: IBM Plex Math and IBM Plex Serif.
+
+Both OpenType backends draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex Mono. All fonts are packaged and pinned by hash. IBM Plex comes unmodified from [IBM/plex](https://github.com/IBM/plex) under the SIL Open Font License.
+
+Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and lay out the same display lists: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names).
+
+### Gallery
+
+[Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS that draws every example of KaTeX's documentation live, with any of the three backends or all three side by side, and has a playground for your own formulas. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
+
+### Source profile
+
+There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. On the OpenType backends the layout tries the established, structural, brace-label and shared layouts in turn; a layout that cannot place the input hands over to the next. Errors in the source, the request, the resources or drawing are final.
+
+## Development and verification
+
+The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these deployment floors:
+
+| Platform | Minimum | Products |
+| --- | --- | --- |
+| macOS | 15 | All products |
+| iOS | 18 | All products |
+| Linux | Swift 6.4 | `SwiftMathStructural`, `SwiftMathNative`, `swift-math` |
+
+The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
+
+Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md) and [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) for platform scope, limitations and what CI verifies.
+
+Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`.
+
+## Licence
+
+Original project code is licensed under [Apache-2.0](LICENSE). Imported and bundled components, including font and notation resources, retain their applicable licence and notice requirements. Their licences ship next to them: the KaTeX licence and font licence in `Sources/SwiftMathKaTeXResources/Resources`, and the STIX Two and IBM Plex OFL texts in `Sources/SwiftMathOpenTypeResources/Resources`.
+
+## Related projects
+
+The engine is part of an independent Swift document and publishing ecosystem. The following are related capabilities, not mandatory dependencies:
+
+- [Swift-MD](https://github.com/ThorFuchs/Swift-MD) — modular Markdown compilation.
+- [Swift-GFM](https://github.com/ThorFuchs/Swift-GFM) — Markdown parsing and typed syntax trees.
+- [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) — mathematical formula rendering.
+- [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) — diagram rendering.
+- [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) — exact data interchange.
+
+Maintained by [Thorsten Fuchs](https://github.com/ThorFuchs).

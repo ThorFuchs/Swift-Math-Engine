@@ -1,0 +1,26 @@
+{
+  "kind": "RC1.ZeroAudit.LexerInputs.v1",
+  "scope": "Finite token witnesses; matching does not establish all lexical behavior.",
+  "cases": [
+    {"id":"atoms","source":"x+1"},
+    {"id":"trivia","source":"  x\t\ny"},
+    {"id":"control-word-trivia","source":"\\sum \t n"},
+    {"id":"at-control-word","source":"\\@firstoftwo{x}{y}"},
+    {"id":"control-symbol","source":"\\{x\\}\\%"},
+    {"id":"control-space","source":"a\\ \t\nb"},
+    {"id":"comment-newline","source":"x%ignored\ny"},
+    {"id":"comment-eof","source":"x%no newline"},
+    {"id":"escaped-percent","source":"\\%x"},
+    {"id":"combining","source":"x\u0301+\u03b1\u0301"},
+    {"id":"wide-scalar","source":"\ud835\udefc"},
+    {"id":"bmp-private-use","source":"\ue000"},
+    {"id":"line-separator","source":"x\u2028y"},
+    {"id":"bare-backslash","source":"x\\"},
+    {"id":"control-non-bmp","source":"\\\ud835\ude00"},
+    {"id":"verb","source":"\\verb|a%b|"},
+    {"id":"verb-star","source":"\\verb*|a b|"},
+    {"id":"active-tilde","source":"a~b"},
+    {"id":"group-args","source":"\\frac{a}{b}"},
+    {"id":"percent-combining","source":"%\u0301x"}
+  ]
+}

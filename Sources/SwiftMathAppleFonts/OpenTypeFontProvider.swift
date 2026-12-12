@@ -1,0 +1,111 @@
+import Foundation
+import CoreText
+import SwiftMathModel
+import SwiftMathFontData
+import SwiftMathNativeContracts
+
+/// Exact single-font production owner. Fresh/default one request; a larger bounded
+/// batch is explicit. No CTFont, notation, display-list or result cache.
+package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparing {
+    package static let revision = "W17.C.opentype-provider.v1"
+    package let metrics: PreparedOpenTypeMetrics
+    package let requestGate: OpenTypeRequestGate
+    package var closure: FontClosure { metrics.closure }
+    package var creatingPhysicalThread: UInt64 { face.creatingPhysicalThread }
+    package var profile: LayoutProfile { metrics.profile }
+    package var providerRevision: String { OpenTypeW26DotlessContract.providerProducer }
+    private let face: OpenTypeNativeFace
+    private var performing = false
+
+    package init(data: Data, identity: OpenTypeMathResourceIdentity, profile: LayoutProfile, maximumRequests: Int = 1,
+                limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
+        _ = try OpenTypeMathContract.layoutPolicy(for:profile)
+        let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
+        // The one structural W26 envelope carries physical accent and decoration roles.
+        guard identity == selected, (1...16_384).contains(maximumRequests),
+              physicalRoleData != nil, decorationRoleData != nil else {
+            throw ContractError.invalid("Unadmitted OpenType resource/batch")
+        }
+        let native = try OpenTypeNativeFace(bytes:data,resource:identity.font,mathSHA256:identity.mathSHA256,limits:limits)
+        do {
+            metrics = try OpenTypeObservedPreparation.metrics(data: native.data, bytes: data, identity: identity,
+                profile: profile, ownerIdentity: native.ownerIdentity, physicalRoleData: physicalRoleData,
+                decorationRoleData: decorationRoleData) { glyphs in try native.measureBatch(glyphs).measurements }
+            let resources = metrics.closure
+            requestGate = try .init(closure:resources,ownerIdentity:native.ownerIdentity,maximumRequests:maximumRequests,profile:profile,assertContext:{ try native.checkThread() })
+            face = native
+        } catch {
+            try native.close(); throw error
+        }
+    }
+
+    package static func withOwner<Value: Sendable>(data: Data, identity: OpenTypeMathResourceIdentity,
+        profile: LayoutProfile, maximumRequests: Int = 1, limits: OpenTypeDecodeLimits = .init(),
+        physicalRoleData: Data? = nil, decorationRoleData: Data? = nil, body: (OpenTypeFontProvider) throws -> Value) throws -> Value {
+        let owner = try Self(data:data,identity:identity,profile:profile,maximumRequests:maximumRequests,limits:limits,
+            physicalRoleData:physicalRoleData,decorationRoleData:decorationRoleData)
+        do { let result = try body(owner); try owner.close(); return result }
+        catch { try owner.close(); throw error }
+    }
+
+    package func perform<Value: Sendable>(token: RequestToken, request: LayoutRequest,
+        body: (OpenTypeFontProvider) throws -> Value) throws -> Value {
+        // Check before changing the current request, including a caught reentry.
+        try face.checkThread()
+        guard !performing else { throw ContractError.invalid("Reentrant OpenType perform") }
+        do {
+            try requestGate.begin(token:token,request:request)
+            performing = true
+            let value = try body(self)
+            try requestGate.end(); performing = false
+            return value
+        } catch {
+            performing = false
+            try invalidate(); throw error
+        }
+    }
+
+    package func performNotation<Value: Sendable>(token: RequestToken, notation: ValidatedNotationDocument, profile selected: LayoutProfile,
+        nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
+        body: (OpenTypeFontProvider, LayoutRequest) throws -> Value) throws -> Value {
+        guard profile == selected else { throw ContractError.invalid("Operation requires its explicit OpenType profile") }
+        let request = try LayoutRequest(notation: notation, profile: selected,
+                                        nominalSize: nominalSize, resources: closure, overflow: overflow)
+        return try perform(token: token, request: request) { current in try body(current, request) }
+    }
+
+    package func prepare(_ request: ResourcePreparationRequest) throws -> ResourcePreparationOutcome {
+        let active = try requestGate.activeRequest()
+        do {
+            guard request.profile == active.profile, request.resources == active.resources else {
+                throw ContractError.invalid("OpenType preparation differs from current request")
+            }
+            return .prepared(try .init(request:request,providerRevision:providerRevision))
+        } catch {
+            try invalidate(); throw error
+        }
+    }
+
+    package func withVerifiedFont(_ id: FontID, pointSize: DrawingPoints,
+                                 body: (CTFont) throws -> Void) throws -> FontUseReceipt {
+        let request = try requestGate.activeRequest()
+        do {
+            guard id == metrics.identity.font.id else { throw ContractError.invalid("Unknown current OpenType font") }
+            let allowed = try metrics.sizeEnvelope(nominal:request.nominalSize)
+            guard allowed.contains(pointSize) else { throw ContractError.invalid("Font size outside exact current OpenType style envelope") }
+            return try face.withFont(pointSize:pointSize,providerRevision:providerRevision,body:body)
+        } catch {
+            try invalidate(); throw error
+        }
+    }
+
+    package func close() throws {
+        try face.checkThread()
+        guard !performing else { throw ContractError.invalid("Cannot close active OpenType perform") }
+        try requestGate.close(); try face.close()
+    }
+
+    private func invalidate() throws {
+        try requestGate.invalidate(); try face.close()
+    }
+}

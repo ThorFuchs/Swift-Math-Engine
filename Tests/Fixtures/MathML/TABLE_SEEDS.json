@@ -1,0 +1,2669 @@
+{
+  "schemaVersion": 1,
+  "status": "Proposed authoring vectors; not installed fixtures and not Rhoe run evidence",
+  "referenceCommit": "6ea2dc97188f0cc282e05a9690418ae7fe5457ba",
+  "counts": {
+    "primaryDefinitions": 104,
+    "stretchDefinitions": 52,
+    "composedPrimaryDefinitions": 24,
+    "diagnosticDefinitions": 24,
+    "totalDefinitions": 204,
+    "plannedSourceModeRequests": 408,
+    "positiveDefinitions": 180,
+    "maximumPositiveNative20And40Attempts": 720
+  },
+  "cases": [
+    {
+      "id": "T1-matrix-unit",
+      "source": "\\begin{matrix}a\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-row",
+      "source": "\\begin{matrix}a&b\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-column",
+      "source": "\\begin{matrix}a\\\\b\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-square",
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-width",
+      "source": "\\begin{matrix}a&b+c\\\\d&e\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-tall",
+      "source": "\\begin{matrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-scopes",
+      "source": "\\begin{matrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-matrix-empty-cells",
+      "source": "\\begin{matrix}&b\\\\c&\\end{matrix}",
+      "tier": "primary",
+      "family": "matrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-unit",
+      "source": "\\begin{pmatrix}a\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-row",
+      "source": "\\begin{pmatrix}a&b\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-column",
+      "source": "\\begin{pmatrix}a\\\\b\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-square",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-width",
+      "source": "\\begin{pmatrix}a&b+c\\\\d&e\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-tall",
+      "source": "\\begin{pmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-scopes",
+      "source": "\\begin{pmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-pmatrix-empty-cells",
+      "source": "\\begin{pmatrix}&b\\\\c&\\end{pmatrix}",
+      "tier": "primary",
+      "family": "pmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-unit",
+      "source": "\\begin{bmatrix}a\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-row",
+      "source": "\\begin{bmatrix}a&b\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-column",
+      "source": "\\begin{bmatrix}a\\\\b\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-square",
+      "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-width",
+      "source": "\\begin{bmatrix}a&b+c\\\\d&e\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-tall",
+      "source": "\\begin{bmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-scopes",
+      "source": "\\begin{bmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-bmatrix-empty-cells",
+      "source": "\\begin{bmatrix}&b\\\\c&\\end{bmatrix}",
+      "tier": "primary",
+      "family": "bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-unit",
+      "source": "\\begin{Bmatrix}a\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-row",
+      "source": "\\begin{Bmatrix}a&b\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-column",
+      "source": "\\begin{Bmatrix}a\\\\b\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-square",
+      "source": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-width",
+      "source": "\\begin{Bmatrix}a&b+c\\\\d&e\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-tall",
+      "source": "\\begin{Bmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-scopes",
+      "source": "\\begin{Bmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Bmatrix-empty-cells",
+      "source": "\\begin{Bmatrix}&b\\\\c&\\end{Bmatrix}",
+      "tier": "primary",
+      "family": "Bmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-unit",
+      "source": "\\begin{vmatrix}a\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-row",
+      "source": "\\begin{vmatrix}a&b\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-column",
+      "source": "\\begin{vmatrix}a\\\\b\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-square",
+      "source": "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-width",
+      "source": "\\begin{vmatrix}a&b+c\\\\d&e\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-tall",
+      "source": "\\begin{vmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-scopes",
+      "source": "\\begin{vmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-vmatrix-empty-cells",
+      "source": "\\begin{vmatrix}&b\\\\c&\\end{vmatrix}",
+      "tier": "primary",
+      "family": "vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-unit",
+      "source": "\\begin{Vmatrix}a\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-row",
+      "source": "\\begin{Vmatrix}a&b\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-column",
+      "source": "\\begin{Vmatrix}a\\\\b\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-square",
+      "source": "\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-width",
+      "source": "\\begin{Vmatrix}a&b+c\\\\d&e\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-tall",
+      "source": "\\begin{Vmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-scopes",
+      "source": "\\begin{Vmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-Vmatrix-empty-cells",
+      "source": "\\begin{Vmatrix}&b\\\\c&\\end{Vmatrix}",
+      "tier": "primary",
+      "family": "Vmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-unit",
+      "source": "\\begin{smallmatrix}a\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-row",
+      "source": "\\begin{smallmatrix}a&b\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-column",
+      "source": "\\begin{smallmatrix}a\\\\b\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-square",
+      "source": "\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-width",
+      "source": "\\begin{smallmatrix}a&b+c\\\\d&e\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-tall",
+      "source": "\\begin{smallmatrix}\\frac{a}{b}&x^2\\\\y_1&z\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-scopes",
+      "source": "\\begin{smallmatrix}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-smallmatrix-empty-cells",
+      "source": "\\begin{smallmatrix}&b\\\\c&\\end{smallmatrix}",
+      "tier": "primary",
+      "family": "smallmatrix",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-unit",
+      "source": "\\begin{array}{lc}a\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-row",
+      "source": "\\begin{array}{lc}a&b\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-column",
+      "source": "\\begin{array}{lc}a\\\\b\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-square",
+      "source": "\\begin{array}{lc}a&b\\\\c&d\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-width",
+      "source": "\\begin{array}{lc}a&b+c\\\\d&e\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-tall",
+      "source": "\\begin{array}{lc}\\frac{a}{b}&x^2\\\\y_1&z\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-scopes",
+      "source": "\\begin{array}{lc}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-array-empty-cells",
+      "source": "\\begin{array}{lc}&b\\\\c&\\end{array}",
+      "tier": "primary",
+      "family": "array",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-unit",
+      "source": "\\begin{darray}{lc}a\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-row",
+      "source": "\\begin{darray}{lc}a&b\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-column",
+      "source": "\\begin{darray}{lc}a\\\\b\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-square",
+      "source": "\\begin{darray}{lc}a&b\\\\c&d\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-width",
+      "source": "\\begin{darray}{lc}a&b+c\\\\d&e\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-tall",
+      "source": "\\begin{darray}{lc}\\frac{a}{b}&x^2\\\\y_1&z\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-scopes",
+      "source": "\\begin{darray}{lc}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-darray-empty-cells",
+      "source": "\\begin{darray}{lc}&b\\\\c&\\end{darray}",
+      "tier": "primary",
+      "family": "darray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-unit",
+      "source": "\\begin{cases}a\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-row",
+      "source": "\\begin{cases}a&b\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-column",
+      "source": "\\begin{cases}a\\\\b\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-square",
+      "source": "\\begin{cases}a&b\\\\c&d\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-width",
+      "source": "\\begin{cases}a&b+c\\\\d&e\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-tall",
+      "source": "\\begin{cases}\\frac{a}{b}&x^2\\\\y_1&z\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-scopes",
+      "source": "\\begin{cases}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-cases-empty-cells",
+      "source": "\\begin{cases}&b\\\\c&\\end{cases}",
+      "tier": "primary",
+      "family": "cases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-unit",
+      "source": "\\begin{dcases}a\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-row",
+      "source": "\\begin{dcases}a&b\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-column",
+      "source": "\\begin{dcases}a\\\\b\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-square",
+      "source": "\\begin{dcases}a&b\\\\c&d\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-width",
+      "source": "\\begin{dcases}a&b+c\\\\d&e\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-tall",
+      "source": "\\begin{dcases}\\frac{a}{b}&x^2\\\\y_1&z\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-scopes",
+      "source": "\\begin{dcases}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-dcases-empty-cells",
+      "source": "\\begin{dcases}&b\\\\c&\\end{dcases}",
+      "tier": "primary",
+      "family": "dcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-unit",
+      "source": "\\begin{rcases}a\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-row",
+      "source": "\\begin{rcases}a&b\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-column",
+      "source": "\\begin{rcases}a\\\\b\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-square",
+      "source": "\\begin{rcases}a&b\\\\c&d\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-width",
+      "source": "\\begin{rcases}a&b+c\\\\d&e\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-tall",
+      "source": "\\begin{rcases}\\frac{a}{b}&x^2\\\\y_1&z\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-scopes",
+      "source": "\\begin{rcases}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-rcases-empty-cells",
+      "source": "\\begin{rcases}&b\\\\c&\\end{rcases}",
+      "tier": "primary",
+      "family": "rcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-unit",
+      "source": "\\begin{drcases}a\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-row",
+      "source": "\\begin{drcases}a&b\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-column",
+      "source": "\\begin{drcases}a\\\\b\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-square",
+      "source": "\\begin{drcases}a&b\\\\c&d\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-width",
+      "source": "\\begin{drcases}a&b+c\\\\d&e\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-tall",
+      "source": "\\begin{drcases}\\frac{a}{b}&x^2\\\\y_1&z\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-scopes",
+      "source": "\\begin{drcases}\\mathit{a}&\\mathbf{b}\\\\\\scriptstyle c&d\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T1-drcases-empty-cells",
+      "source": "\\begin{drcases}&b\\\\c&\\end{drcases}",
+      "tier": "primary",
+      "family": "drcases",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Column/ragged and empty policies must be frozen before implementation."
+    },
+    {
+      "id": "T2-matrixstar-l-width",
+      "source": "\\begin{matrix*}[l]a&b+c\\\\d&e\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-matrixstar-l-tall",
+      "source": "\\begin{matrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-matrixstar-c-width",
+      "source": "\\begin{matrix*}[c]a&b+c\\\\d&e\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-matrixstar-c-tall",
+      "source": "\\begin{matrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-matrixstar-r-width",
+      "source": "\\begin{matrix*}[r]a&b+c\\\\d&e\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-matrixstar-r-tall",
+      "source": "\\begin{matrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{matrix*}",
+      "tier": "stretch",
+      "family": "matrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-l-width",
+      "source": "\\begin{pmatrix*}[l]a&b+c\\\\d&e\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-l-tall",
+      "source": "\\begin{pmatrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-c-width",
+      "source": "\\begin{pmatrix*}[c]a&b+c\\\\d&e\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-c-tall",
+      "source": "\\begin{pmatrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-r-width",
+      "source": "\\begin{pmatrix*}[r]a&b+c\\\\d&e\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-pmatrixstar-r-tall",
+      "source": "\\begin{pmatrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{pmatrix*}",
+      "tier": "stretch",
+      "family": "pmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-l-width",
+      "source": "\\begin{bmatrix*}[l]a&b+c\\\\d&e\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-l-tall",
+      "source": "\\begin{bmatrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-c-width",
+      "source": "\\begin{bmatrix*}[c]a&b+c\\\\d&e\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-c-tall",
+      "source": "\\begin{bmatrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-r-width",
+      "source": "\\begin{bmatrix*}[r]a&b+c\\\\d&e\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-bmatrixstar-r-tall",
+      "source": "\\begin{bmatrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{bmatrix*}",
+      "tier": "stretch",
+      "family": "bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-l-width",
+      "source": "\\begin{Bmatrix*}[l]a&b+c\\\\d&e\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-l-tall",
+      "source": "\\begin{Bmatrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-c-width",
+      "source": "\\begin{Bmatrix*}[c]a&b+c\\\\d&e\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-c-tall",
+      "source": "\\begin{Bmatrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-r-width",
+      "source": "\\begin{Bmatrix*}[r]a&b+c\\\\d&e\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Bmatrixstar-r-tall",
+      "source": "\\begin{Bmatrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{Bmatrix*}",
+      "tier": "stretch",
+      "family": "Bmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-l-width",
+      "source": "\\begin{vmatrix*}[l]a&b+c\\\\d&e\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-l-tall",
+      "source": "\\begin{vmatrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-c-width",
+      "source": "\\begin{vmatrix*}[c]a&b+c\\\\d&e\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-c-tall",
+      "source": "\\begin{vmatrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-r-width",
+      "source": "\\begin{vmatrix*}[r]a&b+c\\\\d&e\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-vmatrixstar-r-tall",
+      "source": "\\begin{vmatrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{vmatrix*}",
+      "tier": "stretch",
+      "family": "vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-l-width",
+      "source": "\\begin{Vmatrix*}[l]a&b+c\\\\d&e\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-l-tall",
+      "source": "\\begin{Vmatrix*}[l]\\frac{a}{b}&x^2\\\\y_1&z\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-c-width",
+      "source": "\\begin{Vmatrix*}[c]a&b+c\\\\d&e\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-c-tall",
+      "source": "\\begin{Vmatrix*}[c]\\frac{a}{b}&x^2\\\\y_1&z\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-r-width",
+      "source": "\\begin{Vmatrix*}[r]a&b+c\\\\d&e\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-Vmatrixstar-r-tall",
+      "source": "\\begin{Vmatrix*}[r]\\frac{a}{b}&x^2\\\\y_1&z\\end{Vmatrix*}",
+      "tier": "stretch",
+      "family": "Vmatrix*",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-subarray-l-short",
+      "source": "\\begin{subarray}{l}a\\\\b\\end{subarray}",
+      "tier": "stretch",
+      "family": "subarray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-subarray-l-long",
+      "source": "\\begin{subarray}{l}a+b\\\\c\\end{subarray}",
+      "tier": "stretch",
+      "family": "subarray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-subarray-c-short",
+      "source": "\\begin{subarray}{c}a\\\\b\\end{subarray}",
+      "tier": "stretch",
+      "family": "subarray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-subarray-c-long",
+      "source": "\\begin{subarray}{c}a+b\\\\c\\end{subarray}",
+      "tier": "stretch",
+      "family": "subarray",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-aligned-01",
+      "source": "\\begin{aligned}a&=b\\\\c&=d\\end{aligned}",
+      "tier": "stretch",
+      "family": "aligned",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-aligned-02",
+      "source": "\\begin{aligned}a+b&=c+d\\\\e&=f\\end{aligned}",
+      "tier": "stretch",
+      "family": "aligned",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-aligned-03",
+      "source": "\\begin{aligned}\\frac{a}{b}&=x\\\\y&=z\\end{aligned}",
+      "tier": "stretch",
+      "family": "aligned",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-aligned-04",
+      "source": "\\begin{aligned}&=a\\\\b&=c\\end{aligned}",
+      "tier": "stretch",
+      "family": "aligned",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-gathered-01",
+      "source": "\\begin{gathered}a=b\\\\c=d\\end{gathered}",
+      "tier": "stretch",
+      "family": "gathered",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-gathered-02",
+      "source": "\\begin{gathered}a+b=c+d\\\\e=f\\end{gathered}",
+      "tier": "stretch",
+      "family": "gathered",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-gathered-03",
+      "source": "\\begin{gathered}\\frac{a}{b}=x\\\\y=z\\end{gathered}",
+      "tier": "stretch",
+      "family": "gathered",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-gathered-04",
+      "source": "\\begin{gathered}x^2+y_1\\\\z\\end{gathered}",
+      "tier": "stretch",
+      "family": "gathered",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-alignedat-01",
+      "source": "\\begin{alignedat}{2}a&=b&c&=d\\\\e&=f&x&=y\\end{alignedat}",
+      "tier": "stretch",
+      "family": "alignedat",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-alignedat-02",
+      "source": "\\begin{alignedat}{2}a+b&=c&d+e&=f\\\\x&=y&z&=a\\end{alignedat}",
+      "tier": "stretch",
+      "family": "alignedat",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-alignedat-03",
+      "source": "\\begin{alignedat}{2}\\frac{a}{b}&=c&d&=e\\\\x&=y&z&=a\\end{alignedat}",
+      "tier": "stretch",
+      "family": "alignedat",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "T2-alignedat-04",
+      "source": "\\begin{alignedat}{2}&=a&b&=c\\\\d&=e&f&=x\\end{alignedat}",
+      "tier": "stretch",
+      "family": "alignedat",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-matrix",
+      "source": "\\begin{pmatrix}a&\\begin{bmatrix}b&c\\\\d&e\\end{bmatrix}\\\\x&y\\end{pmatrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-array",
+      "source": "\\begin{array}{lr}a&\\begin{matrix}b&c\\\\d&e\\end{matrix}\\\\x&y\\end{array}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-cases",
+      "source": "\\begin{cases}a&\\begin{matrix}b&c\\\\d&e\\end{matrix}\\\\x&y\\end{cases}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-small",
+      "source": "\\begin{smallmatrix}a&\\begin{matrix}b&c\\\\d&e\\end{matrix}\\\\x&y\\end{smallmatrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-delimiter",
+      "source": "\\begin{pmatrix}\\left(a\\middle|b\\right)&c\\\\d&e\\end{pmatrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-outer-delimiter",
+      "source": "\\left[\\begin{matrix}a&b\\\\c&d\\end{matrix}\\right]",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-outer-middle",
+      "source": "\\left(\\begin{matrix}a&b\\\\c&d\\end{matrix}\\middle|x\\right)",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-nested-fraction",
+      "source": "\\begin{matrix}\\frac{a}{b}&c\\\\d&\\frac{x}{y}\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-adjacent-add",
+      "source": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}+\\begin{pmatrix}e&f\\\\x&y\\end{pmatrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-adjacent-rel",
+      "source": "\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}=\\begin{bmatrix}e&f\\\\x&y\\end{bmatrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-outer-scalars",
+      "source": "a\\begin{matrix}b&c\\\\d&e\\end{matrix}x",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-operator-follow",
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}\\log x",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-font-italic",
+      "source": "\\mathit{\\begin{matrix}a&b\\\\c&d\\end{matrix}}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-font-bold",
+      "source": "\\mathbf{\\begin{matrix}a&b\\\\c&d\\end{matrix}}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-cell-font-reset",
+      "source": "\\begin{matrix}\\mathbf{a}&b\\\\c&d\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-style-reset",
+      "source": "\\begin{matrix}\\scriptstyle a&b\\\\c&d\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-superscript",
+      "source": "x^{\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-subscript",
+      "source": "x_{\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-fraction-numerator",
+      "source": "\\frac{\\begin{matrix}a&b\\\\c&d\\end{matrix}}{x}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-fraction-denominator",
+      "source": "\\frac{x}{\\begin{matrix}a&b\\\\c&d\\end{matrix}}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-sum-cell",
+      "source": "\\begin{matrix}\\sum_{a=1}^{b}a&x\\\\y&z\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-integral-cell",
+      "source": "\\begin{matrix}\\int_a^b x\\,dx&y\\\\z&a\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-relation-cell",
+      "source": "\\begin{matrix}a=b&c+d\\\\x+y&z=a\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "I-middle-style-cell",
+      "source": "\\begin{matrix}\\left(a\\scriptstyle b\\middle|c\\right)&x\\\\y&z\\end{matrix}",
+      "tier": "composedPrimary",
+      "family": "integration",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": ""
+    },
+    {
+      "id": "N-missing-end",
+      "source": "\\begin{matrix}a&b",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-mismatched-end",
+      "source": "\\begin{matrix}a&b\\end{pmatrix}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-orphan-end",
+      "source": "\\end{matrix}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-missing-name",
+      "source": "\\begin{}a\\end{}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-missing-preamble",
+      "source": "\\begin{array}a&b\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-bad-preamble",
+      "source": "\\begin{array}{q}a\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-bad-star-align",
+      "source": "\\begin{matrix*}[q]a\\end{matrix*}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-unterminated-star-option",
+      "source": "\\begin{matrix*}[la\\end{matrix*}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-orphan-ampersand",
+      "source": "a&b",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-subarray-too-many-columns",
+      "source": "\\begin{subarray}{cc}a&b\\end{subarray}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-subarray-bad-align",
+      "source": "\\begin{subarray}{r}a\\end{subarray}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-subarray-excess-cell",
+      "source": "\\begin{subarray}{c}a&b\\end{subarray}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-alignedat-bad-count",
+      "source": "\\begin{alignedat}{x}a&=b\\end{alignedat}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-alignedat-excess-pairs",
+      "source": "\\begin{alignedat}{1}a&=b&c&=d\\end{alignedat}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-nested-mismatch",
+      "source": "\\begin{matrix}a&\\begin{pmatrix}b\\end{bmatrix}\\end{matrix}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-unclosed-group",
+      "source": "\\begin{matrix}{a&b\\end{matrix}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-vertical-rule",
+      "source": "\\begin{array}{c|c}a&b\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-dashed-rule",
+      "source": "\\begin{array}{c:c}a&b\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-horizontal-rule",
+      "source": "\\begin{array}{cc}a&b\\\\\\hline c&d\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-row-distance",
+      "source": "\\begin{matrix}a&b\\\\[2pt]c&d\\end{matrix}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "accept",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-multicolumn",
+      "source": "\\begin{array}{cc}\\multicolumn{2}{c}{a}\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-paragraph-column",
+      "source": "\\begin{array}{p{2em}}a\\end{array}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-tabularx",
+      "source": "\\begin{tabularx}{2em}{cc}a&b\\end{tabularx}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "reject",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    },
+    {
+      "id": "N-tag",
+      "source": "\\begin{equation}a=b\\tag{1}\\end{equation}",
+      "tier": "diagnostic",
+      "family": "diagnostic",
+      "modes": [
+        "inline",
+        "display"
+      ],
+      "referenceExpectation": "displayOnly",
+      "RhoeExpectation": "A-reviewed rule required; no native execution during authoring",
+      "note": "Expected Rhoe stage/code is A-adjudicated; upstream acceptance is separate. Excluded valid syntax is unsupported, not silently ignored."
+    }
+  ]
+}
