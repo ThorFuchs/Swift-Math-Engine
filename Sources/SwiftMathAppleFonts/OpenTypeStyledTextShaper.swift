@@ -107,13 +107,16 @@ package final class OpenTypeStyledTextShaper {
         let runs = CTLineGetGlyphRuns(line) as NSArray
         var result: [Glyph] = []
         for item in runs {
-            let run = item as! CTRun
+            guard CFGetTypeID(item as CFTypeRef) == CTRunGetTypeID() else {
+                throw ContractError.invalid("Core Text returned a line without glyph runs")
+            }
+            let run = item as! CTRun // checked: the type ID is CTRun's
             let attributes = CTRunGetAttributes(run) as NSDictionary
             guard let rawFont = attributes[kCTFontAttributeName],
                   CFGetTypeID(rawFont as CFTypeRef) == CTFontGetTypeID() else {
                 throw ContractError.invalid("Core Text omitted the selected font")
             }
-            let actual = rawFont as! CTFont
+            let actual = rawFont as! CTFont // checked: the type ID is CTFont's
             guard CTFontCopyPostScriptName(actual) as String == resource.postScriptName,
                   CTFontGetSize(actual) == CTFontGetSize(font), CFEqual(actual, font),
                   !CTRunGetStatus(run).contains(.rightToLeft) else {

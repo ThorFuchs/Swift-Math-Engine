@@ -16,7 +16,7 @@ extension HeadlessEngine {
                 TeXExpansionStage.globalDefinitions(request.source, options: request.options, budgets: request.budgets))
             return result
         } catch let failure as HeadlessFailure where failure.stage == .source && !request.options.throwOnError {
-            let color = RenderOptions.hexColor(request.options.errorColor)!
+            let color = RenderOptions.hexColor(request.options.errorColor) ?? "#cc0000" // validate() checked it
             var result = try renderSource(request.replacingSource(KaTeXErrorSource.source(for: request.source, color: color)))
             if case .presentationMathML = request.output {
                 // As KaTeX: the source text itself, annotated with the source.

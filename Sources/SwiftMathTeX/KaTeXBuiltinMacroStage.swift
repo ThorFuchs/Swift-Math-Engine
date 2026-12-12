@@ -349,8 +349,8 @@ enum KaTeXBuiltinMacroStage {
                     while let next = pending.last, next.token.isSpace { pending.removeLast() }
                     if pending.last?.spelling == "*" { pending.removeLast(); replacement = arguments[0] } else { replacement = arguments[1] }
                 } else { replacement = arguments[choice.keep] }
-            } else {
-                let lexer = TeXLexer(bytes: Array(body!.utf8), tokenBudget: budgets.tokens)
+            } else if let body {
+                let lexer = TeXLexer(bytes: Array(body.utf8), tokenBudget: budgets.tokens)
                 let generated = try lexer.scan()
                 let site = head.token.spellingRange
                 let template: [Item] = generated.map {
@@ -376,7 +376,7 @@ enum KaTeXBuiltinMacroStage {
                         replacement.append(template[index]); index += 1
                     }
                 }
-            }
+            } else { throw TeXFailure(code: .unsupportedFeature, message: "Macro without a body", range: head.token.spellingRange) }
             guard pending.count + replacement.count + tokens.count <= budgets.tokens else {
                 throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expanded tokens",
                                  range: head.token.spellingRange)

@@ -86,8 +86,8 @@ package enum MathSize: Int, Codable, Hashable, Sendable, CaseIterable {
         let scripts = Self.scriptSizes[rawValue - 1]
         switch style {
         case .display, .text: return self
-        case .script: return MathSize(rawValue: scripts.0)!
-        case .scriptScript: return MathSize(rawValue: scripts.1)!
+        case .script: return MathSize(rawValue: scripts.0) ?? self
+        case .scriptScript: return MathSize(rawValue: scripts.1) ?? self
         }
     }
     /// The style whose font-metric set KaTeX uses at this size (getGlobalMetrics).
@@ -216,4 +216,11 @@ package enum InspectionEncoding {
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(value)
     }
+}
+
+/// The value of an optional that an invariant says is present. A broken
+/// invariant throws ``ContractError/invalid(_:)`` instead of crashing.
+package func required<T>(_ value: T?, _ what: @autoclosure () -> String) throws -> T {
+    guard let value else { throw ContractError.invalid("Missing " + what()) }
+    return value
 }

@@ -506,8 +506,9 @@ private struct OpenTypeWorker {
             for polygon in plan.polygons {
                 box.polygons.append(.init(vertices: try polygon.map { try MathPoint(x: DrawingPoints($0.x), y: DrawingPoints($0.y)) },
                                           x: 0, y: 0, node: node))
-                let ink = Ink(minX: polygon.map(\.x).min()!, minY: polygon.map(\.y).min()!,
-                              maxX: polygon.map(\.x).max()!, maxY: polygon.map(\.y).max()!)
+                let xs = polygon.map(\.x), ys = polygon.map(\.y)
+                guard let minX = xs.min(), let maxX = xs.max(), let minY = ys.min(), let maxY = ys.max() else { continue }
+                let ink = Ink(minX: minX, minY: minY, maxX: maxX, maxY: maxY)
                 box.ink = box.ink.map { $0.union(ink) } ?? ink
             }
             // The strokes of \cancel never change the box: its measures stay the body's.
@@ -1332,8 +1333,8 @@ private struct OpenTypeWorker {
         guard !physical.isEmpty, physical.allSatisfy({ $0.inkWidth.value > 0 && $0.inkHeight.value > 0 }) else {
             throw Unsupported(message:"Native decoration has no actual prepared outline",spans:node.origin.spans)
         }
-        let bottom = try physical.map { try metrics.data.points($0.inkY,at:size).value }.min()!
-        let top = try physical.map { try metrics.data.points(FontDesignUnits($0.inkY.value+$0.inkHeight.value),at:size).value }.max()!
+        let bottom = try physical.map { try metrics.data.points($0.inkY,at:size).value }.reduce(.infinity, min)
+        let top = try physical.map { try metrics.data.points(FontDesignUnits($0.inkY.value+$0.inkHeight.value),at:size).value }.reduce(-.infinity, max)
         // The body is below an above mark, and above a below mark. Read the
         // corresponding actual MATH stretch-stack ink gap; no SVG/pixel recipe.
         let gap = try metrics.data.points(metrics.data.length(intent.kind.placement == .above ? .stretchStackGapBelowMin:.stretchStackGapAboveMin),at:size).value

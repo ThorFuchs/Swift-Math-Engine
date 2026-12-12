@@ -100,7 +100,8 @@ public struct RenderOptions: Sendable, Hashable {
 
     /// The colour as `#rrggbb`, or nil.
     package static func hexColor(_ text: String) -> String? {
-        guard text.hasPrefix("#"), text.dropFirst().allSatisfy(\.isHexDigit) else { return nil }
+        // ASCII only: Character.isHexDigit also accepts fullwidth digits.
+        guard text.hasPrefix("#"), text.dropFirst().allSatisfy({ $0.isASCII && $0.isHexDigit }) else { return nil }
         let digits = text.dropFirst().lowercased()
         switch digits.count {
         case 6: return "#" + digits

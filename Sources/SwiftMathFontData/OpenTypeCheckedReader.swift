@@ -65,6 +65,13 @@ struct OpenTypeCheckedReader {
     func array(_ p: Int, count: Int, stride: Int, budget: OpenTypeDecodeBudget) throws {
         try span(p, otMultiply(count, stride)); try budget.consume(count)
     }
+    /// A child offset that must be present: a null offset throws.
+    func required(_ base: Int, field: Int, minimum: Int) throws -> Int {
+        guard let p = try child(base, field: field, minimum: minimum) else {
+            throw OpenTypeDecodeFailure.invalid("null required offset")
+        }
+        return p
+    }
     func child(_ base: Int, field: Int, minimum: Int, required: Bool = true) throws -> Int? {
         let relative = try u16(otAdd(base, field))
         if relative == 0 {
@@ -105,7 +112,7 @@ package struct OpenTypeSFNT: Sendable {
             try r.span(offset, length)
             let raw = Array(bytes[p..<(p + 4)])
             try otRequire(raw.allSatisfy { (32...126).contains($0) }, "OpenTypeSFNT tag encoding")
-            records.append(.init(tag: String(bytes: raw, encoding: .ascii)!, offset: offset,
+            records.append(.init(tag: String(decoding: raw, as: UTF8.self), offset: offset,
                                  length: length, checksum: UInt32(try r.u32(p + 4))))
         }
         let sorted = records.filter { $0.length > 0 }.sorted { $0.offset < $1.offset }

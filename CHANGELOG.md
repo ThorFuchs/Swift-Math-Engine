@@ -19,6 +19,12 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 - Two solid rules on one table boundary (`\hline\hline`, `||`) export as a double rule.
 - Documents without these constructs keep their earlier stylesheet bytes.
 
+### Robustness
+
+- Library code no longer traps on input it does not expect: force unwraps, `try!`, `as!` and `preconditionFailure` in `Sources/` are replaced by thrown errors, fallbacks or checked casts. This covers malformed OpenType font data (a null table offset, mismatched coverage counts), missing text faces, polygon and decoration bounds, and internal parser states.
+- `RenderOptions.errorColor` and the other hex colors accept only ASCII hex digits. Before, fullwidth digits such as `#ｃｃ0000` passed the check.
+- `Scripts/CI/crash-sites.py` fails CI when a new trap site appears in `Sources/` without a `// checked:` comment that says why it cannot trap.
+
 ### Performance
 
 - `MathMLEngine.render` reads the registry and builds its compiler and exporters once per process instead of on every call. Short formulas render about 50 times faster. `HeadlessEngine` shares the registry and the compiler's font-recipe index in the same way.

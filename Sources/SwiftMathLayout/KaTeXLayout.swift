@@ -308,7 +308,7 @@ struct Worker {
                 // is parsed as styling text: it keeps the text size in a script.
                 case .group where node.boxIntent?.readsHboxArgument == true: next = style.explicit(.text)
                 case .group where node.decorationIntent != nil:
-                    let kind = node.decorationIntent!.kind
+                    let kind = try required(node.decorationIntent, "decoration").kind
                     next = kind.recipe == .brace ? style.explicit(.display)
                         : (kind.placement == .below) || kind == .underline ? style : style.cramp
                 default: next = style
@@ -340,7 +340,7 @@ struct Worker {
                     box.width -= box.italic; box.italic = 0
                 }
             case .group(let body) where node.boxIntent != nil:
-                box = try boxCommand(node.boxIntent!, body: try child(body), style: style, node: node.id)
+                box = try boxCommand(try required(node.boxIntent, "box intent"), body: try child(body), style: style, node: node.id)
             case .group:
                 box = try layoutSeparated_group(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes, featureBudget: &featureBudget)
             case .row(let ids):
@@ -393,12 +393,12 @@ struct Worker {
             case .radical:
                 box = try layoutSeparated_radical(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
             case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
-                box = try stackedScript(node, node.stacked!, base: base, lower: try lower.map(child), upper: try upper.map(child),
+                box = try stackedScript(node, try required(node.stacked, "stacked script"), base: base, lower: try lower.map(child), upper: try upper.map(child),
                                         style: style, nodes: nodes, boxes: boxes)
             case .scripts(let base, let lower?, let upper?, _) where node.arrow?.isVertical == true:
                 box = try diagramVerticalArrow(node, arrow: try child(base), left: try child(lower), right: try child(upper), style: style)
             case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
-                box = try extensibleArrow(node, node.arrow!, upper: try child(upper), lower: try lower.map(child),
+                box = try extensibleArrow(node, try required(node.arrow, "arrow"), upper: try child(upper), lower: try lower.map(child),
                                           style: style, work: &featureBudget)
             case .scripts:
                 box = try layoutSeparated_scripts(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)

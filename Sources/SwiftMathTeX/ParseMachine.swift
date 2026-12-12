@@ -176,7 +176,7 @@ final class TeXAtomFrame: TeXParseFrame {
         if phase == 1 { base = try m.takeNode(); phase = 2 }
         if phase == 4 {
             primes.append(try m.takeNode())
-            upper = try primeSuperscript(p); upperInvocation = markerStart..<p.span(of: upper!).end
+            let prime = try primeSuperscript(p); upper = prime; upperInvocation = markerStart..<p.span(of: prime).end
             phase = 2
         }
         if phase == 3 {
@@ -211,7 +211,7 @@ final class TeXAtomFrame: TeXParseFrame {
                     try m.descend(self, TeXGroupFrame(depth: depth + 1, asPrimitiveArgument: true))
                     return
                 }
-                upper = try primeSuperscript(p); upperInvocation = markerStart..<p.span(of: upper!).end
+                let prime = try primeSuperscript(p); upper = prime; upperInvocation = markerStart..<p.span(of: prime).end
                 continue
             }
             guard marker == "^" || marker == "_" else { break }

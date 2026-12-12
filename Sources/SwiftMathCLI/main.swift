@@ -173,7 +173,7 @@ do {
 } catch { fail("cannot read input: \(error)", code: 2) }
 
 let headlessOutput: HeadlessOutput
-switch command == "check" ? "mathml" : format! {
+switch command == "check" ? "mathml" : format ?? "mathml" {
 case "svg": headlessOutput = .svg(backend)
 case "png": headlessOutput = .png(backend, pixelsPerPoint: scale)
 case "pdf": headlessOutput = .pdf(backend)

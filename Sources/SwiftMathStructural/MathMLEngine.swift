@@ -111,7 +111,7 @@ public struct MathMLEngine: Sendable {
         case .compiled(let compiled): notation = compiled
         case .rejected(let diagnostics):
             guard !options.throwOnError else { throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
-            let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor)!,
+            let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor) ?? "#cc0000",
                                                   display: mode == .display)
             return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics, macros: options.macros)
         case .notRun: throw MathMLFailure(.source, "Source compilation failed")

@@ -6,8 +6,8 @@ package enum KaTeXAtomFace: String, Codable, Hashable, Sendable {
     case amsRegular = "AMS-Regular", mainItalic = "Main-Italic"
 
     package func admits(text: String, role: AtomRole, atomClass: AtomClass, variant: MathVariant) -> Bool {
-        guard role == .identifier, atomClass == .ordinary, text.unicodeScalars.count == 1 else { return false }
-        let scalar = text.unicodeScalars.first!.value
+        guard role == .identifier, atomClass == .ordinary, text.unicodeScalars.count == 1,
+              let scalar = text.unicodeScalars.first?.value else { return false }
         let capitals = "ΓΔΘΛΞΠΣΥΦΨΩ"
         func containsScalar(_ values: String) -> Bool { values.unicodeScalars.contains { $0.value == scalar } }
         switch self {
@@ -61,7 +61,7 @@ package struct PinnedBuiltinDefinition: Codable, Hashable, Sendable {
             variant = .italic; compatibilityFace = .mathItalic; expansion = target
         case .dualOutputDotless:
             variant = .italic; compatibilityFace = .mathItalic
-            expansion = "\\html@mathml{" + target + "}{" + coreText! + "}"
+            expansion = "\\html@mathml{" + target + "}{" + (coreText ?? "") + "}"
         }
         replacement = .init(key: .init(documentID: "katex:" + EngineContract.katexCommit + ":src/macros.ts:" + macroName, revision: 1),
                             text: expansion, profile: .katex019)

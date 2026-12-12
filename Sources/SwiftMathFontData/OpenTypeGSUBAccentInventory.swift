@@ -51,14 +51,14 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
         guard table.count <= OpenTypeDecodeLimits.maximumMathBytes else { throw OpenTypeDecodeFailure.budget("GSUB bytes") }
         let r = OpenTypeCheckedReader(bytes:table), budget = try OpenTypeDecodeBudget(limits.entries)
         guard try r.u32(0) == 0x00010000 else { throw OpenTypeDecodeFailure.unsupported("GSUB accent inventory version") }
-        let scriptList = try r.child(0,field:4,minimum:10)!
-        let featureList = try r.child(0,field:6,minimum:10)!
-        let lookupList = try r.child(0,field:8,minimum:10)!
+        let scriptList = try r.required(0,field:4,minimum:10)
+        let featureList = try r.required(0,field:6,minimum:10)
+        let lookupList = try r.required(0,field:8,minimum:10)
         func tag(_ offset: Int) throws -> String {
             try r.span(offset,4)
             let bytes = Array(table[offset..<offset+4])
             try otRequire(bytes.allSatisfy({ (32...126).contains($0) }),"GSUB tag ASCII")
-            return String(bytes:bytes,encoding:.ascii)!
+            return String(decoding:bytes,as:UTF8.self)
         }
         let scriptCount = try r.u16(scriptList)
         guard scriptCount <= 256 else { throw OpenTypeDecodeFailure.budget("GSUB script count") }
@@ -73,7 +73,7 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
         let languageCount = try r.u16(script+2)
         guard languageCount <= 256 else { throw OpenTypeDecodeFailure.budget("GSUB math language count") }
         try r.array(script+4,count:languageCount,stride:6,budget:budget)
-        let language = try r.child(script,field:0,minimum:4+6*languageCount)!
+        let language = try r.required(script,field:0,minimum:4+6*languageCount)
         try otRequire(try r.u16(language) == 0,"GSUB reserved lookup order")
         let required = try r.u16(language+2), activeCount = try r.u16(language+4)
         guard activeCount <= 4096 else { throw OpenTypeDecodeFailure.budget("GSUB default feature count") }
@@ -122,7 +122,7 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
             // Records for other scripts (Plex Math lists dtls once per script) are not the math default's.
             guard active.contains(featureIndex) || required == featureIndex else { continue }
             try otRequire(seenFeatures.insert(feature.rawValue).inserted,"Duplicate GSUB accent feature")
-            let f = try r.child(featureList,field:6+6*featureIndex,minimum:2+6*featureCount)!
+            let f = try r.required(featureList,field:6+6*featureIndex,minimum:2+6*featureCount)
             try otRequire(try r.u16(f) == 0,"GSUB accent feature parameters")
             let count = try r.u16(f+2)
             guard (1...64).contains(count) else { throw OpenTypeDecodeFailure.budget("GSUB accent lookup count") }
@@ -130,19 +130,19 @@ package struct OpenTypeGSUBAccentInventory: Encodable, Sendable {
             for i in 0..<count {
                 let lookupIndex = try r.u16(f+4+2*i)
                 try otRequire(lookupIndex < lookupCount,"GSUB lookup index")
-                let l = try r.child(lookupList,field:2+2*lookupIndex,minimum:2+2*lookupCount)!
+                let l = try r.required(lookupList,field:2+2*lookupIndex,minimum:2+2*lookupCount)
                 guard try r.u16(l) == 1, try r.u16(l+2) == 0 else { throw OpenTypeDecodeFailure.unsupported("GSUB requires unflagged SingleSubst") }
                 let subtables = try r.u16(l+4)
                 guard (1...64).contains(subtables) else { throw OpenTypeDecodeFailure.budget("GSUB subtable count") }
                 try r.array(l+6,count:subtables,stride:2,budget:budget)
                 var pairs: [Pair] = [], seen = Set<Int>()
                 for j in 0..<subtables {
-                    let p = try r.child(l,field:6+2*j,minimum:6+2*subtables)!
+                    let p = try r.required(l,field:6+2*j,minimum:6+2*subtables)
                     let format = try r.u16(p)
                     guard format == 1 || format == 2 else { throw OpenTypeDecodeFailure.unsupported("GSUB SingleSubst format") }
                     let count: Int
                     if format == 2 { count = try r.u16(p+4) } else { count = 0 }
-                    let covered = try coverage(r.child(p,field:2,minimum:6+2*count)!)
+                    let covered = try coverage(r.required(p,field:2,minimum:6+2*count))
                     if format == 2 {
                         try otRequire(count == covered.count,"GSUB substitute count")
                         try r.array(p+6,count:count,stride:2,budget:budget)

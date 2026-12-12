@@ -1000,13 +1000,14 @@ package struct CoreExporter: CoreExporting {
                                    .raw("</mrow></mpadded></mstyle>"), .node(base, style),
                                    .raw(open + " voffset=\"0.7em\"><mrow>"), .node(upper, Self.scriptStyle(style)), .raw("</mrow></mpadded></mstyle></mrow>")]
                     case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
+                        let arrow = try required(node.arrow, "arrow")
                         // KaTeX arrow.ts mathmlBuilder: a stretchy operator under and
                         // over its arguments, each padded 0.3em on either side.
                         elementCount += lower == nil ? 2 : 3
                         guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Arrow element budget exhausted") }
                         tag = lower == nil ? "mover" : "munderover"
-                        let minimum = node.arrow!.isDiagram ? "3.0em" : "1.75em"
-                        content = [.raw("<mo stretchy=\"true\" minsize=\"" + minimum + "\">" + (try XMLWriter.escape(node.arrow!.mathMLOperator)) + "</mo>")]
+                        let minimum = arrow.isDiagram ? "3.0em" : "1.75em"
+                        content = [.raw("<mo stretchy=\"true\" minsize=\"" + minimum + "\">" + (try XMLWriter.escape(arrow.mathMLOperator)) + "</mo>")]
                         let padded = CoreEvent.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), close = CoreEvent.raw("</mpadded>")
                         if let lower { content += [padded, .node(lower, Self.scriptStyle(style)), close] }
                         content += [padded, .node(upper, Self.scriptStyle(style)), close]

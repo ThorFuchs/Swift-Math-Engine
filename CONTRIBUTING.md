@@ -33,6 +33,7 @@ Run the checks CI runs. Each one fails with a list of what changed:
 | KaTeX parity | `python3 Tools/Parity/parity.py` | macOS |
 | Public API and its documentation comments | `python3 Tools/API/api.py` | Linux, macOS |
 | DocC documentation | `bash Scripts/CI/docs.sh` | Linux, macOS |
+| No unchecked trap sites | `python3 Scripts/CI/crash-sites.py` | Linux |
 | Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
 
 When a change is meant to alter what a gate records, update the record in the same pull request and explain why in its description:

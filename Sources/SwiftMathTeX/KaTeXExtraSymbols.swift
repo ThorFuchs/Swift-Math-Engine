@@ -12,15 +12,15 @@ enum KaTeXExtraSymbols {
         ("\\@llcorner", "└"), ("└", "└"), ("\\@lrcorner", "┘"), ("┘", "┘"),
         ("\\origof", "⊶"), ("⊶", "⊶"), ("\\imageof", "⊷"), ("⊷", "⊷"), ("\\@not", "\u{E020}"), ("☺", "☺")]
 
-    static let math: [SymbolDeclaration] = spellings.enumerated().map { index, entry in
-        let tuple = SymbolAtomContract.katexExtensionTuples.first { $0.text == entry.text }!
+    static let math: [SymbolDeclaration] = spellings.enumerated().compactMap { index, entry in
+        guard let tuple = SymbolAtomContract.katexExtensionTuples.first(where: { $0.text == entry.text }) else { return nil }
         var json: [String: Any] = [
             "id": "katex-extra-\(index)", "input": entry.input, "text": tuple.text, "role": tuple.role.rawValue,
             "atomClass": tuple.atomClass.rawValue, "variant": tuple.variant.rawValue,
             "compatibilityFace": tuple.compatibilityFace.rawValue,
             "evidencePath": "src/symbols.ts", "evidenceBlobSHA": symbolsBlob]
         if let core = tuple.coreText { json["coreText"] = core }
-        // The table is fixed source text; a failure here is a programming error.
-        return try! JSONDecoder().decode(SymbolDeclaration.self, from: JSONSerialization.data(withJSONObject: json))
+        // The table is fixed source text; KaTeXExtraSymbolsTests checks that every spelling survives.
+        return try? JSONDecoder().decode(SymbolDeclaration.self, from: JSONSerialization.data(withJSONObject: json))
     }
 }

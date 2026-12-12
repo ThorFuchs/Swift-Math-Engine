@@ -28,7 +28,7 @@ enum DiagramArrowGeometry {
     /// from each KaTeX font's hhea, of a line set in these faces: the label
     /// span's own KaTeX_Main strut and every face its content uses.
     static func strut(faces: Set<KaTeXFace>) -> Double {
-        faces.reduce(lineDepth[.main]!) { max($0, lineDepth[$1] ?? 0) }
+        faces.reduce(lineDepth[.main] ?? 0) { max($0, lineDepth[$1] ?? 0) }
     }
 
     /// For a label laid out in an OpenType face: the KaTeX line box of a

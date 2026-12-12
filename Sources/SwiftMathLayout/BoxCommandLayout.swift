@@ -42,8 +42,9 @@ extension Worker {
             for rule in plan.rules { box.addRule(x: rule.x, y: rule.y, width: rule.width, height: rule.height, node: node) }
             for polygon in plan.polygons {
                 box.primitives.append(.polygon(polygon.flatMap { [$0.x, $0.y] }, node))
-                let bounds = Ink(minX: polygon.map(\.x).min()!, minY: polygon.map(\.y).min()!,
-                                 maxX: polygon.map(\.x).max()!, maxY: polygon.map(\.y).max()!)
+                let xs = polygon.map(\.x), ys = polygon.map(\.y)
+                guard let minX = xs.min(), let maxX = xs.max(), let minY = ys.min(), let maxY = ys.max() else { continue }
+                let bounds = Ink(minX: minX, minY: minY, maxX: maxX, maxY: maxY)
                 box.ink = box.ink.map { $0.union(bounds) } ?? bounds
             }
             box.width = plan.width; box.height = plan.height; box.depth = plan.depth

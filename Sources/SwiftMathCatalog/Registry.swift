@@ -109,7 +109,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
         try manifest.authoring?.validate()
         guard manifest.schemaVersion == FeatureContract.schemaVersion || modernSource || (manifest.featureFamily == nil && !manifest.commands.contains { $0.recipe == .decoration || $0.recipe == .generalizedFraction }) else { throw ContractError.invalid("Feature registry requires schema8") }
         try manifest.featureFamily?.validate(commands: manifest.commands)
-        if manifest.schemaVersion == 5 || manifest.schemaVersion == 6 || manifest.schemaVersion == 7 || manifest.schemaVersion == 8 || modernSource { _ = try manifest.operatorDelimiter?.selection(registry: identity, fontStyle: try .init(registry: identity, recipeIDs: manifest.fontStyle!.recipeIDs)) }
+        if manifest.schemaVersion == 5 || manifest.schemaVersion == 6 || manifest.schemaVersion == 7 || manifest.schemaVersion == 8 || modernSource { _ = try manifest.operatorDelimiter?.selection(registry: identity, fontStyle: try .init(registry: identity, recipeIDs: (try required(manifest.fontStyle, "font style")).recipeIDs)) }
         let fontContext = manifest.schemaVersion >= 4
         let featureIDs = manifest.features.map(\.id)
         guard !featureIDs.isEmpty, !featureIDs.contains(""), Set(featureIDs).count == featureIDs.count,

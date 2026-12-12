@@ -99,7 +99,8 @@ package enum FontStyleContract {
         key.append(try InspectionEncoding.encode(source)); return key
     }
     private static let byResolution = Dictionary(grouping: recipes) {
-        try! resolutionKey(source: $0.source, requestedAlphabet: $0.requestedAlphabet)
+        // A key that cannot be encoded matches no lookup, so resolution fails closed.
+        (try? resolutionKey(source: $0.source, requestedAlphabet: $0.requestedAlphabet)) ?? Data()
     }
     /// Context-free resolution fails closed when immutable releases differ.
     package static func recipe(source: FontSourceAtom, requestedAlphabet: MathAlphabet?) -> FontAtomRecipe? {

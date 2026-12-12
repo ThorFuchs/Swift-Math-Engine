@@ -26,6 +26,8 @@ jobs:
           apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
           swift --version
           python3 --version
+      - name: No unchecked trap sites
+        run: python3 Scripts/CI/crash-sites.py
       - name: Build and test
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
