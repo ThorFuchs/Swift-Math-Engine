@@ -1,0 +1,53 @@
+# Contributing
+
+Thank you for helping. Bug reports, KaTeX differences and pull requests are welcome. For a security problem, follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+
+## Reporting a bug or a KaTeX difference
+
+The engine follows KaTeX 0.19.1. Where its output differs from KaTeX, that is a bug unless [Docs/COVERAGE-PLAN.md](Docs/COVERAGE-PLAN.md) lists the difference. Please include:
+
+- the TeX source, the mode (inline or display) and any render options;
+- the product and backend (MathML, or `HeadlessEngine` with the KaTeX fonts, STIX Two or IBM Plex) and the platform;
+- what you expected, ideally KaTeX's own rendering for comparison.
+
+## Setting up
+
+You need Swift 6.4 (see [Docs/PLATFORMS.md](Docs/PLATFORMS.md)). On Linux, the native products also need FreeType, HarfBuzz and Cairo:
+
+```bash
+apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
+```
+
+The gates are Python 3 scripts without third-party packages.
+
+## Before you open a pull request
+
+Run the checks CI runs. Each one fails with a list of what changed:
+
+| Check | Command | Platform |
+| --- | --- | --- |
+| Test suite | `bash Scripts/CI/test.sh` | Linux, macOS |
+| KaTeX coverage and MathML golden corpus | `bash Tools/Coverage/run.sh` | Linux |
+| Native golden corpus (FreeType) | `bash Tools/Coverage/freetype.sh` | Linux |
+| Native coverage (CoreText) | `python3 Tools/Coverage/native.py` | macOS |
+| KaTeX parity | `python3 Tools/Parity/parity.py` | macOS |
+| Public API | `python3 Tools/API/api.py` | Linux, macOS |
+| Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
+
+When a change is meant to alter what a gate records, update the record in the same pull request and explain why in its description:
+
+- More coverage, or a deliberate change of output: `bash Tools/Coverage/run.sh --update` for MathML, `python3 Tools/Coverage/native.py --update` on macOS for the native ledgers and golden files (see [Tools/Coverage/README.md](Tools/Coverage/README.md)).
+- Parity: a sample that matched KaTeX and no longer does is a regression to fix. A sample that newly matches is recorded with `python3 Tools/Parity/parity.py --update`.
+- Public API: `python3 Tools/API/api.py --update` on the platform concerned, see [Docs/API/README.md](Docs/API/README.md). Removing or changing public API breaks clients.
+
+## Guidelines
+
+- **One grammar.** TeX goes through one parser, and features are added there, not in a parallel path ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)).
+- **KaTeX is the reference.** Port KaTeX's behaviour and constants, and cite the KaTeX source you followed in a comment. Code ported from KaTeX keeps its MIT notice (see [NOTICE](NOTICE)).
+- **Tests.** Every bug fix gets a test that failed before it. Test inputs go to `Tests/Fixtures`. Tests must not write into the checkout.
+- **Changelog.** Note user-visible changes under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
+- **Fonts and data.** Bundled fonts are unmodified, pinned and hash-checked. Changing them needs a discussion first.
+
+## Licence
+
+By contributing, you agree that your contribution is licensed under the [Apache License 2.0](LICENSE), as section 5 of that licence states.

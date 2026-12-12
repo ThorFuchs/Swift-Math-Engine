@@ -4,7 +4,7 @@
 
 Swift Math Engine compiles supported TeX input into validated mathematical notation, from which applications can derive MathML, mathematical layout and native artwork. It separates compilation, notation, font resources, layout and presentation, allowing consumers to select the products they need.
 
-[Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Licence](LICENSE)
+[Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence](LICENSE)
 
 ## Development status
 
@@ -118,7 +118,7 @@ Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write
 
 ## Licence
 
-Original project code is licensed under [Apache-2.0](LICENSE). Imported and bundled components, including font and notation resources, retain their applicable licence and notice requirements. Their licences ship next to them: the KaTeX licence and font licence in `Sources/SwiftMathKaTeXResources/Resources`, and the STIX Two and IBM Plex OFL texts in `Sources/SwiftMathOpenTypeResources/Resources`.
+Original project code is licensed under [Apache-2.0](LICENSE). Imported and bundled components, including font and notation resources, retain their applicable licence and notice requirements. [NOTICE](NOTICE) lists them. Their licences ship next to them: the KaTeX licence and font licence in `Sources/SwiftMathKaTeXResources/Resources`, and the STIX Two and IBM Plex OFL texts in `Sources/SwiftMathOpenTypeResources/Resources`.
 
 ## Related projects
 

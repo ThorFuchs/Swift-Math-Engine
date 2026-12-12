@@ -1,0 +1,61 @@
+Swift Math Engine
+Copyright 2026 The Swift Math Engine authors
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+It includes the third-party material below, which keeps its own licence.
+The licence texts ship with the material, as listed.
+
+
+KaTeX 0.19.1 (code and data)
+https://github.com/KaTeX/KaTeX
+Copyright (c) 2013-2020 Khan Academy and other contributors
+MIT License: Sources/SwiftMathKaTeXResources/Resources/LICENSE
+
+  Swift ports of KaTeX's font metrics, symbol tables, macros and layout
+  geometry (for example Sources/SwiftMathFontData/KaTeXMetricTables.swift and
+  Sources/SwiftMathLayout/RadicalGeometry.swift). ThirdParty/KaTeX and
+  ThirdParty/KaTeX-0.19.1 hold the pinned KaTeX sources and distribution the
+  ports and tests are checked against.
+
+
+KaTeX fonts
+Copyright (c) 2009-2010 Design Science, Inc.
+Copyright (c) 2014-2018 Khan Academy
+SIL Open Font License, Version 1.1:
+Sources/SwiftMathKaTeXResources/Resources/FONT-LICENSE.txt
+
+  The 20 unmodified KaTeX_*.ttf files in
+  Sources/SwiftMathKaTeXResources/Resources/Fonts. The reserved font names
+  (KaTeX_AMS, KaTeX_Main and the others) are listed per file in
+  Sources/SwiftMathKaTeXResources/Resources/font-notices.json.
+
+
+STIX Two fonts
+https://github.com/stipub/stixfonts
+Copyright 2001-2021 The STIX Fonts Project Authors, with Reserved Font Name
+"TM Math". STIX Fonts is a trademark of The Institute of Electrical and
+Electronics Engineers, Inc.
+SIL Open Font License, Version 1.1:
+Sources/SwiftMathOpenTypeResources/Resources/STIX-OFL.txt
+
+  STIXTwoMath-Regular.otf and the four STIXTwoText faces, unmodified, in
+  Sources/SwiftMathOpenTypeResources/Resources.
+
+
+IBM Plex fonts
+https://github.com/IBM/plex
+Copyright (c) 2017 IBM Corp., with Reserved Font Name "Plex"
+SIL Open Font License, Version 1.1:
+Sources/SwiftMathOpenTypeResources/Resources/IBM-Plex-OFL.txt
+
+  IBMPlexMath-Regular.otf and the IBM Plex Sans, Serif and Mono faces,
+  unmodified, in Sources/SwiftMathOpenTypeResources/Resources.
+
+
+Dependencies that are not bundled
+---------------------------------
+swift-crypto (https://github.com/apple/swift-crypto), Apache License 2.0,
+used on Linux for SHA-256.
+
+The KaTeX parity tool (Tools/Parity), which no client depends on, uses
+Swift-KaTeX (https://github.com/ThorFuchs/Swift-KaTeX).
