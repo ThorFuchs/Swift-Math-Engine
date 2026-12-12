@@ -66,4 +66,8 @@ The `CI` workflow runs on every push:
 
 What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph, and the public API is enough to render a formula.
 
-What CI does not yet prove: execution on a machine actually running macOS 15 or iOS 18. Tests run on the macOS 27 host. Runtime qualification on the floor operating systems is open release work.
+The `Runtime qualification` workflow runs the engine on the floor operating systems. It builds probes with Xcode 27 for a macOS 15 and an iOS 18 target and runs them on a `macos-15` runner: once on macOS itself, once in the oldest iOS 18 Simulator runtime installed there. Each probe runs the MathML coverage gate, the native coverage gate in all three fonts against the golden corpus, and the output and SwiftUI checks (`Tools/Qualification`).
+
+What the qualification proves: the engine runs and draws the whole coverage corpus correctly on macOS 15 and in the iOS 18 Simulator. The last run used macOS 15.8.3 (24H241) and the iOS 18.5 Simulator.
+
+What it does not prove: execution on an iPhone or iPad, or on the earliest point releases (macOS 15.0, iOS 18.0), which no hosted runner offers. The engine uses no API newer than the floors, which the compile checks above enforce.
