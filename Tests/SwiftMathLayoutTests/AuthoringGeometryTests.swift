@@ -119,7 +119,8 @@ final class AuthoringGeometryTests: XCTestCase {
             XCTAssertEqual(owner.rawValue, 83); ys.append(y)
         }
         XCTAssertEqual(ys, [29, 5, -19])
-        XCTAssertEqual(g.box.height, 29, accuracy: 1e-12); XCTAssertEqual(g.box.depth, 19)
+        // array.ts: an hline is a vlist child, so the top rule's thickness counts.
+        XCTAssertEqual(g.box.height, 29.8, accuracy: 1e-12); XCTAssertEqual(g.box.depth, 19)
         XCTAssertEqual(g.box.ink?.maxY ?? 0, 29.8, accuracy: 1e-12)
     }
 
@@ -129,7 +130,7 @@ final class AuthoringGeometryTests: XCTestCase {
         var ys: [Double] = []
         for p in g.box.primitives { if case .rule(_, let y, _, let h, _) = p { ys.append(y); XCTAssertEqual(h, 0.8) } }
         XCTAssertEqual(ys, [22, 17, -7, -12])
-        XCTAssertEqual(g.box.height, 22, accuracy: 1e-12)
+        XCTAssertEqual(g.box.height, 22.8, accuracy: 1e-12)
         XCTAssertEqual(g.box.ink?.maxY ?? 0, 22.8, accuracy: 1e-12)
     }
 

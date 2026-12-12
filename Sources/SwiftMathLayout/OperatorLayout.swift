@@ -175,7 +175,8 @@ extension Worker {
         if stacked.shiftsSymbolBase, let symbol {
             base = shiftedOperator(symbol, style: style)
         } else {
-            base.italic = 0
+            // mclass.ts wraps the base in a span, whose extent is never negative.
+            base.italic = 0; base.height = max(0, base.height); base.depth = max(0, base.depth)
         }
         base.fragments = nil; base.isSymbol = false; base.correctionFamily = nil; base.followingFamily = nil
         return operatorLimits(base: base, lower: lower, upper: upper, style: style)

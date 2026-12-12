@@ -23,7 +23,8 @@ final class AuthoringStretchGeometryTests: XCTestCase {
     func testHorizontalEndpointRectanglesRetainSealedLogicalExtentAndActualOwner() throws {
         let x = try measured()
         XCTAssertEqual(x.decorationOperations, 4)
-        XCTAssertEqual(x.box.width, 40); XCTAssertEqual(x.box.height, 17); XCTAssertEqual(x.box.depth, 7)
+        // The top hline's thickness counts in the height, as in array.ts.
+        XCTAssertEqual(x.box.width, 40); XCTAssertEqual(x.box.height, 17.8); XCTAssertEqual(x.box.depth, 7)
         let expectedX = [0.0, 28.0/3, 68.0/3, 36]
         let expectedWidth = [4.0, 8, 8, 4]
         for (i, op) in x.box.primitives.enumerated() {
@@ -35,7 +36,7 @@ final class AuthoringStretchGeometryTests: XCTestCase {
     }
     func testVerticalEndpointRectanglesAndMixedRepetitionsKeepOrientationAndPhase() throws {
         let x = try measured(h: [2,0], v: [2,0], hd: [false,true], vd: [true,false])
-        XCTAssertEqual(x.box.width, 44); XCTAssertEqual(x.box.height, 19.5); XCTAssertEqual(x.box.depth, 9.5)
+        XCTAssertEqual(x.box.width, 44); XCTAssertEqual(x.box.height, 20.3); XCTAssertEqual(x.box.depth, 9.5)
         XCTAssertEqual(x.decorationOperations, 9) // H solid1+dash4, V dash3+solid1.
         guard case .rule(let px, let py, let w, let h, _) = x.box.primitives[5] else { return XCTFail("Vertical first half") }
         XCTAssertEqual(px, -0.4); XCTAssertEqual(py, -9.5); XCTAssertEqual(w, 0.8); XCTAssertEqual(h, 4)

@@ -408,9 +408,14 @@ struct TableLayoutGeometry {
                 }
             }
         }
-        // Table decorations contribute paint/ink, not a second content extent.
-        // Keep shared addRule semantics for fractions/other callers unchanged.
+        // Table decorations contribute paint/ink, not a second content extent,
+        // except array.ts's hlines: they are vlist children, so a rule at an
+        // edge adds its thickness to the table's height or depth.
         result.height = logicalHeight; result.depth = logicalDepth
+        for position in horizontalPositions {
+            result.height = max(result.height, offset - position + ruleThickness)
+            result.depth = max(result.depth, position - offset)
+        }
         // Defaults intentionally seal the table as one ordinary atom: no fragments,
         // classless-middle barrier or italic correction leaks through its cells.
         try finite(result)

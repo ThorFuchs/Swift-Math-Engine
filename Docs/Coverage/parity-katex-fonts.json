@@ -1,8 +1,8 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4284,
-  "differs": 19,
+  "match": 4288,
+  "differs": 15,
   "unmeasured": 55,
   "fallback": 249
  },
@@ -878,10 +878,10 @@
    "label": "\\underset",
    "source": "\\underset{!}{=}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
-    "depth": -0.1331,
+    "depth": 0.0,
     "width": -0.0002
    }
   },
@@ -7487,10 +7487,10 @@
    "label": "$_u^o $ `_u^o `",
    "source": "\\underset{!}{=}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
-    "depth": -0.1331,
+    "depth": 0.0,
     "width": -0.0002
    }
   },
@@ -20785,9 +20785,9 @@
    "label": "table-top-rule",
    "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
    "mode": "display",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.04,
+    "height": 0.0,
     "depth": 0.0
    }
   },
@@ -36008,9 +36008,9 @@
    "label": "functions \\hline",
    "source": "\\begin{array}{c}\\hline x\\end{array}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.04,
+    "height": 0.0,
     "depth": 0.0,
     "width": -0.0005
    }
