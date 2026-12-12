@@ -120,6 +120,15 @@ final class RenderOptionsTests: XCTestCase {
         }
     }
 
+    func testArrayStretchIsReadAsKaTeXReadsIt() throws {
+        // The MathML engine accepts and rejects what KaTeX's parseArray does.
+        let array = #"\begin{array}{cc}a&b\\c&d\end{array}"#
+        XCTAssertNoThrow(try markup(#"\def\arraystretch{1.5}"# + array, .init()))
+        XCTAssertNoThrow(try markup(array, .init(macros: [#"\arraystretch"#: "1.5"])))
+        XCTAssertThrowsError(try markup(#"\def\arraystretch{0}"# + array, .init()))
+        XCTAssertThrowsError(try markup(array, .init(macros: [#"\arraystretch"#: "none"])))
+    }
+
     func testGlobalDefinitionsCarryToTheNextFormula() throws {
         let engine = MathMLEngine()
         let given = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#])

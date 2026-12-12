@@ -1109,7 +1109,7 @@ private struct OpenTypeWorker {
         // The selected default has ten TeX points per em; smallmatrix's column
         // separation alone uses its reset script size (array.ts:312-333).
         let implicitPoint = ownerSize.value/10
-        let stretch = intent.environment.isSmall ? 0.5 : intent.isCases ? 1.2 : 1
+        let stretch = intent.stretch
         // cd.ts: a 3ex baselineskip (KaTeX's 0.431em x-height, an implicit em
         // constant like the others), a quarter em either side of each column
         // and \jot between rows.

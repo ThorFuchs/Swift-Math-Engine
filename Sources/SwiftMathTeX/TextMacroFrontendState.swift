@@ -458,6 +458,17 @@ final class TextMacroFrontendState {
         return macros
     }
 
+    /// The replacement text of a parameterless authored definition in scope:
+    /// what KaTeX's expandMacroAsText reads for a name like \arraystretch.
+    func authoredText(of name: String) -> String? {
+        guard case .authored(let id) = namespace.lookup(name), Int(id) < definitions.count else { return nil }
+        let definition = definitions[Int(id)].definition
+        guard definition.parameterCount == 0, definition.delimiters.allSatisfy(\.isEmpty) else { return nil }
+        let spellings = definition.body.argumentIDs.compactMap { arena[$0]?.spelling }
+        guard spellings.count == definition.body.argumentIDs.count else { return nil }
+        return Self.text(spellings)
+    }
+
     /// Token spellings as source text: a control word is followed by a space
     /// before a letter, so that it reads back as the same tokens.
     static func text(_ spellings: [String]) -> String {

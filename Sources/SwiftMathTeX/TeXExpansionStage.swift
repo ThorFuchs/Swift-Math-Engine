@@ -41,6 +41,11 @@ package enum TeXExpansionStage {
         let expansions: Int
     }
 
+    /// The spelling that carries a formula's \arraystretch to the next
+    /// environment: a space token, so that every reader but the environment
+    /// skips it. The lexer never yields it.
+    static let arrayStretchMarker = "\\@arraystretch"
+
     /// KaTeX's message when maxExpand is exceeded.
     static let tooManyExpansions = "Too many expansions: infinite loop or need to increase maxExpand setting"
 
@@ -173,6 +178,11 @@ package enum TeXExpansionStage {
                 // KaTeX's \cdots is \@cdots unless a closing token follows.
                 try emit(token, as: "\\@cdots")
                 continue
+            }
+            if spelling == "\\begin", !inText, let stretch = state.authoredText(of: "\\arraystretch") {
+                // KaTeX's parseArray reads \arraystretch when the environment
+                // starts; the parser takes it from this space-like marker.
+                try emit(token, as: arrayStretchMarker + "{" + stretch + "}", space: true)
             }
             try emit(token, as: spelling, space: try binding.map { try state.parserToken(for: $0).isSpace })
             if rawArgumentPending, spelling == "{" {

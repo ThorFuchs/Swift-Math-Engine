@@ -42,7 +42,7 @@ enum KaTeXBuiltinMacroStage {
     }
 
     static func applies(to tape: TeXParserTokenTape, macros: [String: String] = [:]) -> Bool {
-        tape.spellings.contains { macros[$0] != nil || KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
+        tape.spellings.contains { macros[$0] != nil || ($0 == "\\begin" && macros["\\arraystretch"] != nil) || KaTeXBuiltinMacroTable.definitions[$0] != nil || choices[$0] != nil || isVerbatim($0)
             || primitives.contains($0) || ["\\relax", "\\allowbreak", "\\nobreak"].contains($0) }
     }
 
@@ -126,6 +126,8 @@ enum KaTeXBuiltinMacroStage {
         }
         var tokens: [TeXToken] = [], spellings: [String] = []
         var steps = 0
+        // The line-break wrapper's own \begin reads no \arraystretch.
+        var wrapperBegins = breaksLines(tape) ? 1 : 0
         // One expansion: within the budget and, counted on from the authored
         // expansions, within KaTeX's maxExpand.
         func step(_ site: Range<Int>) throws {
@@ -322,6 +324,15 @@ enum KaTeXBuiltinMacroStage {
                 guard tokens.count < budgets.tokens else {
                     throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expanded tokens",
                                      range: head.token.spellingRange)
+                }
+                if spelling == "\\begin", let stretch = macros["\\arraystretch"] {
+                    if wrapperBegins > 0 { wrapperBegins -= 1 }
+                    else if !(zip(tokens, spellings).reversed().prefix { $0.0.isSpace }
+                                .contains { $0.1.hasPrefix(TeXExpansionStage.arrayStretchMarker) }) {
+                        // The option's \arraystretch, unless the formula defines its own.
+                        tokens.append(TeXToken(range: head.token.range, spellingRange: head.token.spellingRange, isSpace: true))
+                        spellings.append(TeXExpansionStage.arrayStretchMarker + "{" + stretch + "}")
+                    }
                 }
                 tokens.append(TeXExpansionStage.monotone(head.token, after: tokens.last)); spellings.append(spelling)
                 continue

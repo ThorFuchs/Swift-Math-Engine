@@ -353,7 +353,50 @@ extension CompatibilityParser {
         } else { provenance = nil }
         return TeXEnvironmentPlan(environment: environment, preamble: preamble.alignments, singleAlignment: singleAlignment,
             alignmentPairs: alignmentPairs, plan: plan, start: start, rootRecipe: "table:" + environment.rawValue, depth: depth,
-            displayProvenance: provenance, ownsEnvironment: true)
+            displayProvenance: provenance, ownsEnvironment: true,
+            arrayStretch: environment.readsArrayStretch ? try arrayStretch(before: commandIndex) : nil)
+    }
+
+    /// The \arraystretch the expansion stages marked ahead of `\begin`, read
+    /// as KaTeX's parseArray reads it: JavaScript's parseFloat, and an error
+    /// for a value that is not a positive number.
+    func arrayStretch(before index: Int) throws -> Double? {
+        var i = index - 1
+        while i >= 0, tokens[i].isSpace {
+            let spelling = text(at: i)
+            if spelling.hasPrefix(TeXExpansionStage.arrayStretchMarker + "{"), spelling.hasSuffix("}") {
+                let value = String(spelling.dropFirst(TeXExpansionStage.arrayStretchMarker.count + 1).dropLast())
+                guard let stretch = Self.parseFloat(value), stretch > 0 else {
+                    throw TeXFailure(code: .invalidSyntax, message: "Invalid \\arraystretch: " + value, range: tokens[index].spellingRange)
+                }
+                return stretch
+            }
+            i -= 1
+        }
+        return nil
+    }
+
+    /// JavaScript's parseFloat: the longest decimal prefix after white space.
+    static func parseFloat(_ text: String) -> Double? {
+        let scalars = Array(text.unicodeScalars.drop { $0.properties.isWhitespace })
+        var end = 0, digits = false
+        func digitRun() { while end < scalars.count, ("0"..."9").contains(scalars[end]) { end += 1; digits = true } }
+        if end < scalars.count, scalars[end] == "+" || scalars[end] == "-" { end += 1 }
+        if String(String.UnicodeScalarView(scalars[end...])).hasPrefix("Infinity") {
+            return scalars.first == "-" ? -.infinity : .infinity
+        }
+        digitRun()
+        if end < scalars.count, scalars[end] == "." { end += 1; digitRun() }
+        guard digits else { return nil }
+        var mantissaEnd = end
+        if end < scalars.count, scalars[end] == "e" || scalars[end] == "E" {
+            var exponent = end + 1
+            if exponent < scalars.count, scalars[exponent] == "+" || scalars[exponent] == "-" { exponent += 1 }
+            let start = exponent
+            while exponent < scalars.count, ("0"..."9").contains(scalars[exponent]) { exponent += 1 }
+            if exponent > start { mantissaEnd = exponent }
+        }
+        return Double(String(String.UnicodeScalarView(scalars[..<mantissaEnd])))
     }
 
     /// EquationTagStage's \@tagged{body \@rowlabel label}: a formula and its \tag.
@@ -441,7 +484,7 @@ extension CompatibilityParser {
         else { alignments = Array(repeating: singleAlignment ?? (environment.isCases ? .left : .center), count: columns) }
         let table = try append(.table(rows: rows, intent: .init(environment: environment, columnAlignments: alignments,
             alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance,
-            labeled: plan.labels != nil)),
+            labeled: plan.labels != nil, arrayStretch: spec.arrayStretch)),
             start..<plan.endOffset, recipe: rootRecipe)
         cursor = plan.afterEnd
         guard let owner, let delimiters else { return table }

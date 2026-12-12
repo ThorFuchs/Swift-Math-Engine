@@ -36,6 +36,10 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     package var isArray: Bool { self == .array || self == .darray }
     package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(unnumbered) }
     package var isSmall: Bool { self == .smallmatrix || self == .subarray }
+    /// Whether KaTeX's parseArray reads \arraystretch for this environment:
+    /// the cases family, smallmatrix and subarray pass their own, and CD
+    /// builds its array itself; a top-level \tag is no array.
+    package var readsArrayStretch: Bool { !isCases && !isSmall && self != .cd && self != .tagged }
     package var isStarred: Bool { [.matrixStar,.pmatrixStar,.bmatrixStar,.BmatrixStar,.vmatrixStar,.VmatrixStar].contains(self) }
     package var cellStyle: MathStyle {
         switch unnumbered {
@@ -58,10 +62,16 @@ package struct TableIntent: Codable, Hashable, Sendable {
     /// Whether each row ends with one more cell, its equation label (an empty
     /// row when the row has none), after the columns.
     package let labeled: Bool?
-    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, labeled: Bool = false) {
+    /// KaTeX's \arraystretch, when the formula defines it and the environment
+    /// reads it (every one but the cases family, smallmatrix, subarray and CD).
+    package let arrayStretch: Double?
+    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, labeled: Bool = false, arrayStretch: Double? = nil) {
         self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance
         self.labeled = labeled ? true : nil
+        self.arrayStretch = environment.readsArrayStretch ? arrayStretch : nil
     }
+    /// The row strut scale: KaTeX's arraystretch (src/environments/array.ts).
+    package var stretch: Double { arrayStretch ?? (isCases ? 1.2 : isSmall ? 0.5 : 1) }
     package var hasLabels: Bool { labeled == true }
     /// The rows without their label cells.
     package func body(_ rows: [[NodeID]]) -> [[NodeID]] { hasLabels ? rows.map { Array($0.dropLast()) } : rows }

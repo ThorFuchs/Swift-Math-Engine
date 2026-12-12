@@ -53,7 +53,7 @@ extension Worker {
         let em = nominal * style.multiplier
         guard em.isFinite, em > 0 else { throw ContractError.limitExceeded("Invalid table style scale") }
         let columns = intent.columnAlignments.count
-        let stretch = intent.isCases ? 1.2 : (intent.isSmall ? 0.5 : 1)
+        let stretch = intent.stretch
         // Pinned ptPerEm=10; row struts use the table's outer style em while
         // cells have already been measured in the absolute forced cell style.
         // cd.ts: a 3ex baselineskip and a quarter em on either side of each column.

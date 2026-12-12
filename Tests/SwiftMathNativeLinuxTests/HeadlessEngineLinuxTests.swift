@@ -476,4 +476,34 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
         let mathML = try engine.render(.init(tex: #"\gdef\k{k}"#, output: .presentationMathML))
         XCTAssertEqual(mathML.macros, [#"\k"#: "k"])
     }
+
+    func testArrayStretchScalesTableRowsAsKaTeXDoes() throws {
+        let engine = HeadlessEngine()
+        func extent(_ tex: String, _ options: RenderOptions = .init(),
+                    _ output: HeadlessOutput = .svg(.kaTeXFonts)) throws -> Double {
+            let rendered = try engine.render(.init(tex: tex, output: output, pointSize: 100, options: options))
+            let metrics = try XCTUnwrap(rendered.metrics)
+            return (metrics.ascent.value + metrics.descent.value) / 100
+        }
+        let array = #"\begin{array}{cc}a&b\\c&d\end{array}"#
+        // Two rows of 1.2em struts: KaTeX's 2.4em, then 3.6em at 1.5.
+        for output in [HeadlessOutput.svg(.kaTeXFonts), .svg(.openType)] {
+            let plain = try extent(array, .init(), output)
+            XCTAssertEqual(try extent(#"\def\arraystretch{1.5}"# + array, .init(), output), plain * 1.5, accuracy: 0.001)
+            XCTAssertEqual(try extent(array, .init(macros: [#"\arraystretch"#: "1.5"]), output), plain * 1.5, accuracy: 0.001)
+        }
+        XCTAssertEqual(try extent(array), 2.4, accuracy: 0.001)
+        // A definition in the formula wins over the option; parseFloat reads a prefix.
+        XCTAssertEqual(try extent(#"\def\arraystretch{2}"# + array, .init(macros: [#"\arraystretch"#: "1.5"])), 4.8, accuracy: 0.001)
+        XCTAssertEqual(try extent(#"\def\arraystretch{2em}"# + array), 4.8, accuracy: 0.001)
+        // A group ends the definition; cases keeps its own stretch.
+        XCTAssertEqual(try extent(#"{\def\arraystretch{2}}"# + array), 2.4, accuracy: 0.001)
+        let cases = #"\begin{cases}a\\c\end{cases}"#
+        XCTAssertEqual(try extent(#"\def\arraystretch{2}"# + cases), try extent(cases), accuracy: 0.001)
+        for value in ["0", "x", "-1"] {
+            XCTAssertThrowsError(try extent(#"\def\arraystretch{"# + value + "}" + array)) { error in
+                XCTAssertEqual((error as? HeadlessFailure)?.diagnostics.first?.message, "Invalid \\arraystretch: " + value)
+            }
+        }
+    }
 }

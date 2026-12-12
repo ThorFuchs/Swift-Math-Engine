@@ -12,6 +12,7 @@ struct TeXEnvironmentPlan {
     let depth: Int
     let displayProvenance: DisplayEnvironmentProvenance?
     let ownsEnvironment: Bool
+    var arrayStretch: Double? = nil
 }
 
 struct TeXTableLowering {
