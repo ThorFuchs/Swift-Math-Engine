@@ -5,7 +5,7 @@
 // Each sample is {"group", "key", "source", "modes"}. A sample is measured in
 // the first of its modes, inline before display, that KaTeX accepts.
 //
-// KaTeX's height and depth come from the struts of its HTML, which carry the
+// KaTeX's height and depth come from the struts (`katex-strut`) of its HTML, which carry the
 // box of every line base exactly. Its width is the laid-out width of the
 // formula in WebKit, measured by Swift-KaTeX; it is taken for inline formulas
 // only, since a display formula fills its line.
@@ -29,7 +29,7 @@ struct Row: Encodable {
 let katexScale = 1.21
 /// KaTeX's settings as the engine's defaults: no size cap, nothing trusted.
 let katexOptions = KaTeXOptions(strict: .ignore, maxExpand: 1000, maxSize: 1_000_000, trust: false)
-let strut = try NSRegularExpression(pattern: #"class="strut" style="height:(-?[0-9.]+)em;(?:vertical-align:(-?[0-9.]+)em;)?""#)
+let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="height:(-?[0-9.]+)em;(?:vertical-align:(-?[0-9.]+)em;)?""#)
 
 /// The height and depth of KaTeX's HTML: the highest and deepest line base.
 @MainActor func struts(_ html: String) -> (height: Double, depth: Double)? {
@@ -52,9 +52,17 @@ let strut = try NSRegularExpression(pattern: #"class="strut" style="height:(-?[0
     var rows: [Row] = []
     for sample in samples {
         var row = Row(group: sample.group, key: sample.key, source: sample.source)
+        var rejection: String?
         for mode in ["inline", "display"] where sample.modes.contains(mode) {
-            guard let html = try? KaTeXEngine.shared.renderHTML(sample.source, displayMode: mode == "display", options: katexOptions),
-                  let box = struts(html) else { continue }
+            let html: String
+            do {
+                html = try KaTeXEngine.shared.renderHTML(sample.source, displayMode: mode == "display", options: katexOptions)
+            } catch {
+                rejection = String(String(describing: error).prefix(200))
+                continue
+            }
+            // An accepted formula without struts is a measuring failure, not a rejection.
+            guard let box = struts(html) else { row.katexError = "no struts in KaTeX's HTML"; break }
             row.mode = mode
             row.katex = Box(width: nil, height: box.height, depth: box.depth)
             break
@@ -71,8 +79,8 @@ let strut = try NSRegularExpression(pattern: #"class="strut" style="height:(-?[0
             } catch {
                 row.oursError = String(String(describing: error).prefix(200))
             }
-        } else {
-            row.katexError = "KaTeX rejects every mode"
+        } else if row.katexError == nil {
+            row.katexError = "KaTeX rejects every mode: " + (rejection ?? "no mode")
         }
         rows.append(row)
     }

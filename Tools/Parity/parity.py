@@ -51,8 +51,10 @@ def probe(sample_rows, work):
     return [json.loads(line) for line in open(results_path)]
 
 def classify(r):
-    if r.get('katexError'):
+    if r.get('katexError', '').startswith('KaTeX rejects'):
         return 'katex-rejects', None
+    if r.get('katexError'):
+        return 'unmeasured', None
     if r.get('oursError') or not r.get('ours'):
         return 'ours-fails', None
     k, o = r['katex'], r['ours']
@@ -78,8 +80,8 @@ def main():
             entry['delta'] = delta
             for d, v in delta.items():
                 deltas[d].append(abs(v))
-        if r.get('oursError'):
-            entry['error'] = r['oursError']
+        if r.get('oursError') or r.get('katexError'):
+            entry['error'] = r.get('oursError') or r['katexError']
         entries.append(entry)
     entries.sort(key=lambda e: (e['group'], e['key']))
     counts = {}
@@ -87,7 +89,7 @@ def main():
         counts[e['status']] = counts.get(e['status'], 0) + 1
     measured = counts.get('match', 0) + counts.get('differs', 0)
     print(f"KaTeX parity, KaTeX fonts, tolerance {TOLERANCE} em: {len(entries)} samples")
-    for status in ('match', 'differs', 'ours-fails', 'katex-rejects'):
+    for status in ('match', 'differs', 'ours-fails', 'katex-rejects', 'unmeasured'):
         print(f"  {status:14} {counts.get(status, 0)}")
     if measured:
         print(f"  match rate     {100 * counts.get('match', 0) / measured:.1f} % of measured samples")
@@ -104,6 +106,12 @@ def main():
     ledger = dict(tolerance=TOLERANCE, summary=counts, entries=entries)
     with open(os.path.join(work, 'parity-katex-fonts.json'), 'w') as f:
         json.dump(ledger, f, indent=1, ensure_ascii=False); f.write('\n')
+    if counts.get('katex-rejects', 0) + counts.get('unmeasured', 0) > len(entries) // 10:
+        # Every sample is an example KaTeX accepts; this many failures is a broken probe.
+        print("more than a tenth of the samples are unmeasured or rejected by KaTeX; the probe is broken")
+        for e in [e for e in entries if e['status'] in ('katex-rejects', 'unmeasured')][:10]:
+            print(f"    {e.get('error')}  {e['source'][:60]}")
+        return 1
     if update or not os.path.exists(LEDGER):
         with open(LEDGER, 'w') as f:
             json.dump(ledger, f, indent=1, ensure_ascii=False); f.write('\n')
