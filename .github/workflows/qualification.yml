@@ -1,0 +1,54 @@
+name: Runtime qualification
+# Builds the probes with Xcode 27 for the declared floors and runs them on
+# macOS 15 and in the oldest iOS 18 Simulator: the MathML and native coverage
+# gates against the golden corpus, the output formats and the SwiftUI views.
+# See Tools/Qualification/README.md.
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Build probes (Xcode 27)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: macOS 15
+        run: bash Tools/Qualification/build.sh macos "$RUNNER_TEMP/probes/macos.tar.gz"
+      - name: iOS 18 Simulator
+        run: bash Tools/Qualification/build.sh ios-simulator "$RUNNER_TEMP/probes/ios-simulator.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-probes
+          path: ${{ runner.temp }}/probes
+          retention-days: 7
+  run:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Runtime on macOS 15
+            platform: macos
+          - name: Runtime on the iOS 18 Simulator
+            platform: ios-simulator
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qualification-probes
+          path: ${{ runner.temp }}/probes
+      - name: Qualify
+        run: bash Tools/Qualification/run.sh ${{ matrix.platform }} "$RUNNER_TEMP/probes/${{ matrix.platform }}.tar.gz"

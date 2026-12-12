@@ -14,8 +14,15 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo"
 work="${RUNNER_TEMP:-$(mktemp -d)}/swift-math-coverage"
 mkdir -p "$work"
-swift build -c release --product CoverageProbe
-"$(swift build -c release --show-bin-path)/CoverageProbe" Tools/Coverage/corpus.jsonl "$work/results.jsonl"
+# COVERAGE_PROBE names a probe built elsewhere and PROBE_LAUNCH a command that runs
+# it, for runtime qualification on an older system (Tools/Qualification/README.md).
+probe="${COVERAGE_PROBE:-}"
+if [ -z "$probe" ]; then
+  swift build -c release --product CoverageProbe
+  probe="$(swift build -c release --show-bin-path)/CoverageProbe"
+fi
+# shellcheck disable=SC2086 # PROBE_LAUNCH is a command with its arguments
+${PROBE_LAUNCH:-} "$probe" "$repo/Tools/Coverage/corpus.jsonl" "$work/results.jsonl"
 status=0
 python3 Tools/Coverage/ledger.py "$work/results.jsonl" "$@" || status=1
 python3 Tools/Coverage/golden.py "$work/results.jsonl" "$@" || status=1

@@ -99,7 +99,10 @@ package.targets += [
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
     // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
-    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathDigest", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
+    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathDigest", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe"),
+    // Runtime qualification on macOS 15 and the iOS 18 Simulator (Tools/Qualification). Not a product.
+    .executableTarget(name: "RuntimeQualificationProbe", dependencies: ["SwiftMathNative", "SwiftMathSwiftUI"],
+                      path: "Tools/Qualification/Probe")
 ]
 #endif
 

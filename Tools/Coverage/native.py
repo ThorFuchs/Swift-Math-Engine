@@ -14,8 +14,13 @@ The corpus runs in shards. If a shard crashes or hangs, it runs again one input 
 time; the input that brings the probe down is recorded as failed at stage "crash" and
 the rest of the shard continues. A crash is reported, so that it is fixed, but it
 counts only as a missing input.
+
+For runtime qualification on an older system, NATIVE_PROBE names a probe built
+elsewhere, which is then used without building, and PROBE_LAUNCH a command that
+runs it, such as `xcrun simctl spawn <device>` for an iOS Simulator
+(Tools/Qualification/README.md).
 """
-import json, os, subprocess, sys, tempfile
+import json, os, shlex, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -23,6 +28,7 @@ CORPUS = os.path.join(HERE, 'corpus.jsonl')
 SHARD = 4000
 TIMEOUT = 1200
 BACKENDS = ('kaTeXFonts', 'openType', 'ibmPlex')
+LAUNCH = shlex.split(os.environ.get('PROBE_LAUNCH', ''))
 
 def inputs():
     seen, out = set(), []
@@ -34,7 +40,7 @@ def inputs():
     return out
 
 def run(probe, start, count, out, serial=False):
-    cmd = [probe, CORPUS, out, str(start), str(count)] + (['--serial'] if serial else [])
+    cmd = LAUNCH + [probe, CORPUS, out, str(start), str(count)] + (['--serial'] if serial else [])
     err = out + '.stderr'
     try:
         with open(err, 'w') as e:
@@ -88,17 +94,19 @@ def main():
     if sys.argv[1:] not in ([], ['--update'], ['--profile'], ['--dump-measurements']):
         sys.exit(__doc__)
     os.chdir(REPO)
-    subprocess.run(['swift', 'build', '-c', 'release', '--product', 'NativeCoverageProbe'], check=True)
-    bin_path = subprocess.run(['swift', 'build', '-c', 'release', '--show-bin-path'], check=True,
-                              capture_output=True, text=True).stdout.strip()
-    probe = os.path.join(bin_path, 'NativeCoverageProbe')
+    probe = os.environ.get('NATIVE_PROBE')
+    if not probe:
+        subprocess.run(['swift', 'build', '-c', 'release', '--product', 'NativeCoverageProbe'], check=True)
+        bin_path = subprocess.run(['swift', 'build', '-c', 'release', '--show-bin-path'], check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        probe = os.path.join(bin_path, 'NativeCoverageProbe')
     if sys.argv[1:] == ['--profile']:
-        sys.exit(subprocess.run([probe, '--profile']).returncode)
+        sys.exit(subprocess.run(LAUNCH + [probe, '--profile']).returncode)
     if sys.argv[1:] == ['--dump-measurements']:
         # Printed as gzip and base64 between markers, so that a CI log carries it.
         import base64, gzip
         out = os.path.join(tempfile.mkdtemp(), 'measurements.json')
-        subprocess.run([probe, '--dump-measurements', out], check=True)
+        subprocess.run(LAUNCH + [probe, '--dump-measurements', out], check=True)
         blob = base64.b64encode(gzip.compress(open(out, 'rb').read(), mtime=0)).decode()
         print('----- BEGIN measurements.json.gz.b64 -----')
         for i in range(0, len(blob), 4000):

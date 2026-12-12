@@ -56,6 +56,7 @@ First tagged release. It is an early development release, made so that clients c
 - Deployment floors are now macOS 15 and iOS 18. They were macOS 27.
 - Linux builds `SwiftMathStructural`.
 - A CI workflow runs on every push. It tests on Linux and macOS, and it builds an outside client at the macOS 15 and iOS 18 floors, including an iOS Simulator build.
+- The `Runtime qualification` workflow builds the coverage probes and a SwiftUI and output-format probe with Xcode 27 and runs them on macOS 15 and in the oldest iOS 18 Simulator, against the same ledgers and golden corpus ([Tools/Qualification](Tools/Qualification/README.md)).
 
 ### Products and naming
 
