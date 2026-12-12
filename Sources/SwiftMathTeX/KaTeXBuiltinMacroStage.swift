@@ -120,8 +120,10 @@ enum KaTeXBuiltinMacroStage {
                     (TeXToken(range: token.range, spellingRange: token.spellingRange, isSpace: $0.isSpace), lexer.spelling($0))
                 }
             }
-            let open = try lexed(display ? "\\begin{gathered}" : "\\begin{array}{l}", at: first)
-            let close = try lexed(display ? "\\end{gathered}" : "\\end{array}", at: last)
+            // Inline lines are one left-aligned column without outer column
+            // separation: KaTeX's lines start at the formula's own left edge.
+            let open = try lexed(display ? "\\begin{gathered}" : "\\begin{matrix*}[l]", at: first)
+            let close = try lexed(display ? "\\end{gathered}" : "\\end{matrix*}", at: last)
             pending = close.reversed() + pending + open.reversed()
         }
         var tokens: [TeXToken] = [], spellings: [String] = []

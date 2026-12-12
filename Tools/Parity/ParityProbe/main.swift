@@ -15,7 +15,13 @@ import KaTeX
 import SwiftMathNative
 
 struct Sample: Decodable { let group: String; let key: String; let source: String; let modes: [String] }
-struct Box: Encodable { var width: Double?; let height: Double; let depth: Double }
+/// `lines`: KaTeX broke the formula into lines (`\\` or `\newline` outside any
+/// group). Each line is a base of its own, so the struts give the tallest line,
+/// not the stacked block, and only the width compares.
+/// `fallback`: the formula has a character KaTeX has no metrics for. KaTeX
+/// counts it as an empty box while the browser draws it in a fallback font,
+/// so KaTeX's own numbers do not describe what it draws.
+struct Box: Encodable { var width: Double?; let height: Double; let depth: Double; var lines: Bool? = nil; var fallback: Bool? = nil }
 struct Row: Encodable {
     let group: String; let key: String; let source: String
     var mode: String? = nil
@@ -29,6 +35,11 @@ struct Row: Encodable {
 let katexScale = 1.21
 /// KaTeX's settings as the engine's defaults: no size cap, nothing trusted.
 let katexOptions = KaTeXOptions(strict: .ignore, maxExpand: 1000, maxSize: 1_000_000, trust: false)
+/// The same with strict errors: KaTeX then reports its first nonstrict input,
+/// which names a character without metrics.
+let strictOptions = KaTeXOptions(strict: .error, maxExpand: 1000, maxSize: 1_000_000, trust: false)
+let missingMetrics = ["No character metrics", "Unrecognized Unicode character"]
+let newline = try NSRegularExpression(pattern: #"class="[^"]*\bnewline""#)
 let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="height:(-?[0-9.]+)em;(?:vertical-align:(-?[0-9.]+)em;)?""#)
 
 /// The height and depth of KaTeX's HTML: the highest and deepest line base.
@@ -65,6 +76,13 @@ let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="h
             guard let box = struts(html) else { row.katexError = "no struts in KaTeX's HTML"; break }
             row.mode = mode
             row.katex = Box(width: nil, height: box.height, depth: box.depth)
+            if newline.firstMatch(in: html, range: NSRange(html.startIndex..., in: html)) != nil { row.katex?.lines = true }
+            do {
+                _ = try KaTeXEngine.shared.renderHTML(sample.source, displayMode: mode == "display", options: strictOptions)
+            } catch {
+                let message = String(describing: error)
+                if missingMetrics.contains(where: message.contains) { row.katex?.fallback = true }
+            }
             break
         }
         if let mode = row.mode {

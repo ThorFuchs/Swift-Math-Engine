@@ -14,6 +14,12 @@ ems. The result is compared with Docs/Coverage/parity-katex-fonts.json: the gate
 fails when a recorded match no longer matches, and when a new match is not
 recorded, so that every gain is recorded in the change that makes it. With
 --update, or when there is no ledger yet, the ledger is written from this run.
+
+A sample that differs is a fallback, not a difference, when KaTeX cannot
+describe what it draws: the formula has a character the KaTeX fonts have no
+glyph for (katex-font-coverage.txt), which the browser draws in a fallback
+font, or KaTeX reports a character without metrics. Formulas KaTeX breaks
+into lines compare by width only.
 """
 import json, os, statistics, subprocess, sys, tempfile
 
@@ -22,6 +28,22 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 COVERAGE = os.path.join(REPO, 'Docs', 'Coverage')
 LEDGER = os.path.join(COVERAGE, 'parity-katex-fonts.json')
 TOLERANCE = 0.01
+
+def font_coverage():
+    covered = set()
+    for line in open(os.path.join(HERE, 'katex-font-coverage.txt')):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        first, _, last = line.partition('-')
+        covered.update(range(int(first, 16), int(last or first, 16) + 1))
+    return covered
+
+COVERED = font_coverage()
+
+def outside_fonts(source):
+    """Whether the source has a character the KaTeX fonts have no glyph for."""
+    return any(ord(ch) > 0x7E and ord(ch) not in COVERED for ch in source)
 GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
 
 def samples():
@@ -58,11 +80,18 @@ def classify(r):
     if r.get('oursError') or not r.get('ours'):
         return 'ours-fails', None
     k, o = r['katex'], r['ours']
-    delta = {'height': o['height'] - k['height'], 'depth': o['depth'] - k['depth']}
+    # KaTeX's lines are bases of their own: only the width compares.
+    delta = {} if k.get('lines') else {'height': o['height'] - k['height'], 'depth': o['depth'] - k['depth']}
     if k.get('width') is not None:
         delta['width'] = o['width'] - k['width']
+    if not delta:
+        return 'unmeasured', None
     worst = max(abs(v) for v in delta.values())
-    return ('match' if worst <= TOLERANCE else 'differs'), {d: round(v, 4) for d, v in delta.items()}
+    if worst <= TOLERANCE:
+        return 'match', {d: round(v, 4) for d, v in delta.items()}
+    # KaTeX measures a character it has no metrics for as empty.
+    fallback = k.get('fallback') or outside_fonts(r['source'])
+    return ('fallback' if fallback else 'differs'), {d: round(v, 4) for d, v in delta.items()}
 
 def main():
     update = '--update' in sys.argv[1:]
@@ -82,6 +111,8 @@ def main():
                 deltas[d].append(abs(v))
         if r.get('oursError') or r.get('katexError'):
             entry['error'] = r.get('oursError') or r['katexError']
+        elif status == 'unmeasured':
+            entry['error'] = "KaTeX's lines are separate bases; only an inline width compares"
         entries.append(entry)
     entries.sort(key=lambda e: (e['group'], e['key']))
     counts = {}
@@ -89,7 +120,7 @@ def main():
         counts[e['status']] = counts.get(e['status'], 0) + 1
     measured = counts.get('match', 0) + counts.get('differs', 0)
     print(f"KaTeX parity, KaTeX fonts, tolerance {TOLERANCE} em: {len(entries)} samples")
-    for status in ('match', 'differs', 'ours-fails', 'katex-rejects', 'unmeasured'):
+    for status in ('match', 'differs', 'fallback', 'ours-fails', 'katex-rejects', 'unmeasured'):
         print(f"  {status:14} {counts.get(status, 0)}")
     if measured:
         print(f"  match rate     {100 * counts.get('match', 0) / measured:.1f} % of measured samples")
