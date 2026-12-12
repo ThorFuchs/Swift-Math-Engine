@@ -55,7 +55,7 @@ import SwiftMathNative
 /// The same public drawing API on every platform.
 public func floorClientSVG(_ tex: String) throws -> Data {
     let result = try FormulaRenderer().render(.init(tex: tex, mode: .display, output: .svg(.ibmPlex)))
-    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.backend)
+    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.font, result.revision)
     return result.data
 }
 SOURCE
@@ -78,11 +78,11 @@ public func floorClientPDF(_ tex: String) throws -> RenderedFormula? {
 }
 
 @MainActor public func floorClientView(_ artifact: RenderedFormula) -> some View {
-    RenderedFormulaView(artifact: artifact, accessibilityDescription: "formula")
+    RenderedFormulaView(artifact, accessibilityLabel: "formula")
 }
 
 @MainActor public func floorClientMathView(_ tex: String) -> some View {
-    MathView(tex, mode: .display, backend: .kaTeXFonts, pointSize: 17)
+    MathView(tex, mode: .display, font: .kaTeXFonts, pointSize: 17)
 }
 #endif
 SOURCE
