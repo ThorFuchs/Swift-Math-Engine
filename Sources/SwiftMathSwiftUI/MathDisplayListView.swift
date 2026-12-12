@@ -10,9 +10,19 @@ public struct MathDisplayListView: View {
     public let artifact: QuartzPDFArtifact
     public let accessibilityDescription: String
 
+    /// Draws in the environment's primary colour; false keeps the colours the formula sets itself.
+    let tintsWithPrimary: Bool
+
     public init(artifact: QuartzPDFArtifact, accessibilityDescription: String) {
+        self.init(artifact: artifact, accessibilityDescription: accessibilityDescription, tintsWithPrimary: true)
+    }
+    /// - Parameter tintsWithPrimary: true draws in the environment's primary colour,
+    ///   for a formula drawn in black; false keeps the colours of the artifact, for a
+    ///   formula that sets its own colours (draw one artifact per appearance then).
+    public init(artifact: QuartzPDFArtifact, accessibilityDescription: String, tintsWithPrimary: Bool) {
         self.artifact = artifact
         self.accessibilityDescription = accessibilityDescription
+        self.tintsWithPrimary = tintsWithPrimary
     }
 
     public var body: some View {
@@ -33,8 +43,8 @@ public struct MathDisplayListView: View {
         .frame(width: viewport.size.width, height: viewport.size.height)
         // Promote RGB to white while retaining vector alpha, then apply native
         // primary paint (including its appearance-dependent color and opacity).
-        .brightness(1)
-        .colorMultiply(.primary)
+        .brightness(tintsWithPrimary ? 1 : 0)
+        .colorMultiply(tintsWithPrimary ? .primary : .white)
         .alignmentGuide(.firstTextBaseline) { _ in viewport.baseline.y }
         .alignmentGuide(.lastTextBaseline) { _ in viewport.baseline.y }
         .accessibilityElement(children: .ignore)

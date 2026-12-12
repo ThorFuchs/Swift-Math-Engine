@@ -56,16 +56,20 @@ struct TeXLexer {
     func scan(beforeAppend: () throws -> Void) throws -> [TeXToken] {
         var result: [TeXToken] = []
         var cursor = 0
+        // KaTeX reads the URL and HTML arguments raw: % is no comment there.
+        var rawDepth = 0, rawPending = false
         while cursor < bytes.count {
             let start = cursor
             let byte = bytes[cursor]
-            if byte == 37 && !isCombiningMark(at: cursor + 1) { // Only a bare percent token starts a comment.
+            if rawDepth > 0 {
+                if byte == 123 { rawDepth += 1 } else if byte == 125 { rawDepth -= 1 }
+            } else if rawPending, byte == 123 {
+                rawDepth = 1; rawPending = false
+            } else if rawPending, !Self.isSpace(byte) { rawPending = false }
+            if byte == 37 && rawDepth == 0 && !isCombiningMark(at: cursor + 1) { // Only a bare percent token starts a comment.
+                // KaTeX warns, and reads nothing more, when no newline ends a comment.
                 while cursor < bytes.count && bytes[cursor] != 10 { cursor += 1 }
-                guard cursor < bytes.count else {
-                    throw TeXFailure(code: .unsupportedFeature,
-                        message: "Unterminated comment requires an unadmitted strict-warning policy", range: start..<cursor)
-                }
-                cursor += 1
+                if cursor < bytes.count { cursor += 1 }
                 continue
             }
             var space = false
@@ -73,6 +77,10 @@ struct TeXLexer {
             if Self.isSpace(byte) {
                 space = true
                 repeat { cursor += 1 } while cursor < bytes.count && Self.isSpace(bytes[cursor])
+                spellingEnd = cursor
+            } else if byte == 92, let end = try verbatimEnd(at: cursor) {
+                // KaTeX's \verb (or \verb*) and its text up to the same delimiter are one token.
+                cursor = end
                 spellingEnd = cursor
             } else if byte == 92 {
                 cursor += 1
@@ -82,6 +90,7 @@ struct TeXLexer {
                 if Self.isLetter(bytes[cursor]) {
                     repeat { cursor += 1 } while cursor < bytes.count && Self.isLetter(bytes[cursor])
                     spellingEnd = cursor
+                    if Self.rawArgumentCommands.contains(String(decoding: bytes[start..<spellingEnd], as: UTF8.self)) { rawPending = true }
                     while cursor < bytes.count && Self.isSpace(bytes[cursor]) { cursor += 1 }
                 } else if Self.isSpace(bytes[cursor]) {
                     // No spacing commands are admitted yet. Preserve the entire control-space token.
@@ -125,6 +134,30 @@ struct TeXLexer {
         return result
     }
 
+    /// Commands whose first argument KaTeX reads raw.
+    static let rawArgumentCommands: Set<String> = ["\\url", "\\href", "\\htmlClass", "\\htmlId", "\\htmlStyle", "\\htmlData"]
+
+    /// The end of a \verb token at `offset`: \verb, an optional *, a delimiter
+    /// (not a letter, nor * without the star), the text and the same delimiter
+    /// again on the same line. Nil when no \verb starts here.
+    private func verbatimEnd(at offset: Int) throws -> Int? {
+        let name = Array("\\verb".utf8)
+        guard offset + name.count < bytes.count, Array(bytes[offset..<(offset + name.count)]) == name else { return nil }
+        var cursor = offset + name.count
+        if bytes[cursor] == 42 { cursor += 1 } else if Self.isLetter(bytes[cursor]) { return nil }
+        guard cursor < bytes.count else {
+            throw TeXFailure(code: .invalidSyntax, message: "\\verb ended by end of line instead of matching delimiter", range: offset..<cursor)
+        }
+        let length = scalarLength(at: cursor)
+        let delimiter = bytes[cursor..<(cursor + length)]
+        cursor += length
+        while cursor + length <= bytes.count, bytes[cursor] != 10 {
+            if bytes[cursor..<(cursor + length)] == delimiter { return cursor + length }
+            cursor += scalarLength(at: cursor)
+        }
+        throw TeXFailure(code: .invalidSyntax, message: "\\verb ended by end of line instead of matching delimiter", range: offset..<cursor)
+    }
+
     private func scalarLength(at offset: Int) -> Int {
         let byte = bytes[offset]
         if byte < 0x80 { return 1 }
@@ -138,89 +171,5 @@ struct TeXLexer {
     private static func isSpace(_ byte: UInt8) -> Bool { byte == 32 || byte == 13 || byte == 10 || byte == 9 }
     private static func isLetter(_ byte: UInt8) -> Bool {
         (65...90).contains(byte) || (97...122).contains(byte) || byte == 64
-    }
-}
-
-extension TeXLexer {
-    /// One token with percent as an ordinary character, for the additive raw
-    /// argument path only. `scan()` and its historical comment policy are
-    /// unchanged. Coordinates always index the original immutable UTF-8 bytes.
-    func rawToken(at cursor: inout Int) throws -> TeXToken? {
-        guard cursor < bytes.count else { return nil }
-        let start = cursor, byte = bytes[cursor]
-        var space = false
-        var spellingEnd: Int
-        if Self.isSpace(byte) {
-            space = true
-            repeat { cursor += 1 } while cursor < bytes.count && Self.isSpace(bytes[cursor])
-            spellingEnd = cursor
-        } else if byte == 92 {
-            cursor += 1
-            guard cursor < bytes.count else { throw TeXFailure(code: .invalidSyntax, message: "Bare backslash", range: start..<cursor) }
-            if Self.isLetter(bytes[cursor]) {
-                repeat { cursor += 1 } while cursor < bytes.count && Self.isLetter(bytes[cursor])
-                spellingEnd = cursor
-                while cursor < bytes.count && Self.isSpace(bytes[cursor]) { cursor += 1 }
-            } else if Self.isSpace(bytes[cursor]) {
-                if bytes[cursor] == 10 { cursor += 1 }
-                else {
-                    while cursor < bytes.count && [UInt8(32), 13, 9].contains(bytes[cursor]) { cursor += 1 }
-                    if cursor < bytes.count && bytes[cursor] == 10 { cursor += 1 }
-                }
-                while cursor < bytes.count && [UInt8(32), 13, 9].contains(bytes[cursor]) { cursor += 1 }
-                spellingEnd = cursor
-            } else {
-                let length = scalarLength(at: cursor)
-                guard length < 4 else { throw TeXFailure(code: .invalidSyntax, message: "Control symbols require a BMP scalar", range: start..<(cursor + length)) }
-                cursor += length; spellingEnd = cursor
-            }
-        } else {
-            let length = scalarLength(at: cursor)
-            let value = String(decoding: bytes[cursor..<(cursor + length)], as: UTF8.self).unicodeScalars.first!.value
-            guard value >= 0x21, value != 0x2028, value != 0x2029, !(0xE000...0xF8FF).contains(value) else {
-                throw TeXFailure(code: .invalidSyntax, message: "Unexpected character", range: start..<(cursor + length))
-            }
-            cursor += length
-            while isCombiningMark(at: cursor) { cursor += 2 }
-            spellingEnd = cursor
-        }
-        return .init(range: start..<cursor, spellingRange: start..<spellingEnd, isSpace: space)
-    }
-}
-
-extension TeXLexer {
-    /// Explicit finite htmlData literal pilot. The common/default scanner is
-    /// unchanged. E's separate pilot fixes strict=false, so comments at EOF are
-    /// ignored only here. A raw argument occupies one source-window token for the flat
-    /// parser, but every scanned raw token is charged to the lexical work cap.
-    /// The new admitted parser continuation must consume that window as raw,
-    /// then resume ordinary math tokens. This method does not activate a profile.
-    func scanRawDataPilot(maximumDepth: Int) throws -> [TeXToken] {
-        var result: [TeXToken] = [], cursor = 0, work = 0
-        while let token = try rawToken(at: &cursor) {
-            let value = spelling(token)
-            if value == "%" {
-                while cursor < bytes.count && bytes[cursor] != 10 { cursor += 1 }
-                guard cursor < bytes.count else { break }
-                cursor += 1; continue
-            }
-            guard work < tokenBudget else {
-                throw TeXFailure(code: .resourceExhausted, message: "Token budget exhausted", range: token.range)
-            }
-            work += 1; result.append(token)
-            if value == "\\htmlData" {
-                // Array value sharing is copy-on-write; no source materialization
-                // or reconstructed expanded-source string is introduced.
-                let rawLexer = TeXLexer(bytes: bytes, tokenBudget: tokenBudget - work)
-                let raw = try RawArgumentSyntax.scan(rawLexer, at: cursor, maximumDepth: maximumDepth, ignoreCommentAtEnd: true)
-                guard raw.tokenCount <= tokenBudget - work else {
-                    throw TeXFailure(code: .resourceExhausted, message: "Raw lexical work budget exhausted", range: raw.range)
-                }
-                work += raw.tokenCount
-                result.append(.init(range: raw.range, spellingRange: raw.range, isSpace: false))
-                cursor = raw.next
-            }
-        }
-        return result
     }
 }

@@ -25,7 +25,7 @@ enum RegistryCoverage {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
     static func candidate() throws -> RegistrySnapshot {
-        let data = try Data(contentsOf: repository.appendingPathComponent("Specs/A03/registry.candidate.json"))
+        let data = try Data(contentsOf: repository.appendingPathComponent("Tests/Fixtures/Registry/A03.registry.json"))
         let hash = digest(data)
         try require(hash == "26f33092b9ff90c9465c32b0fbbe7cb7a5a945ce0c35772047ba1926c554bcbf", "candidate bytes")
         let manifest = try JSONDecoder().decode(RegistryManifest.self, from: data)

@@ -23,7 +23,8 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          if ! command -v python3 >/dev/null; then apt-get update && apt-get install -y python3; fi
+          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
           swift --version
           python3 --version
       - name: Build and test
@@ -32,6 +33,59 @@ jobs:
           bash Scripts/CI/test.sh
       - name: Downstream floor client (portable products)
         run: bash Scripts/CI/platform-floor-client.sh
+  coverage:
+    name: KaTeX coverage gate (Linux)
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
+          swift --version
+      - name: Coverage against the ledger
+        run: bash Tools/Coverage/run.sh
+      - name: Native goldens on FreeType, HarfBuzz and Cairo
+        run: bash Tools/Coverage/freetype.sh
+  native-coverage:
+    name: Native KaTeX coverage gate (macOS)
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          swift --version
+          python3 --version
+      - name: Time of one native render
+        run: python3 Tools/Coverage/native.py --profile
+      - name: CoreText measurements of the pinned fonts
+        run: python3 Tools/Coverage/native.py --dump-measurements
+      - name: Native coverage against the ledgers
+        run: python3 Tools/Coverage/native.py
+  parity:
+    name: KaTeX parity (macOS)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measurements against KaTeX 0.19.1 (Swift-KaTeX)
+        run: python3 Tools/Parity/parity.py
+      - name: Keep the measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: katex-parity
+          path: ${{ runner.temp }}/swift-math-parity
+          if-no-files-found: ignore
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
     runs-on: xcode-27
@@ -50,3 +104,23 @@ jobs:
         run: bash Scripts/CI/test.sh
       - name: Downstream floor client (macOS 15 and iOS 18 Simulator)
         run: bash Scripts/CI/platform-floor-client.sh
+  gallery:
+    name: SwiftMath Gallery (macOS, iOS)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Package (macOS)
+        run: swift build --package-path Examples/SwiftMathGallery
+      - name: App (iOS Simulator)
+        run: |
+          xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/gallery-ios" \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: App (macOS)
+        run: |
+          xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \
+            -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/gallery-macos" \
+            CODE_SIGNING_ALLOWED=NO build

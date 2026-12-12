@@ -5,33 +5,6 @@ import SwiftMathModel
 import SwiftMathCatalog
 
 extension CompatibilityParser {
-    /// Retain the actual consumed control token and its real source contributors.
-    func applyMacroLimitControl(base: NodeID, token: TextMacroParserCursor.Token, input: TextMacroParserCursor) throws {
-        let node = builder.nodes[Int(base.rawValue)]
-        guard let intent = node.operatorIntent,
-              let kind = OperatorLimitControlKind(rawValue: String(token.spelling.dropFirst())),
-              token.spelling == "\\" + kind.rawValue else {
-            throw ContractError.invalid("Limit controls require an actual direct operator")
-        }
-        let contributors = macroPilotSpans(token.location)
-        guard let span = try contributors.last(where: { try request.sources.primary.slice($0) == token.spelling }),
-              intent.controls.last.map({ $0.span.source == span.source && $0.span.end <= span.start }) ?? true,
-              contributors.count <= request.budgets.tokens - node.origin.spans.count,
-              intent.controls.count < request.budgets.tokens else {
-            throw ContractError.invalid("Limit control requires ordered real source contributors")
-        }
-        try input.chargeRetainedSpans(contributors.count + 1)
-        let origin = NotationOrigin(spans: node.origin.spans + contributors,
-            expansions: node.origin.expansions, recipeID: node.origin.recipeID)
-        try builder.replace(.init(id: node.id, kind: node.kind, origin: origin,
-            compatibilityFace: node.compatibilityFace, coreText: node.coreText,
-            fontScope: node.fontScope, mathStyle: node.mathStyle, atomClassOverride: node.atomClassOverride,
-            fontRecipe: node.fontRecipe,
-            operatorIntent: .init(definitionID: intent.definitionID, controls: intent.controls + [.init(kind: kind, span: span)]),
-            delimiterIntent: node.delimiterIntent, fenceIntent: node.fenceIntent,
-            operatorNameAtom: node.operatorNameAtom, glueIntent: node.glueIntent))
-        try input.bindLimitControl(node: base, tokenID: token.id)
-    }
     func limitControl(base: NodeID) throws {
         let node = builder.nodes[Int(base.rawValue)]
         guard let intent = node.operatorIntent else {

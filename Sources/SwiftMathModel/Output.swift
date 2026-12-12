@@ -8,15 +8,13 @@ package struct RequestToken: Codable, Hashable, Sendable {
 
 package enum CoreTarget: String, Codable, Hashable, Sendable {
     case candidate2025 = "https://www.w3.org/TR/2025/CR-mathml-core-20250624/"
-    /// Explicit finite W19 serialization policy, still based on the pinned Core snapshot.
-    case convergenceW19 = "urn:rhoe:mathml-core:w19-finite:v1"
     /// Explicit broader output policy; never labelled strict MathML Core.
     /// Its permitted carriers and exact CSS require the separate W23 target review.
-    case presentationW23 = "urn:rhoe:mathml-presentation:w23:v1"
+    case presentationW23 = "urn:swiftmath:mathml-presentation:w23:v1"
 
     package var classification: MathMLTargetClassification {
         switch self {
-        case .candidate2025, .convergenceW19: .core
+        case .candidate2025: .core
         case .presentationW23: .presentation
         }
     }

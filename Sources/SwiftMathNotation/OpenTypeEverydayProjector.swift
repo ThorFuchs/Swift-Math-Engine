@@ -4,39 +4,17 @@ import SwiftMathModel
 // No private expanded map, alternate document or physical fallback is created.
 extension OpenTypeSemanticProjector {
     func projectEveryday(_ document: ValidatedNotationDocument,
-                         profile: LayoutProfile = .openTypeW24) throws -> OpenTypeSemanticProjection {
-        if (profile == .openTypeMacroSharedV1 || profile == .openTypeMacroSharedV2 || (profile == .openTypeMacroSharedV3 || (profile == .openTypeMacroSharedV4 || (profile == .openTypeMacroSharedV5 || (profile == .openTypeMacroSharedV6 || (profile == .openTypeMacroSharedV7 || (profile == .openTypeMacroSharedV8 || (profile == .openTypeMacroSharedV9 || (profile == .openTypeMacroSharedV10 || (profile == .openTypeMacroSharedV11 || (profile == .openTypeMacroSharedV12 || (profile == .openTypeMacroSharedV13 || (profile == .openTypeMacroSharedV14 || profile == .openTypeMacroSharedV15))))))))))))), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
+                         profile: LayoutProfile = .openTypeSharedText) throws -> OpenTypeSemanticProjection {
+        if (profile == .openTypeSharedText), let text = document.draft.nodes.first(where: { $0.textIntent != nil }) {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: text.id,
                 message: "Shared OpenType text requires an explicit combined math/text owner")
         }
         let producer = try everydayProducer(for: profile)
-        let macroSharedV11 = profile == .openTypeMacroSharedV11
-        let macroSharedV15 = profile == .openTypeMacroSharedV15
-        let macroSharedV14 = profile == .openTypeMacroSharedV14
-        let macroSharedV13 = profile == .openTypeMacroSharedV13
-        let macroSharedV12 = profile == .openTypeMacroSharedV12
-        let macroSharedV10 = profile == .openTypeMacroSharedV10
-        let macroSharedV9 = profile == .openTypeMacroSharedV9
-        let macroSharedV8 = profile == .openTypeMacroSharedV8
-        let macroSharedV7 = profile == .openTypeMacroSharedV7
-        let macroSharedV6 = profile == .openTypeMacroSharedV6
-        let macroSharedV5 = profile == .openTypeMacroSharedV5
-        let macroSharedV4 = profile == .openTypeMacroSharedV4
-        let macroSharedV3 = profile == .openTypeMacroSharedV3
-        let macroSharedV2 = profile == .openTypeMacroSharedV2 || macroSharedV3 || macroSharedV4 || macroSharedV5 || macroSharedV6 || macroSharedV7 || macroSharedV8 || macroSharedV9 || macroSharedV10 || macroSharedV11 || macroSharedV12 || macroSharedV13 || macroSharedV14 || macroSharedV15
-        let macroShared = profile == .openTypeMacroSharedV1 || macroSharedV2
-        let macroBuiltins = profile == .openTypeMacroBuiltinsV1 || macroShared
-        let macroDefinitionsV2 = profile == .openTypeMacroDefinitionsV2 || macroBuiltins
-        let macroDefinitions = profile == .openTypeMacroDefinitionsV1 || macroDefinitionsV2
-        let macroExtendedStructures = (profile == .openTypeMacroStructuresV2 || macroDefinitions)
-        let macroStructures = profile == .openTypeMacroStructuresV1
-        let macroScripts = profile == .openTypeMacroScriptsV1
-        let macro = macroExtendedStructures || macroStructures || macroScripts || profile == .openTypeMacroSymbolsV1
-        guard document.schemaVersion == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : macro ? MacroCompilationContract.notationSchemaVersion : W24Contract.notationSchemaVersion),
+        guard document.schemaVersion == W24Contract.notationSchemaVersion,
+              document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer),
               document.draft.atomContractRevision == FeatureContract.revision,
               document.draft.registry == (try W24Contract.sourceRegistry),
-              document.draft.sources.primary.profile == W24Contract.sourceProfile,
-              document.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : macro ? MacroCompilationContract.compilerProducer : W24Contract.compilerProducer) else {
+              document.draft.sources.primary.profile == W24Contract.sourceProfile else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch,
                 message: "Everyday projection requires the exact W24 source/compiler tuple")
         }
@@ -64,7 +42,9 @@ extension OpenTypeSemanticProjector {
                     throw OpenTypeProjectionFailure(code: .resourceMismatch, nodeID: node.id,
                         message: "Everyday font recipe differs from the exact selected source")
                 }
-                try requireCommonEncodedFontStyle(recipe, node: node)
+                // The shared layout, tried last, draws such a scalar in the
+                // regular face, as the earlier text route did.
+                if profile != .openTypeSharedText { try requireCommonEncodedFontStyle(recipe, node: node) }
             }
             if let intent = node.delimiterIntent {
                 guard case .atom(let text, .symbol, let cls, .normal) = node.kind,
@@ -139,31 +119,7 @@ extension OpenTypeSemanticProjector {
 
     private func everydayProducer(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeW24: W24Contract.openTypeProjectionProducer
-        case .openTypeMacroSymbolsV1: "RC1.S2.B.opentype.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.B.opentype.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.B.opentype.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.B.opentype.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.B.opentype.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.B.opentype.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.B.opentype.macro.builtins.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.B.opentype.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.B.opentype.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.B.opentype.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.B.opentype.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.B.opentype.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.B.opentype.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.B.opentype.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.B.opentype.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.B.opentype.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.B.opentype.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.B.opentype.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.B.opentype.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.B.opentype.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.B.opentype.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.B.opentype.macro.shared.v3"
-        case .openTypeW25: OpenTypeW25Contract.projectionProducer
-        case .openTypeW25V2: OpenTypeW26Contract.projectionProducer
-        case .openTypeW25V3: OpenTypeW26AccentContract.projectionProducer
-        case .openTypeW25V4: OpenTypeW26DecorationContract.projectionProducer
-        case .openTypeW25V5, .openTypeRC1BraceLabelsV1: OpenTypeW26DotlessContract.projectionProducer
+        case .openTypeSharedText: "RC1.S2.B.opentype.macro.shared.v15"
         default: throw OpenTypeProjectionFailure(code: .resourceMismatch,
             message: "Unadmitted everyday source projection profile")
         }
@@ -180,6 +136,35 @@ extension OpenTypeSemanticProjector {
         }
     }
     private func everydayUnsupported(_ node: NotationNode, _ message: String) -> OpenTypeProjectionFailure {
+        .init(code: .unsupportedFeature, nodeID: node.id, message: message)
+    }
+
+    /// The logical scalar must carry resolved alphabet intent in the one STIX
+    /// face. Retaining a bold nonalphabetic recipe on the tree does not make a
+    /// plain '+' glyph bold. No synthetic weight/slant or font fallback exists.
+    /// Default/regular resolutions may deliberately ignore an alphabet request;
+    /// those stay governed by their exact selected recipe, not the wrapper name.
+    func requireCommonEncodedFontStyle(_ recipe: FontAtomRecipe, node: NotationNode) throws {
+        switch recipe.physicalFace {
+        case .mainRegular, .mathItalic, .amsRegular, .size1, .size2, .size3, .size4:
+            return
+        default: break
+        }
+        // Unicode mathematical alphanumerics and their finite BMP letter
+        // companions encode the resolved family/style. A selected styled face
+        // with any other logical scalar requires a separate reviewed STIX
+        // representation, e.g. boldsymbol{+}, mathit{0}, mathfrak{0}.
+        guard recipe.logicalText.unicodeScalars.allSatisfy({
+            (0x1D400...0x1D7FF).contains($0.value) || Self.commonBMPAlphabetLetters.contains($0.value)
+        }) else {
+            throw commonUnsupported(node, "Resolved font style has no selected single-STIX logical scalar representation: " + recipe.id)
+        }
+    }
+
+    private static let commonBMPAlphabetLetters: Set<UInt32> = [0x2102, 0x210A, 0x210B, 0x210C, 0x210D, 0x210E,
+        0x2110, 0x2111, 0x2112, 0x2113, 0x2115, 0x2119, 0x211A, 0x211B, 0x211C, 0x211D,
+        0x2124, 0x2128, 0x212C, 0x212D, 0x212F, 0x2130, 0x2131, 0x2133, 0x2134]
+    private func commonUnsupported(_ node: NotationNode, _ message: String) -> OpenTypeProjectionFailure {
         .init(code: .unsupportedFeature, nodeID: node.id, message: message)
     }
 }

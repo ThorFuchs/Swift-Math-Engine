@@ -20,19 +20,21 @@ enum FeatureGeometry {
         let numeratorHeight, numeratorDepth: Double
     }
     static func fraction(numerator: Box, denominator: Box, intent: GeneralizedFractionIntent,
-                         nominal: Double, style: Style) throws -> Fraction {
+                         nominal: Double, style: Style, settings: LayoutSettings) throws -> Fraction {
         let em = nominal * style.multiplier, p = style.parameters
         try finite([nominal, em, numerator.width, numerator.height, numerator.depth,
                     denominator.width, denominator.height, denominator.depth])
         guard nominal > 0, em > 0, numerator.width >= 0, denominator.width >= 0 else {
             throw ContractError.limitExceeded("Invalid finite feature fraction dimensions")
         }
-        let theta: Double
+        var theta: Double
         switch intent.thickness {
         case .defaultRule: theta = p.rule * em
         case .none: theta = 0
-        case .explicit(let length): theta = intent.thickness.hasBar ? try lengthPoints(length, nominal: nominal, style: style) : 0
+        case .explicit(let length): theta = intent.thickness.hasBar ? try lengthPoints(length, nominal: nominal, style: style, settings: settings) : 0
         }
+        // genfrac.ts makeLineSpan: a bar is at least minRuleThickness thick.
+        if intent.thickness.hasBar { theta = settings.rule(theta, em: em) }
         if intent.thickness.hasBar && !(theta > 0) { throw ContractError.limitExceeded("Unrepresentable positive fraction rule") }
         let nh = intent.isContinued ? max(numerator.height, 0.85 * em) : numerator.height
         let nd = intent.isContinued ? max(numerator.depth, 0.35 * em) : numerator.depth
@@ -56,24 +58,25 @@ enum FeatureGeometry {
     static func style(_ intent: GeneralizedFractionIntent, inherited: Style) -> Style {
         switch intent.style {
         case .inherited: inherited
-        case .display: .explicit(.display)
-        case .text: .explicit(.text)
-        case .script: .explicit(.script)
-        case .scriptScript: .explicit(.scriptScript)
+        case .display: inherited.explicit(.display)
+        case .text: inherited.explicit(.text)
+        case .script: inherited.explicit(.script)
+        case .scriptScript: inherited.explicit(.scriptScript)
         }
     }
 
     /// Pinned units.ts: em/ex use text options, mu uses the current style quad;
     /// absolute units cancel current sizeMultiplier, then convert once to points.
-    static func lengthPoints(_ length: FeatureLength, nominal: Double, style: Style) throws -> Double {
+    /// calculateSize also caps the result at the settings' maxSize ems.
+    static func lengthPoints(_ length: FeatureLength, nominal: Double, style: Style, settings: LayoutSettings) throws -> Double {
         try finite([length.value, nominal])
         guard nominal > 0, abs(length.value) <= AuthoringContract.maximumLengthMagnitude else {
             throw ContractError.limitExceeded("Feature dimension bound")
         }
         let factor: Double
         switch length.unit {
-        case .em: factor = KaTeXParameters(style: .text).quad
-        case .ex: factor = KaTeXParameters(style: .text).xHeight
+        case .em: factor = style.textUnits.parameters.quad * style.textUnits.multiplier
+        case .ex: factor = style.textUnits.parameters.xHeight * style.textUnits.multiplier
         case .mu: factor = style.parameters.quad * style.multiplier / 18
         case .pt: factor = 0.1
         case .mm: factor = (7227.0 / 2540) / 10
@@ -91,7 +94,7 @@ enum FeatureGeometry {
         guard result.isFinite, length.value == 0 || result != 0 else {
             throw ContractError.limitExceeded("Unrepresentable feature dimension")
         }
-        return result
+        return settings.capped(result, em: nominal * style.multiplier)
     }
 
     static func finite(_ values: [Double]) throws {

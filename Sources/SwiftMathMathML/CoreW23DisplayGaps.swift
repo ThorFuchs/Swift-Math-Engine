@@ -13,6 +13,8 @@ enum CoreW23DisplayGaps {
     struct Plan {
         let rows: [Row]
         let roundedOrigins: [NotationOrigin]
+        /// Height of the row strut. KaTeX's \\@arstrut: 0.7 x 1.2em x arraystretch.
+        var strutHeight = "0.84em"
     }
     private struct Rational {
         let n: Int64
@@ -26,6 +28,7 @@ enum CoreW23DisplayGaps {
             while b != 0 { let r = a % b; a = b; b = r }
             return max(1, a)
         }
+        func multiplied(by other: Self) -> Self { Self(n * other.n, d * other.d) }
         func adding(_ other: Self) -> Self {
             // Six-decimal, 1024-unit input and the closed pt/em/ex ratios bound
             // reduced denominators <=1e9 and intermediate integers below1e15.
@@ -56,13 +59,29 @@ enum CoreW23DisplayGaps {
     }
     static func plan(rows: [[NodeID]], intent: TableIntent, style: MathStyle, permitsRules: Bool = false) throws -> Plan {
         guard [.display, .text].contains(style),
-              [.alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment),
+              permitsRules || [.alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment.unnumbered),
               let authoring = intent.authoring,
               permitsRules || (authoring.horizontalRules.isEmpty && authoring.verticalRules.isEmpty) else {
             throw Failure(message: permitsRules
-                ? "W26 row-distance carrier requires a text/display parent and the four declared display environments"
+                ? "W26 row-distance carrier requires a text/display parent"
                 : "W23 display-gap carrier requires a text/display parent and the four declared rule-free display environments")
         }
+        // The W26 policy carries row distances in every table environment, with
+        // KaTeX's row model (src/environments/array.ts): rows are at least
+        // 0.7 and 0.3 of 1.2em x arraystretch high and deep, and the
+        // alignment environments add \jot (3pt) between rows.
+        let stretch: Rational = if let authored = intent.arrayStretch {
+            Rational(Int64((authored * 10_000).rounded()), 10_000)
+        } else {
+            switch intent.environment.unnumbered {
+            case .smallmatrix, .subarray: Rational(1, 2)
+            case .cases, .dcases, .rcases, .drcases: Rational(6, 5)
+            default: Rational(1)
+            }
+        }
+        let addsJot = [.aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .split].contains(intent.environment.unnumbered)
+        let rowDepth = Rational(36, 100).multiplied(by: stretch)
+        let jot = addsJot ? Rational(3, 10) : Rational(0)
         var byRow: [Int: TableRowDistance] = [:]
         for distance in authoring.rowDistances {
             guard distance.row >= 0, distance.row < rows.count,
@@ -75,10 +94,10 @@ enum CoreW23DisplayGaps {
         for index in rows.indices {
             let distance = byRow[index]
             let gap = try distance.map { try rational($0.length) } ?? Rational(0)
-            let strutDepth = Rational(36, 100).adding(gap.n > 0 ? gap : Rational(0))
-            let adjustment = Rational(index + 1 < rows.count ? 3 : 0, 10)
+            let strutDepth = rowDepth.adding(gap.n > 0 ? gap : Rational(0))
+            let adjustment = (index + 1 < rows.count ? jot : Rational(0))
                 .adding(gap.n < 0 ? gap : Rational(0))
-            guard Rational(36, 100).adding(adjustment).n >= 0 else {
+            guard rowDepth.adding(adjustment).n >= 0 else {
                 throw Failure(message: "W23 negative row gap would require depth below zero; no clamped or dropped-gap output is emitted")
             }
             let (depthToken, a) = try strutDepth.token()
@@ -86,24 +105,29 @@ enum CoreW23DisplayGaps {
             if a || b, let distance { rounded.append(distance.origin) }
             result.append(.init(strutDepth: depthToken, depthAdjustment: adjustmentToken, distance: distance))
         }
-        return .init(rows: result, roundedOrigins: rounded)
+        let (height, _) = try Rational(84, 100).multiplied(by: stretch).token()
+        return .init(rows: result, roundedOrigins: rounded, strutHeight: height)
     }
 }
 
 /// W26 Presentation+CSS only. These are logical boundary records, not native
-/// line geometry. A repeated boundary is refused instead of losing its records.
+/// line geometry. Two solid rules on one boundary (\\hline\\hline, ||) are a
+/// double rule; any other repeated boundary is refused instead of losing records.
 enum CoreW26TableRules {
     struct Failure: Error { let message: String }
+    /// The CSS carrier of one boundary: a TableRuleStyle raw value, or "double".
+    typealias Carrier = String
     struct Plan {
-        let horizontal: [Int: TableRuleStyle]
-        let vertical: [Int: TableRuleStyle]
+        let horizontal: [Int: Carrier]
+        let vertical: [Int: Carrier]
+        var usesDouble: Bool { horizontal.values.contains("double") || vertical.values.contains("double") }
         let rowCount: Int
         let columnCount: Int
 
         func attributes(row: Int, column: Int) -> String {
             var result = ""
-            func append(_ side: String, _ style: TableRuleStyle?) {
-                if let style { result += " data-rhoe-rule-" + side + "=\"" + style.rawValue + "\"" }
+            func append(_ side: String, _ carrier: Carrier?) {
+                if let carrier { result += " data-swiftmath-rule-" + side + "=\"" + carrier + "\"" }
             }
             append("top", horizontal[row])
             if row + 1 == rowCount { append("bottom", horizontal[rowCount]) }
@@ -118,18 +142,19 @@ enum CoreW26TableRules {
               !intent.columnAlignments.isEmpty else {
             throw Failure(message: "W26 table-rule carrier requires nonempty retained rows and columns")
         }
-        func collect(_ rules: [TableRule], maximum: Int) throws -> [Int: TableRuleStyle] {
-            var result: [Int: TableRuleStyle] = [:]
+        func collect(_ rules: [TableRule], maximum: Int) throws -> [Int: Carrier] {
+            var result: [Int: [TableRuleStyle]] = [:]
             for rule in rules {
                 guard (0...maximum).contains(rule.boundary), !rule.origin.spans.isEmpty else {
                     throw Failure(message: "W26 table rule requires its original on-grid boundary and owner provenance")
                 }
-                guard result[rule.boundary] == nil else {
-                    throw Failure(message: "W26 table-rule policy supports one rule per boundary; repeated rules are retained as unsupported")
-                }
-                result[rule.boundary] = rule.style
+                result[rule.boundary, default: []].append(rule.style)
             }
-            return result
+            return try result.mapValues { styles in
+                if styles.count == 1 { return styles[0].rawValue }
+                if styles == [.solid, .solid] { return "double" }
+                throw Failure(message: "W26 table-rule policy supports one rule per boundary, or two solid rules as a double rule; other repeated rules are retained as unsupported")
+            }
         }
         let horizontal = try collect(authoring.horizontalRules, maximum: rows.count)
         let vertical = try collect(authoring.verticalRules, maximum: intent.columnAlignments.count)

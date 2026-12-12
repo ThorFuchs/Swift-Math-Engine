@@ -1,10 +1,6 @@
-/// Actual finite source-derived data, not a prepared STIX glyph map or admission.
-/// Old semantic69/83 selections stay closed. B validates original meaning again.
+/// The W23 logical scalars and delimiter definitions, the base that the W24
+/// everyday envelope extends. Not a prepared glyph map or a selection of its own.
 package enum OpenTypeW23Contract {
-    package static let resourceRevision = "E23.STIXTwoMath.common.v1"
-    package static let manifestSHA256 = "942ddaf3ae1bdb1860945d9249e719a59c570b21ceead3990e603fd9a2f60df2"
-    package static let metricsRevision = "W23.C.opentype-metrics.common.v1"
-    package static let layoutPolicy = "W23.C.opentype-common.v1"
     package static let delimiterIDs: Set<String> = [
         "(",
         "\\lparen",
@@ -60,11 +56,6 @@ package enum OpenTypeW23Contract {
         "\\Updownarrow",
         ".",
     ]
-    package static let logicalMapRevision = "W23.E.logical-source-envelope.v1"
-    package static let logicalMapSHA256 = "f3da955a5589c0959490d23f6569c73c71e3498749e60ab062bc4a19ec7b14f5"
-    package static var logicalMapIdentity: RegistryIdentity {
-        get throws { try .init(revision: logicalMapRevision, digest: SHA256Digest(logicalMapSHA256)) }
-    }
     package static let logicalScalars: Set<UInt32> = [
         0x0022, 0x0023, 0x0024, 0x0025, 0x0026, 0x0028, 0x0029, 0x002B, 0x002C, 0x002E, 0x002F, 0x0030,
         0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037, 0x0038, 0x0039, 0x003A, 0x003B, 0x003C,

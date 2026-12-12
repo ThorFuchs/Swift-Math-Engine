@@ -5,14 +5,14 @@ import SwiftMathModel
 import SwiftMathOpenTypeResources
 
 final class HeadlessStructuralMathTests: XCTestCase {
-    func testExplicitStructuralMathUsesOnePublicRoute() throws {
+    /// Generalized fractions, tables, stretchy delimiters and wide accents draw
+    /// with the one OpenType layout (ADR 0001, phase B).
+    func testStructuralMathUsesTheOneOpenTypeLayout() throws {
         let engine = HeadlessEngine()
-        for (index, source) in [#"\hat{x}"#, #"\binom{n}{k}"#,
-                                #"\begin{pmatrix}a&b\\c&d\end{pmatrix}"#,
-                                #"\left\{x\middle|x>0\right\}"#].enumerated() {
-            let result = try engine.render(.init(source: source, mode: .display,
-                output: .pdf(.openType), openTypeMathSelection: .structural))
-            XCTAssertEqual(result.layoutProfile, .openTypeW25V5)
+        for source in [#"\hat{x}"#, #"\binom{n}{k}"#, #"\begin{pmatrix}a&b\\c&d\end{pmatrix}"#,
+                       #"\left\{x\middle|x>0\right\}"#, #"\widehat{x+y+z}"#, #"\substack{a\\b}"#] {
+            let result = try engine.render(.init(tex: source, mode: .display, output: .pdf(.openType)))
+            XCTAssertEqual(result.layoutProfile, .openTypeSharedText)
             XCTAssertEqual(result.backend, .openType)
             XCTAssertEqual(result.sourceDocument.text, source)
             XCTAssertEqual(result.registry, try W24Contract.sourceRegistry)
@@ -20,37 +20,13 @@ final class HeadlessStructuralMathTests: XCTestCase {
                            "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c")
             let provider = try XCTUnwrap(CGDataProvider(data: result.data as CFData))
             XCTAssertGreaterThan(try XCTUnwrap(CGPDFDocument(provider)).numberOfPages, 0)
-            if let directory = ProcessInfo.processInfo.environment["RHOE_HEADLESS_STRUCTURAL_EVIDENCE_DIR"] {
-                try result.data.write(to: URL(fileURLWithPath: directory).appendingPathComponent("case-\(index).pdf"), options: .withoutOverwriting)
-            }
-        }
-        XCTAssertThrowsError(try engine.render(.init(source: #"\binom{n}{k}"#,
-            mode: .display, output: .pdf(.openType)))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .layout)
-        }
-        XCTAssertThrowsError(try engine.render(.init(source: #"\widehat{x+y+z}"#,
-            mode: .display, output: .pdf(.openType), openTypeMathSelection: .structural))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .layout)
         }
     }
 
-    func testStructuralSelectionDoesNotSilentlyChangeOtherRoutesOrFallback() throws {
-        let engine = HeadlessEngine()
-        for request in [HeadlessRequest(source: "x", output: .pdf(.kaTeXFonts), openTypeMathSelection: .structural),
-                        HeadlessRequest(source: "x", output: .presentationMathML, openTypeMathSelection: .structural),
-                        HeadlessRequest(source: "x", input: .macroBuiltinsV1, output: .pdf(.openType), openTypeMathSelection: .structural)] {
-            XCTAssertThrowsError(try engine.render(request)) { error in
-                XCTAssertEqual((error as? HeadlessFailure)?.stage, .request)
-            }
-        }
+    func testMissingSuppliedMathFontIsAResourceFailure() throws {
         let supplied = HeadlessEngine(openTypeResources: .supplied(.init(math: nil)))
-        XCTAssertThrowsError(try supplied.render(.init(source: "x", output: .pdf(.openType),
-            openTypeMathSelection: .structural))) { error in
+        XCTAssertThrowsError(try supplied.render(.init(tex: "x", output: .pdf(.openType)))) { error in
             XCTAssertEqual((error as? HeadlessFailure)?.stage, .resources)
         }
-        let exact = try OpenTypeMathResources.stixW26DotlessData()
-        let owner = HeadlessEngine(openTypeResources: .supplied(.init(math: exact)))
-        let result = try owner.render(.init(source: "x", output: .pdf(.openType), openTypeMathSelection: .structural))
-        XCTAssertEqual(result.layoutProfile, .openTypeW25V5)
     }
 }

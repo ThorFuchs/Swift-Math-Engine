@@ -4,7 +4,7 @@ import SwiftMathFontData
 @testable import SwiftMathLayout
 
 /// Fixed measured-Box scalar regressions. No B/source/font/native/PDF claim.
-/// Published before the table-only repair so E can retain the actual failure.
+/// A rule at the top edge counts in the height, as KaTeX's array.ts makes it.
 final class TableRuleExtentRegressionTests: XCTestCase {
     private var evidence = C13AuthoringEvidence()
     private func cell(_ id: UInt32) -> Box {
@@ -52,13 +52,24 @@ final class TableRuleExtentRegressionTests: XCTestCase {
         XCTAssertEqual(max(distanceA / 500 * 901, 2 * distanceA - 10),
                        max(distanceB / 500 * 901, 2 * distanceB - 10), file: file, line: line)
     }
-    func testTopRulePreservesLogicalExtentCellPositionsAndFenceInputWhileExpandingInk() throws {
+    /// Width, row baselines and cell positions: what a rule never moves.
+    private func samePlacement(_ a: TableLayoutGeometry, _ b: TableLayoutGeometry,
+                               file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(a.box.width, b.box.width, file: file, line: line)
+        XCTAssertEqual(a.rowBaselines, b.rowBaselines, file: file, line: line)
+        XCTAssertEqual(a.placements.map(\.x), b.placements.map(\.x), file: file, line: line)
+        XCTAssertEqual(a.placements.map(\.y), b.placements.map(\.y), file: file, line: line)
+    }
+    /// array.ts makes the hlines vlist children: a rule at the top edge adds
+    /// its thickness to the height (and so to the fence input), as in KaTeX.
+    func testTopRuleAddsItsThicknessToTheHeightAndKeepsCellPositions() throws {
         let control = try measured(), top = try measured(horizontal: [1, 0, 0])
         try record(control, "scalar-control"); try record(top, "scalar-top-before-assertions")
         XCTAssertEqual(control.box.height, 29); XCTAssertEqual(control.box.depth, 19)
-        unchanged(top, control)
-        XCTAssertEqual((top.box.height - top.box.depth) / 2, 5, accuracy: 1e-12)
-        XCTAssertEqual(max(top.box.height - 5, top.box.depth + 5), 24, accuracy: 1e-12)
+        samePlacement(top, control)
+        XCTAssertEqual(top.box.height, 29.8, accuracy: 1e-12); XCTAssertEqual(top.box.depth, 19)
+        XCTAssertEqual((top.box.height - top.box.depth) / 2, 5.4, accuracy: 1e-12)
+        XCTAssertEqual(max(top.box.height - 5, top.box.depth + 5), 24.8, accuracy: 1e-12)
         XCTAssertEqual(top.box.ink?.maxY ?? 0, 29.8, accuracy: 1e-12)
         XCTAssertEqual(top.box.primitives.count, control.box.primitives.count + 1)
         guard case .rule(let x, let y, let w, let h, let owner) = try XCTUnwrap(top.box.primitives.last) else {
@@ -82,10 +93,11 @@ final class TableRuleExtentRegressionTests: XCTestCase {
         guard case .rule(_, let y, _, _, _) = try XCTUnwrap(interior.box.primitives.last) else { return XCTFail("Missing interior rectangle") }
         XCTAssertEqual(y, 5)
     }
-    func testCrossingBoundariesExpandInkWithoutChangingLogicalMetrics() throws {
+    func testCrossingBoundariesExpandInkAndTheTopRuleAddsItsThickness() throws {
         let control = try measured(), crossing = try measured(horizontal: [1, 0, 1], vertical: [1, 1])
         try record(crossing, "scalar-crossings-before-assertions")
-        unchanged(crossing, control)
+        samePlacement(crossing, control)
+        XCTAssertEqual(crossing.box.height, 29.8, accuracy: 1e-12); XCTAssertEqual(crossing.box.depth, 19)
         XCTAssertEqual(crossing.box.ink?.minX ?? 0, -0.4, accuracy: 1e-12)
         XCTAssertEqual(crossing.box.ink?.maxX ?? 0, 10.4, accuracy: 1e-12)
         XCTAssertEqual(crossing.box.ink?.minY ?? 0, -19)

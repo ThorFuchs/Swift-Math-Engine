@@ -7,15 +7,8 @@ package struct NotationBuilder {
     package private(set) var nodes: [NotationNode] = []
     private var pending = Set<NodeID>()
     private var allocatedNodeWork = 0
-    private let allowGeneratedRelation: Bool
 
-    package init(request: CompileRequest) { self.request = request; self.allowGeneratedRelation = false }
-
-    /// Allows construction only; the live compiler must authenticate generated
-    /// tokens and the public finalizer still cannot grant macro authority.
-    package init(request: CompileRequest, allowGeneratedRelation: Bool) {
-        self.request = request; self.allowGeneratedRelation = allowGeneratedRelation
-    }
+    package init(request: CompileRequest) { self.request = request }
 
     @discardableResult
     package mutating func append(_ kind: NotationKind, origin: NotationOrigin,
@@ -27,21 +20,22 @@ package struct NotationBuilder {
                                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                                 decorationIntent: DecorationIntent? = nil,
                                 generalizedFractionIntent: GeneralizedFractionIntent? = nil,
-                                rawDataAnnotation: RawDataAnnotation? = nil,
                                 negatedRelationIntent: NegatedRelationIntent? = nil,
-                                textIntent: TextNodeIntent? = nil) throws -> NodeID {
+                                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil,
+                                boxIntent: BoxIntent? = nil, color: MathColor? = nil,
+                                arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil, link: String? = nil) throws -> NodeID {
         guard allocatedNodeWork < request.budgets.nodes, nodes.count < Int(UInt32.max) else {
             throw ContractError.limitExceeded("nodes")
         }
-        try request.sources.validate(origin, allowGeneratedRelation: allowGeneratedRelation)
+        try request.sources.validate(origin)
         let id = NodeID(rawValue: UInt32(nodes.count))
         nodes.append(.init(id: id, kind: kind, origin: origin, compatibilityFace: compatibilityFace, coreText: coreText,
                            fontScope: fontScope, mathStyle: mathStyle, atomClassOverride: atomClassOverride, fontRecipe: fontRecipe,
                            operatorIntent: operatorIntent, delimiterIntent: delimiterIntent, fenceIntent: fenceIntent,
                            operatorNameAtom: operatorNameAtom, glueIntent: glueIntent, spaceIntent: spaceIntent,
                            decorationIntent: decorationIntent, generalizedFractionIntent: generalizedFractionIntent,
-                           rawDataAnnotation: rawDataAnnotation, negatedRelationIntent: negatedRelationIntent,
-                           textIntent: textIntent))
+                           negatedRelationIntent: negatedRelationIntent,
+                           textIntent: textIntent, mathSize: mathSize, boxIntent: boxIntent, color: color, arrow: arrow, stacked: stacked, kern: kern, rule: rule, mathChoice: mathChoice, link: link))
         allocatedNodeWork += 1
         return id
     }
@@ -69,7 +63,7 @@ package struct NotationBuilder {
 
     package mutating func replace(_ node: NotationNode) throws {
         guard Int(node.id.rawValue) < nodes.count else { throw ContractError.invalid("Unknown builder node") }
-        try request.sources.validate(node.origin, allowGeneratedRelation: allowGeneratedRelation)
+        try request.sources.validate(node.origin)
         nodes[Int(node.id.rawValue)] = node
         pending.remove(node.id)
     }
@@ -88,6 +82,6 @@ package struct NotationBuilder {
         guard pending.isEmpty else { throw ContractError.invalid("Unfinished notation ownership reservation") }
         return .init(sources: request.sources, registry: request.registry,
             mode: request.mode, producer: .compatibilityCompiler(revision: compilerRevision),
-            root: root, nodes: nodes, atomContractRevision: atomContractRevision)
+            root: root, nodes: nodes, atomContractRevision: atomContractRevision, settings: request.layout)
     }
 }

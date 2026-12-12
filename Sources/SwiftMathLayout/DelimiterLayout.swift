@@ -13,7 +13,7 @@ extension Worker {
 
     func delimiter(_ node: NotationNode, style: Style, target: Double?) throws -> Box {
         var box = try delimiterGeometry(node,style:style,target:target)
-        box.isClasslessMiddle = metrics.context.usesClasslessMiddlePolicy && node.delimiterIntent?.side == .middle
+        box.isClasslessMiddle = node.delimiterIntent?.side == .middle
         return box
     }
 

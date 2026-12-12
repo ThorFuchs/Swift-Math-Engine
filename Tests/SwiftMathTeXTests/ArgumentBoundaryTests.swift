@@ -13,14 +13,14 @@ private func boundaryRequest(_ source: String, mode: MathMode = .display) throws
         text: source, profile: .katex019)), registry: RegistrySnapshot.firstSliceIdentity, mode: mode)
 }
 private func boundaryDocument(_ source: String, mode: MathMode = .display) throws -> ValidatedNotationDocument {
-    guard case .compiled(let notation) = try TeXCompiler().compile(boundaryRequest(source, mode: mode)) else {
+    guard case .compiled(let notation) = try TeXCompiler(registry: .firstSlice()).compile(boundaryRequest(source, mode: mode)) else {
         throw ContractError.invalid("Expected audited success: " + source)
     }
     return notation
 }
 private func boundaryErrors(_ source: String) throws -> [Diagnostic] {
     let request = try boundaryRequest(source)
-    guard case .rejected(let diagnostics) = try TeXCompiler().compile(request) else {
+    guard case .rejected(let diagnostics) = try TeXCompiler(registry: .firstSlice()).compile(request) else {
         throw ContractError.invalid("Expected audited rejection: " + source)
     }
     for diagnostic in diagnostics { for span in diagnostic.spans { try request.sources.primary.validate(span) } }
@@ -34,7 +34,7 @@ private func lookup(_ notation: ValidatedNotationDocument, _ id: NodeID) throws 
     for mode in [MathMode.inline, .display] {
         for source in ["x^\\sqrt{x}", "x_\\sum", "\\sqrt\\sqrt{x}", "\\sqrt\\sum", "x_\\sqrt x"] {
             let request = try boundaryRequest(source, mode: mode)
-            guard case .rejected(let diagnostics) = try TeXCompiler().compile(request) else {
+            guard case .rejected(let diagnostics) = try TeXCompiler(registry: .firstSlice()).compile(request) else {
                 Issue.record("Pinned disallowed primitive function compiled: \(source)"); continue
             }
             #expect(diagnostics.first?.code == .invalidSyntax)
@@ -130,7 +130,7 @@ private func lookup(_ notation: ValidatedNotationDocument, _ id: NodeID) throws 
 }
 
 @Test func repeatCompilationIsDeterministicWithoutPersistentParserState() throws {
-    let compiler = try TeXCompiler()
+    let compiler = try TeXCompiler(registry: .firstSlice())
     let request = try boundaryRequest("\\sqrt[]{x^2}")
     let first = try InspectionEncoding.encode(compiler.compile(request))
     _ = try compiler.compile(boundaryRequest("\\sqrt\\sqrt{x}"))

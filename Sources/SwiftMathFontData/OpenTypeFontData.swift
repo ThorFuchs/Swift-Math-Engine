@@ -19,6 +19,10 @@ package struct OpenTypeFontData: Sendable {
     private let typographicXHeightValue: FontDesignUnits?
     private let italics: [UInt16: OpenTypeRawMathValue]
     private let kerns: [UInt16: [String: OpenTypeRawMathKern]]
+    /// The revision of the face's errata applied to the typed view, if any.
+    package let errataRevision: String?
+    /// Corrected extender flags by direction and base glyph (OpenTypeMathErrata).
+    let extenderCorrections: [OpenTypeConstructionDirection: [Int: [Bool]]]
 
     package init(bytes: [UInt8], resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
                 limits: OpenTypeDecodeLimits = .init()) throws {
@@ -40,6 +44,7 @@ package struct OpenTypeFontData: Sendable {
         guard Self.digest(math) == mathSHA256.hex else { throw OpenTypeDecodeFailure.invalid("MATH SHA256") }
         let decoded = try OpenTypeMathDecoder(table: math, glyphCount: sfnt.glyphCount, limits: limits).decode()
         rawMath = decoded
+        (errataRevision, extenderCorrections) = try Self.errata(for: resource, mathSHA256: mathSHA256, raw: decoded)
         // Coverage was checked for uniqueness/order/glyph bounds before these maps.
         // This pays bounded work once; per-request script attachment does not rescan
         // the entire font's correction arrays for every glyph.
@@ -64,6 +69,35 @@ package struct OpenTypeFontData: Sendable {
         self.resource = resource; self.mathSHA256 = mathSHA256
         outlineFormat = sfnt.outlineFormat; hmtx = horizontal; horizontalMetrics = count
         typographicXHeightValue = xHeight
+    }
+
+    /// The pinned face's errata, checked against the raw records they correct.
+    /// A changed font or MATH table has no errata; a record that differs from
+    /// the one an entry states refuses the font.
+    private static func errata(for resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
+                               raw: OpenTypeRawMathTable) throws -> (String?, [OpenTypeConstructionDirection: [Int: [Bool]]]) {
+        guard let face = OpenTypeMathFace.of(resource), let errata = OpenTypeMathErrata.of(face) else { return (nil, [:]) }
+        return try (errata.revision, corrections(errata, resource: resource, mathSHA256: mathSHA256, raw: raw))
+    }
+
+    static func corrections(_ errata: OpenTypeMathErrata, resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest,
+                            raw: OpenTypeRawMathTable) throws -> [OpenTypeConstructionDirection: [Int: [Bool]]] {
+        guard errata.fontSHA256 == resource.binarySHA256.hex, errata.mathSHA256 == mathSHA256.hex else {
+            throw OpenTypeDecodeFailure.invalid("font errata are pinned to another font or MATH table")
+        }
+        var corrections: [OpenTypeConstructionDirection: [Int: [Bool]]] = [:]
+        for entry in errata.extenderFlags {
+            let records = entry.direction == .vertical ? raw.variants?.vertical : raw.variants?.horizontal
+            guard let parts = records?.first(where: { $0.glyph == entry.baseGlyph })?.assembly?.parts,
+                  parts.map({ OpenTypeMathErrata.Part(glyph: $0.glyph, startConnector: $0.startConnector,
+                      endConnector: $0.endConnector, fullAdvance: $0.fullAdvance, flags: $0.flags) }) == entry.original,
+                  entry.extenders.count == parts.count, entry.extenders.contains(true),
+                  corrections[entry.direction]?[entry.baseGlyph] == nil else {
+                throw OpenTypeDecodeFailure.invalid("font erratum differs from the shipped record: " + entry.reason)
+            }
+            corrections[entry.direction, default: [:]][entry.baseGlyph] = entry.extenders
+        }
+        return corrections
     }
 
     /// Unicode semantics must come from the admitted B projection, never KaTeX PUA inference.

@@ -1,5 +1,6 @@
 import Foundation
 import Darwin
+import CryptoKit
 import XCTest
 import SwiftMathEngine
 import SwiftMathModel
@@ -9,14 +10,18 @@ import SwiftMathTeX
 import SwiftMathAppleFonts
 import SwiftMathLayout
 
+private func sha256Hex(_ data: Data) -> String {
+    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+}
+
 enum C04Support {
     static var repository: URL {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
     static func candidate() throws -> RegistrySnapshot {
-        let data = try Data(contentsOf: repository.appendingPathComponent("Specs/A03/registry.candidate.json"))
+        let data = try Data(contentsOf: repository.appendingPathComponent("Tests/Fixtures/Registry/A03.registry.json"))
         let hash = "26f33092b9ff90c9465c32b0fbbe7cb7a5a945ce0c35772047ba1926c554bcbf"
-        guard NativeEvidenceDigest.bytes(data) == hash else { throw ContractError.invalid("Exact candidate bytes changed") }
+        guard sha256Hex(data) == hash else { throw ContractError.invalid("Exact candidate bytes changed") }
         return try .init(identity: .init(revision: "A03.six-symbols.candidate.v1", digest: SHA256Digest(hash)),
                          manifest: JSONDecoder().decode(RegistryManifest.self, from: data))
     }
@@ -79,7 +84,7 @@ enum C04Support {
             try data.write(to: directory.appendingPathComponent(name))
         }
         let scope: [String: Any] = ["input": input, "creatingThreadID": thread, "samePhysicalThreadChecked": true,
-            "sourceSHA256": NativeEvidenceDigest.bytes(Data(request.sources.primary.text.utf8)),
+            "sourceSHA256": sha256Hex(Data(request.sources.primary.text.utf8)),
             "layoutProducer": KaTeXLayout.revision, "drawingExecutedInPackageCTest": false, "comparison": "notRun"]
         try JSONSerialization.data(withJSONObject: scope, options: [.prettyPrinted, .sortedKeys])
             .write(to: directory.appendingPathComponent("scope.json"))

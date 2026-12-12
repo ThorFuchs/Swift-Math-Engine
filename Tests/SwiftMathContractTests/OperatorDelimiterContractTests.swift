@@ -45,7 +45,9 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     for key in ["operatorIntent", "delimiterIntent", "fenceIntent", "operatorNameAtom", "glueIntent"] { #expect(fields[key] == nil) }
 }
 
-@Test func limitControlsAuthenticateSourceBytesAndCannotBeReordered() throws {
+/// Macro expansion runs before parsing (ADR 0001): a control may span its
+/// invocation, so its bytes are not compared, but its order still is.
+@Test func limitControlsCannotBeReordered() throws {
     func nodes(_ source: SourceDocument, swapped: Bool) throws -> [NotationNode] {
         let controls = [OperatorLimitControl(kind: .limits, span: try source.span(4..<11)),
             OperatorLimitControl(kind: .nolimits, span: try source.span(11..<20))]
@@ -54,7 +56,6 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     }
     _ = try operatorDocument("\\sum\\limits\\nolimits") { try nodes($0, swapped: false) }
     #expect(throws: (any Error).self) { try operatorDocument("\\sum\\limits\\nolimits") { try nodes($0, swapped: true) } }
-    #expect(throws: (any Error).self) { try operatorDocument("\\sum\\xxxxxx\\nolimits") { try nodes($0, swapped: false) } }
 }
 
 @Test func fenceMarkersRemainOwnedThroughGroupsAndRejectCrossFenceCapture() throws {
@@ -80,17 +81,6 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     #expect(fixed.definition?.logicalText == "" && fixed.nullPolicy == .zero && automatic.nullPolicy == .texNullSpace)
 }
 
-@Test func finiteSelectionsRejectUnknownAndMixedResourceAuthorities() throws {
-    let registry = try RegistrySnapshot.fontsF2Dotless(), font = try registry.fontStyleSelection()
-    let selected = try OperatorDelimiterSelection(registry: registry.identity, fontStyle: font,
-        operatorIDs: ["\\sum"], delimiterIDs: ["("], fixedCommands: ["\\bigl"], glyphRecipeIDs: [])
-    #expect(try JSONDecoder().decode(OperatorDelimiterSelection.self, from: InspectionEncoding.encode(selected)) == selected)
-    #expect(throws: (any Error).self) { try registry.operatorDelimiterSelection() }
-    #expect(throws: (any Error).self) { try OperatorDelimiterSelection(registry: registry.identity, fontStyle: font,
-        operatorIDs: ["\\futurePrivateOperator"], delimiterIDs: [], fixedCommands: [], glyphRecipeIDs: []) }
-    #expect(throws: (any Error).self) { try OperatorDelimiterSelection(registry: RegistrySnapshot.fontsF1DotlessIdentity,
-        fontStyle: font, operatorIDs: [], delimiterIDs: [], fixedCommands: [], glyphRecipeIDs: []) }
-}
 
 @Test func finiteOperatorExpansionsAuthenticateInvocationDefinitionAndBudget() throws {
     let definition = try OperatorBuiltinDefinition(macroName: "\\limsup")
@@ -113,37 +103,4 @@ private func operatorDocument(_ text: String, _ make: (SourceDocument) throws ->
     #expect(fields["operatorDefinition"] == nil)
 }
 
-@Test func selectedNameRecipesKeepSubstitutionAndPhysicalPlanesFinite() throws {
-    let hyphen = try #require(OperatorDelimiterContract.nameGlyph(key: .init(sourceText: "−", normalizedText: "-", face: .mainRegular)))
-    #expect(hyphen.metricScalar == 0x2212 && hyphen.physicalScalar == 45 && hyphen.metricPolicy == .operatorNameSubstitution)
-    #expect(OperatorDelimiterContract.nameGlyph(key: .init(sourceText: "−", normalizedText: "-", face: .mainBold)) == nil)
-    #expect(OperatorDelimiterContract.glyphRecipes.count == 331)
-    #expect(Set(OperatorDelimiterContract.glyphRecipes.map { "\($0.physicalFace.rawValue)/\($0.physicalScalar)" }).count == 321)
-    let registry = try RegistrySnapshot.fontsF2Dotless()
-    #expect(registry.operatorNameGlyph(sourceText: "−", normalizedText: "-", face: .mainRegular) == nil)
-    let source = SourceDocument(key: .init(documentID: "E10.name.physical", revision: 1), text: "−", profile: .katex019)
-    let owner = NodeID(rawValue: 0), leaf = NodeID(rawValue: 1), origin = NotationOrigin(spans: [try source.span(0..<3)])
-    let draft = NotationDraft(sources: .init(primary: source), registry: registry.identity, mode: .inline,
-        producer: .manualContractFixture(id: "name source/physical authority only; no source/native execution"), root: owner,
-        nodes: [.init(id: owner, kind: .row([leaf]), origin: origin, operatorIntent: .init(definitionID: "\\operatorname")),
-            .init(id: leaf, kind: .atom(text: "−", role: .symbol, atomClass: .ordinary, variant: .normal), origin: origin,
-                operatorNameAtom: .init(sourceText: "−", normalizedText: "-", owner: owner, glyphRecipeID: hyphen.id))],
-        atomContractRevision: OperatorDelimiterContract.revision)
-    let document = try ValidatedNotationDocument(draft)
-    #expect(document.schemaVersion == 5)
-}
 
-@Test func explicitOperatorSelectorsKeepFontAuthorityAndHistoricalHelpersSeparate() throws {
-    let s1 = try RegistrySnapshot.operatorsAndFunctions(), combined = try RegistrySnapshot.operatorsAndDelimiters()
-    let previous = try RegistrySnapshot.fontsF2Dotless()
-    #expect(s1.identity != previous.identity && combined.identity != s1.identity)
-    #expect(s1.manifest.schemaVersion == 5 && combined.manifest.schemaVersion == 5)
-    #expect(s1.operatorDefinition(for: "\\sin")?.logicalText == "sin")
-    #expect(previous.operatorDefinition(for: "\\sin") == nil)
-    #expect(s1.delimiterDefinition(for: "(") == nil && combined.delimiterDefinition(for: "(")?.logicalText == "(")
-    #expect(s1.fixedDelimiterCommand(for: "\\Biggl") == nil && combined.fixedDelimiterCommand(for: "\\Biggl")?.size == 4)
-    let a = try s1.operatorDelimiterSelection(), b = try combined.operatorDelimiterSelection()
-    #expect(a.operatorIDs.count == 89 && a.glyphRecipeIDs.count == 222 && a.delimiterIDs.isEmpty)
-    #expect(b.operatorIDs.count == 89 && b.delimiterIDs.count == 53 && b.fixedCommands.count == 16 && b.glyphRecipeIDs.count == 331)
-    #expect(a.fontStyle.recipeIDs == previous.manifest.fontStyle?.recipeIDs && a.fontStyle.recipeIDs == b.fontStyle.recipeIDs)
-}

@@ -1,0 +1,1931 @@
+{
+  "fontSHA256": "55b36d7d83fe8d319c02bb0dc63749e12a96c910c3aab4e7aaa18b7c176e4d2a",
+  "minimumConnectorOverlap": 50,
+  "physicalGlyphCount": 117,
+  "physicalGlyphs": [
+    {
+      "advance": 990,
+      "glyph": 5993,
+      "italicCorrection": null,
+      "leftSideBearing": 75,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 990,
+      "glyph": 5995,
+      "italicCorrection": null,
+      "leftSideBearing": 40,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 990,
+      "glyph": 5996,
+      "italicCorrection": null,
+      "leftSideBearing": 75,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 990,
+      "glyph": 6022,
+      "italicCorrection": null,
+      "leftSideBearing": 75,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 990,
+      "glyph": 6026,
+      "italicCorrection": null,
+      "leftSideBearing": 75,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 915,
+      "glyph": 6042,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6246,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6247,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6248,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6251,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6253,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6257,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6277,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6278,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6279,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6294,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6295,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6296,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6298,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6628,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 315
+      }
+    },
+    {
+      "advance": 630,
+      "glyph": 6629,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6632,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 315
+      }
+    },
+    {
+      "advance": 630,
+      "glyph": 6633,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6634,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6635,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6691,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6692,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6695,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6696,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6697,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6698,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6712,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6713,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6716,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6717,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6718,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6719,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6733,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6734,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6735,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6736,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6739,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6740,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6741,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 630,
+      "glyph": 6742,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 994,
+      "glyph": 6743,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 497
+      }
+    },
+    {
+      "advance": 994,
+      "glyph": 6744,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 994,
+      "glyph": 6747,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 497
+      }
+    },
+    {
+      "advance": 994,
+      "glyph": 6748,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 994,
+      "glyph": 6749,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 994,
+      "glyph": 6750,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1358,
+      "glyph": 6751,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 679
+      }
+    },
+    {
+      "advance": 1358,
+      "glyph": 6752,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1356,
+      "glyph": 6755,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 678
+      }
+    },
+    {
+      "advance": 1356,
+      "glyph": 6756,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1356,
+      "glyph": 6757,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1356,
+      "glyph": 6758,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1734,
+      "glyph": 6759,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 867
+      }
+    },
+    {
+      "advance": 1734,
+      "glyph": 6760,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1732,
+      "glyph": 6763,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 866
+      }
+    },
+    {
+      "advance": 1732,
+      "glyph": 6764,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1732,
+      "glyph": 6765,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 1732,
+      "glyph": 6766,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2098,
+      "glyph": 6767,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1049
+      }
+    },
+    {
+      "advance": 2098,
+      "glyph": 6768,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2096,
+      "glyph": 6771,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1048
+      }
+    },
+    {
+      "advance": 2096,
+      "glyph": 6772,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2096,
+      "glyph": 6773,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2096,
+      "glyph": 6774,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2462,
+      "glyph": 6775,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1231
+      }
+    },
+    {
+      "advance": 2462,
+      "glyph": 6776,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2458,
+      "glyph": 6779,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1229
+      }
+    },
+    {
+      "advance": 2458,
+      "glyph": 6780,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2458,
+      "glyph": 6781,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2458,
+      "glyph": 6782,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2836,
+      "glyph": 6783,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1418
+      }
+    },
+    {
+      "advance": 2836,
+      "glyph": 6784,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2834,
+      "glyph": 6787,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1417
+      }
+    },
+    {
+      "advance": 2834,
+      "glyph": 6788,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2834,
+      "glyph": 6789,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 2834,
+      "glyph": 6790,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3200,
+      "glyph": 6791,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1600
+      }
+    },
+    {
+      "advance": 3200,
+      "glyph": 6792,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3198,
+      "glyph": 6795,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1599
+      }
+    },
+    {
+      "advance": 3198,
+      "glyph": 6796,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3198,
+      "glyph": 6797,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3198,
+      "glyph": 6798,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3564,
+      "glyph": 6799,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1782
+      }
+    },
+    {
+      "advance": 3564,
+      "glyph": 6800,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3560,
+      "glyph": 6803,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1780
+      }
+    },
+    {
+      "advance": 3560,
+      "glyph": 6804,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3560,
+      "glyph": 6805,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3560,
+      "glyph": 6806,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3938,
+      "glyph": 6807,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1969
+      }
+    },
+    {
+      "advance": 3938,
+      "glyph": 6808,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3936,
+      "glyph": 6811,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 1968
+      }
+    },
+    {
+      "advance": 3936,
+      "glyph": 6812,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3936,
+      "glyph": 6813,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 3936,
+      "glyph": 6814,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4302,
+      "glyph": 6815,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2151
+      }
+    },
+    {
+      "advance": 4302,
+      "glyph": 6816,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4300,
+      "glyph": 6819,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2150
+      }
+    },
+    {
+      "advance": 4300,
+      "glyph": 6820,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4300,
+      "glyph": 6821,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4300,
+      "glyph": 6822,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4666,
+      "glyph": 6823,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2333
+      }
+    },
+    {
+      "advance": 4666,
+      "glyph": 6824,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4664,
+      "glyph": 6827,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2332
+      }
+    },
+    {
+      "advance": 4664,
+      "glyph": 6828,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4664,
+      "glyph": 6829,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 4664,
+      "glyph": 6830,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 5040,
+      "glyph": 6831,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2520
+      }
+    },
+    {
+      "advance": 5040,
+      "glyph": 6832,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 5040,
+      "glyph": 6835,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": {
+        "deviceOffset": 0,
+        "value": 2520
+      }
+    },
+    {
+      "advance": 5040,
+      "glyph": 6836,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 5040,
+      "glyph": 6837,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    },
+    {
+      "advance": 5040,
+      "glyph": 6838,
+      "italicCorrection": null,
+      "leftSideBearing": 0,
+      "topAccentAttachment": null
+    }
+  ],
+  "revision": "E26.IBMPlexMath.decoration-roles.v1",
+  "roles": [
+    {
+      "command": "overbrace",
+      "glyph": 6632,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 562,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6716,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6695,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 174,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6733,
+              "startConnector": 174
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6695,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6739,
+              "startConnector": 562
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6632
+          },
+          {
+            "advance": 994,
+            "glyph": 6747
+          },
+          {
+            "advance": 1356,
+            "glyph": 6755
+          },
+          {
+            "advance": 1732,
+            "glyph": 6763
+          },
+          {
+            "advance": 2096,
+            "glyph": 6771
+          },
+          {
+            "advance": 2458,
+            "glyph": 6779
+          },
+          {
+            "advance": 2834,
+            "glyph": 6787
+          },
+          {
+            "advance": 3198,
+            "glyph": 6795
+          },
+          {
+            "advance": 3560,
+            "glyph": 6803
+          },
+          {
+            "advance": 3936,
+            "glyph": 6811
+          },
+          {
+            "advance": 4300,
+            "glyph": 6819
+          },
+          {
+            "advance": 4664,
+            "glyph": 6827
+          },
+          {
+            "advance": 5040,
+            "glyph": 6835
+          }
+        ]
+      },
+      "logicalScalar": 9182,
+      "rawPhysicalGlyphs": [
+        6632,
+        6695,
+        6716,
+        6733,
+        6739,
+        6747,
+        6755,
+        6763,
+        6771,
+        6779,
+        6787,
+        6795,
+        6803,
+        6811,
+        6819,
+        6827,
+        6835
+      ]
+    },
+    {
+      "command": "underbrace",
+      "glyph": 6633,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 562,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6717,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6696,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 174,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6734,
+              "startConnector": 174
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6696,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6740,
+              "startConnector": 562
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6633
+          },
+          {
+            "advance": 994,
+            "glyph": 6748
+          },
+          {
+            "advance": 1356,
+            "glyph": 6756
+          },
+          {
+            "advance": 1732,
+            "glyph": 6764
+          },
+          {
+            "advance": 2096,
+            "glyph": 6772
+          },
+          {
+            "advance": 2458,
+            "glyph": 6780
+          },
+          {
+            "advance": 2834,
+            "glyph": 6788
+          },
+          {
+            "advance": 3198,
+            "glyph": 6796
+          },
+          {
+            "advance": 3560,
+            "glyph": 6804
+          },
+          {
+            "advance": 3936,
+            "glyph": 6812
+          },
+          {
+            "advance": 4300,
+            "glyph": 6820
+          },
+          {
+            "advance": 4664,
+            "glyph": 6828
+          },
+          {
+            "advance": 5040,
+            "glyph": 6836
+          }
+        ]
+      },
+      "logicalScalar": 9183,
+      "rawPhysicalGlyphs": [
+        6633,
+        6696,
+        6717,
+        6734,
+        6740,
+        6748,
+        6756,
+        6764,
+        6772,
+        6780,
+        6788,
+        6796,
+        6804,
+        6812,
+        6820,
+        6828,
+        6836
+      ]
+    },
+    {
+      "command": "overbracket",
+      "glyph": 6628,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 579,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6712,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6691,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6735,
+              "startConnector": 579
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6628
+          },
+          {
+            "advance": 994,
+            "glyph": 6743
+          },
+          {
+            "advance": 1358,
+            "glyph": 6751
+          },
+          {
+            "advance": 1734,
+            "glyph": 6759
+          },
+          {
+            "advance": 2098,
+            "glyph": 6767
+          },
+          {
+            "advance": 2462,
+            "glyph": 6775
+          },
+          {
+            "advance": 2836,
+            "glyph": 6783
+          },
+          {
+            "advance": 3200,
+            "glyph": 6791
+          },
+          {
+            "advance": 3564,
+            "glyph": 6799
+          },
+          {
+            "advance": 3938,
+            "glyph": 6807
+          },
+          {
+            "advance": 4302,
+            "glyph": 6815
+          },
+          {
+            "advance": 4666,
+            "glyph": 6823
+          },
+          {
+            "advance": 5040,
+            "glyph": 6831
+          }
+        ]
+      },
+      "logicalScalar": 9140,
+      "rawPhysicalGlyphs": [
+        6628,
+        6691,
+        6712,
+        6735,
+        6743,
+        6751,
+        6759,
+        6767,
+        6775,
+        6783,
+        6791,
+        6799,
+        6807,
+        6815,
+        6823,
+        6831
+      ]
+    },
+    {
+      "command": "underbracket",
+      "glyph": 6629,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 579,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6713,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6692,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6736,
+              "startConnector": 579
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6629
+          },
+          {
+            "advance": 994,
+            "glyph": 6744
+          },
+          {
+            "advance": 1358,
+            "glyph": 6752
+          },
+          {
+            "advance": 1734,
+            "glyph": 6760
+          },
+          {
+            "advance": 2098,
+            "glyph": 6768
+          },
+          {
+            "advance": 2462,
+            "glyph": 6776
+          },
+          {
+            "advance": 2836,
+            "glyph": 6784
+          },
+          {
+            "advance": 3200,
+            "glyph": 6792
+          },
+          {
+            "advance": 3564,
+            "glyph": 6800
+          },
+          {
+            "advance": 3938,
+            "glyph": 6808
+          },
+          {
+            "advance": 4302,
+            "glyph": 6816
+          },
+          {
+            "advance": 4666,
+            "glyph": 6824
+          },
+          {
+            "advance": 5040,
+            "glyph": 6832
+          }
+        ]
+      },
+      "logicalScalar": 9141,
+      "rawPhysicalGlyphs": [
+        6629,
+        6692,
+        6713,
+        6736,
+        6744,
+        6752,
+        6760,
+        6768,
+        6776,
+        6784,
+        6792,
+        6800,
+        6808,
+        6816,
+        6824,
+        6832
+      ]
+    },
+    {
+      "command": "overgroup",
+      "glyph": 6634,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 493,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6718,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6697,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6741,
+              "startConnector": 493
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6634
+          },
+          {
+            "advance": 994,
+            "glyph": 6749
+          },
+          {
+            "advance": 1356,
+            "glyph": 6757
+          },
+          {
+            "advance": 1732,
+            "glyph": 6765
+          },
+          {
+            "advance": 2096,
+            "glyph": 6773
+          },
+          {
+            "advance": 2458,
+            "glyph": 6781
+          },
+          {
+            "advance": 2834,
+            "glyph": 6789
+          },
+          {
+            "advance": 3198,
+            "glyph": 6797
+          },
+          {
+            "advance": 3560,
+            "glyph": 6805
+          },
+          {
+            "advance": 3936,
+            "glyph": 6813
+          },
+          {
+            "advance": 4300,
+            "glyph": 6821
+          },
+          {
+            "advance": 4664,
+            "glyph": 6829
+          },
+          {
+            "advance": 5040,
+            "glyph": 6837
+          }
+        ]
+      },
+      "logicalScalar": 9184,
+      "rawPhysicalGlyphs": [
+        6634,
+        6697,
+        6718,
+        6741,
+        6749,
+        6757,
+        6765,
+        6773,
+        6781,
+        6789,
+        6797,
+        6805,
+        6813,
+        6821,
+        6829,
+        6837
+      ]
+    },
+    {
+      "command": "undergroup",
+      "glyph": 6635,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 493,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6719,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6698,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6742,
+              "startConnector": 493
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 630,
+            "glyph": 6635
+          },
+          {
+            "advance": 994,
+            "glyph": 6750
+          },
+          {
+            "advance": 1356,
+            "glyph": 6758
+          },
+          {
+            "advance": 1732,
+            "glyph": 6766
+          },
+          {
+            "advance": 2096,
+            "glyph": 6774
+          },
+          {
+            "advance": 2458,
+            "glyph": 6782
+          },
+          {
+            "advance": 2834,
+            "glyph": 6790
+          },
+          {
+            "advance": 3198,
+            "glyph": 6798
+          },
+          {
+            "advance": 3560,
+            "glyph": 6806
+          },
+          {
+            "advance": 3936,
+            "glyph": 6814
+          },
+          {
+            "advance": 4300,
+            "glyph": 6822
+          },
+          {
+            "advance": 4664,
+            "glyph": 6830
+          },
+          {
+            "advance": 5040,
+            "glyph": 6838
+          }
+        ]
+      },
+      "logicalScalar": 9185,
+      "rawPhysicalGlyphs": [
+        6635,
+        6698,
+        6719,
+        6742,
+        6750,
+        6758,
+        6766,
+        6774,
+        6782,
+        6790,
+        6798,
+        6806,
+        6814,
+        6822,
+        6830,
+        6838
+      ]
+    },
+    {
+      "command": "overleftarrow",
+      "glyph": 5993,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 370,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6277,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6246,
+              "startConnector": 630
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 5993
+          }
+        ]
+      },
+      "logicalScalar": 8592,
+      "rawPhysicalGlyphs": [
+        5993,
+        6246,
+        6277
+      ]
+    },
+    {
+      "command": "underleftarrow",
+      "glyph": 5993,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 370,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6277,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6246,
+              "startConnector": 630
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 5993
+          }
+        ]
+      },
+      "logicalScalar": 8592,
+      "rawPhysicalGlyphs": [
+        5993,
+        6246,
+        6277
+      ]
+    },
+    {
+      "command": "overrightarrow",
+      "glyph": 5996,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6248,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6295,
+              "startConnector": 370
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 5996
+          }
+        ]
+      },
+      "logicalScalar": 8594,
+      "rawPhysicalGlyphs": [
+        5996,
+        6248,
+        6295
+      ]
+    },
+    {
+      "command": "underrightarrow",
+      "glyph": 5996,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6248,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6295,
+              "startConnector": 370
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 5996
+          }
+        ]
+      },
+      "logicalScalar": 8594,
+      "rawPhysicalGlyphs": [
+        5996,
+        6248,
+        6295
+      ]
+    },
+    {
+      "command": "overleftrightarrow",
+      "glyph": 5995,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 370,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6278,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6247,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6294,
+              "startConnector": 370
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 910,
+            "glyph": 5995
+          }
+        ]
+      },
+      "logicalScalar": 8596,
+      "rawPhysicalGlyphs": [
+        5995,
+        6247,
+        6278,
+        6294
+      ]
+    },
+    {
+      "command": "underleftrightarrow",
+      "glyph": 5995,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 370,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6278,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6247,
+              "startConnector": 630
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6294,
+              "startConnector": 370
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 910,
+            "glyph": 5995
+          }
+        ]
+      },
+      "logicalScalar": 8596,
+      "rawPhysicalGlyphs": [
+        5995,
+        6247,
+        6278,
+        6294
+      ]
+    },
+    {
+      "command": "Overrightarrow",
+      "glyph": 6042,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6257,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6298,
+              "startConnector": 288
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 850,
+            "glyph": 6042
+          }
+        ]
+      },
+      "logicalScalar": 8658,
+      "rawPhysicalGlyphs": [
+        6042,
+        6257,
+        6298
+      ]
+    },
+    {
+      "command": "overleftharpoon",
+      "glyph": 6022,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 340,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6279,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6251,
+              "startConnector": 630
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 6022
+          }
+        ]
+      },
+      "logicalScalar": 8636,
+      "rawPhysicalGlyphs": [
+        6022,
+        6251,
+        6279
+      ]
+    },
+    {
+      "command": "overrightharpoon",
+      "glyph": 6026,
+      "horizontalConstruction": {
+        "assembly": {
+          "deviceOffset": 0,
+          "italicCorrection": 0,
+          "parts": [
+            {
+              "endConnector": 630,
+              "flags": 1,
+              "fullAdvance": 630,
+              "glyph": 6253,
+              "startConnector": 0
+            },
+            {
+              "endConnector": 0,
+              "flags": 0,
+              "fullAdvance": 630,
+              "glyph": 6296,
+              "startConnector": 340
+            }
+          ]
+        },
+        "variants": [
+          {
+            "advance": 840,
+            "glyph": 6026
+          }
+        ]
+      },
+      "logicalScalar": 8640,
+      "rawPhysicalGlyphs": [
+        6026,
+        6253,
+        6296
+      ]
+    }
+  ]
+}

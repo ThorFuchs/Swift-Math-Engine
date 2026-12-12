@@ -7,6 +7,12 @@ package enum MathVariant: String, Codable, Hashable, Sendable { case normal, ita
 package enum AtomRole: String, Codable, Hashable, Sendable { case identifier, number, symbol, text }
 package enum LimitsPolicy: String, Codable, Hashable, Sendable { case display, always, never }
 package enum AttachmentPlacement: String, Codable, Hashable, Sendable { case side, operatorDefault, limits }
+extension MathStyle {
+    /// The argument of \mathchoice that this style picks.
+    package var mathChoiceIndex: Int {
+        switch self { case .display: 0; case .text: 1; case .script: 2; case .scriptScript: 3 }
+    }
+}
 package enum FractionStyle: String, Codable, Hashable, Sendable { case inherited, display, text }
 
 /// Closed first-slice vocabulary. Extension requires a new contract revision and backend dispositions.
@@ -34,6 +40,69 @@ package enum NotationKind: Codable, Hashable, Sendable {
     }
 }
 
+/// KaTeX's box commands (src/functions/phantom.js, smash.js, lap.js).
+package enum BoxIntent: Codable, Hashable, Sendable {
+    /// Measured like its body, drawn invisibly; its atoms keep their spacing.
+    case phantom
+    /// The body's width, no height or depth, drawn invisibly.
+    case horizontalPhantom
+    /// The body's height and depth, no width, drawn invisibly.
+    case verticalPhantom
+    /// Drawn, with no height and/or no depth.
+    case smash(height: Bool, depth: Bool)
+    /// Drawn with no width, overlapping the material to its side.
+    case lap(LapAlignment)
+    /// KaTeX's enclose.ts boxes: \fbox (ruled), \colorbox (background) and
+    /// \fcolorbox (both); a nil border paints the rule in the current color.
+    case framed(background: MathColor?, ruled: Bool, border: MathColor?)
+    /// KaTeX's enclose.ts strokes over or around the body. A character box
+    /// (one character, through one-element groups, colors and fonts) pads
+    /// \cancel's strokes vertically instead of horizontally.
+    case enclosed(EncloseNotation, characterBox: Bool)
+    /// KaTeX's raisebox.js: the body shifted up by a length.
+    case raised(FeatureLength)
+    /// KaTeX's vcenter.js: the body centered on the math axis.
+    case verticallyCentered
+    /// KaTeX's pmb.js: the body with a slightly offset copy, a poor man's
+    /// bold; the class is the binrel class of the argument.
+    case shadowed(AtomClass)
+    /// KaTeX's reflectbox.ts: the body mirrored left to right in its own box.
+    case reflected
+
+    /// The boxes whose argument KaTeX reads as an hbox: text in \textstyle.
+    package var readsHboxArgument: Bool {
+        switch self {
+        case .framed, .raised, .enclosed(.actuarial, _): return true
+        default: return false
+        }
+    }
+}
+
+/// The enclose.ts notations, named by their MathML menclose notation.
+package enum EncloseNotation: String, Codable, Hashable, Sendable {
+    /// \cancel: one stroke, bottom left to top right.
+    case upDiagonalStrike = "updiagonalstrike"
+    /// \bcancel: one stroke, top left to bottom right.
+    case downDiagonalStrike = "downdiagonalstrike"
+    /// \xcancel: both strokes.
+    case crossStrike = "updiagonalstrike downdiagonalstrike"
+    /// \sout: a rule through the middle of the x-height.
+    case horizontalStrike = "horizontalstrike"
+    /// \angl: the actuarial angle, a rule above and to the right.
+    case actuarial
+    /// \phase: the phasor angle under and before the body.
+    case phasorAngle = "phasorangle"
+}
+
+package enum LapAlignment: String, Codable, Hashable, Sendable {
+    /// \mathllap: the body ends at the current point.
+    case left
+    /// \mathrlap: the body starts at the current point.
+    case right
+    /// \mathclap: the body is centred on the current point.
+    case center
+}
+
 package struct NotationNode: Codable, Hashable, Sendable {
     package let id: NodeID
     package let kind: NotationKind
@@ -42,6 +111,25 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let coreText: String?
     package let fontScope: MathAlphabet?
     package let mathStyle: MathStyle?
+    /// A sizing command's size for this row and everything inside it.
+    package let mathSize: MathSize?
+    /// A box command's change to how its group body is measured and drawn.
+    package let boxIntent: BoxIntent?
+    /// An extensible arrow: a `.scripts` node whose base is an empty row.
+    package let arrow: ExtensibleArrow?
+    /// \overset, \underset or \stackrel: a classed `.limits` script.
+    package let stacked: StackedScript?
+    /// KaTeX's kern.ts (\kern, \mkern, \hskip, \mskip) and its spacing
+    /// glyphs (\ , \space, \nobreakspace) as an empty row.
+    package let kern: MathKern?
+    package let rule: RuleIntent?
+    /// KaTeX's mathchoice.ts: a row of four arguments of which the current
+    /// style picks one, transparent to the surrounding spacing.
+    package let mathChoice: Bool?
+    /// A color command's paint for this row and everything inside it.
+    package let color: MathColor?
+    /// KaTeX's href.ts: a trusted link's target for this row; MathML only.
+    package let link: String?
     package let atomClassOverride: AtomClass?
     package let fontRecipe: FontAtomRecipe?
     package let operatorIntent: OperatorIntent?
@@ -52,7 +140,6 @@ package struct NotationNode: Codable, Hashable, Sendable {
     package let spaceIntent: ExplicitSpaceIntent?
     package let decorationIntent: DecorationIntent?
     package let generalizedFractionIntent: GeneralizedFractionIntent?
-    package let rawDataAnnotation: RawDataAnnotation?
     package let negatedRelationIntent: NegatedRelationIntent?
     package let textIntent: TextNodeIntent?
     package init(id: NodeID, kind: NotationKind, origin: NotationOrigin, compatibilityFace: KaTeXAtomFace? = nil, coreText: String? = nil,
@@ -62,8 +149,11 @@ package struct NotationNode: Codable, Hashable, Sendable {
                 fenceIntent: FenceIntent? = nil, operatorNameAtom: OperatorNameAtomIntent? = nil,
                 glueIntent: MathGlueIntent? = nil, spaceIntent: ExplicitSpaceIntent? = nil,
                 decorationIntent: DecorationIntent? = nil, generalizedFractionIntent: GeneralizedFractionIntent? = nil,
-                rawDataAnnotation: RawDataAnnotation? = nil, negatedRelationIntent: NegatedRelationIntent? = nil,
-                textIntent: TextNodeIntent? = nil) {
+                negatedRelationIntent: NegatedRelationIntent? = nil,
+                textIntent: TextNodeIntent? = nil, mathSize: MathSize? = nil, boxIntent: BoxIntent? = nil,
+                color: MathColor? = nil, arrow: ExtensibleArrow? = nil, stacked: StackedScript? = nil, kern: MathKern? = nil, rule: RuleIntent? = nil, mathChoice: Bool? = nil, link: String? = nil) {
+        self.link = link
+        self.mathSize = mathSize; self.boxIntent = boxIntent; self.color = color; self.arrow = arrow; self.stacked = stacked; self.kern = kern; self.rule = rule; self.mathChoice = mathChoice
         self.id = id; self.kind = kind; self.origin = origin; self.compatibilityFace = compatibilityFace
         self.coreText = coreText
         self.fontScope = fontScope; self.mathStyle = mathStyle
@@ -71,7 +161,7 @@ package struct NotationNode: Codable, Hashable, Sendable {
         self.operatorIntent = operatorIntent; self.delimiterIntent = delimiterIntent; self.fenceIntent = fenceIntent
         self.operatorNameAtom = operatorNameAtom; self.glueIntent = glueIntent; self.spaceIntent = spaceIntent
         self.decorationIntent = decorationIntent; self.generalizedFractionIntent = generalizedFractionIntent
-        self.rawDataAnnotation = rawDataAnnotation; self.negatedRelationIntent = negatedRelationIntent
+        self.negatedRelationIntent = negatedRelationIntent
         self.textIntent = textIntent
     }
 }
@@ -90,11 +180,15 @@ package struct NotationDraft: Codable, Hashable, Sendable {
     package let root: NodeID
     package let nodes: [NotationNode]
     package let atomContractRevision: String?
+    /// The render options' layout settings; nil when they are the standard ones.
+    package let settings: LayoutSettings?
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                producer: NotationProducer, root: NodeID, nodes: [NotationNode], atomContractRevision: String? = nil) {
+                producer: NotationProducer, root: NodeID, nodes: [NotationNode], atomContractRevision: String? = nil,
+                settings: LayoutSettings? = nil) {
         self.sources = sources; self.registry = registry; self.mode = mode
         self.producer = producer; self.root = root; self.nodes = nodes
         self.atomContractRevision = atomContractRevision
+        self.settings = settings == .standard ? nil : settings
     }
 }
 
@@ -106,53 +200,6 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
     package let budgets: EngineBudgets
 
     package init(_ draft: NotationDraft, budgets: EngineBudgets = .init()) throws {
-        try self.init(draft, budgets: budgets, authenticatedText: false)
-    }
-
-    package init(_ draft: NotationDraft, budgets: EngineBudgets, authenticatedText: Bool, authenticatedMacro: Bool = false) throws {
-        let macroProducer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.compilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.scriptsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.builtinsCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedCompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV2CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV3CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV4CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV5CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer)
-            || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer) || (draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer) || draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer))
-        guard authenticatedMacro || !macroProducer else {
-            throw ContractError.invalid("Macro notation requires live authenticated compilation")
-        }
-        let sharedV11Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV11CompilerProducer)
-        let sharedV12Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV12CompilerProducer)
-        let sharedV13Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV13CompilerProducer)
-        let sharedV15Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV15CompilerProducer)
-        let sharedV14Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV14CompilerProducer)
-        let sharedV10Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV10CompilerProducer)
-        let sharedV9Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV9CompilerProducer)
-        let sharedV8Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV8CompilerProducer)
-        let sharedV7Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV7CompilerProducer)
-        let sharedV6Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV6CompilerProducer)
-        let sharedV5Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV5CompilerProducer)
-        let sharedV4Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV4CompilerProducer)
-        let sharedV3Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV3CompilerProducer)
-        let sharedV2Producer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedV2CompilerProducer)
-        let sharedProducer = draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.sharedCompilerProducer) || sharedV2Producer || sharedV3Producer || sharedV4Producer || sharedV5Producer || sharedV6Producer || sharedV7Producer || sharedV8Producer || sharedV9Producer || sharedV10Producer || sharedV11Producer || sharedV12Producer || sharedV13Producer || sharedV14Producer || sharedV15Producer
-        guard !authenticatedMacro || (macroProducer && (!authenticatedText || sharedProducer)),
-              !sharedProducer || (authenticatedMacro && authenticatedText) else {
-            throw ContractError.invalid("Invalid macro authentication context")
-        }
-        guard draft.producer != .compatibilityCompiler(revision: MacroPilotContract.inspectionProducer) else {
-            throw ContractError.invalid("Internal macro pilot drafts are not validated notation")
-        }
         try draft.sources.validate(budgets: budgets)
         guard draft.atomContractRevision == nil || draft.atomContractRevision == SymbolAtomContract.revision
             || draft.atomContractRevision == FontStyleContract.revision || draft.atomContractRevision == OperatorDelimiterContract.revision
@@ -174,10 +221,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // Existing decodable documents have no authority for text data.
             // A future explicit authenticated selection must validate it via a
             // separate path before any backend can consume it.
-            guard authenticatedText || node.textIntent == nil else {
-                throw ContractError.invalid("Text intent requires an authenticated text selection")
-            }
-            try W24Contract.validateRelation(node,in:draft,authenticatedMacro:authenticatedMacro)
+            try W24Contract.validateRelation(node,in:draft)
             guard node.origin.spans.count <= budgets.tokens,
                   node.origin.expansions.count <= budgets.expansionSteps else {
                 throw ContractError.limitExceeded("origin records")
@@ -185,7 +229,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard nodes.updateValue(node, forKey: node.id) == nil else {
                 throw ContractError.invalid("Duplicate notation node ID")
             }
-            try draft.sources.validate(node.origin, allowGeneratedRelation: authenticatedMacro && sharedV15Producer)
+            try draft.sources.validate(node.origin)
             guard operators || !node.origin.expansions.contains(where: { $0.operatorDefinition != nil }) else {
                 throw ContractError.invalid("Operator expansion requires schema5")
             }
@@ -207,8 +251,69 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     throw ContractError.invalid("Invalid explicit compatibility atom face")
                 }
             }
-            guard fonts || (node.fontScope == nil && node.mathStyle == nil && node.atomClassOverride == nil && node.fontRecipe == nil) else {
+            guard fonts || (node.fontScope == nil && node.mathStyle == nil && node.mathSize == nil
+                            && node.atomClassOverride == nil && node.fontRecipe == nil) else {
                 throw ContractError.invalid("Font/style metadata requires schema4")
+            }
+            if node.mathSize != nil {
+                guard case .row = node.kind, node.mathStyle == nil else {
+                    throw ContractError.invalid("A size applies to a row without its own style")
+                }
+            }
+            if node.color != nil {
+                guard case .row(let children) = node.kind, children.count == 1, node.mathStyle == nil, node.mathSize == nil,
+                      node.fontScope == nil, node.textIntent == nil else {
+                    throw ContractError.invalid("A color applies to a one-body row")
+                }
+            }
+            if let link = node.link {
+                guard case .row(let children) = node.kind, children.count == 1, node.color == nil, node.mathStyle == nil,
+                      node.mathSize == nil, node.fontScope == nil, node.textIntent == nil, !link.isEmpty,
+                      link.utf8.count <= budgets.sourceBytes else {
+                    throw ContractError.invalid("A link applies to a one-body row")
+                }
+            }
+            if node.boxIntent != nil {
+                guard case .group = node.kind, node.decorationIntent == nil, node.textIntent == nil,
+                      node.fontScope == nil, node.mathStyle == nil, node.operatorIntent == nil else {
+                    throw ContractError.invalid("A box command applies to a plain group")
+                }
+            }
+            if let arrow = node.arrow, arrow.isVertical {
+                guard case .scripts(let base, _, _, .side) = node.kind,
+                      (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.delimiterIntent != nil,
+                      node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
+                    throw ContractError.invalid("A vertical diagram arrow is a delimiter with side labels")
+                }
+            } else if node.arrow != nil {
+                guard case .scripts(let base, _, .some, .limits) = node.kind, case .row(let empty)? = (nodes[base] ?? draft.nodes.first(where: { $0.id == base }))?.kind,
+                      empty.isEmpty, node.decorationIntent == nil, node.operatorIntent == nil, node.mathStyle == nil else {
+                    throw ContractError.invalid("An extensible arrow is a limits script over an empty base")
+                }
+            }
+            if let choice = node.mathChoice {
+                guard choice, case .row(let children) = node.kind, children.count == 4, node.kern == nil, node.rule == nil,
+                      node.spaceIntent == nil, node.glueIntent == nil, node.atomClassOverride == nil, node.fenceIntent == nil else {
+                    throw ContractError.invalid("A math choice is one row of four alternatives")
+                }
+            }
+            if node.rule != nil {
+                guard case .row(let children) = node.kind, children.isEmpty, node.kern == nil, node.spaceIntent == nil,
+                      node.glueIntent == nil, node.atomClassOverride == nil else {
+                    throw ContractError.invalid("A rule is one empty row")
+                }
+            }
+            if node.kern != nil {
+                guard case .row(let children) = node.kind, children.isEmpty, node.spaceIntent == nil, node.glueIntent == nil,
+                      node.atomClassOverride == nil, node.color == nil else {
+                    throw ContractError.invalid("A kern is one empty row")
+                }
+            }
+            if node.stacked != nil {
+                guard case .scripts(_, let lower, let upper, .limits) = node.kind, (lower == nil) != (upper == nil),
+                      node.atomClassOverride != nil, node.arrow == nil, node.operatorIntent == nil else {
+                    throw ContractError.invalid("A stacked script is one classed limits script")
+                }
             }
             if node.fontScope != nil {
                 switch node.kind {
@@ -217,8 +322,15 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 }
             }
             if let override = node.atomClassOverride {
-                guard node.fontScope == .boldSymbol, [.ordinary, .binary, .relation].contains(override) else {
-                    throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
+                if node.stacked == nil, node.fontScope != .boldSymbol {
+                    // KaTeX's mclass: a typed row that keeps its body's own spacing.
+                    guard node.fontScope == nil, override != .operator, case .row(let body) = node.kind, body.count == 1 else {
+                        throw ContractError.invalid("A class override is a bold-symbol scope, a stacked script or one classed row")
+                    }
+                } else {
+                    guard [.ordinary, .binary, .relation].contains(override) else {
+                        throw ContractError.invalid("Only finite bold-symbol outer class override is admitted")
+                    }
                 }
             }
             if let recipe = node.fontRecipe {
@@ -299,12 +411,11 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         if tables { try TableContract.validate(draft, budgets: budgets) }
         try AuthoringContract.validate(draft, budgets: budgets)
         try FeatureContract.validate(draft, budgets: budgets)
-        try RawDataContract.validate(draft, budgets: budgets)
         let authoringOrigins: [NotationOrigin] = authoring ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard case .table(_, let intent) = node.kind else { return [] }
             let a = intent.authoring
             return (a?.rowDistances.map(\.origin) ?? []) + (a?.horizontalRules.map(\.origin) ?? [])
-                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? []) + intent.ignoredDisplayBreaks.compactMap(\.sizeOrigin)
+                + (a?.verticalRules.map(\.origin) ?? []) + (intent.displayProvenance?.alignmentPairArgument.map { [$0] } ?? [])
         } : []
         let featureOrigins: [NotationOrigin] = features ? draft.nodes.flatMap { node -> [NotationOrigin] in
             guard let fraction = node.generalizedFractionIntent else { return [] }
@@ -318,12 +429,10 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         let helperSteps = invocations.reduce(0) { $0 + ($1.operatorDefinition?.helpers.count ?? 0) }
         let substackSteps = draft.nodes.filter { $0.origin.recipeID == AuthoringContract.substackRecipeID }.count
         let featureSteps = draft.nodes.filter { $0.decorationIntent != nil || $0.generalizedFractionIntent != nil }.count
-        guard invocations.count + helperSteps + substackSteps + featureSteps
-            + draft.nodes.filter({ $0.rawDataAnnotation != nil }).count <= budgets.expansionSteps else { throw ContractError.limitExceeded("built-in expansions") }
+        guard invocations.count + helperSteps + substackSteps + featureSteps <= budgets.expansionSteps else { throw ContractError.limitExceeded("built-in expansions") }
         // Each relation occurrence pays its full immutable closure; definition
         // bytes are deduplicated by independent canonical source key per call.
         let oldWork = invocations.count + helperSteps + substackSteps + featureSteps
-            + draft.nodes.filter({ $0.rawDataAnnotation != nil }).count
         var remainingRelationWork = budgets.expansionSteps - oldWork
         var relationSources: [SourceKey: SourceDocument] = [:]
         for relation in expansions.compactMap(\.relationDefinition) {
@@ -345,8 +454,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard source.text.utf8.count <= remainingRelationBytes else { throw ContractError.limitExceeded("relation definition bytes") }
             remainingRelationBytes -= source.text.utf8.count
         }
-        if authenticatedText { try TextCompilationContract.validate(draft, budgets: budgets, sharedMacro: sharedProducer) }
-        self.schemaVersion = authenticatedMacro ? (sharedV15Producer ? MacroCompilationContract.sharedV15NotationSchemaVersion : sharedV14Producer ? MacroCompilationContract.sharedV14NotationSchemaVersion : sharedV13Producer ? MacroCompilationContract.sharedV13NotationSchemaVersion : sharedV12Producer ? MacroCompilationContract.sharedV12NotationSchemaVersion : sharedV11Producer ? MacroCompilationContract.sharedV11NotationSchemaVersion : sharedV10Producer ? MacroCompilationContract.sharedV10NotationSchemaVersion : sharedV9Producer ? MacroCompilationContract.sharedV9NotationSchemaVersion : sharedV8Producer ? MacroCompilationContract.sharedV8NotationSchemaVersion : sharedV7Producer ? MacroCompilationContract.sharedV7NotationSchemaVersion : sharedV6Producer ? MacroCompilationContract.sharedV6NotationSchemaVersion : sharedV5Producer ? MacroCompilationContract.sharedV5NotationSchemaVersion : sharedV4Producer ? MacroCompilationContract.sharedV4NotationSchemaVersion : sharedV3Producer ? MacroCompilationContract.sharedV3NotationSchemaVersion : sharedV2Producer ? MacroCompilationContract.sharedV2NotationSchemaVersion : sharedProducer ? MacroCompilationContract.sharedNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.builtinsCompilerProducer) ? MacroCompilationContract.builtinsNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsV2CompilerProducer) ? MacroCompilationContract.definitionsV2NotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.definitionsCompilerProducer) ? MacroCompilationContract.definitionsNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresV2CompilerProducer) ? MacroCompilationContract.structuresV2NotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.structuresCompilerProducer) ? MacroCompilationContract.structuresNotationSchemaVersion : draft.producer == .compatibilityCompiler(revision: MacroCompilationContract.scriptsCompilerProducer) ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion) : authenticatedText ? (draft.sources.primary.profile == .katex0191TextV4 ? TextCompilationContract.expandedNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV3 ? TextCompilationContract.accentNotationSchemaVersion : draft.sources.primary.profile == .katex0191TextV2 ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
+        self.schemaVersion = draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
             : (draft.nodes.contains { $0.compatibilityFace != nil } || !pinned.isEmpty
                 ? GreekAtomContract.schemaVersion : EngineContract.schemaVersion)
         self.draft = draft; self.budgets = budgets
@@ -373,18 +481,58 @@ package struct CompileRequest: Codable, Hashable, Sendable {
     package let registry: RegistryIdentity
     package let mode: MathMode
     package let budgets: EngineBudgets
+    /// Macros from the render options, expanded like KaTeX's builtins.
+    package let macros: [String: String]
+    /// The render options' trust policy and error colour (`#rrggbb`), for
+    /// the commands that need trust.
+    package let trust: TrustPolicy
+    package let errorColor: String
+    /// The render options' layout settings, for the notation to carry.
+    package let layout: LayoutSettings
+    /// KaTeX's maxExpand; Int.max when unlimited.
+    package let maxExpand: Int
+    /// KaTeX's globalGroup.
+    package let globalGroup: Bool
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode,
-                budgets: EngineBudgets = .init()) throws {
+                budgets: EngineBudgets = .init(), macros: [String: String] = [:],
+                trust: TrustPolicy = .none, errorColor: String = "#cc0000", layout: LayoutSettings = .standard,
+                maxExpand: Int = 1_000, globalGroup: Bool = false) throws {
+        guard maxExpand >= 0 else { throw ContractError.invalid("maxExpand must not be negative") }
         try sources.validate(budgets: budgets)
+        guard macros.reduce(0, { $0 + $1.key.utf8.count + $1.value.utf8.count }) <= budgets.sourceBytes else {
+            throw ContractError.limitExceeded("macro bytes")
+        }
         self.sources = sources; self.registry = registry; self.mode = mode; self.budgets = budgets
+        self.macros = macros
+        guard let color = RenderOptions.hexColor(errorColor) else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
+        self.trust = trust; self.errorColor = color; self.layout = layout
+        self.maxExpand = maxExpand; self.globalGroup = globalGroup
     }
-    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets }
+    private enum CodingKeys: String, CodingKey { case sources, registry, mode, budgets, macros, trust, errorColor, layout, maxExpand, globalGroup }
     package init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(sources: c.decode(SourceArchive.self, forKey: .sources),
                       registry: c.decode(RegistryIdentity.self, forKey: .registry),
                       mode: c.decode(MathMode.self, forKey: .mode),
-                      budgets: c.decode(EngineBudgets.self, forKey: .budgets))
+                      budgets: c.decode(EngineBudgets.self, forKey: .budgets),
+                      macros: c.decodeIfPresent([String: String].self, forKey: .macros) ?? [:],
+                      trust: c.decodeIfPresent(TrustPolicy.self, forKey: .trust) ?? .none,
+                      errorColor: c.decodeIfPresent(String.self, forKey: .errorColor) ?? "#cc0000",
+                      layout: c.decodeIfPresent(LayoutSettings.self, forKey: .layout) ?? .standard,
+                      maxExpand: c.decodeIfPresent(Int.self, forKey: .maxExpand) ?? 1_000,
+                      globalGroup: c.decodeIfPresent(Bool.self, forKey: .globalGroup) ?? false)
+    }
+    /// Requests with the default options encode as before.
+    package func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(sources, forKey: .sources); try c.encode(registry, forKey: .registry)
+        try c.encode(mode, forKey: .mode); try c.encode(budgets, forKey: .budgets)
+        if !macros.isEmpty { try c.encode(macros, forKey: .macros) }
+        if trust != .none { try c.encode(trust, forKey: .trust) }
+        if errorColor != "#cc0000" { try c.encode(errorColor, forKey: .errorColor) }
+        if layout != .standard { try c.encode(layout, forKey: .layout) }
+        if maxExpand != 1_000 { try c.encode(maxExpand, forKey: .maxExpand) }
+        if globalGroup { try c.encode(globalGroup, forKey: .globalGroup) }
     }
 }
 

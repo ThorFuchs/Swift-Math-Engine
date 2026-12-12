@@ -8,9 +8,8 @@ import SwiftMathTeX
 /// Logical conservation only. C selects dtls/flac glyphs and measures actual
 /// post-dtls ink; no physical substitution or height is asserted by these tests.
 final class W26AccentSemanticConservationTests: XCTestCase {
-    func testExplicitV5PreservesAllOriginalControlsAndFrozenCompatibleWires() throws {
-        // Explicit partition: all12 original whole requests remain positives in
-        // v5; only the9 old-admitted requests can conserve v1–v4 positive wires.
+    func testStructuralProfilePreservesAllOriginalControls() throws {
+        // All twelve original whole requests remain positives in the structural profile.
         let controls: [(source: String, requiresDotlessMap: Bool)] = [
             (#"i+j+\imath+\jmath"#, true),
             (#"\hat{i}_j^2+\hat{j}_i^2"#, false),
@@ -29,16 +28,14 @@ final class W26AccentSemanticConservationTests: XCTestCase {
         for (source, requiresDotlessMap) in controls {
             for mode in [MathMode.inline, .display] {
                 let document = try b25Compiled(source, mode: mode)
-                let v5 = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V5)
-                XCTAssertEqual(v5.profile, .openTypeW25V5)
-                XCTAssertEqual(v5.producer, OpenTypeW26DotlessContract.projectionProducer)
-                XCTAssertEqual(v5.producer, "W26.B.OpenType.dotless.v1")
+                let v5 = try b25ConserveTreeAndProjection(document, profile: .openTypeSharedText)
+                XCTAssertEqual(v5.profile, .openTypeSharedText)
+                XCTAssertEqual(v5.producer, try OpenTypeMathContract.projectionProducer(for: .openTypeSharedText))
                 XCTAssertEqual(v5.semanticMap, try OpenTypeW26DotlessContract.logicalMapIdentity)
-                XCTAssertNotEqual(v5.semanticMap, try OpenTypeW25Contract.logicalMapIdentity)
                 XCTAssertTrue(v5.atoms.allSatisfy { $0.selection == v5.semanticMap })
                 XCTAssertTrue(v5.delimiters.allSatisfy { $0.selection == v5.semanticMap })
                 let v5Bytes = try InspectionEncoding.encode(v5)
-                XCTAssertEqual(try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25V5)), v5Bytes)
+                XCTAssertEqual(try InspectionEncoding.encode(projector.project(document, profile: .openTypeSharedText)), v5Bytes)
                 if requiresDotlessMap {
                     let aliases = document.draft.nodes.filter {
                         guard case .atom(_, .identifier, .ordinary, .italic) = $0.kind else { return false }
@@ -52,40 +49,6 @@ final class W26AccentSemanticConservationTests: XCTestCase {
                         XCTAssertEqual(atom.scalars, core == "\u{0131}" ? [0x1D6A4] : [0x1D6A5])
                         XCTAssertEqual(atom.variant, .italic)
                     }
-                    // Separate W26FrozenDotlessProfileTests retain all old
-                    // refusals; no negative replaces any v5 positive above.
-                    continue
-                }
-                let v1 = try b25ConserveTreeAndProjection(document, profile: .openTypeW25)
-                let v2 = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V2)
-                let v1Bytes = try InspectionEncoding.encode(v1)
-                let v2Bytes = try InspectionEncoding.encode(v2)
-                let v3 = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V3)
-                let v4 = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V4)
-                XCTAssertEqual(v3.profile, .openTypeW25V3)
-                XCTAssertEqual(v3.producer, OpenTypeW26AccentContract.projectionProducer)
-                XCTAssertEqual(v3.producer, "W26.B.OpenType.accents.v1")
-                for old in [v1, v2, v4] {
-                    XCTAssertEqual(v3.document, old.document)
-                    XCTAssertEqual(v3.semanticMap, old.semanticMap)
-                    XCTAssertEqual(v3.atoms, old.atoms)
-                    XCTAssertEqual(v3.delimiters, old.delimiters)
-                }
-                // The map selections intentionally differ. Compare retained
-                // semantic payload field-by-field, never erase that identity.
-                XCTAssertEqual(v5.document, v3.document)
-                XCTAssertEqual(v5.atoms.map(\.nodeID), v3.atoms.map(\.nodeID))
-                XCTAssertEqual(v5.atoms.map(\.scalars), v3.atoms.map(\.scalars))
-                XCTAssertEqual(v5.atoms.map(\.atomClass), v3.atoms.map(\.atomClass))
-                XCTAssertEqual(v5.atoms.map(\.variant), v3.atoms.map(\.variant))
-                XCTAssertEqual(v5.delimiters.map(\.nodeID), v3.delimiters.map(\.nodeID))
-                XCTAssertEqual(v5.delimiters.map(\.logicalScalar), v3.delimiters.map(\.logicalScalar))
-                XCTAssertEqual(v5.delimiters.map(\.intent), v3.delimiters.map(\.intent))
-                XCTAssertEqual(try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25)), v1Bytes)
-                XCTAssertEqual(try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25V2)), v2Bytes)
-                for old in [v3, v4] {
-                    XCTAssertEqual(try InspectionEncoding.encode(projector.project(document, profile: old.profile)),
-                        try InspectionEncoding.encode(old))
                 }
             }
         }
@@ -96,7 +59,7 @@ final class W26AccentSemanticConservationTests: XCTestCase {
         for mode in [MathMode.inline, .display] {
             let document = try b25Compiled(source, mode: mode)
             let before = try InspectionEncoding.encode(document)
-            let projection = try b25ConserveTreeAndProjection(document, profile: .openTypeW25V5)
+            let projection = try b25ConserveTreeAndProjection(document, profile: .openTypeSharedText)
             let logical = projection.atoms.flatMap(\.scalars)
             XCTAssertTrue(logical.contains(0x1D456)) // mathematical italic dotted i
             XCTAssertTrue(logical.contains(0x1D457)) // mathematical italic dotted j
@@ -126,28 +89,12 @@ final class W26AccentSemanticConservationTests: XCTestCase {
         }
     }
 
-    func testV3RejectsMixedProducerWiresForgedMeaningAndRecordOrder() throws {
+    func testV5RejectsMixedProducerWiresForgedMeaningAndRecordOrder() throws {
         let document = try b25Compiled(#"\hat{i}+j"#)
         let projector = OpenTypeSemanticProjector()
-        let selected = try projector.project(document, profile: .openTypeW25V3)
+        let selected = try projector.project(document, profile: .openTypeSharedText)
         let selectedWire = try XCTUnwrap(JSONSerialization.jsonObject(
             with: InspectionEncoding.encode(selected)) as? [String: Any])
-        for oldProfile in [LayoutProfile.openTypeW25, .openTypeW25V2] {
-            var wrongProfile = selectedWire
-            wrongProfile["profile"] = oldProfile.rawValue
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: wrongProfile)))
-            var wrongProducer = selectedWire
-            wrongProducer["producer"] = try OpenTypeMathContract.projectionProducer(for: oldProfile)
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: wrongProducer)))
-            let old = try projector.project(document, profile: oldProfile)
-            var relabeledOld = try XCTUnwrap(JSONSerialization.jsonObject(
-                with: InspectionEncoding.encode(old)) as? [String: Any])
-            relabeledOld["profile"] = LayoutProfile.openTypeW25V3.rawValue
-            XCTAssertThrowsError(try JSONDecoder().decode(OpenTypeSemanticProjection.self,
-                from: JSONSerialization.data(withJSONObject: relabeledOld)))
-        }
 
         // Both i and j are admitted logical scalars: DTO shape validation alone
         // cannot authenticate replacing the original i with a valid different j.
@@ -170,17 +117,15 @@ final class W26AccentSemanticConservationTests: XCTestCase {
             from: JSONSerialization.data(withJSONObject: reorderedWire)))
     }
 
-    func testV3DoesNotExpandSourceGrammarAndRecoversOnSameCompiler() throws {
+    func testV5DoesNotExpandSourceGrammarAndRecoversOnSameCompiler() throws {
         let compiler = TeXCompiler(registry: try .w24EverydaySource())
         let request = try b25Request(#"\hat{i}_j^2"#)
         let normal = try compiler.compile(request)
         guard case .compiled(let document) = normal else { return XCTFail("Expected normal source") }
         let sourceBytes = try InspectionEncoding.encode(normal)
         let projector = OpenTypeSemanticProjector()
-        let projectionBytes = try InspectionEncoding.encode(projector.project(document, profile: .openTypeW25V3))
+        let projectionBytes = try InspectionEncoding.encode(projector.project(document, profile: .openTypeSharedText))
         let negatives: [(String, Diagnostic.Code)] = [
-            (#"\text{a b}"#, .unsupportedFeature),
-            (#"\def\a{i}\hat{\a}"#, .unsupportedFeature),
             (#"\hat{"#, .invalidSyntax)
         ]
         for (source, code) in negatives {
@@ -192,7 +137,7 @@ final class W26AccentSemanticConservationTests: XCTestCase {
             XCTAssertEqual(try InspectionEncoding.encode(recovered), sourceBytes)
             guard case .compiled(let recoveredDocument) = recovered else { return XCTFail("Missing recovery") }
             XCTAssertEqual(try InspectionEncoding.encode(projector.project(recoveredDocument,
-                profile: .openTypeW25V3)), projectionBytes)
+                profile: .openTypeSharedText)), projectionBytes)
         }
     }
 }

@@ -16,7 +16,7 @@ extension RegistrySnapshot {
         guard (manifest.schemaVersion == OperatorDelimiterContract.schemaVersion && manifest.atomContractRevision == OperatorDelimiterContract.revision)
                 || (manifest.schemaVersion == TableContract.schemaVersion && manifest.atomContractRevision == TableContract.revision && manifest.table != nil)
                 || (manifest.schemaVersion == AuthoringContract.schemaVersion && manifest.atomContractRevision == AuthoringContract.revision && manifest.table != nil && manifest.authoring != nil)
-                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.table != nil && manifest.authoring != nil) else {
+                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.table != nil && manifest.authoring != nil) else {
             throw ContractError.invalid("Registry has no operator/delimiter selection")
         }
         guard

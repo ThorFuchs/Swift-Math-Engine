@@ -31,8 +31,8 @@ struct OpenTypeW25BarlessFractionGeometryTests {
     }
 
     @Test func realTextAndDisplayStacksUseTheirActualTypedConstantsAtEachSize() throws {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW24Data()),
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
         let n = try OpenTypeFractionExtent(advance:8,bottom:-3,top:7)
         let d = try OpenTypeFractionExtent(advance:11,bottom:-2,top:8)

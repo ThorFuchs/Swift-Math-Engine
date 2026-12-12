@@ -24,29 +24,54 @@ final class AuthoringGeometryTests: XCTestCase {
                      maximumRulesPerBoundary: perBoundary, maximumCells: 256, maximumOperations: ops)
     }
 
+    func testSizingFollowsKaTeXSizeStyleMapAndMetricSets() throws {
+        let text = Style(level: 1, cramped: false)
+        // \Huge: script 10 (2.074), scriptscript 9 (1.728); both keep text metrics.
+        let huge = text.sized(.Huge)
+        XCTAssertEqual(huge.multiplier, 2.488)
+        XCTAssertEqual(huge.sup.multiplier, 2.074)
+        XCTAssertEqual(huge.sup.sup.multiplier, 1.728)
+        XCTAssertEqual(huge.sup.parameters.sup1, 0.413)
+        // \tiny: every style is size 1 with scriptscript metrics.
+        let tiny = text.sized(.tiny)
+        XCTAssertEqual(tiny.multiplier, 0.5)
+        XCTAssertEqual(tiny.sup.multiplier, 0.5)
+        XCTAssertEqual(tiny.parameters.quad, 1.472)
+        // havingSize lifts script styles to text and keeps display and cramping.
+        XCTAssertEqual(text.sup.sized(.large).level, 1)
+        XCTAssertEqual(text.explicit(.display).sized(.large).level, 0)
+        XCTAssertTrue(text.sub.sized(.large).cramped)
+        // A style switch keeps the size.
+        XCTAssertEqual(huge.explicit(.scriptScript).multiplier, 1.728)
+        // units.ts: em is the text quad at the current size, absolute pt is not scaled.
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: huge.sup), 2.488 * 20, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: tiny), 1.472 * 0.5 * 20, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.texPoints(10, nominal: 20), 20)
+    }
+
     func testMuUsesCurrentScriptQuadWhileFixedEmUsesTextOptions() throws {
         let expected = [10.0 / 3, 2.7323333333333335, 2.453333333333333]
         for (i, style) in [MathStyle.text, .script, .scriptScript].enumerated() {
-            let s = Style.explicit(style)
+            let s = Style(level: 1, cramped: false).explicit(style)
             XCTAssertEqual(try ExplicitSpaceGeometry.mu(3, nominal: 20, style: s), expected[i], accuracy: 1e-12)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20), 20)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(0.5, nominal: 20), 10)
-            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(2, nominal: 20), 40)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(1, nominal: 20, style: s), 20)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(0.5, nominal: 20, style: s), 10)
+            XCTAssertEqual(try ExplicitSpaceGeometry.textEm(2, nominal: 20, style: s), 40)
         }
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(4, nominal: 20, style: .explicit(.script)),
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(4, nominal: 20, style: Style(level: 1, cramped: false).explicit(.script)),
                        3.643111111111111, accuracy: 1e-12)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(5, nominal: 20, style: .explicit(.scriptScript)),
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(5, nominal: 20, style: Style(level: 1, cramped: false).explicit(.scriptScript)),
                        4.088888888888889, accuracy: 1e-12)
     }
 
     func testPtExZeroAndSignedNumericalConversionsAreFiniteWithoutClamping() throws {
         XCTAssertEqual(try ExplicitSpaceGeometry.texPoints(2, nominal: 20), 4)
-        XCTAssertEqual(try ExplicitSpaceGeometry.textEx(0.5, nominal: 20), 4.31, accuracy: 1e-12)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(0, nominal: 20, style: .explicit(.script)), 0)
-        XCTAssertEqual(try ExplicitSpaceGeometry.mu(-3, nominal: 20, style: .explicit(.text)), -10.0 / 3, accuracy: 1e-12)
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.infinity, nominal: 20))
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(1, nominal: 0))
-        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.greatestFiniteMagnitude, nominal: 40))
+        XCTAssertEqual(try ExplicitSpaceGeometry.textEx(0.5, nominal: 20, style: Style(level: 1, cramped: false)), 4.31, accuracy: 1e-12)
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(0, nominal: 20, style: Style(level: 1, cramped: false).explicit(.script)), 0)
+        XCTAssertEqual(try ExplicitSpaceGeometry.mu(-3, nominal: 20, style: Style(level: 1, cramped: false).explicit(.text)), -10.0 / 3, accuracy: 1e-12)
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.infinity, nominal: 20, style: Style(level: 1, cramped: false)))
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(1, nominal: 0, style: Style(level: 1, cramped: false)))
+        XCTAssertThrowsError(try ExplicitSpaceGeometry.textEm(.greatestFiniteMagnitude, nominal: 40, style: Style(level: 1, cramped: false)))
     }
 
     func testArrayRuleMetricIsDistinctFromScriptFractionThickness() {
@@ -94,7 +119,8 @@ final class AuthoringGeometryTests: XCTestCase {
             XCTAssertEqual(owner.rawValue, 83); ys.append(y)
         }
         XCTAssertEqual(ys, [29, 5, -19])
-        XCTAssertEqual(g.box.height, 29, accuracy: 1e-12); XCTAssertEqual(g.box.depth, 19)
+        // array.ts: an hline is a vlist child, so the top rule's thickness counts.
+        XCTAssertEqual(g.box.height, 29.8, accuracy: 1e-12); XCTAssertEqual(g.box.depth, 19)
         XCTAssertEqual(g.box.ink?.maxY ?? 0, 29.8, accuracy: 1e-12)
     }
 
@@ -104,7 +130,7 @@ final class AuthoringGeometryTests: XCTestCase {
         var ys: [Double] = []
         for p in g.box.primitives { if case .rule(_, let y, _, let h, _) = p { ys.append(y); XCTAssertEqual(h, 0.8) } }
         XCTAssertEqual(ys, [22, 17, -7, -12])
-        XCTAssertEqual(g.box.height, 22, accuracy: 1e-12)
+        XCTAssertEqual(g.box.height, 22.8, accuracy: 1e-12)
         XCTAssertEqual(g.box.ink?.maxY ?? 0, 22.8, accuracy: 1e-12)
     }
 
@@ -167,5 +193,30 @@ final class AuthoringGeometryTests: XCTestCase {
         XCTAssertThrowsError(try RuleDashGeometry.plan(extent: 1, dash: 0, gap: 1, maximumOperations: 1))
         XCTAssertThrowsError(try plan.segment(3))
         XCTAssertEqual(try RuleDashGeometry.plan(extent: 0, dash: 1, gap: 1, maximumOperations: 0).count, 0)
+    }
+}
+
+final class RadicalVinculumTests: XCTestCase {
+    /// The parsed svgGeometry.ts surds are the stored paths, each point moved
+    /// by at most the extra vinculum (here one unit at an em of 1000).
+    func testThickenedSurdsFollowTheStoredPaths() throws {
+        func points(_ elements: [PathElement]) -> [(Double, Double)] {
+            elements.flatMap { element -> [(Double, Double)] in
+                switch element {
+                case .move(let p), .line(let p): [(p.x.value, p.y.value)]
+                case .cubic(let a, let b, let c): [(a.x.value, a.y.value), (b.x.value, b.y.value), (c.x.value, c.y.value)]
+                default: []
+                }
+            }
+        }
+        for shape in 0..<5 {
+            let stored = points(try RadicalGeometry.path(shape: shape, width: 400, em: 1000, x: 0, top: 0))
+            let parsed = points(try RadicalGeometry.path(shape: shape, width: 400, em: 1000, x: 0, top: 0, extra: 0.001))
+            XCTAssertEqual(parsed.count, stored.count, "shape \(shape)")
+            for (a, b) in zip(stored, parsed) {
+                XCTAssertLessThanOrEqual(abs(a.0 - b.0), 1.01, "shape \(shape)")
+                XCTAssertLessThanOrEqual(abs(a.1 - b.1), 1.01, "shape \(shape)")
+            }
+        }
     }
 }

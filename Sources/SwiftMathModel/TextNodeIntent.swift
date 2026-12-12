@@ -18,7 +18,9 @@ package enum TextNodeIntent: Codable, Hashable, Sendable {
     case mathTransition(delimiter: Delimiter, opening: SourceSpan, closing: SourceSpan)
 
     package enum LeafKind: String, Codable, Hashable, Sendable { case ordinary, space, ligature }
-    package enum Delimiter: String, Codable, Hashable, Sendable { case dollar, parentheses }
+    /// `implicit`: a math-only command in text, such as \kern or \raisebox,
+    /// whose opening span is the command and whose closing span is empty.
+    package enum Delimiter: String, Codable, Hashable, Sendable { case dollar, parentheses, implicit }
 
     package struct LeafContent: Sendable {
         package let kind: LeafKind

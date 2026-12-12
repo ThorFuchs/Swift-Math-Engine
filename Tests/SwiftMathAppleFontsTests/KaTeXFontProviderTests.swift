@@ -4,13 +4,21 @@ import Darwin
 import XCTest
 import SwiftMathModel
 import SwiftMathFontData
+import SwiftMathCatalog
 import SwiftMathAppleFonts
 
 final class KaTeXFontProviderTests: XCTestCase {
+    /// The single W24 everyday owner, built as the headless engine builds it.
+    private func w24Provider() throws -> KaTeXFontProvider {
+        let shared = try RegistrySnapshot.w24EverydayOwnerSelectionsShared()
+        return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: shared.operatorDelimiter,
+            tableSelection: shared.table, authoringSelection: shared.authoring, featureSelection: shared.feature)
+    }
+
     func testExactProductionClosureAndActualFontUse() throws {
-        let provider = try KaTeXFontProvider()
+        let provider = try w24Provider()
         defer { try? provider.close() }
-        XCTAssertEqual(provider.closure.fonts.count, 6)
+        XCTAssertEqual(provider.closure.fonts.count, 20)
         XCTAssertEqual(provider.closure.stage, .observed)
         guard case .katexCompatibility(let commit, let hash) = provider.closure.resolution else { return XCTFail("Production provenance required") }
         XCTAssertEqual(commit, EngineContract.katexCommit)
@@ -34,21 +42,21 @@ final class KaTeXFontProviderTests: XCTestCase {
     }
 
     func testPreparationLocksClosureAndProfile() throws {
-        let provider = try KaTeXFontProvider()
+        let provider = try w24Provider()
         defer { try? provider.close() }
-        let request = ResourcePreparationRequest(profile: .katex019, resources: provider.closure)
+        let request = ResourcePreparationRequest(profile: provider.context.layoutProfile, resources: provider.closure)
         guard case .prepared(let receipt) = try provider.prepare(request) else { return XCTFail("Missing real preparation") }
         XCTAssertEqual(receipt.request, request)
-        guard case .unsupported = try provider.prepare(.init(profile: .openTypeV1, resources: provider.closure)) else { return XCTFail("OpenType must stay gated") }
-        XCTAssertThrowsError(try PreparedKaTeXMetrics(closure: provider.closure, glyphs: [:]))
+        guard case .unsupported = try provider.prepare(.init(profile: .openTypeSharedText, resources: provider.closure)) else { return XCTFail("OpenType must stay gated") }
+        XCTAssertThrowsError(try PreparedKaTeXMetrics(closure: provider.closure, glyphs: [:], context: .w24EverydaySource))
     }
 
     func testLifecycleRejectsReentryUnknownFontAndUseAfterClose() throws {
-        let provider = try KaTeXFontProvider(), size = try DrawingPoints(20)
+        let provider = try w24Provider(), size = try DrawingPoints(20)
         _ = try provider.withVerifiedFont(KaTeXFace.main.fontID, pointSize: size) { _ in
             XCTAssertThrowsError(try provider.withVerifiedFont(KaTeXFace.main.fontID, pointSize: size) { _ in })
             XCTAssertThrowsError(try provider.close())
-            XCTAssertThrowsError(try provider.prepare(.init(profile: .katex019, resources: provider.closure)))
+            XCTAssertThrowsError(try provider.prepare(.init(profile: provider.context.layoutProfile, resources: provider.closure)))
         }
         XCTAssertThrowsError(try provider.withVerifiedFont(.init(rawValue: "unknown"), pointSize: size) { _ in XCTFail("Unknown font callback") })
         XCTAssertThrowsError(try provider.withVerifiedFont(KaTeXFace.main.fontID, pointSize: .zero) { _ in XCTFail("Invalid size callback") })
@@ -59,11 +67,11 @@ final class KaTeXFontProviderTests: XCTestCase {
         _ = try provider.withVerifiedFont(KaTeXFace.main.fontID, pointSize: size) { _ in }
         try provider.close(); try provider.close()
         XCTAssertThrowsError(try provider.withVerifiedFont(KaTeXFace.main.fontID, pointSize: size) { _ in })
-        XCTAssertThrowsError(try provider.prepare(.init(profile: .katex019, resources: provider.closure)))
+        XCTAssertThrowsError(try provider.prepare(.init(profile: provider.context.layoutProfile, resources: provider.closure)))
     }
 
     func testCreatingThreadIsEnforcedWithoutSendableEscape() throws {
-        let provider = try KaTeXFontProvider()
+        let provider = try w24Provider()
         defer { try? provider.close() }
         var thread: pthread_t?
         // C callback receives a borrowed opaque context, joined before owner release.

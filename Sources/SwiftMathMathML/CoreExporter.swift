@@ -8,110 +8,19 @@ package enum CoreMiddleSpacing: String, Codable, Hashable, Sendable {
     case classlessMiddle
 }
 
-/// Explicit opt-in recipe. Released selectors and defaults stay reproducible.
-package enum CorePresentationPolicy: String, Codable, Hashable, Sendable {
-    case released
-    case structuralW25
-    case structuralW26
-    /// Separate authenticated text style policy; historical W26 output is frozen.
-    case textStylesV2
-}
-
 /// Direct logical MathML recipes, independent of native layout. Historical Core
 /// policies stay frozen; explicit W23 Presentation output requires its exact CSS.
 /// No exact-font or browser-rendering fidelity is implied by structural export.
-package struct CoreExporter: CoreExporting, TextCoreExporting {
+package struct CoreExporter: CoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
     package static let revision = "W01.B.Core.direct.v1"
-    package static let greekRevision = "W07.B.Core.greek.v1"
-    package static let symbolsRevision = "W08.B.Core.symbols.v2"
-    package static let fontStyleRevision = "W09.B.Core.fontstyle.v2"
-    package static let operatorDelimiterRevision = "W10.B.Core.opdelim.v1"
-    package static let classlessMiddleRevision = "W12.B.Core.middle.v2"
-    package static let tablesRevision = "W13.B.Core.tables.v1"
-    package static let tablesStretchRevision = "W13.B.Core.tables.v2"
-    package static let authoringRevision = "W14.B.Core.authoring.v1"
-    package static let authoringStretchRevision = "W14.B.Core.authoring.v2"
-    package static let featuresRevision = "W16.B.Core.features.v1"
-    package static let featuresStretchRevision = "W18.B.Core.features-stretch.v1"
-    package static let featuresDisplayRevision = "W18.B.Core.features-display.v1"
-    package static let featuresStretchV2Revision = "W18.B.Core.features-stretch.v2"
-    package static let featuresDisplayV2Revision = "W18.B.Core.features-display.v2"
-    package static let convergenceRevision = "W19.B.Core.convergence.v1"
     package static let featureTargetRevision = "W16.Core.features.target.v1"
-    package static let featureStretchTargetRevision = "W18.Core.features-stretch.target.v1"
     package static let featureDisplayTargetRevision = "W18.Core.features-display.target.v1"
-    package static let featureStretchV2TargetRevision = "W18.Core.features-stretch.target.v2"
-    package static let featureDisplayV2TargetRevision = "W18.Core.features-display.target.v2"
     package static let maximumMarkupBytes = 8_388_608
     package let registry: RegistrySnapshot
     package let middleSpacing: CoreMiddleSpacing
-    package let presentationPolicy: CorePresentationPolicy
     private let selectedFontRecipes: [String: FontAtomRecipe]
     private let selectedDotlessDefinitions: Set<PinnedBuiltinDefinition>
-    private var supportsTablesPrimary: Bool {
-        guard let identity = try? RegistrySnapshot.tablesPrimaryIdentity else { return false }
-        return registry.identity == identity && registry.manifest.atomContractRevision == TableContract.revision
-            && registry.manifest.table?.contractRevision == TableContract.revision
-    }
-    private var supportsTablesStretch: Bool {
-        guard let identity = try? RegistrySnapshot.tablesStretchIdentity else { return false }
-        return registry.identity == identity && registry.manifest.atomContractRevision == TableContract.revision
-            && registry.manifest.table?.contractRevision == TableContract.revision
-    }
-    private var supportsAuthoringPrimary: Bool {
-        registry.identity == (try? RegistrySnapshot.authoringPrimaryIdentity)
-            && registry.manifest.atomContractRevision == AuthoringContract.revision
-            && registry.manifest.schemaVersion == AuthoringContract.schemaVersion
-            && registry.manifest.authoring?.tier == .primary
-    }
-    private var supportsAuthoringStretch: Bool {
-        registry.identity == (try? RegistrySnapshot.authoringStretchIdentity)
-            && registry.manifest.atomContractRevision == AuthoringContract.revision
-            && registry.manifest.schemaVersion == AuthoringContract.schemaVersion
-            && registry.manifest.authoring?.tier == .stretch
-    }
-    private var supportsFeatures: Bool {
-        guard registry.manifest.atomContractRevision == FeatureContract.revision,
-              (registry.manifest.schemaVersion == FeatureContract.schemaVersion || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source),
-              let selection = try? registry.featureSelection() else { return false }
-        return (selection.tier == .primary && (registry.identity == (try? RegistrySnapshot.featuresPrimaryIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity)))
-            || (selection.tier == .stretch && (registry.identity == (try? RegistrySnapshot.featuresStretchIdentity)
-                || supportsCompatibilityStretch))
-    }
-    private var supportsCompatibilityStretch: Bool {
-        (registry.identity == (try? RegistrySnapshot.featuresStretchDotlessIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) || supportsCompatibilityDisplay)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsCompatibilityDisplay: Bool {
-        (registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessIdentity)
-            || registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) || supportsConvergenceSource || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsConvergenceSource: Bool {
-        registry.identity == (try? RegistrySnapshot.featuresConvergenceDotlessIdentity)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.schemaVersion == FeatureContract.schemaVersion
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    /// RegistrySnapshot's E-owned constructor checks the canonical typed payload;
-    /// the explicit selector remains distinct from all historical schema8 sources.
-    private var supportsW23Source: Bool {
-        registry.isW23CommonSource
-            && registry.identity == (try? W23Contract.sourceRegistry)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
-    private var supportsW23RawDataLiteral: Bool {
-        registry.isW23RawDataLiteral
-            && registry.identity == (try? RawDataContract.sourceRegistry)
-            && registry.manifest.atomContractRevision == FeatureContract.revision
-            && registry.manifest.featureFamily?.tier == .stretch
-    }
     private var supportsW24Source: Bool {
         registry.isW24EverydaySource
             && registry.identity == (try? W24Contract.sourceRegistry)
@@ -125,211 +34,77 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
     package static let presentationW25Revision = "W25.M.presentation.v1"
     package static let presentationW26Revision = "W26.M.presentation.v1"
 
-    private var usesW25Presentation: Bool {
-        presentationPolicy == .structuralW25 && supportsW24Source && middleSpacing == .classlessMiddle
-    }
+    /// The one live presentation: the W24 source registry with classless middle spacing.
+    private var livePresentation: Bool { supportsW24Source && middleSpacing == .classlessMiddle }
 
     package func producerRevision(for target: CoreTarget) -> String? {
-        if presentationPolicy == .textStylesV2 {
-            return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
-                ? "E26.M.presentation.text.v2" : nil
-        }
-        if presentationPolicy == .structuralW26 {
-            return supportsW24Source && middleSpacing == .classlessMiddle && target == .presentationW23
-                ? Self.presentationW26Revision : nil
-        }
-        if presentationPolicy == .structuralW25 {
-            return usesW25Presentation && target == .presentationW23 ? Self.presentationW25Revision : nil
-        }
         switch target {
-        case .presentationW23:
-            if supportsW24Source { return Self.presentationW24Revision }
-            guard supportsW23RawDataLiteral || supportsW23Source || supportsConvergenceSource || (supportsCompatibilityDisplay
-                && registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity)) else { return nil }
-            return Self.presentationRevision
-        case .candidate2025: return supportsConvergenceSource || supportsW23Source || supportsW23RawDataLiteral || supportsW24Source ? nil : producerRevision
-        case .convergenceW19:
-            guard !supportsW23Source && !supportsW23RawDataLiteral && !supportsW24Source else { return nil }
-            guard supportsConvergenceSource || (supportsCompatibilityDisplay
-                && registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity)) else { return nil }
-            return Self.convergenceRevision
+        case .presentationW23: return livePresentation ? Self.presentationW26Revision : nil
+        case .candidate2025: return supportsW24Source ? nil : producerRevision
         }
-    }
-    private var supportsClasslessMiddle: Bool {
-        guard let identity = try? RegistrySnapshot.operatorsAndDelimitersIdentity else { return false }
-        return (registry.identity == identity && registry.manifest.atomContractRevision == OperatorDelimiterContract.revision)
-            || supportsTablesPrimary || supportsTablesStretch || supportsAuthoringPrimary || supportsAuthoringStretch || supportsFeatures
     }
     package var producerRevision: String {
-        if presentationPolicy == .textStylesV2 && supportsW24Source && middleSpacing == .classlessMiddle {
-            return "E26.M.presentation.text.v2"
-        }
-        if presentationPolicy == .structuralW26 && supportsW24Source && middleSpacing == .classlessMiddle {
-            return Self.presentationW26Revision
-        }
-        if usesW25Presentation { return Self.presentationW25Revision }
-        if supportsW24Source { return Self.presentationW24Revision }
-        if supportsW23Source || supportsW23RawDataLiteral { return Self.presentationRevision }
-        if supportsConvergenceSource { return Self.convergenceRevision }
-        if supportsCompatibilityDisplay, registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) {
-            return Self.featuresDisplayV2Revision
-        }
-        if supportsCompatibilityStretch, registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) {
-            return Self.featuresStretchV2Revision
-        }
-        if supportsCompatibilityDisplay { return Self.featuresDisplayRevision }
-        if supportsCompatibilityStretch { return Self.featuresStretchRevision }
-        if supportsFeatures { return Self.featuresRevision }
-        if supportsAuthoringStretch { return Self.authoringStretchRevision }
-        if supportsAuthoringPrimary { return Self.authoringRevision }
-        if supportsTablesStretch { return Self.tablesStretchRevision }
-        if supportsTablesPrimary { return Self.tablesRevision }
-        if middleSpacing == .classlessMiddle, supportsClasslessMiddle { return Self.classlessMiddleRevision }
-        if registry.manifest.atomContractRevision == OperatorDelimiterContract.revision { return Self.operatorDelimiterRevision }
-        if registry.manifest.atomContractRevision == FontStyleContract.revision { return Self.fontStyleRevision }
-        if registry.manifest.atomContractRevision == SymbolAtomContract.revision { return Self.symbolsRevision }
-        return registry.manifest.atomContractRevision == GreekAtomContract.revision ? Self.greekRevision : Self.revision
+        supportsW24Source ? Self.presentationW26Revision : Self.revision
     }
 
-    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations,
-                presentationPolicy: CorePresentationPolicy = .released) {
+    package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations) {
         self.registry = registry
         self.middleSpacing = middleSpacing
-        self.presentationPolicy = presentationPolicy
         self.selectedDotlessDefinitions = Set(registry.manifest.symbols.compactMap(\.builtinAlias).filter { $0.recipe == .dualOutputDotless })
         self.selectedFontRecipes = Dictionary(uniqueKeysWithValues: (registry.manifest.fontStyle?.recipeIDs ?? []).compactMap { id in
             FontStyleContract.recipe(id: id).map { (id, $0) }
         })
     }
-    package init() throws { self.init(registry: try .firstSlice()) }
 
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
-        try exportInternal(notation, target: target, authenticatedText: false)
+        try exportInternal(notation, target: target)
     }
 
-    package func exportText(_ compilation: AuthenticatedTextCompilation, target: CoreTarget) throws -> CoreExportOutcome {
-        try exportInternal(compilation.notation, target: target, authenticatedText: true)
-    }
-
-    /// Explicit live macro route; a decoded inspection cannot select it.
-    package func exportMacro(_ compilation: AuthenticatedMacroCompilation, target: CoreTarget = .presentationW23) throws -> CoreExportOutcome {
-        let sharedV11 = compilation.request.selection == .sharedV11
-        let sharedV15 = compilation.request.selection == .sharedV15
-        let sharedV14 = compilation.request.selection == .sharedV14
-        let sharedV13 = compilation.request.selection == .sharedV13
-        let sharedV12 = compilation.request.selection == .sharedV12
-        let sharedV10 = compilation.request.selection == .sharedV10
-        let sharedV9 = compilation.request.selection == .sharedV9
-        let sharedV8 = compilation.request.selection == .sharedV8
-        let sharedV7 = compilation.request.selection == .sharedV7
-        let sharedV6 = compilation.request.selection == .sharedV6
-        let sharedV5 = compilation.request.selection == .sharedV5
-        let sharedV4 = compilation.request.selection == .sharedV4
-        let sharedV3 = compilation.request.selection == .sharedV3
-        let sharedV2 = compilation.request.selection == .sharedV2 || sharedV3 || sharedV4 || sharedV5 || sharedV6 || sharedV7 || sharedV8 || sharedV9 || sharedV10 || sharedV11 || sharedV12 || sharedV13 || sharedV14 || sharedV15
-        let shared = compilation.request.selection == .sharedV1 || sharedV2
-        return try exportInternal(compilation.notation, target: target, authenticatedText: shared, authenticatedMacro: true, macroScripts: compilation.request.selection == .symbolsAndScriptsV1, macroStructures: compilation.request.selection == .structuresV1, macroExtendedStructures: compilation.request.selection == .structuresV2 || compilation.request.selection == .definitionsV1 || compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroDefinitions: compilation.request.selection == .definitionsV1 || compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroDefinitionsV2: compilation.request.selection == .definitionsV2 || compilation.request.selection == .builtinsV1 || shared, macroBuiltins: compilation.request.selection == .builtinsV1 || shared, macroShared: shared, macroSharedV2: sharedV2, macroSharedV3: sharedV3, macroSharedV4: sharedV4, macroSharedV5: sharedV5, macroSharedV6: sharedV6, macroSharedV7: sharedV7, macroSharedV8: sharedV8, macroSharedV9: sharedV9, macroSharedV10: sharedV10, macroSharedV11: sharedV11, macroSharedV12: sharedV12, macroSharedV13: sharedV13, macroSharedV14: sharedV14, macroSharedV15: sharedV15)
-    }
-
-    private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget,
-                                authenticatedText: Bool, authenticatedMacro: Bool = false, macroScripts: Bool = false, macroStructures: Bool = false, macroExtendedStructures: Bool = false, macroDefinitions: Bool = false, macroDefinitionsV2: Bool = false, macroBuiltins: Bool = false, macroShared: Bool = false, macroSharedV2: Bool = false, macroSharedV3: Bool = false, macroSharedV4: Bool = false, macroSharedV5: Bool = false, macroSharedV6: Bool = false, macroSharedV7: Bool = false, macroSharedV8: Bool = false, macroSharedV9: Bool = false, macroSharedV10: Bool = false, macroSharedV11: Bool = false, macroSharedV12: Bool = false, macroSharedV13: Bool = false, macroSharedV14: Bool = false, macroSharedV15: Bool = false) throws -> CoreExportOutcome {
+    private func exportInternal(_ notation: ValidatedNotationDocument, target: CoreTarget) throws -> CoreExportOutcome {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, node: NotationNode? = nil, spans: [SourceSpan]? = nil) -> Diagnostic {
             .init(code: code, severity: .error, backend: .core,
                   sourceProfile: notation.draft.sources.primary.profile,
-                  featureID: node?.rawDataAnnotation != nil ? "presentation-raw-data-literal"
-                    : registry.manifest.atomContractRevision == FeatureContract.revision ? "core-features" : "core-first-slice",
+                  featureID: registry.manifest.atomContractRevision == FeatureContract.revision ? "core-features" : "core-first-slice",
                   spans: spans ?? node?.origin.spans ?? [], message: message)
         }
         guard notation.draft.registry == registry.identity else {
             return .unsupported([diagnostic(.resourceMismatch, "Core registry does not match notation")])
         }
-        if target != .presentationW23, notation.draft.sources.primary.profile == RawDataContract.sourceProfile,
-           let owner = notation.draft.nodes.first(where: { $0.rawDataAnnotation != nil }), let record = owner.rawDataAnnotation {
-            return .unsupported([diagnostic(.unsupportedFeature, "Raw data metadata requires the explicit Presentation target; historical Core targets do not drop it",
-                node: owner, spans: [record.invocation, record.rawArgument, record.rawContent])])
-        }
-        guard let historicalProducer = producerRevision(for: target) else {
+        guard let outputProducer = producerRevision(for: target) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core target requires its exact released source selection")])
         }
-        let styledText = presentationPolicy == .textStylesV2 || macroShared
-        guard !styledText || authenticatedText else {
-            return .unsupported([diagnostic(.resourceMismatch, "Text style policy requires a live authenticated text compilation")])
-        }
-        let expandedText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV4
-        let accentText = authenticatedText && (notation.draft.sources.primary.profile == .katex0191TextV3 || expandedText)
-        let unicodeText = authenticatedText && notation.draft.sources.primary.profile == .katex0191TextV2
-        let outputProducer = authenticatedMacro ? (macroSharedV15 ? "RC1.S2.presentation.macro.shared.v15" : macroSharedV14 ? "RC1.S2.presentation.macro.shared.v14" : macroSharedV13 ? "RC1.S2.presentation.macro.shared.v13" : macroSharedV12 ? "RC1.S2.presentation.macro.shared.v12" : macroSharedV11 ? "RC1.S2.presentation.macro.shared.v11" : macroSharedV10 ? "RC1.S2.presentation.macro.shared.v10" : macroSharedV9 ? "RC1.S2.presentation.macro.shared.v9" : macroSharedV8 ? "RC1.S2.presentation.macro.shared.v8" : macroSharedV7 ? "RC1.S2.presentation.macro.shared.v7" : macroSharedV6 ? "RC1.S2.presentation.macro.shared.v6" : macroSharedV5 ? "RC1.S2.presentation.macro.shared.v5" : macroSharedV4 ? "RC1.S2.presentation.macro.shared.v4" : macroSharedV3 ? "RC1.S2.presentation.macro.shared.v3" : macroSharedV2 ? "RC1.S2.presentation.macro.shared.v2" : macroShared ? "RC1.S2.presentation.macro.shared.v1" : macroBuiltins ? "RC1.S2.presentation.macro.builtins.v1" : macroDefinitionsV2 ? "RC1.S2.presentation.macro.definitions.v2" : macroDefinitions ? "RC1.S2.presentation.macro.definitions.v1" : macroExtendedStructures ? "RC1.S2.presentation.macro.structures.v2" : macroStructures ? "RC1.S2.presentation.macro.structures.v1" : macroScripts ? "RC1.S2.presentation.macro.symbols-scripts.v1" : "RC1.S2.presentation.macro.symbols.v1") : authenticatedText ? (expandedText ? "E26.M.presentation.text.expanded.v1" : accentText ? "E26.M.presentation.text.accent.v1" : unicodeText ? "E26.M.presentation.text.unicode.v1" : styledText ? "E26.M.presentation.text.v2" : "E26.M.presentation.text.v1") : historicalProducer
-        let w26Presentation = presentationPolicy == .structuralW26 || styledText
-        let w25Presentation = presentationPolicy == .structuralW25 || w26Presentation
+        // The one grammar: text and macro expansion are part of every source.
+        let styledText = livePresentation
+        let w26Presentation = livePresentation
+        let w25Presentation = livePresentation
         if supportsW24Source {
-            let textV1 = notation.schemaVersion == TextCompilationContract.notationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.compilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV1 && w26Presentation
-            let textV2 = notation.schemaVersion == TextCompilationContract.unicodeNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.unicodeCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV2 && styledText
-            let textV3 = notation.schemaVersion == TextCompilationContract.accentNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.accentCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV3 && styledText
-            let textV4 = notation.schemaVersion == TextCompilationContract.expandedNotationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: TextCompilationContract.expandedCompilerProducer)
-                && notation.draft.sources.primary.profile == .katex0191TextV4 && styledText
-            let textMatch = authenticatedText && (textV1 || textV2 || textV3 || textV4)
-            let oldMatch = !authenticatedText && notation.schemaVersion == W24Contract.notationSchemaVersion
-                && notation.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
-                && notation.draft.sources.primary.profile == W24Contract.sourceProfile
-            let macroMatch = authenticatedMacro && notation.schemaVersion == (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion)
-                && notation.draft.producer == .compatibilityCompiler(revision: macroSharedV15 ? MacroCompilationContract.sharedV15CompilerProducer : macroSharedV14 ? MacroCompilationContract.sharedV14CompilerProducer : macroSharedV13 ? MacroCompilationContract.sharedV13CompilerProducer : macroSharedV12 ? MacroCompilationContract.sharedV12CompilerProducer : macroSharedV11 ? MacroCompilationContract.sharedV11CompilerProducer : macroSharedV10 ? MacroCompilationContract.sharedV10CompilerProducer : macroSharedV9 ? MacroCompilationContract.sharedV9CompilerProducer : macroSharedV8 ? MacroCompilationContract.sharedV8CompilerProducer : macroSharedV7 ? MacroCompilationContract.sharedV7CompilerProducer : macroSharedV6 ? MacroCompilationContract.sharedV6CompilerProducer : macroSharedV5 ? MacroCompilationContract.sharedV5CompilerProducer : macroSharedV4 ? MacroCompilationContract.sharedV4CompilerProducer : macroSharedV3 ? MacroCompilationContract.sharedV3CompilerProducer : macroSharedV2 ? MacroCompilationContract.sharedV2CompilerProducer : macroShared ? MacroCompilationContract.sharedCompilerProducer : macroBuiltins ? MacroCompilationContract.builtinsCompilerProducer : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2CompilerProducer : macroDefinitions ? MacroCompilationContract.definitionsCompilerProducer : macroExtendedStructures ? MacroCompilationContract.structuresV2CompilerProducer : macroStructures ? MacroCompilationContract.structuresCompilerProducer : macroScripts ? MacroCompilationContract.scriptsCompilerProducer : MacroCompilationContract.compilerProducer)
-                && notation.draft.sources.primary.profile == W24Contract.sourceProfile && w26Presentation
-            guard target == .presentationW23, textMatch || oldMatch || macroMatch else {
-                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the exact everyday source schema, registry, compiler and profile")])
-            }
-        } else if supportsW23RawDataLiteral {
-            guard target == .presentationW23,
-                  notation.draft.producer == .compatibilityCompiler(revision: RawDataContract.compilerProducer),
-                  notation.draft.sources.primary.profile == RawDataContract.sourceProfile else {
-                return .unsupported([diagnostic(.resourceMismatch, "Raw data Presentation requires the exact literal pilot source, registry and compiler producer")])
-            }
-        } else if supportsW23Source {
-            guard target == .presentationW23,
-                  notation.draft.producer == .compatibilityCompiler(revision: W23Contract.compilerProducer),
-                  notation.draft.sources.primary.profile == W23Contract.sourceProfile else {
-                return .unsupported([diagnostic(.resourceMismatch, "W23 Presentation requires the exact common-source profile, registry and compiler producer")])
-            }
-        } else if target == .convergenceW19 || target == .presentationW23 {
-            let sourceProducer = supportsConvergenceSource ? "W19.B.TeX.features-display.v1" : "W18.B.TeX.features-display.v2"
-            guard notation.draft.producer == .compatibilityCompiler(revision: sourceProducer),
-                  notation.draft.sources.primary.profile == .katex019 else {
-                return .unsupported([diagnostic(.resourceMismatch, target == .presentationW23 ? "W23 Presentation pilot requires its original exact source producer/profile" : "W19 Core target requires the original exact source producer/profile")])
+            guard target == .presentationW23 else {
+                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the Presentation target")])
             }
         }
-        guard middleSpacing == .legacyRelations || supportsClasslessMiddle else {
+        guard middleSpacing == .legacyRelations || supportsW24Source else {
             return .unsupported([diagnostic(.resourceMismatch, "Classless middle Core policy requires the exact operator/delimiter selection")])
         }
         var presentationGaps: [NodeID: CoreW23DisplayGaps.Plan] = [:]
         var presentationRules: [NodeID: CoreW26TableRules.Plan] = [:]
+        var usesW26GapRows = false, usesW26DoubleRules = false
         let featureContext = registry.manifest.atomContractRevision == FeatureContract.revision
-        guard !featureContext || (supportsFeatures && middleSpacing == .classlessMiddle) else {
+        guard !featureContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
             return .unsupported([diagnostic(.resourceMismatch, "Feature Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let authoringContext = registry.manifest.atomContractRevision == AuthoringContract.revision || featureContext
         let tableContext = registry.manifest.atomContractRevision == TableContract.revision || authoringContext
-        guard !tableContext || ((supportsTablesPrimary || supportsTablesStretch || supportsAuthoringPrimary || supportsAuthoringStretch || supportsFeatures) && middleSpacing == .classlessMiddle) else {
-            return .unsupported([diagnostic(.resourceMismatch, supportsAuthoringStretch
-                ? "Stretch authoring Core requires the exact stretch selection and explicit classlessMiddle policy"
-                : (supportsTablesStretch
-                    ? "Stretch table Core requires the exact stretch selection and explicit classlessMiddle policy"
-                    : "Table Core requires the exact primary table selection and explicit classlessMiddle policy"))])
+        guard !tableContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
+            return .unsupported([diagnostic(.resourceMismatch, "Table Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let operatorContext = tableContext || registry.manifest.atomContractRevision == OperatorDelimiterContract.revision
         let fontContext = operatorContext || registry.manifest.atomContractRevision == FontStyleContract.revision
         let symbolContext = fontContext || registry.manifest.atomContractRevision == SymbolAtomContract.revision
         guard notation.draft.atomContractRevision == (featureContext ? FeatureContract.revision : (authoringContext ? AuthoringContract.revision : (tableContext ? TableContract.revision : (operatorContext ? OperatorDelimiterContract.revision : (fontContext ? FontStyleContract.revision
-            : (symbolContext ? SymbolAtomContract.revision : nil)))))),
-              !symbolContext || notation.schemaVersion == (authenticatedMacro ? (macroSharedV15 ? MacroCompilationContract.sharedV15NotationSchemaVersion : macroSharedV14 ? MacroCompilationContract.sharedV14NotationSchemaVersion : macroSharedV13 ? MacroCompilationContract.sharedV13NotationSchemaVersion : macroSharedV12 ? MacroCompilationContract.sharedV12NotationSchemaVersion : macroSharedV11 ? MacroCompilationContract.sharedV11NotationSchemaVersion : macroSharedV10 ? MacroCompilationContract.sharedV10NotationSchemaVersion : macroSharedV9 ? MacroCompilationContract.sharedV9NotationSchemaVersion : macroSharedV8 ? MacroCompilationContract.sharedV8NotationSchemaVersion : macroSharedV7 ? MacroCompilationContract.sharedV7NotationSchemaVersion : macroSharedV6 ? MacroCompilationContract.sharedV6NotationSchemaVersion : macroSharedV5 ? MacroCompilationContract.sharedV5NotationSchemaVersion : macroSharedV4 ? MacroCompilationContract.sharedV4NotationSchemaVersion : macroSharedV3 ? MacroCompilationContract.sharedV3NotationSchemaVersion : macroSharedV2 ? MacroCompilationContract.sharedV2NotationSchemaVersion : macroShared ? MacroCompilationContract.sharedNotationSchemaVersion : macroBuiltins ? MacroCompilationContract.builtinsNotationSchemaVersion : macroDefinitionsV2 ? MacroCompilationContract.definitionsV2NotationSchemaVersion : macroDefinitions ? MacroCompilationContract.definitionsNotationSchemaVersion : macroExtendedStructures ? MacroCompilationContract.structuresV2NotationSchemaVersion : macroStructures ? MacroCompilationContract.structuresNotationSchemaVersion : macroScripts ? MacroCompilationContract.scriptsNotationSchemaVersion : MacroCompilationContract.notationSchemaVersion) : authenticatedText ? (expandedText ? TextCompilationContract.expandedNotationSchemaVersion : accentText ? TextCompilationContract.accentNotationSchemaVersion : unicodeText ? TextCompilationContract.unicodeNotationSchemaVersion : TextCompilationContract.notationSchemaVersion) : supportsW24Source ? W24Contract.notationSchemaVersion : (featureContext ? FeatureContract.schemaVersion : (authoringContext ? AuthoringContract.schemaVersion : (tableContext ? TableContract.schemaVersion : (operatorContext ? OperatorDelimiterContract.schemaVersion : (fontContext ? FontStyleContract.schemaVersion : SymbolAtomContract.schemaVersion)))))) else {
+            : (symbolContext ? SymbolAtomContract.revision : nil)))))) else {
             return .unsupported([diagnostic(.resourceMismatch, "Core notation/registry atom contracts differ")])
         }
-        if authenticatedText && !styledText {
+        if !styledText {
             for node in notation.draft.nodes {
                 if case .scope(let command, _, _, _) = node.textIntent, command != .text {
                     return .unsupported([diagnostic(.unsupportedFeature, "Text style output is not yet represented by this Presentation policy", node: node)])
@@ -340,23 +115,23 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             for node in notation.draft.nodes {
                 for expansion in node.origin.expansions {
                     if let definition = expansion.pinnedDefinition, definition.recipe == .dualOutputDotless {
-                        guard registry.identity == (try? RegistrySnapshot.featuresPrimaryDotlessIdentity) || supportsCompatibilityStretch,
+                        guard supportsW24Source,
                               selectedDotlessDefinitions.contains(definition) else {
                             return .unsupported([diagnostic(.resourceMismatch, "Dotless provenance is outside this exact Core selection", node: node)])
                         }
                     }
                 }
                 if let decoration = node.decorationIntent,
-                   !featureContext || (!decoration.kind.isPrimary && !supportsCompatibilityStretch)
-                    || registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true {
+                   !featureContext || (!decoration.kind.isPrimary && !supportsW24Source)
+                    || (registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true && !decoration.kind.isExtension) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Decoration is outside the implemented primary Core target", node: node)])
                 }
                 if let fraction = node.generalizedFractionIntent,
-                   !featureContext || (!fraction.command.isPrimary && !supportsCompatibilityStretch)
+                   !featureContext || (!fraction.command.isPrimary && !supportsW24Source)
                     || registry.manifest.featureFamily?.fractions.contains(fraction.command) != true {
                     return .unsupported([diagnostic(.unsupportedFeature, "Fraction is outside the implemented primary Core target", node: node)])
                 }
-                if let space = node.spaceIntent, !authoringContext || space.isNegative {
+                if let space = node.spaceIntent, !authoringContext || (space.isNegative && !w26Presentation) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Explicit spacing is outside this Core selection", node: node)])
                 }
                 if case .table(let rows, let intent) = node.kind, let a = intent.authoring, !a.isEmpty {
@@ -365,13 +140,13 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         do {
                             if w26Presentation {
                                 if !a.horizontalRules.isEmpty || !a.verticalRules.isEmpty {
-                                    presentationRules[node.id] = try CoreW26TableRules.plan(rows: rows, intent: intent)
+                                    presentationRules[node.id] = try CoreW26TableRules.plan(rows: intent.body(rows), intent: intent)
                                 }
                                 if !a.rowDistances.isEmpty {
-                                    presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: rows, intent: intent, style: .display, permitsRules: true)
+                                    presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display, permitsRules: true)
                                 }
                             } else {
-                                presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: rows, intent: intent, style: .display)
+                                presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display)
                             }
                         } catch let failure as CoreW26TableRules.Failure {
                             return .unsupported([diagnostic(.unsupportedFeature, failure.message, node: node, spans: origins.flatMap(\.spans))])
@@ -428,7 +203,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         func atomClass(_ id: NodeID) -> AtomClass {
             var current = id
             while let node = nodes[current] {
-                if authenticatedText, node.textIntent?.scopeContent != nil { return .ordinary }
+                if node.textIntent?.scopeContent != nil { return .ordinary }
                 if featureContext, let decoration = node.decorationIntent {
                     return decoration.kind.recipe == .brace ? .inner : .ordinary
                 }
@@ -450,11 +225,11 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             guard fontContext, node.atomClassOverride == nil, node.operatorIntent == nil,
                   node.fenceIntent == nil, node.glueIntent == nil, node.spaceIntent == nil,
                   node.decorationIntent == nil, node.generalizedFractionIntent == nil,
-                  !(authenticatedText && node.textIntent != nil) else { return false }
+                  node.textIntent == nil else { return false }
             switch node.kind {
             // Validated raw annotations are one-body rows. Metadata must not
             // introduce a group barrier or change body class/style/spacing.
-            case .row: return true
+            case .row: return node.mathSize == nil && node.color == nil && node.link == nil
             case .group: return node.fontScope != nil || node.mathStyle != nil
             default: return false
             }
@@ -471,7 +246,10 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                     var flat: [(NodeID, MathStyle)] = []
                     while let (id, inherited) = stack.popLast(), let node = nodes[id] {
                         let active = node.mathStyle ?? inherited
-                        if operatorContext, node.glueIntent != nil || node.spaceIntent != nil { continue }
+                        if operatorContext, node.glueIntent != nil || node.spaceIntent != nil || node.kern != nil { continue }
+                        if node.mathChoice == true, case .row(let alternatives) = node.kind {
+                            stack.append((alternatives[active.mathChoiceIndex], active)); continue
+                        }
                         if transparent(node) {
                             stack.append(contentsOf: node.kind.children.reversed().map { ($0, active) })
                         } else { flat.append((id, active)) }
@@ -531,43 +309,19 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
             let source = notation.draft.sources.primary
             let display = notation.draft.mode == .display
             let presentationAttributes = target == .presentationW23
-                ? " data-rhoe-presentation=\"" + outputProducer + "\" data-mathml-target=\""
+                ? " data-swiftmath-presentation=\"" + outputProducer + "\" data-mathml-target=\""
                     + target.rawValue + "\" data-mathml-classification=\"PresentationMathML\"" : ""
             try writer.append("<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"" + (display ? "block" : "inline")
                 + "\" data-source-profile=\"" + XMLWriter.escape(source.profile.rawValue)
                 + "\" data-registry=\"" + XMLWriter.escape(notation.draft.registry.revision)
                 + "\" data-registry-sha256=\"" + notation.draft.registry.digest.hex + "\"" + presentationAttributes + "><semantics>")
-            let rawOwners: [NodeID] = supportsW23RawDataLiteral
-                ? notation.draft.nodes.compactMap { $0.rawDataAnnotation == nil ? nil : $0.id } : []
             var events: [CoreEvent] = [.raw("</semantics></math>")]
-            events += rawOwners.reversed().map { .rawDataAnnotation($0) }
             events += [.raw("<annotation encoding=\"application/x-tex\">" + (try XMLWriter.escape(source.text)) + "</annotation>"),
                 .node(notation.draft.root, display ? .display : .text)]
             var elementCount = 3 // math, semantics, source annotation
             while let event = events.popLast() {
                 switch event {
                 case .raw(let text): try writer.append(text)
-                case .rawDataAnnotation(let id):
-                    guard target == .presentationW23, supportsW23RawDataLiteral,
-                          let owner = nodes[id], let record = owner.rawDataAnnotation else {
-                        throw CoreFailure.unsupported("Missing exact literal raw annotation owner/context")
-                    }
-                    current = owner
-                    elementCount += 1
-                    guard elementCount <= notation.budgets.drawOperations else {
-                        throw CoreFailure.exhausted("Raw JSON annotation element budget exhausted")
-                    }
-                    // Encode the public DTO directly. Attribute arrays retain
-                    // B's exact order and byte-distinct names/values. No source
-                    // normalization, HTML attributes, CSS or URLs are applied.
-                    let payload = try InspectionEncoding.encode(record)
-                    guard payload.count <= Self.maximumMarkupBytes else {
-                        throw CoreFailure.exhausted("Raw JSON annotation payload exceeds the markup ceiling")
-                    }
-                    try writer.append("<annotation encoding=\"" + (try XMLWriter.escape(RawDataContract.annotationEncoding))
-                        + "\" data-owner-node=\"\(id.rawValue)\">")
-                    try writer.append(try XMLWriter.escape(String(decoding: payload, as: UTF8.self)))
-                    try writer.append("</annotation>")
                 case .space(let mu):
                     elementCount += 1
                     guard elementCount <= notation.budgets.drawOperations else {
@@ -597,7 +351,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                 // Authored TeX style replaces the complete style,
                                 // including its cramped flag. Generated wrappers
                                 // have no node.mathStyle and must keep inheritance.
-                                attributes += " data-rhoe-authored-style=\"" + explicit.rawValue + "\""
+                                attributes += " data-swiftmath-authored-style=\"" + explicit.rawValue + "\""
                             }
                         }
                     }
@@ -617,7 +371,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                   role == .symbol, atomClass == .relation, variant == .normal else {
                                 throw CoreFailure.unsupported("Negated relation is outside its exact logical Presentation selection")
                             }
-                            attributes += " data-rhoe-relation-kind=\"" + relation.kind.rawValue + "\""
+                            attributes += " data-swiftmath-relation-kind=\"" + relation.kind.rawValue + "\""
                         }
                         if operatorContext, let name = node.operatorNameAtom {
                             guard let glyph = OperatorDelimiterContract.glyphRecipe(id: name.glyphRecipeID),
@@ -663,6 +417,11 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             }
                             break
                         }
+                        if node.compatibilityFace != nil, node.fontRecipe == nil, let leaf = node.textIntent?.leafContent {
+                            // A text symbol drawn in a math font keeps KaTeX's mtext.
+                            tag = "mtext"; content = [.raw(try XMLWriter.escape(leaf.logicalText))]
+                            break
+                        }
                         if fontContext, let recipe = node.fontRecipe {
                             guard selectedFontRecipes[recipe.id] == recipe,
                                   text.utf8.elementsEqual(recipe.physicalText.utf8),
@@ -672,6 +431,11 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                       (0xe000...0xf8ff).contains($0.value) || (0xf0000...0xffffd).contains($0.value)
                                           || (0x100000...0x10fffd).contains($0.value)
                                   }) else { throw CoreFailure.unsupported("Font recipe is outside this exact registry or lacks portable logical text") }
+                            if let leaf = node.textIntent?.leafContent {
+                                // KaTeX's text mode keeps the styled Unicode character in mtext.
+                                tag = "mtext"; content = [.raw(try XMLWriter.escape(leaf.logicalText))]
+                                break
+                            }
                             switch (role, atomClass) {
                             case (.identifier, .ordinary):
                                 tag = "mi"
@@ -696,10 +460,12 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             break
                         }
                         let selectedTextLeaf: Bool
-                        if authenticatedText, node.textIntent?.leafContent != nil { selectedTextLeaf = true }
+                        if node.textIntent?.leafContent != nil { selectedTextLeaf = true }
                         else { selectedTextLeaf = false }
                         if symbolContext && !selectedTextLeaf {
-                            guard selectedRelation || registry.manifest.symbols.contains(where: {
+                            guard selectedRelation || (node.compatibilityFace.map { face in
+                                SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role, atomClass: atomClass,
+                                    variant: variant, compatibilityFace: face, coreText: node.coreText)) } == true) || registry.manifest.symbols.contains(where: {
                                 $0.text.utf8.elementsEqual(text.utf8) && $0.role == role && $0.atomClass == atomClass
                                     && $0.variant == variant && $0.compatibilityFace == node.compatibilityFace
                                     && Self.sameBytes($0.coreText, node.coreText)
@@ -731,7 +497,9 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                 ? SymbolAtomContract.admits(text: text, role: role, atomClass: atomClass, variant: variant, compatibilityFace: face, coreText: node.coreText)
                                 : (registry.manifest.atomContractRevision == GreekAtomContract.revision
                                     && face.admits(text: text, role: role, atomClass: atomClass, variant: variant))),
-                                  registry.manifest.symbols.contains(where: {
+                                  SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role,
+                                      atomClass: atomClass, variant: variant, compatibilityFace: face, coreText: node.coreText))
+                                  || registry.manifest.symbols.contains(where: {
                                       $0.text.utf8.elementsEqual(text.utf8) && $0.role == role
                                           && $0.atomClass == atomClass && $0.variant == variant
                                           && $0.compatibilityFace == face && Self.sameBytes($0.coreText, node.coreText)
@@ -765,7 +533,9 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         case (.symbol, .ordinary, .normal) where symbolContext: tag = "mo"
                         case (.symbol, .ordinary, .normal): tag = "mi"; attributes += " mathvariant=\"normal\""
                         case (.symbol, .binary, .normal), (.symbol, .relation, .normal):
-                            guard selectedRelation || registry.manifest.symbols.contains(where: {
+                            guard selectedRelation || (node.compatibilityFace.map { face in
+                                SymbolAtomContract.katexExtensionTuples.contains(.init(text: text, role: role, atomClass: atomClass,
+                                    variant: variant, compatibilityFace: face, coreText: node.coreText)) } == true) || registry.manifest.symbols.contains(where: {
                                 $0.text == text && $0.role == role && $0.atomClass == atomClass && $0.variant == variant
                             }) else {
                                 throw CoreFailure.unsupported("Operator text/class has no admitted Core dictionary mapping")
@@ -791,6 +561,44 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         content = [.raw(try XMLWriter.escape(node.coreText ?? text))]
                     case .row(let children):
+                        if node.mathChoice == true {
+                            tag = "mrow"; content = [.node(children[style.mathChoiceIndex], style)]
+                            break
+                        }
+                        if let rule = node.rule {
+                            // KaTeX's rule.ts: an mspace painted in the current
+                            // color inside an mpadded that applies the shift.
+                            let shift = rule.shift ?? FeatureLength(value: 0, unit: .em)
+                            tag = "mpadded"
+                            attributes += " height=\"" + Self.kernWidth(shift) + "\""
+                            if shift.value < 0 {
+                                attributes += " depth=\"" + Self.kernWidth(FeatureLength(value: -shift.value, unit: shift.unit)) + "\""
+                            }
+                            attributes += " voffset=\"" + Self.kernWidth(shift) + "\""
+                            content = [.raw("<mspace width=\"" + Self.kernWidth(rule.width) + "\" height=\""
+                                + Self.kernWidth(rule.height) + "\" mathbackground=\"currentcolor\"></mspace>")]
+                            break
+                        }
+                        if let kern = node.kern {
+                            // KaTeX's kern.ts exports an mspace; a negative width
+                            // becomes a negative inline margin, as for \!.
+                            let width: String
+                            switch kern {
+                            case .length(let length): width = Self.kernWidth(length)
+                            case .spacingGlyph(let em): width = Self.kernWidth(FeatureLength(value: em, unit: .em))
+                            }
+                            tag = "mspace"
+                            if kern.isNegative {
+                                attributes += " width=\"0em\" style=\"margin-inline-start:" + width + "\""
+                            } else { attributes += " width=\"" + width + "\"" }
+                            break
+                        }
+                        if let space = node.spaceIntent, space.isNegative, w26Presentation, authoringContext,
+                           let magnitude = CoreAuthoringSpace.negativeMagnitude(space, style: style) {
+                            tag = "mspace"
+                            attributes += " width=\"0em\" data-tex-mu=\"\(Int(space.value))\" style=\"margin-inline-start:-" + magnitude + "\""
+                            break
+                        }
                         if let space = node.spaceIntent {
                             guard authoringContext, let width = CoreAuthoringSpace.width(space, style: style) else {
                                 throw CoreFailure.unsupported("Explicit spacing is not selected")
@@ -815,7 +623,19 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             tag = "mspace"; attributes += " width=\"" + CoreMathList.width(forMu: 3) + "\" data-tex-mu=\"3\""
                             break
                         }
-                        tag = fontContext && node.mathStyle != nil ? "mstyle" : "mrow"
+                        tag = fontContext && (node.mathStyle != nil || node.mathSize != nil) || node.color != nil ? "mstyle" : "mrow"
+                        if let color = node.color {
+                            // KaTeX color.js: mathcolor carries the color as authored.
+                            attributes += " mathcolor=\"" + (try XMLWriter.escape(color.spelling)) + "\""
+                        }
+                        if let link = node.link {
+                            // KaTeX href.ts: the body row carries the link.
+                            attributes += " href=\"" + (try XMLWriter.escape(link)) + "\""
+                        }
+                        if fontContext, let size = node.mathSize {
+                            // KaTeX sizing.js: the absolute size multiplier, not a relative step.
+                            attributes += " mathsize=\"" + size.mathMLSize + "\" data-tex-size=\"" + String(size.command.dropFirst()) + "\""
+                        }
                         content = symbolContext ? mathList(children, style: style, context: listContext,
                             forcedClass: transparent(node) ? effectiveClass : nil) : children.map { .node($0, style) }
                         if operatorContext, node.operatorIntent?.definition?.kind == .operatorNameBody {
@@ -824,8 +644,69 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             content.append(.raw("<mo lspace=\"0em\" rspace=\"0em\">&#x2061;</mo>"))
                         }
                     case .group(let body):
+                        if let box = node.boxIntent {
+                            // KaTeX phantom.js, smash.js and lap.js mathmlBuilders.
+                            let phantom = [CoreEvent.raw("<mphantom>"), .node(body, style), .raw("</mphantom>")]
+                            switch box {
+                            case .phantom: tag = "mphantom"; content = [.node(body, style)]
+                            case .horizontalPhantom:
+                                tag = "mpadded"; attributes += " height=\"0px\" depth=\"0px\""; content = phantom
+                            case .verticalPhantom:
+                                tag = "mpadded"; attributes += " width=\"0px\""; content = phantom
+                            case .smash(let height, let depth):
+                                tag = "mpadded"; content = [.node(body, style)]
+                                if height { attributes += " height=\"0px\"" }
+                                if depth { attributes += " depth=\"0px\"" }
+                            case .lap(let alignment):
+                                tag = "mpadded"; content = [.node(body, style)]
+                                switch alignment {
+                                case .left: attributes += " lspace=\"-1width\""
+                                case .center: attributes += " lspace=\"-0.5width\""
+                                case .right: break
+                                }
+                                attributes += " width=\"0px\""
+                            case .framed(let background, _, let border):
+                                // KaTeX enclose.ts: menclose for \fbox, mpadded with fboxsep 3pt otherwise.
+                                content = [.node(body, style)]
+                                if let background {
+                                    tag = "mpadded"
+                                    attributes += " width=\"+6pt\" height=\"+6pt\" lspace=\"3pt\" voffset=\"3pt\""
+                                    if let border {
+                                        // enclose.ts: max(fboxrule, minRuleThickness).
+                                        let thickness = Self.kernWidth(FeatureLength(value: max(0.04, notation.draft.layout.minRuleThickness), unit: .em))
+                                        attributes += " style=\"border: " + thickness + " solid " + (try XMLWriter.escape(border.spelling)) + "\""
+                                    }
+                                    attributes += " mathbackground=\"" + (try XMLWriter.escape(background.spelling)) + "\""
+                                } else {
+                                    tag = "menclose"; attributes += " notation=\"box\""
+                                }
+                            case .enclosed(let notation, _):
+                                tag = "menclose"; attributes += " notation=\"" + notation.rawValue + "\""
+                                content = [.node(body, style)]
+                            case .raised(let length):
+                                // raisebox.ts: the authored size as the voffset.
+                                tag = "mpadded"; attributes += " voffset=\"" + Self.kernWidth(length) + "\""
+                                content = [.node(body, style)]
+                            case .verticallyCentered:
+                                // vcenter.ts: a breadcrumb class, as MathML cannot center.
+                                tag = "mrow"
+                                content = [.raw("<mpadded class=\"vcenter\">"), .node(body, style), .raw("</mpadded>")]
+                            case .shadowed:
+                                tag = "mstyle"; attributes += " style=\"text-shadow: 0.02em 0.01em 0.04px\""
+                                content = [.node(body, style)]
+                            case .reflected:
+                                // reflectbox.ts mirrors with CSS; MathML keeps it as a style.
+                                tag = "mstyle"; attributes += " style=\"transform: scaleX(-1)\""
+                                content = [.node(body, style)]
+                            }
+                            if content.count > 1 {
+                                elementCount += 1
+                                guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Box wrapper element budget exhausted") }
+                            }
+                            break
+                        }
                         if case .accent(let command, _, _) = node.textIntent {
-                            guard accentText, let scalar = UnicodeScalar(command.presentationScalar) else {
+                            guard let scalar = UnicodeScalar(command.presentationScalar) else {
                                 throw CoreFailure.unsupported("Text accent needs its exact selected source and logical mark")
                             }
                             elementCount += 1
@@ -838,18 +719,18 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             if target == .presentationW23, CoreFeatureCarriers.isPresentationSegment(decoration.kind) {
                                 guard featureContext else { throw CoreFailure.unsupported("W23 segment requires the exact feature context") }
                                 tag = "mrow"
-                                attributes += " class=\"rhoe-w23-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
+                                attributes += " class=\"swiftmath-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
                                     + "\" data-placement=\"" + (decoration.kind.placement == .above ? "above" : "below") + "\""
                                 elementCount += 3
                                 guard elementCount <= notation.budgets.drawOperations else {
                                     throw CoreFailure.exhausted("W23 segment paint/nucleus wrapper element budget exhausted")
                                 }
-                                content = [.raw("<mrow class=\"rhoe-w23-segment-nucleus\">"), .node(body, style), .raw("</mrow>"),
-                                    .raw("<mspace class=\"rhoe-w23-segment-caps\" width=\"0em\" aria-hidden=\"true\"></mspace>"),
-                                    .raw("<mspace class=\"rhoe-w23-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
+                                content = [.raw("<mrow class=\"swiftmath-segment-nucleus\">"), .node(body, style), .raw("</mrow>"),
+                                    .raw("<mspace class=\"swiftmath-segment-caps\" width=\"0em\" aria-hidden=\"true\"></mspace>"),
+                                    .raw("<mspace class=\"swiftmath-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
                             } else {
                                 guard featureContext, let carrier = CoreFeatureCarriers.text(for: decoration.kind) else {
-                                    throw CoreFailure.unsupported(supportsCompatibilityStretch
+                                    throw CoreFailure.unsupported(supportsW24Source
                                         ? "Decoration has no declared logical carrier in this finite Core policy"
                                         : "Decoration has no admitted primary logical carrier")
                                 }
@@ -884,16 +765,31 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                             guard [.text, .display].contains(style) else {
                                 throw CoreFailure.unsupported("W23 display-gap carrier requires a text/display parent; script parent is not silently rescaled")
                             }
-                            tableClasses.append("rhoe-w23-gap-table")
+                            // Display environments keep their frozen W23 cell model; other
+                            // environments keep their column padding (W26 only).
+                            if intent.environment.isDisplayEnvironment || !w26Presentation {
+                                tableClasses.append("swiftmath-gap-table")
+                            } else {
+                                tableClasses.append("swiftmath-gap-rows"); usesW26GapRows = true
+                            }
                         }
-                        if rulePlan != nil { tableClasses.append("rhoe-w26-rule-table") }
+                        if let rulePlan {
+                            tableClasses.append("swiftmath-rule-table")
+                            if rulePlan.usesDouble { usesW26DoubleRules = true }
+                        }
                         if !tableClasses.isEmpty { attributes += " class=\"" + tableClasses.joined(separator: " ") + "\"" }
+                        // KaTeX's tagged and numbered equations: the table spans the
+                        // line, glue cells centre the rows and each label ends its row.
+                        if intent.hasLabels { attributes += " width=\"100%\"" }
+                        // cd.ts: \enskip between columns and a quarter em between rows.
+                        if intent.environment == .cd { attributes += " rowspacing=\"0.25em\" columnspacing=\"0.5em\"" }
+                        let labels = intent.labels(rows)
                         if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
-                            attributes += " data-rhoe-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
+                            attributes += " data-swiftmath-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
                         }
                         if intent.environment.isDisplayEnvironment {
-                            guard supportsCompatibilityDisplay, notation.draft.mode == .display, intent.displayProvenance != nil else {
+                            guard supportsW24Source, notation.draft.mode == .display, intent.displayProvenance != nil else {
                                 throw CoreFailure.unsupported("Authored display table requires its exact logical Core context")
                             }
                             attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.environment.rawValue)) + "\""
@@ -912,14 +808,22 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         let styleOpen = "<mstyle displaystyle=\"" + (cellStyle == .display ? "true" : "false")
                             + "\" scriptlevel=\"" + level + "\">"
                         content = []
-                        for (rowIndex, row) in rows.enumerated() {
-                            let gap = gapPlan?.rows[rowIndex]
+                        for (rowIndex, row) in intent.body(rows).enumerated() {
+                            let gap = gapPlan.map { (row: $0.rows[rowIndex], strutHeight: $0.strutHeight) }
                             var rowAttributes = ""
-                            if let distance = gap?.distance {
+                            if let distance = gap?.row.distance {
                                 let origin = String(decoding: try InspectionEncoding.encode(distance.origin), as: UTF8.self)
                                 rowAttributes = " data-row-distance-origin=\"" + (try XMLWriter.escape(origin)) + "\""
                             }
                             content.append(.raw("<mtr" + rowAttributes + ">"))
+                            // array.ts mathmlBuilder: glue on both sides of the row,
+                            // the label before it with leqno, after it otherwise.
+                            if let labels, notation.draft.layout.leqno {
+                                content.append(.raw("<mtd style=\"text-align:left\" data-equation-label=\"true\">"))
+                                content.append(.node(labels[rowIndex], .text))
+                                content.append(.raw("</mtd>"))
+                            }
+                            if labels != nil { content.append(.raw("<mtd width=\"50%\"></mtd>")) }
                             for (column, cell) in row.enumerated() {
                                 let alignment = intent.columnAlignments[column].rawValue
                                 let ruleAttributes = rulePlan?.attributes(row: rowIndex, column: column) ?? ""
@@ -929,8 +833,8 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                     guard elementCount <= notation.budgets.drawOperations else {
                                         throw CoreFailure.exhausted("W23 display-gap cell wrapper element budget exhausted")
                                     }
-                                    content.append(.raw("<mpadded depth=\"" + gap.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"0.84em\" depth=\""
-                                        + gap.strutDepth + "\"></mspace>"))
+                                    content.append(.raw("<mpadded depth=\"" + gap.row.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"" + gap.strutHeight + "\" depth=\""
+                                        + gap.row.strutDepth + "\"></mspace>"))
                                 }
                                 content.append(.raw(styleOpen))
                                 // A cell is a real independent math list; no inherited
@@ -940,12 +844,20 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                                 if gap != nil { content.append(.raw("</mrow></mpadded>")) }
                                 content.append(.raw("</mtd>"))
                             }
+                            if let labels {
+                                content.append(.raw("<mtd width=\"50%\"></mtd>"))
+                                if !notation.draft.layout.leqno {
+                                    content.append(.raw("<mtd style=\"text-align:right\" data-equation-label=\"true\">"))
+                                    content.append(.node(labels[rowIndex], .text))
+                                    content.append(.raw("</mtd>"))
+                                }
+                            }
                             content.append(.raw("</mtr>"))
                         }
                     case .fraction(let numerator, let denominator, let fractionStyle, let bar):
                         let effective: MathStyle
                         var styleAttributes = ""
-                        if supportsCompatibilityStretch, let sourceFraction = node.generalizedFractionIntent {
+                        if supportsW24Source, let sourceFraction = node.generalizedFractionIntent {
                             switch sourceFraction.style {
                             case .inherited: effective = style
                             case .display: effective = .display; styleAttributes = " displaystyle=\"true\" scriptlevel=\"0\""
@@ -971,10 +883,10 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         }
                         var fractionAttributes = styleAttributes
                         if !bar { fractionAttributes += " linethickness=\"0\"" }
-                        else if supportsCompatibilityStretch, let fraction = node.generalizedFractionIntent,
+                        else if supportsW24Source, let fraction = node.generalizedFractionIntent,
                                 case .explicit(let length) = fraction.thickness {
                             let value: String
-                            if target == .convergenceW19 || target == .presentationW23 {
+                            if target == .presentationW23 {
                                 guard let origin = fraction.thicknessOrigin, !origin.spans.isEmpty,
                                       fraction.provenance != nil else {
                                     throw CoreFailure.unsupported("W19 fraction conversion requires its original numeric owner/provenance")
@@ -1003,7 +915,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         let childStyle: MathStyle = effective == .display ? .text : Self.scriptStyle(effective)
                         if let fraction = node.generalizedFractionIntent,
                            fraction.leftDelimiterID != nil || fraction.rightDelimiterID != nil {
-                            if supportsCompatibilityStretch {
+                            if supportsW24Source {
                                 let left = fraction.leftDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 let right = fraction.rightDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 guard fraction.leftDelimiterID == nil || left != nil,
@@ -1076,6 +988,28 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                         tag = "mo"; attributes += " largeop=\"true\" movablelimits=\"false\""
                         if symbolContext { attributes += " lspace=\"0em\" rspace=\"0em\"" }
                         content = [.raw(try XMLWriter.escape(text))]
+                    case .scripts(let base, let lower, let upper, _) where node.arrow?.isVertical == true:
+                        // cd.ts: \Big of the arrow between zero-width script labels,
+                        // the left one pulled back by its own width.
+                        tag = "mrow"
+                        guard let lower, let upper else { content = [.node(base, style)]; break }
+                        elementCount += 6
+                        guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Diagram arrow element budget exhausted") }
+                        let open = "<mstyle displaystyle=\"false\" scriptlevel=\"1\"><mpadded width=\"0\""
+                        content = [.raw("<mrow>" + open + " lspace=\"-1width\" voffset=\"0.7em\"><mrow>"), .node(lower, Self.scriptStyle(style)),
+                                   .raw("</mrow></mpadded></mstyle>"), .node(base, style),
+                                   .raw(open + " voffset=\"0.7em\"><mrow>"), .node(upper, Self.scriptStyle(style)), .raw("</mrow></mpadded></mstyle></mrow>")]
+                    case .scripts(_, let lower, let upper?, _) where node.arrow != nil:
+                        // KaTeX arrow.ts mathmlBuilder: a stretchy operator under and
+                        // over its arguments, each padded 0.3em on either side.
+                        elementCount += lower == nil ? 2 : 3
+                        guard elementCount <= notation.budgets.drawOperations else { throw CoreFailure.exhausted("Arrow element budget exhausted") }
+                        tag = lower == nil ? "mover" : "munderover"
+                        let minimum = node.arrow!.isDiagram ? "3.0em" : "1.75em"
+                        content = [.raw("<mo stretchy=\"true\" minsize=\"" + minimum + "\">" + (try XMLWriter.escape(node.arrow!.mathMLOperator)) + "</mo>")]
+                        let padded = CoreEvent.raw("<mpadded width=\"+0.6em\" lspace=\"0.3em\">"), close = CoreEvent.raw("</mpadded>")
+                        if let lower { content += [padded, .node(lower, Self.scriptStyle(style)), close] }
+                        content += [padded, .node(upper, Self.scriptStyle(style)), close]
                     case .scripts(let base, let lower, let upper, let placement):
                         if featureContext, let decoration = nodes[base]?.decorationIntent, decoration.kind.recipe == .brace {
                             let matchingOnly = decoration.kind.placement == .above ? upper != nil && lower == nil : lower != nil && upper == nil
@@ -1121,11 +1055,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 }
             }
             let structuralNote = target == .presentationW23
-                ? (w26Presentation
-                    ? "Presentation MathML requires its exact W26 stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
-                    : w25Presentation
-                    ? "Presentation MathML requires its exact W25 stylesheet; logical fixed-fence correction and custom capped-segment/authored-gap carriers do not certify strict Core, accessibility, native geometry or browser/KaTeX pixel equivalence."
-                    : "Presentation MathML requires the exact bundled W23 CSS; custom capped-segment and authored-gap carriers are not strict Core, certified accessibility, native geometry or browser/KaTeX pixel equivalence.")
+                ? "Presentation MathML requires its exact W26 stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
                 : tableContext
                 ? "Direct structural Core export with finite generated table-cell alignment when present; no external stylesheet or exact-font closure is certified."
                 : "Direct structural Core export; no CSS recipe or exact-font closure is required or certified. Browser metrics and KaTeX pixel equivalence are unverified."
@@ -1133,17 +1063,6 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                     .init(code: .fidelityLoss, severity: .note, backend: .core, sourceProfile: source.profile,
                         message: structuralNote)
                 ]
-            if !rawOwners.isEmpty {
-                var spans: [SourceSpan] = []
-                for id in rawOwners {
-                    guard let record = nodes[id]?.rawDataAnnotation else { throw CoreFailure.unsupported("Missing raw diagnostic owner") }
-                    guard 3 <= notation.budgets.tokens - spans.count else { throw CoreFailure.exhausted("Raw diagnostic span budget exhausted") }
-                    spans += [record.invocation, record.rawArgument, record.rawContent]
-                }
-                notes.append(.init(code: .fidelityLoss, severity: .note, backend: .core, sourceProfile: source.profile,
-                    featureID: "presentation-raw-data-literal", spans: spans,
-                    message: "Literal raw data is retained as inert public-DTO JSON; no source HTML attributes, CSS or URLs are applied. Browser/native behavior and accessibility are not certified."))
-            }
             if target == .presentationW23 {
                 var spans: [SourceSpan] = []
                 for node in notation.draft.nodes {
@@ -1169,7 +1088,7 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                     featureID: "core-tables", message: "Logical table rows, cell styles and finite text alignment are exported; browser spacing, native geometry and accessibility are unverified."))
             }
-            if supportsCompatibilityDisplay {
+            if supportsW24Source {
                 var displaySpans: [SourceSpan] = []
                 for node in notation.draft.nodes {
                     guard case .table(_, let intent) = node.kind, intent.environment.isDisplayEnvironment else { continue }
@@ -1200,22 +1119,18 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
                 }
                 notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                     featureID: "core-features", spans: featureSpans,
-                    message: (target == .presentationW23 ? outputProducer : target == .convergenceW19 ? Self.convergenceRevision
-                        : registry.identity == (try? RegistrySnapshot.featuresDisplayDotlessV2Identity) ? Self.featureDisplayV2TargetRevision
-                        : registry.identity == (try? RegistrySnapshot.featuresStretchDotlessV2Identity) ? Self.featureStretchV2TargetRevision
-                        : supportsCompatibilityDisplay ? Self.featureDisplayTargetRevision
-                        : supportsCompatibilityStretch ? Self.featureStretchTargetRevision : Self.featureTargetRevision)
+                    message: (target == .presentationW23 ? outputProducer
+                        : supportsW24Source ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
                         + " exports logical decorations, labels and fraction styles/fences; target fonts, stretch shape, skew/attachment, native/physical geometry, accessibility and browser rendering remain unverified."))
-                if supportsCompatibilityStretch, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
+                if supportsW24Source, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
                     notes.append(.init(code: .fidelityLoss, severity: .warning, backend: .core, sourceProfile: source.profile,
                         featureID: "core-continued-fraction-strut", spans: featureSpans,
                         message: "cfrac remains a distinct display fraction; its pinned numerator strut is not encoded as native geometry in logical Core."))
                 }
             }
             let css = target == .presentationW23
-                ? (w26Presentation ? CoreFeatureCarriers.presentationW26CSS
-                    : w25Presentation ? CoreFeatureCarriers.presentationW25CSS
-                    : supportsW24Source ? CoreFeatureCarriers.presentationW24CSS : CoreFeatureCarriers.presentationCSS) : ""
+                ? CoreFeatureCarriers.presentationW26CSS + (usesW26GapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
+                    + (usesW26DoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "") : ""
             return .exported(.init(notation: notation, coreSnapshot: target, markup: writer.text, css: css,
                 stylesheetRevision: outputProducer, resourceDependencies: [], diagnostics: notes))
         } catch CoreFailure.unsupported(let message) {
@@ -1268,6 +1183,27 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
         return result
     }
 
+    /// A kern in a MathML length: CSS units pass through; mu is 1/18 em and
+    /// the TeX-only absolute units are written in points.
+    static func kernWidth(_ length: FeatureLength) -> String {
+        func number(_ value: Double) -> String {
+            var text = String(format: "%.12f", value)
+            while text.hasSuffix("0") { text.removeLast() }
+            if text.hasSuffix(".") { text.removeLast() }
+            return text == "-0" ? "0" : text
+        }
+        switch length.unit {
+        case .em, .ex, .pt, .mm, .cm, .in, .pc, .px: return number(length.value) + length.unit.rawValue
+        case .mu: return number(length.value / 18) + "em"
+        case .bp: return number(length.value * 72.27 / 72) + "pt"
+        case .dd: return number(length.value * 1238 / 1157) + "pt"
+        case .cc: return number(length.value * 14856 / 1157) + "pt"
+        case .nd: return number(length.value * 685 / 642) + "pt"
+        case .nc: return number(length.value * 1370 / 107) + "pt"
+        case .sp: return number(length.value / 65536) + "pt"
+        }
+    }
+
     private static func sameBytes(_ lhs: String?, _ rhs: String?) -> Bool {
         switch (lhs, rhs) {
         case (nil, nil): true
@@ -1283,7 +1219,6 @@ package struct CoreExporter: CoreExporting, TextCoreExporting {
 
 private enum CoreEvent {
     case node(NodeID, MathStyle, effectiveClass: AtomClass? = nil, listContext: CoreListContext? = nil)
-    case rawDataAnnotation(NodeID)
     case raw(String), space(Int)
 }
 private struct CoreListContext {

@@ -8,8 +8,8 @@ import SwiftMathOpenTypeResources
 /// They are not source-to-layout, native font observations or optical evidence.
 struct OpenTypeW25FixedDelimiterPlacementTests {
     private func fixture(_ scalar: UInt32, target: Double) throws -> (OpenTypeFontData,OpenTypeStretchPlan) {
-        let identity = try OpenTypeMathResourceIdentity.stixW24()
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW24Data()),
+        let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
         let glyph = try data.glyph(for:scalar)
         let candidate = try data.construction(of:glyph,direction:.vertical)

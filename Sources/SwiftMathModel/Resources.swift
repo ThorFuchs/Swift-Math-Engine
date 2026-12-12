@@ -112,7 +112,6 @@ package enum ResourceResolution: Codable, Hashable, Sendable {
     /// Exact one-face production OpenType selection. Not compatibility/test resources.
     case openTypeMath(OpenTypeMathResourceIdentity)
     /// Separately selected exact W24 math face and the four pinned STIX text faces.
-    case openTypeMathText(OpenTypeMathResourceIdentity)
     /// Explicit W26 math and pinned STIX text faces for shared authenticated source.
     case openTypeSharedMathText(OpenTypeMathResourceIdentity)
     case typographyAdapter(TypographySelection)
@@ -134,15 +133,9 @@ package struct FontClosure: Codable, Hashable, Sendable {
             guard fonts == [identity.font] else {
                 throw ContractError.invalid("Mixed or substituted OpenType font closure")
             }
-        case .openTypeMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
-            guard identity == (try OpenTypeMathResourceIdentity.stixW24()),
-                  fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
-                throw ContractError.invalid("Unselected STIX math/text closure")
-            }
         case .openTypeSharedMathText(let identity):
-            let expected = try [identity.font] + OpenTypeTextFace.allCases.map { try $0.resource() }
-            guard identity == (try OpenTypeW26DotlessContract.resources),
+            let expected = try [identity.font] + identity.face.textFaces.map { try $0.resource() }
+            guard identity == (try OpenTypeMathResourceIdentity.packaged(identity.face)),
                   fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
             }

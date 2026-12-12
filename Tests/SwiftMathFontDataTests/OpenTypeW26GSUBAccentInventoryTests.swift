@@ -6,8 +6,8 @@ import SwiftMathOpenTypeResources
 /// Raw-font inspection assertions; never selected/native feature execution.
 final class OpenTypeW26GSUBAccentInventoryTests: XCTestCase {
     func testActualMathDefaultMappingsKeepPhysicalOnlySubstitutesAndDistinctAttachmentAbsence() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW25Data())
-        let selected = try OpenTypeMathResourceIdentity.stixW25()
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo))
+        let selected = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         let data = try OpenTypeFontData(bytes:bytes,resource:selected.font,mathSHA256:selected.mathSHA256)
         let inventory = try OpenTypeGSUBAccentInventory(bytes:bytes)
         XCTAssertEqual(inventory.gsubSHA256.hex,"2692052a2b2dd66ef649980eb90ef500adca39d91eabdf7617d2f915a3dcd567")
@@ -27,8 +27,8 @@ final class OpenTypeW26GSUBAccentInventoryTests: XCTestCase {
     }
 
     func testFlattenedHatMustNotReplaceConstructionLookupBeforeWidthSelection() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW25Data())
-        let selected = try OpenTypeMathResourceIdentity.stixW25()
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo))
+        let selected = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
         let data = try OpenTypeFontData(bytes:bytes,resource:selected.font,mathSHA256:selected.mathSHA256)
         let inventory = try OpenTypeGSUBAccentInventory(bytes:bytes)
         let lookup = try XCTUnwrap(inventory.lookups.first { $0.feature == .flac })
@@ -45,7 +45,7 @@ final class OpenTypeW26GSUBAccentInventoryTests: XCTestCase {
     }
 
     func testForeignTruncatedAndEntryExhaustedInputsRefuseWithoutChangingNextInventory() throws {
-        let bytes = Array(try OpenTypeMathResources.stixW25Data())
+        let bytes = Array(try OpenTypeMathResources.mathData(.stixTwo))
         XCTAssertThrowsError(try OpenTypeGSUBAccentInventory(bytes:Array(bytes.prefix(50))))
         var changed = bytes; changed[changed.count-1] ^= 1
         XCTAssertThrowsError(try OpenTypeGSUBAccentInventory(bytes:changed))

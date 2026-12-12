@@ -54,6 +54,9 @@ package enum QuartzRenderer {
                 context.saveGState(); depth += 1
             case .popState:
                 context.restoreGState(); depth -= 1
+            case .setFillColor(let color):
+                context.setFillColor(red: CGFloat(color.red) / 255, green: CGFloat(color.green) / 255,
+                                     blue: CGFloat(color.blue) / 255, alpha: CGFloat(color.alpha) / 255)
             case .transform(let t):
                 context.concatenate(CGAffineTransform(a: t.a, b: t.b, c: t.c, d: t.d,
                     tx: t.translation.x.value, ty: t.translation.y.value))

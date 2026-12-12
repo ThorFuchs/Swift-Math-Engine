@@ -16,7 +16,7 @@ final class KaTeX0191DotsTests: XCTestCase {
     func testSelectedResolutionAgainstPinnedActualParseTrees() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let fixture = try JSONDecoder().decode(Fixture.self,
-            from: Data(contentsOf: root.appendingPathComponent("Specs/RC1/S2/DOTS_REFERENCE.json")))
+            from: Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/TeX/DOTS_REFERENCE.json")))
         XCTAssertEqual(fixture.distributionSHA256, "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545")
         XCTAssertEqual(fixture.cases.count, 17)
         for row in fixture.cases {

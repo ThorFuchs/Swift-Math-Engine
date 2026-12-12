@@ -90,19 +90,4 @@ final class EvidenceStreamConservationTests: XCTestCase {
     }
     #endif
 
-    func testOriginalK201AndO301ThroughActualBoundedReader() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        for (path, expectedCount, expectedSHA) in [
-            ("Evidence/Admission/E18/K201/sources.jsonl", 132095485, "86a0753c9efc4dd328869fcdea63b61419760ed2c806ba7ac81eb147adbcc9f6"),
-            ("Evidence/Admission/E19/O301/sources.jsonl", 7418322, "4136bd6d7cf5259cbf80e9c90c564e1313a8eb08e6c80fc57809fd3ae4c32b88")
-        ] {
-            var independent = SHA256(), count = 0, maximum = 0
-            try PinnedEvidenceStore.forEachVerifiedChunk(path, root: root) { chunk in
-                maximum = max(maximum, chunk.count); count += chunk.count; independent.update(data: chunk)
-            }
-            XCTAssertEqual(count, expectedCount)
-            XCTAssertLessThanOrEqual(maximum, 65536)
-            XCTAssertEqual(independent.finalize().map { String(format: "%02x", $0) }.joined(), expectedSHA)
-        }
-    }
 }

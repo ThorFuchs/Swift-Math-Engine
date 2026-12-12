@@ -1,0 +1,21 @@
+# Paths that make up the public repository. Everything else (Research, Specs,
+# Coordination, Launch, the milestone records under Docs/SM*, Scripts/SM* and
+# this folder) stays in the lab repository.
+.github/workflows/ci.yml
+.gitignore
+CHANGELOG.md
+LICENSE
+Package.resolved
+Package.swift
+README.md
+Docs/ADR-0001-ONE-GRAMMAR.md
+Docs/COVERAGE-0.1.0.md
+Docs/COVERAGE-PLAN.md
+Docs/Coverage
+Docs/PLATFORMS.md
+Examples
+Scripts/CI
+Sources
+Tests
+ThirdParty
+Tools

@@ -8,37 +8,7 @@ package struct OpenTypeLayout: MathLayingOut {
     package static let revision = "W17.C.opentype-layout.v1"
     package static func revision(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeO1: revision
-        case .openTypeO1V2: "W18.C.opentype-layout.root-axis.v2"
-        case .openTypeO2: "W18.C.opentype-layout.fractions.v1"
-        case .openTypeO3: "W19.C.opentype-layout.delimiters.v1"
-        case .openTypeW23: "W23.C.opentype-layout.common.v3"
-        case .openTypeW24: "W24.C.opentype-layout.everyday.v1"
-        case .openTypeMacroSymbolsV1: "RC1.S2.C.opentype-layout.macro.symbols.v1"
-        case .openTypeMacroScriptsV1: "RC1.S2.C.opentype-layout.macro.symbols-scripts.v1"
-        case .openTypeMacroStructuresV1: "RC1.S2.C.opentype-layout.macro.structures.v1"
-        case .openTypeMacroStructuresV2: "RC1.S2.C.opentype-layout.macro.structures.v2"
-        case .openTypeMacroDefinitionsV1: "RC1.S2.C.opentype-layout.macro.definitions.v1"
-        case .openTypeMacroDefinitionsV2: "RC1.S2.C.opentype-layout.macro.definitions.v2"
-        case .openTypeMacroBuiltinsV1: "RC1.S2.C.opentype-layout.macro.builtins.v1"
-        case .openTypeW25: OpenTypeW25Contract.layoutProducer
-        case .openTypeW25V2: OpenTypeW26Contract.layoutProducer
-        case .openTypeW25V3: OpenTypeW26AccentContract.layoutProducer
-        case .openTypeW25V4: OpenTypeW26DecorationContract.layoutProducer
-        case .openTypeW25V5: OpenTypeW26DotlessContract.layoutProducer
-        case .openTypeRC1BraceLabelsV1: "RC1.C.opentype-layout.brace-labels.v1"
-        case .openTypeMacroSharedV1: "RC1.S2.C.opentype-layout.macro.shared.v1"
-        case .openTypeMacroSharedV2: "RC1.S2.C.opentype-layout.macro.shared.v2"
-        case .openTypeMacroSharedV9: "RC1.S2.C.opentype-layout.macro.shared.v9"
-        case .openTypeMacroSharedV10: "RC1.S2.C.opentype-layout.macro.shared.v10"
-        case .openTypeMacroSharedV15: "RC1.S2.C.opentype-layout.macro.shared.v15"; case .openTypeMacroSharedV14: "RC1.S2.C.opentype-layout.macro.shared.v14"; case .openTypeMacroSharedV13: "RC1.S2.C.opentype-layout.macro.shared.v13"; case .openTypeMacroSharedV12: "RC1.S2.C.opentype-layout.macro.shared.v12"
-        case .openTypeMacroSharedV11: "RC1.S2.C.opentype-layout.macro.shared.v11"
-        case .openTypeMacroSharedV8: "RC1.S2.C.opentype-layout.macro.shared.v8"
-        case .openTypeMacroSharedV7: "RC1.S2.C.opentype-layout.macro.shared.v7"
-        case .openTypeMacroSharedV6: "RC1.S2.C.opentype-layout.macro.shared.v6"
-        case .openTypeMacroSharedV5: "RC1.S2.C.opentype-layout.macro.shared.v5"
-        case .openTypeMacroSharedV4: "RC1.S2.C.opentype-layout.macro.shared.v4"
-        case .openTypeMacroSharedV3: "RC1.S2.C.opentype-layout.macro.shared.v3"
+        case .openTypeSharedText: "RC1.S2.C.opentype-layout.macro.shared.v15"
         default: throw ContractError.invalid("Unadmitted OpenType layout profile")
         }
     }
@@ -67,11 +37,6 @@ package struct OpenTypeLayout: MathLayingOut {
         try evaluation(request,collectAccounting:false)
     }
 
-    /// Diagnostic entry, with the same outcome and one planner evaluation.
-    /// Collection does not select new math behavior or bypass the current gate.
-    package func layoutWithResourceAccounting(_ request: LayoutRequest) throws -> OpenTypeLayoutEvaluation {
-        try evaluation(request,collectAccounting:true)
-    }
 
     private func evaluation(_ request: LayoutRequest, collectAccounting: Bool) throws -> OpenTypeLayoutEvaluation {
         var selections: [OpenTypeDelimiterSelection] = []
@@ -122,14 +87,10 @@ package struct OpenTypeLayout: MathLayingOut {
         } catch ContractError.limitExceeded(let message) {
             return .failed([diagnostic(.resourceExhausted,message)])
         } catch OpenTypeStretchFailure.budget(let message) {
-            let prefix = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV1 || projection.profile == .openTypeMacroSharedV2 || (projection.profile == .openTypeMacroSharedV3 || (projection.profile == .openTypeMacroSharedV4 || (projection.profile == .openTypeMacroSharedV5 || (projection.profile == .openTypeMacroSharedV6 || (projection.profile == .openTypeMacroSharedV7 || (projection.profile == .openTypeMacroSharedV8 || (projection.profile == .openTypeMacroSharedV9 || (projection.profile == .openTypeMacroSharedV10 || (projection.profile == .openTypeMacroSharedV11 || (projection.profile == .openTypeMacroSharedV12 || (projection.profile == .openTypeMacroSharedV13 || (projection.profile == .openTypeMacroSharedV14 || projection.profile == .openTypeMacroSharedV15))))))))))))))) ? "W26 stretch budget: "
-                : projection.profile == .openTypeW25 ? "W25 stretch budget: "
-                : projection.profile == .openTypeW23 ? "W23 stretch budget: " : "O3 stretch budget: "
+            let prefix = "W26 stretch budget: "
             return .failed([diagnostic(.resourceExhausted,prefix + message)])
         } catch OpenTypeStretchFailure.unrepresentable {
-            let message = projection.profile == .openTypeW25V2 || projection.profile == .openTypeW25V3 || projection.profile == .openTypeW25V4 || (projection.profile == .openTypeW25V5 || (projection.profile == .openTypeRC1BraceLabelsV1 || (projection.profile == .openTypeMacroSharedV1 || projection.profile == .openTypeMacroSharedV2 || (projection.profile == .openTypeMacroSharedV3 || (projection.profile == .openTypeMacroSharedV4 || (projection.profile == .openTypeMacroSharedV5 || (projection.profile == .openTypeMacroSharedV6 || (projection.profile == .openTypeMacroSharedV7 || (projection.profile == .openTypeMacroSharedV8 || (projection.profile == .openTypeMacroSharedV9 || (projection.profile == .openTypeMacroSharedV10 || (projection.profile == .openTypeMacroSharedV11 || (projection.profile == .openTypeMacroSharedV12 || (projection.profile == .openTypeMacroSharedV13 || (projection.profile == .openTypeMacroSharedV14 || projection.profile == .openTypeMacroSharedV15))))))))))))))) ? "W26 unrepresentable stretch arithmetic"
-                : projection.profile == .openTypeW25 ? "W25 unrepresentable stretch arithmetic"
-                : projection.profile == .openTypeW23 ? "W23 unrepresentable stretch arithmetic" : "O3 unrepresentable stretch arithmetic"
+            let message = "W26 unrepresentable stretch arithmetic"
             return .failed([diagnostic(.resourceExhausted,message)])
         }
     }
@@ -145,6 +106,10 @@ private struct OpenTypePlacement {
     let font: FontID?
     let clusterNodes: [NodeID]
     let clusterSpans: [SourceSpan]
+    /// A color command's paint; nil keeps the caller's foreground.
+    var paint: DisplayColor?
+    /// Drawn mirrored about the vertical line at this x (reflectbox.ts).
+    var mirror: Double?
     init(glyph: GlyphID, size: Double, x: Double, y: Double, node: NodeID, font: FontID? = nil,
          clusterNodes: [NodeID] = [], clusterSpans: [SourceSpan] = []) {
         self.glyph = glyph; self.size = size; self.x = x; self.y = y; self.node = node; self.font = font
@@ -167,11 +132,21 @@ private struct OpenTypeAnchor {
 private struct OpenTypeRulePlacement {
     let x, y, width, height: Double
     let node: NodeID
+    var paint: DisplayColor? = nil
 }
 private struct OpenTypePolygonPlacement {
     let vertices: [MathPoint]
     let x, y: Double
     let node: NodeID
+    var paint: DisplayColor? = nil
+}
+/// A finite KaTeX path (stretchy.ts) at its final position, with its clip.
+private struct OpenTypePathPlacement {
+    let drawing: FeaturePathDrawing
+    let node: NodeID
+    var paint: DisplayColor? = nil
+    /// Drawn mirrored about the vertical line at this x (reflectbox.ts).
+    var mirror: Double? = nil
 }
 private struct OpenTypePendingMiddle {
     let node, fence: NodeID
@@ -193,6 +168,9 @@ private struct OpenTypeBox {
     var ink: Ink?
     var glyphs: [OpenTypePlacement] = []
     var rules: [OpenTypeRulePlacement] = []
+    /// Painted fills (\colorbox) drawn before every glyph, rule and polygon.
+    var backgrounds: [OpenTypeRulePlacement] = []
+    var paths: [OpenTypePathPlacement] = []
     var polygons: [OpenTypePolygonPlacement] = []
     var selections: [OpenTypeDelimiterSelection] = []
     var constructionSelections: [OpenTypeConstructionSelection] = []
@@ -214,6 +192,8 @@ private struct OpenTypeBox {
     // Groups/operators/structures end transparency; input depth therefore does
     // not become recursive Box ownership during cleanup or destruction.
     var fragments: [OpenTypeBox]?
+    /// Drawn ink that a smash excludes from measurement; it still bounds the formula's ink.
+    var hiddenInk: Ink?
     var bottom: Double { logicalBottom.map { min($0,ink?.minY ?? $0) } ?? ink?.minY ?? 0 }
     var top: Double { logicalTop.map { max($0,ink?.maxY ?? $0) } ?? ink?.maxY ?? 0 }
     func extent() throws -> OpenTypeScriptExtent { try .init(bottom:bottom,top:top,scalar:anchor != nil) }
@@ -235,25 +215,22 @@ private struct OpenTypeWorkerAtom {
     init(_ atom: OpenTypeSemanticAtom) {
         nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
     }
-    init(_ atom: TextOpenTypeProjection.Atom) {
-        nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
-    }
     init(_ atom: TextOpenTypeStyledProjection.Atom) {
         nodeID = atom.nodeID; scalars = atom.scalars; atomClass = atom.atomClass; variant = atom.variant
     }
 }
 
 private struct OpenTypeWorker {
+    /// The render options' layout settings, carried by the notation.
+    var settings: LayoutSettings { request.notation.draft.layout }
     let request: LayoutRequest
     let metrics: PreparedOpenTypeMetrics
     let nodes: [NodeID: NotationNode]
     let atoms: [NodeID: OpenTypeWorkerAtom]
-    let textResources: PreparedOpenTypeText?
     let mixedRuns: [NodeID: PreparedOpenTypeMixedText.Run]
     let mixedCovered: Set<NodeID>
     let mixedExpanded: Bool
     let hasMixed: Bool
-    let mixedScope: TextOpenTypeStyledScope
     let captureClusters: Bool
     let delimiters: [NodeID: OpenTypeSemanticDelimiter]
     var selections: [OpenTypeDelimiterSelection] = []
@@ -261,12 +238,9 @@ private struct OpenTypeWorker {
     var fixedDelimiterSelections: [OpenTypeFixedDelimiterSelection] = []
     var physicalAccentSelections: [OpenTypePhysicalAccentSelection] = []
     var outputClusters: [OpenTypeTextClusterArchive.Cluster] = []
-    private var common: Bool { request.profile == .openTypeW23 || everyday }
-    private var everyday: Bool { (request.profile == .openTypeMacroStructuresV2 || (request.profile == .openTypeMacroDefinitionsV1 || (request.profile == .openTypeMacroDefinitionsV2 || request.profile == .openTypeMacroBuiltinsV1))) || request.profile == .openTypeMacroStructuresV1 || request.profile == .openTypeMacroScriptsV1 || request.profile == .openTypeMacroSymbolsV1 || request.profile == .openTypeW24 || structural }
-    private var structural: Bool { request.profile == .openTypeW25 || structuralV2 }
-    private var structuralV2: Bool { request.profile == .openTypeW25V2 || physicalAccents }
-    private var physicalAccents: Bool { request.profile == .openTypeW25V3 || physicalDecorations }
-    private var physicalDecorations: Bool { request.profile == .openTypeW25V4 || (request.profile == .openTypeW25V5 || (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15))))))))))))))) }
+    /// The structural W26 envelope (W25V5, brace labels, macros), as opposed to
+    /// the W24 everyday envelope.
+    private var structural: Bool { true }
     private var work = OpenTypeWorkerBudgetSnapshot.geometryWorkLimit
     private var remainingRules: Int
     private var remainingStretchWork = OpenTypeStretchLimits.maximumWork
@@ -294,11 +268,8 @@ private struct OpenTypeWorker {
         for atom in projection.atoms {
             guard atom.scalars.count <= cap - count else { throw ContractError.limitExceeded("O1 aggregate output glyph budget") }
             count += atom.scalars.count
-            guard [.openTypeW23,.openTypeW24,.openTypeMacroSymbolsV1,.openTypeMacroScriptsV1,.openTypeMacroStructuresV1,.openTypeMacroStructuresV2,.openTypeMacroDefinitionsV1,.openTypeMacroDefinitionsV2,.openTypeMacroBuiltinsV1,.openTypeW25,.openTypeW25V2,.openTypeW25V3,.openTypeW25V4,.openTypeW25V5,.openTypeRC1BraceLabelsV1,.openTypeMacroSharedV1,.openTypeMacroSharedV2,.openTypeMacroSharedV3,.openTypeMacroSharedV4,.openTypeMacroSharedV5,.openTypeMacroSharedV6,.openTypeMacroSharedV7,.openTypeMacroSharedV8,.openTypeMacroSharedV9, .openTypeMacroSharedV10, .openTypeMacroSharedV11, .openTypeMacroSharedV13, .openTypeMacroSharedV14, .openTypeMacroSharedV15].contains(request.profile) || [.ordinary,.binary,.relation].contains(atom.atomClass) else {
-                throw Unsupported(message:"Atom class outside finite O1 row policy",spans:[])
-            }
         }
-        self.request = request; self.metrics = metrics; self.textResources = nil; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.mixedScope = .legacy; self.captureClusters = false
+        self.request = request; self.metrics = metrics; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.captureClusters = false
         self.collectAccounting = collectAccounting; outputLimit = cap; reservedProjectionScalars = count
         remainingRules = cap - count
         nodes = Dictionary(uniqueKeysWithValues:request.notation.draft.nodes.map { ($0.id,$0) })
@@ -306,71 +277,66 @@ private struct OpenTypeWorker {
         delimiters = Dictionary(uniqueKeysWithValues:projection.delimiters.map { ($0.nodeID,$0) })
     }
 
-    init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, textProjection: TextOpenTypeProjection,
-         textResources: PreparedOpenTypeText) throws {
-        let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
-        var count = 0
-        for atom in textProjection.atoms {
-            guard atom.scalars.count <= cap - count else { throw ContractError.limitExceeded("OpenType text glyph budget") }
-            count += atom.scalars.count
-        }
-        self.request = request; self.metrics = metrics; self.textResources = textResources; self.mixedRuns = [:]; self.mixedCovered = []; self.mixedExpanded = false; self.hasMixed = false; self.mixedScope = .legacy; self.captureClusters = false
-        collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap - count
-        nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
-        atoms = Dictionary(uniqueKeysWithValues: textProjection.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
-        delimiters = [:]
-    }
-
-    init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, projection: TextOpenTypeStyledProjection,
-         mixed: PreparedOpenTypeMixedText, captureClusters: Bool = false) throws {
-        let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
-        let count = projection.atoms.reduce(0) { $0 + $1.scalars.count }
-        guard count <= cap, mixed.runs.count <= request.notation.budgets.nodes else { throw ContractError.limitExceeded("Mixed projection budget") }
-        self.request = request; self.metrics = metrics; self.textResources = nil
-        self.mixedRuns = Dictionary(uniqueKeysWithValues: mixed.runs.map { ($0.owner, $0) })
-        self.mixedCovered = Set(mixed.runs.flatMap(\.covered)); self.mixedExpanded = mixed.expanded; self.hasMixed = true; self.mixedScope = mixed.scope; self.captureClusters = captureClusters
-        collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap-count
-        nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
-        atoms = Dictionary(uniqueKeysWithValues: projection.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
-        delimiters = [:]
-    }
-
     init(request: LayoutRequest, metrics: PreparedOpenTypeMetrics, shared: SharedOpenTypeTextProjection,
          prepared: PreparedOpenTypeSharedText) throws {
         let cap = min(65_536, min(request.notation.budgets.drawOperations, request.notation.budgets.tokens))
         let count = shared.atoms.reduce(0) { $0 + $1.scalars.count } + shared.delimiters.count
         guard count <= cap, prepared.runs.count <= request.notation.budgets.nodes else { throw ContractError.limitExceeded("Shared mixed projection budget") }
-        self.request = request; self.metrics = metrics; self.textResources = nil
+        self.request = request; self.metrics = metrics
         self.mixedRuns = Dictionary(uniqueKeysWithValues: prepared.runs.map { ($0.owner, $0) })
         self.mixedCovered = Set(prepared.runs.flatMap(\.covered)); self.mixedExpanded = true
-        self.hasMixed = true; self.mixedScope = .legacy; self.captureClusters = false
+        self.hasMixed = true; self.captureClusters = false
         collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap - count
         nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
         atoms = Dictionary(uniqueKeysWithValues: shared.atoms.map { ($0.nodeID, OpenTypeWorkerAtom($0)) })
         delimiters = Dictionary(uniqueKeysWithValues: shared.delimiters.map { ($0.nodeID, $0) })
     }
 
+    /// One painted operation: the paint is set in its own pushed state.
+    private func paint(_ color: DisplayColor?, _ operations: inout [DisplayOperation],
+                       _ body: (inout [DisplayOperation]) throws -> Void) rethrows {
+        guard let color else { try body(&operations); return }
+        operations.append(.pushState); operations.append(.setFillColor(color))
+        try body(&operations)
+        operations.append(.popState)
+    }
+
     mutating func run() throws -> LayoutResult {
-        let box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
+        var box = try build(request.notation.draft.root,style:.init(math:request.notation.draft.mode == .display ? .display : .text,cramped:false),depth:0)
         guard box.unresolvedMiddles == 0 else {
             throw Unsupported(message:"Unresolved middle outside its original transparent fence body",spans:[])
         }
-        try charge(box.glyphs.count + box.rules.count)
+        try charge(box.glyphs.count + box.rules.count + box.backgrounds.count)
         var operations: [DisplayOperation] = []
+        for fill in box.backgrounds {
+            guard [fill.x,fill.y,fill.width,fill.height].allSatisfy(\.isFinite), fill.width > 0, fill.height > 0 else {
+                throw ContractError.limitExceeded("Unrepresentable OpenType background placement")
+            }
+            try paint(fill.paint, &operations) {
+                $0.append(.fillRule(try .init(origin:.init(x:DrawingPoints(fill.x),y:DrawingPoints(fill.y)),
+                    width:DrawingPoints(fill.width),height:DrawingPoints(fill.height)),node:fill.node))
+            }
+        }
         for item in box.glyphs {
             guard [item.size,item.x,item.y].allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite O1 glyph placement") }
             let glyph = PositionedGlyph(glyph:item.glyph,position:try .init(x:DrawingPoints(item.x),y:DrawingPoints(item.y)))
-            if !item.clusterNodes.isEmpty {
-                outputClusters.append(.init(operationIndex: operations.count, nodes: item.clusterNodes, spans: item.clusterSpans))
+            try paint(item.paint, &operations) {
+                if let axis = item.mirror { try Self.beginMirror(axis, &$0) }
+                if !item.clusterNodes.isEmpty {
+                    outputClusters.append(.init(operationIndex: $0.count, nodes: item.clusterNodes, spans: item.clusterSpans))
+                }
+                $0.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
+                if item.mirror != nil { $0.append(.popState) }
             }
-            operations.append(.glyphs(.init(font:item.font ?? metrics.identity.font.id,pointSize:try DrawingPoints(item.size),glyphs:[glyph],node:item.node)))
         }
         for rule in box.rules {
             guard [rule.x,rule.y,rule.width,rule.height].allSatisfy(\.isFinite), rule.width > 0, rule.height > 0 else {
                 throw ContractError.limitExceeded("Unrepresentable OpenType rule placement")
             }
-            operations.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)),
-                width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
+            try paint(rule.paint, &operations) {
+                $0.append(.fillRule(try .init(origin:.init(x:DrawingPoints(rule.x),y:DrawingPoints(rule.y)),
+                    width:DrawingPoints(rule.width),height:DrawingPoints(rule.height)),node:rule.node))
+            }
         }
         for polygon in box.polygons {
             guard !polygon.vertices.isEmpty, polygon.vertices.count <= 12 else {
@@ -379,24 +345,31 @@ private struct OpenTypeWorker {
             try charge(polygon.vertices.count+1)
             let points = try polygon.vertices.map { try MathPoint(x:DrawingPoints($0.x.value+polygon.x),y:DrawingPoints($0.y.value+polygon.y)) }
             let elements: [PathElement] = [.move(points[0])] + points.dropFirst().map { .line($0) } + [.close]
-            operations.append(.fillPath(elements,node:polygon.node))
+            paint(polygon.paint, &operations) { $0.append(.fillPath(elements,node:polygon.node)) }
         }
-        let ink = box.ink ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
-        if everyday, box.width < 0 {
-            throw Unsupported(message:(structural ? "W25" : "W24") + " negative whole-formula advance is outside the public metric contract",
-                              spans:nodes[request.notation.draft.root]?.origin.spans ?? [])
+        for path in box.paths {
+            try charge(path.drawing.elementCount + 1)
+            try paint(path.paint, &operations) {
+                if let axis = path.mirror { try Self.beginMirror(axis, &$0) }
+                $0.append(.pushState)
+                $0.append(.clip(try .init(origin: .init(x: DrawingPoints(path.drawing.clip.minX), y: DrawingPoints(path.drawing.clip.minY)),
+                    width: DrawingPoints(path.drawing.clip.maxX - path.drawing.clip.minX),
+                    height: DrawingPoints(path.drawing.clip.maxY - path.drawing.clip.minY))))
+                $0.append(.fillPath(try path.drawing.elements(), node: path.node))
+                $0.append(.popState)
+                if path.mirror != nil { $0.append(.popState) }
+            }
         }
-        let axisSize: DrawingPoints
-        if request.profile == .openTypeO1 { axisSize = request.nominalSize }
-        else {
-            let rootStyle = try rootMathStyle()
-            axisSize = try metrics.size(for:rootStyle,nominal:request.nominalSize)
-        }
+        let drawn = [box.ink, box.hiddenInk].compactMap { $0 }
+        let ink = drawn.dropFirst().reduce(drawn.first) { $0?.union($1) } ?? Ink(minX:0,minY:0,maxX:0,maxY:0)
+        // A negative whole-formula advance is clamped to zero, as on KaTeX fonts.
+        if box.width < 0 { box.width = 0 }
+        let axisSize = try metrics.size(for:rootMathStyle(),nominal:request.nominalSize)
         let formula = try FormulaMetrics(advance:DrawingPoints(box.width),ascent:DrawingPoints(max(0,box.top)),descent:DrawingPoints(max(0,-box.bottom)),
             mathAxis:metrics.data.points(metrics.data.length(.axisHeight),at:axisSize),
             inkBounds:.init(origin:.init(x:DrawingPoints(ink.minX),y:DrawingPoints(ink.minY)),width:DrawingPoints(ink.maxX-ink.minX),height:DrawingPoints(ink.maxY-ink.minY)))
         let list = try DisplayList(profile:request.profile,resources:hasMixed ? request.resources : metrics.closure,metrics:formula,
-            producer:.layoutEngine(revision:hasMixed ? (request.profile == .openTypeMacroSharedV15 ? "RC1.S2.C.opentype-layout.shared-text.v15" : (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15) ? "RC1.S2.C.opentype-layout.shared-text.v14" : (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)) ? "RC1.S2.C.opentype-layout.shared-text.v13" : (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15))) ? "RC1.S2.C.opentype-layout.shared-text.v12" : request.profile == .openTypeMacroSharedV11 ? "RC1.S2.C.opentype-layout.shared-text.v11" : request.profile == .openTypeMacroSharedV10 ? "RC1.S2.C.opentype-layout.shared-text.v10" : request.profile == .openTypeMacroSharedV9 ? "RC1.S2.C.opentype-layout.shared-text.v9" : request.profile == .openTypeMacroSharedV8 ? "RC1.S2.C.opentype-layout.shared-text.v8" : request.profile == .openTypeMacroSharedV7 ? "RC1.S2.C.opentype-layout.shared-text.v7" : request.profile == .openTypeMacroSharedV6 ? "RC1.S2.C.opentype-layout.shared-text.v6" : request.profile == .openTypeMacroSharedV5 ? "RC1.S2.C.opentype-layout.shared-text.v5" : request.profile == .openTypeMacroSharedV4 ? "RC1.S2.C.opentype-layout.shared-text.v4" : request.profile == .openTypeMacroSharedV3 ? "RC1.S2.C.opentype-layout.shared-text.v3" : request.profile == .openTypeMacroSharedV1 ? "RC1.S2.C.opentype-layout.shared-text.v1" : mixedScope == .expandedRuledFractionsAndEmptyV1 ? "S2.C.STIX-unicode-fraction.v1" : mixedScope == .ruledFractionsAndEmptyV1 ? "S1.C.STIX-mixed-fraction.v1" : mixedExpanded ? "E26.C.STIX-mixed-text.v2" : "E26.C.STIX-mixed-text.v1") : textResources == nil ? OpenTypeLayout.revision(for:request.profile) : textResources?.revision == TextOpenTypeUnicodeResourcePolicy.revision ? "E26.C.opentype-unicode-text.v2" : "E26.C.opentype-text-layout.v1"),operations:operations,budgets:request.notation.budgets,
+            producer:.layoutEngine(revision:hasMixed ? "RC1.S2.C.opentype-layout.shared-text.v15" : OpenTypeLayout.revision(for:request.profile)),operations:operations,budgets:request.notation.budgets,
             knownNodes:Set(nodes.keys))
         selections = box.selections
         constructionSelections = box.constructionSelections
@@ -427,9 +400,179 @@ private struct OpenTypeWorker {
         guard n >= 0, n <= work else { throw ContractError.limitExceeded("O1 aggregate geometry work") }
         work -= n
     }
+    /// KaTeX's phantom.js, smash.js and lap.js over the laid-out body.
+    private mutating func boxCommand(_ intent: BoxIntent, body: OpenTypeBox, size: DrawingPoints, node: NodeID) throws -> OpenTypeBox {
+        func shifted(_ body: OpenTypeBox, up: Double) throws -> OpenTypeBox {
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            try append(content, to: &box, y: up)
+            box.width = content.width; box.logicalTop = content.top + up; box.logicalBottom = content.bottom + up
+            return box
+        }
+        switch intent {
+        case .raised(let length):
+            return try shifted(body, up: OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings))
+        case .verticallyCentered:
+            let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+            return try shifted(body, up: -0.5 * ((body.top - axis) - (-body.bottom + axis)))
+        case .shadowed(let atomClass):
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            try append(content, to: &box, x: 0.02 * size.value, y: -0.01 * size.value)
+            try append(content, to: &box)
+            box.width = content.width; box.logicalTop = content.top; box.logicalBottom = content.bottom
+            box.atomClass = atomClass
+            return box
+        case .reflected:
+            let content = Self.atomic(body)
+            return Self.mirrored(content, about: content.width / 2)
+        case .phantom:
+            // A fragment: invisible, and its atoms stay in the enclosing math list.
+            var box = Self.invisible(body)
+            box.fragments = body.fragments?.map(Self.invisible)
+            return box
+        case .horizontalPhantom:
+            var box = Self.atomic(Self.invisible(body)); box.logicalTop = 0; box.logicalBottom = 0
+            return box
+        case .verticalPhantom:
+            var box = Self.atomic(Self.invisible(body)); box.width = 0
+            return box
+        case .smash(let height, let depth):
+            var box = Self.atomic(body)
+            let top = height ? 0 : box.top, bottom = depth ? 0 : box.bottom
+            if let ink = box.ink {
+                box.hiddenInk = box.hiddenInk.map { $0.union(ink) } ?? ink
+                box.ink = Ink(minX:ink.minX,minY:min(top,bottom),maxX:ink.maxX,maxY:max(top,bottom))
+            }
+            box.logicalTop = max(top,bottom); box.logicalBottom = min(top,bottom)
+            return box
+        case .lap(let alignment):
+            let content = Self.atomic(body)
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            let shift = switch alignment {
+            case .left: -content.width
+            case .center: -content.width / 2
+            case .right: 0.0
+            }
+            try append(content, to: &box, x: shift)
+            box.width = 0
+            return box
+        case .framed(let background, let ruled, let border):
+            // enclose.ts: fboxsep (0.3em) on every side, plus fboxrule (0.04em)
+            // above and below when ruled; the rule runs inside the box's edge.
+            let content = Self.atomic(body)
+            let em = size.value, sep = 0.3 * em, rule = ruled ? settings.rule(0.04 * em, em: em) : 0
+            let width = content.width + 2 * sep, top = content.top + sep + rule, bottom = content.bottom - sep - rule
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            let pieces = (background?.paint != nil ? 1 : 0) + (ruled ? 4 : 0)
+            guard remainingRules >= pieces else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= pieces
+            if let paint = background?.paint {
+                box.backgrounds.append(.init(x: 0, y: bottom, width: width, height: top - bottom, node: node, paint: paint))
+            }
+            if ruled {
+                let paint = border?.paint
+                box.rules.append(.init(x: 0, y: bottom, width: width, height: rule, node: node, paint: paint))
+                box.rules.append(.init(x: 0, y: top - rule, width: width, height: rule, node: node, paint: paint))
+                box.rules.append(.init(x: 0, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node, paint: paint))
+                box.rules.append(.init(x: width - rule, y: bottom + rule, width: rule, height: top - bottom - 2 * rule, node: node, paint: paint))
+            }
+            if pieces > 0 { box.ink = Ink(minX: 0, minY: bottom, maxX: width, maxY: top) }
+            try append(content, to: &box, x: sep)
+            box.width = width; box.logicalTop = top; box.logicalBottom = bottom
+            return box
+        case .enclosed(let notation, let characterBox):
+            let content = Self.atomic(body)
+            let em = size.value
+            let xHeight = try metrics.data.points(metrics.data.length(.accentBaseHeight), at: size).value
+            let rule = settings.rule(try metrics.data.points(metrics.data.length(.fractionRuleThickness), at: size).value, em: em)
+            let plan = EncloseGeometry.plan(notation, characterBox: characterBox, body: content.width,
+                height: content.top, depth: -content.bottom, em: em, xHeight: xHeight, rule: rule,
+                lineWeight: 0.06 * em, clearance: 0.35 * xHeight)
+            let pieces = plan.rules.count + plan.polygons.reduce(0) { $0 + $1.count + 1 }
+            guard remainingRules >= pieces else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= pieces
+            var box = OpenTypeBox()
+            box.spacingStyle = content.spacingStyle; box.spacingSize = content.spacingSize
+            for r in plan.rules {
+                box.rules.append(.init(x: r.x, y: r.y, width: r.width, height: r.height, node: node))
+                let ink = Ink(minX: r.x, minY: r.y, maxX: r.x + r.width, maxY: r.y + r.height)
+                box.ink = box.ink.map { $0.union(ink) } ?? ink
+            }
+            for polygon in plan.polygons {
+                box.polygons.append(.init(vertices: try polygon.map { try MathPoint(x: DrawingPoints($0.x), y: DrawingPoints($0.y)) },
+                                          x: 0, y: 0, node: node))
+                let ink = Ink(minX: polygon.map(\.x).min()!, minY: polygon.map(\.y).min()!,
+                              maxX: polygon.map(\.x).max()!, maxY: polygon.map(\.y).max()!)
+                box.ink = box.ink.map { $0.union(ink) } ?? ink
+            }
+            // The strokes of \cancel never change the box: its measures stay the body's.
+            let strokesOnly = [.upDiagonalStrike, .downDiagonalStrike, .crossStrike].contains(notation)
+            if strokesOnly, let ink = box.ink { box.hiddenInk = ink; box.ink = nil }
+            try append(content, to: &box, x: plan.bodyX)
+            box.width = plan.width; box.logicalTop = plan.height; box.logicalBottom = -plan.depth
+            if strokesOnly { box.logicalTop = content.top; box.logicalBottom = content.bottom }
+            return box
+        }
+    }
+
+    /// One ordinary atom, as KaTeX's makeSpan(["mord"], …) wrapper.
+    private static func atomic(_ body: OpenTypeBox) -> OpenTypeBox {
+        var box = body
+        box.atomClass = .ordinary; box.fragments = nil; box.isExplicitGlue = false; box.isClasslessMiddle = false
+        box.anchor = nil; box.accentScriptBase = nil; box.operatorItalicCorrection = nil
+        return box
+    }
+
+    private static func beginMirror(_ axis: Double, _ operations: inout [DisplayOperation]) throws {
+        operations.append(.pushState)
+        operations.append(.transform(try AffineTransform(a: -1, b: 0, c: 0, d: 1,
+            translation: .init(x: DrawingPoints(2 * axis), y: DrawingPoints(0)))))
+    }
+
+    /// reflectbox.ts: the box mirrored about the vertical line at `axis`.
+    /// Rules and polygons are mirrored in place; a glyph or path carries the
+    /// mirror, and two mirrors make a shift.
+    private static func mirrored(_ body: OpenTypeBox, about axis: Double) -> OpenTypeBox {
+        var box = body
+        func flip(_ x: Double) -> Double { 2 * axis - x }
+        box.glyphs = body.glyphs.map { p in
+            let shift = p.mirror.map { 2 * (axis - $0) } ?? 0
+            var placed = OpenTypePlacement(glyph:p.glyph,size:p.size,x:p.x+shift,y:p.y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)
+            placed.paint = p.paint; placed.mirror = p.mirror == nil ? axis : nil
+            return placed
+        }
+        box.paths = body.paths.map { p in
+            let shift = p.mirror.map { 2 * (axis - $0) } ?? 0
+            return .init(drawing: p.drawing.translated(shift, 0), node: p.node, paint: p.paint, mirror: p.mirror == nil ? axis : nil)
+        }
+        box.rules = body.rules.map { .init(x:flip($0.x)-$0.width,y:$0.y,width:$0.width,height:$0.height,node:$0.node,paint:$0.paint) }
+        box.backgrounds = body.backgrounds.map { .init(x:flip($0.x)-$0.width,y:$0.y,width:$0.width,height:$0.height,node:$0.node,paint:$0.paint) }
+        box.polygons = body.polygons.map { p in
+            .init(vertices: p.vertices.map { (try? MathPoint(x: DrawingPoints(-$0.x.value), y: $0.y)) ?? $0 },
+                  x: flip(p.x), y: p.y, node: p.node, paint: p.paint)
+        }
+        func ink(_ i: Ink?) -> Ink? { i.map { Ink(minX: flip($0.maxX), minY: $0.minY, maxX: flip($0.minX), maxY: $0.maxY) } }
+        box.ink = ink(body.ink); box.hiddenInk = ink(body.hiddenInk)
+        return box
+    }
+
+    /// The same measures with nothing drawn.
+    private static func invisible(_ body: OpenTypeBox) -> OpenTypeBox {
+        var box = body
+        let top = body.top, bottom = body.bottom
+        box.glyphs = []; box.rules = []; box.backgrounds = []; box.polygons = []; box.paths = []; box.ink = nil; box.hiddenInk = nil
+        box.logicalTop = top; box.logicalBottom = bottom
+        return box
+    }
+
     private mutating func append(_ child: OpenTypeBox, to box: inout OpenTypeBox, x: Double = 0, y: Double = 0) throws {
-        try charge(child.glyphs.count + child.rules.count + child.selections.count + child.polygons.count)
-        if common { try charge(child.constructionSelections.count) }
+        try charge(child.glyphs.count + child.rules.count + child.backgrounds.count + child.selections.count + child.polygons.count + child.paths.count)
+        try charge(child.constructionSelections.count)
         if structural {
             try charge(child.fixedSelections.count)
             guard child.unresolvedMiddles <= 16_384-box.unresolvedMiddles else {
@@ -437,20 +580,26 @@ private struct OpenTypeWorker {
             }
             box.unresolvedMiddles += child.unresolvedMiddles
         }
-        if physicalAccents {
+        if structural {
             try charge(child.physicalSelections.count)
             guard child.physicalSelections.count <= 16_384-box.physicalSelections.count else {
                 throw ContractError.limitExceeded("W26 physical accent inspection records")
             }
             for selection in child.physicalSelections { box.physicalSelections.append(try selection.translated(x:x,y:y)) }
         }
-        for p in child.glyphs { box.glyphs.append(.init(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)) }
-        for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node)) }
-        for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node)) }
+        for p in child.glyphs {
+            var placed = OpenTypePlacement(glyph:p.glyph,size:p.size,x:p.x+x,y:p.y+y,node:p.node,font:p.font,clusterNodes:p.clusterNodes,clusterSpans:p.clusterSpans)
+            placed.paint = p.paint; placed.mirror = p.mirror.map { $0 + x }; box.glyphs.append(placed)
+        }
+        for p in child.rules { box.rules.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
+        for p in child.paths { box.paths.append(.init(drawing: p.drawing.translated(x, y), node: p.node, paint: p.paint, mirror: p.mirror.map { $0 + x })) }
+        for p in child.backgrounds { box.backgrounds.append(.init(x:p.x+x,y:p.y+y,width:p.width,height:p.height,node:p.node,paint:p.paint)) }
+        for p in child.polygons { box.polygons.append(.init(vertices:p.vertices,x:p.x+x,y:p.y+y,node:p.node,paint:p.paint)) }
         for selection in child.selections { box.selections.append(try selection.translated(x:x,y:y)) }
         for selection in child.constructionSelections { box.constructionSelections.append(try selection.translated(x:x,y:y)) }
         for selection in child.fixedSelections { box.fixedSelections.append(try selection.translated(x:x,y:y)) }
         if let ink = child.ink?.translated(x,y) { box.ink = box.ink.map { $0.union(ink) } ?? ink }
+        if let hidden = child.hiddenInk?.translated(x,y) { box.hiddenInk = box.hiddenInk.map { $0.union(hidden) } ?? hidden }
         if let top = child.logicalTop { box.logicalTop = max(box.logicalTop ?? top+y,top+y) }
         if let bottom = child.logicalBottom { box.logicalBottom = min(box.logicalBottom ?? bottom+y,bottom+y) }
     }
@@ -482,11 +631,13 @@ private struct OpenTypeWorker {
         }
         // Explicit declarations remain noncramped. Keep this size read
         // before kind dispatch, including unsupported-node failures.
-        let style = node.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? inherited
-        let size = try metrics.size(for:style.math,nominal:request.nominalSize)
+        var style = node.mathStyle.map { inherited.explicit($0) } ?? inherited
+        if let textSize = node.mathSize { style = style.sized(textSize) }
+        let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let first = values.count
         if let run = mixedRuns[id] {
             guard mixedExpanded || size == request.nominalSize else { throw Unsupported(message:"Styled text at a scaled math size is not selected",spans:node.origin.spans) }
+            guard mixedExpanded || style.size == .normalsize else { throw Unsupported(message:"Styled text under a sizing command is not selected",spans:node.origin.spans) }
             let scale = size.value / request.nominalSize.value
             guard scale.isFinite, scale > 0 else { throw ContractError.limitExceeded("Unrepresentable text scale") }
             var box = OpenTypeBox(); box.width = run.advance * scale; box.atomClass = .ordinary
@@ -507,7 +658,33 @@ private struct OpenTypeWorker {
             var box = OpenTypeBox(); box.atomClass = .ordinary; box.spacingStyle = style.math; box.spacingSize = size
             values.append(box); return
         }
-        if everyday, node.glueIntent != nil || node.spaceIntent != nil {
+        if let rule = node.rule {
+            func points(_ length: FeatureLength) throws -> Double {
+                try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings)
+            }
+            let width = try points(rule.width), height = try points(rule.height), shift = try rule.shift.map(points) ?? 0
+            guard remainingRules >= 1 else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+            remainingRules -= 1
+            var box = OpenTypeBox(); box.spacingStyle = style.math; box.spacingSize = size
+            // An empty rule (\\vdots's strut) is only its extent.
+            if width != 0 && height != 0 {
+                box.rules.append(.init(x: 0, y: shift, width: width, height: height, node: node.id))
+                box.ink = Ink(minX: 0, minY: shift, maxX: width, maxY: shift + height)
+            }
+            box.width = width; box.logicalTop = shift + height; box.logicalBottom = shift
+            values.append(box); return
+        }
+        if let kern = node.kern {
+            var box = OpenTypeBox(); box.isExplicitGlue = true
+            box.spacingStyle = style.math; box.spacingSize = size
+            switch kern {
+            case .length(let length):
+                box.width = try OpenTypeSourceLength.points(length, nominal: request.nominalSize, local: size, data: metrics.data, settings: settings)
+            case .spacingGlyph(let width): box.width = width * size.value
+            }
+            values.append(box); return
+        }
+        if node.glueIntent != nil || node.spaceIntent != nil {
             guard case .row(let children) = node.kind, children.isEmpty,
                   !(node.glueIntent != nil && node.spaceIntent != nil) else {
                 throw ContractError.invalid("W24 explicit space requires its original classless empty-row intent")
@@ -517,7 +694,8 @@ private struct OpenTypeWorker {
             if let glue = node.glueIntent {
                 box.width = try OpenTypeExplicitSpaceGeometry.advance(glue,localSize:size)
             } else if let space = node.spaceIntent {
-                box.width = try OpenTypeExplicitSpaceGeometry.advance(space,localSize:size,nominalSize:request.nominalSize)
+                box.width = try OpenTypeExplicitSpaceGeometry.advance(space,localSize:size,
+                    nominalSize:metrics.size(for:.text,at:style.size,nominal:request.nominalSize))
             }
             values.append(box); return
         }
@@ -526,8 +704,8 @@ private struct OpenTypeWorker {
             $0.kind.recipe == .fixedAccent || OpenTypeAccentPolicy.stretches($0.kind)
         } ?? false)
         let isSegmentDecoration = structural && (node.decorationIntent?.kind == .overlinesegment || node.decorationIntent?.kind == .underlinesegment)
-        let isAdditionalDecoration = physicalDecorations && node.decorationIntent.map { OpenTypeW26DecorationContract.decorationScalars[$0.kind] != nil } == true
-        if common, (!isRuleDecoration && !isAccentDecoration && !isSegmentDecoration && !isAdditionalDecoration && node.decorationIntent != nil) || node.glueIntent != nil || node.spaceIntent != nil {
+        let isAdditionalDecoration = structural && node.decorationIntent.map { OpenTypeW26DecorationContract.decorationScalars[$0.kind] != nil } == true
+        if (!isRuleDecoration && !isAccentDecoration && !isSegmentDecoration && !isAdditionalDecoration && node.decorationIntent != nil) || node.glueIntent != nil || node.spaceIntent != nil {
             throw Unsupported(message:"W23 decoration/explicit glue/space geometry not implemented",spans:node.origin.spans)
         }
         switch node.kind {
@@ -535,50 +713,50 @@ private struct OpenTypeWorker {
             if structural, node.delimiterIntent != nil {
                 values.append(try standaloneDelimiter(node,style:style,size:size)); return
             }
-            if common, node.delimiterIntent != nil {
+            if node.delimiterIntent != nil {
                 throw Unsupported(message:"W23 standalone fixed/middle delimiter geometry not implemented",spans:node.origin.spans)
             }
             var box = try atom(id,style:style,size:size,dotlessOwner:dotlessOwner)
-            if common { box.spacingStyle = style.math }
-            if everyday { box.spacingSize = size }
+            box.spacingStyle = style.math
+            box.spacingSize = size
             values.append(box)
-        case .largeOperator where common:
+        case .largeOperator:
             var box = try largeOperator(node,style:style,size:size); box.spacingStyle = style.math
-            if everyday { box.spacingSize = size }
+            box.spacingSize = size
             values.append(box)
         case .group(let child):
             pending.append(.finish(node,style,size,first,1))
             let childStyle: OpenTypeStyle
             if isAdditionalDecoration, node.decorationIntent?.kind.recipe == .brace {
-                childStyle = .init(math:.display,cramped:false)
+                childStyle = style.explicit(.display)
             } else {
                 childStyle = (isRuleDecoration && node.decorationIntent?.kind == .overline)
                     || ((isAccentDecoration || isSegmentDecoration || isAdditionalDecoration) && node.decorationIntent?.kind.placement == .above)
-                    ? OpenTypeStyle(math:style.math,cramped:true):style
+                    ? OpenTypeStyle(math:style.math,cramped:true,size:style.size):style
             }
             let eligible: NodeID?
-            if physicalAccents, isAccentDecoration, let intent = node.decorationIntent,
+            if structural, isAccentDecoration, let intent = node.decorationIntent,
                intent.kind.placement == .above, intent.nucleus == .character { eligible = node.id }
-            else if physicalAccents, node.decorationIntent == nil, node.operatorIntent == nil { eligible = dotlessOwner }
+            else if structural, node.decorationIntent == nil, node.operatorIntent == nil { eligible = dotlessOwner }
             else { eligible = nil }
             pending.append(.enter(child,childStyle,depth+1,eligible))
         case .row(let children):
             if let fence = node.fenceIntent {
-                guard request.profile == .openTypeO3 || common, children == [fence.left,fence.body,fence.right] else {
+                guard children == [fence.left,fence.body,fence.right] else {
                     throw Unsupported(message:"Fence requires exact original O3 children",spans:node.origin.spans)
                 }
                 pending.append(.finish(node,style,size,first,1))
                 pending.append(.enter(fence.body,style,depth+1,nil))
             } else {
                 pending.append(.finish(node,style,size,first,children.count))
-                let eligible = physicalAccents && children.count == 1 && node.operatorIntent == nil ? dotlessOwner:nil
+                let eligible = structural && children.count == 1 && node.operatorIntent == nil ? dotlessOwner:nil
                 for child in children.reversed() { pending.append(.enter(child,style,depth+1,eligible)) }
             }
         case .fraction(let numerator, let denominator, let forced, let bar):
-            guard structural || ([.openTypeO2,.openTypeO3,.openTypeW23,.openTypeW24,.openTypeMacroStructuresV1,.openTypeMacroStructuresV2,.openTypeMacroDefinitionsV1,.openTypeMacroDefinitionsV2,.openTypeMacroBuiltinsV1].contains(request.profile) && bar) else {
+            guard structural || bar else {
                 throw Unsupported(message:"Fraction requires the finite O2 ruled-fraction profile",spans:node.origin.spans)
             }
-            if common && !structural, let intent = node.generalizedFractionIntent,
+            if !structural, let intent = node.generalizedFractionIntent,
                intent.thickness != .defaultRule || intent.leftDelimiterID != nil || intent.rightDelimiterID != nil {
                 throw Unsupported(message:"W23 generalized fraction geometry not implemented",spans:node.origin.spans)
             }
@@ -586,13 +764,13 @@ private struct OpenTypeWorker {
             pending.append(.finish(node,style,size,first,2))
             pending.append(.enter(denominator,local.denominator,depth+1,nil))
             pending.append(.enter(numerator,local.numerator,depth+1,nil))
-        case .radical(let body, let index) where common:
+        case .radical(let body, let index):
             pending.append(.finish(node,style,size,first,index == nil ? 1:2))
-            if let index { pending.append(.enter(index,.init(math:.scriptScript,cramped:false),depth+1,nil)) }
-            pending.append(.enter(body,.init(math:style.math,cramped:true),depth+1,nil))
+            if let index { pending.append(.enter(index,style.explicit(.scriptScript),depth+1,nil)) }
+            pending.append(.enter(body,.init(math:style.math,cramped:true,size:style.size),depth+1,nil))
         case .table(let rows, let intent) where structural:
             try TableContract.validate(rows:rows,intent:intent,budgets:request.notation.budgets)
-            if !structuralV2, let authoring = intent.authoring,
+            if !structural, let authoring = intent.authoring,
                !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
                 throw Unsupported(message:"Table rules require a separately implemented native construction policy",spans:node.origin.spans)
             }
@@ -602,13 +780,13 @@ private struct OpenTypeWorker {
                 count += row.count
             }
             pending.append(.finish(node,style,size,first,count))
-            let cellStyle = OpenTypeStyle(math:intent.cellStyle,cramped:false)
+            let cellStyle = style.explicit(intent.cellStyle)
             for row in rows.reversed() { for cell in row.reversed() {
                 pending.append(.enter(cell,cellStyle,depth+1,nil))
             } }
-        case .scripts(let base, let lower, let upper, let placement) where placement == .side || common:
-            if physicalDecorations, placement == .limits, let side = try braceBasePlacement(base) {
-                guard (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)))))))))))))) else {
+        case .scripts(let base, let lower, let upper, let placement):
+            if structural, placement == .limits, let side = try braceBasePlacement(base) {
+                guard request.profile == .openTypeSharedText else {
                     throw Unsupported(message:"W26 brace/bracket label limits remain explicitly unimplemented; original children retained",spans:node.origin.spans)
                 }
                 guard (side == .above && upper != nil && lower == nil) || (side == .below && lower != nil && upper == nil) else {
@@ -618,7 +796,8 @@ private struct OpenTypeWorker {
             pending.append(.finish(node,style,size,first,1+(upper == nil ? 0:1)+(lower == nil ? 0:1)))
             // The old worker visits upper before lower, although the
             // notation carrier lists lower before upper.
-            if let lower { pending.append(.enter(lower,style.lower,depth+1,nil)) }
+            // cd.ts cdlabel: both labels of a vertical arrow in style.sup().
+            if let lower { pending.append(.enter(lower,node.arrow?.isVertical == true ? style.upper : style.lower,depth+1,nil)) }
             if let upper { pending.append(.enter(upper,style.upper,depth+1,nil)) }
             pending.append(.enter(base,style,depth+1,nil))
         default:
@@ -647,39 +826,45 @@ private struct OpenTypeWorker {
         var result: OpenTypeBox
         switch node.kind {
         case .group:
+            if let intent = node.boxIntent {
+                result = try boxCommand(intent, body: children[0], size: size, node: node.id)
+                break
+            }
             if structural, let decoration = node.decorationIntent {
                 if decoration.kind == .overline || decoration.kind == .underline {
                     result = try ruleDecoration(node,kind:decoration.kind,body:children[0],size:size)
                 } else if decoration.kind == .overlinesegment || decoration.kind == .underlinesegment {
                     result = try segmentDecoration(node,intent:decoration,body:children[0],size:size)
-                } else if physicalDecorations, OpenTypeW26DecorationContract.decorationScalars[decoration.kind] != nil {
+                } else if structural, OpenTypeW26DecorationContract.decorationScalars[decoration.kind] != nil {
                     result = try additionalDecoration(node,intent:decoration,body:children[0],style:style,size:size)
                 } else {
                     result = try accent(node,intent:decoration,body:children[0],style:style,size:size)
                 }
                 break
             }
-            var box = children[0]; box.atomClass = common ? node.atomClassOverride ?? .ordinary : .ordinary
-            if common, node.operatorIntent != nil { box.atomClass = .operator }
-            if everyday { box.fragments = nil; box.isExplicitGlue = false; box.isClasslessMiddle = false }
-            if everyday, node.operatorIntent?.definition?.kind == .operatorNameBody {
+            var box = children[0]; box.atomClass = node.atomClassOverride ?? .ordinary
+            if node.operatorIntent != nil { box.atomClass = .operator }
+            box.fragments = nil; box.isExplicitGlue = false; box.isClasslessMiddle = false
+            if node.operatorIntent?.definition?.kind == .operatorNameBody {
                 box.anchor = nil; box.operatorItalicCorrection = 0
             }
             result = box
         case .row:
-            if let fence = node.fenceIntent {
+            if node.mathChoice == true {
+                result = children[style.math.mathChoiceIndex]
+            } else if let fence = node.fenceIntent {
                 result = try buildFence(node,fence:fence,body:children[0],style:style,size:size)
             } else {
                 var box = try row(children,style:style,size:size)
-                if common, let override = node.atomClassOverride { box.atomClass = override }
-                if common, node.operatorIntent != nil { box.atomClass = .operator }
-                if everyday, node.atomClassOverride != nil || node.operatorIntent != nil {
+                if let override = node.atomClassOverride { box.atomClass = override }
+                if node.operatorIntent != nil { box.atomClass = .operator }
+                if node.atomClassOverride != nil || node.operatorIntent != nil {
                     box.fragments = nil; box.isExplicitGlue = false
                 }
-                if (textResources != nil || hasMixed), node.textIntent?.scopeContent != nil {
+                if hasMixed, node.textIntent?.scopeContent != nil {
                     box.fragments = nil; box.isExplicitGlue = false; box.atomClass = .ordinary
                 }
-                if everyday, node.operatorIntent?.definition?.kind == .operatorNameBody {
+                if node.operatorIntent?.definition?.kind == .operatorNameBody {
                     box.anchor = nil; box.operatorItalicCorrection = 0
                 }
                 result = box
@@ -691,25 +876,125 @@ private struct OpenTypeWorker {
             } else {
                 result = try fraction(node.id,numerator:children[0],denominator:children[1],style:style.fraction(forced))
             }
-        case .radical(_, let index) where common:
+        case .radical(_, let index):
             result = try radical(node,body:children[0],degree:index == nil ? nil:children[1],style:style,size:size)
         case .table(let rows, let intent) where structural:
-            result = try table(node,rows:rows,intent:intent,children:children,ownerSize:size)
-        case .scripts(let base, let lower, let upper, let placement) where placement == .side || common:
+            result = try table(node,rows:rows,intent:intent,children:children,ownerSize:size,textSize:style.size)
+        case .scripts(let base, let lower, let upper, _) where node.stacked != nil:
+            result = try stackedScript(node, base: base, children[0], upper: upper == nil ? nil : children[1],
+                                       lower: lower == nil ? nil : children[upper == nil ? 1 : 2], size: size)
+        case .scripts(_, .some, .some, _) where node.arrow?.isVertical == true:
+            let labelSize = try metrics.size(for: style.upper.math, at: style.size, nominal: request.nominalSize)
+            result = try diagramVerticalArrow(arrow: children[0], left: children[2], right: children[1], size: size, labelSize: labelSize)
+        case .scripts(_, let lower, .some, _) where node.arrow != nil:
+            let labelSize = try metrics.size(for: style.upper.math, at: style.size, nominal: request.nominalSize)
+            result = try extensibleArrow(node, upper: children[1], lower: lower == nil ? nil : children[2], size: size, labelSize: labelSize)
+        case .scripts(let base, let lower, let upper, let placement):
             let above = upper == nil ? nil:children[1]
             let below = lower == nil ? nil:children[upper == nil ? 1:2]
-            if (request.profile == .openTypeRC1BraceLabelsV1 || (request.profile == .openTypeMacroSharedV1 || request.profile == .openTypeMacroSharedV2 || (request.profile == .openTypeMacroSharedV3 || (request.profile == .openTypeMacroSharedV4 || (request.profile == .openTypeMacroSharedV5 || (request.profile == .openTypeMacroSharedV6 || (request.profile == .openTypeMacroSharedV7 || (request.profile == .openTypeMacroSharedV8 || (request.profile == .openTypeMacroSharedV9 || (request.profile == .openTypeMacroSharedV10 || (request.profile == .openTypeMacroSharedV11 || (request.profile == .openTypeMacroSharedV12 || (request.profile == .openTypeMacroSharedV13 || (request.profile == .openTypeMacroSharedV14 || request.profile == .openTypeMacroSharedV15)))))))))))))), placement == .limits,
+            if request.profile == .openTypeSharedText, placement == .limits,
                let side = try braceBasePlacement(base), let label = side == .above ? above : below {
                 result = try braceLabel(base:children[0],label:label,placement:side,size:size)
-            } else if common, try usesLimits(base:base,placement:placement,style:style.math) {
+            } else if try usesLimits(base:base,placement:placement,style:style.math) {
                 result = try limits(base:children[0],upper:above,lower:below,size:size)
             } else { result = try scripts(base:children[0],upper:above,lower:below,style:style,size:size,sourceBase:base) }
         default:
             throw ContractError.invalid("O1 traversal reduction kind")
         }
-        if common { result.spacingStyle = style.math }
-        if everyday { result.spacingSize = size }
+        if let paint = node.color?.paint { result = Self.painted(result, paint) }
+        result.spacingStyle = style.math
+        result.spacingSize = size
         values.append(result)
+    }
+
+    /// mclass.ts \overset, \underset and \stackrel over the face's limits:
+    /// \stackrel centres a single-symbol base on the axis.
+    private mutating func stackedScript(_ node: NotationNode, base id: NodeID, _ base: OpenTypeBox,
+                                        upper: OpenTypeBox?, lower: OpenTypeBox?, size: DrawingPoints) throws -> OpenTypeBox {
+        guard let stacked = node.stacked else { throw ContractError.invalid("Missing stacked script") }
+        var current = id, symbol = false
+        for _ in 0..<128 {
+            guard let child = nodes[current], child.operatorIntent == nil, child.atomClassOverride == nil else { break }
+            switch child.kind {
+            case .atom(let text, _, _, _): symbol = text.unicodeScalars.count == 1
+            case .group(let next): current = next; continue
+            case .row(let ids) where ids.count == 1: current = ids[0]; continue
+            default: break
+            }
+            break
+        }
+        var shift = 0.0
+        if stacked.shiftsSymbolBase, symbol {
+            let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+            shift = axis - (base.top + base.bottom) / 2
+        }
+        // A fresh box drops the base's italic correction, as op.ts's slant is 0 off a symbol.
+        var plain = OpenTypeBox(); plain.width = base.width
+        plain.spacingStyle = base.spacingStyle; plain.spacingSize = base.spacingSize
+        try append(base, to: &plain, y: shift)
+        plain.logicalTop = base.top + shift; plain.logicalBottom = base.bottom + shift
+        var result = try limits(base: plain, upper: upper, lower: lower, size: size)
+        result.atomClass = node.atomClassOverride ?? .ordinary
+        return result
+    }
+
+    /// cd.ts's vertical arrow: the \Big arrow and a label on either side.
+    private mutating func diagramVerticalArrow(arrow: OpenTypeBox, left: OpenTypeBox, right: OpenTypeBox,
+                                               size: DrawingPoints, labelSize: DrawingPoints) throws -> OpenTypeBox {
+        var result = OpenTypeBox()
+        result.spacingStyle = arrow.spacingStyle; result.spacingSize = arrow.spacingSize
+        try append(Self.atomic(arrow), to: &result)
+        for (label, isLeft) in [(left, true), (right, false)] {
+            let place = try DiagramArrowGeometry.label(left: isLeft, width: label.width, depth: -label.bottom,
+                arrowWidth: arrow.width, arrowDepth: -arrow.bottom, em: size.value, labelEm: labelSize.value,
+                strut: DiagramArrowGeometry.openTypeStrut)
+            try append(Self.atomic(label), to: &result, x: place.x, y: place.baseline)
+        }
+        result.width = arrow.width; result.logicalTop = arrow.top; result.logicalBottom = arrow.bottom
+        result.atomClass = .ordinary
+        return result
+    }
+
+    /// KaTeX's arrow.ts with its stretchy.ts paths, on the OpenType face's axis.
+    private mutating func extensibleArrow(_ node: NotationNode, upper: OpenTypeBox, lower: OpenTypeBox?,
+                                          size: DrawingPoints, labelSize: DrawingPoints) throws -> OpenTypeBox {
+        guard let arrow = node.arrow else { throw ContractError.invalid("Missing extensible arrow") }
+        let axis = try metrics.data.points(metrics.data.length(.axisHeight), at: size).value
+        let plan = try ExtensibleArrowGeometry.plan(arrow,
+            upper: .init(width: upper.width, height: upper.top, depth: -upper.bottom),
+            lower: lower.map { .init(width: $0.width, height: $0.top, depth: -$0.bottom) },
+            em: size.value, labelEm: labelSize.value, axis: axis)
+        let cost = plan.paths.reduce(0) { $0 + $1.elementCount + 1 }
+        guard remainingRules >= plan.paths.count else { throw ContractError.limitExceeded("W25 aggregate rule budget") }
+        remainingRules -= plan.paths.count
+        try charge(cost)
+        var result = OpenTypeBox()
+        try append(Self.atomic(upper), to: &result, x: plan.upperX, y: plan.upperBaseline)
+        var top = max(plan.arrowTop, plan.upperBaseline + upper.top)
+        var bottom = min(plan.arrowBottom, plan.upperBaseline + upper.bottom)
+        if let lower {
+            try append(Self.atomic(lower), to: &result, x: plan.lowerX, y: plan.lowerBaseline)
+            top = max(top, plan.lowerBaseline + lower.top); bottom = min(bottom, plan.lowerBaseline + lower.bottom)
+        }
+        for path in plan.paths {
+            result.paths.append(.init(drawing: path, node: node.id))
+            if let ink = try path.conservativeInk() { result.ink = result.ink.map { $0.union(ink) } ?? ink }
+        }
+        result.width = plan.width; result.logicalTop = top; result.logicalBottom = bottom
+        result.atomClass = .relation
+        return result
+    }
+
+    /// KaTeX's color.js: the paint reaches every drawn piece not already
+    /// painted by an inner color, fragments included.
+    private static func painted(_ box: OpenTypeBox, _ color: DisplayColor) -> OpenTypeBox {
+        var result = box
+        for i in result.glyphs.indices where result.glyphs[i].paint == nil { result.glyphs[i].paint = color }
+        for i in result.rules.indices where result.rules[i].paint == nil { result.rules[i].paint = color }
+        for i in result.polygons.indices where result.polygons[i].paint == nil { result.polygons[i].paint = color }
+        for i in result.paths.indices where result.paths[i].paint == nil { result.paths[i].paint = color }
+        result.fragments = box.fragments?.map { painted($0, color) }
+        return result
     }
 
     private mutating func atom(_ id: NodeID, style: OpenTypeStyle, size: DrawingPoints, dotlessOwner: NodeID?) throws -> OpenTypeBox {
@@ -717,10 +1002,9 @@ private struct OpenTypeWorker {
         var box = OpenTypeBox(); box.atomClass = atom.atomClass
         for scalar in atom.scalars {
             try charge(1)
-            let textLeaf = nodes[id]?.textIntent != nil && textResources != nil
-            let original = try textLeaf ? textResources!.glyph(for: scalar) : metrics.glyph(for: scalar)
+            let original = try metrics.glyph(for: scalar)
             let glyph: OpenTypeGlyphMeasurement
-            if physicalAccents, atom.scalars.count == 1, let owner = dotlessOwner,
+            if structural, atom.scalars.count == 1, let owner = dotlessOwner,
                let accent = nodes[owner], let intent = accent.decorationIntent,
                intent.nucleus == .character, intent.kind.placement == .above,
                let substitute = try metrics.physicalSubstitution(for:original.glyph,role:.aboveAccentDotlessBase) {
@@ -738,9 +1022,7 @@ private struct OpenTypeWorker {
                 let ink = Ink(minX:box.width+x,minY:y,maxX:box.width+x+w,maxY:y+h)
                 box.ink = box.ink.map { $0.union(ink) } ?? ink
             }
-            if !(textLeaf && scalar == 0xa0 && glyph.inkWidth.value == 0 && glyph.inkHeight.value == 0) {
-                box.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
-            }
+            box.glyphs.append(.init(glyph:glyph.glyph,size:size.value,x:box.width,y:0,node:id))
             box.width += try p(glyph.advance)
             if atom.scalars.count == 1 { box.anchor = .init(glyph:glyph.glyph,size:size.value) }
         }
@@ -748,83 +1030,78 @@ private struct OpenTypeWorker {
     }
 
     private mutating func row(_ boxes: [OpenTypeBox], style: OpenTypeStyle, size: DrawingPoints) throws -> OpenTypeBox {
-        if everyday {
-            var fragments: [OpenTypeBox] = []
-            try charge(boxes.count)
-            for box in boxes {
-                let count = box.fragments?.count ?? 1
-                guard count <= 16_384-fragments.count else {
-                    throw ContractError.limitExceeded("W24 row fragment node budget")
-                }
-                try charge(count)
-                if let children = box.fragments { fragments.append(contentsOf:children) }
-                else { fragments.append(box) }
+        var fragments: [OpenTypeBox] = []
+        try charge(boxes.count)
+        for box in boxes {
+            let count = box.fragments?.count ?? 1
+            guard count <= 16_384-fragments.count else {
+                throw ContractError.limitExceeded("W24 row fragment node budget")
             }
-            guard fragments.allSatisfy({ $0.fragments == nil }) else {
-                throw ContractError.invalid("W24 row requires flat atomic fragments")
-            }
-            let plan = try OpenTypeExplicitRowSpacing.plan(fragments.map {
-                .init(atomClass:($0.isExplicitGlue || $0.isClasslessMiddle) ? nil:$0.atomClass,
-                      style:$0.spacingStyle ?? style.math,localSize:$0.spacingSize ?? size)
-            })
-            var result = OpenTypeBox()
-            for i in fragments.indices {
-                result.width += plan.leading[i]
-                try append(fragments[i],to:&result,x:result.width)
-                result.width += fragments[i].width
-                guard result.width.isFinite else { throw ContractError.limitExceeded("W24 nonfinite signed row advance") }
-            }
-            result.fragments = fragments
-            result.isExplicitGlue = !fragments.isEmpty && fragments.allSatisfy(\.isExplicitGlue)
-            if fragments.count == 1 {
-                result.anchor = fragments[0].anchor
-                result.atomClass = plan.effectiveClasses[0] ?? .ordinary
-                result.operatorItalicCorrection = fragments[0].operatorItalicCorrection
-            }
-            return result
+            try charge(count)
+            if let children = box.fragments { fragments.append(contentsOf:children) }
+            else { fragments.append(box) }
         }
-        if common {
-            let classes = OpenTypeCommonSpacing.cancelled(boxes.map(\.atomClass))
-            var result = OpenTypeBox()
-            for i in boxes.indices {
-                if i > 0 {
-                    let rightStyle = boxes[i].spacingStyle ?? style.math
-                    let tight = rightStyle == .script || rightStyle == .scriptScript
-                    result.width += size.value * Double(OpenTypeCommonSpacing.mu(classes[i-1],classes[i],tight:tight))/18
-                }
-                let x = result.width
-                try append(boxes[i],to:&result,x:x); result.width += boxes[i].width
-            }
-            if boxes.count == 1 {
-                result.anchor = boxes[0].anchor; result.atomClass = classes[0]
-                result.operatorItalicCorrection = boxes[0].operatorItalicCorrection
-            }
-            return result
+        guard fragments.allSatisfy({ $0.fragments == nil }) else {
+            throw ContractError.invalid("W24 row requires flat atomic fragments")
         }
-        var classes = boxes.map(\.atomClass)
-        for i in classes.indices where classes[i] == .binary {
-            if i == 0 || [.binary,.relation].contains(classes[i-1]) { classes[i] = .ordinary }
-        }
-        for i in classes.indices where classes[i] == .binary {
-            if i == classes.count-1 || classes[i+1] == .relation { classes[i] = .ordinary }
-        }
+        let plan = try OpenTypeExplicitRowSpacing.plan(fragments.map {
+            .init(atomClass:($0.isExplicitGlue || $0.isClasslessMiddle) ? nil:$0.atomClass,
+                  style:$0.spacingStyle ?? style.math,localSize:$0.spacingSize ?? size)
+        })
         var result = OpenTypeBox()
-        for i in boxes.indices {
-            if i > 0 && !style.small {
-                let a = classes[i-1], b = classes[i]
-                if (a == .ordinary && b == .binary) || (a == .binary && b == .ordinary) { result.width += size.value * 4 / 18 }
-                else if (a == .ordinary && b == .relation) || (a == .relation && b == .ordinary) { result.width += size.value * 5 / 18 }
-            }
-            let x = result.width
-            try append(boxes[i],to:&result,x:x); result.width += boxes[i].width
+        for i in fragments.indices {
+            result.width += plan.leading[i]
+            try append(fragments[i],to:&result,x:result.width)
+            result.width += fragments[i].width
+            guard result.width.isFinite else { throw ContractError.limitExceeded("W24 nonfinite signed row advance") }
         }
-        if boxes.count == 1 { result.anchor = boxes[0].anchor; result.atomClass = classes[0] }
+        result.fragments = fragments
+        result.isExplicitGlue = !fragments.isEmpty && fragments.allSatisfy(\.isExplicitGlue)
+        if fragments.count == 1 {
+            result.anchor = fragments[0].anchor
+            result.atomClass = plan.effectiveClasses[0] ?? .ordinary
+            result.operatorItalicCorrection = fragments[0].operatorItalicCorrection
+        }
         return result
     }
 
+    /// A table whose rows end with equation labels: the body centred between
+    /// two label columns, each label flush right on its row's baseline.
     private mutating func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
-                               children: [OpenTypeBox], ownerSize: DrawingPoints) throws -> OpenTypeBox {
-        let cellSize = try metrics.size(for:intent.cellStyle,nominal:request.nominalSize)
+                               children: [OpenTypeBox], ownerSize: DrawingPoints, textSize: MathSize) throws -> OpenTypeBox {
+        guard let labelIDs = intent.labels(rows) else {
+            return try tableBody(node,rows:rows,intent:intent,children:children,ownerSize:ownerSize,textSize:textSize).box
+        }
+        var bodyChildren: [OpenTypeBox] = [], labels: [OpenTypeBox] = [], next = 0
+        for row in rows {
+            guard next + row.count <= children.count else { throw ContractError.invalid("Missing actual table cell result") }
+            bodyChildren += children[next..<(next+row.count-1)]; labels.append(children[next+row.count-1])
+            next += row.count
+        }
+        _ = labelIDs
+        let body: OpenTypeBox, baselines: [Double]
+        if intent.environment == .tagged {
+            guard bodyChildren.count == 1 else { throw ContractError.invalid("A tagged formula has one cell") }
+            body = bodyChildren[0]; baselines = [0]
+        } else {
+            (body, baselines) = try tableBody(node,rows:intent.body(rows),intent:intent,children:bodyChildren,ownerSize:ownerSize,textSize:textSize)
+        }
+        let labelWidth = labels.map(\.width).max() ?? 0, gap = ownerSize.value
+        // As in the KaTeX layout: labels right, or left with leqno; the body
+        // centred, or with fleqn starting the line.
+        let layout = settings
+        var result = OpenTypeBox(); result.width = (layout.fleqn ? 1 : 2)*(labelWidth+gap)+body.width
+        try append(body,to:&result,x:layout.fleqn && !layout.leqno ? 0 : labelWidth+gap)
+        for (label,baseline) in zip(labels,baselines) {
+            try append(label,to:&result,x:layout.leqno ? 0 : result.width-label.width,y:baseline)
+        }
+        result.logicalTop = body.logicalTop; result.logicalBottom = body.logicalBottom
+        return result
+    }
+
+    private mutating func tableBody(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
+                               children: [OpenTypeBox], ownerSize: DrawingPoints, textSize: MathSize) throws -> (box: OpenTypeBox, baselines: [Double]) {
+        let cellSize = try metrics.size(for:intent.cellStyle,at:textSize,nominal:request.nominalSize)
         let nominal = request.nominalSize
         // Implicit array metrics are em constants in the enclosing options,
         // unlike authored absolute lengths, which explicitly unscale that frame.
@@ -832,24 +1109,28 @@ private struct OpenTypeWorker {
         // The selected default has ten TeX points per em; smallmatrix's column
         // separation alone uses its reset script size (array.ts:312-333).
         let implicitPoint = ownerSize.value/10
-        let stretch = intent.environment.isSmall ? 0.5 : intent.isCases ? 1.2 : 1
-        let baselineSkip = 12*implicitPoint*stretch
+        let stretch = intent.stretch
+        // cd.ts: a 3ex baselineskip (KaTeX's 0.431em x-height, an implicit em
+        // constant like the others), a quarter em either side of each column
+        // and \jot between rows.
+        let diagram = intent.environment == .cd
+        let baselineSkip = diagram ? 3*0.43055*ownerSize.value : 12*implicitPoint*stretch
         let strutTop = 0.7*baselineSkip, strutDepth = 0.3*baselineSkip
-        let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : 5*implicitPoint
+        let halfColumn = intent.environment.isSmall ? 0.2778*cellSize.value : diagram ? 2.5*implicitPoint : 5*implicitPoint
         var gaps = Array(repeating:2*halfColumn,count:max(0,intent.columnAlignments.count-1))
         if intent.environment.isAlignment {
-            let noPairSpace = intent.environment == .alignedat || intent.environment == .alignatStar
+            let noPairSpace = intent.environment == .alignedat || intent.environment.unnumbered == .alignatStar
             for i in gaps.indices { gaps[i] = i.isMultiple(of:2) || noPairSpace ? 0 : ownerSize.value }
         }
         var rowGaps = Array(repeating:0.0,count:max(0,rows.count-1))
-        if intent.environment.isAlignment || [.gathered,.gatherStar].contains(intent.environment) {
+        if intent.environment.isAlignment || diagram || [.gathered,.gatherStar].contains(intent.environment.unnumbered) {
             let jot = 3*implicitPoint
             rowGaps = Array(repeating:jot,count:rowGaps.count)
         }
         var depthMinima = Array(repeating:strutDepth,count:rows.count)
         var trailingRowGap = 0.0
         for distance in intent.authoring?.rowDistances ?? [] {
-            let value = try OpenTypeSourceLength.points(distance.length,nominal:nominal,local:cellSize,data:metrics.data)
+            let value = try OpenTypeSourceLength.points(distance.length,nominal:nominal,local:cellSize,data:metrics.data, settings: settings)
             guard rows.indices.contains(distance.row) else { throw ContractError.invalid("Lost original authored row distance") }
             if value > 0 {
                 // Positive arraycr is a depth minimum, not unconditional added
@@ -857,7 +1138,7 @@ private struct OpenTypeWorker {
                 depthMinima[distance.row] = max(depthMinima[distance.row],strutDepth+value)
             } else if distance.row < rowGaps.count { rowGaps[distance.row] += value }
             else if value < 0 {
-                if structuralV2 { trailingRowGap += value }
+                if structural { trailingRowGap += value }
                 else { throw Unsupported(message:"Negative trailing table row distance requires explicit outer-frame policy",spans:distance.origin.spans) }
             }
         }
@@ -875,14 +1156,15 @@ private struct OpenTypeWorker {
         guard next == children.count else { throw ContractError.invalid("Extra table geometry outside original children") }
         let axis = try metrics.data.points(metrics.data.length(.axisHeight),at:ownerSize).value
         let plan: OpenTypeTableGeometry.Plan
-        if structuralV2 {
+        if structural {
             let hcounts = try OpenTypeTableRuleGeometry.counts(intent.authoring?.horizontalRules ?? [],boundaries:rows.count+1)
             let vcounts = try OpenTypeTableRuleGeometry.counts(intent.authoring?.verticalRules ?? [],boundaries:intent.columnAlignments.count+1)
             let separatorGaps = vcounts.map { Double(max(0,$0-1))*OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value }
             plan = try OpenTypeTableGeometry.planSourceFrame(rows:cells,alignments:intent.columnAlignments,columnGaps:gaps,
                 rowGaps:rowGaps,strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:depthMinima,trailingRowGap:trailingRowGap,
                 horizontalRuleCounts:hcounts,ruleGap:OpenTypeTableRuleGeometry.horizontalRepeatGapEm*ownerSize.value,
-                columnBoundaryGaps:separatorGaps)
+                columnBoundaryGaps:separatorGaps,
+                trailingEmptyRow:diagram ? (jot:3*implicitPoint,extent:strutTop+strutDepth) : nil)
         } else {
             plan = try OpenTypeTableGeometry.plan(rows:cells,alignments:intent.columnAlignments,columnGaps:gaps,
                 rowGaps:rowGaps,strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:depthMinima)
@@ -894,10 +1176,12 @@ private struct OpenTypeWorker {
             try append(children[index],to:&result,x:placement.x+padding,y:placement.baseline)
         }
         result.logicalBottom = plan.logicalBottom; result.logicalTop = plan.logicalTop
-        if structuralV2, let authoring = intent.authoring,
+        // KaTeX's mord around a diagram reaches at least to its baseline.
+        if diagram { result.logicalBottom = min(0,result.logicalBottom ?? 0); result.logicalTop = max(0,result.logicalTop ?? 0) }
+        if structural, let authoring = intent.authoring,
            !authoring.horizontalRules.isEmpty || !authoring.verticalRules.isEmpty {
             let strokes = try OpenTypeTableRuleGeometry.plan(table:plan,horizontal:authoring.horizontalRules,vertical:authoring.verticalRules,
-                padding:padding,halfColumn:halfColumn,thickness:OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value,
+                padding:padding,halfColumn:halfColumn,thickness:settings.rule(OpenTypeTableRuleGeometry.thicknessEm*ownerSize.value, em: ownerSize.value),
                 repeatGap:OpenTypeTableRuleGeometry.verticalRepeatGapEm*ownerSize.value,
                 operationLimit:min(AuthoringContract.maximumTableDecorationOperations,min(remainingRules,remainingTableDecorations)))
             try charge(strokes.count+authoring.horizontalRules.count+authoring.verticalRules.count)
@@ -908,7 +1192,7 @@ private struct OpenTypeWorker {
                 result.ink = result.ink.map { $0.union(ink) } ?? ink
             }
         }
-        return result
+        return (result, plan.rowBaselines)
     }
 
     private mutating func accent(_ node: NotationNode, intent: DecorationIntent, body: OpenTypeBox,
@@ -920,7 +1204,7 @@ private struct OpenTypeWorker {
         var originalPlan: OpenTypeStretchPlan? = nil
         let nucleusSize = try DrawingPoints(intent.nucleus == .character ? body.anchor?.size ?? size.value:size.value)
         let height: OpenTypeAccentPhysicalPolicy.Height?
-        if physicalAccents, intent.kind.placement == .above {
+        if structural, intent.kind.placement == .above {
             let baseline = intent.nucleus == .character ? body.anchor?.baseline ?? 0:0
             height = try OpenTypeAccentPhysicalPolicy.height(inkTop:body.ink.map { $0.maxY-baseline },nucleusSize:nucleusSize,
                 unitsPerEm:metrics.identity.font.unitsPerEm,threshold:metrics.data.length(.flattenedAccentBaseHeight))
@@ -937,8 +1221,14 @@ private struct OpenTypeWorker {
             let target = try OpenTypeConstructionScale.targetAtLeast(body.width,size:size,unitsPerEm:metrics.identity.font.unitsPerEm)
             let plan: OpenTypeStretchPlan
             do {
-                plan = try OpenTypeStretchPlanner.planHorizontal(construction:c,target:target,
-                    limits:.init(parts:min(remainingStretchParts,remainingRules),work:min(remainingStretchWork,work)))
+                // A wide accent over a body wider than every variant, with no
+                // assembly to grow, takes the largest variant centred over it,
+                // as the TeX engines, Firefox and MathJax do.
+                let limits = try OpenTypeStretchLimits(parts:min(remainingStretchParts,remainingRules),work:min(remainingStretchWork,work))
+                do { plan = try OpenTypeStretchPlanner.planHorizontal(construction:c,target:target,limits:limits) }
+                catch OpenTypeStretchFailure.insufficientConstruction {
+                    plan = try OpenTypeStretchPlanner.planHorizontalFiniteVariant(construction:c,target:target,limits:limits)
+                }
             } catch OpenTypeStretchFailure.insufficientConstruction {
                 throw Unsupported(message:"Accent exceeds actual finite horizontal variants and has no sufficient assembly",spans:node.origin.spans)
             } catch OpenTypeStretchFailure.extenderless {
@@ -1079,7 +1369,8 @@ private struct OpenTypeWorker {
     private mutating func ruleDecoration(_ node: NotationNode, kind: DecorationKind,
                                         body: OpenTypeBox, size: DrawingPoints) throws -> OpenTypeBox {
         guard body.width >= 0 else { throw Unsupported(message:"Negative intrinsic rule base advance is outside native metrics",spans:node.origin.spans) }
-        let p = try OpenTypeLineParameters(data:metrics.data,size:size,placement:kind.placement)
+        var p = try OpenTypeLineParameters(data:metrics.data,size:size,placement:kind.placement)
+        p.thickness = settings.rule(p.thickness, em: size.value)
         let g = try OpenTypeLineDecorationGeometry.plan(kind:kind,body:structural(body),parameters:p)
         var result = OpenTypeBox(); result.width = body.width
         try append(body,to:&result)
@@ -1124,12 +1415,12 @@ private struct OpenTypeWorker {
                                             denominator: OpenTypeBox, style: OpenTypeStyle) throws -> OpenTypeBox {
         guard case .fraction(_,_,_,let bar) = node.kind else { throw ContractError.invalid("Missing original fraction kind") }
         guard numerator.width >= 0, denominator.width >= 0 else { throw Unsupported(message:"Negative intrinsic fraction child advance is outside native metrics",spans:node.origin.spans) }
-        let size = try metrics.size(for:style.math,nominal:request.nominalSize)
+        let size = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let intent = node.generalizedFractionIntent
         var numerator = numerator
         if intent?.isContinued == true {
-            let height = try OpenTypeSourceLength.points(FeatureLength(value:8.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data)
-            let depth = try OpenTypeSourceLength.points(FeatureLength(value:3.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data)
+            let height = try OpenTypeSourceLength.points(FeatureLength(value:8.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data, settings: .standard)
+            let depth = try OpenTypeSourceLength.points(FeatureLength(value:3.5,unit:.pt),nominal:request.nominalSize,local:size,data:metrics.data, settings: .standard)
             numerator.logicalTop = max(numerator.top,height)
             numerator.logicalBottom = min(numerator.bottom,-depth)
         }
@@ -1137,7 +1428,7 @@ private struct OpenTypeWorker {
         if bar {
             let override: Double?
             if let intent, case .explicit(let length) = intent.thickness {
-                override = try OpenTypeSourceLength.points(length,nominal:request.nominalSize,local:size,data:metrics.data)
+                override = try OpenTypeSourceLength.points(length,nominal:request.nominalSize,local:size,data:metrics.data, settings: settings)
             } else { override = nil }
             core = try fraction(node.id,numerator:numerator,denominator:denominator,style:style,thicknessOverride:override)
         } else {
@@ -1195,11 +1486,13 @@ private struct OpenTypeWorker {
 
     private mutating func fraction(_ id: NodeID, numerator: OpenTypeBox, denominator: OpenTypeBox,
                                style: OpenTypeStyle, thicknessOverride: Double? = nil) throws -> OpenTypeBox {
-        let localSize = try metrics.size(for:style.math,nominal:request.nominalSize)
+        let localSize = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         let base = try OpenTypeFractionParameters(data:metrics.data,size:localSize,display:style.math == .display)
         let parameters: OpenTypeFractionParameters
-        if let thicknessOverride {
-            parameters = try .init(axis:base.axis,thickness:thicknessOverride,numeratorShift:base.numeratorShift,
+        // genfrac.ts makeLineSpan: the bar is at least minRuleThickness thick.
+        let thickness = settings.rule(thicknessOverride ?? base.thickness, em: localSize.value)
+        if thickness != base.thickness {
+            parameters = try .init(axis:base.axis,thickness:thickness,numeratorShift:base.numeratorShift,
                 denominatorShift:base.denominatorShift,numeratorGap:base.numeratorGap,denominatorGap:base.denominatorGap)
         } else { parameters = base }
         let plan = try OpenTypeFractionGeometry.plan(
@@ -1233,7 +1526,7 @@ private struct OpenTypeWorker {
             anchor = base.anchor; operatorCorrection = base.operatorItalicCorrection; extent = try base.extent()
         }
         let baseExtent: OpenTypeScriptExtent
-        if common, let anchor, try metrics.data.isExtendedShape(anchor.glyph) {
+        if let anchor, try metrics.data.isExtendedShape(anchor.glyph) {
             baseExtent = try .init(bottom:extent.bottom,top:extent.top,scalar:false)
         } else { baseExtent = extent }
         let plan = try OpenTypeScriptGeometry.vertical(base:baseExtent,upper:upper?.extent(),lower:lower?.extent(),cramped:style.cramped,parameters:parameters)
@@ -1241,7 +1534,7 @@ private struct OpenTypeWorker {
         try append(base,to:&result)
         if let upper {
             let correction: Double
-            if common, let value = operatorCorrection { correction = value }
+            if let value = operatorCorrection { correction = value }
             else if let anchor, let value = try metrics.data.italicCorrection(of:anchor.glyph) {
                 correction = try metrics.data.points(value,at:DrawingPoints(anchor.size)).value
             } else { correction = 0 }
@@ -1332,7 +1625,7 @@ private struct OpenTypeWorker {
     /// physical output and every planning operation retain aggregate ceilings.
     private mutating func structuralPlan(node: NotationNode, scalar: UInt32, target: FontDesignUnits,
                                          prepaid: Int) throws -> OpenTypeStretchPlan {
-        guard common, (0...1).contains(prepaid), remainingRules+prepaid > 0,
+        guard (0...1).contains(prepaid), remainingRules+prepaid > 0,
               remainingStretchParts > 0, remainingStretchWork > 0, work > 0 else {
             throw OpenTypeLayoutFailure(code:.resourceExhausted,message:"W23 aggregate construction budget",spans:node.origin.spans)
         }
@@ -1401,7 +1694,8 @@ private struct OpenTypeWorker {
 
     private mutating func radical(_ node: NotationNode, body: OpenTypeBox, degree: OpenTypeBox?,
                                   style: OpenTypeStyle, size: DrawingPoints) throws -> OpenTypeBox {
-        let parameters = try OpenTypeRadicalParameters(data:metrics.data,size:size,display:style.math == .display)
+        var parameters = try OpenTypeRadicalParameters(data:metrics.data,size:size,display:style.math == .display)
+        parameters.thickness = settings.rule(parameters.thickness, em: size.value)
         let bodyExtent = try structural(body)
         let target = try OpenTypeRadicalGeometry.target(body:bodyExtent,parameters:parameters)
         let designTarget = try OpenTypeConstructionScale.targetAtLeast(target,size:size,unitsPerEm:metrics.identity.font.unitsPerEm)
@@ -1429,7 +1723,7 @@ private struct OpenTypeWorker {
     }
 
     private mutating func largeOperator(_ node: NotationNode, style: OpenTypeStyle, size: DrawingPoints) throws -> OpenTypeBox {
-        if everyday, node.operatorIntent?.definition?.kind == .builtInName {
+        if node.operatorIntent?.definition?.kind == .builtInName {
             guard let projected = atoms[node.id], !projected.scalars.isEmpty,
                   projected.atomClass == .operator, projected.variant == .normal else {
                 throw ContractError.invalid("W24 named operator requires B's original upright logical projection")
@@ -1516,7 +1810,7 @@ private struct OpenTypeWorker {
         let target = try OpenTypeFixedDelimiterPlanner.target(sizeIndex:index,unitsPerEm:metrics.identity.font.unitsPerEm)
         var box = OpenTypeBox(); box.atomClass = projected.intent.atomClass
         box.spacingStyle = style.math
-        box.spacingSize = try metrics.size(for:style.math,nominal:request.nominalSize)
+        box.spacingSize = try metrics.size(for:style.math,at:style.size,nominal:request.nominalSize)
         box.isClasslessMiddle = hiddenMiddleOwner != nil
         let geometry: OpenTypeFixedDelimiterPlacement.Geometry
         let physical: OpenTypeStretchPlan?
@@ -1619,8 +1913,8 @@ private struct OpenTypeWorker {
         }
         func local(_ id: NodeID) throws -> (OpenTypeStyle,DrawingPoints) {
             guard let endpoint = nodes[id] else { throw ContractError.invalid("Missing original fence endpoint") }
-            let resolved = endpoint.mathStyle.map { OpenTypeStyle(math:$0,cramped:false) } ?? style
-            return (resolved,try metrics.size(for:resolved.math,nominal:request.nominalSize))
+            let resolved = endpoint.mathStyle.map { style.explicit($0) } ?? style
+            return (resolved,try metrics.size(for:resolved.math,at:resolved.size,nominal:request.nominalSize))
         }
         let (ls,lz) = try local(fence.left), (rs,rz) = try local(fence.right)
         let lt = try structuralFenceTarget(body:body,style:ls,size:lz)
@@ -1641,7 +1935,7 @@ private struct OpenTypeWorker {
         let upem = Double(metrics.identity.font.unitsPerEm)
         let top = body.top / size.value * upem, bottom = body.bottom / size.value * upem
         var target = try FontDesignUnits(2 * max(0,max(top-axis.value,axis.value-bottom)))
-        if common, style.math == .display {
+        if style.math == .display {
             target = try FontDesignUnits(max(target.value,metrics.data.scalarLength(.delimitedSubFormulaMinHeight).value))
         }
         let left = try delimiter(fence.left, fenceID:node.id, target:target, axis:axis, style:style, size:size)
@@ -1651,7 +1945,7 @@ private struct OpenTypeWorker {
         try append(body,to:&result,x:left.width)
         try append(right,to:&result,x:left.width+body.width)
         result.width = left.width + body.width + right.width
-        if common { result.atomClass = .inner }
+        result.atomClass = .inner
         // Composite anchor: scripts do not treat an arbitrary endpoint as the base scalar.
         return result
     }
@@ -1746,7 +2040,7 @@ private struct OpenTypeWorker {
                       accentBase: OpenTypeAccentScriptBase? = nil) throws -> Double {
         func query(_ anchor: OpenTypeAnchor?, _ corner: OpenTypeFontData.Corner, _ y: Double) throws -> Double? {
             guard let anchor else { return nil }
-            let relativeY = common ? y-anchor.baseline : y
+            let relativeY = y-anchor.baseline
             let units = relativeY * Double(metrics.identity.font.unitsPerEm) / anchor.size
             guard units.isFinite else { throw ContractError.limitExceeded("Unrepresentable OpenType kern height") }
             guard let kern = try metrics.data.kern(of:anchor.glyph,corner:corner,at:FontDesignUnits(units)) else { return nil }
@@ -1762,118 +2056,13 @@ private struct OpenTypeWorker {
     }
 }
 
-/// Explicit plain-text route into the existing OpenType layout worker. It uses
-/// the separately issued live projection and measured text glyphs, while the
-/// old OpenTypeLayout initializer and request gate remain unchanged.
-package struct TextOpenTypeLayout: TextOpenTypeLayingOut {
-    package let metrics: PreparedOpenTypeMetrics
-    package let textResources: PreparedOpenTypeText
-    private let gate: OpenTypeRequestGate
-
-    package init(metrics: PreparedOpenTypeMetrics, textResources: PreparedOpenTypeText,
-                requestGate: OpenTypeRequestGate) throws {
-        guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
-              metrics.identity == (try OpenTypeMathResourceIdentity.stixW24()),
-              metrics.ownerIdentity == requestGate.ownerIdentity,
-              textResources.ownerIdentity == metrics.ownerIdentity,
-              metrics.closure == requestGate.closure, textResources.closure == metrics.closure else {
-            throw ContractError.invalid("OpenType text owner, font or resource policy mismatch")
-        }
-        self.metrics = metrics; self.textResources = textResources; self.gate = requestGate
-    }
-
-    package func layoutTextOpenType(_ projection: TextOpenTypeProjection, request: LayoutRequest) throws -> NativeOutcome {
-        try gate.validate(request)
-        guard request.profile == .openTypeW24, request.resources == metrics.closure,
-              request.notation == projection.compilation.notation,
-              case .unbounded = request.overflow else {
-            throw ContractError.invalid("OpenType text requires its exact live request and owner")
-        }
-        let expectedPolicy = projection.compilation.request.selection == .inlineTextV2
-            ? TextOpenTypeUnicodeResourcePolicy.revision : TextOpenTypeResourcePolicy.revision
-        guard textResources.revision == expectedPolicy else {
-            throw ContractError.invalid("OpenType text source and resource selections differ")
-        }
-        let checked = try TextOpenTypeProjector().project(projection.compilation)
-        guard checked.atoms == projection.atoms else { throw ContractError.invalid("OpenType text projection differs from authenticated source") }
-        func diagnostic(_ code: Diagnostic.Code, _ message: String) -> Diagnostic {
-            .init(code: code, severity: .error, backend: .layout,
-                  sourceProfile: projection.compilation.request.compile.sources.primary.profile, message: message)
-        }
-        do {
-            var worker = try OpenTypeWorker(request: request, metrics: metrics,
-                                            textProjection: checked, textResources: textResources)
-            return .laidOut(try worker.run())
-        } catch let failure as Unsupported {
-            return .unsupported([diagnostic(.unsupportedFeature, failure.message)])
-        } catch OpenTypeDecodeFailure.missing(let message) {
-            return .unsupported([diagnostic(.missingGlyph, message)])
-        } catch OpenTypeDecodeFailure.unsupported(let message) {
-            return .unsupported([diagnostic(.unsupportedFeature, message)])
-        } catch ContractError.limitExceeded(let message) {
-            return .failed([diagnostic(.resourceExhausted, message)])
-        }
-    }
-}
-
-/// Explicit mixed STIX selection; delegates math geometry to the same bounded
-/// OpenType worker while consuming only live, owner-bound shaped text runs.
-package struct OpenTypeMixedTextLayout {
-    package let metrics: PreparedOpenTypeMetrics
-    private let gate: OpenTypeRequestGate
-    package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
-        guard metrics.profile == .openTypeW24, requestGate.profile == .openTypeW24,
-              metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
-            throw ContractError.invalid("Mixed STIX layout owner mismatch")
-        }
-        self.metrics = metrics; self.gate = requestGate
-    }
-    package func layout(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> LayoutResult {
-        try evaluate(prepared, projection: projection, captureClusters: false).layout
-    }
-    /// Creates an inspectable sidecar bound to this exact layout and source.
-    package func layoutWithSourceClusters(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection) throws -> OpenTypeTextClusterArchive {
-        let evaluated = try evaluate(prepared, projection: projection, captureClusters: true)
-        return try OpenTypeTextClusterArchive(layout: evaluated.layout, clusters: evaluated.clusters)
-    }
-    /// Recompute under the live token; decoded sidecars are not authority.
-    package func verifySourceClusters(_ archive: OpenTypeTextClusterArchive, prepared: PreparedOpenTypeMixedText,
-                                     projection: TextOpenTypeStyledProjection) throws {
-        let actual = try layoutWithSourceClusters(prepared, projection: projection)
-        guard archive == actual else { throw ContractError.invalid("Cluster sidecar differs from live source and shaping") }
-    }
-    private func evaluate(_ prepared: PreparedOpenTypeMixedText, projection: TextOpenTypeStyledProjection,
-                          captureClusters: Bool) throws -> (layout: LayoutResult, clusters: [OpenTypeTextClusterArchive.Cluster]) {
-        try gate.validate(prepared.mathRequest, token: prepared.token)
-        let request = prepared.request
-        guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
-              prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
-              projection.compilation.notation == request.notation, request.profile == .openTypeW24,
-              request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed,
-              case .openTypeMathText(let identity) = request.resources.resolution, identity == metrics.identity else {
-            throw ContractError.invalid("Mixed STIX source, owner or resource mismatch")
-        }
-        let projector = TextOpenTypeStyledProjector()
-        guard prepared.scope == projection.scope else { throw ContractError.invalid("Mixed projection scope differs from preparation") }
-        let checked = try prepared.scope == .expandedRuledFractionsAndEmptyV1 ? projector.projectExpandedWithRuledFractions(prepared.compilation)
-            : prepared.scope == .ruledFractionsAndEmptyV1 ? projector.projectAccentsWithRuledFractions(prepared.compilation)
-            : prepared.expanded ? projector.projectExpanded(prepared.compilation)
-            : prepared.compilation.request.selection == .inlineTextV3
-                ? projector.projectAccents(prepared.compilation) : projector.project(prepared.compilation)
-        guard checked.scope == projection.scope, checked.atoms == projection.atoms else { throw ContractError.invalid("Mixed projection differs from its source") }
-        var worker = try OpenTypeWorker(request: request, metrics: metrics, projection: checked, mixed: prepared,
-                                        captureClusters: captureClusters)
-        let result = try worker.run()
-        return (result, worker.outputClusters)
-    }
-}
 
 /// Live shared-source mixed layout using the same bounded OpenType worker.
 package struct OpenTypeSharedTextLayout {
     package let metrics: PreparedOpenTypeMetrics
     private let gate: OpenTypeRequestGate
     package init(metrics: PreparedOpenTypeMetrics, requestGate: OpenTypeRequestGate) throws {
-        guard (metrics.profile == .openTypeMacroSharedV1 || (metrics.profile == .openTypeMacroSharedV3 || (metrics.profile == .openTypeMacroSharedV4 || (metrics.profile == .openTypeMacroSharedV5 || (metrics.profile == .openTypeMacroSharedV6 || (metrics.profile == .openTypeMacroSharedV7 || (metrics.profile == .openTypeMacroSharedV8 || (metrics.profile == .openTypeMacroSharedV9 || (metrics.profile == .openTypeMacroSharedV10 || (metrics.profile == .openTypeMacroSharedV11 || (metrics.profile == .openTypeMacroSharedV12 || (metrics.profile == .openTypeMacroSharedV13 || (metrics.profile == .openTypeMacroSharedV14 || metrics.profile == .openTypeMacroSharedV15))))))))))))), requestGate.profile == metrics.profile,
+        guard (metrics.profile == .openTypeSharedText), requestGate.profile == metrics.profile,
               metrics.ownerIdentity == requestGate.ownerIdentity, metrics.closure == requestGate.closure else {
             throw ContractError.invalid("Shared text layout owner mismatch")
         }
@@ -1883,13 +2072,13 @@ package struct OpenTypeSharedTextLayout {
         try gate.validate(prepared.mathRequest, token: prepared.token)
         let request = prepared.request
         guard prepared.owner == metrics.ownerIdentity, prepared.mathRequest.resources == metrics.closure,
-              prepared.mathRequest.notation == request.notation, prepared.compilation.notation == request.notation,
-              projection.compilation.notation == request.notation, request.profile == metrics.profile,
+              prepared.mathRequest.notation == request.notation, prepared.notation == request.notation,
+              projection.notation == request.notation, request.profile == metrics.profile,
               request.nominalSize == prepared.mathRequest.nominalSize, request.resources.stage == .observed,
               case .openTypeSharedMathText(let identity) = request.resources.resolution, identity == metrics.identity else {
             throw ContractError.invalid("Shared text source, owner or resource mismatch")
         }
-        let checked = try SharedOpenTypeTextProjector().project(prepared.compilation)
+        let checked = try SharedOpenTypeTextProjector().project(prepared.notation, profile: prepared.profile)
         guard checked.atoms == projection.atoms, checked.delimiters == projection.delimiters else { throw ContractError.invalid("Shared text projection differs from its source") }
         var worker = try OpenTypeWorker(request: request, metrics: metrics, shared: checked, prepared: prepared)
         return try worker.run()

@@ -6,23 +6,21 @@ import SwiftMathOpenTypeResources
 /// Real raw bytes/finite map proof, not native measurement or glyph admission.
 struct OpenTypeW25FontInventoryTests {
     private func fixture() throws -> (OpenTypeFontData,OpenTypeW25FontInventory) {
-        let identity = try OpenTypeMathResourceIdentity.stixW25()
-        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixW25Data()),
+        let identity = try OpenTypeW26DotlessContract.resources
+        let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.mathData(.stixTwo)),
             resource:identity.font,mathSHA256:identity.mathSHA256)
-        return (data,try .init(data:data))
+        return (data,try .init(data:data,profile:.openTypeSharedText))
     }
 
-    @Test func exactNewMapPreservesOldScalarAndPhysicalCoverage() throws {
+    @Test func exactMapCoversEveryLogicalScalar() throws {
         let (data,inventory) = try fixture()
-        let old = try OpenTypeW24FontInventory(data:data)
-        #expect(inventory.logicalMap == (try OpenTypeW25Contract.logicalMapIdentity))
-        #expect(inventory.sourceRegistry == old.sourceRegistry)
+        #expect(inventory.logicalMap == (try OpenTypeW26DotlessContract.logicalMapIdentity))
         #expect(inventory.font == data.resource && inventory.mathSHA256 == data.mathSHA256)
-        #expect(inventory.scalars.count == 1128)
-        #expect(Set(inventory.scalars.map(\.logicalScalar)) == OpenTypeW25Contract.logicalScalars)
+        #expect(inventory.scalars.count == 1130 + SymbolAtomContract.katexExtensionScalars.count)
+        #expect(Set(inventory.scalars.map(\.logicalScalar)) == OpenTypeW26DotlessContract.logicalScalars)
         let values = Dictionary(uniqueKeysWithValues:inventory.scalars.map { ($0.logicalScalar,$0) })
-        for record in old.scalars { #expect(values[record.logicalScalar]?.glyph == record.glyph) }
-        #expect(Set(old.physicalGlyphs).isSubset(of:Set(inventory.physicalGlyphs)))
+        let physical = Set(inventory.physicalGlyphs)
+        #expect(values.values.allSatisfy { $0.glyph.map(physical.contains) ?? true })
         #expect(inventory.physicalGlyphs.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs)
         #expect(inventory.workEntries <= 100_000)
     }

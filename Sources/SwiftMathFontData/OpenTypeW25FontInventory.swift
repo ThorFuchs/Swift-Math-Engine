@@ -4,7 +4,7 @@ import SwiftMathModel
 /// assert source acceptance, sufficient stretch or a successful native outline.
 package struct OpenTypeW25FontInventory: Encodable, Sendable {
     package static let revision = "W25.C.raw-logical-font-inventory.structural.v1"
-    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let stage: String
     package let logicalMap, sourceRegistry: RegistryIdentity
     package let font: FontResource
     package let mathSHA256: SHA256Digest
@@ -23,14 +23,16 @@ package struct OpenTypeW25FontInventory: Encodable, Sendable {
     }
     package let accents: [Accent]
 
-    package init(data: OpenTypeFontData) throws {
-        try self.init(data:data,profile:.openTypeW25)
+    /// The W26 dotless envelope; its physical recipes are the W25 ones.
+    package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w25-inventory", data, profile.rawValue)) {
+            try Self(uncached: data, profile: profile)
+        }
     }
 
-    /// Historical callers retain the exact W25 envelope. Only the explicit
-    /// E successor selects its additive logical map; physical recipes stay W25.
-    package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
-        guard profile == .openTypeW25 || profile == .openTypeW25V5 else {
+    private init(uncached data: OpenTypeFontData, profile: LayoutProfile) throws {
+        stage = "byteDerivedOnlyNotNativePreparation"
+        guard profile == .openTypeSharedText else {
             throw ContractError.invalid("Structural inventory requires its exact selected envelope")
         }
         let raw = try OpenTypeW23FontInventory(data:data,profile:profile)

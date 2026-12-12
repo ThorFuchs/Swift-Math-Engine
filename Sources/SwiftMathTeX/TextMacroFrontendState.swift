@@ -100,7 +100,7 @@ final class TextMacroFrontendState {
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: budgets.tokens)
         var work = try TextMacroWorkBudget(limits: budgets)
         try work.charge(.sourceBytes, amount: source.text.utf8.count)
-        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer, mode: .ordinary, maximumDepth: min(budgets.depth, 128)) {
+        let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer) {
             try work.charge(.tokens)
         }
         try self.init(source: source, budgets: budgets, parserTape: tape, precharged: work)
@@ -110,14 +110,15 @@ final class TextMacroFrontendState {
     /// parser has already bounded the retained lexer tokens; debit them before
     /// this state retains any references. Raw-data token windows are a distinct
     /// selection and cannot be silently interpreted as the ordinary macro tape.
-    convenience init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape) throws {
+    convenience init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape,
+                     maxExpand: Int? = TextMacroWorkBudget.pinnedReferenceMaxExpand, globalGroup: Bool = false) throws {
         try SourceArchive(primary: source).validate(budgets: budgets)
-        guard parserTape.mode == .ordinary, parserTape.sourceKey.revision == source.key.revision,
+        guard parserTape.sourceKey.revision == source.key.revision,
               parserTape.sourceKey.documentID.utf8.elementsEqual(source.key.documentID.utf8),
               parserTape.sourceProfile == source.profile, parserTape.sourceBytes.elementsEqual(source.text.utf8) else {
             throw ContractError.invalid("Macro tape does not match the parser's ordinary source")
         }
-        var work = try TextMacroWorkBudget(limits: budgets)
+        var work = try TextMacroWorkBudget(limits: budgets, maxExpand: maxExpand)
         try work.charge(.sourceBytes, amount: source.text.utf8.count)
         for (index, token) in parserTape.tokens.enumerated() {
             // Match the ordinary lexer's failure boundary and error range even
@@ -128,6 +129,7 @@ final class TextMacroFrontendState {
             try work.charge(.tokens)
         }
         try self.init(source: source, budgets: budgets, parserTape: parserTape, precharged: work)
+        namespace.globalGroup = globalGroup
     }
 
     private init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape,
@@ -376,13 +378,21 @@ final class TextMacroFrontendState {
     /// Expand only the head requested by a parser. Definitions, groups and
     /// unexpandable tokens are returned to the parser for execution at their
     /// real position; looking ahead must not execute a later assignment.
-    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false) throws -> TextMacroTokenReference? {
+    /// Set while the head is read in text mode, where KaTeX's \TextOrMath
+    /// keeps its text branch.
+    private var textMode = false
+
+    func expandedHead(in stream: inout TextMacroTokenStream, builtinControls: Bool = false,
+                      textMode: Bool = false) throws -> TextMacroTokenReference? {
+        self.textMode = textMode
+        defer { self.textMode = false }
         while let token = stream.peek() {
             guard let known = arena[token.id], known == token else {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
-            if builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)) {
-                guard try expandSelectedOnce(in: &stream) else { throw ContractError.invalid("Selected expansion did not advance") }
+            if (builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)))
+                || (textMode && token.spelling == "\\TextOrMath") {
+                guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Selected expansion did not advance") }
                 continue
             }
             guard case .authored = namespace.lookup(token.spelling) else { return token }
@@ -405,11 +415,84 @@ final class TextMacroFrontendState {
         try define(command: command, input: &reader)
     }
 
-    func define<Input: TextMacroScanInput>(command: TextMacroTokenReference, input: inout Input, expandedControls: Bool = false, builtinControls: Bool = false) throws {
+    /// KaTeX's \let and \futurelet: the name takes the value token's current
+    /// meaning, an authored definition or else the token itself. A missing
+    /// value (the end of the input) leaves the name as it is.
+    func letAssign(name: TextMacroTokenReference, value: TextMacroTokenReference?, global: Bool) throws {
+        guard arena[name.id] == name else { throw TextMacroArgumentError.mismatchedArenaToken(name.id) }
+        guard !["\\", "{", "}", "$", "&", "#", "^", "_", " "].contains(name.spelling) else {
+            throw ContractError.invalid("Expected a control sequence")
+        }
+        guard let value else { return }
+        guard arena[value.id] == value else { throw TextMacroArgumentError.mismatchedArenaToken(value.id) }
+        try namespace.assign(name.spelling, meaning: namespace.lookup(value.spelling) ?? .frozenToken(value.id),
+                             global: global, work: &work)
+    }
+
+    /// The global definitions as KaTeX's macros option spells them: a
+    /// replacement text with `#1` to `#9`. A definition that text cannot
+    /// carry, one with delimited parameters or with a parameter its body
+    /// does not use, is left out.
+    func globalMacros() -> [String: String] {
+        var macros: [String: String] = [:]
+        for (name, meaning) in namespace.globals {
+            switch meaning {
+            case .primitive(.relax): macros[name] = "\\relax"
+            case .frozenToken(let id): if let token = arena[id] { macros[name] = token.spelling }
+            case .authored(let id):
+                guard Int(id) < definitions.count else { continue }
+                let definition = definitions[Int(id)].definition
+                guard definition.delimiters.allSatisfy(\.isEmpty) else { continue }
+                let spellings = definition.body.argumentIDs.compactMap { arena[$0]?.spelling }
+                guard spellings.count == definition.body.argumentIDs.count else { continue }
+                var arity = 0, index = 0
+                while index + 1 < spellings.count {
+                    guard spellings[index] == "#" else { index += 1; continue }
+                    if let digit = Int(spellings[index + 1]), (1...9).contains(digit) { arity = max(arity, digit) }
+                    index += 2
+                }
+                guard arity == definition.parameterCount else { continue }
+                macros[name] = Self.text(spellings)
+            }
+        }
+        return macros
+    }
+
+    /// The replacement text of a parameterless authored definition in scope:
+    /// what KaTeX's expandMacroAsText reads for a name like \arraystretch.
+    func authoredText(of name: String) -> String? {
+        guard case .authored(let id) = namespace.lookup(name), Int(id) < definitions.count else { return nil }
+        let definition = definitions[Int(id)].definition
+        guard definition.parameterCount == 0, definition.delimiters.allSatisfy(\.isEmpty) else { return nil }
+        let spellings = definition.body.argumentIDs.compactMap { arena[$0]?.spelling }
+        guard spellings.count == definition.body.argumentIDs.count else { return nil }
+        return Self.text(spellings)
+    }
+
+    /// Token spellings as source text: a control word is followed by a space
+    /// before a letter, so that it reads back as the same tokens.
+    static func text(_ spellings: [String]) -> String {
+        var text = "", controlWord = false
+        for spelling in spellings {
+            if controlWord, spelling.first.map({ $0.isLetter || $0 == "@" }) == true { text += " " }
+            text += spelling
+            controlWord = spelling.count > 1 && spelling.hasPrefix("\\")
+                && spelling.dropFirst().allSatisfy { $0.isLetter || $0 == "@" }
+        }
+        return text
+    }
+
+    /// The token a name was let to, when it was not let to a definition.
+    func letBinding(of spelling: String) -> TextMacroTokenReference? {
+        guard case .frozenToken(let id) = namespace.lookup(spelling) else { return nil }
+        return arena[id]
+    }
+
+    func define<Input: TextMacroScanInput>(command: TextMacroTokenReference, input: inout Input, expandedControls: Bool = false, builtinControls: Bool = false, forceGlobal: Bool = false) throws {
         guard let known = arena[command.id], known == command else {
             throw TextMacroArgumentError.mismatchedArenaToken(command.id)
         }
-        let global: Bool
+        var global: Bool
         let expanded: Bool
         let isCommand = ["\\newcommand", "\\renewcommand", "\\providecommand"].contains(command.spelling)
         if command.spelling.utf8.elementsEqual("\\def".utf8) { global = false }
@@ -418,6 +501,7 @@ final class TextMacroFrontendState {
         else if command.spelling == "\\xdef" { global = true }
         else if isCommand { global = false }
         else { throw ContractError.invalid("Expected a selected definition primitive") }
+        global = global || forceGlobal
         expanded = command.spelling == "\\edef" || command.spelling == "\\xdef"
         try work.charge(.tokens)
         var definition = try isCommand
@@ -427,7 +511,10 @@ final class TextMacroFrontendState {
             throw ContractError.limitExceeded("macro definitions")
         }
         if isCommand {
+            // KaTeX names a command by any single token; a character is
+            // already defined as a symbol.
             let exists = namespace.lookup(name.spelling) != nil || KaTeX0191DefinedControls.contains(name.spelling)
+                || !name.spelling.hasPrefix("\\")
             if command.spelling == "\\newcommand", exists { throw ContractError.invalid("Command already defined") }
             if command.spelling == "\\renewcommand", !exists { throw ContractError.invalid("Command is not defined") }
             if command.spelling == "\\providecommand", exists { return }
@@ -580,7 +667,10 @@ final class TextMacroFrontendState {
 
     /// Expand exactly one head. Nested expandafter operations use bounded
     /// explicit frames; the deferred tokens and arguments remain real arena IDs.
-    private func expandSelectedOnce(in stream: inout TextMacroTokenStream) throws -> Bool {
+    /// `atInputEnd`: the stream ends where the input ends, so an incomplete
+    /// \expandafter reads the end of the input, as in KaTeX. Inside a
+    /// definition body it would read past the body, and is refused.
+    private func expandSelectedOnce(in stream: inout TextMacroTokenStream, atInputEnd: Bool = false) throws -> Bool {
         struct Deferred { let invocation: UInt32; let token: TextMacroTokenReference; let target: UInt32 }
         var frames: [Deferred] = [], expanded = false
         while let head = stream.peek() {
@@ -591,10 +681,19 @@ final class TextMacroFrontendState {
                 try stream.push(result.tokens, work: &work); expanded = true; break
             }
             if head.spelling == "\\expandafter" {
-                guard let invocation = try stream.pop(work: &work), let deferred = try stream.pop(work: &work),
-                      let target = stream.peek(), arena[deferred.id] == deferred, arena[target.id] == target else {
-                    throw ContractError.invalid("Incomplete expandafter")
+                guard let invocation = try stream.pop(work: &work) else { throw ContractError.invalid("Incomplete expandafter") }
+                // As in KaTeX, \expandafter at the end of the input defers
+                // nothing, and expands nothing after its deferred token.
+                guard let deferred = try stream.pop(work: &work) else {
+                    guard atInputEnd else { throw ContractError.invalid("Incomplete expandafter") }
+                    expanded = true; break
                 }
+                guard arena[deferred.id] == deferred else { throw TextMacroArgumentError.mismatchedArenaToken(deferred.id) }
+                guard let target = stream.peek() else {
+                    guard atInputEnd else { throw ContractError.invalid("Incomplete expandafter") }
+                    try stream.push([deferred], work: &work); expanded = true; break
+                }
+                guard arena[target.id] == target else { throw TextMacroArgumentError.mismatchedArenaToken(target.id) }
                 try work.charge(.tokens, amount: 3); try work.charge(.depth)
                 frames.append(.init(invocation: invocation.id, token: deferred, target: target.id))
                 continue
@@ -604,7 +703,7 @@ final class TextMacroFrontendState {
                 try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
                 let first = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
                 let second = try TextMacroArgumentScanner.scan(&stream, delimiters: [], work: &work, validatedArena: arena)
-                let selected = head.spelling == "\\@firstoftwo" ? 1 : 2
+                let selected = head.spelling == "\\@firstoftwo" || (textMode && head.spelling == "\\TextOrMath") ? 1 : 2
                 let ids = selected == 1 ? first.argumentIDs : second.argumentIDs
                 for argument in [first, second] {
                     for count in [argument.skippedSpaceIDs.count, argument.argumentIDs.count, argument.removedOuterBraceIDs.count, argument.delimiterIDs.count] { try work.charge(.tokens, amount: count) }

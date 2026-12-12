@@ -2,8 +2,9 @@
 # Builds an external consumer that declares the engine's supported deployment
 # floors (macOS 15, iOS 18) and depends on this checkout by path.
 #
-#   Linux:  resolves and builds the portable product and calls its public API.
-#   macOS:  additionally builds the native products for macOS 15 and, unless
+#   Linux:  resolves and builds the portable product and SwiftMathNative (drawn
+#           with FreeType, HarfBuzz and Cairo) and calls their public API.
+#   macOS:  builds those and SwiftMathSwiftUI for macOS 15 and, unless
 #           SKIP_IOS=1, for the generic iOS Simulator with the iOS 18 floor.
 #
 # A dependency that declares a higher floor than its consumer fails resolution
@@ -18,8 +19,8 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathStructural"'
-native_products='"SwiftMathNative", "SwiftMathSwiftUI"'
+portable_products='"SwiftMathStructural", "SwiftMathNative"'
+native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
 // swift-tools-version: 6.0
@@ -47,6 +48,17 @@ public func floorClientMathML(_ tex: String) throws -> MathMLDocument {
     try MathMLEngine().render(tex, mode: .display, budgets: EngineBudgets())
 }
 SOURCE
+cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'
+import Foundation
+import SwiftMathNative
+
+/// The same public drawing API on every platform.
+public func floorClientSVG(_ tex: String) throws -> Data {
+    let result = try HeadlessEngine().render(.init(tex: tex, mode: .display, output: .svg(.ibmPlex)))
+    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.backend)
+    return result.data
+}
+SOURCE
 cat > "$work/Sources/FloorClient/FloorClientNative.swift" <<'SOURCE'
 #if canImport(Darwin)
 import SwiftUI
@@ -67,6 +79,10 @@ public func floorClientPDF(_ tex: String) throws -> QuartzPDFArtifact? {
 
 @MainActor public func floorClientView(_ artifact: QuartzPDFArtifact) -> some View {
     MathDisplayListView(artifact: artifact, accessibilityDescription: "formula")
+}
+
+@MainActor public func floorClientMathView(_ tex: String) -> some View {
+    MathView(tex, mode: .display, backend: .kaTeXFonts, pointSize: 17)
 }
 #endif
 SOURCE

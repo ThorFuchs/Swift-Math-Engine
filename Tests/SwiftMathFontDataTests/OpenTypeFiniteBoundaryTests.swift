@@ -5,7 +5,7 @@ import SwiftMathOpenTypeResources
 import SwiftMathFontData
 
 @Test func openTypeProductionDataAPIRecordsBelowEqualityAboveAndAbsentPresentZeroAtSixSizes() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixO1()
+    let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
     let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
     let v = GlyphID(rawValue:3321), a = GlyphID(rawValue:3300)
     var records: [[String:Any]] = []
@@ -47,7 +47,7 @@ import SwiftMathFontData
 }
 
 @Test func openTypeFractionLengthFieldsMatchRetainedRawSTIXWithoutPercentageConfusion() throws {
-    let identity = try OpenTypeMathResourceIdentity.stixO1()
+    let identity = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
     let data = try OpenTypeFontData(bytes:Array(OpenTypeMathResources.stixData()),resource:identity.font,mathSHA256:identity.mathSHA256)
     let expected: [(OpenTypeFontData.LengthField,Double)] = [(.axisHeight,258),(.fractionRuleThickness,68),
         (.fractionNumeratorShiftUp,585),(.fractionNumeratorDisplayStyleShiftUp,640),

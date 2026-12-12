@@ -2,44 +2,6 @@
 import SwiftMathModel
 import SwiftMathCatalog
 
-/// Internal cursor migration: consume the real command and argument through
-/// the same worklist. It is not selected by a public compiler profile.
-final class TeXMacroBraceFrame: TeXParseFrame {
-    let command: TextMacroParserCursor.Token
-    let kind: DecorationKind
-    let depth: Int
-    private var waiting = false
-    init(command: TextMacroParserCursor.Token, kind: DecorationKind, depth: Int) {
-        self.command = command; self.kind = kind; self.depth = depth
-    }
-    func step(_ m: TeXParseMachine) throws {
-        let p = m.parser
-        guard let input = p.activeMacroCursor else { throw ContractError.invalid("Missing live macro cursor") }
-        if !waiting {
-            let spans = p.macroPilotSpans(command.location)
-            guard !spans.isEmpty else { throw ContractError.invalid("Missing actual macro brace command origin") }
-            try input.chargeFeatureWork()
-            waiting = true
-            try m.descend(self, TeXScannedGroupFrame(optional: false, depth: depth + 1))
-            return
-        }
-        let base = try m.takeNode()
-        let commandSpans = p.macroPilotSpans(command.location), bodySpans = p.builder.nodes[Int(base.rawValue)].origin.spans
-        guard commandSpans.count <= p.request.budgets.tokens,
-              bodySpans.count <= p.request.budgets.tokens - commandSpans.count else {
-            throw ContractError.limitExceeded("macro decoration provenance")
-        }
-        try input.chargeRetainedSpans(commandSpans.count + bodySpans.count)
-        try input.chargeRetainedSpans(p.builder.nodes.count)
-        let nodes = Dictionary(uniqueKeysWithValues: p.builder.nodes.map { ($0.id, $0) })
-        let wide = [.widehat, .widecheck, .widetilde, .utilde].contains(kind) ? p.featureWideItems(base) : nil
-        let node = try p.builder.append(.group(base),
-            origin: .init(spans: commandSpans + bodySpans, recipeID: FeatureContract.decorationRecipeID(kind)),
-            decorationIntent: .init(kind: kind, nucleus: FeatureContract.nucleus(of: base, nodes: nodes), wideSourceItems: wide))
-        try input.bindDecoration(node: node, commandID: command.id)
-        m.finishNode(node)
-    }
-}
 
 final class TeXDecorationFrame: TeXParseFrame {
     let kind: DecorationKind
@@ -50,7 +12,7 @@ final class TeXDecorationFrame: TeXParseFrame {
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         guard let command else {
-            guard p.featureSelection?.admits(kind) == true, kind.isPrimary || p.compatibilityStretchContext else {
+            guard p.featureSelection?.admits(kind) == true else {
                 throw p.failure(.unsupportedFeature, "Decoration is outside the implemented primary feature batch")
             }
             guard !primitive else { throw p.failure(.invalidSyntax, "Decoration requires braces as a primitive/script argument") }
@@ -108,11 +70,11 @@ final class TeXFeatureFractionFrame: TeXParseFrame {
     func step(_ m: TeXParseMachine) throws {
         let p = m.parser
         if phase == 0 {
-            guard p.featureSelection?.admits(command) == true, command.isPrimary || p.compatibilityStretchContext else {
+            guard p.featureSelection?.admits(command) == true else {
                 throw p.failure(.unsupportedFeature, "Fraction is outside the implemented primary feature batch")
             }
             if !command.isPrimary {
-                guard p.compatibilityStretchContext, [.cfrac, .genfrac].contains(command) else {
+                guard [.cfrac, .genfrac].contains(command) else {
                     throw p.failure(.invalidSyntax, "Infix fraction requires its current expression group")
                 }
             }

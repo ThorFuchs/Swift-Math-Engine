@@ -9,12 +9,15 @@ enum ExplicitSpaceGeometry {
         try convert(value, factor: style.parameters.quad / 18 * style.multiplier, nominal: nominal)
     }
 
-    static func textEm(_ value: Double, nominal: Double) throws -> Double {
-        try convert(value, factor: KaTeXParameters(style: .text).quad, nominal: nominal)
+    /// units.ts: em and ex use the text style at the current size.
+    static func textEm(_ value: Double, nominal: Double, style: Style) throws -> Double {
+        let text = style.textUnits
+        return try convert(value, factor: text.parameters.quad * text.multiplier, nominal: nominal)
     }
 
-    static func textEx(_ value: Double, nominal: Double) throws -> Double {
-        try convert(value, factor: KaTeXParameters(style: .text).xHeight, nominal: nominal)
+    static func textEx(_ value: Double, nominal: Double, style: Style) throws -> Double {
+        let text = style.textUnits
+        return try convert(value, factor: text.parameters.xHeight * text.multiplier, nominal: nominal)
     }
 
     static func texPoints(_ value: Double, nominal: Double) throws -> Double {

@@ -1,4 +1,5 @@
 import Foundation
+#if canImport(SwiftMathAppleFonts)
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
@@ -13,6 +14,7 @@ import SwiftMathLayout
 import SwiftMathQuartz
 import SwiftMathOpenTypeResources
 import SwiftMathNativeContracts
+import SwiftMathSVG
 
 // Internal, per-engine test instrumentation. Production callers cannot select it.
 struct HeadlessTestHooks: Sendable {
@@ -55,62 +57,8 @@ public struct HeadlessEngine: Sendable {
         self.testHooks = testHooks
     }
 
-    public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
-        if request.input == .latest { return try renderLatest(request) }
-        if request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || request.input == .sharedV15)))))))))) { return try executeShared(request).result }
-        return try renderImpl(request)
-    }
-
-    /// The single public profile: the standard grammar first; a source that it
-    /// rejects is tried on the shared macro and text grammar. Failures at any
-    /// stage after source acceptance are final and do not fall back.
-    private func renderLatest(_ request: HeadlessRequest) throws -> HeadlessResult {
-        do {
-            return try renderImpl(request.selecting(.math))
-        } catch let standard as HeadlessFailure where standard.stage == .source {
-            do {
-                return try executeShared(request.selecting(.sharedV15)).result
-            } catch let shared as HeadlessFailure where shared.stage == .source {
-                throw HeadlessFailure(.source, "Source compilation failed",
-                                      diagnostics: standard.diagnostics + shared.diagnostics)
-            }
-        }
-    }
-
-    /// Execute the selected shared frontend and output exactly once, retaining
-    /// the actual authenticated compilation for another package consumer.
-    package func executeShared(_ request: HeadlessRequest) throws -> SharedEngineExecution {
-        guard request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || request.input == .sharedV15)))))))))) else {
-            throw HeadlessFailure(.request, "Shared execution requires the explicit shared source selection")
-        }
-        var actual: AuthenticatedMacroCompilation?
-        let result = try renderImpl(request) { actual = $0 }
-        guard let actual else { throw HeadlessFailure(.source, "Shared compiler did not produce its live result") }
-        return SharedEngineExecution(compilation: actual, result: result)
-    }
-
-    /// Export from the very same live compilation, without a second parse or
-    /// activating a decoded inspection as source authority.
-    package func exportSharedPresentation(_ execution: SharedEngineExecution) throws -> HeadlessResult {
-        try cancelled()
-        let compilation = execution.compilation
-        guard compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15)))))))))) else {
-            throw HeadlessFailure(.source, "Presentation requires the shared live compilation")
-        }
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
-        guard compilation.request.compile.registry == registry.identity,
-              execution.result.sourceDocument == compilation.request.compile.sources.primary else {
-            throw HeadlessFailure(.source, "Presentation source differs from the shared execution")
-        }
-        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
-        let outcome = try stage(.mathML) { try exporter.exportMacro(compilation) }
-        try cancelled()
-        return try mathMLResult(outcome, profile: .katex0191, registry: registry.identity,
-                                producer: compilation.request.selection.compilerProducer)
-    }
-
-    private func renderImpl(_ request: HeadlessRequest,
-                            onSharedCompilation: ((AuthenticatedMacroCompilation) -> Void)? = nil) throws -> HeadlessResult {
+    /// One render of the request's source; `render` adds the error fallback.
+    func renderSource(_ request: HeadlessRequest) throws -> HeadlessResult {
         try cancelled()
         guard !request.documentID.isEmpty, request.documentID.utf8.count <= 1024,
               request.pointSize.isFinite, (1...512).contains(request.pointSize),
@@ -119,12 +67,6 @@ public struct HeadlessEngine: Sendable {
               (1...67_108_864).contains(request.maxPixels) else {
             throw HeadlessFailure(.request, "Invalid document identity, size, color, padding or pixel limit")
         }
-        if request.input != .math && request.input != .macroStructuresV2 && request.input != .macroDefinitionsV1 && request.input != .macroDefinitionsV2 && request.input != .macroBuiltinsV1 && request.input != .sharedV1 && request.input != .sharedV2 && request.input != .sharedV3 && request.input != .sharedV4 && request.input != .sharedV5 && request.input != .sharedV6 && request.input != .sharedV7 && request.input != .sharedV8 && (request.input != .sharedV9 && (request.input != .sharedV10 && (request.input != .sharedV11 && (request.input != .sharedV12 && (request.input != .sharedV13 && (request.input != .sharedV14 && request.input != .sharedV15)))))) && request.mode != .inline {
-            throw HeadlessFailure(.request, "The selected mixed-text profile is inline only")
-        }
-        if request.openTypeMathSelection != .established && (request.input != .math || backend(request.output) != .openType) {
-            throw HeadlessFailure(.request, "The structural OpenType selection requires ordinary math and an OpenType output")
-        }
         if case .pdf = request.output, request.background.alpha != 0 {
             throw HeadlessFailure(.request, "PDF background color is not supported by this selection")
         }
@@ -132,97 +74,37 @@ public struct HeadlessEngine: Sendable {
             throw HeadlessFailure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
         }
         try stage(.request) { try request.budgets.validate() }
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySource() }
-        let profile: SourceProfile = switch request.input {
-        case .latest, .math, .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14: .katex0191
-        case .mixedText: .katex0191TextV3
-        case .mixedTextUnicode, .mixedTextUnicodeComposition: .katex0191TextV4
-        }
+        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
+        let profile: SourceProfile = .katex0191
         let source = SourceDocument(key: .init(documentID: request.documentID, revision: request.revision),
                                     text: request.source, profile: profile)
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
-                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets)
+                               mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
+                               options: request.options)
         }
         let compiler = TeXCompiler(registry: registry)
         try cancelled()
-        switch request.input {
-        case .latest:
-            throw HeadlessFailure(.request, "The latest profile is resolved before route execution")
-        case .math:
-            let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(compileRequest) }
-            let document: ValidatedNotationDocument
-            switch availability {
-            case .completed(.compiled(let value)): document = value
-            case .completed(.rejected(let diagnostics)), .unavailable(let diagnostics):
-                throw HeadlessFailure(.source, "Source compilation failed", diagnostics: diagnostics)
-            case .completed(.notRun): throw HeadlessFailure(.source, "Compiler did not run")
-            }
+        let availability = try stage(.source) { try MathEngine(compiler: compiler).compile(compileRequest) }
+        let document: ValidatedNotationDocument
+        switch availability {
+        case .completed(.compiled(let value)): document = value
+        case .completed(.rejected(let diagnostics)), .unavailable(let diagnostics):
+            throw HeadlessFailure(.source, "Source compilation failed", diagnostics: diagnostics)
+        case .completed(.notRun): throw HeadlessFailure(.source, "Compiler did not run")
+        }
+        try cancelled()
+        if case .presentationMathML = request.output {
+            let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
+            let outcome = try stage(.mathML) { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }
+            testHooks?.beforePublication?()
             try cancelled()
-            if case .presentationMathML = request.output {
-                let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
-                let outcome = try stage(.mathML) { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }
-                testHooks?.beforePublication?()
-                try cancelled()
-                return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision)
-            }
-            switch backend(request.output) {
-            case .kaTeXFonts: return try mathKaTeX(document, request, registry, compiler.producerRevision)
-            case .openType: return try mathOpenType(document, request, registry, compiler.producerRevision)
-            case nil: throw HeadlessFailure(.request, "Native backend was not selected")
-            }
-        case .macroStructuresV2, .macroDefinitionsV1, .macroDefinitionsV2, .macroBuiltinsV1, .sharedV1, .sharedV2, .sharedV3, .sharedV4, .sharedV5, .sharedV6, .sharedV7, .sharedV8, .sharedV9, .sharedV10, .sharedV11, .sharedV12, .sharedV13, .sharedV15, .sharedV14:
-            let selection: MacroSelection = request.input == .sharedV15 ? .sharedV15 : (request.input == .sharedV14 || request.input == .sharedV15) ? .sharedV14 : request.input == .sharedV13 ? .sharedV13 : request.input == .sharedV12 ? .sharedV12 : request.input == .sharedV11 ? .sharedV11 : request.input == .sharedV10 ? .sharedV10 : request.input == .sharedV9 ? .sharedV9 : request.input == .sharedV8 ? .sharedV8 : request.input == .sharedV7 ? .sharedV7 : request.input == .sharedV6 ? .sharedV6 : request.input == .sharedV5 ? .sharedV5 : request.input == .sharedV4 ? .sharedV4 : request.input == .sharedV3 ? .sharedV3 : request.input == .sharedV2 ? .sharedV2 : request.input == .sharedV1 ? .sharedV1 : request.input == .macroBuiltinsV1 ? .builtinsV1 : request.input == .macroDefinitionsV2 ? .definitionsV2 : request.input == .macroDefinitionsV1 ? .definitionsV1 : .structuresV2
-            let selected = try stage(.source) { try MacroCompileRequest(compile: compileRequest, selection: selection) }
-            let outcome = try stage(.source) { try compiler.compileMacro(selected) }
-            let compilation: AuthenticatedMacroCompilation
-            switch outcome {
-            case .compiled(let value): compilation = value
-            case .rejected(let diagnostics): throw HeadlessFailure(.source, "Macro source compilation failed", diagnostics: diagnostics)
-            }
-            if request.input == .sharedV1 || request.input == .sharedV2 || request.input == .sharedV3 || request.input == .sharedV4 || (request.input == .sharedV5 || (request.input == .sharedV6 || (request.input == .sharedV7 || (request.input == .sharedV8 || (request.input == .sharedV9 || (request.input == .sharedV10 || (request.input == .sharedV11 || (request.input == .sharedV12 || (request.input == .sharedV13 || (request.input == .sharedV14 || request.input == .sharedV15)))))))))) { onSharedCompilation?(compilation) }
-            try cancelled()
-            let producer = selected.selection.compilerProducer
-            if case .presentationMathML = request.output {
-                let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
-                let exported = try stage(.mathML) { try exporter.exportMacro(compilation) }
-                testHooks?.beforePublication?()
-                try cancelled()
-                return try mathMLResult(exported, profile: profile, registry: registry.identity, producer: producer)
-            }
-            switch backend(request.output) {
-            case .kaTeXFonts: return try macroKaTeX(compilation, request, registry, producer)
-            case .openType: return try macroOpenType(compilation, request, registry, producer)
-            case nil: throw HeadlessFailure(.request, "Native backend was not selected")
-            }
-        case .mixedText, .mixedTextUnicode, .mixedTextUnicodeComposition:
-            let selection: TextSelection = request.input == .mixedText ? .inlineTextV3 : .inlineTextV4
-            let textRequest = try stage(.source) { try TextCompileRequest(compile: compileRequest, selection: selection) }
-            let availability = try stage(.source) { try MathEngine(textCompiler: compiler).compileText(textRequest) }
-            let compilation: AuthenticatedTextCompilation
-            switch availability {
-            case .completed(.compiled(let value)): compilation = value
-            case .completed(.rejected(let diagnostics)), .unavailable(let diagnostics):
-                throw HeadlessFailure(.source, "Text compilation failed", diagnostics: diagnostics)
-            }
-            try cancelled()
-            let producer = selection.compilerProducer
-            if case .presentationMathML = request.output {
-                let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .textStylesV2)
-                let outcome = try stage(.mathML) { try MathEngine(textExporter: exporter).exportText(compilation) }
-                testHooks?.beforePublication?()
-                try cancelled()
-                return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: producer)
-            }
-            switch backend(request.output) {
-            case .kaTeXFonts:
-                guard selection == .inlineTextV3 else {
-                    throw HeadlessFailure(.layout, "The explicit V4 Unicode text selection has no KaTeX-font layout")
-                }
-                return try textKaTeX(compilation, request, registry, producer)
-            case .openType: return try textOpenType(compilation, request, registry, producer)
-            case nil: throw HeadlessFailure(.request, "Native backend was not selected")
-            }
+            return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision, provenance: request.options.provenance)
+        }
+        switch backend(request.output) {
+        case .kaTeXFonts: return try mathKaTeX(document, request, registry, compiler.producerRevision)
+        case .openType, .ibmPlex: return try mathOpenType(document, request, registry, compiler.producerRevision)
+        case nil: throw HeadlessFailure(.request, "Native backend was not selected")
         }
     }
 
@@ -238,87 +120,46 @@ public struct HeadlessEngine: Sendable {
     private func mathKaTeX(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
                            _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
         let owner = try stage(.resources) { try kaTeXOwner(registry) }
-        return try withHeadlessResource({
-        let engine = MathEngine(preparer: owner, layouter: KaTeXLayout(metrics: owner.metrics))
-        let prepared = try stage(.resources) { try engine.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) }
-        try requirePrepared(prepared)
-        let layoutRequest = try stage(.layout) { try LayoutRequest(notation: document, profile: .rhoeTeXW24,
-            nominalSize: DrawingPoints(request.pointSize), resources: owner.closure) }
-        let result = try requireLayout(stage(.layout) { try engine.layout(layoutRequest) })
-        try cancelled()
-        let output = try nativeResult(result, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
-        return output
-        }, close: { try closeOwner(owner) })
-    }
-
-    private func mathOpenType(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
-                              _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let structural = request.openTypeMathSelection != .established
-        let selected: LayoutProfile = request.openTypeMathSelection == .braceLabels ? .openTypeRC1BraceLabelsV1
-            : structural ? .openTypeW25V5 : .openTypeW24
-        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
-        let data = try openTypeMathData(structural: structural)
-        let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try structural ? OpenTypeW26DotlessContract.resources : .stixW24()
-            let accentRoles = try structural ? OpenTypeMathResources.w26AccentRolesData() : nil
-            let decorationRoles = try structural ? OpenTypeMathResources.w26DecorationRolesData() : nil
-            return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
-                physicalRoleData: accentRoles, decorationRoleData: decorationRoles)
-        }
-        return try withHeadlessResource({
-                let layoutRequest = try stage(.layout) { try LayoutRequest(notation: document, profile: selected,
-                    nominalSize: DrawingPoints(request.pointSize), resources: owner.closure) }
-                return try owner.perform(token: .init(id: request.documentID, generation: request.revision), request: layoutRequest) { current in
-                    let layout = try stage(.layout) { try OpenTypeLayout(metrics: current.metrics, projection: projection, requestGate: current.requestGate) }
-                    try requirePrepared(stage(.resources) { try current.prepare(.init(profile: selected, resources: current.closure)) })
-                    let result = try requireLayout(stage(.layout) { try layout.layoutWithSelections(layoutRequest).outcome })
-                    try cancelled()
-                    return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
-                }
-        }, close: { try closeOwner(owner) })
-    }
-
-    private func macroKaTeX(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
-                            _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let owner = try stage(.resources) { try kaTeXOwner(registry) }
+        // One layout for every formula, with or without text (ADR 0001, phase B).
         return try withHeadlessResource({
             try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) })
-            let sharedSpaces = try (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15)))))))))))
-                ? stage(.resources) { try (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))) ? owner.prepareSharedV12TextSpaces() : compilation.request.selection == .sharedV11 ? owner.prepareSharedV11TextSpaces() : compilation.request.selection == .sharedV10 ? owner.prepareSharedV10TextSpaces() : compilation.request.selection == .sharedV9 ? owner.prepareSharedV9TextSpaces() : compilation.request.selection == .sharedV8 ? owner.prepareSharedV8TextSpaces() : owner.prepareUnicodeTextSpaces() } : nil
+            let spaces = try stage(.resources) { try owner.prepareSharedV12TextSpaces() }
             let layout = try requireLayout(stage(.layout) {
-                let layouter = KaTeXLayout(metrics: owner.metrics)
-                if let sharedSpaces {
-                    return try layouter.layoutSharedMacro(compilation, spaces: sharedSpaces, nominalSize: DrawingPoints(request.pointSize))
-                }
-                return try layouter.layoutMacro(compilation, nominalSize: DrawingPoints(request.pointSize), resources: owner.closure)
+                try KaTeXLayout(metrics: owner.metrics).layoutWithText(document, spaces: spaces, nominalSize: DrawingPoints(request.pointSize))
             })
             try cancelled()
             return try nativeResult(layout, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
         }, close: { try closeOwner(owner) })
     }
 
-    private func macroOpenType(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
-                               _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        if (compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))), compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            return try sharedOpenTypeText(compilation, request, registry, producer)
+    /// One layout for every formula (ADR 0001, phase B). The text faces are
+    /// opened only when the formula has text; without text the same layout
+    /// draws with the math face alone, which gives the same display list.
+    private func mathOpenType(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
+                              _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        if document.draft.nodes.contains(where: { $0.textIntent != nil }) {
+            return try sharedOpenTypeText(document, profile: .openTypeSharedText, request, registry, producer)
         }
-        let projection = try stage(.projection) { try OpenTypeSemanticProjector().projectMacro(compilation) }
-        let shared = compilation.request.selection == .sharedV1 || compilation.request.selection == .sharedV2 || compilation.request.selection == .sharedV3 || compilation.request.selection == .sharedV4 || (compilation.request.selection == .sharedV5 || (compilation.request.selection == .sharedV6 || (compilation.request.selection == .sharedV7 || (compilation.request.selection == .sharedV8 || (compilation.request.selection == .sharedV9 || (compilation.request.selection == .sharedV10 || (compilation.request.selection == .sharedV11 || (compilation.request.selection == .sharedV12 || (compilation.request.selection == .sharedV13 || (compilation.request.selection == .sharedV14 || compilation.request.selection == .sharedV15))))))))))
-        if compilation.request.selection == .sharedV2, compilation.inspection.draft.nodes.contains(where: { $0.textIntent != nil }) {
-            throw HeadlessFailure(.projection, "Shared v2 mixed-text OpenType is not yet connected")
-        }
-        let data = try openTypeMathData(structural: shared)
-        let selected = compilation.request.selection.openTypeProfile
+        return try sharedOpenTypeMath(document, request, registry, producer)
+    }
+
+    /// The one OpenType layout with the math face alone.
+    private func sharedOpenTypeMath(_ document: ValidatedNotationDocument, _ request: HeadlessRequest,
+                                    _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
+        let selected: LayoutProfile = .openTypeSharedText
+        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
+        let face = try requireMathFace(request.output)
+        let data = try openTypeMathData(face: face)
         let owner = try stage(.resources) {
-            let identity: OpenTypeMathResourceIdentity = try shared ? OpenTypeW26DotlessContract.resources : .stixW24()
-            let accents = try shared ? OpenTypeMathResources.w26AccentRolesData() : nil
-            let decorations = try shared ? OpenTypeMathResources.w26DecorationRolesData() : nil
+            let identity: OpenTypeMathResourceIdentity = try .packaged(face)
+            let accents = try OpenTypeMathResources.accentRolesData(face)
+            let decorations = try OpenTypeMathResources.decorationRolesData(face)
             return try OpenTypeFontProvider(data: data, identity: identity, profile: selected,
                                             physicalRoleData: accents, decorationRoleData: decorations)
         }
         return try withHeadlessResource({
-            try owner.performMacro(token: .init(id: request.documentID, generation: request.revision), compilation: compilation,
-                                   nominalSize: DrawingPoints(request.pointSize)) { current, layoutRequest in
+            try owner.performNotation(token: .init(id: request.documentID, generation: request.revision), notation: document,
+                                      profile: selected, nominalSize: DrawingPoints(request.pointSize)) { current, layoutRequest in
                 let layout = try stage(.layout) { try OpenTypeLayout(metrics: current.metrics, projection: projection, requestGate: current.requestGate) }
                 try requirePrepared(stage(.resources) { try current.prepare(.init(profile: selected, resources: current.closure)) })
                 let result = try requireLayout(stage(.layout) { try layout.layout(layoutRequest) })
@@ -328,20 +169,21 @@ public struct HeadlessEngine: Sendable {
         }, close: { try closeOwner(owner) })
     }
 
-    private func sharedOpenTypeText(_ compilation: AuthenticatedMacroCompilation, _ request: HeadlessRequest,
+    private func sharedOpenTypeText(_ notation: ValidatedNotationDocument, profile: LayoutProfile, _ request: HeadlessRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(compilation) }
-        let math = try openTypeMathData(structural: true)
+        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(notation, profile: profile) }
+        let mathFace = try requireMathFace(request.output)
+        let math = try openTypeMathData(face: mathFace)
         var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
+        for face in mathFace.textFaces { faces[face] = try openTypeTextData(face, math: mathFace) }
         let owner = try stage(.resources) {
             try OpenTypeMathTextOwner(sharedMathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize),
-                physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData(),
-                sharedProfile: compilation.request.selection.openTypeProfile)
+                physicalRoleData: OpenTypeMathResources.accentRolesData(mathFace), decorationRoleData: OpenTypeMathResources.decorationRolesData(mathFace),
+                sharedProfile: profile, face: mathFace)
         }
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
-            return try owner.performShared(token: token, compilation: compilation) { current, _ in
+            return try owner.performShared(token: token, notation: notation, profile: profile) { current, _ in
                 let prepared = try stage(.projection) { try current.prepareShared(projection) }
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }
@@ -351,94 +193,54 @@ public struct HeadlessEngine: Sendable {
         }, close: { try closeOwner(owner) })
     }
 
-    private func textKaTeX(_ compilation: AuthenticatedTextCompilation, _ request: HeadlessRequest,
-                           _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let owner = try stage(.resources) { try kaTeXOwner(registry) }
-        return try withHeadlessResource({
-        let spaces = try stage(.resources) { try owner.prepareUnicodeTextSpaces() }
-        let engine = MathEngine(textKaTeXAccentLayouter: KaTeXLayout(metrics: owner.metrics))
-        let layoutRequest = try stage(.layout) { try TextKaTeXStyledRequest(compilation: compilation, spaces: spaces, nominalSize: DrawingPoints(request.pointSize)) }
-        let result = try requireLayout(stage(.layout) { try engine.layoutAccentTextKaTeX(layoutRequest) })
-        try cancelled()
-        let output = try nativeResult(result, fonts: owner, request: request, profile: .katex0191TextV3, registry: registry.identity, producer: producer)
-        return output
-        }, close: { try closeOwner(owner) })
-    }
-
-    private func textOpenType(_ compilation: AuthenticatedTextCompilation, _ request: HeadlessRequest,
-                              _ registry: RegistrySnapshot, _ producer: String) throws -> HeadlessResult {
-        let expanded = compilation.request.selection == .inlineTextV4
-        let expandedComposition = request.input == .mixedTextUnicodeComposition
-        let projection = try stage(.projection) {
-            try expandedComposition ? TextOpenTypeStyledProjector().projectExpandedWithRuledFractions(compilation)
-                : expanded ? TextOpenTypeStyledProjector().projectExpanded(compilation)
-                : TextOpenTypeStyledProjector().projectAccentsWithRuledFractions(compilation)
-        }
-        let math = try openTypeMathData()
-        var faces: [OpenTypeTextFace: Data] = [:]
-        for face in OpenTypeTextFace.allCases { faces[face] = try openTypeTextData(face) }
-        let owner = try stage(.resources) { try OpenTypeMathTextOwner(mathData: math, textData: faces, nominalSize: DrawingPoints(request.pointSize)) }
-        return try withHeadlessResource({
-        let result = try stage(.layout) {
-            func layout(_ current: OpenTypeMathTextOwner) throws -> HeadlessResult {
-                let prepared = try stage(.projection) {
-                    try expandedComposition ? current.prepareExpandedWithRuledFractions(projection)
-                        : expanded ? current.prepareExpanded(projection) : current.prepareMixedWithRuledFractions(projection)
-                }
-                let layout = try OpenTypeMixedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate)
-                let output = try layout.layout(prepared, projection: projection)
-                try cancelled()
-                return try nativeResult(output, fonts: current, request: request, profile: compilation.request.selection.sourceProfile, registry: registry.identity, producer: producer)
-            }
-            let token = RequestToken(id: request.documentID, generation: request.revision)
-            return try expanded ? owner.performExpanded(token: token, compilation: compilation) { current, _ in try layout(current) }
-                : owner.performAccent(token: token, compilation: compilation) { current, _ in try layout(current) }
-        }
-        return result
-        }, close: { try closeOwner(owner) })
-    }
-
-    private func openTypeMathData(structural: Bool = false) throws -> Data {
+    private func openTypeMathData(face: OpenTypeMathFace) throws -> Data {
         try stage(.resources) {
+            // Supplied resources replace STIX Two only; IBM Plex is always packaged.
+            if face != .stixTwo { return try OpenTypeMathResources.mathData(face) }
             switch openTypeResources {
-            case .packaged: return try structural ? OpenTypeMathResources.stixW26DotlessData() : OpenTypeMathResources.stixW24Data()
+            case .packaged: return try OpenTypeMathResources.mathData(.stixTwo)
             case .supplied(let supplied):
-                if structural {
-                    _ = try OpenTypeMathResources.manifestData()
-                    _ = try OpenTypeMathResources.w25ManifestData()
-                    _ = try OpenTypeMathResources.w25LogicalMapData()
-                    _ = try OpenTypeMathResources.w26AccentManifestData()
-                    _ = try OpenTypeMathResources.w26DecorationManifestData()
-                    _ = try OpenTypeMathResources.w26DotlessManifestData()
-                    _ = try OpenTypeMathResources.w26DotlessLogicalMapData()
-                } else {
-                    _ = try OpenTypeMathResources.w24ManifestData()
-                    _ = try OpenTypeMathResources.w24LogicalMapData()
-                }
+                try OpenTypeMathResources.checkLayoutResources(.stixTwo)
                 guard let data = supplied.math else { throw HeadlessFailure(.resources, "Missing supplied STIX math font") }
                 return data
             }
         }
     }
-    private func openTypeTextData(_ face: OpenTypeTextFace) throws -> Data {
+    private func openTypeTextData(_ face: OpenTypeTextFace, math: OpenTypeMathFace) throws -> Data {
         try stage(.resources) {
+            if math != .stixTwo { return try OpenTypeMathResources.textData(face) }
             switch openTypeResources {
             case .packaged: return try OpenTypeMathResources.stixTextData(face)
             case .supplied(let supplied):
                 let role: HeadlessTextFace
                 switch face { case .regular: role = .regular; case .italic: role = .italic
-                case .bold: role = .bold; case .boldItalic: role = .boldItalic }
+                case .bold: role = .bold; case .boldItalic: role = .boldItalic
+                // Supplied resources replace the STIX faces only; Plex Sans and Mono stay packaged.
+                default: return try OpenTypeMathResources.stixTextData(face) }
                 guard let data = supplied.textFaces[role] else { throw HeadlessFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
                 return data
             }
         }
     }
     private func kaTeXOwner(_ registry: RegistrySnapshot) throws -> KaTeXFontProvider {
-        try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
+        let shared = try RegistrySnapshot.w24EverydayOwnerSelectionsShared()
+        if shared.registry == registry.identity {
+            return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: shared.operatorDelimiter,
+                tableSelection: shared.table, authoringSelection: shared.authoring, featureSelection: shared.feature)
+        }
+        return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
     }
     private func backend(_ output: HeadlessOutput) -> HeadlessBackend? {
-        switch output { case .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
+        switch output { case .svg(let b), .pdf(let b), .png(let b, _): b; case .presentationMathML: nil }
+    }
+    /// The OpenType math face an output draws with, or nil for KaTeX fonts and MathML.
+    private func mathFace(_ output: HeadlessOutput) -> OpenTypeMathFace? {
+        switch backend(output) { case .openType: .stixTwo; case .ibmPlex: .ibmPlex; case .kaTeXFonts, nil: nil }
+    }
+    private func requireMathFace(_ output: HeadlessOutput) throws -> OpenTypeMathFace {
+        guard let face = mathFace(output) else { throw HeadlessFailure(.request, "An OpenType backend was not selected") }
+        return face
     }
     private func requirePrepared(_ value: ResourcePreparationOutcome) throws {
         switch value { case .prepared: return
@@ -449,10 +251,10 @@ public struct HeadlessEngine: Sendable {
         case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw HeadlessFailure(.layout, "Layout did not complete", diagnostics: d)
         case .notImplemented: throw HeadlessFailure(.layout, "Layout is not implemented for this input") }
     }
-    private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String) throws -> HeadlessResult {
+    private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String, provenance: Bool) throws -> HeadlessResult {
         switch outcome {
         case .exported(let bundle):
-            return HeadlessResult(data: Data(bundle.markup.utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
+            return HeadlessResult(data: Data((provenance ? bundle.markup : CoreExporter.slim(bundle.markup)).utf8), mediaType: "application/mathml+xml", stylesheet: bundle.css,
                 sourceDocument: bundle.notation.draft.sources.primary, sourceProfile: profile, registry: registry, compilerProducer: producer,
                 backend: nil, layoutProfile: nil, layoutProducer: nil, rendererRevision: nil,
                 fontResources: bundle.resourceDependencies, metrics: nil, viewport: nil, mathMLTarget: bundle.coreSnapshot,
@@ -470,6 +272,15 @@ public struct HeadlessEngine: Sendable {
         let foreground = cgColor(request.foreground)
         let bytes: Data; let media: String; let pixels: (Int, Int)?; let pdf: QuartzPDFArtifact?
         switch request.output {
+        case .svg:
+            bytes = try stage(.drawing) {
+                try SVGRenderer.render(list, viewport: .init(width: viewport.size.width, height: viewport.size.height,
+                                                             baselineX: viewport.baseline.x, baselineY: viewport.baseline.y),
+                                       foreground: svgColor(request.foreground), background: svgColor(request.background)) { resource, size, glyph in
+                    try SVGFontOutlines.resolve(resource, size: size, glyph: glyph, fonts: drawingFonts)
+                }
+            }
+            media = "image/svg+xml"; pixels = nil; pdf = nil
         case .pdf:
             let artifact = try stage(.drawing) { try QuartzRenderer.pdf(list, fonts: drawingFonts, padding: request.padding, foreground: foreground) }
             bytes = artifact.data; pdf = artifact
@@ -513,6 +324,7 @@ public struct HeadlessEngine: Sendable {
             metrics: list.metrics, viewport: frame, mathMLTarget: nil, mathMLProducer: nil,
             nativeLayout: layout, nativePDF: pdf)
     }
+    private func svgColor(_ c: HeadlessColor) -> SVGRenderer.Color { .init(red: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }
     private func cgColor(_ c: HeadlessColor) -> CGColor { CGColor(srgbRed: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }
     private func closeOwner(_ owner: any NativeFontAccess) throws {
         do { try owner.close(); testHooks?.ownerClosed?(true) }
@@ -524,3 +336,4 @@ public struct HeadlessEngine: Sendable {
         catch { throw HeadlessFailure(stage, String(describing: error)) }
     }
 }
+#endif

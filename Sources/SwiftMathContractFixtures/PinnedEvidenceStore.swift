@@ -13,32 +13,8 @@ package enum PinnedEvidenceStore {
         package let mode: String
     }
 
-    private struct Index: Decodable { let files: [Record] }
-
-    private static func descriptor(_ relativePath: String, root: URL) throws -> Record {
-        let parts = relativePath.split(separator: "/", omittingEmptySubsequences: false)
-        guard !relativePath.hasPrefix("/"), !relativePath.contains("\\"),
-              parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }) else {
-            throw EvidenceError.invalid("Unsafe semantic evidence path")
-        }
-        let index = try JSONDecoder().decode(Index.self, from: Data(contentsOf:
-            root.appendingPathComponent("Evidence/Archive/INDEX.json")))
-        let matches = index.files.filter { $0.path == relativePath }
-        guard matches.count == 1 else { throw EvidenceError.invalid("Missing/ambiguous pinned evidence descriptor: \(relativePath)") }
-        return matches[0]
-    }
-
-    package static func read(_ relativePath: String, root: URL) throws -> Data {
-        try read(descriptor(relativePath, root: root), root: root)
-    }
-
     /// Two bounded passes: verify the immutable input before caller work, then
     /// stream and independently rehash all consumed bytes. No bulk restore/Data.
-    package static func forEachVerifiedChunk(_ relativePath: String, root: URL,
-                                            consume: (Data) throws -> Void) throws {
-        try forEachVerifiedChunk(descriptor(relativePath, root: root), root: root, consume: consume)
-    }
-
     package static func forEachVerifiedChunk(_ record: Record, root: URL,
                                             consume: (Data) throws -> Void) throws {
         try chunks(record, root: root) { _ in }

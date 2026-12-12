@@ -34,6 +34,15 @@ enum KaTeX0191Dots {
         }
     }
 
+    /// The command KaTeX's \dots chooses for the token after it.
+    static func automatic(next: String?, family: AtomFamily?) -> Command {
+        if let next, let mapped = special[next] { return mapped }
+        if next?.hasPrefix("\\not") == true || family == .binary || family == .relation { return .binary }
+        return .other
+    }
+    /// Whether a thin space follows dots before this token (KaTeX's spaceAfterDots).
+    static func spaceFollows(_ token: String?) -> Bool { token.map { spaceAfter.contains($0) } ?? false }
+
     private static let spaceAfter: Set<String> = [")", "]", "\\rbrack", "\\}", "\\rbrace", "\\rangle", "\\rceil", "\\rfloor", "\\rgroup", "\\rmoustache", "\\right", "\\bigr", "\\biggr", "\\Bigr", "\\Biggr", "$", ";", ".", ","]
     private static let special: [String: Command] = {
         var result: [String: Command] = [",": .comma, "\\DOTSX": .forcedExtra]

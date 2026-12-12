@@ -10,13 +10,13 @@ import SwiftMathOpenTypeResources
 /// drawing, comparison or native-profile admission follows from these methods.
 final class OpenTypeBatchMeasurementTests: XCTestCase {
     private func face() throws -> OpenTypeNativeFace {
-        let id = try OpenTypeMathResourceIdentity.stixO1()
-        return try .init(bytes:OpenTypeMathResources.stixData(),resource:id.font,mathSHA256:id.mathSHA256)
+        let id = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+        return try .init(bytes:OpenTypeMathResources.mathData(.stixTwo),resource:id.font,mathSHA256:id.mathSHA256)
     }
 
     func testSelectedFiniteBatchConservesScalarMeasurementsOnTheSamePhysicalOwner() throws {
         let native = try face(); defer { try? native.close() }
-        let inventory = try OpenTypeW23FontInventory(data:native.data)
+        let inventory = try OpenTypeW25FontInventory(data:native.data,profile:.openTypeSharedText)
         var physicalThread: UInt64 = 0
         XCTAssertEqual(pthread_threadid_np(nil,&physicalThread),0)
         XCTAssertEqual(native.creatingPhysicalThread,physicalThread)
@@ -30,32 +30,6 @@ final class OpenTypeBatchMeasurementTests: XCTestCase {
         XCTAssertEqual(try InspectionEncoding.encode(result.measurements),try InspectionEncoding.encode(scalar))
         XCTAssertEqual(native.ownerIdentity,identity)
         XCTAssertEqual(native.creatingPhysicalThread,physicalThread)
-        if let folder = ProcessInfo.processInfo.environment["RHOE_C22_RAW_NATIVE_DIR"] {
-            struct Record: Encodable {
-                let kind = "Actual C native glyph measurement machinery; source/layout/draw notRun"
-                let testedSource: String
-                let ownerID: UUID
-                let physicalThread: UInt64
-                let inventory: OpenTypeW23FontInventory
-                let measurements: [OpenTypeGlyphMeasurement]
-                let receiptResource: FontResource
-                let receiptPoints: DrawingPoints
-                let receiptRevision: String
-                let scalarControlCount: Int
-            }
-            let directory = URL(fileURLWithPath:folder,isDirectory:true)
-            try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
-            let file = directory.appendingPathComponent("C22-actual-native-batch.json")
-            guard !FileManager.default.fileExists(atPath:file.path) else {
-                throw ContractError.invalid("Preserve prior C22 observations; use a fresh invocation directory")
-            }
-            let record = Record(testedSource:ProcessInfo.processInfo.environment["RHOE_C22_TESTED_SOURCE"] ?? "notSupplied",
-                ownerID:identity,physicalThread:physicalThread,inventory:inventory,measurements:result.measurements,
-                receiptResource:result.receipt.resource,receiptPoints:result.receipt.pointSize,
-                receiptRevision:result.receipt.providerRevision,scalarControlCount:scalar.count)
-            let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys,.prettyPrinted]
-            try encoder.encode(record).write(to:file,options:.atomic)
-        }
     }
 
     func testEmptyDuplicateOversizedAndClosedBatchesRefuseWithoutLeakingAFont() throws {

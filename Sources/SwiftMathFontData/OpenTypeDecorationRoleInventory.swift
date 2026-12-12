@@ -31,16 +31,26 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
     }
 
     package init(data: OpenTypeFontData, rolesData: Data) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w26-decoration-roles", data, extra: rolesData)) {
+            try Self(uncached: data, rolesData: rolesData)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, rolesData: Data) throws {
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("Changed/missing exact E decoration role resource")
+        }
+        let contract = face.decorationRoles
         guard rolesData.count <= 2*1024*1024,
-              Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26DecorationContract.decorationRolesSHA256 else {
+              Digest.hex(Digest.sha256(rolesData)) == contract.sha256 else {
             throw ContractError.invalid("Changed/missing exact E decoration role resource")
         }
         let document = try JSONDecoder().decode(Document.self,from:rolesData)
-        guard document.revision == OpenTypeW26DecorationContract.decorationRolesRevision,
+        guard document.revision == contract.revision,
               document.fontSHA256 == data.resource.binarySHA256.hex,
-              data.resource == (try OpenTypeMathContract.stixFont()), data.mathSHA256.hex == OpenTypeMathContract.mathSHA256,
+              data.resource == (try face.font()), data.mathSHA256.hex == face.mathSHA256,
               document.roles.count == OpenTypeW26DecorationContract.decorationScalars.count,
-              document.physicalGlyphCount == OpenTypeW26DecorationContract.decorationPhysicalGlyphCount,
+              document.physicalGlyphCount == contract.physicalGlyphCount,
               document.physicalGlyphs.count == document.physicalGlyphCount else {
             throw ContractError.invalid("Decoration role font/count/revision mismatch")
         }
@@ -51,7 +61,8 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
                 throw ContractError.invalid("Decoration role differs from exact selected meaning/cmap")
             }
             let glyph = GlyphID(rawValue:UInt16(role.glyph))
-            guard let actual = try data.construction(of:glyph,direction:.horizontal),
+            // The inventory records the shipped bytes; errata apply afterwards.
+            guard let actual = try data.rawConstruction(of:glyph,direction:.horizontal),
                   actual.minimumConnectorOverlap.value == Double(document.minimumConnectorOverlap),
                   actual.variants.count == role.horizontalConstruction.variants.count else {
                 throw ContractError.invalid("Missing/mismatched original decoration construction")
@@ -80,7 +91,7 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
             guard role.rawPhysicalGlyphs == ids.map({ Int($0.rawValue) }).sorted() else {
                 throw ContractError.invalid("Decoration declared physical closure mismatch")
             }
-            expected.formUnion(ids); selected[role.command] = actual
+            expected.formUnion(ids); selected[role.command] = try data.construction(of:glyph,direction:.horizontal) ?? actual
         }
         var physical = Set<GlyphID>()
         for record in document.physicalGlyphs {

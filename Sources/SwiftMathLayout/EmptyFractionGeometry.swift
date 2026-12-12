@@ -26,7 +26,7 @@ enum EmptyFractionGeometry {
     }
 
     static func plan(numerator n: Box, denominator d: Box, style: Style,
-                     nominal: Double, bar: Bool, node: NotationNode) throws -> Plan {
+                     nominal: Double, bar: Bool, node: NotationNode, settings: LayoutSettings) throws -> Plan {
         func fail(_ code: Diagnostic.Code, _ message: String) -> Failure {
             .init(code: code, message: "F0 fraction node \(node.id.rawValue): " + message, spans: node.origin.spans)
         }
@@ -39,7 +39,9 @@ enum EmptyFractionGeometry {
             throw fail(.resourceExhausted, "unrepresentable positive ordinary fraction scale")
         }
         let p = style.parameters
-        let rule = bar ? p.rule * em : 0
+        // genfrac.ts makeLineSpan: at least minRuleThickness; the clearance
+        // below scales with the bar's actual thickness (ruleSpacing).
+        let rule = bar ? settings.rule(p.rule * em, em: em) : 0
         let axis = p.axis * em
         if bar {
             guard rule.isFinite, rule > 0, rule / 2 > 0,
@@ -47,7 +49,7 @@ enum EmptyFractionGeometry {
                 throw fail(.resourceExhausted, "unrepresentable positive ordinary fraction rule")
             }
         }
-        let clearance = p.rule * em * (style.level == 0 ? (bar ? 3 : 7) : (bar ? 1 : 3))
+        let clearance = (bar ? rule : p.rule * em) * (style.level == 0 ? (bar ? 3 : 7) : (bar ? 1 : 3))
         var up = (style.level == 0 ? p.num1 : (bar ? p.num2 : p.num3)) * em
         var down = (style.level == 0 ? p.denom1 : p.denom2) * em
         if bar {
@@ -57,7 +59,8 @@ enum EmptyFractionGeometry {
             let adjustment = max(0, (clearance - (up - n.depth - d.height + down)) / 2)
             up += adjustment; down += adjustment
         }
-        let width = max(n.width, d.width), padding = 0.12 * em
+        // buildCommon.makeNullDelimiter: .12em at the base size, whatever the style.
+        let width = max(n.width, d.width), padding = 0.12 * nominal
         let bottom = axis - rule / 2
         guard [width, padding, up, down, bottom, width + 2 * padding].allSatisfy(\.isFinite) else {
             throw fail(.invalidNotation, "nonfinite ordinary fraction result")

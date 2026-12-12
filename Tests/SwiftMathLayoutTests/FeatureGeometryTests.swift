@@ -11,7 +11,7 @@ final class FeatureGeometryTests: XCTestCase {
                           numerator: Box? = nil, denominator: Box? = nil) throws -> FeatureGeometry.Fraction {
         try FeatureGeometry.fraction(numerator: numerator ?? box(12,6,2), denominator: denominator ?? box(9,8,2),
             intent: .init(command: continued ? .cfrac : .genfrac, style: .inherited, thickness: thickness),
-            nominal: 20, style: .explicit(display ? .display : .text))
+            nominal: 20, style: Style(level: 1, cramped: false).explicit(display ? .display : .text), settings: .standard)
     }
     func testLinesKeepThreeRuleGapAndSeparateInvisibleOuterKern() throws {
         let over = try FeatureGeometry.line(above: true, height: 10, depth: 4, em: 20, theta: 0.8)
@@ -52,18 +52,18 @@ final class FeatureGeometryTests: XCTestCase {
     }
     func testFifteenUnitsConvertOnceAndStyleQuadIsNotTextQuad() throws {
         XCTAssertEqual(FeatureLengthUnit.allCases.count,15)
-        let text = Style.explicit(.text), script = Style.explicit(.script)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:0.5,unit:.pt),nominal:20,style:script),1)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.em),nominal:20,style:script),20)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.ex),nominal:20,style:script),8.62,accuracy:1e-12)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:3,unit:.mu),nominal:20,style:script),2.7323333333333335,accuracy:1e-12)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.in),nominal:20,style:text),144.54,accuracy:1e-12)
-        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1024,unit:.sp),nominal:20,style:text),0.03125)
+        let text = Style(level: 1, cramped: false).explicit(.text), script = Style(level: 1, cramped: false).explicit(.script)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:0.5,unit:.pt),nominal:20,style:script,settings:.standard),1)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.em),nominal:20,style:script,settings:.standard),20)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.ex),nominal:20,style:script,settings:.standard),8.62,accuracy:1e-12)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:3,unit:.mu),nominal:20,style:script,settings:.standard),2.7323333333333335,accuracy:1e-12)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1,unit:.in),nominal:20,style:text,settings:.standard),144.54,accuracy:1e-12)
+        XCTAssertEqual(try FeatureGeometry.lengthPoints(.init(value:1024,unit:.sp),nominal:20,style:text,settings:.standard),0.03125)
         for unit in FeatureLengthUnit.allCases {
-            XCTAssertTrue(try FeatureGeometry.lengthPoints(.init(value:1,unit:unit),nominal:20,style:text).isFinite)
+            XCTAssertTrue(try FeatureGeometry.lengthPoints(.init(value:1,unit:unit),nominal:20,style:text,settings:.standard).isFinite)
         }
-        XCTAssertThrowsError(try FeatureGeometry.lengthPoints(.init(value:.infinity,unit:.em),nominal:20,style:text))
-        XCTAssertThrowsError(try FeatureGeometry.lengthPoints(.init(value:1,unit:.sp),nominal:.leastNonzeroMagnitude,style:text))
+        XCTAssertThrowsError(try FeatureGeometry.lengthPoints(.init(value:.infinity,unit:.em),nominal:20,style:text,settings:.standard))
+        XCTAssertThrowsError(try FeatureGeometry.lengthPoints(.init(value:1,unit:.sp),nominal:.leastNonzeroMagnitude,style:text,settings:.standard))
     }
     func testAllFinitePathsAreConvertedAndAggregateBudgetCannotBeResetBySiblings() throws {
         XCTAssertEqual(FeaturePathData.paths.count,19)

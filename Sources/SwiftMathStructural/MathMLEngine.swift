@@ -1,3 +1,4 @@
+import Foundation
 @_exported import SwiftMathModel
 import SwiftMathCatalog
 import SwiftMathTeX
@@ -5,10 +6,20 @@ import SwiftMathMathML
 
 /// Presentation MathML for one formula. `stylesheet` is the CSS the markup
 /// expects; `diagnostics` are non-fatal notes from the export.
+///
+/// By default the markup carries only what browsers and `stylesheet` read.
+/// Rendering with `RenderOptions(provenance: true)` keeps the source span and node id of
+/// every element (`data-origin`, `data-node`) and the engine's classification
+/// attributes, for tools that map output back to the TeX source.
 public struct MathMLDocument: Hashable, Sendable {
     public let markup: String
     public let stylesheet: String
     public let diagnostics: [Diagnostic]
+    /// The render options' macros with the formula's global definitions
+    /// (`\gdef`, `\global\def`, and with `globalGroup` every definition
+    /// outside a group), as KaTeX leaves them in its macros object. Pass
+    /// them as the next formula's `macros` to share definitions.
+    public let macros: [String: String]
 }
 
 /// A formula that the engine could not turn into MathML.
@@ -24,52 +35,65 @@ public struct MathMLFailure: Error, Sendable {
 
 /// Portable TeX-to-MathML conversion on the single public source profile.
 ///
-/// The profile is the union of the engine's two source grammars: the standard
-/// math grammar runs first, and a source that it rejects is tried on the
-/// macro and text grammar. A source that both reject fails with the
-/// diagnostics of both.
+/// Macro expansion runs once before parsing; the one grammar then reads the
+/// expanded tokens (ADR 0001).
 public struct MathMLEngine: Sendable {
     public init() {}
 
-    public func render(_ tex: String, mode: MathMode = .inline,
-                       budgets: EngineBudgets = .init()) throws -> MathMLDocument {
+    /// The pinned registry with its compiler and exporters. They hold no
+    /// per-request state, so they are built once per process.
+    private struct Pipeline: Sendable {
         let registry: RegistrySnapshot
-        let request: CompileRequest
+        let compiler: TeXCompiler
+        let exporter: CoreExporter
+    }
+    private static let pipeline = Result { () throws -> Pipeline in
+        let registry = try RegistrySnapshot.w24EverydaySourceShared()
+        return Pipeline(registry: registry, compiler: TeXCompiler(registry: registry),
+                        exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle))
+    }
+
+    public func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(),
+                       budgets: EngineBudgets = .init()) throws -> MathMLDocument {
+        let pipeline: Pipeline
         do {
             try budgets.validate()
-            registry = try RegistrySnapshot.w24EverydaySource()
-            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: .katex0191)
-            request = try CompileRequest(sources: .init(primary: source), registry: registry.identity,
-                                         mode: mode, budgets: budgets)
-        } catch let failure as MathMLFailure {
-            throw failure
+            try options.validate()
+            pipeline = try Self.pipeline.get()
         } catch {
             throw MathMLFailure(.request, String(describing: error))
         }
-        let compiler = TeXCompiler(registry: registry)
-        let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle, presentationPolicy: .structuralW26)
-
-        let standardDiagnostics: [Diagnostic]
-        switch try sourceStage({ try compiler.compile(request) }) {
-        case .compiled(let notation):
-            return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) })
-        case .rejected(let diagnostics): standardDiagnostics = diagnostics
-        case .notRun: standardDiagnostics = []
+        let (registry, compiler, exporter) = (pipeline.registry, pipeline.compiler, pipeline.exporter)
+        func request(_ text: String) throws -> CompileRequest {
+            let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: text, profile: .katex0191)
+            do {
+                return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode,
+                                          budgets: budgets, options: options)
+            } catch {
+                throw MathMLFailure(.request, String(describing: error))
+            }
         }
 
-        let selected = try sourceStage { try MacroCompileRequest(compile: request, selection: .sharedV15) }
-        switch try sourceStage({ try compiler.compileMacro(selected) }) {
-        case .compiled(let compilation):
-            return try document(from: exportStage { try exporter.exportMacro(compilation) })
+        let notation: ValidatedNotationDocument
+        switch try sourceStage({ try compiler.compile(request(tex)) }) {
+        case .compiled(let compiled): notation = compiled
         case .rejected(let diagnostics):
-            throw MathMLFailure(.source, "Source compilation failed", diagnostics: standardDiagnostics + diagnostics)
+            guard !options.throwOnError else { throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
+            let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor)!,
+                                                  display: mode == .display)
+            return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics, macros: options.macros)
+        case .notRun: throw MathMLFailure(.source, "Source compilation failed")
         }
+        return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) },
+                            provenance: options.provenance,
+                            macros: options.macros(adding: TeXExpansionStage.globalDefinitions(tex, options: options, budgets: budgets)))
     }
 
-    private func document(from outcome: CoreExportOutcome) throws -> MathMLDocument {
+    private func document(from outcome: CoreExportOutcome, provenance: Bool, macros: [String: String]) throws -> MathMLDocument {
         switch outcome {
         case .exported(let bundle):
-            return MathMLDocument(markup: bundle.markup, stylesheet: bundle.css, diagnostics: bundle.diagnostics)
+            return MathMLDocument(markup: provenance ? bundle.markup : CoreExporter.slim(bundle.markup),
+                                  stylesheet: bundle.css, diagnostics: bundle.diagnostics, macros: macros)
         case .unavailable(let d), .unsupported(let d), .failed(let d):
             throw MathMLFailure(.export, "MathML export did not complete", diagnostics: d)
         }

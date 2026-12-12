@@ -26,7 +26,7 @@ package final class KaTeXPreparedTransaction: NativeFontAccess, MathResourcePrep
                  schemaVersion: Int, notationProducer: NotationProducer, maximumRequests: Int, selection: FontStyleSelection?,
                  operatorSelection: OperatorDelimiterSelection?, tableSelection: TableSelection?,
                  authoringSelection: AuthoringSelection?, featureSelection: FeatureSelection?) throws {
-        guard (1...16_384).contains(maximumRequests), (context.usesSymbolContract ? schemaVersion == context.notationSchemaVersion : (1...2).contains(schemaVersion)) else {
+        guard (1...16_384).contains(maximumRequests), schemaVersion == context.notationSchemaVersion else {
             throw ContractError.invalid("Invalid bounded transaction size/schema")
         }
         self.registry = registry; self.schemaVersion = schemaVersion

@@ -19,6 +19,7 @@ enum OpenTypeAccentPolicy {
         case .mathring: scalar = 0x030A
         case .check, .widecheck: scalar = 0x030C
         case .vec: scalar = 0x20D7
+        case .doubleAcute: return 0x030B
         default: throw OpenTypeDecodeFailure.unsupported("Decoration has no selected E25 accent scalar/physical role")
         }
         guard OpenTypeW25Contract.accentScalars.contains(scalar) else {

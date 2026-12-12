@@ -3,24 +3,63 @@ import SwiftMathFontData
 
 extension Worker {
     /// Adapter over E's actual validated logical table; no source inspection.
+    /// A table whose rows end with equation labels: the body centred between
+    /// two label columns, each label flush right on its row's baseline.
     func table(_ node: NotationNode, rows: [[NodeID]], intent: TableIntent,
                style: Style, boxes: [NodeID: Box], nodes: [NodeID: NotationNode],
                decorationBudget: inout TableDecorationBudget) throws -> Box {
-        guard metrics.context.usesTableContract,
-              metrics.tableSelection?.environments.contains(intent.environment) == true,
+        guard let labelIDs = intent.labels(rows) else {
+            return try tableBody(node, rows: rows, intent: intent, style: style, boxes: boxes, nodes: nodes,
+                                 decorationBudget: &decorationBudget).box
+        }
+        try TableContract.validate(rows: rows, intent: intent, budgets: request.notation.budgets)
+        let labels = try labelIDs.map { id -> Box in
+            guard let box = boxes[id] else { throw ContractError.invalid("Missing validated table label box") }
+            return box
+        }
+        let body: Box, baselines: [Double]
+        if intent.environment == .tagged {
+            guard let id = rows.first?.first, let box = boxes[id] else { throw ContractError.invalid("Missing tagged formula box") }
+            body = box; baselines = [0]
+        } else {
+            (body, baselines) = try tableBody(node, rows: rows, intent: intent, style: style, boxes: boxes, nodes: nodes,
+                                              decorationBudget: &decorationBudget)
+        }
+        let labelWidth = labels.map(\.width).max() ?? 0, gap = nominal * style.multiplier
+        var result = Box()
+        // The body is centred between two label columns; with fleqn it starts
+        // the line (after the labels, with leqno). Labels stand at the right
+        // edge, or with leqno at the left one.
+        let layout = settings
+        result.width = (layout.fleqn ? 1 : 2) * (labelWidth + gap) + body.width
+        result.add(body, x: layout.fleqn && !layout.leqno ? 0 : labelWidth + gap, y: 0)
+        for (label, baseline) in zip(labels, baselines) {
+            result.add(label, x: layout.leqno ? 0 : result.width - label.width, y: baseline)
+        }
+        result.height = max(result.height, body.height); result.depth = max(result.depth, body.depth)
+        return result
+    }
+
+    private func tableBody(_ node: NotationNode, rows labeledRows: [[NodeID]], intent: TableIntent,
+               style: Style, boxes: [NodeID: Box], nodes: [NodeID: NotationNode],
+               decorationBudget: inout TableDecorationBudget) throws -> (box: Box, baselines: [Double]) {
+        let rows = intent.body(labeledRows)
+        guard metrics.tableSelection?.environments.contains(intent.environment) == true,
               metrics.context.admitsTableEnvironment(intent.environment) else {
             throw unsupported(node, "Table environment requires its matching explicit finite preparation selection")
         }
-        try TableContract.validate(rows: rows, intent: intent, budgets: request.notation.budgets)
+        try TableContract.validate(rows: labeledRows, intent: intent, budgets: request.notation.budgets)
         let displayPolicy = try compatibilityDisplayPolicy(node, intent: intent)
         let em = nominal * style.multiplier
         guard em.isFinite, em > 0 else { throw ContractError.limitExceeded("Invalid table style scale") }
         let columns = intent.columnAlignments.count
-        let stretch = intent.isCases ? 1.2 : (intent.isSmall ? 0.5 : 1)
+        let stretch = intent.stretch
         // Pinned ptPerEm=10; row struts use the table's outer style em while
         // cells have already been measured in the absolute forced cell style.
-        let skip = 1.2 * stretch * em
-        let halfGap = intent.isSmall ? 0.2778 * 0.7 * nominal : 0.5 * em
+        // cd.ts: a 3ex baselineskip and a quarter em on either side of each column.
+        let diagram = intent.environment == .cd
+        let skip = diagram ? 3 * style.parameters.xHeight * em : 1.2 * stretch * em
+        let halfGap = intent.isSmall ? 0.2778 * 0.7 * nominal : (diagram ? 0.25 : 0.5) * em
         var before = Array(repeating: halfGap, count: columns)
         var after = Array(repeating: halfGap, count: columns)
         if columns > 0 {
@@ -52,41 +91,31 @@ extension Worker {
             }
         }
         var rowGaps: [Double] = [], horizontal: [Int] = [], vertical: [Int] = []
-        let stretchAuthoring = metrics.context.usesAuthoringStretchContract
         var horizontalDashed: [Bool] = [], verticalDashed: [Bool] = []
         if let authoring = intent.authoring {
-            guard metrics.context.usesAuthoringContract, metrics.authoringSelection != nil else {
+            guard metrics.authoringSelection != nil else {
                 throw unsupported(node, "Table authoring requires its exact released selection")
             }
             rowGaps = Array(repeating: 0, count: rows.count)
             horizontal = Array(repeating: 0, count: rows.count + 1)
             vertical = Array(repeating: 0, count: columns + 1)
             for distance in authoring.rowDistances {
-                guard distance.length.value >= 0 || stretchAuthoring else {
-                    throw Unsupported(message: "Negative row distance is reserved in authoring primary", spans: distance.origin.spans)
-                }
                 let converted: Double
                 switch distance.length.unit {
                 case .pt: converted = try ExplicitSpaceGeometry.texPoints(distance.length.value, nominal: nominal)
-                case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal)
-                case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal)
+                case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal, style: style)
+                case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal, style: style)
                 }
-                if stretchAuthoring && distance.length.value != 0 && converted == 0 {
+                if distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")
                 }
-                rowGaps[distance.row] = converted
+                rowGaps[distance.row] = settings.capped(converted, em: nominal * style.multiplier)
             }
             for rule in authoring.horizontalRules {
-                guard stretchAuthoring || (rule.style == .solid && horizontal[rule.boundary] == 0) else {
-                    throw Unsupported(message: "Dashed/repeated horizontal rules are reserved in authoring primary", spans: rule.origin.spans)
-                }
                 horizontal[rule.boundary] += 1
                 horizontalDashed.append(rule.style == .dashed)
             }
             for rule in authoring.verticalRules {
-                guard stretchAuthoring || (rule.style == .solid && vertical[rule.boundary] == 0) else {
-                    throw Unsupported(message: "Dashed/repeated vertical rules are reserved in authoring primary", spans: rule.origin.spans)
-                }
                 vertical[rule.boundary] += 1
                 verticalDashed.append(rule.style == .dashed)
             }
@@ -95,23 +124,23 @@ extension Worker {
             let geometry = try TableLayoutGeometry.measure(cells, alignmentFractions: alignments,
                 beforeGaps: before, afterGaps: after, strutHeight: 0.7 * skip, strutDepth: 0.3 * skip,
                 axis: style.parameters.axis * em,
-                interRowDepth: (intent.isAlignment || intent.environment == .gathered || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
+                interRowDepth: (intent.isAlignment || intent.environment == .gathered || diagram || displayPolicy?.addsJot == true) ? 0.3 * em : 0,
+                trailingEmptyRow: diagram,
                 rowGaps: rowGaps, horizontalRuleCounts: horizontal, verticalRuleCounts: vertical,
-                ruleThickness: metrics.context.usesAuthoringContract
-                    ? max(style.parameters.arrayRuleWidth, AuthoringContract.minimumRuleThickness) * em : 0,
-                repeatedHorizontalSeparation: metrics.context.usesAuthoringContract ? 0.25 * em : 0,
-                repeatedVerticalSeparation: metrics.context.usesAuthoringContract ? style.parameters.doubleRuleSep * em : 0,
+                ruleThickness: settings.rule(style.parameters.arrayRuleWidth * em, em: em),
+                repeatedHorizontalSeparation: 0.25 * em,
+                repeatedVerticalSeparation: style.parameters.doubleRuleSep * em,
                 tableNode: node.id,
-                maximumRules: metrics.context.usesAuthoringContract ? AuthoringContract.maximumRuleRecords : 0,
-                maximumRulesPerBoundary: metrics.context.usesAuthoringContract ? AuthoringContract.maximumRulesPerBoundary : 0,
-                horizontalDashed: stretchAuthoring ? horizontalDashed : [],
-                verticalDashed: stretchAuthoring ? verticalDashed : [],
-                endpointDash: stretchAuthoring ? ExplicitSpaceGeometry.texPoints(4, nominal: nominal) : 0,
-                remainingDecorationOperations: stretchAuthoring ? decorationBudget.remaining : nil,
+                maximumRules: AuthoringContract.maximumRuleRecords,
+                maximumRulesPerBoundary: AuthoringContract.maximumRulesPerBoundary,
+                horizontalDashed: horizontalDashed,
+                verticalDashed: verticalDashed,
+                endpointDash: ExplicitSpaceGeometry.texPoints(4, nominal: nominal),
+                remainingDecorationOperations: decorationBudget.remaining,
                 maximumCells: min(TableContract.maximumCells, request.notation.budgets.nodes),
                 maximumOperations: request.notation.budgets.drawOperations)
-            if stretchAuthoring { try decorationBudget.charge(geometry.decorationOperations) }
-            return geometry.box
+            try decorationBudget.charge(geometry.decorationOperations)
+            return (geometry.box, geometry.rowBaselines)
         } catch TableLayoutGeometry.Unavailable.zeroRuleExtent {
             let spans = (intent.authoring?.horizontalRules ?? []).flatMap { $0.origin.spans }
                 + (intent.authoring?.verticalRules ?? []).flatMap { $0.origin.spans }
@@ -149,6 +178,7 @@ struct TableLayoutGeometry {
                         beforeGaps: [Double], afterGaps: [Double],
                         strutHeight: Double, strutDepth: Double, axis: Double,
                         interRowDepth: Double = 0,
+                        trailingEmptyRow: Bool = false,
                         rowGaps: [Double] = [],
                         horizontalRuleCounts: [Int] = [], verticalRuleCounts: [Int] = [],
                         ruleThickness: Double = 0,
@@ -259,7 +289,7 @@ struct TableLayoutGeometry {
                 depth = max(depth, minimumDepth)
                 residual = 0
             }
-            if r + 1 < rows.count { depth += interRowDepth }
+            if r + 1 < rows.count || trailingEmptyRow { depth += interRowDepth }
             total += height
             positions.append(total); heights.append(height); depths.append(depth)
             residuals.append(residual)
@@ -268,6 +298,10 @@ struct TableLayoutGeometry {
             try appendHorizontalBoundary(r + 1)
         }
         guard total >= 0 else { throw Unavailable.negativeLogicalExtent }
+        // cd.ts ends every line with a new row, so a diagram closes with an
+        // empty one: it counts in the axis centering but holds no box.
+        let contentBottom = total
+        if trailingEmptyRow { total += strutHeight + strutDepth }
         let offset = total / 2 + axis
         guard offset.isFinite else { throw ContractError.limitExceeded("Nonfinite table axis placement") }
         let baselines = positions.map { offset - $0 }
@@ -335,7 +369,7 @@ struct TableLayoutGeometry {
         }
         result.width = width
         // Struts are logical geometry, not ink and not extra drawing operations.
-        result.height = max(0, offset); result.depth = max(0, total - offset)
+        result.height = max(0, offset); result.depth = max(0, contentBottom - offset)
         if residuals.contains(where: { $0 < 0 }) {
             // Signed residuals move subsequent rows/the logical terminal position;
             // they do not erase the actual row-strut extents at those baselines.
@@ -374,9 +408,14 @@ struct TableLayoutGeometry {
                 }
             }
         }
-        // Table decorations contribute paint/ink, not a second content extent.
-        // Keep shared addRule semantics for fractions/other callers unchanged.
+        // Table decorations contribute paint/ink, not a second content extent,
+        // except array.ts's hlines: they are vlist children, so a rule at an
+        // edge adds its thickness to the table's height or depth.
         result.height = logicalHeight; result.depth = logicalDepth
+        for position in horizontalPositions {
+            result.height = max(result.height, offset - position + ruleThickness)
+            result.depth = max(result.depth, position - offset)
+        }
         // Defaults intentionally seal the table as one ordinary atom: no fragments,
         // classless-middle barrier or italic correction leaks through its cells.
         try finite(result)
@@ -393,8 +432,11 @@ struct TableLayoutGeometry {
             switch primitive {
             case .glyph(_, _, let size, let x, let y, _): coordinates = [size, x, y]
             case .rule(let x, let y, let w, let h, _): coordinates = [x, y, w, h]
-            case .radical(_, let em, let width, let x, let top, _): coordinates = [em, width, x, top]
+            case .radical(_, let em, let width, let x, let top, let extra, _): coordinates = [em, width, x, top, extra]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]
+            case .beginPaint, .endPaint, .endMirror: coordinates = []
+            case .beginMirror(let axis): coordinates = [axis]
+            case .polygon(let values, _): coordinates = values
             case .featurePath(let path, _): coordinates = [path.scaleX, path.scaleY, path.x, path.top, path.clip.minX, path.clip.minY, path.clip.maxX, path.clip.maxY]
             }
             guard coordinates.allSatisfy(\.isFinite) else { throw ContractError.limitExceeded("Nonfinite table primitive") }

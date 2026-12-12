@@ -3,7 +3,8 @@ import SwiftMathFontData
 
 struct OpenTypeLineParameters {
     let placement: DecorationPlacement
-    let gap, thickness, extra: Double
+    let gap, extra: Double
+    var thickness: Double
 
     init(data: OpenTypeFontData, size: DrawingPoints, placement: DecorationPlacement) throws {
         func p(_ field: OpenTypeFontData.LengthField) throws -> Double {

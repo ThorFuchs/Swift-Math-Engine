@@ -6,7 +6,10 @@ package enum KaTeXFontAssets {
     package static let revision = "W01.katex-fonts.v1"
     package static let commit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
     package static var rootURL: URL {
-        Bundle.module.resourceURL!.appendingPathComponent("Resources", isDirectory: true)
+        // Apple bundles keep the copied folder below resourceURL; Linux bundles flatten it.
+        let base = Bundle.module.resourceURL!
+        let nested = base.appendingPathComponent("Resources", isDirectory: true)
+        return FileManager.default.fileExists(atPath: nested.appendingPathComponent("font-inventory.json").path) ? nested : base
     }
     package static var inventoryURL: URL { rootURL.appendingPathComponent("font-inventory.json") }
     package static func fontURL(fileName: String) -> URL? {

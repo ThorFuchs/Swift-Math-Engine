@@ -36,21 +36,32 @@ package struct OpenTypeAccentRoleInventory: Sendable {
     }
 
     package init(data: OpenTypeFontData, gsubTable: [UInt8], rolesData: Data) throws {
+        let key = FontDerivedKey("w26-accent-roles", data, String(gsubTable.count), extra: Data(gsubTable) + rolesData)
+        self = try FontDerivedCache.shared.value(key) {
+            try Self(uncached: data, gsubTable: gsubTable, rolesData: rolesData)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, gsubTable: [UInt8], rolesData: Data) throws {
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("Changed/missing exact E accent role resource")
+        }
+        let contract = face.accentRoles
         guard rolesData.count <= 2*1024*1024,
-              Digest.hex(Digest.sha256(rolesData)) == OpenTypeW26AccentContract.physicalRolesSHA256 else {
+              Digest.hex(Digest.sha256(rolesData)) == contract.sha256 else {
             throw ContractError.invalid("Changed/missing exact E accent role resource")
         }
         let document = try JSONDecoder().decode(Document.self,from:rolesData)
         let decoded = try OpenTypeGSUBAccentInventory(data:data,table:gsubTable)
-        guard document.revision == OpenTypeW26AccentContract.physicalRolesRevision,
+        guard document.revision == contract.revision,
               document.fontSHA256 == data.resource.binarySHA256.hex,
-              document.roles.count == 2, decoded.lookups.count == 2,
-              document.physicalClosureCount == OpenTypeW26AccentContract.physicalClosureCount,
+              document.roles.count == contract.features.count, decoded.lookups.count == contract.features.count,
+              document.physicalClosureCount == contract.physicalClosureCount,
               document.physicalClosure.count == document.physicalClosureCount,
-              decoded.gsubSHA256.hex == OpenTypeW26AccentContract.gsubSHA256,
+              decoded.gsubSHA256.hex == contract.gsubSHA256,
               document.baseHeightPolicy.revision == OpenTypeW26AccentContract.baseHeightPolicy,
               document.baseHeightPolicy.comparison == "strictGreaterThan",
-              document.baseHeightPolicy.thresholdFontDesignUnits == OpenTypeW26AccentContract.flattenedAccentBaseHeight,
+              document.baseHeightPolicy.thresholdFontDesignUnits == contract.flattenedAccentBaseHeight,
               (try data.length(.flattenedAccentBaseHeight)).value == document.baseHeightPolicy.thresholdFontDesignUnits else {
             throw ContractError.invalid("E accent role/GSUB/MATH policy mismatch")
         }
@@ -101,7 +112,7 @@ package struct OpenTypeAccentRoleInventory: Sendable {
                 throw ContractError.invalid("Accent role actual raw metrics/closure mismatch")
             }
         }
-        guard physical == expected, physical.count == OpenTypeW26AccentContract.physicalClosureCount else {
+        guard physical == expected, physical.count == contract.physicalClosureCount else {
             throw ContractError.invalid("Incomplete exact accent physical closure")
         }
         physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }; mappings = mapping; gsub = decoded

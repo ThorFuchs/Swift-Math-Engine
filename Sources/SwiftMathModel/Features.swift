@@ -8,8 +8,12 @@ package enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
     case overgroup, overlinesegment, overleftharpoon, overrightharpoon
     case underleftarrow, underrightarrow, underleftrightarrow, undergroup, underlinesegment, utilde
     case overbracket, underbracket
+    /// KaTeX's \H in math: the text accent ˝ over a math body (a strict-mode warning).
+    case doubleAcute = "H"
 
     package var command: String { "\\" + rawValue }
+    /// Accents KaTeX 0.19.1 has beyond the frozen feature manifest.
+    package var isExtension: Bool { self == .doubleAcute }
     package var placement: DecorationPlacement {
         switch self {
         case .underline, .underbrace, .underleftarrow, .underrightarrow, .underleftrightarrow,
@@ -21,14 +25,14 @@ package enum DecorationKind: String, Codable, Hashable, Sendable, CaseIterable {
         switch self {
         case .overline, .underline: .rule
         case .overbrace, .underbrace, .overbracket, .underbracket: .brace
-        case .acute, .grave, .ddot, .tilde, .bar, .breve, .check, .hat, .vec, .dot, .mathring: .fixedAccent
+        case .acute, .grave, .ddot, .tilde, .bar, .breve, .check, .hat, .vec, .dot, .mathring, .doubleAcute: .fixedAccent
         default: .stretchAccent
         }
     }
     package var isPrimary: Bool {
         switch self {
         case .acute, .grave, .ddot, .tilde, .bar, .breve, .check, .hat, .vec, .dot, .mathring,
-             .widecheck, .widehat, .widetilde, .overline, .underline, .overbrace, .underbrace: true
+             .widecheck, .widehat, .widetilde, .overline, .underline, .overbrace, .underbrace, .doubleAcute: true
         default: false
         }
     }
@@ -48,8 +52,6 @@ package struct DecorationIntent: Codable, Hashable, Sendable {
         guard let count = wideSourceItems else { return nil }
         return count <= 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4
     }
-    /// Brace labels remain real children of the enclosing scripts node, never shared here.
-    package var permitsBraceLabel: Bool { kind.recipe == .brace }
 }
 
 package enum FeatureFractionCommand: String, Codable, Hashable, Sendable, CaseIterable {
@@ -75,6 +77,25 @@ package enum FractionThickness: Codable, Hashable, Sendable {
 /// Separate W16 dimension vocabulary; the frozen table-authoring units are not broadened.
 package enum FeatureLengthUnit: String, Codable, Hashable, Sendable, CaseIterable {
     case pt, mm, cm, `in`, bp, pc, dd, cc, nd, nc, sp, px, em, ex, mu
+}
+/// A horizontal kern: an authored TeX length (kern.ts), or the width of one of
+/// KaTeX's spacing glyphs, in the em of the current style's own size
+/// (\nobreakspace is Main's U+00A0, a quarter em wide).
+package enum MathKern: Codable, Hashable, Sendable {
+    case length(FeatureLength)
+    case spacingGlyph(em: Double)
+    package var isNegative: Bool {
+        switch self { case .length(let l): l.value < 0; case .spacingGlyph(let em): em < 0 }
+    }
+}
+/// KaTeX's rule.ts: \rule[shift]{width}{height}, a filled rectangle.
+package struct RuleIntent: Codable, Hashable, Sendable {
+    package let width: FeatureLength
+    package let height: FeatureLength
+    package let shift: FeatureLength?
+    package init(width: FeatureLength, height: FeatureLength, shift: FeatureLength?) {
+        self.width = width; self.height = height; self.shift = shift
+    }
 }
 package struct FeatureLength: Codable, Hashable, Sendable {
     package let value: Double

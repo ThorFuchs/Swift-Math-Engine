@@ -9,54 +9,13 @@ sharedTestDependencies += ["SwiftMathAppleFonts"]
 let nativeLayoutExcludes: [String] = []
 #else
 let nativeLayoutExcludes: [String] = [
-    "AuthoringDistanceUnderflowRegressionTests.swift",
-    "AuthoringSourceLayoutTests.swift",
-    "AuthoringStretchLayoutTests.swift",
     "AuthoringTestSupport.swift",
     "AuthoringTypedLayoutTests.swift",
     "C04Support.swift",
-    "C05Support.swift",
-    "C06Support.swift",
-    "ClasslessMiddlePolicyTests.swift",
-    "CompatibilityDisplayEnvironmentTests.swift",
-    "CompatibilityStretchSourceLayoutTests.swift",
-    "DelimiterFenceRebuildTests.swift",
-    "EmptyFractionSourceTests.swift",
-    "FeatureDotlessTypedLayoutTests.swift",
-    "FeatureTypedLayoutTests.swift",
-    "FontStyleFixedNotationTests.swift",
-    "FontStyleLayoutTests.swift",
-    "GreekLayoutTests.swift",
-    "IndexedRootTests.swift",
-    "KaTeXLayoutTests.swift",
-    "LiveSourceLayoutTests.swift",
-    "OpenTypeDelimiterSourceTests.swift",
-    "OpenTypeLiveLayoutTests.swift",
-    "OpenTypeTraversalSourceTests.swift",
-    "OpenTypeW18LiveTests.swift",
-    "OpenTypeW23LiveTests.swift",
-    "OperatorDelimiterLayoutTests.swift",
-    "OrdinaryASCIITests.swift",
-    "PreparedTransactionTests.swift",
-    "RefinedDotlessConvergenceTests.swift",
-    "ScopedBuiltinNameConvergenceTests.swift",
-    "ScopedBuiltinNameCorrectionTests.swift",
-    "SymbolGeometryTests.swift",
-    "SymbolLayoutTests.swift",
-    "SymbolLiveSourceTests.swift",
     "TableGeometryTests.swift",
     "TableRuleExtentRegressionTests.swift",
-    "TableSourceLayoutTests.swift",
-    "TableStretchLayoutTests.swift",
-    "W23CommonEmptyFractionValidationTests.swift",
-    "W23CompatibilityContextTests.swift",
-    "W23RawDataLiteralContextTests.swift",
     "W24SourceNativeLayoutTests.swift",
-    "W25SourceDelimiterLayoutTests.swift",
-    "W26SourceDecorationLayoutTests.swift",
     "W26SourcePhysicalAccentTests.swift",
-    "W26SourceResourceAccountingTests.swift",
-    "W26SourceTableLayoutTests.swift",
 ]
 #endif
 
@@ -92,6 +51,9 @@ let package = Package(
         .target(name: "SwiftMathKaTeXResources", resources: [.copy("Resources")]),
         .target(name: "SwiftMathOpenTypeResources", dependencies: ["SwiftMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "SwiftMathLayout", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNotation"]),
+        // Portable SVG serialization of a laid-out display list.
+        .target(name: "SwiftMathSVG", dependencies: ["SwiftMathModel"]),
+        .testTarget(name: "SwiftMathSVGTests", dependencies: ["SwiftMathSVG", "SwiftMathModel", "SwiftMathContractFixtures"]),
         .target(name: "SwiftMathFixtureKit", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation", "SwiftMathTeX", "SwiftMathLayout", "SwiftMathDigest"], resources: [.process("Resources")]),
         .target(name: "SwiftMathContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathFixtureKit", "SwiftMathDigest"]),
         .testTarget(name: "SwiftMathFixtureKitTests", dependencies: ["SwiftMathFixtureKit", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML"]),
@@ -104,7 +66,9 @@ let package = Package(
         .testTarget(name: "SwiftMathFoundationContractTests", dependencies: ["SwiftMathEngine", "SwiftMathContractFixtures", "SwiftMathModel", "SwiftMathCatalog"], path: "Tests/SwiftMathContractTests"),
         .testTarget(name: "SwiftMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/SwiftMathOpenTypeSharedTests"),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathStructural", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
-        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"])
+        .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
+        // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.
+        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathStructural", "SwiftMathDigest"], path: "Tools/Coverage/Probe")
     ],
     swiftLanguageModes: [.v6]
 )
@@ -116,20 +80,53 @@ let package = Package(
 #if os(macOS)
 package.products += [
     .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
-    .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"])
+    .library(name: "SwiftMathSwiftUI", targets: ["SwiftMathSwiftUI"]),
+    .executable(name: "swift-math", targets: ["SwiftMathCLI"])
 ]
 package.targets += [
     .target(name: "SwiftMathNativeContracts", dependencies: ["SwiftMathModel"]),
-    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathDigest"]),
+    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathDigest"]),
     .target(name: "SwiftMathNativeContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathKaTeXResources"]),
     .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
-    .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),
+    .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathCatalog", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),
     .target(name: "SwiftMathQuartz", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts"]),
-    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts"]),
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathSVG"]),
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
-    .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"])
+    .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
+    // Native KaTeX coverage gate (Tools/Coverage/native.py). Not a product.
+    .executableTarget(name: "NativeCoverageProbe", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathDigest", "SwiftMathCatalog", "SwiftMathFontData", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources", "SwiftMathKaTeXResources"], path: "Tools/Coverage/NativeProbe")
+]
+#endif
+
+// Linux physical output: FreeType outlines and metrics, HarfBuzz text shaping
+// and Cairo PNG/PDF. Apple platforms use Core Text and Quartz instead.
+#if os(Linux)
+package.products += [
+    .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
+    .executable(name: "swift-math", targets: ["SwiftMathCLI"])
+]
+package.targets += [
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
+    // The same public HeadlessEngine as on Apple platforms, drawn with FreeType.
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX",
+        "SwiftMathMathML", "SwiftMathFreeType"]),
+    .testTarget(name: "SwiftMathNativeLinuxTests", dependencies: ["SwiftMathNative"]),
+    .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
+    .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
+    .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
+        "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
+        "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine"]),
+    .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",
+        "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathCatalog", "SwiftMathContractFixtures"]),
+    // Linux native coverage against the golden corpus (Tools/Coverage/freetype.sh). Not a product.
+    .executableTarget(name: "FreeTypeCoverageProbe", dependencies: ["SwiftMathFreeType", "SwiftMathModel", "SwiftMathDigest"],
+                      path: "Tools/Coverage/FreeTypeProbe")
 ]
 #endif

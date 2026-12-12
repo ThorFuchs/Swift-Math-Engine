@@ -11,6 +11,10 @@ struct EnvironmentWindows {
     var authoring: TableAuthoringIntent? = nil
     var endCommandRange: Range<Int>? = nil
     var endNameRange: Range<Int>? = nil
+    /// Each row's label window (EquationTagStage's \@rowlabel), when any row has one.
+    var labels: [Range<Int>?]? = nil
+    /// A {CD} environment's cells and arrows, one per window in `rows`.
+    var diagram: [[DiagramCellPlan]]? = nil
 }
 
 extension CompatibilityParser {
@@ -45,7 +49,7 @@ extension CompatibilityParser {
     func tablePreamble() throws -> (alignments: [TableColumnAlignment], rules: [TableRule]) {
         skipSpaces()
         guard cursor < limit, text(at: cursor) == "{" else {
-            guard stretchTableContext else {
+            guard authoringContext else {
                 throw failure(.unsupportedFeature, "Primary array preamble must be braced l/c/r")
             }
             let unbracedAlignment = cursor < limit && ["l", "c", "r"].contains(text(at: cursor))
@@ -86,7 +90,7 @@ extension CompatibilityParser {
                     origin: .init(spans: [try request.sources.primary.span(tokens[cursor].spellingRange)], recipeID: "W14.authoring.vertical-rule.v1")))
             case "|", ":", "@", "*", "{", "\\hline", "\\hdashline":
                 throw failure(.unsupportedFeature, "Array rules, repetition and preamble modifiers are unselected")
-            case "p" where stretchTableContext:
+            case "p" where authoringContext:
                 throw failure(.unsupportedFeature, "Paragraph columns are unselected")
             default:
                 throw failure(token.hasPrefix("\\") ? .unsupportedFeature : .invalidSyntax, "Unknown array column alignment")
@@ -164,6 +168,7 @@ extension CompatibilityParser {
         var rows: [[Range<Int>]] = [], row: [Range<Int>] = [], rowEnds: [Int] = []
         var distances: [TableRowDistance] = [], horizontal: [TableRule] = []
         var maximumWidth = 0, atRowBoundary = true
+        var labels: [Range<Int>?] = [], labelStart: Int? = nil, label: Range<Int>? = nil
         func checked(_ r: Int, _ c: Int, _ index: Int) throws {
             guard r <= TableContract.maximumRows, c <= TableContract.maximumColumns,
                   c > 0, r <= min(TableContract.maximumCells, request.budgets.nodes) / c else {
@@ -171,6 +176,7 @@ extension CompatibilityParser {
             }
         }
         func finishCell(_ end: Int) throws {
+            if let start = labelStart { label = start..<end; labelStart = nil; return }
             let width = row.count + 1
             try checked(rows.count + 1, max(maximumWidth, width), end)
             row.append(cellStart..<end)
@@ -179,28 +185,22 @@ extension CompatibilityParser {
             maximumWidth = max(maximumWidth, row.count)
             try checked(rows.count + 1, maximumWidth, index)
             rows.append(row); rowEnds.append(offset); row = []
+            labels.append(label); label = nil
         }
         func finish(_ index: Int, after: Int, endOffset: Int) throws -> EnvironmentWindows {
             // Remove only the implicit one-empty-cell final row; explicit {}, &
             // and break rows survive. A terminal distance belongs to its real row.
-            let implicit = row.isEmpty && (cellStart..<index).allSatisfy { tokens[$0].isSpace }
+            let implicit = row.isEmpty && labelStart == nil && (cellStart..<index).allSatisfy { tokens[$0].isSpace }
             if !implicit || (keepOnlyEmptyRow && rows.isEmpty) {
                 try finishCell(index); try finishRow(tokens[index].range.lowerBound, index)
             }
             let intent = TableAuthoringIntent(rowDistances: distances, horizontalRules: horizontal)
             return .init(rows: rows, rowEnds: rowEnds, afterEnd: after, endOffset: endOffset,
-                authoring: intent.isEmpty ? nil : intent)
+                authoring: intent.isEmpty ? nil : intent, labels: labels.contains { $0 != nil } ? labels : nil)
         }
         while i < limit {
             let token = text(at: i)
             let exposed = names.count == rootLevel && braces == 0
-            if singleRow, convergenceContext, names.count == rootLevel, token == "\\\\" {
-                // A parsed display no-op is part of this one cell, including
-                // inside real groups. Do not split a row or expose size tokens
-                // as table separators. Actual lowering records/charges it once.
-                let size = try ignoredDisplaySize(after: i, depth: depth + braces)
-                i = size?.after ?? (i + 1); atRowBoundary = false; continue
-            }
             if token == "\\begin" {
                 if exposed { atRowBoundary = false }
                 let nested = try environmentName(at: i)
@@ -222,6 +222,14 @@ extension CompatibilityParser {
                     return result
                 }
                 i = end.after; continue
+            }
+            if exposed, token == EquationTagStage.rowLabel {
+                guard labelStart == nil else { throw environmentFailure(.invalidSyntax, "Multiple \\tag", at: i) }
+                try finishCell(i); labelStart = i + 1
+                i += 1; cellStart = i; continue
+            }
+            if exposed, token == "&", labelStart != nil {
+                throw environmentFailure(.invalidSyntax, "Extra alignment tab after an equation label", at: i)
             }
             if name == nil, token == "}", exposed {
                 return try finish(i, after: i + 1, endOffset: tokens[i].range.upperBound)
@@ -269,7 +277,7 @@ extension CompatibilityParser {
                 try finishCell(i)
                 var after = i + 1
                 if token == "\\\\" || token == "\\cr" {
-                    if token == "\\\\", i + 1 < limit, text(at: i + 1) == "[", tokens[i + 1].range.lowerBound == tokens[i].range.upperBound {
+                    if token == "\\\\", i + 1 < limit, text(at: i + 1) == "[" {
                         guard authoringContext else { throw environmentFailure(.unsupportedFeature, "Explicit table row distance is unselected", at: i + 1) }
                         let distance = try authoringDistance(after: i)
                         distances.append(.init(row: rows.count, length: distance.length, origin: distance.origin))
@@ -293,8 +301,16 @@ extension CompatibilityParser {
         guard let environment = registry.tableEnvironment(named: name.name) else {
             throw failure(.unsupportedFeature, "Environment is outside the explicit primary selection: " + name.name)
         }
+        if environment == .cd {
+            // cd.ts validateAmsEnvironmentContext.
+            guard request.mode == .display else { throw failure(.invalidSyntax, "{CD} can be used only in display mode.") }
+            cursor = name.after
+            let plan = try diagramWindows(bodyStart: cursor, depth: depth)
+            return TeXEnvironmentPlan(environment: .cd, preamble: [], singleAlignment: .center, alignmentPairs: nil, plan: plan,
+                start: start, rootRecipe: "table:CD", depth: depth, displayProvenance: nil, ownsEnvironment: true)
+        }
         if environment.isDisplayEnvironment {
-            guard compatibilityDisplayContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }
+            guard featureContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }
             guard request.mode == .display else { throw failure(.invalidSyntax, "This authored environment requires display mode") }
             guard try request.sources.primary.slice(request.sources.primary.span(name.nameRange)) == "{" + environment.rawValue + "}" else {
                 throw failure(.unsupportedFeature, "Nonliteral display environment name is outside the finite provenance contract")
@@ -306,16 +322,16 @@ extension CompatibilityParser {
             : environment == .subarray ? try tableSingleAlignment(optional: false, allowsRight: false) : nil
         let alignmentPairs: Int?
         var pairOrigin: NotationOrigin?
-        if environment == .alignedat || environment == .alignatStar {
+        if environment == .alignedat || environment.unnumbered == .alignatStar {
             skipSpaces(); let pairStart = currentRange.lowerBound
-            alignmentPairs = try tableAlignmentPairs(allowsUnbraced: environment == .alignatStar)
-            if environment == .alignatStar {
+            alignmentPairs = try tableAlignmentPairs(allowsUnbraced: environment.unnumbered == .alignatStar)
+            if environment.unnumbered == .alignatStar {
                 pairOrigin = try .init(spans: [request.sources.primary.span(pairStart..<tokens[cursor - 1].range.upperBound)])
             }
         } else { alignmentPairs = nil }
         let embedded = environment.isAlignment || environment == .gathered || environment.isDisplayEnvironment
         var plan = try environmentWindows(name: name.name, bodyStart: cursor, depth: depth, keepOnlyEmptyRow: embedded,
-            singleRow: environment == .equationStar, maximumColumns: environment == .equationStar ? 1 : environment == .split ? 2 : nil)
+            singleRow: environment.unnumbered == .equationStar, maximumColumns: environment.unnumbered == .equationStar ? 1 : environment == .split ? 2 : nil)
         let a = plan.authoring
         if !preamble.rules.isEmpty {
             guard preamble.rules.count <= AuthoringContract.maximumRuleRecords - (a?.horizontalRules.count ?? 0) else {
@@ -337,7 +353,65 @@ extension CompatibilityParser {
         } else { provenance = nil }
         return TeXEnvironmentPlan(environment: environment, preamble: preamble.alignments, singleAlignment: singleAlignment,
             alignmentPairs: alignmentPairs, plan: plan, start: start, rootRecipe: "table:" + environment.rawValue, depth: depth,
-            displayProvenance: provenance, ownsEnvironment: true)
+            displayProvenance: provenance, ownsEnvironment: true,
+            arrayStretch: environment.readsArrayStretch ? try arrayStretch(before: commandIndex) : nil)
+    }
+
+    /// The \arraystretch the expansion stages marked ahead of `\begin`, read
+    /// as KaTeX's parseArray reads it: JavaScript's parseFloat, and an error
+    /// for a value that is not a positive number.
+    func arrayStretch(before index: Int) throws -> Double? {
+        var i = index - 1
+        while i >= 0, tokens[i].isSpace {
+            let spelling = text(at: i)
+            if spelling.hasPrefix(TeXExpansionStage.arrayStretchMarker + "{"), spelling.hasSuffix("}") {
+                let value = String(spelling.dropFirst(TeXExpansionStage.arrayStretchMarker.count + 1).dropLast())
+                guard let stretch = Self.parseFloat(value), stretch > 0 else {
+                    throw TeXFailure(code: .invalidSyntax, message: "Invalid \\arraystretch: " + value, range: tokens[index].spellingRange)
+                }
+                return stretch
+            }
+            i -= 1
+        }
+        return nil
+    }
+
+    /// JavaScript's parseFloat: the longest decimal prefix after white space.
+    static func parseFloat(_ text: String) -> Double? {
+        let scalars = Array(text.unicodeScalars.drop { $0.properties.isWhitespace })
+        var end = 0, digits = false
+        func digitRun() { while end < scalars.count, ("0"..."9").contains(scalars[end]) { end += 1; digits = true } }
+        if end < scalars.count, scalars[end] == "+" || scalars[end] == "-" { end += 1 }
+        if String(String.UnicodeScalarView(scalars[end...])).hasPrefix("Infinity") {
+            return scalars.first == "-" ? -.infinity : .infinity
+        }
+        digitRun()
+        if end < scalars.count, scalars[end] == "." { end += 1; digitRun() }
+        guard digits else { return nil }
+        var mantissaEnd = end
+        if end < scalars.count, scalars[end] == "e" || scalars[end] == "E" {
+            var exponent = end + 1
+            if exponent < scalars.count, scalars[exponent] == "+" || scalars[exponent] == "-" { exponent += 1 }
+            let start = exponent
+            while exponent < scalars.count, ("0"..."9").contains(scalars[exponent]) { exponent += 1 }
+            if exponent > start { mantissaEnd = exponent }
+        }
+        return Double(String(String.UnicodeScalarView(scalars[..<mantissaEnd])))
+    }
+
+    /// EquationTagStage's \@tagged{body \@rowlabel label}: a formula and its \tag.
+    func prepareTagged(depth: Int) throws -> TeXEnvironmentPlan {
+        let start = tokens[cursor].spellingRange.lowerBound
+        cursor += 1
+        guard cursor < limit, text(at: cursor) == "{" else { throw failure(.invalidSyntax, "Tagged formula requires a braced body") }
+        cursor += 1
+        try checkDepth(depth + 1)
+        let plan = try environmentWindows(name: nil, bodyStart: cursor, depth: depth + 1, keepOnlyEmptyRow: true)
+        guard plan.rows.count == 1, plan.rows[0].count == 1 else {
+            throw failure(.unsupportedFeature, "A tagged formula has one row")
+        }
+        return TeXEnvironmentPlan(environment: .tagged, preamble: [], singleAlignment: .center,
+            alignmentPairs: nil, plan: plan, start: start, rootRecipe: "table:@tagged", depth: depth + 1, displayProvenance: nil, ownsEnvironment: true)
     }
 
     func prepareSubstack(depth: Int, asPrimitiveArgument: Bool) throws -> TeXEnvironmentPlan {
@@ -355,7 +429,7 @@ extension CompatibilityParser {
 
     func prepareTableLowering(_ spec: TeXEnvironmentPlan) throws -> TeXTableLowering {
         let environment = spec.environment, preamble = spec.preamble
-        let singleAlignment = spec.singleAlignment, alignmentPairs = spec.alignmentPairs
+        let alignmentPairs = spec.alignmentPairs
         let plan = spec.plan, start = spec.start
         let columns = plan.rows.map(\.count).max() ?? 0
         if let rule = plan.authoring?.verticalRules.first(where: { $0.boundary > columns }) {
@@ -410,7 +484,7 @@ extension CompatibilityParser {
         else { alignments = Array(repeating: singleAlignment ?? (environment.isCases ? .left : .center), count: columns) }
         let table = try append(.table(rows: rows, intent: .init(environment: environment, columnAlignments: alignments,
             alignmentPairs: alignmentPairs, authoring: plan.authoring, displayProvenance: displayProvenance,
-            ignoredDisplayBreaks: convergenceContext ? (ignoredDisplayBreakOwners.last?.records ?? []) : [])),
+            labeled: plan.labels != nil, arrayStretch: spec.arrayStretch)),
             start..<plan.endOffset, recipe: rootRecipe)
         cursor = plan.afterEnd
         guard let owner, let delimiters else { return table }

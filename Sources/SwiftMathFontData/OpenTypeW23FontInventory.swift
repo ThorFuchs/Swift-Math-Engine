@@ -6,7 +6,7 @@ import SwiftMathModel
 package struct OpenTypeW23FontInventory: Encodable, Sendable {
     package static let revision = "W23.C.raw-logical-font-inventory.v1"
     package static let maximumPhysicalGlyphs = 4096
-    package let stage = "byteDerivedOnlyNotNativePreparation"
+    package let stage: String
     package let logicalMap, sourceRegistry: RegistryIdentity
     package let font: FontResource
     package let mathSHA256: SHA256Digest
@@ -26,41 +26,36 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
     package let physicalGlyphs: [GlyphID]
     package let workEntries: Int
 
-    package init(data: OpenTypeFontData) throws {
-        try self.init(data:data,profile:.openTypeW23)
-    }
-
     /// Shared physical traversal; only package code chooses an exact E envelope.
     /// No caller-authored scalar set/map/coverage payload is accepted.
     package init(data: OpenTypeFontData, profile: LayoutProfile) throws {
+        self = try FontDerivedCache.shared.value(FontDerivedKey("w23-inventory", data, profile.rawValue)) {
+            try Self(uncached: data, profile: profile)
+        }
+    }
+
+    private init(uncached data: OpenTypeFontData, profile: LayoutProfile) throws {
+        stage = "byteDerivedOnlyNotNativePreparation"
         let selected: Set<UInt32>
         let selectedMap, selectedRegistry: RegistryIdentity
         switch profile {
-        case .openTypeW23:
-            selected = OpenTypeW23Contract.logicalScalars
-            selectedMap = try OpenTypeW23Contract.logicalMapIdentity
-            selectedRegistry = try W23Contract.sourceRegistry
-        case .openTypeW24:
-            selected = OpenTypeW24Contract.logicalScalars
-            selectedMap = try OpenTypeW24Contract.logicalMapIdentity
-            selectedRegistry = try W24Contract.sourceRegistry
-        case .openTypeW25:
-            selected = OpenTypeW25Contract.logicalScalars
-            selectedMap = try OpenTypeW25Contract.logicalMapIdentity
-            selectedRegistry = try W24Contract.sourceRegistry
-        case .openTypeW25V5:
+        case .openTypeSharedText:
             selected = OpenTypeW26DotlessContract.logicalScalars
             selectedMap = try OpenTypeW26DotlessContract.logicalMapIdentity
             selectedRegistry = try W24Contract.sourceRegistry
         default: throw ContractError.invalid("Raw source inventory requires its exact selected profile")
         }
-        let pinned = try OpenTypeMathResourceIdentity.stixO1()
-        guard data.resource == pinned.font, data.mathSHA256 == pinned.mathSHA256,
-              data.decoderRevision == pinned.decoderRevision, data.devicePolicy == pinned.devicePolicy,
+        // The W24 and W26 envelopes admit STIX Two Math and IBM Plex Math.
+        guard let face = OpenTypeMathFace.of(data.resource) else {
+            throw ContractError.invalid("Raw inventory requires an exact pinned math font/MATH identity")
+        }
+        let pinned = try face.font()
+        guard data.resource == pinned, data.mathSHA256.hex == face.mathSHA256,
+              data.decoderRevision == OpenTypeMathContract.decoderRevision, data.devicePolicy == OpenTypeMathContract.devicePolicy,
               data.rawDecoderRevision == OpenTypeMathDecoder.revision,
               data.rawMath.decoderRevision == data.rawDecoderRevision,
               data.rawMath.devicePolicy == "decodedRawUnappliedDesignUnits" else {
-            throw ContractError.invalid("W23 raw inventory requires the exact pinned STIX font/MATH identity")
+            throw ContractError.invalid("W23 raw inventory requires the exact pinned font/MATH identity")
         }
         guard !selected.isEmpty, selected.count <= 16_384 else {
             throw OpenTypeDecodeFailure.budget("W23 finite logical inventory")
@@ -92,7 +87,7 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
             physical.insert(c.key.baseGlyph)
             for v in c.variants { physical.insert(v.glyph) }
             for p in c.assembly?.parts ?? [] { physical.insert(p.glyph) }
-            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.font.glyphCount)) else {
+            guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.glyphCount)) else {
                 throw OpenTypeDecodeFailure.budget("W23 selected physical glyph closure")
             }
         }

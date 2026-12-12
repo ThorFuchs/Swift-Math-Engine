@@ -15,7 +15,7 @@ private func projectedEveryday(_ text: String, mode: MathMode = .display,
         throw ContractError.invalid("Expected W24 source before public projection: "
             + String(decoding: try InspectionEncoding.encode(outcome), as: UTF8.self))
     }
-    let projection = try OpenTypeSemanticProjector().project(document, profile: .openTypeW24)
+    let projection = try OpenTypeSemanticProjector().project(document, profile: .openTypeSharedText)
     #expect(projection.document == document)
     return projection
 }
@@ -24,9 +24,9 @@ private func projectedEveryday(_ text: String, mode: MathMode = .display,
     // Requires E's actual map/DTO release. No private union or old-card stamp.
     for mode in [MathMode.inline, .display] {
         let projection = try projectedEveryday(#"𝛼\neq x\notin A"#, mode: mode)
-        #expect(projection.profile == .openTypeW24)
-        #expect(projection.producer == W24Contract.openTypeProjectionProducer)
-        #expect(projection.semanticMap == (try OpenTypeMathContract.semanticMapIdentity(for: .openTypeW24)))
+        #expect(projection.profile == .openTypeSharedText)
+        #expect(projection.producer == (try OpenTypeMathContract.projectionProducer(for: .openTypeSharedText)))
+        #expect(projection.semanticMap == (try OpenTypeMathContract.semanticMapIdentity(for: .openTypeSharedText)))
         let values = Dictionary(uniqueKeysWithValues: projection.atoms.map { ($0.nodeID, $0) })
         for node in projection.document.draft.nodes {
             if let intent = node.negatedRelationIntent {
@@ -76,30 +76,6 @@ private func projectedEveryday(_ text: String, mode: MathMode = .display,
     }
 }
 
-@Test func w24PublicProjectionRejectsForeignContextAndGeneralText() throws {
-    let registry = try RegistrySnapshot.w23CommonSource()
-    let request = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "W24.old", revision: 1),
-        text: "x", profile: W23Contract.sourceProfile)), registry: registry.identity, mode: .display)
-    guard case .compiled(let old) = try TeXCompiler(registry: registry).compile(request) else {
-        throw ContractError.invalid("Missing old-context control")
-    }
-    do {
-        _ = try OpenTypeSemanticProjector().project(old, profile: .openTypeW24)
-        Issue.record("New projection accepted a frozen source tuple")
-    } catch let failure as OpenTypeProjectionFailure { #expect(failure.code == .resourceMismatch) }
-    let current = try RegistrySnapshot.w24EverydaySource()
-    let textRequest = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "W24.typed-text", revision: 1),
-        text: "hello", profile: W24Contract.sourceProfile)), registry: current.identity, mode: .display)
-    var builder = NotationBuilder(request: textRequest)
-    let node = try builder.append(.atom(text: "hello", role: .text, atomClass: .ordinary, variant: .normal),
-        origin: .init(spans: [textRequest.sources.primary.span(0..<5)]))
-    let document = try builder.finalize(root: node, compilerRevision: W24Contract.compilerProducer,
-        atomContractRevision: FeatureContract.revision)
-    do {
-        _ = try OpenTypeSemanticProjector().project(document, profile: .openTypeW24)
-        Issue.record("Operator-name support admitted general text")
-    } catch let failure as OpenTypeProjectionFailure { #expect(failure.code == .unsupportedFeature) }
-}
 
 @Test func w24PublicProjectionRefusesForgedLogicalPayloadAndRecordOrder() throws {
     let original = try projectedEveryday(#"\sin x\neq y"#)

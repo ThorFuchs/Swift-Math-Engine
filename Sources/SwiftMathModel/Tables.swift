@@ -8,25 +8,43 @@ package enum TableEnvironment: String, Codable, Hashable, Sendable, CaseIterable
     case BmatrixStar = "Bmatrix*", vmatrixStar = "vmatrix*", VmatrixStar = "Vmatrix*"
     case subarray, aligned, gathered, alignedat
     case alignStar = "align*", gatherStar = "gather*", alignatStar = "alignat*", equationStar = "equation*", split
+    /// The numbered display environments: their starred layout plus a label per row.
+    case align, gather, alignat, equation
+    /// A formula with a top-level \tag: one centred cell and its label. Not
+    /// an authored environment; its name cannot be spelled in \begin.
+    case tagged = "@tagged"
+    /// KaTeX's cd.ts commutative diagram: objects and arrows on a grid,
+    /// display mode only. An extension outside the pinned manifests.
+    case cd = "CD"
 
-    /// Frozen W13 vocabulary in original order; old-profile controls remain23.
-    package static let legacyCases: [Self] = [.matrix,.pmatrix,.bmatrix,.Bmatrix,.vmatrix,.Vmatrix,.smallmatrix,
-        .array,.darray,.cases,.dcases,.rcases,.drcases,.matrixStar,.pmatrixStar,.bmatrixStar,
-        .BmatrixStar,.vmatrixStar,.VmatrixStar,.subarray,.aligned,.gathered,.alignedat]
-    package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split]
+    package static let displayCases: [Self] = [.alignStar,.gatherStar,.alignatStar,.equationStar,.split,.align,.gather,.alignat,.equation]
+    /// The starred environment whose layout a numbered one shares.
+    package var unnumbered: Self {
+        switch self {
+        case .align: .alignStar
+        case .gather: .gatherStar
+        case .alignat: .alignatStar
+        case .equation, .tagged: .equationStar
+        default: self
+        }
+    }
     package var isDisplayEnvironment: Bool { Self.displayCases.contains(self) }
 
     package static let primary: [Self] = [.matrix, .pmatrix, .bmatrix, .Bmatrix, .vmatrix, .Vmatrix,
         .smallmatrix, .array, .darray, .cases, .dcases, .rcases, .drcases]
     package var isCases: Bool { [.cases, .dcases, .rcases, .drcases].contains(self) }
     package var isArray: Bool { self == .array || self == .darray }
-    package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(self) }
+    package var isAlignment: Bool { [.aligned,.alignedat,.alignStar,.alignatStar,.split].contains(unnumbered) }
     package var isSmall: Bool { self == .smallmatrix || self == .subarray }
+    /// Whether KaTeX's parseArray reads \arraystretch for this environment:
+    /// the cases family, smallmatrix and subarray pass their own, and CD
+    /// builds its array itself; a top-level \tag is no array.
+    package var readsArrayStretch: Bool { !isCases && !isSmall && self != .cd && self != .tagged }
     package var isStarred: Bool { [.matrixStar,.pmatrixStar,.bmatrixStar,.BmatrixStar,.vmatrixStar,.VmatrixStar].contains(self) }
     package var cellStyle: MathStyle {
-        switch self {
+        switch unnumbered {
         case .smallmatrix, .subarray: .script
-        case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split: .display
+        case .darray, .dcases, .drcases, .aligned, .alignedat, .gathered, .alignStar, .gatherStar, .alignatStar, .equationStar, .split, .cd: .display
         default: .text
         }
     }
@@ -41,27 +59,24 @@ package struct TableIntent: Codable, Hashable, Sendable {
     package let alignmentPairs: Int?
     package let authoring: TableAuthoringIntent?
     package let displayProvenance: DisplayEnvironmentProvenance?
-    package let ignoredDisplayBreaks: [IgnoredDisplayBreak]
-    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, ignoredDisplayBreaks: [IgnoredDisplayBreak] = []) {
-        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance; self.ignoredDisplayBreaks = ignoredDisplayBreaks
+    /// Whether each row ends with one more cell, its equation label (an empty
+    /// row when the row has none), after the columns.
+    package let labeled: Bool?
+    /// KaTeX's \arraystretch, when the formula defines it and the environment
+    /// reads it (every one but the cases family, smallmatrix, subarray and CD).
+    package let arrayStretch: Double?
+    package init(environment: TableEnvironment, columnAlignments: [TableColumnAlignment], alignmentPairs: Int? = nil, authoring: TableAuthoringIntent? = nil, displayProvenance: DisplayEnvironmentProvenance? = nil, labeled: Bool = false, arrayStretch: Double? = nil) {
+        self.environment = environment; self.columnAlignments = columnAlignments; self.alignmentPairs = alignmentPairs; self.authoring = authoring; self.displayProvenance = displayProvenance
+        self.labeled = labeled ? true : nil
+        self.arrayStretch = environment.readsArrayStretch ? arrayStretch : nil
     }
-    private enum CodingKeys: String, CodingKey { case environment, columnAlignments, alignmentPairs, authoring, displayProvenance, ignoredDisplayBreaks }
-    package init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(environment:try c.decode(TableEnvironment.self,forKey:.environment),
-            columnAlignments:try c.decode([TableColumnAlignment].self,forKey:.columnAlignments),
-            alignmentPairs:try c.decodeIfPresent(Int.self,forKey:.alignmentPairs),
-            authoring:try c.decodeIfPresent(TableAuthoringIntent.self,forKey:.authoring),
-            displayProvenance:try c.decodeIfPresent(DisplayEnvironmentProvenance.self,forKey:.displayProvenance),
-            ignoredDisplayBreaks:try c.decodeIfPresent([IgnoredDisplayBreak].self,forKey:.ignoredDisplayBreaks) ?? [])
-    }
-    package func encode(to encoder: any Encoder) throws {
-        var c = encoder.container(keyedBy:CodingKeys.self)
-        try c.encode(environment,forKey:.environment);try c.encode(columnAlignments,forKey:.columnAlignments)
-        try c.encodeIfPresent(alignmentPairs,forKey:.alignmentPairs);try c.encodeIfPresent(authoring,forKey:.authoring)
-        try c.encodeIfPresent(displayProvenance,forKey:.displayProvenance)
-        if !ignoredDisplayBreaks.isEmpty { try c.encode(ignoredDisplayBreaks,forKey:.ignoredDisplayBreaks) }
-    }
+    /// The row strut scale: KaTeX's arraystretch (src/environments/array.ts).
+    package var stretch: Double { arrayStretch ?? (isCases ? 1.2 : isSmall ? 0.5 : 1) }
+    package var hasLabels: Bool { labeled == true }
+    /// The rows without their label cells.
+    package func body(_ rows: [[NodeID]]) -> [[NodeID]] { hasLabels ? rows.map { Array($0.dropLast()) } : rows }
+    /// Each row's label cell, when the table has labels.
+    package func labels(_ rows: [[NodeID]]) -> [NodeID]? { hasLabels ? rows.compactMap(\.last) : nil }
     package var cellStyle: MathStyle { environment.cellStyle }
     package var resetsCellFont: Bool { true }
     package var isCases: Bool { environment.isCases }
@@ -89,9 +104,9 @@ package enum TableContract {
         } else {
             guard c > 0 else { throw ContractError.invalid("Nonempty table has no columns") }
             guard r <= min(maximumCells, budgets.nodes) / c else { throw ContractError.limitExceeded("table cells") }
-            guard rows.allSatisfy({ $0.count == c }) else { throw ContractError.invalid("Table rows must be rectangular") }
+            guard rows.allSatisfy({ $0.count == c + (intent.hasLabels ? 1 : 0) }) else { throw ContractError.invalid("Table rows must be rectangular") }
         }
-        let e = intent.environment
+        let e = intent.environment.unnumbered
         if e == .equationStar {
             guard r <= 1, c <= 1, intent.columnAlignments.allSatisfy({ $0 == .center }) else { throw ContractError.invalid("Equation requires one row/column") }
         } else if e == .gatherStar {
@@ -111,6 +126,7 @@ package enum TableContract {
         } else if e.isStarred {
             guard Set(intent.columnAlignments).count <= 1 else { throw ContractError.invalid("Starred matrix alignment must be uniform") }
         } else if !e.isArray {
+            // CD's columns are centered too.
             guard intent.columnAlignments.allSatisfy({ $0 == .center }) else { throw ContractError.invalid("Matrix columns must be centered") }
         }
         if e == .split, c > 2 { throw ContractError.invalid("Split requires at most two columns") }

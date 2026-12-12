@@ -103,8 +103,4 @@ Of 217 accepted fixtures: `latest` 180 (83 %), internal-only 6, no-mathml 13, re
 
 ## Reproduction
 
-```bash
-DONOR=/path/to/RhoeMath bash Tools/Coverage/run.sh /tmp/coverage
-```
-
-The script needs Node and Swift 6.4. It builds the probe in a temporary worktree, because the probe uses package-internal routes. The per-item results are in [Docs/Coverage/coverage-0.1.0.json](Coverage/coverage-0.1.0.json): every surface, documentation example and fixture with its status, route detail and the input that decided it.
+This report was produced with the scripts in `Tools/Coverage` at commit `468c23e`, which read the census from a RhoeMath checkout and probed every internal route. Those scripts have since been replaced by the coverage gate described in [Tools/Coverage/README.md](../Tools/Coverage/README.md), which vendors the census, measures only the public profile and runs in CI. The per-item results of this report are in [Docs/Coverage/coverage-0.1.0.json](Coverage/coverage-0.1.0.json): every surface, documentation example and fixture with its status, route detail and the input that decided it.

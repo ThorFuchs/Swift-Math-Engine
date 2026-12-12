@@ -10,10 +10,11 @@ final class FontStyleRawDataTests: XCTestCase {
         struct Observation: Decodable { let face: String; let scalar: UInt32; let raw: [Double]? }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: root.appendingPathComponent(
-            "Coordination/W01/Outbox/C/C08/Reference/font-planes.json")))
+            "Tests/Fixtures/FontData/font-planes.json")))
         XCTAssertEqual(reference.faces.count, 20)
         XCTAssertEqual(reference.faces.filter(\.rawMetricFamily).count, 18)
-        XCTAssertEqual(KaTeXFace.allCases.count, 20)
+        // The twenty KaTeX faces and the one fixed fallback face.
+        XCTAssertEqual(KaTeXFace.allCases.count, 21)
         var count = 0
         for row in reference.observations {
             guard let expected = row.raw else { continue }
@@ -25,10 +26,8 @@ final class FontStyleRawDataTests: XCTestCase {
         XCTAssertEqual(count, 2038)
         XCTAssertNil(KaTeXMetrics.character(65, face: .frakturBold))
         XCTAssertNil(KaTeXMetrics.character(65, face: .caligraphicBold))
-        XCTAssertEqual(KaTeXPreparationContext.legacy.faces.count, 6)
-        XCTAssertEqual(KaTeXPreparationContext.symbolsAll.faces.count, 8)
-        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold).isEmpty)
-        XCTAssertEqual(KaTeXMetrics.preparationGap(scalar: 176, face: .main, context: .symbolsAll),
-            "Unresolved pinned degree: raw TeX advance 0.75em differs from exact Main-Regular native hmtx 0.5em")
+        XCTAssertEqual(KaTeXPreparationContext.w24EverydaySource.faces.count, 9)
+        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold, context: .w24EverydaySource,
+                                                      selection: nil, operatorSelection: nil).isEmpty)
     }
 }

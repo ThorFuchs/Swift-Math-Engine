@@ -14,21 +14,27 @@ package struct TableRegistry: Codable, Hashable, Sendable {
             throw ContractError.invalid("Unknown finite table contract/source selection")
         }
     }
+    /// The selected environments, with KaTeX's numbered display environments
+    /// and the tagged formula wherever the starred display environments are.
+    package var selectedEnvironments: [TableEnvironment] {
+        guard environments.contains(.equationStar) else { return environments }
+        return environments + [.align, .gather, .alignat, .equation, .tagged, .cd].filter { !environments.contains($0) }
+    }
 }
 
 extension RegistrySnapshot {
     package func tableSelection() throws -> TableSelection {
         guard ((manifest.schemaVersion == TableContract.schemaVersion && manifest.atomContractRevision == TableContract.revision)
                 || (manifest.schemaVersion == AuthoringContract.schemaVersion && manifest.atomContractRevision == AuthoringContract.revision && manifest.authoring != nil)
-                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW23SourceSelection || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.authoring != nil)),
+                || ((manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource) && manifest.atomContractRevision == FeatureContract.revision && manifest.featureFamily != nil && manifest.authoring != nil)),
               let table = manifest.table else {
             throw ContractError.invalid("Registry has no table selection")
         }
         try table.validate()
-        return try .init(registry: identity, environments: table.environments)
+        return try .init(registry: identity, environments: table.selectedEnvironments)
     }
     package func tableEnvironment(named name: String) -> TableEnvironment? {
-        guard let e = TableEnvironment(rawValue: name), manifest.table?.environments.contains(e) == true else { return nil }
+        guard let e = TableEnvironment(rawValue: name), manifest.table?.selectedEnvironments.contains(e) == true else { return nil }
         return e
     }
 }

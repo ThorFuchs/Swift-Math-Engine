@@ -16,4 +16,16 @@ enum CoreAuthoringSpace {
         case .negativeThinMu, .negativeMediumMu, .negativeThickMu: return nil
         }
     }
+
+    /// Magnitude of a negative space. MathML Core has no signed width, so the
+    /// structural policy writes it as a negative inline-start margin on an
+    /// empty space (see CoreExporter).
+    static func negativeMagnitude(_ intent: ExplicitSpaceIntent, style: MathStyle) -> String? {
+        switch intent {
+        case .negativeThinMu: return width(.thinMu, style: style)
+        case .negativeMediumMu: return width(.mediumMu, style: style)
+        case .negativeThickMu: return width(.thickMu, style: style)
+        default: return nil
+        }
+    }
 }

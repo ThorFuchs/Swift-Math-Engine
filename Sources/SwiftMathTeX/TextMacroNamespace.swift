@@ -22,6 +22,11 @@ struct TextMacroNamespace {
     }
     private var current: [[UInt8]: Meaning] = [:]
     private var scopes: [Scope] = []
+    /// KaTeX's globalGroup: an assignment outside every group is global.
+    var globalGroup = false
+    /// The global assignments, in the order of their last assignment: what
+    /// KaTeX writes into the caller's macros object.
+    private(set) var globals: [(name: String, meaning: Meaning)] = []
 
     func lookup(_ name: String) -> Meaning? {
         current[Array(name.utf8)]
@@ -69,5 +74,9 @@ struct TextMacroNamespace {
             scopes[scopes.count - 1].undo[key] = current[key].map(Previous.bound) ?? .undefined
         }
         current[key] = meaning
+        if global || (globalGroup && scopes.isEmpty) {
+            globals.removeAll { $0.name.utf8.elementsEqual(name.utf8) }
+            globals.append((name, meaning))
+        }
     }
 }

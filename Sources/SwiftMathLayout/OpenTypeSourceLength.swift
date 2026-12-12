@@ -6,7 +6,7 @@ import SwiftMathFontData
 /// MATH size. Native ex is the verified font's OS/2.sxHeight, not KaTeX metrics.
 enum OpenTypeSourceLength {
     static func points(_ length: FeatureLength, nominal: DrawingPoints, local: DrawingPoints,
-                       data: OpenTypeFontData) throws -> Double {
+                       data: OpenTypeFontData, settings: LayoutSettings) throws -> Double {
         guard length.value.isFinite, abs(length.value) <= AuthoringContract.maximumLengthMagnitude,
               nominal.value > 0, nominal.value <= 4096, local.value > 0, local.value <= 4096 else {
             throw ContractError.limitExceeded("OpenType authored length value/size bounds")
@@ -36,13 +36,14 @@ enum OpenTypeSourceLength {
         guard result.isFinite, unit > 0, length.value == 0 || result != 0 else {
             throw ContractError.limitExceeded("Unrepresentable OpenType authored length")
         }
-        return result
+        // units.ts calculateSize: at most maxSize ems of the current size.
+        return settings.capped(result, em: local.value)
     }
 
     static func points(_ length: TableLength, nominal: DrawingPoints, local: DrawingPoints,
-                       data: OpenTypeFontData) throws -> Double {
+                       data: OpenTypeFontData, settings: LayoutSettings) throws -> Double {
         let unit: FeatureLengthUnit
         switch length.unit { case .pt: unit = .pt; case .em: unit = .em; case .ex: unit = .ex }
-        return try points(FeatureLength(value:length.value,unit:unit),nominal:nominal,local:local,data:data)
+        return try points(FeatureLength(value:length.value,unit:unit),nominal:nominal,local:local,data:data,settings:settings)
     }
 }

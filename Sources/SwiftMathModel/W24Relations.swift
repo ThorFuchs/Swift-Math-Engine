@@ -41,8 +41,8 @@ package struct RelationBuiltinDefinition: Codable, Hashable, Sendable {
     ]
     private static func source(_ name:String) throws -> SourceDocument {
         guard let text = bodies[name] else { throw ContractError.invalid("Missing canonical relation helper") }
-        return .init(key:.init(documentID:"katex:"+W23Contract.katexCommit+":src/macros.ts:"+name,revision:1),
-            text:text,profile:W23Contract.sourceProfile)
+        return .init(key:.init(documentID:"katex:"+W24Contract.katexCommit+":src/macros.ts:"+name,revision:1),
+            text:text,profile:W24Contract.sourceProfile)
     }
     package init(macroName:String) throws {
         guard Self.names.contains(where:{$0.utf8.elementsEqual(macroName.utf8)}),let row = Self.rows[macroName] else {
@@ -91,7 +91,7 @@ package struct NegatedRelationIntent: Codable, Hashable, Sendable {
 }
 
 extension W24Contract {
-    static func validateRelation(_ node:NotationNode,in draft:NotationDraft,authenticatedMacro:Bool) throws {
+    static func validateRelation(_ node:NotationNode,in draft:NotationDraft) throws {
         let origins = node.origin.expansions.filter{$0.relationDefinition != nil}
         guard let intent = node.negatedRelationIntent else {
             guard origins.isEmpty else { throw ContractError.invalid("Unowned relation definition metadata") }; return
@@ -99,9 +99,7 @@ extension W24Contract {
         try intent.validate()
         let def = try RelationBuiltinDefinition(macroName:intent.builtinName)
         guard draft.registry == (try sourceRegistry),draft.sources.primary.profile == sourceProfile,
-              (draft.producer == .compatibilityCompiler(revision:compilerProducer) ||
-               (authenticatedMacro && (draft.producer == .compatibilityCompiler(revision:MacroCompilationContract.sharedV14CompilerProducer) ||
-                                       draft.producer == .compatibilityCompiler(revision:MacroCompilationContract.sharedV15CompilerProducer)))),
+              draft.producer == .compatibilityCompiler(revision:compilerProducer),
               draft.atomContractRevision == FeatureContract.revision,
               case .atom(let text,let role,let atomClass,let variant) = node.kind,
               text.utf8.elementsEqual(def.logicalText.utf8),role == .symbol,atomClass == .relation,variant == .normal,
@@ -111,7 +109,7 @@ extension W24Contract {
               node.compatibilityFace == nil,node.coreText == nil,node.fontRecipe == nil,
               node.operatorIntent == nil,node.delimiterIntent == nil,node.fenceIntent == nil,
               node.operatorNameAtom == nil,node.glueIntent == nil,node.spaceIntent == nil,
-              node.decorationIntent == nil,node.generalizedFractionIntent == nil,node.rawDataAnnotation == nil else {
+              node.decorationIntent == nil,node.generalizedFractionIntent == nil else {
             throw ContractError.invalid("Relation intent is outside exact W24 logical/source tuple")
         }
     }
