@@ -180,6 +180,9 @@ package enum KaTeXMetrics {
                   [.main, .mainBold, .mainItalic, .mainBoldItalic, .sansSerif, .sansSerifBold, .sansSerifItalic].contains(physical) else {
                 throw ContractError.invalid("Invalid finite degree logical/physical policy")
             }
+            // KaTeX's table gives the degree sign a wider advance than its
+            // glyph; the browser sets the glyph's own, and so do we.
+            return .init(raw.depth, raw.height, raw.italic, raw.skew, native)
         }
         return raw
     }

@@ -135,7 +135,7 @@ extension Worker {
                                                intent: intent, nominal: nominal, style: style, settings: settings)
         let target = (style.level == 0 ? 2.390 : (style.level == 3 ? 1.157 : style.level == 2 ? 1.157 : 1.010)) * nominal
         func fence(_ id: String?, side: DelimiterSide) throws -> Box {
-            guard let id else { var b = Box(); b.width = 0.12 * nominal * style.multiplier; return b }
+            guard let id else { var b = Box(); b.width = 0.12 * nominal; return b } // at the base size
             return try featureDelimiter(node, definitionID: id, side: side, style: style, target: target)
         }
         let left = try fence(intent.leftDelimiterID, side: .left)

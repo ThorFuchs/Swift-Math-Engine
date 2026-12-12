@@ -557,10 +557,12 @@ struct Worker {
                     case .circled: y = max(0, m.depth) * em - 0.2 * em
                     default: y = base.height - min(base.height, style.parameters.xHeight * em) + max(0, m.depth) * em
                     }
+                    // The .2em of \textcircled is a CSS top: it moves the circle, not the box.
+                    let logicalY = full ? y + 0.2 * em : y
                     var result = Box(); result.width = width; result.add(base, x: (width - base.width) / 2, y: 0)
-                    result.depth = max(base.depth, max(0, m.depth) * em - y)
+                    result.depth = max(base.depth, max(0, m.depth) * em - logicalY)
                     result.primitives.append(.glyph(recipe.face, mark.glyph, em, x, y, node.id))
-                    result.height = max(base.height, y + max(0, m.height) * em)
+                    result.height = max(base.height, logicalY + max(0, m.height) * em)
                     if mark.inkWidth > 0 && mark.inkHeight > 0 {
                         let bounds = Ink(minX: x + mark.inkX * em, minY: y + mark.inkY * em,
                             maxX: x + (mark.inkX + mark.inkWidth) * em, maxY: y + (mark.inkY + mark.inkHeight) * em)
@@ -778,7 +780,8 @@ struct Worker {
                     switch relation.kind {
                     case .notEqual:
                         let base = try glyph(0x3D,face:.main,em:em,atom:.relation,node:node)
-                        let mark = try glyph(0xE020,face:.main,em:em,atom:.relation,node:node)
+                        var mark = try glyph(0xE020,face:.main,em:em,atom:.relation,node:node)
+                        mark.width = 0 // \mathrlap
                         box = try NegatedRelationGeometry.notEqual(base:base,mark:mark)
                     case .notElementOf:
                         let base = try glyph(0x2208,face:.main,em:em,atom:.relation,node:node)
@@ -997,7 +1000,10 @@ struct Worker {
             throw unsupported(node, "No exact prepared glyph for \(face.rawValue)/\(scalar)")
         }
         var box = Box()
-        box.width = (m.advance + m.italic) * em; box.height = m.height * em; box.depth = m.depth * em
+        // The browser sets a glyph by its own advance. KaTeX's metric table
+        // disagrees with the font only for the degree sign and the \@not slash.
+        let advance = Self.browserAdvanced.contains(scalar) ? KaTeXMetrics.physicalAdvance(scalar, face: face) ?? m.advance : m.advance
+        box.width = (advance + m.italic) * em; box.height = m.height * em; box.depth = m.depth * em
         box.italic = m.italic * em; box.atom = atom; box.featureSkew = m.skew * em
         if prepared.inkWidth > 0 && prepared.inkHeight > 0 {
             box.ink = .init(minX: prepared.inkX * em, minY: prepared.inkY * em,
@@ -1007,6 +1013,7 @@ struct Worker {
         box.isSymbol = true
         return box
     }
+    static let browserAdvanced: Set<UInt32> = [0x00b0, 0xE020]
 
     private func scripts(base: Box, lower: Box?, upper: Box?, style: Style, character: Bool) -> Box {
         let em = nominal * style.multiplier, p = style.parameters

@@ -23,6 +23,12 @@ package enum KaTeXTextSymbols {
         (["'", "'"], "”"), (["`", "`"], "“"), (["'"], "’"), (["`"], "‘"), (["·"], "⋅")
     ]
 
+    /// Parser.formLigatures: in text, --- is an em dash and -- an en dash.
+    /// buildCommon.makeOrd splits them again in the typewriter font.
+    package static let dashLigatures: [(spelling: [String], text: String)] = [
+        (["-", "-", "-"], "—"), (["-", "-"], "–")
+    ]
+
     /// Characters an author may type that stand for themselves.
     package static let characters: Set<String> = [
         "\"", "*", "<", ">", "@", "|", "Æ", "Ø", "Œ", "æ", "ø", "œ", "ß",

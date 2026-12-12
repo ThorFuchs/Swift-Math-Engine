@@ -193,7 +193,8 @@ final class TeXTextFrame: TeXParseFrame {
             } else if let text = KaTeXTextSymbols.commands[spelling]
                         ?? (KaTeXTextSymbols.characters.contains(spelling) ? spelling : nil) {
                 logical = text; kind = .ordinary
-            } else if let replacement = KaTeXTextSymbols.replacements.first(where: { candidate in
+            } else if let replacement = ((style.family == .monospace ? [] : KaTeXTextSymbols.dashLigatures)
+                        + KaTeXTextSymbols.replacements).first(where: { candidate in
                 p.cursor + candidate.spelling.count <= p.limit
                     && candidate.spelling.indices.allSatisfy { p.text(at: p.cursor + $0) == candidate.spelling[$0] }
             }) {

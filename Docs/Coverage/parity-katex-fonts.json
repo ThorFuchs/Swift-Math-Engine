@@ -1,10 +1,10 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4264,
-  "differs": 38,
+  "match": 4284,
+  "differs": 19,
   "unmeasured": 55,
-  "fallback": 250
+  "fallback": 249
  },
  "entries": [
   {
@@ -232,10 +232,10 @@
    "label": "\\textcircled",
    "source": "\\text{\\textcircled a}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -1008,11 +1008,11 @@
    "label": "\\vcenter",
    "source": "a+\\left(\\vcenter{\\hbox{$\\frac{\\frac a b}c$}}\\right)",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0.0,
-    "width": -0.0718
+    "width": 0.0002
    }
   },
   {
@@ -1021,11 +1021,11 @@
    "label": "\\vcenter",
    "source": "a+\\left(\\vcenter{\\frac{\\frac a b}c}\\right)",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0.0,
-    "width": -0.0718
+    "width": 0.0002
    }
   },
   {
@@ -5012,11 +5012,11 @@
    "label": "\\scriptscriptstyle",
    "source": "\\scriptscriptstyle \\frac cd",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": -0.1195
+    "width": 0.0005
    }
   },
   {
@@ -5038,11 +5038,11 @@
    "label": "\\scriptstyle",
    "source": "\\frac ab + {\\scriptstyle \\frac cd}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": -0.0716
+    "width": 0.0004
    }
   },
   {
@@ -7500,11 +7500,11 @@
    "label": "$_u^o $ `_u^o `",
    "source": "a+\\left(\\vcenter{\\hbox{$\\frac{\\frac a b}c$}}\\right)",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0.0,
-    "width": -0.0718
+    "width": 0.0002
    }
   },
   {
@@ -7513,11 +7513,11 @@
    "label": "$_u^o $ `_u^o `| $\\underset{!}{=}$ `\\und",
    "source": "\\frac{\\frac a b}c",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0.0,
-    "width": -0.0716
+    "width": 0.0004
    }
   },
   {
@@ -17127,11 +17127,11 @@
    "label": "$\\text{--}$ `\\text{--}`",
    "source": "\\text{--}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.1667
+    "width": 0.0
    }
   },
   {
@@ -17920,11 +17920,11 @@
    "label": "$\\text{\\textbardbl}$ `\\text{\\textbardbl}`",
    "source": "\\degree",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.25
+    "width": 0.0
    }
   },
   {
@@ -18193,10 +18193,10 @@
    "label": "$\\copyright$ `\\copyright`",
    "source": "\\copyright",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -18349,10 +18349,10 @@
    "label": "$\\text{\\textcircled a}$ `\\text{\\textcircled a}`",
    "source": "\\text{\\textcircled a}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -32598,11 +32598,11 @@
    "label": "symbols.math \\degree",
    "source": "\\degree",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.25
+    "width": 0.0
    }
   },
   {
@@ -33508,10 +33508,10 @@
    "label": "symbols.text \\textcircled",
    "source": "\\text{\\textcircled{a}}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -38560,11 +38560,11 @@
    "label": "symbols.text --",
    "source": "\\text{--}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.1667
+    "width": 0.0
    }
   },
   {
@@ -44292,11 +44292,11 @@
    "label": "symbols.math °",
    "source": "°",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.25
+    "width": 0.0
    }
   },
   {
@@ -47403,10 +47403,10 @@
    "label": "macros \\copyright",
    "source": "\\copyright",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -47455,11 +47455,11 @@
    "label": "symbols.math \\@not",
    "source": "\\@not",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0001,
     "depth": 0.0,
-    "width": -0.778
+    "width": -0.0
    }
   },
   {
@@ -51794,10 +51794,10 @@
    "label": "functions \\textcircled",
    "source": "\\text{\\textcircled{a}}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -57456,10 +57456,10 @@
    "label": "macros \\textcopyright",
    "source": "\\text{\\textcopyright{a}}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },
@@ -57495,10 +57495,10 @@
    "label": "macros ©",
    "source": "©",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
-    "height": -0.2,
-    "depth": 0.2,
+    "height": -0.0,
+    "depth": 0,
     "width": 0.0
    }
   },

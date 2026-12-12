@@ -59,7 +59,8 @@ enum EmptyFractionGeometry {
             let adjustment = max(0, (clearance - (up - n.depth - d.height + down)) / 2)
             up += adjustment; down += adjustment
         }
-        let width = max(n.width, d.width), padding = 0.12 * em
+        // buildCommon.makeNullDelimiter: .12em at the base size, whatever the style.
+        let width = max(n.width, d.width), padding = 0.12 * nominal
         let bottom = axis - rule / 2
         guard [width, padding, up, down, bottom, width + 2 * padding].allSatisfy(\.isFinite) else {
             throw fail(.invalidNotation, "nonfinite ordinary fraction result")
