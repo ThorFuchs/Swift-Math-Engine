@@ -37,6 +37,7 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 ### Tests
 
 - The test inputs the suite reads live in `Tests/Fixtures`. Tests that write evidence write to a temporary directory unless an evidence variable names one; nothing is written into the checkout. `Scripts/CI/test.sh` no longer links folders into the checkout.
+- `Docs/API` records the public API per module on Linux and macOS. CI compares it with the compiler's symbol graphs (`Tools/API/api.py`); an API change fails until the baseline is updated with it.
 
 ## 0.1.0 (2026-12-09)
 
