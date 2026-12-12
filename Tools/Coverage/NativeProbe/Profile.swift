@@ -25,14 +25,13 @@ func runProfile() throws {
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
         try owner.close()
     }
-    time("STIX W24 bytes") { _ = try OpenTypeMathResources.stixW24Data() }
-    let w24 = try OpenTypeMathResources.stixW24Data(), w24ID = try OpenTypeMathResourceIdentity.stixW24()
-    time("STIX W24 decode") { _ = try OpenTypeFontData(bytes: Array(w24), resource: w24ID.font, mathSHA256: w24ID.mathSHA256) }
-    _ = try OpenTypeFontData(bytes: Array(w24), resource: w24ID.font, mathSHA256: w24ID.mathSHA256)
-    let w26 = try OpenTypeMathResources.stixW26DotlessData(), w26ID = try OpenTypeW26DotlessContract.resources
-    time("OpenType owner W26 shared") {
-        let owner = try OpenTypeFontProvider(data: w26, identity: w26ID, profile: .openTypeSharedText,
-            physicalRoleData: OpenTypeMathResources.w26AccentRolesData(), decorationRoleData: OpenTypeMathResources.w26DecorationRolesData())
+    time("STIX bytes") { _ = try OpenTypeMathResources.mathData(.stixTwo) }
+    let stix = try OpenTypeMathResources.mathData(.stixTwo), stixID = try OpenTypeMathResourceIdentity.packaged(.stixTwo)
+    time("STIX decode") { _ = try OpenTypeFontData(bytes: Array(stix), resource: stixID.font, mathSHA256: stixID.mathSHA256) }
+    _ = try OpenTypeFontData(bytes: Array(stix), resource: stixID.font, mathSHA256: stixID.mathSHA256)
+    time("OpenType owner shared") {
+        let owner = try OpenTypeFontProvider(data: stix, identity: stixID, profile: .openTypeSharedText,
+            physicalRoleData: OpenTypeMathResources.accentRolesData(.stixTwo), decorationRoleData: OpenTypeMathResources.decorationRolesData(.stixTwo))
         try owner.close()
     }
     let engine = HeadlessEngine()
