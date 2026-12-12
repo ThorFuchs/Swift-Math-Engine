@@ -219,6 +219,9 @@ struct Box {
     var localStyle: Style?
     var correctionFamily: KaTeXFace?
     var followingFamily: KaTeXFace?
+    /// buildCommon.tryCombineChars: adjacent symbols of one font class merge,
+    /// and the merged node keeps only the last italic correction.
+    var combineFace: KaTeXFace?
     var isSymbol = false
     var isGlue = false
     // Source middle has no implicit class but remains a non-space neighbor.
@@ -373,7 +376,7 @@ struct Worker {
                 // as fragments into the enclosing math list.
                 if textSpace != nil, node.textIntent?.scopeContent != nil {
                     box.fragments = nil; box.atom = .ordinary; box.isSymbol = false
-                    box.correctionFamily = nil; box.followingFamily = nil; box.italic = 0
+                    box.correctionFamily = nil; box.followingFamily = nil; box.combineFace = nil; box.italic = 0
                 }
             case .fraction:
                 box = try layoutSeparated_fraction(node, style: style, nodes: nodes, boxes: boxes, textStyles: textStyles, nameScopes: nameScopes)
@@ -469,13 +472,17 @@ struct Worker {
             throw unsupported(node, "Finite font recipe has no exact prepared physical glyph")
         }
         var box = Box()
-        box.width = (m.advance + m.italic) * em; box.height = m.height * em; box.depth = m.depth * em
-        box.italic = m.italic * em; box.atom = atom; box.featureSkew = m.skew * em
+        // buildCommon.makeSymbol: under \mathit a symbol carries no italic correction.
+        let italic = recipe.requestedAlphabet == .textItalic ? 0 : m.italic
+        box.width = (m.advance + italic) * em; box.height = m.height * em; box.depth = m.depth * em
+        box.italic = italic * em; box.atom = atom; box.featureSkew = m.skew * em
         if recipe.correction == .textFamilyAdjacency && face == .mainItalic && atom == .ordinary {
             // Independently specified CM text-italic controls establish this family.
             // Pinned bundled fallback recipes in other physical families retain raw
             // correction; the requested alphabet alone is not same-family proof.
             box.correctionFamily = face; box.followingFamily = face
+        } else if face != .mathItalic && face != .main {
+            box.combineFace = face
         }
         if prepared.inkWidth > 0 && prepared.inkHeight > 0 {
             box.ink = .init(minX: prepared.inkX * em, minY: prepared.inkY * em,
@@ -567,7 +574,7 @@ struct Worker {
                 value.isClasslessMiddle = false
                 value.isSymbol = false
                 if let fragments = value.fragments, fragments.count != 1 {
-                    value.correctionFamily = nil; value.followingFamily = nil
+                    value.correctionFamily = nil; value.followingFamily = nil; value.combineFace = nil
                 }
                 value.fragments = nil
                 box = value
@@ -900,6 +907,11 @@ struct Worker {
                 if let family = children[i].correctionFamily, family == children[i + 1].followingFamily {
                     children[i].width -= children[i].italic
                     children[i].italic = 0
+                } else if let face = children[i].combineFace, face == children[i + 1].combineFace,
+                          children[i].atom == children[i + 1].atom,
+                          children[i].featureSkew == children[i + 1].featureSkew {
+                    children[i].width -= children[i].italic
+                    children[i].italic = 0
                 }
             }
         }
@@ -930,6 +942,7 @@ struct Worker {
         if fragments.count == 1, let only = fragments.first {
             row.featureSkew = only.featureSkew
             row.correctionFamily = only.correctionFamily; row.followingFamily = only.followingFamily
+            row.combineFace = only.combineFace
             row.isClasslessMiddle = only.isClasslessMiddle
             row.isSymbol = only.isSymbol; row.italic = only.italic
         }

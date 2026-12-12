@@ -1,8 +1,8 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4190,
-  "differs": 108,
+  "match": 4217,
+  "differs": 81,
   "unmeasured": 55,
   "fallback": 254
  },
@@ -688,7 +688,7 @@
    "source": "\\tiny",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -1736,11 +1736,11 @@
    "label": "\\bm",
    "source": "\\bm{AaBb}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.049
+    "width": 0.0006
    }
   },
   {
@@ -1853,11 +1853,11 @@
    "label": "\\boldsymbol",
    "source": "\\boldsymbol{AaBb}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.049
+    "width": 0.0006
    }
   },
   {
@@ -2178,7 +2178,7 @@
    "source": "%this is a comment",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -3208,11 +3208,11 @@
    "label": "\\it",
    "source": "{\\it AaBb}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0634
+    "width": 0.0003
    }
   },
   {
@@ -3624,11 +3624,11 @@
    "label": "\\mathit",
    "source": "\\mathit{AaBb}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0634
+    "width": 0.0003
    }
   },
   {
@@ -4926,7 +4926,7 @@
    "source": "\\def\\hail{Hi!}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -5322,7 +5322,7 @@
    "source": "\\nonumber",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -5331,7 +5331,7 @@
    "source": "\\notag",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -5340,7 +5340,7 @@
    "source": "\\\\",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -5777,11 +5777,11 @@
    "label": "$\\varGamma$ `\\varGamma`",
    "source": "\\varGamma",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1332
+    "width": 0.0001
    }
   },
   {
@@ -5803,11 +5803,11 @@
    "label": "$\\varGamma$ `\\varGamma`",
    "source": "\\varTheta",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0936
+    "width": -0.0005
    }
   },
   {
@@ -5829,11 +5829,11 @@
    "label": "$\\varXi$ `\\varXi`",
    "source": "\\varXi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1534
+    "width": 0.0004
    }
   },
   {
@@ -5842,11 +5842,11 @@
    "label": "$\\varXi$ `\\varXi`",
    "source": "\\varPi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1641
+    "width": 0.0002
    }
   },
   {
@@ -5855,11 +5855,11 @@
    "label": "$\\varXi$ `\\varXi`",
    "source": "\\varSigma",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1198
+    "width": -0.0005
    }
   },
   {
@@ -5868,11 +5868,11 @@
    "label": "$\\varXi$ `\\varXi`",
    "source": "\\varUpsilon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1106
+    "width": -0.0005
    }
   },
   {
@@ -5881,11 +5881,11 @@
    "label": "$\\varPhi$ `\\varPhi`",
    "source": "\\varPhi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0593
+    "width": -0.0005
    }
   },
   {
@@ -5894,11 +5894,11 @@
    "label": "$\\varPhi$ `\\varPhi`",
    "source": "\\varPsi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1106
+    "width": -0.0005
    }
   },
   {
@@ -5907,11 +5907,11 @@
    "label": "$\\varPhi$ `\\varPhi`",
    "source": "\\varOmega",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.102
+    "width": -0.0005
    }
   },
   {
@@ -7323,7 +7323,7 @@
    "source": "\\newline",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8099,7 +8099,7 @@
    "source": "\\gdef\\VERT{|}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8615,7 +8615,7 @@
    "source": "\\edef\\macroname#1#2…{definition to be expanded}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8663,7 +8663,7 @@
    "source": "\\xdef\\macroname#1#2…{definition to be expanded}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8672,7 +8672,7 @@
    "source": "\\let\\foo=\\bar",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8694,7 +8694,7 @@
    "source": "\\global\\def\\macroname#1#2…{definition}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8781,7 +8781,7 @@
    "source": "\\relax",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8790,7 +8790,7 @@
    "source": "\\expandafter",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -8799,7 +8799,7 @@
    "source": "\\noexpand",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -16334,11 +16334,11 @@
    "label": "$\\rm Ab0$ `\\rm Ab0`",
    "source": "\\mathsfit{Ab0}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0299
+    "width": -0.0006
    }
   },
   {
@@ -16464,11 +16464,11 @@
    "label": "$\\mathit{Ab0}$ `\\mathit{Ab0}`",
    "source": "\\mathit{Ab0}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.136
+    "width": 0.0004
    }
   },
   {
@@ -16542,11 +16542,11 @@
    "label": "$\\it Ab0$ `\\it Ab0`",
    "source": "\\it Ab0",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.136
+    "width": 0.0004
    }
   },
   {
@@ -16620,11 +16620,11 @@
    "label": "$\\emph{Ab0}$ `\\emph{Ab0}`",
    "source": "\\mathscr{AB}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.2285
+    "width": -0.0008
    }
   },
   {
@@ -18662,7 +18662,7 @@
    "source": "\\def\\arraystretch{1.5}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "doc",
@@ -21927,7 +21927,7 @@
    "source": "\\gdef[2]{x}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -22170,7 +22170,7 @@
    "source": "\\providecommand{x}{y}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -23114,11 +23114,11 @@
    "label": "macros \\varPi",
    "source": "\\varPi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1641
+    "width": 0.0002
    }
   },
   {
@@ -23804,7 +23804,7 @@
    "source": "\\tiny",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -24850,11 +24850,11 @@
    "label": "macros \\varOmega",
    "source": "\\varOmega",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.102
+    "width": -0.0005
    }
   },
   {
@@ -26565,7 +26565,7 @@
    "source": "\\sixptsize",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -27055,7 +27055,7 @@
    "source": "\\Large",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -27543,11 +27543,11 @@
    "label": "macros \\varPhi",
    "source": "\\varPhi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0593
+    "width": -0.0005
    }
   },
   {
@@ -29115,7 +29115,7 @@
    "source": "\\errmessage x",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -29838,11 +29838,11 @@
    "label": "macros \\varXi",
    "source": "\\varXi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1534
+    "width": 0.0004
    }
   },
   {
@@ -30866,7 +30866,7 @@
    "source": "\\newline",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -31134,7 +31134,7 @@
    "source": "\\noexpand",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -33574,7 +33574,7 @@
    "source": "\\small",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -34089,7 +34089,7 @@
    "source": "\\scriptscriptstyle",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -34254,7 +34254,7 @@
    "source": "\\renewcommand{x}{y}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -35601,7 +35601,7 @@
    "source": "\\DOTSI",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -35753,7 +35753,7 @@
    "source": "\\displaystyle",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -36451,7 +36451,7 @@
    "source": "\\relax",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -36692,11 +36692,11 @@
    "label": "macros \\varUpsilon",
    "source": "\\varUpsilon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1106
+    "width": -0.0005
    }
   },
   {
@@ -38357,7 +38357,7 @@
    "source": "\\DOTSB",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -40887,7 +40887,7 @@
    "source": "\\Huge",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -41897,7 +41897,7 @@
    "source": "\\footnotesize",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -43920,7 +43920,7 @@
    "source": "\\let x",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -46021,7 +46021,7 @@
    "source": "\\scriptsize",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -46056,7 +46056,7 @@
    "source": "\\edef[2]{x}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -47195,7 +47195,7 @@
    "source": "\\\\",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -47243,7 +47243,7 @@
    "source": "\\huge",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -47330,7 +47330,7 @@
    "source": "\\normalsize",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -48404,11 +48404,11 @@
    "label": "macros \\varGamma",
    "source": "\\varGamma",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1332
+    "width": 0.0001
    }
   },
   {
@@ -49146,7 +49146,7 @@
    "source": "\\xdef[2]{x}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -50338,7 +50338,7 @@
    "source": "\\LARGE",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -50541,11 +50541,11 @@
    "label": "macros \\varSigma",
    "source": "\\varSigma",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1198
+    "width": -0.0005
    }
   },
   {
@@ -50646,7 +50646,7 @@
    "source": "\\def[2]{x}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -51240,7 +51240,7 @@
    "source": "\\notag",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -51963,11 +51963,11 @@
    "label": "functions \\mathit",
    "source": "\\mathit{x}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": -0.0,
     "depth": 0,
-    "width": 0.1202
+    "width": -0.0002
    }
   },
   {
@@ -52960,7 +52960,7 @@
    "source": "\\nonumber",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -54021,7 +54021,7 @@
    "source": "\\DOTSX",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -54341,7 +54341,7 @@
    "source": "\\show",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -54493,7 +54493,7 @@
    "source": "\\message x",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -56281,11 +56281,11 @@
    "label": "macros \\varTheta",
    "source": "\\varTheta",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.0936
+    "width": -0.0005
    }
   },
   {
@@ -56425,7 +56425,7 @@
    "source": "\\color{x}",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -57448,7 +57448,7 @@
    "source": "\\textstyle",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -57752,7 +57752,7 @@
    "source": "\\expandafter",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -58008,7 +58008,7 @@
    "source": "\\scriptstyle",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -58536,11 +58536,11 @@
    "label": "macros \\varPsi",
    "source": "\\varPsi",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0,
-    "width": 0.1106
+    "width": -0.0005
    }
   },
   {
@@ -58758,7 +58758,7 @@
    "source": "\\futurelet x",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
@@ -59157,7 +59157,7 @@
    "source": "\\large",
    "mode": null,
    "status": "unmeasured",
-   "error": "no struts in KaTeX's HTML"
+   "error": "no struts"
   },
   {
    "group": "surface",
