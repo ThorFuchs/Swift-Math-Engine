@@ -9,6 +9,7 @@ public struct QuartzPDFArtifact: Sendable {
     public let data: Data
     package let receipt: QuartzDrawReceipt
     /// The frame of the page.
+    public let viewport: FormulaViewport
 }
 
 extension QuartzRenderer {
