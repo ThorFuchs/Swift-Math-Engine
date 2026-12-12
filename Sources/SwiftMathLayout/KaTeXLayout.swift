@@ -304,6 +304,9 @@ struct Worker {
                 case .scripts(let base, _, _, _) where node.arrow?.isVertical == true: next = child == base ? style : style.sup
                 case .scripts(let base, let lower, _, _): next = child == base ? style : (child == lower ? style.sub : style.sup)
                 case .table(_, let intent): next = style.explicit(intent.cellStyle)
+                // An hbox argument (\fbox, \colorbox, \fcolorbox, \angl, \raisebox)
+                // is parsed as styling text: it keeps the text size in a script.
+                case .group where node.boxIntent?.readsHboxArgument == true: next = style.explicit(.text)
                 case .group where node.decorationIntent != nil:
                     let kind = node.decorationIntent!.kind
                     next = kind.recipe == .brace ? style.explicit(.display)
@@ -920,6 +923,25 @@ struct Worker {
                     children[i].italic = 0
                 }
             }
+            // buildCommon.tryCombineChars runs before the bin cancellation:
+            // a merged run is one atom for classes and spacing.
+            var merged: [Box] = []
+            for child in children {
+                if let last = merged.last, let face = last.combineFace, face == child.combineFace,
+                   last.atom == child.atom, last.featureSkew == child.featureSkew,
+                   last.localStyle?.multiplier == child.localStyle?.multiplier {
+                    var unit = Box(); unit.atom = last.atom
+                    unit.add(last, x: 0, y: 0); unit.add(child, x: last.width, y: 0)
+                    unit.width = last.width + child.width
+                    unit.height = max(last.height, child.height); unit.depth = max(last.depth, child.depth)
+                    unit.italic = child.italic; unit.featureSkew = child.featureSkew
+                    unit.combineFace = face; unit.localStyle = last.localStyle
+                    merged[merged.count - 1] = unit
+                } else {
+                    merged.append(child)
+                }
+            }
+            children = merged
         }
         for i in children.indices where children[i].atom == .binary {
             let left = children[..<i].last(where: { !$0.isGlue })
@@ -1011,6 +1033,8 @@ struct Worker {
         }
         box.primitives = [.glyph(face, prepared.glyph, em, 0, 0, node.id)]
         box.isSymbol = true
+        // An AMS symbol carries the class amsrm, so it combines with its like.
+        if face == .ams { box.combineFace = .ams }
         return box
     }
     static let browserAdvanced: Set<UInt32> = [0x00b0, 0xE020]

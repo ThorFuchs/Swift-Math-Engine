@@ -1,8 +1,8 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4288,
-  "differs": 15,
+  "match": 4291,
+  "differs": 12,
   "unmeasured": 55,
   "fallback": 249
  },
@@ -7142,11 +7142,11 @@
    "label": "$a_{\\angl n}$ `$a_{\\angl n}`",
    "source": "a_\\angln",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0001,
-    "depth": -0.073,
-    "width": -0.1671
+    "depth": -0.0,
+    "width": -0.0004
    }
   },
   {
@@ -7155,11 +7155,11 @@
    "label": "$a_{\\angl n}$ `$a_{\\angl n}`            ",
    "source": "a_{\\angl n}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0001,
-    "depth": -0.073,
-    "width": -0.1671
+    "depth": -0.0,
+    "width": -0.0004
    }
   },
   {
@@ -9938,11 +9938,11 @@
    "label": "Direct Input: $+ - / * ⋅ ∘ ∙ ± × ÷ ∓ ∔ ∧",
    "source": "+ - / * ⋅ ∘ ∙ ± × ÷ ∓ ∔ ∧ ∨ ∩ ∪ ≀ ⊎ ⊓ ⊔ ⊕ ⊖ ⊗ ⊘ ⊙ ⊚ ⊛ ⊝ ◯ ∖ {}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
     "height": 0.0,
     "depth": 0.0,
-    "width": 0.4398
+    "width": -0.0046
    }
   },
   {

@@ -68,6 +68,14 @@ package enum BoxIntent: Codable, Hashable, Sendable {
     case shadowed(AtomClass)
     /// KaTeX's reflectbox.ts: the body mirrored left to right in its own box.
     case reflected
+
+    /// The boxes whose argument KaTeX reads as an hbox: text in \textstyle.
+    package var readsHboxArgument: Bool {
+        switch self {
+        case .framed, .raised, .enclosed(.actuarial, _): return true
+        default: return false
+        }
+    }
 }
 
 /// The enclose.ts notations, named by their MathML menclose notation.
