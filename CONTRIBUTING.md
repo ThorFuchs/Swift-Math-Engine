@@ -31,7 +31,8 @@ Run the checks CI runs. Each one fails with a list of what changed:
 | Native golden corpus (FreeType) | `bash Tools/Coverage/freetype.sh` | Linux |
 | Native coverage (CoreText) | `python3 Tools/Coverage/native.py` | macOS |
 | KaTeX parity | `python3 Tools/Parity/parity.py` | macOS |
-| Public API | `python3 Tools/API/api.py` | Linux, macOS |
+| Public API and its documentation comments | `python3 Tools/API/api.py` | Linux, macOS |
+| DocC documentation | `bash Scripts/CI/docs.sh` | Linux, macOS |
 | Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
 
 When a change is meant to alter what a gate records, update the record in the same pull request and explain why in its description:
@@ -45,6 +46,7 @@ When a change is meant to alter what a gate records, update the record in the sa
 - **One grammar.** TeX goes through one parser, and features are added there, not in a parallel path ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)).
 - **KaTeX is the reference.** Port KaTeX's behaviour and constants, and cite the KaTeX source you followed in a comment. Code ported from KaTeX keeps its MIT notice (see [NOTICE](NOTICE)).
 - **Tests.** Every bug fix gets a test that failed before it. Test inputs go to `Tests/Fixtures`. Tests must not write into the checkout.
+- **Documentation.** Every public declaration has a documentation comment, and DocC builds without warnings. The product overviews are in `Sources/<Module>/<Module>.docc`.
 - **Changelog.** Note user-visible changes under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
 - **Fonts and data.** Bundled fonts are unmodified, pinned and hash-checked. Changing them needs a discussion first.
 

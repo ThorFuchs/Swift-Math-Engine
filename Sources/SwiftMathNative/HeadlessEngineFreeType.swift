@@ -7,11 +7,24 @@ import SwiftMathTeX
 import SwiftMathMathML
 import SwiftMathFreeType
 
-/// Synchronous per-call composition on FreeType, HarfBuzz and Cairo. It reads
-/// the same pinned fonts as Core Text and draws the same display lists; the
-/// font owners stay on the calling thread and are reused by later calls there.
+/// Draws TeX formulas as SVG, PDF or PNG, or converts them to MathML.
+///
+/// ```swift
+/// let request = HeadlessRequest(tex: #"\int_0^1 x^2\,dx"#, mode: .display,
+///                               output: .png(.kaTeXFonts, pixelsPerPoint: 2))
+/// let result = try HeadlessEngine().render(request)
+/// try result.data.write(to: url)
+/// ```
+///
+/// A render runs synchronously on the calling thread. The fonts it opens stay
+/// bound to that thread and are reused by later renders there.
+///
+/// On Linux it draws with FreeType, HarfBuzz and Cairo. It reads the same
+/// pinned fonts as Core Text and draws the same layouts.
 public struct HeadlessEngine: Sendable {
+    /// Where the `openType` backend reads its STIX Two fonts from.
     public let openTypeResources: HeadlessOpenTypeResources
+    /// An engine that reads STIX Two from `openTypeResources`.
     public init(openTypeResources: HeadlessOpenTypeResources = .packaged) {
         self.openTypeResources = openTypeResources
     }
@@ -74,7 +87,9 @@ public struct HeadlessEngine: Sendable {
             viewport: frame, mathMLTarget: nil, mathMLProducer: nil, nativeLayout: rendered.layout)
     }
 
-    /// Render completely first; Foundation's atomic write does not publish partial data.
+    /// Renders the request and writes the output to a file URL. The file is
+    /// written atomically after the render has finished, so a failed render
+    /// leaves no partial file.
     @discardableResult public func write(_ request: HeadlessRequest, to url: URL) throws -> HeadlessResult {
         guard url.isFileURL else { throw HeadlessFailure(.output, "A file URL is required") }
         let result = try render(request)

@@ -6,62 +6,120 @@ import SwiftMathModel
 @_exported import SwiftMathModel
 #endif
 
-/// Explicit finite source routes; none claims complete KaTeX support.
-public enum HeadlessMode: String, Sendable { case inline, display }
+/// How a formula is set: in running text, or as a display on its own line.
+public enum HeadlessMode: String, Sendable {
+    /// Text style, as KaTeX's `displayMode: false`.
+    case inline
+    /// Display style, as KaTeX's `displayMode: true`.
+    case display
+}
 /// The native drawing backend. `openType` draws with STIX Two Math and STIX
 /// Two Text; `ibmPlex` draws the same OpenType layouts with IBM Plex Math and
 /// IBM Plex Serif. Both draw `\textsf` and `\texttt` with IBM Plex Sans and Mono.
-public enum HeadlessBackend: String, Sendable { case kaTeXFonts, openType, ibmPlex }
+public enum HeadlessBackend: String, Sendable {
+    /// KaTeX's own layout and fonts. Its output follows KaTeX most closely.
+    case kaTeXFonts
+    /// OpenType MATH layout with STIX Two.
+    case openType
+    /// OpenType MATH layout with IBM Plex.
+    case ibmPlex
+}
+/// What a render produces.
 public enum HeadlessOutput: Sendable {
-    /// Glyph outlines as SVG paths; no font is embedded or referenced.
+    /// An SVG image drawn with the backend. Glyphs are outline paths; no font
+    /// is embedded or referenced.
     case svg(HeadlessBackend)
+    /// A one-page PDF drawn with the backend, with the fonts embedded. Its
+    /// background must be clear.
     case pdf(HeadlessBackend)
+    /// A PNG image drawn with the backend. `pixelsPerPoint` scales points to
+    /// pixels and must be greater than 0 and at most 8.
     case png(HeadlessBackend, pixelsPerPoint: Double)
-    /// The named broader Presentation MathML target, not strict MathML Core.
+    /// Presentation MathML with its stylesheet, as `MathMLEngine` produces it.
     case presentationMathML
 }
 
-/// Finite sRGB components. Values are checked before any native resources are opened.
+/// An sRGB color. Every component is in `0...1`; a render with another value
+/// fails before any font is opened.
 public struct HeadlessColor: Sendable {
-    public let red, green, blue, alpha: Double
+    /// The red, green and blue components, in `0...1`.
+    public let red, green, blue: Double
+    /// The opacity, from 0 (clear) to 1 (opaque).
+    public let alpha: Double
+    /// A color from its components, each in `0...1`.
     public init(red: Double, green: Double, blue: Double, alpha: Double = 1) {
         self.red = red; self.green = green; self.blue = blue; self.alpha = alpha
     }
+    /// Opaque black, the default foreground.
     public static let black = Self(red: 0, green: 0, blue: 0)
+    /// Fully transparent, the default background.
     public static let clear = Self(red: 0, green: 0, blue: 0, alpha: 0)
     var isValid: Bool { [red, green, blue, alpha].allSatisfy { $0.isFinite && (0...1).contains($0) } }
 }
 
-/// The finite STIX text-face roles used by the selected OpenType text route.
-public enum HeadlessTextFace: String, Hashable, Sendable { case regular, italic, bold, boldItalic }
-/// Supplied bytes are still checked against the exact pinned identities; missing
-/// data never falls back to packaged or system fonts.
+/// The STIX Two Text faces the `openType` backend sets text in.
+public enum HeadlessTextFace: String, Hashable, Sendable {
+    /// STIX Two Text Regular.
+    case regular
+    /// STIX Two Text Italic.
+    case italic
+    /// STIX Two Text Bold.
+    case bold
+    /// STIX Two Text Bold Italic.
+    case boldItalic
+}
+
+/// STIX Two font files the caller supplies instead of the packaged copies.
+///
+/// The bytes must be identical to the pinned fonts the package ships; others
+/// are rejected. A face that is not supplied is not taken from the package or
+/// the system, so a formula that needs it fails.
 public struct HeadlessOpenTypeFontData: Sendable {
+    /// The bytes of `STIXTwoMath-Regular.otf`.
     public let math: Data?
+    /// The bytes of the STIX Two Text faces, by face.
     public let textFaces: [HeadlessTextFace: Data]
+    /// Font data from the math face and any text faces.
     public init(math: Data?, textFaces: [HeadlessTextFace: Data] = [:]) {
         self.math = math; self.textFaces = textFaces
     }
 }
+/// Where the `openType` backend reads its STIX Two fonts from.
 public enum HeadlessOpenTypeResources: Sendable {
+    /// The fonts packaged with `SwiftMathNative`.
     case packaged
+    /// Fonts the caller supplies, checked against the packaged ones.
     case supplied(HeadlessOpenTypeFontData)
 }
 
+/// The limits of one native render; see ``EngineBudgets``.
 public typealias HeadlessBudgets = EngineBudgets
 
-/// Immutable request on the one grammar (ADR 0001).
+/// One formula to render with ``HeadlessEngine``: its TeX source, the output,
+/// and how to draw it.
 public struct HeadlessRequest: Sendable {
+    /// The TeX source of the formula, without math delimiters.
     public let source: String
+    /// A name for the source that diagnostics refer to; 1 to 1,024 UTF-8 bytes.
     public let documentID: String
+    /// The revision of the source that diagnostics refer to.
     public let revision: UInt64
+    /// Inline or display style.
     public let mode: HeadlessMode
+    /// The format and backend of the result.
     public let output: HeadlessOutput
+    /// The font size in points, from 1 to 512.
     public let pointSize: Double
+    /// Space around the formula in points, from 0 to 1,024.
     public let padding: Double
+    /// The color of glyphs and rules.
     public let foreground: HeadlessColor
+    /// The color behind the formula. A PDF needs a clear background.
     public let background: HeadlessColor
+    /// The most pixels a PNG may have, from 1 to 67,108,864. A larger image
+    /// fails instead of being drawn.
     public let maxPixels: Int
+    /// The limits of this render.
     public let budgets: HeadlessBudgets
     /// KaTeX's render options: macros, `throwOnError` and `errorColor`, and
     /// for MathML output `provenance`.
@@ -77,7 +135,8 @@ public struct HeadlessRequest: Sendable {
         self.maxPixels = maxPixels; self.budgets = budgets; self.options = options
     }
 
-    /// A request on the single public source profile.
+    /// A request for one formula. Only `tex` and `output` are required; the
+    /// other values are KaTeX's defaults or drawing defaults.
     public init(tex source: String, mode: HeadlessMode = .inline, output: HeadlessOutput,
                 pointSize: Double = 20, padding: Double = 2,
                 foreground: HeadlessColor = .black, background: HeadlessColor = .clear,
@@ -97,21 +156,55 @@ public struct HeadlessRequest: Sendable {
     }
 }
 
-public enum HeadlessStage: String, Sendable { case request, source, projection, resources, layout, drawing, mathML, output, cancelled }
+/// The stage of a render that failed.
+public enum HeadlessStage: String, Sendable {
+    /// The request's values are out of range.
+    case request
+    /// The TeX source was rejected.
+    case source
+    /// The formula could not be prepared for layout.
+    case projection
+    /// A font could not be opened or checked.
+    case resources
+    /// The formula could not be laid out.
+    case layout
+    /// The laid-out formula could not be drawn.
+    case drawing
+    /// MathML export failed.
+    case mathML
+    /// The result could not be encoded or written.
+    case output
+    /// The task running the render was cancelled.
+    case cancelled
+}
+
+/// Why a render failed.
 public struct HeadlessFailure: Error, Sendable {
+    /// The stage that failed.
     public let stage: HeadlessStage
+    /// A short description of the failure.
     public let message: String
+    /// The errors behind the failure, with their source positions.
     public let diagnostics: [Diagnostic]
     package init(_ stage: HeadlessStage, _ message: String, diagnostics: [Diagnostic] = []) {
         self.stage = stage; self.message = message; self.diagnostics = diagnostics
     }
 }
 
+/// The frame of a drawn formula, in points.
 public struct HeadlessViewport: Sendable {
-    public let width, height, baselineX, baselineY: Double
+    /// The size of the output, including the padding.
+    public let width, height: Double
+    /// The start of the formula's baseline, measured from the top-left corner
+    /// with y pointing down. Use it to align the image with surrounding text.
+    public let baselineX, baselineY: Double
+    /// The size of a PNG in pixels; nil for SVG and PDF.
     public let pixelWidth, pixelHeight: Int?
 }
+
+/// The output of a render and what it measured.
 public struct HeadlessResult: Sendable {
+    /// The encoded output: SVG, PDF, PNG or MathML, as `mediaType` says.
     public internal(set) var data: Data
     /// Non-fatal notes; with `throwOnError` false, the errors of a formula
     /// that was drawn as its source text.
@@ -121,25 +214,35 @@ public struct HeadlessResult: Sendable {
     /// outside a group), as KaTeX leaves them in its macros object. Pass
     /// them as the next formula's `macros` to share definitions.
     public internal(set) var macros: [String: String] = [:]
+    /// The media type of `data`: `image/svg+xml`, `application/pdf`,
+    /// `image/png` or `application/mathml+xml`.
     public let mediaType: String
+    /// For MathML output, the stylesheet the markup needs; nil otherwise.
     public let stylesheet: String?
     package let sourceDocument: SourceDocument
     package let sourceProfile: SourceProfile
     package let registry: RegistryIdentity
+    /// The revision of the TeX compiler that produced the result.
     public let compilerProducer: String
+    /// The backend that drew the result; nil for MathML.
     public let backend: HeadlessBackend?
     package let layoutProfile: LayoutProfile?
     package let layoutProducer: DisplayProducer?
+    /// The revision of the renderer that drew the result; nil for MathML.
     public let rendererRevision: String?
     package let fontResources: [FontResource]
+    /// The formula's size and baseline in points; nil for MathML.
     public let metrics: FormulaMetrics?
+    /// The output frame; nil for MathML.
     public let viewport: HeadlessViewport?
     package let mathMLTarget: CoreTarget?
+    /// The revision of the MathML stylesheet; nil for drawn output.
     public let mathMLProducer: String?
     /// Actual native layout and PDF receipt, if those stages completed. These
     /// contain no live font handles and are not reconstructed from PDF bytes.
     package let nativeLayout: LayoutResult?
     #if canImport(SwiftMathQuartz)
+    /// The PDF with the fonts it embeds, for PDF output on Apple platforms.
     public let nativePDF: QuartzPDFArtifact?
     #endif
 }

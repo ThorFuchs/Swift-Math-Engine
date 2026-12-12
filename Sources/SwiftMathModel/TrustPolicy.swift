@@ -17,6 +17,8 @@ public struct TrustPolicy: Sendable, Hashable, Codable {
     /// `_relative` for a URL without one. Nil allows every valid protocol.
     public var protocols: Set<String>?
 
+    /// A policy that trusts `commands`, each one of ``TrustPolicy/commands-type.property``, and
+    /// for links the `protocols`; nil allows every valid protocol.
     public init(commands: Set<String>, protocols: Set<String>? = nil) {
         self.commands = commands; self.protocols = protocols
     }

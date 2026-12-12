@@ -27,6 +27,8 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 
 All other modules are internal to the package.
 
+Each product has DocC documentation: an overview, examples and every public declaration. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
+
 ## Usage
 
 ```swift

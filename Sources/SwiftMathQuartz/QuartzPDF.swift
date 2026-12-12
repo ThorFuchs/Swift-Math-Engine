@@ -3,11 +3,12 @@ import CoreGraphics
 import SwiftMathModel
 import SwiftMathNativeContracts
 
-/// Immutable vector bytes for PDF export and native replay. No CTFont/CGFont escapes.
+/// A formula drawn as a one-page PDF, with its fonts embedded.
 public struct QuartzPDFArtifact: Sendable {
+    /// The PDF.
     public let data: Data
     package let receipt: QuartzDrawReceipt
-    public let viewport: FormulaViewport
+    /// The frame of the page.
 }
 
 extension QuartzRenderer {

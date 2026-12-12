@@ -7,6 +7,14 @@ import SwiftMathNative
 /// surrounding text on its baseline and follows the environment's primary
 /// colour; a formula that sets its own colours keeps them, with black drawn
 /// as white in dark mode.
+///
+/// ```swift
+/// MathView(#"E = mc^2"#)
+/// MathView(#"\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}"#, mode: .display)
+/// ```
+///
+/// A formula that cannot be drawn shows its source text; ``renderingFailure``
+/// says why.
 @MainActor public struct MathView: View {
     @Environment(\.colorScheme) private var colorScheme
     private let light: QuartzPDFArtifact?
@@ -15,6 +23,8 @@ import SwiftMathNative
     private let label: String
     private let failure: HeadlessFailure?
 
+    /// A view that draws `tex` once, when it is created.
+    ///
     /// - Parameters:
     ///   - tex: KaTeX input, without surrounding `$` delimiters.
     ///   - mode: `.display` for a displayed formula, `.inline` for one inside text.
@@ -48,6 +58,7 @@ import SwiftMathNative
     /// Why the formula could not be drawn, if it could not.
     public var renderingFailure: HeadlessFailure? { failure }
 
+    /// The formula, or its source text when it could not be drawn.
     public var body: some View {
         if let artifact = colorScheme == .dark ? dark : light {
             MathDisplayListView(artifact: artifact, accessibilityDescription: label, tintsWithPrimary: !paints)

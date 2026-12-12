@@ -41,6 +41,8 @@ jobs:
           name: public-api-linux
           path: ${{ runner.temp }}/api
           if-no-files-found: ignore
+      - name: DocC documentation
+        run: bash Scripts/CI/docs.sh
   coverage:
     name: KaTeX coverage gate (Linux)
     runs-on: ubuntu-24.04
@@ -121,6 +123,8 @@ jobs:
           name: public-api-macos
           path: ${{ runner.temp }}/api
           if-no-files-found: ignore
+      - name: DocC documentation
+        run: bash Scripts/CI/docs.sh
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
     runs-on: xcode-27

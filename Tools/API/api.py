@@ -5,7 +5,8 @@ Dumps the public symbol graphs of the package and reduces the modules a client
 can import to one sorted text list per module: every public declaration and
 every protocol conformance. The lists for this platform are compared with the
 committed baseline in Docs/API/<platform>; any difference fails, so every API
-change is reviewed in the diff of that baseline.
+change is reviewed in the diff of that baseline. It also fails when a public
+declaration has no documentation comment.
 
 Usage:
   python3 Tools/API/api.py               # compare with the baseline
@@ -60,7 +61,7 @@ def declaration(symbol):
     return text
 
 
-def module_lines(directory, module):
+def module_lines(directory, module, undocumented):
     with open(os.path.join(directory, module + '.symbols.json')) as handle:
         graph = json.load(handle)
     names = {}
@@ -72,6 +73,11 @@ def module_lines(directory, module):
         if '::SYNTHESIZED::' in precise:
             continue
         lines.add(f'{path}: {declaration(symbol)}')
+        # Declarations the compiler writes (Codable, memberwise) have no location.
+        location = symbol.get('location')
+        if location and not symbol.get('docComment'):
+            file = location['uri'].split('/Sources/')[-1]
+            undocumented.add(f"Sources/{file}:{location['position']['line'] + 1}: {path}")
     for relation in graph['relationships']:
         if relation['kind'] != 'conformsTo' or '::SYNTHESIZED::' in relation['source']:
             continue
@@ -90,8 +96,9 @@ def main():
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     directory = dump_graphs()
     failed = False
+    undocumented = set()
     for module in MODULES:
-        lines = module_lines(directory, module)
+        lines = module_lines(directory, module, undocumented)
         text = ''.join(line + '\n' for line in lines)
         path = os.path.join(BASELINE, module + '.txt')
         if out:
@@ -116,6 +123,11 @@ def main():
             print(f'  - {line}')
         for line in added:
             print(f'  + {line}')
+    if undocumented:
+        print(f'{len(undocumented)} public declarations have no documentation comment:')
+        for line in sorted(undocumented):
+            print(f'  {line}')
+        failed = True
     if failed:
         sys.exit('\nIf the change is deliberate, run `python3 Tools/API/api.py --update` on this platform, '
                  'note it in CHANGELOG.md and commit the baseline. Removed or changed lines break clients.')

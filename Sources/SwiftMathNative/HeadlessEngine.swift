@@ -44,10 +44,24 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
     return value
 }
 
-/// Synchronous per-call composition. Native resource owners stay on the calling thread.
+/// Draws TeX formulas as SVG, PDF or PNG, or converts them to MathML.
+///
+/// ```swift
+/// let request = HeadlessRequest(tex: #"\int_0^1 x^2\,dx"#, mode: .display,
+///                               output: .png(.kaTeXFonts, pixelsPerPoint: 2))
+/// let result = try HeadlessEngine().render(request)
+/// try result.data.write(to: url)
+/// ```
+///
+/// A render runs synchronously on the calling thread. The fonts it opens stay
+/// bound to that thread and are reused by later renders there.
+///
+/// On Apple platforms it draws with Core Text and Quartz.
 public struct HeadlessEngine: Sendable {
+    /// Where the `openType` backend reads its STIX Two fonts from.
     public let openTypeResources: HeadlessOpenTypeResources
     private let testHooks: HeadlessTestHooks?
+    /// An engine that reads STIX Two from `openTypeResources`.
     public init(openTypeResources: HeadlessOpenTypeResources = .packaged) {
         self.openTypeResources = openTypeResources
         self.testHooks = nil
@@ -108,7 +122,9 @@ public struct HeadlessEngine: Sendable {
         }
     }
 
-    /// Render completely first; Foundation's atomic write does not publish partial data.
+    /// Renders the request and writes the output to a file URL. The file is
+    /// written atomically after the render has finished, so a failed render
+    /// leaves no partial file.
     @discardableResult public func write(_ request: HeadlessRequest, to url: URL) throws -> HeadlessResult {
         guard url.isFileURL else { throw HeadlessFailure(.output, "A file URL is required") }
         let result = try render(request)

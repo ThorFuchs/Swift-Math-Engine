@@ -33,6 +33,7 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 ### Documentation
 
 - `Docs/COVERAGE-PLAN.md` lists what has to be built for full KaTeX 0.19.1 coverage, and records progress.
+- DocC documentation for `SwiftMathStructural`, `SwiftMathNative` and `SwiftMathSwiftUI`: an overview of each product and a documentation comment on every public declaration. `Scripts/CI/docs.sh` builds it; CI builds it on Linux and macOS with warnings as errors, and `Tools/API/api.py` fails on an undocumented public declaration.
 - `NOTICE` lists the bundled third-party material and its licences. `SECURITY.md` says how to report a vulnerability and what counts as one. `CONTRIBUTING.md` lists the checks CI runs and how to update what they record.
 
 ### Tests

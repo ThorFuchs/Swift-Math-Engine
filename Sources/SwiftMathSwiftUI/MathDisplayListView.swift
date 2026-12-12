@@ -3,19 +3,25 @@ import CoreGraphics
 @_exported import SwiftMathQuartz
 @_exported import SwiftMathNative
 
-/// Native vector replay of an already drawn display list, including manual fixtures.
-/// Create the artifact synchronously on the font owner's context before constructing
-/// the view. This view never captures or schedules a NativeFontAccess owner.
+/// Shows a formula that was already drawn as PDF, as vector graphics.
+///
+/// Draw the artifact first, for example as ``HeadlessResult/nativePDF``, then
+/// show it with this view. ``MathView`` does both steps for you.
 public struct MathDisplayListView: View {
+    /// The drawn formula.
     public let artifact: QuartzPDFArtifact
+    /// What VoiceOver reads for the formula.
     public let accessibilityDescription: String
 
     /// Draws in the environment's primary colour; false keeps the colours the formula sets itself.
     let tintsWithPrimary: Bool
 
+    /// A view that draws the artifact in the environment's primary colour.
     public init(artifact: QuartzPDFArtifact, accessibilityDescription: String) {
         self.init(artifact: artifact, accessibilityDescription: accessibilityDescription, tintsWithPrimary: true)
     }
+    /// A view that draws the artifact, tinted or in its own colours.
+    ///
     /// - Parameter tintsWithPrimary: true draws in the environment's primary colour,
     ///   for a formula drawn in black; false keeps the colours of the artifact, for a
     ///   formula that sets its own colours (draw one artifact per appearance then).
@@ -25,6 +31,7 @@ public struct MathDisplayListView: View {
         self.tintsWithPrimary = tintsWithPrimary
     }
 
+    /// The formula, sized to its frame.
     public var body: some View {
         let data = artifact.data
         let viewport = artifact.viewport

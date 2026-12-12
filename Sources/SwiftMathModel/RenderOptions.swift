@@ -47,6 +47,7 @@ public struct RenderOptions: Sendable, Hashable {
     /// definitions on, to be passed to the next formula.
     public var globalGroup: Bool
 
+    /// Options with KaTeX's defaults, except where an argument is given.
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
                 provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
                 maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false,

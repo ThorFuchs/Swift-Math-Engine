@@ -6,8 +6,11 @@ package enum EngineContract {
     package static let katexCommit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
 }
 
+/// A value that breaks the engine's rules, such as a budget that is not positive.
 public enum ContractError: Error, Equatable, Sendable {
+    /// The value is invalid; the string says why.
     case invalid(String)
+    /// A limit was exceeded; the string names it.
     case limitExceeded(String)
 }
 
@@ -47,7 +50,13 @@ package enum LayoutProfile: String, Codable, Hashable, Sendable {
     case rhoeTeXFeaturesV1 = "RhoeTeXFeatures.v1"
 }
 
-public enum MathMode: String, Codable, Hashable, Sendable { case inline, display }
+/// How a formula is set: in running text, or as a display on its own line.
+public enum MathMode: String, Codable, Hashable, Sendable {
+    /// Text style, as KaTeX's `displayMode: false`.
+    case inline
+    /// Display style, as KaTeX's `displayMode: true`.
+    case display
+}
 package enum MathStyle: String, Codable, Hashable, Sendable { case display, text, script, scriptScript }
 
 /// KaTeX's sizing commands (src/functions/sizing.js, src/Options.js): eleven
@@ -84,7 +93,21 @@ package enum MathSize: Int, Codable, Hashable, Sendable, CaseIterable {
     /// The style whose font-metric set KaTeX uses at this size (getGlobalMetrics).
     package var metricStyle: MathStyle { rawValue >= 5 ? .text : rawValue >= 3 ? .script : .scriptScript }
 }
-public enum Backend: String, Codable, Hashable, Sendable { case source, notation, resources, layout, quartz, core }
+/// The part of the engine that reported a ``Diagnostic``.
+public enum Backend: String, Codable, Hashable, Sendable {
+    /// The TeX parser and macro expander.
+    case source
+    /// The checked formula tree the parser builds.
+    case notation
+    /// Font loading and checking.
+    case resources
+    /// Native layout.
+    case layout
+    /// Native drawing.
+    case quartz
+    /// MathML export.
+    case core
+}
 package enum CapabilityState: String, Codable, Hashable, Sendable {
     case notImplemented, supported, unsupported, unverified, requiresCSS
 }
@@ -102,18 +125,30 @@ package struct NodeID: RawRepresentable, Codable, Hashable, Sendable {
     package init(rawValue: UInt32) { self.rawValue = rawValue }
 }
 
+/// Limits that bound the work of one render, so that untrusted input cannot
+/// exhaust time or memory. A formula that exceeds a limit fails with a
+/// `resourceExhausted` diagnostic. Every limit must be positive.
 public struct EngineBudgets: Codable, Hashable, Sendable {
+    /// The longest source, in UTF-8 bytes.
     public var sourceBytes: Int
+    /// The most tokens the lexer produces.
     public var tokens: Int
+    /// The most macro expansions. ``RenderOptions/maxExpand`` is KaTeX's own
+    /// limit on the same count; a larger `maxExpand` raises this one with it.
     public var expansionSteps: Int
+    /// The most nodes in the formula tree.
     public var nodes: Int
+    /// The deepest nesting of groups and structures.
     public var depth: Int
+    /// The most glyphs, rules and paths in a native drawing.
     public var drawOperations: Int
+    /// Budgets with the given limits; the defaults suit formulas from untrusted sources.
     public init(sourceBytes: Int = 65_536, tokens: Int = 16_384, expansionSteps: Int = 1_000,
                 nodes: Int = 16_384, depth: Int = 128, drawOperations: Int = 65_536) {
         self.sourceBytes = sourceBytes; self.tokens = tokens; self.expansionSteps = expansionSteps
         self.nodes = nodes; self.depth = depth; self.drawOperations = drawOperations
     }
+    /// Throws ``ContractError/invalid(_:)`` unless every limit is positive.
     public func validate() throws {
         guard [sourceBytes, tokens, expansionSteps, nodes, depth, drawOperations].allSatisfy({ $0 > 0 }) else {
             throw ContractError.invalid("Budgets must be positive")
@@ -121,18 +156,51 @@ public struct EngineBudgets: Codable, Hashable, Sendable {
     }
 }
 
+/// An error, warning or note about a formula, with the source it refers to.
 public struct Diagnostic: Codable, Hashable, Sendable {
-    public enum Severity: String, Codable, Hashable, Sendable { case note, warning, error }
-    public enum Code: String, Codable, Hashable, Sendable {
-        case invalidSyntax, invalidNotation, unsupportedFeature, missingGlyph, malformedFont
-        case resourceMismatch, resourceExhausted, fidelityLoss, cancelled
+    /// How serious a diagnostic is.
+    public enum Severity: String, Codable, Hashable, Sendable {
+        /// Information that needs no action.
+        case note
+        /// The formula was rendered, but not exactly as written.
+        case warning
+        /// The formula, or part of it, could not be rendered.
+        case error
     }
+    /// What kind of problem a diagnostic reports.
+    public enum Code: String, Codable, Hashable, Sendable {
+        /// The source is not valid TeX, for example an unbalanced brace.
+        case invalidSyntax
+        /// The source is valid TeX but not a valid formula, for example `\frac` with one argument.
+        case invalidNotation
+        /// The source uses a command or option the engine does not support.
+        case unsupportedFeature
+        /// A font has no glyph for a character.
+        case missingGlyph
+        /// A font could not be read.
+        case malformedFont
+        /// A font or resource is not the one the engine expects.
+        case resourceMismatch
+        /// The formula exceeded one of the ``EngineBudgets``.
+        case resourceExhausted
+        /// The output cannot show part of the formula exactly.
+        case fidelityLoss
+        /// The task running the render was cancelled.
+        case cancelled
+    }
+    /// What kind of problem this is.
     public let code: Code
+    /// How serious it is.
     public let severity: Severity
+    /// The part of the engine that reported it.
     public let backend: Backend
     package let sourceProfile: SourceProfile
+    /// The engine's identifier for the feature concerned, when there is one.
+    /// It helps to report a problem; it is not stable across releases.
     public let featureID: String?
+    /// The parts of the source the diagnostic refers to.
     public let spans: [SourceSpan]
+    /// A description for people.
     public let message: String
     package init(code: Code, severity: Severity, backend: Backend, sourceProfile: SourceProfile,
                 featureID: String? = nil, spans: [SourceSpan] = [], message: String) {

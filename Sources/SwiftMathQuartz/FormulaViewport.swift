@@ -1,20 +1,30 @@
 import CoreGraphics
 @_exported import SwiftMathModel
 
-/// Presentation bounds only. Mathematical placement and metrics remain layout-owned.
-/// Includes advance/ascent/descent and negative ink overhang without equating them.
+/// The frame a formula is drawn in: its metrics, ink and padding, scaled.
+///
+/// The frame covers the advance, ascent and descent and any ink that reaches
+/// beyond them, plus the padding on every side.
 public struct FormulaViewport: Sendable {
+    /// The formula's metrics in points, unscaled.
     public let metrics: FormulaMetrics
+    /// The factor from points to the frame's units.
     public let scale: Double
+    /// The space around the formula, in the frame's units.
     public let padding: Double
+    /// The formula's box inside the frame, without the padding.
     public let mathBounds: CGRect
+    /// The size of the frame, including the padding.
     public let size: CGSize
     /// Baseline origin measured from the top-left in downward-Y host points.
     public let baseline: CGPoint
-    /// Unbroken inline metrics. The paint frame can be wider/taller due to ink.
+    /// The advance, scaled. The frame can be wider because of ink.
     public var scaledAdvance: Double { metrics.advance.value * scale }
+    /// The ascent, scaled.
     public var scaledAscent: Double { metrics.ascent.value * scale }
+    /// The descent, scaled.
     public var scaledDescent: Double { metrics.descent.value * scale }
+    /// The height of the math axis above the baseline, scaled.
     public var scaledMathAxis: Double { metrics.mathAxis.value * scale }
 
     package init(metrics: FormulaMetrics, scale: Double = 1, padding: Double = 0) throws {
@@ -55,4 +65,10 @@ public struct FormulaViewport: Sendable {
     }
 }
 
-public enum QuartzCoordinates: Sendable { case topLeftYDown, bottomLeftYUp }
+/// The coordinate system of a drawing context.
+public enum QuartzCoordinates: Sendable {
+    /// Origin at the top left, y pointing down, as in UIKit and SwiftUI.
+    case topLeftYDown
+    /// Origin at the bottom left, y pointing up, as in Core Graphics and PDF.
+    case bottomLeftYUp
+}

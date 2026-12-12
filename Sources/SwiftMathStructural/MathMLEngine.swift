@@ -12,8 +12,13 @@ import SwiftMathMathML
 /// every element (`data-origin`, `data-node`) and the engine's classification
 /// attributes, for tools that map output back to the TeX source.
 public struct MathMLDocument: Hashable, Sendable {
+    /// The `<math>` element, ready to embed in HTML.
     public let markup: String
+    /// The CSS the markup needs. It is the same for every formula of a
+    /// release, so a page needs to include it only once.
     public let stylesheet: String
+    /// Non-fatal notes; with `throwOnError` false, the errors of a formula
+    /// that was rendered as its source text.
     public let diagnostics: [Diagnostic]
     /// The render options' macros with the formula's global definitions
     /// (`\gdef`, `\global\def`, and with `globalGroup` every definition
@@ -24,20 +29,37 @@ public struct MathMLDocument: Hashable, Sendable {
 
 /// A formula that the engine could not turn into MathML.
 public struct MathMLFailure: Error, Sendable {
-    public enum Stage: String, Sendable { case request, source, export }
+    /// The stage of a render that failed.
+    public enum Stage: String, Sendable {
+        /// The options or budgets are invalid.
+        case request
+        /// The TeX source was rejected.
+        case source
+        /// The formula could not be expressed in MathML.
+        case export
+    }
+    /// The stage that failed.
     public let stage: Stage
+    /// A short description of the failure.
     public let message: String
+    /// The errors behind the failure, with their source positions.
     public let diagnostics: [Diagnostic]
     init(_ stage: Stage, _ message: String, diagnostics: [Diagnostic] = []) {
         self.stage = stage; self.message = message; self.diagnostics = diagnostics
     }
 }
 
-/// Portable TeX-to-MathML conversion on the single public source profile.
+/// Converts TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
 ///
-/// Macro expansion runs once before parsing; the one grammar then reads the
-/// expanded tokens (ADR 0001).
+/// ```swift
+/// let document = try MathMLEngine().render(#"\frac{a}{b}"#, mode: .display)
+/// html += document.markup
+/// ```
+///
+/// The engine holds no state between calls and can be used from any thread.
 public struct MathMLEngine: Sendable {
+    /// An engine. Creating one is cheap: the parser and exporter are shared
+    /// by all engines of a process.
     public init() {}
 
     /// The pinned registry with its compiler and exporters. They hold no
@@ -53,6 +75,16 @@ public struct MathMLEngine: Sendable {
                         exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle))
     }
 
+    /// Renders one formula.
+    ///
+    /// - Parameters:
+    ///   - tex: The TeX source, without math delimiters such as `$`.
+    ///   - mode: Inline or display style.
+    ///   - options: KaTeX's render options.
+    ///   - budgets: Limits on the work of this render.
+    /// - Returns: The markup, its stylesheet and any notes.
+    /// - Throws: ``MathMLFailure`` when the options are invalid, or when the
+    ///   source is rejected and `options.throwOnError` is true.
     public func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(),
                        budgets: EngineBudgets = .init()) throws -> MathMLDocument {
         let pipeline: Pipeline
