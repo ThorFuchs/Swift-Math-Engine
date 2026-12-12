@@ -222,6 +222,9 @@ struct Box {
     /// buildCommon.tryCombineChars: adjacent symbols of one font class merge,
     /// and the merged node keeps only the last italic correction.
     var combineFace: KaTeXFace?
+    /// op.ts centres a one-symbol operator by CSS `top` only: the box keeps
+    /// its unshifted height and depth, and only limits see the shift.
+    var operatorShift = 0.0
     var isSymbol = false
     var isGlue = false
     // Source middle has no implicit class but remains a non-space neighbor.

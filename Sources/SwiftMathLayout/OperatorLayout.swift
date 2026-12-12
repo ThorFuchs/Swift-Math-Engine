@@ -137,9 +137,10 @@ extension Worker {
         let y = style.parameters.axis * nominal * style.multiplier - (value.height - value.depth) / 2
         var result = Box(); result.width = value.width; result.atom = .operator; result.italic = value.italic
         result.add(value, x: 0, y: y)
-        // Logical height/depth follow the actual shifted math box, even when
-        // either original signed depth would otherwise be clipped by add().
-        result.height = value.height + y; result.depth = value.depth - y
+        // op.ts shifts the symbol with CSS position:relative, which moves the
+        // glyph but not the box: height and depth stay the unshifted ones.
+        result.height = value.height; result.depth = value.depth
+        result.operatorShift = y
         return result
     }
 
@@ -180,8 +181,11 @@ extension Worker {
         return operatorLimits(base: base, lower: lower, upper: upper, style: style)
     }
 
-    func operatorLimits(base: Box, lower: Box?, upper: Box?, style: Style) -> Box {
+    func operatorLimits(base unshifted: Box, lower: Box?, upper: Box?, style: Style) -> Box {
         let em = nominal * style.multiplier
+        // assembleSupSub places limits against the shifted symbol.
+        var base = unshifted
+        base.height += base.operatorShift; base.depth -= base.operatorShift; base.operatorShift = 0
         let width = max(base.width, lower?.width ?? 0, upper?.width ?? 0)
         var box = Box(); box.width = width; box.atom = .operator
         box.add(base, x: (width - base.width) / 2, y: 0)

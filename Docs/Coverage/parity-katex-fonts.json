@@ -1,10 +1,10 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4217,
-  "differs": 81,
+  "match": 4264,
+  "differs": 38,
   "unmeasured": 55,
-  "fallback": 254
+  "fallback": 250
  },
  "entries": [
   {
@@ -995,9 +995,9 @@
    "label": "\\vcentcolon",
    "source": "\\mathrel{\\vcentcolon =}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0005
    }
@@ -2435,8 +2435,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0008
    }
   },
@@ -8874,8 +8874,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -8926,8 +8926,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -8939,8 +8939,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -8978,8 +8978,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -8991,8 +8991,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -9030,8 +9030,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -9043,8 +9043,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -9056,8 +9056,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -11212,9 +11212,9 @@
    "label": "$\\approx$ `\\approx`",
    "source": "\\eqqcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -11225,9 +11225,9 @@
    "label": "$\\approx$ `\\approx`",
    "source": "\\equalscolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -11264,9 +11264,9 @@
    "label": "$\\approx$ `\\approx` | $\\eqqcolon$ `\\eqqc",
    "source": "\\eqqcolon\n\\equalscolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0012
    }
@@ -11290,9 +11290,9 @@
    "label": "$\\approxcolon$ `\\approxcolon`",
    "source": "\\Eqqcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -11303,9 +11303,9 @@
    "label": "$\\approxcolon$ `\\approxcolon`",
    "source": "\\equalscoloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -11342,9 +11342,9 @@
    "label": "$\\approxcolon$ `\\approxcolon` | $\\Eqqcol",
    "source": "\\Eqqcolon\n\\equalscoloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.002
    }
@@ -12252,9 +12252,9 @@
    "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`",
    "source": "\\coloneqq",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -12265,9 +12265,9 @@
    "label": "$\\coloneqq$ `\\coloneqq` or   `\\colonequals`",
    "source": "\\colonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -12317,9 +12317,9 @@
    "label": "$\\coloneqq$ `\\coloneqq` or<br>   `\\colon",
    "source": "\\coloneqq\n\\colonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0012
    }
@@ -12330,9 +12330,9 @@
    "label": "$\\Coloneqq$ `\\Coloneqq` or    `\\coloncolonequals`",
    "source": "\\Coloneqq",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -12343,9 +12343,9 @@
    "label": "$\\Coloneqq$ `\\Coloneqq` or    `\\coloncolonequals`",
    "source": "\\coloncolonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -12395,9 +12395,9 @@
    "label": "$\\Coloneqq$ `\\Coloneqq` or<br>    `\\colo",
    "source": "\\Coloneqq\n\\coloncolonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.002
    }
@@ -12408,9 +12408,9 @@
    "label": "$\\colonsim$ `\\colonsim`",
    "source": "\\colonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -12460,9 +12460,9 @@
    "label": "$\\Colonsim$ `\\Colonsim` or    `\\coloncolonsim`",
    "source": "\\Colonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -12473,9 +12473,9 @@
    "label": "$\\Colonsim$ `\\Colonsim` or    `\\coloncolonsim`",
    "source": "\\coloncolonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -12525,9 +12525,9 @@
    "label": "$\\Colonsim$ `\\Colonsim` or<br>    `\\colo",
    "source": "\\Colonsim\n\\coloncolonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.002
    }
@@ -12681,9 +12681,9 @@
    "label": "$\\curlyeqsucc$ `\\curlyeqsucc`",
    "source": "\\simcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -12694,9 +12694,9 @@
    "label": "$\\curlyeqsucc$ `\\curlyeqsucc`",
    "source": "\\vcentcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0003
    }
@@ -12707,9 +12707,9 @@
    "label": "$\\curlyeqsucc$ `\\curlyeqsucc`",
    "source": "\\ratio",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0003
    }
@@ -12720,9 +12720,9 @@
    "label": "$\\curlyeqsucc$ `\\curlyeqsucc` | $\\Join$ ",
    "source": "\\vcentcolon\n\\ratio",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0005
    }
@@ -12759,9 +12759,9 @@
    "label": "$\\dashv$ `\\dashv`",
    "source": "\\simcoloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -12785,9 +12785,9 @@
    "label": "$\\dblcolon$ `\\dblcolon` or   `\\coloncolon`",
    "source": "\\dblcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0007
    }
@@ -12798,9 +12798,9 @@
    "label": "$\\dblcolon$ `\\dblcolon` or   `\\coloncolon`",
    "source": "\\coloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0007
    }
@@ -12850,9 +12850,9 @@
    "label": "$\\dblcolon$ `\\dblcolon` or<br>   `\\colon",
    "source": "\\dblcolon\n\\coloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0014
    }
@@ -18996,8 +18996,8 @@
    "mode": "display",
    "status": "match",
    "delta": {
-    "height": 0.001,
-    "depth": -0.0011
+    "height": -0.0001,
+    "depth": 0.0
    }
   },
   {
@@ -19597,8 +19597,8 @@
    "mode": "display",
    "status": "match",
    "delta": {
-    "height": 0.001,
-    "depth": -0.0011
+    "height": -0.0001,
+    "depth": 0.0
    }
   },
   {
@@ -19609,8 +19609,8 @@
    "mode": "display",
    "status": "match",
    "delta": {
-    "height": 0.0011,
-    "depth": -0.0011
+    "height": 0.0,
+    "depth": 0.0
    }
   },
   {
@@ -19621,8 +19621,8 @@
    "mode": "display",
    "status": "match",
    "delta": {
-    "height": 0.001,
-    "depth": -0.001
+    "height": 0.0,
+    "depth": 0.0
    }
   },
   {
@@ -21399,8 +21399,8 @@
    "mode": "display",
    "status": "match",
    "delta": {
-    "height": 0.001,
-    "depth": -0.0011
+    "height": -0.0001,
+    "depth": 0.0
    }
   },
   {
@@ -21759,8 +21759,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -22243,9 +22243,9 @@
    "label": "macros \\coloneqq",
    "source": "\\coloneqq",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -23038,8 +23038,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -23814,8 +23814,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -24007,9 +24007,9 @@
    "label": "macros \\equalscolon",
    "source": "\\equalscolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -25644,8 +25644,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -26148,9 +26148,9 @@
    "label": "macros \\simcoloncolon",
    "source": "\\simcoloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -26317,9 +26317,9 @@
    "label": "macros ∷",
    "source": "∷",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0007
    }
@@ -26872,9 +26872,9 @@
    "label": "macros \\coloncolonsim",
    "source": "\\coloncolonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -28766,8 +28766,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -28790,9 +28790,9 @@
    "label": "functions \\mathop",
    "source": "\\mathop{x}",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0005
    }
@@ -28961,8 +28961,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -29175,9 +29175,9 @@
    "label": "macros \\coloncolonequals",
    "source": "\\coloncolonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -31677,8 +31677,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -34420,7 +34420,7 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0,
+    "height": -0.0,
     "depth": 0.0,
     "width": -0.001
    }
@@ -35509,9 +35509,9 @@
    "label": "macros \\coloncolon",
    "source": "\\coloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0007
    }
@@ -37370,8 +37370,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -38319,8 +38319,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -38432,8 +38432,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -39576,8 +39576,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -41246,9 +41246,9 @@
    "label": "macros \\colonsim",
    "source": "\\colonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -41586,8 +41586,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -41716,8 +41716,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -43776,9 +43776,9 @@
    "label": "macros \\colonequals",
    "source": "\\colonequals",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -43841,9 +43841,9 @@
    "label": "macros ≔",
    "source": "≔",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -43893,9 +43893,9 @@
    "label": "macros \\eqqcolon",
    "source": "\\eqqcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -44164,8 +44164,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -45955,9 +45955,9 @@
    "label": "macros \\Colonsim",
    "source": "\\Colonsim",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -46194,9 +46194,9 @@
    "label": "macros \\Coloneqq",
    "source": "\\Coloneqq",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -48703,9 +48703,9 @@
    "label": "macros ⩴",
    "source": "⩴",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -49206,9 +49206,9 @@
    "label": "macros \\Eqqcolon",
    "source": "\\Eqqcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -49895,9 +49895,9 @@
    "label": "macros \\ratio",
    "source": "\\ratio",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0003
    }
@@ -50235,8 +50235,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -50426,8 +50426,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -51315,8 +51315,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -51586,9 +51586,9 @@
    "label": "macros \\equalscoloncolon",
    "source": "\\equalscoloncolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.001
    }
@@ -51744,8 +51744,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
@@ -51937,9 +51937,9 @@
    "label": "macros \\vcentcolon",
    "source": "\\vcentcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0003
    }
@@ -52225,8 +52225,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -52405,9 +52405,9 @@
    "label": "macros ≕",
    "source": "≕",
    "mode": "inline",
-   "status": "fallback",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -53321,8 +53321,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -55007,9 +55007,9 @@
    "label": "macros \\dblcolon",
    "source": "\\dblcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0007
    }
@@ -56888,9 +56888,9 @@
    "label": "macros \\simcolon",
    "source": "\\simcolon",
    "mode": "inline",
-   "status": "differs",
+   "status": "match",
    "delta": {
-    "height": 0.0347,
+    "height": -0.0,
     "depth": 0,
     "width": -0.0006
    }
@@ -58057,8 +58057,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0006,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0002
    }
   },
@@ -58976,8 +58976,8 @@
    "mode": "inline",
    "status": "match",
    "delta": {
-    "height": 0.0005,
-    "depth": -0.0005,
+    "height": 0.0,
+    "depth": 0.0,
     "width": 0.0001
    }
   },
