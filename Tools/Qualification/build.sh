@@ -14,7 +14,10 @@ cd "$repo"
 case "$platform" in
   macos) args=(--scratch-path .build/qualification-macos) ;;
   ios-simulator)
-    args=(--scratch-path .build/qualification-ios-simulator --triple arm64-apple-ios18.0-simulator
+    # The default build system code-signs the resource bundles, which it cannot
+    # do for a command-line product on iOS; the native one leaves them as plain
+    # folders, which is all Bundle.module needs next to the executable.
+    args=(--scratch-path .build/qualification-ios-simulator --build-system native --triple arm64-apple-ios18.0-simulator
           --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)") ;;
   *) echo "unknown platform $platform" >&2; exit 2 ;;
 esac
