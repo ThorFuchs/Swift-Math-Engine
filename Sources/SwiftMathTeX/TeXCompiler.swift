@@ -143,11 +143,16 @@ final class CompatibilityParser {
             symbols[Array(symbol.input.utf8)] = symbol
         }
         let authored = try TeXParserTokenTape.scan(source: request.sources.primary, lexer: lexer)
-        let tape = !expandMacros ? authored
+        let maxExpand = request.maxExpand == .max ? nil : request.maxExpand
+        let expansion = !expandMacros ? nil
+            : try TeXExpansionStage.expansion(authored, source: request.sources.primary, budgets: request.budgets,
+                                              maxExpand: maxExpand, globalGroup: request.globalGroup)
+        let tape = expansion == nil ? authored
             : try EquationTagStage.apply(KaTeXBuiltinMacroStage.expand(
-                try TeXExpansionStage.expand(authored, source: request.sources.primary, budgets: request.budgets),
+                expansion!.tape,
                 budgets: request.budgets, display: request.mode == .display, macros: request.macros,
-                trust: request.trust, errorColor: request.errorColor, family: { spelling in
+                trust: request.trust, errorColor: request.errorColor, maxExpand: maxExpand,
+                expanded: expansion!.expansions, family: { spelling in
                     switch symbols[Array(spelling.utf8)]?.atomClass {
                     case .binary: .binary
                     case .relation: .relation

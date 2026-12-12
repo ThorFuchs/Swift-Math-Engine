@@ -95,4 +95,53 @@ final class RenderOptionsTests: XCTestCase {
         XCTAssertThrowsError(try markup("x", .init(maxSize: .nan)))
         XCTAssertThrowsError(try markup("x", .init(minRuleThickness: .infinity)))
     }
+
+    func testMaxExpandBoundsMacroExpansionAsKaTeXDoes() throws {
+        // Ten nested authored macros and five option macros.
+        let chain = #"\def\a{x}\def\b{\a\a}\def\c{\b\b}\def\d{\c\c}\c"#
+        XCTAssertNoThrow(try markup(chain, .init()))
+        XCTAssertNoThrow(try markup(chain, .init(maxExpand: 7)))
+        XCTAssertThrowsError(try markup(chain, .init(maxExpand: 6))) { error in
+            XCTAssertTrue((error as? MathMLFailure)?.diagnostics.first?.message.contains("maxExpand") == true, "\(error)")
+        }
+        XCTAssertThrowsError(try markup(#"\RR"#, .init(macros: [#"\RR"#: "x"], maxExpand: 0)))
+        XCTAssertNoThrow(try markup("x+y", .init(maxExpand: 0)))
+        // Authored and option expansions count together.
+        let mixed = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#], maxExpand: 2)
+        XCTAssertNoThrow(try markup(#"\def\a{\RR}\a"#, mixed))
+        XCTAssertThrowsError(try markup(#"\def\a{\RR}\a\a"#, mixed))
+        // A limit above the default budget raises it; nil leaves the budget.
+        let deep = String(repeating: #"\RR"#, count: 1_500)
+        XCTAssertThrowsError(try markup(deep, .init(macros: [#"\RR"#: "x"])))
+        XCTAssertNoThrow(try markup(deep, .init(macros: [#"\RR"#: "x"], maxExpand: 2_000)))
+        XCTAssertThrowsError(try markup(#"\def\a{\a}\a"#, .init(maxExpand: nil)))
+        XCTAssertThrowsError(try markup("x", .init(maxExpand: -1))) { error in
+            XCTAssertEqual((error as? MathMLFailure)?.stage, .request)
+        }
+    }
+
+    func testGlobalDefinitionsCarryToTheNextFormula() throws {
+        let engine = MathMLEngine()
+        let given = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#])
+        // \gdef and \global\def are global; \def is local to the formula.
+        let first = try engine.render(#"\gdef\f#1{f(#1)}\global\def\g{G}\def\h{H}\f x"#, options: given)
+        XCTAssertEqual(first.macros, [#"\RR"#: #"\mathbb{R}"#, #"\f"#: "f(#1)", #"\g"#: "G"])
+        var next = given; next.macros = first.macros
+        XCTAssertEqual(body(try markup(#"\f\g"#, next)), body(try markup("f(G)", .init())))
+        XCTAssertThrowsError(try markup(#"\h"#, next))
+        // With globalGroup, definitions outside any group are global too.
+        let grouped = try engine.render(#"\def\h{H}\newcommand{\k}[2]{#2#1}{\def\l{L}}h"#, options: .init(globalGroup: true))
+        XCTAssertEqual(grouped.macros, [#"\h"#: "H", #"\k"#: "#2#1"])
+        // A later local definition does not replace the global one.
+        let shadowed = try engine.render(#"\gdef\a{A}{\def\a{B}}\a"#, options: .init())
+        XCTAssertEqual(shadowed.macros, [#"\a"#: "A"])
+        // Spelling: a control word keeps its space before a letter.
+        XCTAssertEqual(try engine.render(#"\gdef\a{\alpha x}"#, options: .init()).macros[#"\a"#], #"\alpha x"#)
+        // Definitions a macro string cannot carry are left out.
+        let lost = try engine.render(#"\gdef\d#1.{#1}\gdef\u#1{u}\gdef\v{v}"#, options: .init())
+        XCTAssertEqual(lost.macros, [#"\v"#: "v"])
+        // A formula drawn as its error keeps the given macros.
+        let failed = try engine.render(#"\gdef\z{z}\frac{"#, options: .init(macros: [#"\RR"#: "R"], throwOnError: false))
+        XCTAssertEqual(failed.macros, [#"\RR"#: "R"])
+    }
 }

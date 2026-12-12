@@ -23,11 +23,16 @@ package struct TextMacroWorkBudget: Sendable {
     package private(set) var maximumLiveDepth = 0
     package private(set) var failure: Failure?
     private let limits: EngineBudgets
+    /// KaTeX's default maxExpand.
     package static let pinnedReferenceMaxExpand = 1_000
+    /// KaTeX's maxExpand: the most macro expansions; nil leaves them to the
+    /// expansionSteps budget alone.
+    package let maxExpand: Int?
 
-    package init(limits: EngineBudgets) throws {
+    package init(limits: EngineBudgets, maxExpand: Int? = pinnedReferenceMaxExpand) throws {
         try limits.validate()
-        self.limits = limits
+        guard (maxExpand ?? 0) >= 0 else { throw ContractError.invalid("maxExpand must not be negative") }
+        self.limits = limits; self.maxExpand = maxExpand
     }
 
     /// Charges before retaining work. The first failed charge is terminal.
@@ -42,7 +47,7 @@ package struct TextMacroWorkBudget: Sendable {
         case .expansionSteps: (current, limit) = (expansionSteps, limits.expansionSteps)
         case .nodes: (current, limit) = (nodes, limits.nodes)
         case .depth: (current, limit) = (liveDepth, limits.depth)
-        case .referenceMaxExpand: (current, limit) = (referenceMaxExpand, Self.pinnedReferenceMaxExpand)
+        case .referenceMaxExpand: (current, limit) = (referenceMaxExpand, maxExpand ?? Int.max)
         }
         // Subtraction avoids overflow in current + amount, including Int.max.
         guard amount <= limit - current else {

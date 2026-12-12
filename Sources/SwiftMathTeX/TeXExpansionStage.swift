@@ -5,7 +5,7 @@ import SwiftMathModel
 /// tape the one parser reads. A token keeps its authored range; a generated
 /// token takes the range of the authored token it stands for: the argument
 /// token it copies, or else the invocation that produced it.
-enum TeXExpansionStage {
+package enum TeXExpansionStage {
     static let definitionPrimitives: Set<String> = ["\\def", "\\gdef", "\\edef", "\\xdef",
                                                      "\\newcommand", "\\renewcommand", "\\providecommand"]
     static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]
@@ -33,14 +33,49 @@ enum TeXExpansionStage {
         }
     }
 
-    /// Expansion failures are source failures at the token being expanded.
+    /// The expanded tape, the global definitions KaTeX would leave in its
+    /// macros object, and the number of expansions KaTeX's maxExpand counts.
+    struct Expansion {
+        let tape: TeXParserTokenTape
+        let macros: [String: String]
+        let expansions: Int
+    }
+
+    /// KaTeX's message when maxExpand is exceeded.
+    static let tooManyExpansions = "Too many expansions: infinite loop or need to increase maxExpand setting"
+
+    /// The global definitions a formula leaves, as KaTeX's macros option
+    /// spells them: with `\gdef` and its kin, and with globalGroup also the
+    /// definitions outside any group. A formula that does not expand leaves
+    /// none.
+    package static func globalDefinitions(_ text: String, options: RenderOptions, budgets: EngineBudgets) -> [String: String] {
+        let source = SourceDocument(key: .init(documentID: "definitions", revision: 0), text: text, profile: .katex0191)
+        var budgets = budgets
+        if let maxExpand = options.maxExpand { budgets.expansionSteps = Swift.max(budgets.expansionSteps, maxExpand) }
+        let lexer = TeXLexer(bytes: Array(text.utf8), tokenBudget: budgets.tokens)
+        guard let tape = try? TeXParserTokenTape.scan(source: source, lexer: lexer),
+              let expanded = try? expansion(tape, source: source, budgets: budgets, maxExpand: options.maxExpand,
+                                            globalGroup: options.globalGroup) else { return [:] }
+        return expanded.macros
+    }
+
     static func expand(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets) throws -> TeXParserTokenTape {
-        if isIdentity(tape) { return tape }
+        try expansion(tape, source: source, budgets: budgets).tape
+    }
+
+    /// Expansion failures are source failures at the token being expanded.
+    static func expansion(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets,
+                          maxExpand: Int? = TextMacroWorkBudget.pinnedReferenceMaxExpand,
+                          globalGroup: Bool = false) throws -> Expansion {
+        if isIdentity(tape) { return Expansion(tape: tape, macros: [:], expansions: 0) }
         var position = 0..<0
         do {
-            return try expand(tape, source: source, budgets: budgets, position: &position)
+            return try expand(tape, source: source, budgets: budgets, maxExpand: maxExpand, globalGroup: globalGroup,
+                              position: &position)
         } catch let failure as TeXFailure {
             throw failure
+        } catch let failure as TextMacroWorkBudget.Failure where failure.dimension == .referenceMaxExpand {
+            throw TeXFailure(code: .resourceExhausted, message: tooManyExpansions, range: position)
         } catch let failure as TextMacroWorkBudget.Failure {
             throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: \(failure.dimension)", range: position)
         } catch ContractError.limitExceeded(let budget) {
@@ -51,8 +86,9 @@ enum TeXExpansionStage {
     }
 
     private static func expand(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets,
-                               position: inout Range<Int>) throws -> TeXParserTokenTape {
-        let state = try TextMacroFrontendState(source: source, budgets: budgets, parserTape: tape)
+                               maxExpand: Int?, globalGroup: Bool, position: inout Range<Int>) throws -> Expansion {
+        let state = try TextMacroFrontendState(source: source, budgets: budgets, parserTape: tape,
+                                               maxExpand: maxExpand, globalGroup: globalGroup)
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
         var tokens: [TeXToken] = [], spellings: [String] = []
@@ -168,7 +204,8 @@ enum TeXExpansionStage {
                 textArgumentPending = false
             }
         }
-        return tape.replacing(tokens: tokens, spellings: spellings)
+        return Expansion(tape: tape.replacing(tokens: tokens, spellings: spellings), macros: state.globalMacros(),
+                         expansions: state.work.referenceMaxExpand)
     }
 
     /// Expansion can reorder tokens (swapped arguments, `\\expandafter`). The

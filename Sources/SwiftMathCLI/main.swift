@@ -21,6 +21,8 @@ usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
   --color-is-text-color  \\color takes an argument, as \\textcolor does
   --max-size EMS       cap every size written in the source at EMS ems
   --min-rule-thickness EMS  least thickness of bars, lines and borders
+  --max-expand N       at most N macro expansions (default 1000), or
+                       'Infinity' for no limit beyond the budgets
   --leqno              equation numbers and tags on the left
   --fleqn              a tagged display formula flush left
   --backend NAME       katex, stix (default) or plex
@@ -108,6 +110,11 @@ while index < args.count {
         let text = value()
         guard let ems = Double(text), ems.isFinite, ems >= 0 else { fail("\(arg) needs a number of ems, not \(text)", code: 2) }
         if arg == "--max-size" { options.maxSize = ems } else { options.minRuleThickness = ems }
+    case "--max-expand":
+        let text = value()
+        if text == "Infinity" { options.maxExpand = nil }
+        else if let limit = Int(text), limit >= 0 { options.maxExpand = limit }
+        else { fail("--max-expand needs a count or Infinity, not \(text)", code: 2) }
     case "--format": format = value()
     case "-o", "--output": output = value()
     case "--stylesheet": stylesheet = value()

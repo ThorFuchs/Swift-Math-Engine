@@ -36,13 +36,31 @@ public struct RenderOptions: Sendable, Hashable {
     /// centred. Without a tag the image is as wide as the formula, and its
     /// placement is the host's.
     public var fleqn: Bool
+    /// The most macro expansions in one formula, KaTeX's guard against
+    /// recursive macros such as `\def\a{\a}\a`. nil removes KaTeX's limit;
+    /// the budgets' `expansionSteps` still stops a runaway expansion.
+    /// A limit above that budget raises the budget to match.
+    public var maxExpand: Int?
+    /// The formula's outermost level is the global group, as in KaTeX:
+    /// `\def` and `\newcommand` outside any group then define globally, as
+    /// `\gdef` always does. A result's `macros` carries the global
+    /// definitions on, to be passed to the next formula.
+    public var globalGroup: Bool
 
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
                 provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
-                maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false) {
+                maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false,
+                maxExpand: Int? = 1_000, globalGroup: Bool = false) {
         self.macros = macros; self.throwOnError = throwOnError; self.errorColor = errorColor
         self.provenance = provenance; self.trust = trust; self.colorIsTextColor = colorIsTextColor
         self.maxSize = maxSize; self.minRuleThickness = minRuleThickness; self.leqno = leqno; self.fleqn = fleqn
+        self.maxExpand = maxExpand; self.globalGroup = globalGroup
+    }
+
+    /// The caller's macros with a formula's global definitions, which take
+    /// their place: what KaTeX leaves in its macros object after a render.
+    package func macros(adding definitions: [String: String]) -> [String: String] {
+        macros.merging(definitions) { _, defined in defined }
     }
 
     /// The settings the notation carries to the layouts. As in KaTeX's
@@ -69,6 +87,7 @@ public struct RenderOptions: Sendable, Hashable {
                 throw ContractError.invalid("Macro name is not a control sequence: " + name)
             }
         }
+        guard (maxExpand ?? 0) >= 0 else { throw ContractError.invalid("maxExpand must not be negative") }
         guard Self.hexColor(errorColor) != nil else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
         guard !maxSize.isNaN, !minRuleThickness.isNaN, minRuleThickness.isFinite else {
             throw ContractError.invalid("maxSize and minRuleThickness must be numbers")
@@ -95,7 +114,12 @@ extension CompileRequest {
     /// error colour and layout settings.
     package init(sources: SourceArchive, registry: RegistryIdentity, mode: MathMode, budgets: EngineBudgets = .init(),
                  options: RenderOptions) throws {
+        // A maxExpand above the expansion budget raises the budget, so the
+        // option alone allows deeper expansion.
+        var budgets = budgets
+        if let maxExpand = options.maxExpand { budgets.expansionSteps = Swift.max(budgets.expansionSteps, maxExpand) }
         try self.init(sources: sources, registry: registry, mode: mode, budgets: budgets, macros: options.effectiveMacros,
-                      trust: options.trust, errorColor: options.errorColor, layout: options.layoutSettings)
+                      trust: options.trust, errorColor: options.errorColor, layout: options.layoutSettings,
+                      maxExpand: options.maxExpand ?? .max, globalGroup: options.globalGroup)
     }
 }

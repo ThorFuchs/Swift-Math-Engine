@@ -466,4 +466,14 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
             XCTAssertLessThan(try width(flush), try width(plain))
         }
     }
+
+    func testExpansionOptionsOnTheNativeEngine() throws {
+        let engine = HeadlessEngine()
+        let chain = #"\def\a{x}\def\b{\a\a}\def\c{\b\b}\c"#
+        XCTAssertThrowsError(try engine.render(.init(tex: chain, output: .svg(.openType), options: .init(maxExpand: 2))))
+        let drawn = try engine.render(.init(tex: #"\def\k{k}\k"#, output: .svg(.kaTeXFonts), options: .init(globalGroup: true)))
+        XCTAssertEqual(drawn.macros, [#"\k"#: "k"])
+        let mathML = try engine.render(.init(tex: #"\gdef\k{k}"#, output: .presentationMathML))
+        XCTAssertEqual(mathML.macros, [#"\k"#: "k"])
+    }
 }

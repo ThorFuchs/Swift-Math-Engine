@@ -54,9 +54,11 @@ let png = try HeadlessEngine().render(HeadlessRequest(tex: #"\RR^n"#, output: .p
 - `colorIsTextColor: true` makes `\color{c}{x}` take an argument, like `\textcolor`, as in KaTeX. A `\color` macro of your own wins.
 - `maxSize` caps, in ems of the current size, every length a user gives (`\rule`, `\kern` and the other spaces, `\raisebox`, row gaps). It applies to the PNG, SVG, PDF and SwiftUI outputs; MathML keeps the lengths as written, since the browser sizes them.
 - `minRuleThickness`, in ems, is the thinnest a fraction bar, radical vinculum, overline, underline, box frame or array rule is drawn, in every output.
+- `maxExpand` is the most macro expansions in one formula (default 1000), KaTeX's guard against a macro that expands forever, such as `\def\a{\a}\a`. `nil` lifts KaTeX's limit; the budgets' `expansionSteps` still stops a runaway formula. A `maxExpand` above that budget raises the budget with it.
+- `globalGroup: true` makes the formula's outermost level KaTeX's global group: `\def` and `\newcommand` outside any group then define for later formulas too, as `\gdef` always does. Every result carries `macros`: your macros with the formula's global definitions, as KaTeX leaves them in its `macros` object. Pass them to the next formula to share definitions across a document. A definition that a macro string cannot express (delimited parameters, or a parameter its body never uses) is not carried.
 - `leqno: true` puts equation tags on the left. `fleqn: true` sets tagged display equations flush left in the native outputs; KaTeX applies it only through CSS, so MathML leaves it to the stylesheet.
 
-The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--leqno` and `--fleqn`.
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--max-expand N`, `--leqno` and `--fleqn`.
 
 ```swift
 import SwiftMathNative

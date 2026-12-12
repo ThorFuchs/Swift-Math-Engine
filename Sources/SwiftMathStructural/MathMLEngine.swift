@@ -15,6 +15,11 @@ public struct MathMLDocument: Hashable, Sendable {
     public let markup: String
     public let stylesheet: String
     public let diagnostics: [Diagnostic]
+    /// The render options' macros with the formula's global definitions
+    /// (`\gdef`, `\global\def`, and with `globalGroup` every definition
+    /// outside a group), as KaTeX leaves them in its macros object. Pass
+    /// them as the next formula's `macros` to share definitions.
+    public let macros: [String: String]
 }
 
 /// A formula that the engine could not turn into MathML.
@@ -76,18 +81,19 @@ public struct MathMLEngine: Sendable {
             guard !options.throwOnError else { throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
             let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor)!,
                                                   display: mode == .display)
-            return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics)
+            return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics, macros: options.macros)
         case .notRun: throw MathMLFailure(.source, "Source compilation failed")
         }
         return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) },
-                            provenance: options.provenance)
+                            provenance: options.provenance,
+                            macros: options.macros(adding: TeXExpansionStage.globalDefinitions(tex, options: options, budgets: budgets)))
     }
 
-    private func document(from outcome: CoreExportOutcome, provenance: Bool) throws -> MathMLDocument {
+    private func document(from outcome: CoreExportOutcome, provenance: Bool, macros: [String: String]) throws -> MathMLDocument {
         switch outcome {
         case .exported(let bundle):
             return MathMLDocument(markup: provenance ? bundle.markup : CoreExporter.slim(bundle.markup),
-                                  stylesheet: bundle.css, diagnostics: bundle.diagnostics)
+                                  stylesheet: bundle.css, diagnostics: bundle.diagnostics, macros: macros)
         case .unavailable(let d), .unsupported(let d), .failed(let d):
             throw MathMLFailure(.export, "MathML export did not complete", diagnostics: d)
         }

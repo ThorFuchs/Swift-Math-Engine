@@ -11,7 +11,10 @@ extension HeadlessEngine {
     public func render(_ request: HeadlessRequest) throws -> HeadlessResult {
         do { try request.options.validate() } catch { throw HeadlessFailure(.request, String(describing: error)) }
         do {
-            return try renderSource(request)
+            var result = try renderSource(request)
+            result.macros = request.options.macros(adding:
+                TeXExpansionStage.globalDefinitions(request.source, options: request.options, budgets: request.budgets))
+            return result
         } catch let failure as HeadlessFailure where failure.stage == .source && !request.options.throwOnError {
             let color = RenderOptions.hexColor(request.options.errorColor)!
             var result = try renderSource(request.replacingSource(KaTeXErrorSource.source(for: request.source, color: color)))
@@ -21,6 +24,7 @@ extension HeadlessEngine {
                                                                 display: request.mode == .display).utf8)
             }
             result.diagnostics = failure.diagnostics + result.diagnostics
+            result.macros = request.options.macros
             return result
         }
     }

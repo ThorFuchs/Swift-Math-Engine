@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org). Before 1.0.0, any m
 
 ## Unreleased
 
+### Render options
+
+- `maxExpand` (default 1000, as in KaTeX) bounds the macro expansions of one formula; `nil` lifts KaTeX's limit. `globalGroup` makes definitions outside any group global. `MathMLDocument.macros` and `HeadlessResult.macros` return the caller's macros with the formula's global definitions, to pass to the next formula. The CLI has `--max-expand`.
+
 ### Source profile
 
 - The public profile now tries every internal grammar in turn: the standard grammar, all shared macro grammars, the macro built-in, definition and structure grammars, and for inline formulas the text grammars. It also falls back when an accepted source fails in MathML export, or in native projection or layout.

@@ -105,6 +105,7 @@ enum KaTeXBuiltinMacroStage {
     /// precedence over its builtins.
     static func expand(_ tape: TeXParserTokenTape, budgets: EngineBudgets, display: Bool = false,
                        macros: [String: String] = [:], trust: TrustPolicy = .none, errorColor: String = "#cc0000",
+                       maxExpand: Int? = nil, expanded: Int = 0,
                        family: (String) -> KaTeX0191Dots.AtomFamily? = { _ in nil }) throws -> TeXParserTokenTape {
         guard applies(to: tape, macros: macros) || breaksLines(tape) else { return tape }
         typealias Item = (token: TeXToken, spelling: String)
@@ -125,6 +126,17 @@ enum KaTeXBuiltinMacroStage {
         }
         var tokens: [TeXToken] = [], spellings: [String] = []
         var steps = 0
+        // One expansion: within the budget and, counted on from the authored
+        // expansions, within KaTeX's maxExpand.
+        func step(_ site: Range<Int>) throws {
+            steps += 1
+            guard steps <= budgets.expansionSteps else {
+                throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expansion steps", range: site)
+            }
+            if let maxExpand, expanded + steps > maxExpand {
+                throw TeXFailure(code: .resourceExhausted, message: TeXExpansionStage.tooManyExpansions, range: site)
+            }
+        }
         func argument(for invocation: Item) throws -> [Item] {
             while let next = pending.last, next.token.isSpace { pending.removeLast() }
             guard let first = pending.popLast() else {
@@ -162,11 +174,7 @@ enum KaTeXBuiltinMacroStage {
             // symbols whose only effect, a line-break hint, has no meaning here.
             if user == nil, ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) { continue }
             if user == nil, primitives.contains(head.spelling) {
-                steps += 1
-                guard steps <= budgets.expansionSteps else {
-                    throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expansion steps",
-                                     range: head.token.spellingRange)
-                }
+                try step(head.token.spellingRange)
                 let site = head.token.spellingRange
                 func failure(_ message: String) -> TeXFailure { TeXFailure(code: .invalidSyntax, message: message, range: site) }
                 var source = ""
@@ -318,11 +326,7 @@ enum KaTeXBuiltinMacroStage {
                 tokens.append(TeXExpansionStage.monotone(head.token, after: tokens.last)); spellings.append(spelling)
                 continue
             }
-            steps += 1
-            guard steps <= budgets.expansionSteps else {
-                throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expansion steps",
-                                 range: head.token.spellingRange)
-            }
+            try step(head.token.spellingRange)
             var replacement: [Item]
             if let choice {
                 var arguments: [[Item]] = []

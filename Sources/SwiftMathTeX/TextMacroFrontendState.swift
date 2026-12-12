@@ -110,14 +110,15 @@ final class TextMacroFrontendState {
     /// parser has already bounded the retained lexer tokens; debit them before
     /// this state retains any references. Raw-data token windows are a distinct
     /// selection and cannot be silently interpreted as the ordinary macro tape.
-    convenience init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape) throws {
+    convenience init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape,
+                     maxExpand: Int? = TextMacroWorkBudget.pinnedReferenceMaxExpand, globalGroup: Bool = false) throws {
         try SourceArchive(primary: source).validate(budgets: budgets)
         guard parserTape.sourceKey.revision == source.key.revision,
               parserTape.sourceKey.documentID.utf8.elementsEqual(source.key.documentID.utf8),
               parserTape.sourceProfile == source.profile, parserTape.sourceBytes.elementsEqual(source.text.utf8) else {
             throw ContractError.invalid("Macro tape does not match the parser's ordinary source")
         }
-        var work = try TextMacroWorkBudget(limits: budgets)
+        var work = try TextMacroWorkBudget(limits: budgets, maxExpand: maxExpand)
         try work.charge(.sourceBytes, amount: source.text.utf8.count)
         for (index, token) in parserTape.tokens.enumerated() {
             // Match the ordinary lexer's failure boundary and error range even
@@ -128,6 +129,7 @@ final class TextMacroFrontendState {
             try work.charge(.tokens)
         }
         try self.init(source: source, budgets: budgets, parserTape: parserTape, precharged: work)
+        namespace.globalGroup = globalGroup
     }
 
     private init(source: SourceDocument, budgets: EngineBudgets, parserTape: TeXParserTokenTape,
@@ -425,6 +427,48 @@ final class TextMacroFrontendState {
         guard arena[value.id] == value else { throw TextMacroArgumentError.mismatchedArenaToken(value.id) }
         try namespace.assign(name.spelling, meaning: namespace.lookup(value.spelling) ?? .frozenToken(value.id),
                              global: global, work: &work)
+    }
+
+    /// The global definitions as KaTeX's macros option spells them: a
+    /// replacement text with `#1` to `#9`. A definition that text cannot
+    /// carry, one with delimited parameters or with a parameter its body
+    /// does not use, is left out.
+    func globalMacros() -> [String: String] {
+        var macros: [String: String] = [:]
+        for (name, meaning) in namespace.globals {
+            switch meaning {
+            case .primitive(.relax): macros[name] = "\\relax"
+            case .frozenToken(let id): if let token = arena[id] { macros[name] = token.spelling }
+            case .authored(let id):
+                guard Int(id) < definitions.count else { continue }
+                let definition = definitions[Int(id)].definition
+                guard definition.delimiters.allSatisfy(\.isEmpty) else { continue }
+                let spellings = definition.body.argumentIDs.compactMap { arena[$0]?.spelling }
+                guard spellings.count == definition.body.argumentIDs.count else { continue }
+                var arity = 0, index = 0
+                while index + 1 < spellings.count {
+                    guard spellings[index] == "#" else { index += 1; continue }
+                    if let digit = Int(spellings[index + 1]), (1...9).contains(digit) { arity = max(arity, digit) }
+                    index += 2
+                }
+                guard arity == definition.parameterCount else { continue }
+                macros[name] = Self.text(spellings)
+            }
+        }
+        return macros
+    }
+
+    /// Token spellings as source text: a control word is followed by a space
+    /// before a letter, so that it reads back as the same tokens.
+    static func text(_ spellings: [String]) -> String {
+        var text = "", controlWord = false
+        for spelling in spellings {
+            if controlWord, spelling.first.map({ $0.isLetter || $0 == "@" }) == true { text += " " }
+            text += spelling
+            controlWord = spelling.count > 1 && spelling.hasPrefix("\\")
+                && spelling.dropFirst().allSatisfy { $0.isLetter || $0 == "@" }
+        }
+        return text
     }
 
     /// The token a name was let to, when it was not let to a definition.

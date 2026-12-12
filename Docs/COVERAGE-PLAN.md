@@ -125,6 +125,8 @@ KaTeX's settings become one `RenderOptions` value that both public entry points 
 
 `displayMode` and `output` already exist as `mode` and the choice of entry point.
 
+Status: every option but `strict` is in `RenderOptions`. `maxExpand` counts authored and option macro expansions together, with KaTeX's message when it is exceeded; nil lifts KaTeX's limit, and the budgets' `expansionSteps` still stops a runaway formula. With `globalGroup`, definitions outside any group are global. Each result carries `macros`, the caller's macros with the formula's global definitions, which stands in for KaTeX's shared, mutated macros object. `strict` is not offered: the engine renders what KaTeX renders with its default `strict: "warn"` and reports no LaTeX-compatibility warnings.
+
 ## Work packages
 
 Each package lists the surfaces it closes, what has to be built, and a rough size: S is days, M is one to two weeks, L is several weeks. Sizes assume F2 is in place.

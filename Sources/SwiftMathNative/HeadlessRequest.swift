@@ -116,6 +116,11 @@ public struct HeadlessResult: Sendable {
     /// Non-fatal notes; with `throwOnError` false, the errors of a formula
     /// that was drawn as its source text.
     public internal(set) var diagnostics: [Diagnostic] = []
+    /// The render options' macros with the formula's global definitions
+    /// (`\gdef`, `\global\def`, and with `globalGroup` every definition
+    /// outside a group), as KaTeX leaves them in its macros object. Pass
+    /// them as the next formula's `macros` to share definitions.
+    public internal(set) var macros: [String: String] = [:]
     public let mediaType: String
     public let stylesheet: String?
     package let sourceDocument: SourceDocument
