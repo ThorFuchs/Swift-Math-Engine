@@ -69,6 +69,23 @@ jobs:
         run: python3 Tools/Coverage/native.py --dump-measurements
       - name: Native coverage against the ledgers
         run: python3 Tools/Coverage/native.py
+  parity:
+    name: KaTeX parity (macOS)
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measurements against KaTeX 0.19.1 (Swift-KaTeX)
+        run: python3 Tools/Parity/parity.py
+      - name: Keep the measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: katex-parity
+          path: ${{ runner.temp }}/swift-math-parity
+          if-no-files-found: ignore
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
     runs-on: xcode-27

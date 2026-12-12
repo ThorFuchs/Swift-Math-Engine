@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""KaTeX parity gate (macOS only).
+
+Usage: python3 Tools/Parity/parity.py [--update]
+
+Takes one sample per command surface, documentation example and fixture: the
+example the native KaTeX-font ledger records as covered. ParityProbe measures
+each sample with KaTeX 0.19.1 itself (Swift-KaTeX: struts from its HTML for
+height and depth, the WebKit layout for the width of inline formulas) and with
+the engine's KaTeX-font backend, in ems.
+
+A sample matches when width, height and depth each differ by at most TOLERANCE
+ems. The result is compared with Docs/Coverage/parity-katex-fonts.json: the gate
+fails when a recorded match no longer matches, and when a new match is not
+recorded, so that every gain is recorded in the change that makes it. With
+--update, or when there is no ledger yet, the ledger is written from this run.
+"""
+import json, os, statistics, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+COVERAGE = os.path.join(REPO, 'Docs', 'Coverage')
+LEDGER = os.path.join(COVERAGE, 'parity-katex-fonts.json')
+TOLERANCE = 0.01
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
+
+def samples():
+    """One covered example per key, with the modes the corpus gives it."""
+    modes = {}
+    for line in open(os.path.join(REPO, 'Tools', 'Coverage', 'corpus.jsonl')):
+        c = json.loads(line)
+        modes.setdefault((c['key'], c['source']), c['modes'])
+    native = json.load(open(os.path.join(COVERAGE, 'ledger-native-katex-fonts.json')))
+    out = []
+    for group, name in GROUPS:
+        for e in native[name]:
+            if e['status'] == 'covered':
+                out.append(dict(group=group, key=e['key'], label=e['label'], source=e['example'],
+                                modes=modes.get((e['key'], e['example']), ['inline', 'display'])))
+    return out
+
+def probe(sample_rows, work):
+    subprocess.run(['swift', 'build', '-c', 'release', '--package-path', HERE, '--product', 'ParityProbe'], check=True)
+    bin_path = subprocess.run(['swift', 'build', '-c', 'release', '--package-path', HERE, '--show-bin-path'],
+                              check=True, capture_output=True, text=True).stdout.strip()
+    samples_path, results_path = os.path.join(work, 'samples.jsonl'), os.path.join(work, 'results.jsonl')
+    with open(samples_path, 'w') as f:
+        for s in sample_rows:
+            f.write(json.dumps({k: s[k] for k in ('group', 'key', 'source', 'modes')}) + '\n')
+    subprocess.run([os.path.join(bin_path, 'ParityProbe'), samples_path, results_path], check=True)
+    return [json.loads(line) for line in open(results_path)]
+
+def classify(r):
+    if r.get('katexError'):
+        return 'katex-rejects', None
+    if r.get('oursError') or not r.get('ours'):
+        return 'ours-fails', None
+    k, o = r['katex'], r['ours']
+    delta = {'height': o['height'] - k['height'], 'depth': o['depth'] - k['depth']}
+    if k.get('width') is not None:
+        delta['width'] = o['width'] - k['width']
+    worst = max(abs(v) for v in delta.values())
+    return ('match' if worst <= TOLERANCE else 'differs'), {d: round(v, 4) for d, v in delta.items()}
+
+def main():
+    update = '--update' in sys.argv[1:]
+    rows = samples()
+    labels = {(s['group'], s['key']): s['label'] for s in rows}
+    work = os.path.join(os.environ.get('RUNNER_TEMP') or tempfile.mkdtemp(), 'swift-math-parity')
+    os.makedirs(work, exist_ok=True)
+    results = probe(rows, work)
+    entries, deltas = [], {'width': [], 'height': [], 'depth': []}
+    for r in results:
+        status, delta = classify(r)
+        entry = dict(group=r['group'], key=r['key'], label=labels[(r['group'], r['key'])], source=r['source'],
+                     mode=r.get('mode'), status=status)
+        if delta:
+            entry['delta'] = delta
+            for d, v in delta.items():
+                deltas[d].append(abs(v))
+        if r.get('oursError'):
+            entry['error'] = r['oursError']
+        entries.append(entry)
+    entries.sort(key=lambda e: (e['group'], e['key']))
+    counts = {}
+    for e in entries:
+        counts[e['status']] = counts.get(e['status'], 0) + 1
+    measured = counts.get('match', 0) + counts.get('differs', 0)
+    print(f"KaTeX parity, KaTeX fonts, tolerance {TOLERANCE} em: {len(entries)} samples")
+    for status in ('match', 'differs', 'ours-fails', 'katex-rejects'):
+        print(f"  {status:14} {counts.get(status, 0)}")
+    if measured:
+        print(f"  match rate     {100 * counts.get('match', 0) / measured:.1f} % of measured samples")
+    for d, values in deltas.items():
+        if values:
+            q = statistics.quantiles(values, n=100) if len(values) > 1 else values * 99
+            print(f"  |d {d:6}| median {statistics.median(values):.4f}  p90 {q[89]:.4f}  p99 {q[98]:.4f}  max {max(values):.4f} em")
+    worst = sorted((e for e in entries if e['status'] == 'differs'),
+                   key=lambda e: -max(abs(v) for v in e['delta'].values()))[:30]
+    if worst:
+        print("  largest differences:")
+        for e in worst:
+            print(f"    {json.dumps(e['delta'])}  {e['mode']:7} {e['source'][:80]}")
+    ledger = dict(tolerance=TOLERANCE, summary=counts, entries=entries)
+    with open(os.path.join(work, 'parity-katex-fonts.json'), 'w') as f:
+        json.dump(ledger, f, indent=1, ensure_ascii=False); f.write('\n')
+    if update or not os.path.exists(LEDGER):
+        with open(LEDGER, 'w') as f:
+            json.dump(ledger, f, indent=1, ensure_ascii=False); f.write('\n')
+        print(f"wrote {os.path.relpath(LEDGER, REPO)}")
+        return 0
+    recorded = {(e['group'], e['key']): e['status'] for e in json.load(open(LEDGER))['entries']}
+    now = {(e['group'], e['key']): e['status'] for e in entries}
+    lost = sorted(k for k, s in recorded.items() if s == 'match' and now.get(k) != 'match')
+    gained = sorted(k for k, s in now.items() if s == 'match' and recorded.get(k) != 'match')
+    for k in lost:
+        print(f"  no longer matches: {labels.get(k, k[1])}")
+    for k in gained:
+        print(f"  newly matches (unrecorded): {labels.get(k, k[1])}")
+    if lost or gained:
+        print("parity changed; run with --update and commit the ledger if the change is intended")
+        return 1
+    print("parity as recorded")
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
