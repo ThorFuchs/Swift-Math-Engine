@@ -7,9 +7,12 @@ import SwiftMathModel
 #endif
 
 /// The fonts a formula is drawn with, and the layout that goes with them.
-/// `stixTwo` draws with STIX Two Math and STIX Two Text; `ibmPlex` draws the
-/// same OpenType layout with IBM Plex Math and IBM Plex Serif. Both draw
-/// `\textsf` and `\texttt` with IBM Plex Sans and Mono.
+///
+/// `kaTeXFonts` uses KaTeX's own fonts and layout rules. `stixTwo` lays out
+/// with the OpenType MATH table of STIX Two Math and sets text in STIX Two
+/// Text; `ibmPlex` uses the same OpenType layout with IBM Plex Math and IBM
+/// Plex Serif. Both OpenType fonts draw `\textsf` and `\texttt` with IBM Plex
+/// Sans and Mono. Every font ships with the package and is pinned by hash.
 public enum MathFont: String, Sendable {
     /// KaTeX's own layout and fonts. Its output follows KaTeX most closely.
     case kaTeXFonts
@@ -36,8 +39,12 @@ public enum OutputFormat: Sendable {
 /// An sRGB color. Every component is in `0...1`; a render with another value
 /// fails before any font is opened.
 public struct RGBAColor: Sendable {
-    /// The red, green and blue components, in `0...1`.
-    public let red, green, blue: Double
+    /// The red component, in `0...1`.
+    public let red: Double
+    /// The green component, in `0...1`.
+    public let green: Double
+    /// The blue component, in `0...1`.
+    public let blue: Double
     /// The opacity, from 0 (clear) to 1 (opaque).
     public let alpha: Double
     /// A color from its components, each in `0...1`.
@@ -112,8 +119,7 @@ public struct RenderRequest: Sendable {
     public let maxPixels: Int
     /// The limits of this render.
     public let budgets: EngineBudgets
-    /// KaTeX's render options: macros, `throwOnError` and `errorColor`, and
-    /// for MathML output `provenance`.
+    /// KaTeX's render options, such as `macros`, `throwOnError` and `trust`.
     public let options: RenderOptions
     package init(source: String, documentID: String = "headless", revision: UInt64 = 0,
                 mode: MathMode = .inline,
@@ -196,13 +202,19 @@ public struct RenderFailure: Error, Sendable {
 
 /// The frame of a drawn formula, in points.
 public struct RenderViewport: Sendable {
-    /// The size of the output, including the padding.
-    public let width, height: Double
-    /// The start of the formula's baseline, measured from the top-left corner
-    /// with y pointing down. Use it to align the image with surrounding text.
-    public let baselineX, baselineY: Double
-    /// The size of a PNG in pixels; nil for SVG and PDF.
-    public let pixelWidth, pixelHeight: Int?
+    /// The width of the output in points, including the padding.
+    public let width: Double
+    /// The height of the output in points, including the padding.
+    public let height: Double
+    /// The start of the formula's baseline, from the left edge.
+    public let baselineX: Double
+    /// The start of the formula's baseline, from the top edge, with y
+    /// pointing down. Align this point with the baseline of surrounding text.
+    public let baselineY: Double
+    /// The width of a PNG in pixels; nil for SVG and PDF.
+    public let pixelWidth: Int?
+    /// The height of a PNG in pixels; nil for SVG and PDF.
+    public let pixelHeight: Int?
 }
 
 /// The output of a render and what it measured.
@@ -242,7 +254,8 @@ public struct RenderResult: Sendable {
     /// contain no live font handles and are not reconstructed from PDF bytes.
     package let nativeLayout: LayoutResult?
     #if canImport(SwiftMathQuartz)
-    /// The PDF with the fonts it embeds, for PDF output on Apple platforms.
+    /// The PDF with its frame, for PDF output on Apple platforms; show it
+    /// with `RenderedFormulaView`. Nil for other outputs and on Linux.
     public let renderedFormula: RenderedFormula?
     #endif
 

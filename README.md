@@ -1,14 +1,16 @@
 # Swift Math Engine
 
-**Native mathematical compilation, structured notation and rendering in Swift.**
+**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG and SwiftUI.**
 
-Swift Math Engine compiles supported TeX input into validated mathematical notation, from which applications can derive MathML, mathematical layout and native artwork. It separates compilation, notation, font resources, layout and presentation, allowing consumers to select the products they need.
+Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
 
 [Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence](LICENSE)
 
 ## Development status
 
 `0.1.0` is an early development release. Its public API may change in any `0.x` minor release. The implementation and qualification records cover defined notation and layout profiles; they do not establish complete TeX, KaTeX or MathML compatibility.
+
+The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
 The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
 
@@ -27,7 +29,9 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 
 All other modules are internal to the package.
 
-Each product has DocC documentation: an overview, examples and every public declaration. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
+## Documentation
+
+Each product has DocC documentation: an overview, examples, a guide for migrating from 0.1, and every public declaration. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation. The [changelog](CHANGELOG.md) lists every change, with the breaking changes before 1.0 first.
 
 ## Usage
 
@@ -93,7 +97,7 @@ Native output draws with one of three fonts, chosen with `MathFont` (`--font kat
 
 Both OpenType fonts draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex Mono. All fonts are packaged and pinned by hash. IBM Plex comes unmodified from [IBM/plex](https://github.com/IBM/plex) under the SIL Open Font License.
 
-Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and lay out the same display lists: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names).
+Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and draw the same layouts: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names).
 
 ### Gallery
 
@@ -101,7 +105,7 @@ Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz an
 
 ### Source profile
 
-There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. On the OpenType backends the layout tries the established, structural, brace-label and shared layouts in turn; a layout that cannot place the input hands over to the next. Errors in the source, the request, the resources or drawing are final.
+There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. Input the engine does not implement fails with an `unsupportedFeature` diagnostic instead of being drawn differently from KaTeX.
 
 ## Development and verification
 
@@ -113,9 +117,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | iOS | 18 | All products |
 | Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `swift-math` |
 
-The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies.
-
-Use a clean checkout and the documented toolchain. Consult the [platform statement](Docs/PLATFORMS.md) and [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) for platform scope, limitations and what CI verifies.
+The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 
 Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`.
 

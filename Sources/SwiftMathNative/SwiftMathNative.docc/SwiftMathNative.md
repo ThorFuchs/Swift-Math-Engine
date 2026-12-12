@@ -33,9 +33,21 @@ let result = try FormulaRenderer().render(request)
 
 ### Untrusted input
 
-Every limit of a render is in ``EngineBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``RenderFailure`` instead of using more time or memory.
+Every limit of a render is in ``EngineBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``RenderFailure`` instead of using more time or memory. Commands that reach outside the formula, such as `\href`, take effect only as ``TrustPolicy`` allows.
+
+### Errors
+
+A request that is out of range, a source that does not parse or a budget that is exceeded throws ``RenderFailure``; its ``RenderFailure/stage`` says where the render stopped and its ``RenderFailure/diagnostics`` point into the source with ``SourceSpan``. With ``RenderOptions/throwOnError`` set to false, a source that does not parse is drawn as its text in the error colour instead, and the errors are in ``RenderResult/diagnostics``.
+
+### Platforms
+
+On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws with FreeType, HarfBuzz and Cairo; install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config` (Debian and Ubuntu names). On Apple platforms a PDF result also carries `RenderResult.renderedFormula`, which `SwiftMathSwiftUI` shows as vector graphics.
 
 ## Topics
+
+### Essentials
+
+- <doc:MigratingFrom0.1>
 
 ### Rendering
 
@@ -43,7 +55,6 @@ Every limit of a render is in ``EngineBudgets`` and in the request: source size,
 - ``RenderRequest``
 - ``RenderResult``
 - ``RenderFailure``
-- ``RenderFailure.Stage``
 
 ### Output
 
@@ -53,12 +64,30 @@ Every limit of a render is in ``EngineBudgets`` and in the request: source size,
 - ``RGBAColor``
 - ``RenderViewport``
 
+### Options
+
+- ``RenderOptions``
+- ``TrustPolicy``
+- ``EngineBudgets``
+
+### Diagnostics
+
+- ``Diagnostic``
+- ``SourceSpan``
+- ``ContractError``
+
+### Measurements
+
+- ``FormulaMetrics``
+- ``MathRect``
+- ``MathPoint``
+- ``Measure``
+- ``DrawingPoints``
+- ``DrawingPointUnit``
+- ``MathUnit``
+
 ### Font files
 
 - ``MathFontResources``
 - ``MathFontData``
 - ``TextFace``
-
-### Limits
-
-- ``EngineBudgets``

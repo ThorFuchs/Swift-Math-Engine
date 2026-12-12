@@ -30,7 +30,7 @@ import SwiftMathNative
     ///   - mode: `.display` for a displayed formula, `.inline` for one inside text.
     ///   - font: the fonts to draw with.
     ///   - pointSize: the nominal size of the formula's text.
-    ///   - options: KaTeX's render options: macros, `throwOnError`, `errorColor` and `trust`.
+    ///   - options: KaTeX's render options, such as `macros` and `trust`.
     ///   - accessibilityLabel: what assistive technologies read; defaults to the input.
     public init(_ tex: String, mode: MathMode = .inline, font: MathFont = .stixTwo,
                 pointSize: Double = 20, options: RenderOptions = .init(), accessibilityLabel: String? = nil) {

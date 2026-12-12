@@ -17,7 +17,8 @@ extension RenderedFormula {
         public let mathBounds: CGRect
         /// The size of the frame, including the padding.
         public let size: CGSize
-        /// Baseline origin measured from the top-left in downward-Y host points.
+        /// The start of the formula's baseline, from the top-left corner of
+        /// the frame with y pointing down.
         public let baseline: CGPoint
         /// The advance, scaled. The frame can be wider because of ink.
         public var scaledAdvance: Double { metrics.advance.value * scale }
@@ -52,8 +53,11 @@ extension RenderedFormula {
             baseline = CGPoint(x: x, y: y)
         }
 
-        /// Exactly one Y inversion for a downward-Y destination; PDF uses upward Y.
-        /// Backing pixels are the host context's concern and never enter math geometry.
+        /// The transform from the formula's coordinates (points from the start
+        /// of the baseline, y pointing up) to the frame's, scaled.
+        ///
+        /// - Parameter coordinates: The coordinate system of the context the
+        ///   formula is drawn into.
         public func transform(to coordinates: Coordinates) -> CGAffineTransform {
             switch coordinates {
             case .topLeftYDown:

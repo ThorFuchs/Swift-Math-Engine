@@ -30,6 +30,10 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 
 ## Topics
 
+### Essentials
+
+- <doc:MigratingFrom0.1>
+
 ### Rendering
 
 - ``MathMLEngine``
@@ -49,7 +53,10 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 - ``SourceSpan``
 - ``ContractError``
 
-### Geometry
+### Measurements
+
+Shared with `SwiftMathNative`, whose drawn results carry metrics.
+
 
 - ``FormulaMetrics``
 - ``MathRect``

@@ -24,7 +24,10 @@ import SwiftMathFreeType
 public struct FormulaRenderer: Sendable {
     /// Where ``MathFont/stixTwo`` reads its STIX Two fonts from.
     public let fontResources: MathFontResources
-    /// An engine that reads STIX Two from `fontResources`.
+    /// A renderer.
+    ///
+    /// - Parameter fontResources: Where ``MathFont/stixTwo`` reads its fonts
+    ///   from; by default the copies packaged with `SwiftMathNative`.
     public init(fontResources: MathFontResources = .packaged) {
         self.fontResources = fontResources
     }
@@ -87,9 +90,17 @@ public struct FormulaRenderer: Sendable {
             viewport: frame, mathMLTarget: nil, mathMLProducer: nil, nativeLayout: rendered.layout)
     }
 
-    /// Renders the request and writes the output to a file URL. The file is
-    /// written atomically after the render has finished, so a failed render
-    /// leaves no partial file.
+    /// Renders the request and writes the output to a file.
+    ///
+    /// The file is written atomically after the render has finished, so a
+    /// failed render leaves no partial file.
+    ///
+    /// - Parameters:
+    ///   - request: The formula, its output and how to draw it.
+    ///   - url: A file URL to write the output to.
+    /// - Returns: The result whose ``RenderResult/data`` was written.
+    /// - Throws: ``RenderFailure`` as ``render(_:)`` does, or with the stage
+    ///   ``RenderFailure/Stage/output`` when the file cannot be written.
     @discardableResult public func write(_ request: RenderRequest, to url: URL) throws -> RenderResult {
         guard url.isFileURL else { throw RenderFailure(.output, "A file URL is required") }
         let result = try render(request)

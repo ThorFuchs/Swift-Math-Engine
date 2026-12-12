@@ -7,7 +7,7 @@ Thank you for helping. Bug reports, KaTeX differences and pull requests are welc
 The engine follows KaTeX 0.19.1. Where its output differs from KaTeX, that is a bug unless [Docs/COVERAGE-PLAN.md](Docs/COVERAGE-PLAN.md) lists the difference. Please include:
 
 - the TeX source, the mode (inline or display) and any render options;
-- the product and backend (MathML, or `FormulaRenderer` with the KaTeX fonts, STIX Two or IBM Plex) and the platform;
+- the product and font (MathML, or `FormulaRenderer` with the KaTeX fonts, STIX Two or IBM Plex) and the platform;
 - what you expected, ideally KaTeX's own rendering for comparison.
 
 ## Setting up

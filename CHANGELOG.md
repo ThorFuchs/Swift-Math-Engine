@@ -53,8 +53,8 @@ The API review before 1.0.0-rc.1 renamed and trimmed the public API. There are n
 ### Coverage
 
 - CI runs a KaTeX 0.19.1 coverage gate on every push (`Tools/Coverage`). It renders about 41,000 KaTeX-accepted inputs through the public `MathMLEngine`, compares the result with `Docs/Coverage/ledger.json`, and fails on any regression or unrecorded gain.
-- Coverage is 1,891 of 2,934 command surfaces, 823 of 1,245 documentation examples and 199 of 217 fixtures.
-- A second gate on macOS renders the same inputs through `FormulaRenderer` as PDF with the KaTeX fonts and STIX Two and checks them against `Docs/Coverage/ledger-native-katex-fonts.json` and `ledger-native-opentype.json`. Native coverage is 1,861 surfaces with the KaTeX fonts and 1,852 with STIX Two.
+- Coverage is complete: all 2,934 command surfaces, 1,456 documentation examples and 217 fixtures export as MathML.
+- A second gate on macOS renders the same inputs through `FormulaRenderer` as PDF with each of the three fonts and checks them against `Docs/Coverage/ledger-native-katex-fonts.json`, `ledger-native-opentype.json` and `ledger-native-ibm-plex.json`. Every input that exports as MathML also draws natively in all three fonts.
 
 ### Documentation
 

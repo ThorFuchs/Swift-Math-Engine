@@ -4,10 +4,17 @@ import SwiftMathMathML
 import SwiftMathTeX
 
 extension FormulaRenderer {
-    /// Renders one formula with the one grammar and the one layout of the
-    /// selected backend (ADR 0001). With `options.throwOnError` false, a
-    /// source that does not compile is drawn as its text in the error colour,
-    /// as KaTeX does, and its errors are returned in `diagnostics`.
+    /// Renders one formula.
+    ///
+    /// With `options.throwOnError` false, a source that does not compile is
+    /// drawn as its text in the error colour, as KaTeX does, and its errors
+    /// are returned in ``RenderResult/diagnostics``.
+    ///
+    /// - Parameter request: The formula, its output and how to draw it.
+    /// - Returns: The encoded output with its metrics and frame.
+    /// - Throws: ``RenderFailure`` when the request is out of range, the
+    ///   source is rejected and `throwOnError` is true, a budget is exceeded,
+    ///   or a font cannot be opened. Its ``RenderFailure/stage`` says which.
     public func render(_ request: RenderRequest) throws -> RenderResult {
         do { try request.options.validate() } catch { throw RenderFailure(.request, String(describing: error)) }
         do {
