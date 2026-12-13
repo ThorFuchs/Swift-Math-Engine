@@ -7,6 +7,8 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 ### Added
 
 - `SwiftMathLanguageService`, a new product for editors and language servers: `MathLanguageService` reports the parser's diagnostics with UTF-16 ranges, completes commands and environments (with Language Server Protocol snippets and plain insert text), gives signature help and hover, classifies tokens for semantic highlighting, and pairs braces, `\left`/`\right` and `\begin`/`\end`. Its command table comes from KaTeX 0.19.1's own tables and documentation (`Tools/LanguageService/make_commands.cjs`); the Linux CI job checks that it is current.
+- `SwiftMathEditing`, a new product for apps with a formula editor: `FormulaEditing` turns the language service's answers into a text view's underlines, highlight.js scopes, accepted suggestions and UTF-16 offsets. It was the SwiftMath Gallery's `Editing` package.
+- `SwiftMathReference`, a new product with the examples of KaTeX 0.19.1's Supported Functions page and Support Table (`ReferenceCatalogue`), for in-app references; it finds the examples that use a command or environment. It was the SwiftMath Gallery's catalogue (`Tools/Reference/make_catalogue.py` rebuilds it).
 
 ## 1.0.0-rc.1 (2026-12-13)
 
