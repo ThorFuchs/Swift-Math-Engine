@@ -28,7 +28,7 @@ package enum SymbolAtomContract {
             $0.text.utf8.elementsEqual(text.utf8) && $0.role == role && $0.atomClass == atomClass
             && $0.variant == variant && $0.compatibilityFace == compatibilityFace
             && (($0.coreText == nil && coreText == nil)
-                || ($0.coreText != nil && coreText != nil && $0.coreText!.utf8.elementsEqual(coreText!.utf8)))
+                || ($0.coreText.flatMap { a in coreText.map { a.utf8.elementsEqual($0.utf8) } } ?? false))
         }
     }
 }

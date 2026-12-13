@@ -7,7 +7,7 @@ package enum KaTeXFontAssets {
     package static let commit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
     package static var rootURL: URL {
         // Apple bundles keep the copied folder below resourceURL; Linux bundles flatten it.
-        let base = Bundle.module.resourceURL!
+        let base = Bundle.module.resourceURL ?? Bundle.module.bundleURL
         let nested = base.appendingPathComponent("Resources", isDirectory: true)
         return FileManager.default.fileExists(atPath: nested.appendingPathComponent("font-inventory.json").path) ? nested : base
     }

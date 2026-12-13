@@ -12,7 +12,7 @@ struct FormulaView: View {
             switch store.state(key) {
             case .rendered(let formula):
                 let dark = colorScheme == .dark ? formula.dark : nil
-                MathDisplayListView(artifact: dark ?? formula.light, accessibilityDescription: key.source,
+                RenderedFormulaView(dark ?? formula.light, accessibilityLabel: key.source,
                                     tintsWithPrimary: formula.dark == nil)
             case .failed(let failure):
                 Label(failure.message, systemImage: "exclamationmark.triangle")

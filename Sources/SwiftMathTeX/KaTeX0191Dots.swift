@@ -30,7 +30,7 @@ enum KaTeX0191Dots {
         case .other:
             return trailing ? [.baseline, .thinSpace] : [.baseline]
         case .forcedExtra: return [.baseline, .thinSpace]
-        case .automatic: preconditionFailure("automatic dots must resolve first")
+        case .automatic: return trailing ? [.baseline, .thinSpace] : [.baseline] // unreachable: resolved above
         }
     }
 

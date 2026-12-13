@@ -65,7 +65,7 @@ package enum SharedTextRunPreparer {
                     let baseX = (width - baseRun.width) / 2
                     let ink = baseRun.glyphs.filter { $0.inkWidth > 0 && $0.inkHeight > 0 }
                     guard !ink.isEmpty else { throw ContractError.invalid("Circled base has no observed ink") }
-                    let bottom = ink.map { $0.y + $0.inkY }.min()!, top = ink.map { $0.y + $0.inkY + $0.inkHeight }.max()!
+                    let bottom = ink.map { $0.y + $0.inkY }.reduce(.infinity, min), top = ink.map { $0.y + $0.inkY + $0.inkHeight }.reduce(-.infinity, max)
                     let circleY = (bottom + top) / 2 - ((try points(circle.inkY)) + (try points(circle.inkHeight)) / 2)
                     var glyphs = baseRun.glyphs.map { item in
                         PreparedOpenTypeStyledText.Glyph(glyph: item.id, x: item.x + baseX, y: item.y, inkX: item.inkX, inkY: item.inkY,

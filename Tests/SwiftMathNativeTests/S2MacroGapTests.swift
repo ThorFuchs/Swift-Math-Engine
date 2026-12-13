@@ -13,10 +13,10 @@ private struct MacroProbeFile: Decodable {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let cases = try JSONDecoder().decode(MacroProbeFile.self,
         from: Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/TeX/MACRO_CASES.json"))).cases
-    let engine = HeadlessEngine()
+    let engine = FormulaRenderer()
     var rows: [[String: Any]] = []
     for item in cases {
-        let request = HeadlessRequest(tex: item.source, output: .presentationMathML,
+        let request = RenderRequest(tex: item.source, output: .presentationMathML,
                                       documentID: "s2-macro-" + item.id, revision: 1)
         do {
             let result = try engine.render(request)
@@ -27,12 +27,12 @@ private struct MacroProbeFile: Decodable {
                          "mathMLProducer": result.mathMLProducer as Any? ?? NSNull(),
                          "mathMLTarget": result.mathMLTarget?.rawValue as Any? ?? NSNull(),
                          "markup": String(decoding: result.data, as: UTF8.self)])
-        } catch let failure as HeadlessFailure {
+        } catch let failure as RenderFailure {
             #expect(item.expectedCurrentHeadless == "rejected", "Unexpected rejection of \(item.id)")
             #expect(failure.stage == .source && !failure.diagnostics.isEmpty)
             let diagnostics: [[String: Any]] = failure.diagnostics.map { diagnostic in
                 ["code": diagnostic.code.rawValue, "severity": diagnostic.severity.rawValue,
-                 "backend": diagnostic.backend.rawValue, "sourceProfile": diagnostic.sourceProfile.rawValue,
+                 "component": diagnostic.component.rawValue, "sourceProfile": diagnostic.sourceProfile.rawValue,
                  "message": diagnostic.message, "spans": diagnostic.spans.map {
                     ["documentID": $0.source.documentID, "revision": $0.source.revision,
                      "start": $0.start, "end": $0.end] as [String: Any]

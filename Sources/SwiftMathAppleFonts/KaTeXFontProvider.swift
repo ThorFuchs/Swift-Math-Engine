@@ -87,7 +87,7 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
         try checkContext()
         guard !closed, !active else { throw ContractError.invalid("Closed/reentrant KaTeX preparation") }
         guard request.profile == context.layoutProfile, request.resources == closure else {
-            return .unsupported([.init(code: .resourceMismatch, severity: .error, backend: .resources,
+            return .unsupported([.init(code: .resourceMismatch, severity: .error, component: .resources,
                 sourceProfile: context.sourceProfile, message: "Provider requires its explicit preparation context/profile and exact observed closure")])
         }
         return .prepared(try .init(request: request, providerRevision: producerRevision))

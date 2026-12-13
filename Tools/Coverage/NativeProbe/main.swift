@@ -1,4 +1,4 @@
-// Renders corpus inputs through the public HeadlessEngine as PDF, once with the
+// Renders corpus inputs through the public FormulaRenderer as PDF, once with the
 // KaTeX fonts, once with OpenType (STIX Two) and once with IBM Plex, and writes one result line per
 // (source, mode, backend). An input that draws carries the SHA-256 of its display
 // list's drawing fingerprint, for the golden corpus (golden.py). macOS only;
@@ -40,7 +40,7 @@ for line in try String(contentsOfFile: args[1], encoding: .utf8).split(separator
     for mode in c.modes where seen.insert(mode + "\u{0}" + c.source).inserted { all.append((c.source, mode)) }
 }
 let inputs = Array(all[min(start, all.count)..<min(start + count, all.count)])
-let backends: [HeadlessBackend] = [.kaTeXFonts, .openType, .ibmPlex]
+let backends: [MathFont] = [.kaTeXFonts, .stixTwo, .ibmPlex]
 
 final class Results: @unchecked Sendable {
     private let lock = NSLock()
@@ -50,16 +50,16 @@ final class Results: @unchecked Sendable {
     var all: [Result] { storage.map { $0! } }
 }
 
-func render(_ engine: HeadlessEngine, _ source: String, _ mode: String, _ backend: HeadlessBackend) -> Result {
+func render(_ engine: FormulaRenderer, _ source: String, _ mode: String, _ backend: MathFont) -> Result {
     let start = DispatchTime.now()
     func ms() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000) }
-    let request = HeadlessRequest(tex: source, mode: mode == "display" ? .display : .inline, output: .pdf(backend))
+    let request = RenderRequest(tex: source, mode: mode == "display" ? .display : .inline, output: .pdf(backend))
     do {
         let result = try engine.render(request)
         let digest = result.nativeLayout.map { Digest.hex(Digest.sha256(Data($0.displayList.drawingFingerprint.utf8))) }
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil,
                       milliseconds: ms(), digest: digest, route: result.compilerProducer)
-    } catch let failure as HeadlessFailure {
+    } catch let failure as RenderFailure {
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: failure.stage.rawValue,
                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms())
     } catch {
@@ -69,7 +69,7 @@ func render(_ engine: HeadlessEngine, _ source: String, _ mode: String, _ backen
 }
 
 func probe() -> [Result] {
-    let engine = HeadlessEngine(), results = Results(count: inputs.count * backends.count)
+    let engine = FormulaRenderer(), results = Results(count: inputs.count * backends.count)
     let work = { (i: Int) in
         let (source, mode) = inputs[i]
         for (b, backend) in backends.enumerated() { results.set(i * backends.count + b, render(engine, source, mode, backend)) }

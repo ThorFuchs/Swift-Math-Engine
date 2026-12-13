@@ -16,21 +16,21 @@ The compiler requirement concerns the machine that builds the package. It does n
 
 | Platform | Minimum | Products |
 | --- | --- | --- |
-| macOS | 15 | `SwiftMathStructural`, `SwiftMathNative`, `SwiftMathSwiftUI` |
-| iOS | 18 | `SwiftMathStructural`, `SwiftMathNative`, `SwiftMathSwiftUI` |
-| Linux | Any Swift 6.4 Linux platform with FreeType, HarfBuzz and Cairo | `SwiftMathStructural`, `SwiftMathNative` |
+| macOS | 15 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI` |
+| iOS | 18 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI` |
+| Linux | Any Swift 6.4 Linux platform with FreeType, HarfBuzz and Cairo | `SwiftMathML`, `SwiftMathNative` |
 
 tvOS, watchOS, visionOS, Windows and Android are not supported. The manifest does not declare them, and no build of them is checked.
 
 ### Portable product
 
-`SwiftMathStructural` converts TeX to Presentation MathML with `MathMLEngine`. It and the internal modules behind it use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
+`SwiftMathML` converts TeX to Presentation MathML with `MathMLEngine`. It and the internal modules behind it use only Swift and Foundation. On Apple platforms, SHA-256 comes from CryptoKit. On Linux it comes from Apple's `swift-crypto` package.
 
 ### Native products
 
-`SwiftMathNative` renders SVG, PDF, PNG and MathML with `HeadlessEngine`, and the `swift-math` executable puts it on the command line. `SwiftMathSwiftUI` adds `MathView`, which draws KaTeX input directly, and `MathDisplayListView`, which shows a rendered PDF; it re-exports `SwiftMathNative`.
+`SwiftMathNative` renders SVG, PDF, PNG and MathML with `FormulaRenderer`, and the `swift-math` executable puts it on the command line. `SwiftMathSwiftUI` adds `MathView`, which draws KaTeX input directly, and `RenderedFormulaView`, which shows a rendered PDF; it re-exports `SwiftMathNative`.
 
-On macOS and iOS, `SwiftMathNative` uses CoreText, CoreGraphics, ImageIO and UniformTypeIdentifiers. On Linux the same public API draws with FreeType (outlines and ink), HarfBuzz (text shaping) and Cairo (PNG and PDF), found through `pkg-config`; on Debian and Ubuntu install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config`. Supplied OpenType fonts (`HeadlessOpenTypeResources.supplied`) are not yet accepted on Linux.
+On macOS and iOS, `SwiftMathNative` uses CoreText, CoreGraphics, ImageIO and UniformTypeIdentifiers. On Linux the same public API draws with FreeType (outlines and ink), HarfBuzz (text shaping) and Cairo (PNG and PDF), found through `pkg-config`; on Debian and Ubuntu install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev` and `pkg-config`. Supplied OpenType fonts (`MathFontResources.supplied`) are not yet accepted on Linux.
 
 Both engines read the same pinned fonts. FreeType reports ink as Core Text does (the stored `glyf` box for TrueType faces, the control box for CFF faces), so both produce the same display list for every accepted input.
 
@@ -61,9 +61,13 @@ SwiftPM resolves both packages on every platform, including Apple platforms wher
 
 The `CI` workflow runs on every push:
 
-- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against `SwiftMathStructural` and `SwiftMathNative` and calls their public API. The coverage job also renders the whole corpus with FreeType on all three backends and compares every accepted input with the golden drawings recorded on macOS (`Tools/Coverage/freetype.sh`).
+- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against `SwiftMathML` and `SwiftMathNative` and calls their public API. The coverage job also renders the whole corpus with FreeType in all three fonts and compares every accepted input with the golden drawings recorded on macOS (`Tools/Coverage/freetype.sh`).
 - **macOS:** Xcode 27. It builds and tests the package. It then builds the same external client against all three products, using only their public API. It checks that the engine's modules compile for `macos15.0` and for nothing newer, and it builds the client for the generic iOS Simulator with an iOS 18.0 target.
 
 What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph, and the public API is enough to render a formula.
 
-What CI does not yet prove: execution on a machine actually running macOS 15 or iOS 18. Tests run on the macOS 27 host. Runtime qualification on the floor operating systems is open release work.
+The `Runtime qualification` workflow runs the engine on the floor operating systems. It builds probes with Xcode 27 for a macOS 15 and an iOS 18 target and runs them on a `macos-15` runner: once on macOS itself, once in the oldest iOS 18 Simulator runtime installed there. Each probe runs the MathML coverage gate, the native coverage gate in all three fonts against the golden corpus, and the output and SwiftUI checks (`Tools/Qualification`).
+
+What the qualification proves: the engine runs and draws the whole coverage corpus correctly on macOS 15 and in the iOS 18 Simulator. The last run used macOS 15.8.3 (24H241) and the iOS 18.5 Simulator.
+
+What it does not prove: execution on an iPhone or iPad, or on the earliest point releases (macOS 15.0, iOS 18.0), which no hosted runner offers. The engine uses no API newer than the floors, which the compile checks above enforce.

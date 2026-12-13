@@ -2,16 +2,16 @@ import Foundation
 import XCTest
 import SwiftMathNative
 
-/// The public HeadlessEngine on Linux, used as a client would use it.
-final class HeadlessEngineLinuxTests: XCTestCase {
+/// The public FormulaRenderer on Linux, used as a client would use it.
+final class FormulaRendererLinuxTests: XCTestCase {
     func testEveryOutputOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             for source in [#"\frac{a}{b}+\sqrt{x^2}"#, #"\text{area } \pi r^2"#] {
                 let svg = try engine.render(.init(tex: source, output: .svg(backend)))
                 XCTAssertEqual(svg.mediaType, "image/svg+xml")
                 XCTAssertTrue(String(decoding: svg.data, as: UTF8.self).hasPrefix("<svg"))
-                XCTAssertEqual(svg.backend, backend)
+                XCTAssertEqual(svg.font, backend)
                 let png = try engine.render(.init(tex: source, mode: .display, output: .png(backend, pixelsPerPoint: 2),
                                                   background: .init(red: 1, green: 1, blue: 1)))
                 XCTAssertEqual(png.mediaType, "image/png")
@@ -27,8 +27,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testSizingScalesTheTextSizeOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func advance(_ tex: String) throws -> Double {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
             }
@@ -39,8 +39,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testBoxCommandsChangeMeasuresNotDrawing() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -61,8 +61,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testColorsPaintOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func svg(_ tex: String) throws -> String {
                 String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
             }
@@ -78,8 +78,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testFrameBoxesOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func svg(_ tex: String) throws -> String {
                 String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
             }
@@ -102,8 +102,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testEncloseNotationsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -129,8 +129,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testExtensibleArrowsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -151,8 +151,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testStackedScriptsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -166,8 +166,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testMathClassesOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func width(_ tex: String) throws -> Double {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
             }
@@ -182,8 +182,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testKernsAndBuiltinMacrosOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func width(_ tex: String) throws -> Double {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
             }
@@ -200,8 +200,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testRaisedCenteredAndShadowedBoxesOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -218,8 +218,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testStyledUnicodeLettersInTextOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func width(_ tex: String) throws -> Double {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
             }
@@ -231,15 +231,15 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testTextSymbolsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let tex = #"\text{"*<>@| \AE\O\OE\P\S\ae\o\oe\ss\i\j\dag\ddag\degree° \pounds[]… \textbardbl\textbackslash –— 'a' ``b'' x·y \varvdots \checkmark\circledR\maltese\yen ðℎ Ð}"#
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
         }
         // Thorn has no KaTeX glyph (the fixed STIX Two fallback draws it there);
         // the OpenType text faces have one.
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             XCTAssertNotNil(try engine.render(.init(tex: #"\text{Þþ}"#, output: .pdf(backend))).metrics)
         }
         // KaTeX's HTML sets the degree sign at the glyph's own half-em advance.
@@ -248,22 +248,22 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testSmallSymbolsAndMacrosOnEveryBackend() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let tex = #"\ulcorner x\urcorner\llcorner y\lrcorner a\not=b\notni c f'(x)+g''^2 a\dots b \Braket{a|b}\Set{x|y} \TeX\LaTeX\KaTeX \textregistered\text{a\small b}"#
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let metrics = try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             XCTAssertGreaterThan(metrics.advance.value, 0, "\(backend)")
         }
         // KaTeX's fonts have no \imageof (the STIX Two fallback draws it); STIX and Plex have one.
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             XCTAssertNotNil(try engine.render(.init(tex: #"\imageof\origof"#, output: .pdf(backend))).metrics)
         }
     }
 
     func testEquationNumbersOnEveryBackend() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let tex = #"\begin{align}a&=b\\c&=\frac{d}{e}\notag\\f&=g\tag*{(*)}\end{align}"#
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let numbered = try XCTUnwrap(engine.render(.init(tex: tex, mode: .display, output: .pdf(backend))).metrics)
             let starred = try XCTUnwrap(engine.render(.init(tex: tex.replacingOccurrences(of: "{align}", with: "{align*}")
                 .replacingOccurrences(of: #"\tag*{(*)}"#, with: ""), mode: .display, output: .pdf(backend))).metrics)
@@ -274,8 +274,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testGapClosingCommandsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             for tex in [#"\href{https://a.b}{x}"#, #"\verb|a^b|"#, "a\u{00A0}b", #"\begin{matrix}a\\\vdots\\b\end{matrix}"#,
                         #"a\mapsfrom b"#, #"\reflectbox{ab}\mathreflectbox{\overrightarrow{x}}"#] {
                 XCTAssertNoThrow(try engine.render(.init(tex: tex, output: .svg(backend))), "\(backend) \(tex)")
@@ -293,8 +293,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testControlSpaceScalesWithTheLocalSize() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func advance(_ tex: String) throws -> Double {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics).advance.value
             }
@@ -308,8 +308,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testKaTeXFontsFallBackToSTIXTwoForGlyphsTheyLack() throws {
-        let engine = HeadlessEngine()
-        func svg(_ tex: String, _ backend: HeadlessBackend = .kaTeXFonts) throws -> String {
+        let engine = FormulaRenderer()
+        func svg(_ tex: String, _ backend: MathFont = .kaTeXFonts) throws -> String {
             String(decoding: try engine.render(.init(tex: tex, output: .svg(backend))).data, as: UTF8.self)
         }
         // ⊶ ⊷, Þ þ and ☺ are in no KaTeX font: they come from STIX Two Math,
@@ -326,7 +326,7 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testTextAccentsOnTheKaTeXFonts() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         func metrics(_ tex: String) throws -> FormulaMetrics {
             try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(.kaTeXFonts))).metrics)
         }
@@ -343,8 +343,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testWideAccentsTakeTheLargestVariantOverLongBodies() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -361,8 +361,8 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testDoubleAcuteInMathOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             func metrics(_ tex: String) throws -> FormulaMetrics {
                 try XCTUnwrap(engine.render(.init(tex: tex, output: .pdf(backend))).metrics)
             }
@@ -374,9 +374,9 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testCommutativeDiagramsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let tex = #"\begin{CD}X @<{f\circ g}<\mathrm{h}< Y @. Z\\ @VgVyV @| @AqApA\\ U @>>> V @= W\end{CD}"#
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let metrics = try XCTUnwrap(engine.render(.init(tex: tex, mode: .display, output: .pdf(backend))).metrics)
             let x = try XCTUnwrap(engine.render(.init(tex: "X", mode: .display, output: .pdf(backend))).metrics)
             // Three rows on a 3ex baselineskip with \jot, three columns around 3em arrows.
@@ -388,29 +388,29 @@ final class HeadlessEngineLinuxTests: XCTestCase {
     }
 
     func testMathMLAndFailures() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<math"))
-        XCTAssertThrowsError(try engine.render(.init(tex: #"\frac{a"#, output: .svg(.openType)))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .source)
+        XCTAssertThrowsError(try engine.render(.init(tex: #"\frac{a"#, output: .svg(.stixTwo)))) { error in
+            XCTAssertEqual((error as? RenderFailure)?.stage, .source)
         }
-        XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .pdf(.openType), background: .black))) { error in
-            XCTAssertEqual((error as? HeadlessFailure)?.stage, .request)
+        XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .pdf(.stixTwo), background: .black))) { error in
+            XCTAssertEqual((error as? RenderFailure)?.stage, .request)
         }
     }
 
     func testWritesAtomically() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("headless-\(UUID()).svg")
         defer { try? FileManager.default.removeItem(at: url) }
-        let result = try HeadlessEngine().write(.init(tex: #"\sum_{k=1}^n k"#, mode: .display, output: .svg(.kaTeXFonts)), to: url)
+        let result = try FormulaRenderer().write(.init(tex: #"\sum_{k=1}^n k"#, mode: .display, output: .svg(.kaTeXFonts)), to: url)
         XCTAssertEqual(try Data(contentsOf: url), result.data)
     }
 }
 
-final class HeadlessRenderOptionsLinuxTests: XCTestCase {
+final class RendererRenderOptionsLinuxTests: XCTestCase {
     func testMacrosAndErrorFallbackOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let options = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#])
             let viaMacro = try engine.render(.init(tex: #"\RR^n"#, output: .svg(backend), options: options))
             let direct = try engine.render(.init(tex: #"\mathbb{R}^n"#, output: .svg(backend)))
@@ -428,8 +428,8 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
     }
 
     func testTrustedLinksDrawTheirBody() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             let link = try engine.render(.init(tex: #"x+\href{https://katex.org}{y^2}"#, output: .svg(backend), options: .init(trust: .all)))
             let plain = try engine.render(.init(tex: "x+y^2", output: .svg(backend)))
             XCTAssertEqual(link.data, plain.data, "\(backend)")
@@ -439,15 +439,15 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
     }
 
     func testLayoutOptionsOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        func svg(_ tex: String, _ backend: HeadlessBackend, _ options: RenderOptions = .init(), mode: HeadlessMode = .inline) throws -> String {
+        let engine = FormulaRenderer()
+        func svg(_ tex: String, _ backend: MathFont, _ options: RenderOptions = .init(), mode: MathMode = .inline) throws -> String {
             String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .svg(backend), options: options)).data, as: UTF8.self)
         }
         func width(_ svg: String) throws -> Double {
             let start = try XCTUnwrap(svg.range(of: #"width=""#)).upperBound
             return try XCTUnwrap(Double(svg[start...].prefix { $0 != "\"" }))
         }
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             // maxSize caps every size from the source, here at 2em.
             let capped = RenderOptions(maxSize: 2)
             XCTAssertEqual(try svg(#"a\rule{10em}{1em}b\kern9em c"#, backend, capped), try svg(#"a\rule{2em}{1em}b\kern2em c"#, backend), "\(backend)")
@@ -468,9 +468,9 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
     }
 
     func testExpansionOptionsOnTheNativeEngine() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         let chain = #"\def\a{x}\def\b{\a\a}\def\c{\b\b}\c"#
-        XCTAssertThrowsError(try engine.render(.init(tex: chain, output: .svg(.openType), options: .init(maxExpand: 2))))
+        XCTAssertThrowsError(try engine.render(.init(tex: chain, output: .svg(.stixTwo), options: .init(maxExpand: 2))))
         let drawn = try engine.render(.init(tex: #"\def\k{k}\k"#, output: .svg(.kaTeXFonts), options: .init(globalGroup: true)))
         XCTAssertEqual(drawn.macros, [#"\k"#: "k"])
         let mathML = try engine.render(.init(tex: #"\gdef\k{k}"#, output: .presentationMathML))
@@ -478,16 +478,16 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
     }
 
     func testArrayStretchScalesTableRowsAsKaTeXDoes() throws {
-        let engine = HeadlessEngine()
+        let engine = FormulaRenderer()
         func extent(_ tex: String, _ options: RenderOptions = .init(),
-                    _ output: HeadlessOutput = .svg(.kaTeXFonts)) throws -> Double {
+                    _ output: OutputFormat = .svg(.kaTeXFonts)) throws -> Double {
             let rendered = try engine.render(.init(tex: tex, output: output, pointSize: 100, options: options))
             let metrics = try XCTUnwrap(rendered.metrics)
             return (metrics.ascent.value + metrics.descent.value) / 100
         }
         let array = #"\begin{array}{cc}a&b\\c&d\end{array}"#
         // Two rows of 1.2em struts: KaTeX's 2.4em, then 3.6em at 1.5.
-        for output in [HeadlessOutput.svg(.kaTeXFonts), .svg(.openType)] {
+        for output in [OutputFormat.svg(.kaTeXFonts), .svg(.stixTwo)] {
             let plain = try extent(array, .init(), output)
             XCTAssertEqual(try extent(#"\def\arraystretch{1.5}"# + array, .init(), output), plain * 1.5, accuracy: 0.001)
             XCTAssertEqual(try extent(array, .init(macros: [#"\arraystretch"#: "1.5"]), output), plain * 1.5, accuracy: 0.001)
@@ -502,7 +502,7 @@ final class HeadlessRenderOptionsLinuxTests: XCTestCase {
         XCTAssertEqual(try extent(#"\def\arraystretch{2}"# + cases), try extent(cases), accuracy: 0.001)
         for value in ["0", "x", "-1"] {
             XCTAssertThrowsError(try extent(#"\def\arraystretch{"# + value + "}" + array)) { error in
-                XCTAssertEqual((error as? HeadlessFailure)?.diagnostics.first?.message, "Invalid \\arraystretch: " + value)
+                XCTAssertEqual((error as? RenderFailure)?.diagnostics.first?.message, "Invalid \\arraystretch: " + value)
             }
         }
     }

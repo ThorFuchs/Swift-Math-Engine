@@ -14,7 +14,7 @@ Each case keeps the modes (inline, display) in which KaTeX accepts it. A case is
 
 This measures source acceptance and MathML export. It does not compare the output with KaTeX.
 
-The native renderer has its own measurement on macOS (see below). There, a case is covered for a backend when the public `HeadlessEngine` draws it as PDF with that backend. The KaTeX fonts, OpenType (STIX Two) and IBM Plex each have a ledger: [ledger-native-katex-fonts.json](../../Docs/Coverage/ledger-native-katex-fonts.json), [ledger-native-opentype.json](../../Docs/Coverage/ledger-native-opentype.json) and [ledger-native-ibm-plex.json](../../Docs/Coverage/ledger-native-ibm-plex.json).
+The native renderer has its own measurement on macOS (see below). There, a case is covered for a backend when the public `FormulaRenderer` draws it as PDF with that backend. The KaTeX fonts, OpenType (STIX Two) and IBM Plex each have a ledger: [ledger-native-katex-fonts.json](../../Docs/Coverage/ledger-native-katex-fonts.json), [ledger-native-opentype.json](../../Docs/Coverage/ledger-native-opentype.json) and [ledger-native-ibm-plex.json](../../Docs/Coverage/ledger-native-ibm-plex.json).
 
 ## Golden corpus
 

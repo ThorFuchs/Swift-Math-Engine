@@ -12,7 +12,7 @@ enum D02HostIntegrationExamples {
     @MainActor
     static func viewIfCurrent(_ result: EngineObservation,
                               currentToken: RequestToken, currentRequest: CompileRequest,
-                              artifact: QuartzPDFArtifact?, accessibilityDescription: String,
+                              artifact: RenderedFormula?, accessibilityDescription: String,
                               drawDiagnostics: [Diagnostic] = []) throws -> MathFormulaView? {
         guard result.token == currentToken, result.request == currentRequest else { return nil }
         return try MathFormulaView(outcome: result.native, artifact: artifact,

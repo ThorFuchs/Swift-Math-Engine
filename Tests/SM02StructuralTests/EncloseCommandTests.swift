@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's \cancel, \bcancel, \xcancel, \sout, \angl and \phase
 /// (src/functions/enclose.ts).

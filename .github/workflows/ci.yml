@@ -1,6 +1,5 @@
 name: CI
-# General gate for every push and pull request. The SM-numbered workflows remain
-# milestone qualification records and are not replaced by this one.
+# General gate for every push and pull request.
 on:
   push:
   pull_request:
@@ -27,12 +26,25 @@ jobs:
           apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
           swift --version
           python3 --version
+      - name: No unchecked trap sites
+        run: python3 Scripts/CI/crash-sites.py
       - name: Build and test
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           bash Scripts/CI/test.sh
       - name: Downstream floor client (portable products)
         run: bash Scripts/CI/platform-floor-client.sh
+      - name: Public API baseline
+        run: python3 Tools/API/api.py --out "$RUNNER_TEMP/api"
+      - name: Keep the public API lists
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-api-linux
+          path: ${{ runner.temp }}/api
+          if-no-files-found: ignore
+      - name: DocC documentation
+        run: bash Scripts/CI/docs.sh
   coverage:
     name: KaTeX coverage gate (Linux)
     runs-on: ubuntu-24.04
@@ -104,6 +116,17 @@ jobs:
         run: bash Scripts/CI/test.sh
       - name: Downstream floor client (macOS 15 and iOS 18 Simulator)
         run: bash Scripts/CI/platform-floor-client.sh
+      - name: Public API baseline
+        run: python3 Tools/API/api.py --out "$RUNNER_TEMP/api"
+      - name: Keep the public API lists
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-api-macos
+          path: ${{ runner.temp }}/api
+          if-no-files-found: ignore
+      - name: DocC documentation
+        run: bash Scripts/CI/docs.sh
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
     runs-on: xcode-27

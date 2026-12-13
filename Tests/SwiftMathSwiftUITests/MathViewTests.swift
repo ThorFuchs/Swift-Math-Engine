@@ -4,9 +4,9 @@ import SwiftMathSwiftUI
 
 @MainActor final class MathViewTests: XCTestCase {
     func testDrawsOnEveryBackendAndReportsFailures() {
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
-            XCTAssertNil(MathView(#"\frac{a}{b}+\text{ and } \sqrt{x}"#, mode: .display, backend: backend).renderingFailure)
-            XCTAssertNil(MathView(#"\sum_{k=1}^n k^2"#, backend: backend, pointSize: 14).renderingFailure)
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+            XCTAssertNil(MathView(#"\frac{a}{b}+\text{ and } \sqrt{x}"#, mode: .display, font: backend).renderingFailure)
+            XCTAssertNil(MathView(#"\sum_{k=1}^n k^2"#, font: backend, pointSize: 14).renderingFailure)
         }
         XCTAssertEqual(MathView(#"\frac{a"#).renderingFailure?.stage, .source)
     }

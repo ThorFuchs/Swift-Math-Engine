@@ -166,10 +166,10 @@ extension Worker {
 
     func braceLabel(_ node: NotationNode, base: Box, lower: Box?, upper: Box?, kind: DecorationKind, style: Style) throws -> Box {
         let above = kind.placement == .above
-        guard (above && lower == nil && upper != nil) || (!above && upper == nil && lower != nil) else {
+        guard let label = above ? upper : lower, above ? lower == nil : upper == nil else {
             throw unsupported(node, "Brace label requires the real matching-side child; mixed scripts require nested ownership")
         }
-        let label = above ? upper! : lower!, em = nominal * style.multiplier
+        let em = nominal * style.multiplier
         let width = max(base.width, label.width)
         var result = Box(); result.atom = .inner; result.width = width
         result.add(base, x: (width - base.width) / 2, y: 0)

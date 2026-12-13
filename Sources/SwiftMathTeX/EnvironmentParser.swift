@@ -437,19 +437,19 @@ extension CompatibilityParser {
             throw TeXFailure(code: .unsupportedFeature, message: "Preamble rule lies beyond the effective authored column boundary", range: at.start..<at.end)
         }
         if (environment == .subarray || environment == .gathered), columns > 1 {
-            let offending = plan.rows.first { $0.count > 1 }![1].lowerBound - 1
+            let offending = (plan.rows.first { $0.count > 1 }?[1].lowerBound ?? 1) - 1
             throw environmentFailure(.invalidSyntax, "This environment permits only one expression per row", at: offending)
         }
         if let alignmentPairs, columns > alignmentPairs * 2 {
-            let offending = plan.rows.first { $0.count > alignmentPairs * 2 }![alignmentPairs * 2].lowerBound - 1
+            let offending = (plan.rows.first { $0.count > alignmentPairs * 2 }?[alignmentPairs * 2].lowerBound ?? 1) - 1
             throw environmentFailure(.invalidSyntax, "Alignedat has more explicit columns than its pair count", at: offending)
         }
         if environment.isCases, columns > 2 {
-            let offending = plan.rows.first { $0.count > 2 }![2].lowerBound - 1
+            let offending = (plan.rows.first { $0.count > 2 }?[2].lowerBound ?? 1) - 1
             throw environmentFailure(.unsupportedFeature, "Cases supports at most two explicit columns", at: offending)
         }
         if environment.isArray, columns > preamble.count {
-            let offending = plan.rows.first { $0.count > preamble.count }![preamble.count].lowerBound - 1
+            let offending = (plan.rows.first { $0.count > preamble.count }?[preamble.count].lowerBound ?? 1) - 1
             throw environmentFailure(.invalidSyntax, "Array has more explicit columns than its preamble", at: offending)
         }
         let delimiters: (String, String)?

@@ -13,7 +13,7 @@ import SwiftMathQuartz
 final class QuartzRendererTests: XCTestCase {
     func testViewportPreservesAdvanceOverhangAndBaseline() throws {
         let list = try ContractFixtures.radicalBaselineDisplayList()
-        let v = try FormulaViewport(metrics: list.metrics, scale: 2, padding: 3)
+        let v = try RenderedFormula.Viewport(metrics: list.metrics, scale: 2, padding: 3)
         XCTAssertEqual(v.mathBounds, CGRect(x: -6, y: -5, width: 43, height: 30))
         XCTAssertEqual(v.size, CGSize(width: 92, height: 66))
         XCTAssertEqual(v.baseline, CGPoint(x: 15, y: 53))
@@ -24,10 +24,10 @@ final class QuartzRendererTests: XCTestCase {
         XCTAssertEqual(CGPoint(x: -6, y: 25).applying(v.transform(to: .topLeftYDown)), CGPoint(x: 3, y: 3))
         XCTAssertEqual(CGPoint.zero.applying(v.transform(to: .bottomLeftYUp)), CGPoint(x: 15, y: 13))
         for scale in [0, -1, Double.infinity, Double.nan] {
-            XCTAssertThrowsError(try FormulaViewport(metrics: list.metrics, scale: scale))
+            XCTAssertThrowsError(try RenderedFormula.Viewport(metrics: list.metrics, scale: scale))
         }
-        XCTAssertThrowsError(try FormulaViewport(metrics: list.metrics, padding: -1))
-        XCTAssertThrowsError(try FormulaViewport(metrics: list.metrics, scale: .greatestFiniteMagnitude))
+        XCTAssertThrowsError(try RenderedFormula.Viewport(metrics: list.metrics, padding: -1))
+        XCTAssertThrowsError(try RenderedFormula.Viewport(metrics: list.metrics, scale: .greatestFiniteMagnitude))
     }
 
     func testReleasedFixturesDrawWithExactFontReceipts() throws {
@@ -35,7 +35,7 @@ final class QuartzRendererTests: XCTestCase {
         defer { try? fonts.close() }
         for list in try [ContractFixtures.glyphRuleDisplayList(), ContractFixtures.radicalBaselineDisplayList()] {
             let bitmap = try Bitmap(width: 240, height: 280)
-            let viewport = try FormulaViewport(metrics: list.metrics, scale: 4, padding: 12)
+            let viewport = try RenderedFormula.Viewport(metrics: list.metrics, scale: 4, padding: 12)
             let receipt = try QuartzRenderer.draw(list, in: bitmap.context, fonts: fonts, viewport: viewport,
                 coordinates: .topLeftYDown, foreground: CGColor(gray: 0, alpha: 1))
             XCTAssertEqual(receipt.displayList, list)
@@ -51,7 +51,7 @@ final class QuartzRendererTests: XCTestCase {
         let fonts = try PinnedKaTeXFontFixture()
         defer { try? fonts.close() }
         let list = try ContractFixtures.radicalBaselineDisplayList()
-        let viewport = try FormulaViewport(metrics: list.metrics, scale: 2, padding: 4)
+        let viewport = try RenderedFormula.Viewport(metrics: list.metrics, scale: 2, padding: 4)
         let down = try Bitmap(width: 94, height: 68)
         let up = try Bitmap(width: 94, height: 68)
         up.context.translateBy(x: 0, y: viewport.size.height)
@@ -64,7 +64,7 @@ final class QuartzRendererTests: XCTestCase {
         let backing = try Bitmap(width: 94, height: 68)
         backing.context.scaleBy(x: 2, y: 2)
         try QuartzRenderer.draw(list, in: backing.context, fonts: fonts,
-            viewport: FormulaViewport(metrics: list.metrics, padding: 2), coordinates: .topLeftYDown,
+            viewport: RenderedFormula.Viewport(metrics: list.metrics, padding: 2), coordinates: .topLeftYDown,
             foreground: CGColor(gray: 0, alpha: 1))
         XCTAssertEqual(down.bytes, backing.bytes)
         XCTAssertEqual(list.metrics.advance.value, 32)
@@ -85,7 +85,7 @@ final class QuartzRendererTests: XCTestCase {
             ])
         let bitmap = try Bitmap(width: 100, height: 80)
         try QuartzRenderer.draw(list, in: bitmap.context, fonts: fonts,
-            viewport: FormulaViewport(metrics: list.metrics, scale: 2), coordinates: .topLeftYDown,
+            viewport: RenderedFormula.Viewport(metrics: list.metrics, scale: 2), coordinates: .topLeftYDown,
             foreground: CGColor(red: 1, green: 0, blue: 0, alpha: 1))
         if let directory = ProcessInfo.processInfo.environment["RHOE_D_EVIDENCE_DIRECTORY"] {
             try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
@@ -111,7 +111,7 @@ final class QuartzRendererTests: XCTestCase {
         context.addRect(CGRect(x: 70, y: 70, width: 10, height: 10))
         let ctm = context.ctm, text = context.textMatrix, position = context.textPosition
         let path = context.path?.boundingBoxOfPath
-        let viewport = try FormulaViewport(metrics: list.metrics)
+        let viewport = try RenderedFormula.Viewport(metrics: list.metrics)
         try QuartzRenderer.draw(list, in: context, fonts: fonts, viewport: viewport,
                                coordinates: .topLeftYDown, foreground: CGColor(gray: 0, alpha: 1))
         XCTAssertEqual(context.ctm, ctm)
@@ -131,7 +131,7 @@ final class QuartzRendererTests: XCTestCase {
         let list = try ContractFixtures.glyphRuleDisplayList()
         let fonts = try PinnedKaTeXFontFixture()
         let bitmap = try Bitmap(width: 100, height: 100)
-        let viewport = try FormulaViewport(metrics: list.metrics)
+        let viewport = try RenderedFormula.Viewport(metrics: list.metrics)
         let mismatch = try FontClosure(resolution: list.resources.resolution, fonts: list.resources.fonts,
                                        stage: .observed)
         let wrong = try DisplayList(profile: list.profile, resources: mismatch, metrics: list.metrics,
@@ -152,12 +152,12 @@ final class QuartzRendererTests: XCTestCase {
         for mode in [FaultProvider.Mode.skipped, .twice, .wrongSize, .wrongReceipt] {
             let bitmap = try Bitmap(width: 100, height: 100)
             XCTAssertThrowsError(try QuartzRenderer.draw(list, in: bitmap.context,
-                fonts: FaultProvider(base: fonts, mode: mode), viewport: FormulaViewport(metrics: list.metrics),
+                fonts: FaultProvider(base: fonts, mode: mode), viewport: RenderedFormula.Viewport(metrics: list.metrics),
                 coordinates: .topLeftYDown, foreground: CGColor(gray: 0, alpha: 1))) { error in
                 guard let error = error as? QuartzDrawingError else { return XCTFail("Unstructured error: \(error)") }
                 let diagnostic = error.diagnostic(sourceProfile: .katex019)
                 XCTAssertEqual(diagnostic.code, .resourceMismatch)
-                XCTAssertEqual(diagnostic.backend, .quartz)
+                XCTAssertEqual(diagnostic.component, .drawing)
                 XCTAssertEqual(diagnostic.severity, .error)
             }
             XCTAssertEqual(bitmap.nontransparentPixelCount, 0)

@@ -1,5 +1,11 @@
 /// KaTeX's render options (https://katex.org/docs/options), shared by every
 /// output. The display mode and the budgets are separate parameters.
+///
+/// There is no `strict` option. KaTeX's non-strict constructs that SwiftMath
+/// implements, such as a trailing `%` comment, are accepted without a
+/// warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in
+/// math mode (an `é` outside `\text`) are rejected as unsupported, where
+/// KaTeX's default accepts them with a warning.
 public struct RenderOptions: Sendable, Hashable {
     /// Macros available to every formula, as in KaTeX's `macros`: a name such
     /// as `\RR` and its replacement text, with `#1` to `#9` for arguments.
@@ -47,6 +53,7 @@ public struct RenderOptions: Sendable, Hashable {
     /// definitions on, to be passed to the next formula.
     public var globalGroup: Bool
 
+    /// Options with KaTeX's defaults, except where an argument is given.
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
                 provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
                 maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false,
@@ -92,14 +99,15 @@ public struct RenderOptions: Sendable, Hashable {
         guard !maxSize.isNaN, !minRuleThickness.isNaN, minRuleThickness.isFinite else {
             throw ContractError.invalid("maxSize and minRuleThickness must be numbers")
         }
-        for command in trust.commands where !TrustPolicy.commands.contains(command) {
+        for command in trust.commands where !TrustPolicy.trustableCommands.contains(command) {
             throw ContractError.invalid("Not a command that needs trust: " + command)
         }
     }
 
     /// The colour as `#rrggbb`, or nil.
     package static func hexColor(_ text: String) -> String? {
-        guard text.hasPrefix("#"), text.dropFirst().allSatisfy(\.isHexDigit) else { return nil }
+        // ASCII only: Character.isHexDigit also accepts fullwidth digits.
+        guard text.hasPrefix("#"), text.dropFirst().allSatisfy({ $0.isASCII && $0.isHexDigit }) else { return nil }
         let digits = text.dropFirst().lowercased()
         switch digits.count {
         case 6: return "#" + digits

@@ -3,10 +3,10 @@ import XCTest
 import SwiftMathNative
 
 /// SVG output draws the same display list as PDF and PNG, as outlines.
-final class HeadlessSVGTests: XCTestCase {
+final class RendererSVGTests: XCTestCase {
     func testSVGOnEveryBackend() throws {
-        let engine = HeadlessEngine()
-        for backend in [HeadlessBackend.kaTeXFonts, .openType, .ibmPlex] {
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
             for source in [#"\frac{a}{b}+\sqrt{x^2}"#, #"\text{area } \pi r^2"#] {
                 let svg = try engine.render(.init(tex: source, output: .svg(backend)))
                 let pdf = try engine.render(.init(tex: source, output: .pdf(backend)))

@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathStructural", "SwiftMathNative"'
+portable_products='"SwiftMathML", "SwiftMathNative"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -42,7 +42,7 @@ let package = Package(
 MANIFEST
 
 cat > "$work/Sources/FloorClient/FloorClient.swift" <<'SOURCE'
-import SwiftMathStructural
+import SwiftMathML
 
 public func floorClientMathML(_ tex: String) throws -> MathMLDocument {
     try MathMLEngine().render(tex, mode: .display, budgets: EngineBudgets())
@@ -54,8 +54,8 @@ import SwiftMathNative
 
 /// The same public drawing API on every platform.
 public func floorClientSVG(_ tex: String) throws -> Data {
-    let result = try HeadlessEngine().render(.init(tex: tex, mode: .display, output: .svg(.ibmPlex)))
-    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.backend)
+    let result = try FormulaRenderer().render(.init(tex: tex, mode: .display, output: .svg(.ibmPlex)))
+    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.font, result.revision)
     return result.data
 }
 SOURCE
@@ -66,23 +66,23 @@ import SwiftMathNative
 import SwiftMathSwiftUI
 
 /// Referencing the native entry points forces the full native closure to link.
-public func floorClientPDF(_ tex: String) throws -> QuartzPDFArtifact? {
-    let request = HeadlessRequest(tex: tex, mode: .inline, output: .pdf(.openType), pointSize: 17,
-                                  foreground: HeadlessColor(red: 0, green: 0, blue: 0))
+public func floorClientPDF(_ tex: String) throws -> RenderedFormula? {
+    let request = RenderRequest(tex: tex, mode: .inline, output: .pdf(.stixTwo), pointSize: 17,
+                                  foreground: RGBAColor(red: 0, green: 0, blue: 0))
     do {
-        return try HeadlessEngine(openTypeResources: .packaged).render(request).nativePDF
-    } catch let failure as HeadlessFailure {
+        return try FormulaRenderer(fontResources: .packaged).render(request).renderedFormula
+    } catch let failure as RenderFailure {
         _ = (failure.stage, failure.message, failure.diagnostics.map(\.message))
         throw failure
     }
 }
 
-@MainActor public func floorClientView(_ artifact: QuartzPDFArtifact) -> some View {
-    MathDisplayListView(artifact: artifact, accessibilityDescription: "formula")
+@MainActor public func floorClientView(_ artifact: RenderedFormula) -> some View {
+    RenderedFormulaView(artifact, accessibilityLabel: "formula")
 }
 
 @MainActor public func floorClientMathView(_ tex: String) -> some View {
-    MathView(tex, mode: .display, backend: .kaTeXFonts, pointSize: 17)
+    MathView(tex, mode: .display, font: .kaTeXFonts, pointSize: 17)
 }
 #endif
 SOURCE

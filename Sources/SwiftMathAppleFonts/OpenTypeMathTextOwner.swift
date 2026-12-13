@@ -41,7 +41,8 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         do {
             var selected: [OpenTypeTextFace: OpenTypeStyledTextShaper] = [:]
             for face in mathFace.textFaces {
-                selected[face] = try OpenTypeStyledTextShaper(data: textData[face]!, face: face, pointSize: nominalSize.value)
+                guard let data = textData[face] else { throw ContractError.invalid("Missing text face \(face)") }
+                selected[face] = try OpenTypeStyledTextShaper(data: data, face: face, pointSize: nominalSize.value)
             }
             closure = try FontClosure(resolution: .openTypeSharedMathText(identity),
                 fonts: [identity.font] + mathFace.textFaces.map { try $0.resource() }, stage: .observed)

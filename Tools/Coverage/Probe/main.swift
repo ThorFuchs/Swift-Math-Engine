@@ -4,7 +4,7 @@
 // Usage: CoverageProbe <corpus.jsonl> <results.jsonl>
 import Foundation
 import SwiftMathDigest
-import SwiftMathStructural
+import SwiftMathML
 
 struct Case: Decodable { let source: String; let modes: [String] }
 struct Result: Encodable, Sendable { let source: String; let mode: String; let ok: Bool; let stage: String?; let message: String?; let milliseconds: Int; var digest: String? = nil; var markup: String? = nil }

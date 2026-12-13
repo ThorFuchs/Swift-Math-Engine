@@ -41,15 +41,15 @@ package final class MathEngine {
         return result
     }
     package func export(_ notation: ValidatedNotationDocument, target: CoreTarget = .candidate2025) throws -> CoreExportOutcome {
-        guard let exporter else { return .unavailable([missing(.core)]) }
+        guard let exporter else { return .unavailable([missing(.mathML)]) }
         let result = try exporter.export(notation, target: target)
         if case .exported(let bundle) = result, bundle.notation != notation || bundle.coreSnapshot != target {
             throw ContractError.invalid("Exporter dependency returned different notation/target")
         }
         return result
     }
-    private func missing(_ backend: Backend) -> Diagnostic {
-        .init(code: .unsupportedFeature, severity: .error, backend: backend, sourceProfile: .katex019,
-              message: "No \(backend.rawValue) implementation is installed in this engine instance")
+    private func missing(_ component: Diagnostic.Component) -> Diagnostic {
+        .init(code: .unsupportedFeature, severity: .error, component: component, sourceProfile: .katex019,
+              message: "No \(component.rawValue) implementation is installed in this engine instance")
     }
 }

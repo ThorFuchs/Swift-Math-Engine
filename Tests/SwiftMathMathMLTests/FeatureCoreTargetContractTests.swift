@@ -154,7 +154,7 @@ private enum M05FeatureXML {
         }
         let features = doc.draft.nodes.filter { $0.decorationIntent != nil || $0.generalizedFractionIntent != nil }
         if !features.isEmpty {
-            let warnings = bundle.diagnostics.filter { $0.code == .fidelityLoss && $0.severity == .warning && $0.backend == .core && $0.featureID == "core-features" }
+            let warnings = bundle.diagnostics.filter { $0.code == .fidelityLoss && $0.severity == .warning && $0.component == .mathML && $0.featureID == "core-features" }
             try m02Require(!warnings.isEmpty, "Required explicit core-features warning, not inherited table warning")
             var remainingSpans = doc.budgets.tokens
             for warning in warnings {
@@ -286,7 +286,7 @@ struct M05FeatureCoreTargetContractTests {
                     guard case .unsupported(let errors) = outcome else { throw M02RuleError(description: "Expected unsupported, no partial bundle") }
                     diagnostics = errors
                 }
-                try m02Require(diagnostics.contains { $0.backend == .core && $0.severity == .error && $0.code == rejection }, "Exact Core rejection class")
+                try m02Require(diagnostics.contains { $0.component == .mathML && $0.severity == .error && $0.code == rejection }, "Exact Core rejection class")
                 if rejection == .unsupportedFeature {
                     let errors = diagnostics.filter { $0.code == .unsupportedFeature && $0.severity == .error }
                     try m02Require(errors.allSatisfy { !$0.spans.isEmpty && $0.sourceProfile == doc.draft.sources.primary.profile }, "Unsupported feature keeps original source qualification")

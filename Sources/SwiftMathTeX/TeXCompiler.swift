@@ -38,7 +38,7 @@ package struct TeXCompiler: CompatibilityCompiling {
     package func compile(_ request: CompileRequest) throws -> CompileOutcome {
         let source = request.sources.primary
         func reject(_ code: Diagnostic.Code, _ message: String, _ range: Range<Int>) -> CompileOutcome {
-            .rejected([.init(code: code, severity: .error, backend: .source, sourceProfile: source.profile,
+            .rejected([.init(code: code, severity: .error, component: .source, sourceProfile: source.profile,
                 spans: [.init(source: source.key, start: range.lowerBound, end: range.upperBound)], message: message)])
         }
         guard request.registry == registry.identity, source.profile == registry.manifest.sourceProfile else {
@@ -56,16 +56,17 @@ package struct TeXCompiler: CompatibilityCompiling {
         do {
             try request.sources.validate(budgets: request.budgets)
             let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens)
-            parser = try CompatibilityParser(request: request, registry: registry, lexer: lexer,
+            let built = try CompatibilityParser(request: request, registry: registry, lexer: lexer,
                                               compilerRevision: producerRevision, fontRecipes: fontRecipes,
                                               textConstructionEnabled: true, expandMacros: true)
-            return .compiled(try parser!.run())
+            parser = built
+            return .compiled(try built.run())
         } catch let failure as TeXFailure {
             return reject(failure.code, failure.message, failure.range)
         } catch ContractError.limitExceeded(let budget) {
             return reject(.resourceExhausted, "Notation/source budget exhausted: " + budget, parser?.currentRange ?? 0..<0)
         } catch ContractError.invalid(let message) {
-            return .rejected([.init(code: .invalidNotation, severity: .error, backend: .notation,
+            return .rejected([.init(code: .invalidNotation, severity: .error, component: .notation,
                 sourceProfile: source.profile, spans: [], message: message)])
         }
     }
@@ -147,18 +148,17 @@ final class CompatibilityParser {
         let expansion = !expandMacros ? nil
             : try TeXExpansionStage.expansion(authored, source: request.sources.primary, budgets: request.budgets,
                                               maxExpand: maxExpand, globalGroup: request.globalGroup)
-        let tape = expansion == nil ? authored
-            : try EquationTagStage.apply(KaTeXBuiltinMacroStage.expand(
-                expansion!.tape,
+        let tape = try expansion.map { expansion in try EquationTagStage.apply(KaTeXBuiltinMacroStage.expand(
+                expansion.tape,
                 budgets: request.budgets, display: request.mode == .display, macros: request.macros,
                 trust: request.trust, errorColor: request.errorColor, maxExpand: maxExpand,
-                expanded: expansion!.expansions, family: { spelling in
+                expanded: expansion.expansions, family: { spelling in
                     switch symbols[Array(spelling.utf8)]?.atomClass {
                     case .binary: .binary
                     case .relation: .relation
                     default: nil
                     }
-                }), display: request.mode == .display, budgets: request.budgets)
+                }), display: request.mode == .display, budgets: request.budgets) } ?? authored
         self.tokenTape = tape; self.tokens = tape.tokens; self.limit = tape.tokens.count
         self.symbols = symbols
         self.commands = Dictionary(uniqueKeysWithValues: registry.manifest.commands.map { ($0.spelling, $0) })

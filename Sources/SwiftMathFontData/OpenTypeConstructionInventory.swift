@@ -43,7 +43,7 @@ package struct OpenTypeConstructionInventory: Encodable, Sendable {
         }
         var container = encoder.container(keyedBy:CodingKeys.self)
         try container.encode("W19.C.construction-inventory.v1",forKey:.revision)
-        try container.encode(constructions.keys.sorted().map { Entry(logicalScalar:$0,construction:constructions[$0]!) },forKey:.constructions)
+        try container.encode(constructions.sorted { $0.key < $1.key }.map { Entry(logicalScalar:$0.key,construction:$0.value) },forKey:.constructions)
         try container.encode(glyphs,forKey:.glyphs)
     }
 }

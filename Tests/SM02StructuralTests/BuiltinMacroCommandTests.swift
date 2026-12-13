@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's builtin macros (src/macros.ts) and its kerns (src/functions/kern.ts).
 final class BuiltinMacroCommandTests: XCTestCase {

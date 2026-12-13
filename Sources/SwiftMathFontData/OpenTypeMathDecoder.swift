@@ -36,7 +36,7 @@ package final class OpenTypeMathDecoder {
         try r.span(0, 10)
         let major = try r.u16(0), minor = try r.u16(2)
         guard major == 1 && minor == 0 else { throw OpenTypeDecodeFailure.unsupported("MATH version") }
-        let c = try r.child(0, field: 4, minimum: 10)!
+        let c = try r.required(0, field: 4, minimum: 10)
         let g = try r.child(0, field: 6, minimum: 10, required: false)
         let v = try r.child(0, field: 8, minimum: 10, required: false)
         return try .init(version: "1.0", constants: constants(c), glyphInfo: g.map { try glyphInfo($0) },
@@ -92,7 +92,7 @@ package final class OpenTypeMathDecoder {
         }
         if count * bits % 16 != 0 {
             let padding = 16 - count * bits % 16
-            try otRequire((packed.last! & ((1 << padding) - 1)) == 0, "Device nonzero padding")
+            try otRequire(((packed.last ?? 0) & ((1 << padding) - 1)) == 0, "Device nonzero padding")
         }
         return .init(offset: p, format: format, first: first, last: last, packedWords: packed, deltas: deltas)
     }
@@ -115,7 +115,7 @@ package final class OpenTypeMathDecoder {
     func valueInfo(_ p: Int) throws -> OpenTypeRawValueInfo {
         let count = try r.u16(p + 2), size = 4 + 4 * count
         try r.array(p + 4, count: count, stride: 4, budget: budget)
-        let c = try coverage(r.child(p, field: 0, minimum: size)!, expected: count)
+        let c = try coverage(r.required(p, field: 0, minimum: size), expected: count)
         var result: [OpenTypeRawGlyphValue] = []
         for i in 0..<count {
             result.append(try .init(glyph: c.glyphs[i], value: value(p + 4 + 4 * i, parent: p, minimum: size)))
@@ -136,7 +136,7 @@ package final class OpenTypeMathDecoder {
     func kernInfo(_ p: Int) throws -> OpenTypeRawKernInfo {
         let count = try r.u16(p + 2), size = 4 + 8 * count
         try r.array(p + 4, count: count, stride: 8, budget: budget)
-        let c = try coverage(r.child(p, field: 0, minimum: size)!, expected: count)
+        let c = try coverage(r.required(p, field: 0, minimum: size), expected: count)
         let names = ["TopRight", "TopLeft", "BottomRight", "BottomLeft"]
         var records: [OpenTypeRawGlyphKerns] = []
         for i in 0..<count {
@@ -193,9 +193,11 @@ package final class OpenTypeMathDecoder {
         try r.array(p + 10, count: vc + hc, stride: 2, budget: budget)
         let v = try r.child(p, field: 2, minimum: size, required: vc > 0), h = try r.child(p, field: 4, minimum: size, required: hc > 0)
         let cv = try v.map { try coverage($0, expected: vc) }, ch = try h.map { try coverage($0, expected: hc) }
+        let vGlyphs = cv?.glyphs ?? [], hGlyphs = ch?.glyphs ?? []
+        try otRequire(vGlyphs.count == vc && hGlyphs.count == hc, "variant coverage count")
         var vertical: [OpenTypeRawConstruction] = [], horizontal: [OpenTypeRawConstruction] = []
-        for i in 0..<vc { vertical.append(try construction(r.child(p, field: 10 + 2 * i, minimum: size)!, glyph: cv!.glyphs[i])) }
-        for i in 0..<hc { horizontal.append(try construction(r.child(p, field: 10 + 2 * vc + 2 * i, minimum: size)!, glyph: ch!.glyphs[i])) }
+        for i in 0..<vc { vertical.append(try construction(r.required(p, field: 10 + 2 * i, minimum: size), glyph: vGlyphs[i])) }
+        for i in 0..<hc { horizontal.append(try construction(r.required(p, field: 10 + 2 * vc + 2 * i, minimum: size), glyph: hGlyphs[i])) }
         return .init(minConnectorOverlap: overlap, verticalCoverage: cv, horizontalCoverage: ch, vertical: vertical, horizontal: horizontal)
     }
 }

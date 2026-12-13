@@ -113,7 +113,7 @@ struct TeXLexer {
             } else {
                 let length = scalarLength(at: cursor)
                 let scalarText = String(decoding: bytes[cursor..<(cursor + length)], as: UTF8.self)
-                let scalar = scalarText.unicodeScalars.first!.value
+                let scalar = scalarText.unicodeScalars.first?.value ?? 0
                 guard scalar >= 0x21, scalar != 0x2028, scalar != 0x2029,
                       !(0xe000...0xf8ff).contains(scalar) else {
                     throw TeXFailure(code: .invalidSyntax, message: "Unexpected character", range: start..<(cursor + length))

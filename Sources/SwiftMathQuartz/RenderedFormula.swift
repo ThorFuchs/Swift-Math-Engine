@@ -3,18 +3,20 @@ import CoreGraphics
 import SwiftMathModel
 import SwiftMathNativeContracts
 
-/// Immutable vector bytes for PDF export and native replay. No CTFont/CGFont escapes.
-public struct QuartzPDFArtifact: Sendable {
+/// A formula drawn as a one-page PDF, with its fonts embedded.
+public struct RenderedFormula: Sendable {
+    /// The PDF.
     public let data: Data
     package let receipt: QuartzDrawReceipt
-    public let viewport: FormulaViewport
+    /// The frame of the page.
+    public let viewport: Viewport
 }
 
 extension QuartzRenderer {
     package static func pdf(_ list: DisplayList, fonts: any NativeFontAccess,
                            scale: Double = 1, padding: Double = 0,
-                           foreground: CGColor = CGColor(gray: 0, alpha: 1)) throws -> QuartzPDFArtifact {
-        let viewport = try FormulaViewport(metrics: list.metrics, scale: scale, padding: padding)
+                           foreground: CGColor = CGColor(gray: 0, alpha: 1)) throws -> RenderedFormula {
+        let viewport = try RenderedFormula.Viewport(metrics: list.metrics, scale: scale, padding: padding)
         guard viewport.size.width > 0, viewport.size.height > 0 else {
             throw ContractError.invalid("PDF requires a nonempty formula frame")
         }
@@ -30,7 +32,7 @@ extension QuartzRenderer {
                                    coordinates: .bottomLeftYUp, foreground: foreground)
             context.endPDFPage()
             context.closePDF()
-            return QuartzPDFArtifact(data: data as Data, receipt: receipt, viewport: viewport)
+            return RenderedFormula(data: data as Data, receipt: receipt, viewport: viewport)
         } catch {
             context.endPDFPage(); context.closePDF()
             throw error // Never publish partial bytes.

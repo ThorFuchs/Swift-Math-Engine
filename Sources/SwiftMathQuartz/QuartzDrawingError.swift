@@ -7,7 +7,7 @@ package struct QuartzDrawingError: Error, Sendable {
     package let message: String
 
     package func diagnostic(sourceProfile: SourceProfile, spans: [SourceSpan] = []) -> Diagnostic {
-        Diagnostic(code: code, severity: .error, backend: .quartz, sourceProfile: sourceProfile,
+        Diagnostic(code: code, severity: .error, component: .drawing, sourceProfile: sourceProfile,
                    spans: spans, message: message)
     }
 }

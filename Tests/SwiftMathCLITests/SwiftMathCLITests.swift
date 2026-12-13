@@ -32,19 +32,19 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(invalid.status, 2); XCTAssertTrue(invalid.err.contains("error:"))
         XCTAssertEqual(try run(["render", "-"], input: "x").status, 2)
         XCTAssertEqual(try run(["render", "--format", "gif"], input: "x").status, 2)
-        XCTAssertEqual(try run(["check", "--backend", "katex"], input: "x").status, 2)
+        XCTAssertEqual(try run(["check", "--font", "katex"], input: "x").status, 2)
     }
 
     func testEveryFormatOnEveryBackend() throws {
         for backend in ["katex", "stix", "plex"] {
-            let svg = try run(["render", "--format", "svg", "--backend", backend, "--display"], input: #"\sum_{k=1}^n \frac{1}{k^2}"#)
+            let svg = try run(["render", "--format", "svg", "--font", backend, "--display"], input: #"\sum_{k=1}^n \frac{1}{k^2}"#)
             XCTAssertEqual(svg.status, 0, svg.err)
             XCTAssertTrue(String(decoding: svg.out, as: UTF8.self).hasPrefix("<svg"))
-            let png = try run(["render", "--format", "png", "--backend", backend, "--scale", "3", "--background", "ffffff"],
+            let png = try run(["render", "--format", "png", "--font", backend, "--scale", "3", "--background", "ffffff"],
                               input: #"\text{area } \pi r^2"#)
             XCTAssertEqual(png.status, 0, png.err)
             XCTAssertEqual(Array(png.out.prefix(4)), [0x89, 0x50, 0x4e, 0x47])
-            let pdf = try run(["render", "--format", "pdf", "--backend", backend, "--color", "#1f4e79"], input: #"\sqrt{x}"#)
+            let pdf = try run(["render", "--format", "pdf", "--font", backend, "--color", "#1f4e79"], input: #"\sqrt{x}"#)
             XCTAssertEqual(pdf.status, 0, pdf.err)
             XCTAssertEqual(String(decoding: pdf.out.prefix(5), as: UTF8.self), "%PDF-")
         }
@@ -62,6 +62,6 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertTrue(result.out.isEmpty)
         XCTAssertTrue(try String(contentsOf: output, encoding: .utf8).contains("<mfrac"))
         XCTAssertTrue(FileManager.default.fileExists(atPath: css.path))
-        XCTAssertEqual(try run(["render", input.path, "--format", "mathml", "--backend", "plex"]).status, 2)
+        XCTAssertEqual(try run(["render", input.path, "--format", "mathml", "--font", "plex"]).status, 2)
     }
 }

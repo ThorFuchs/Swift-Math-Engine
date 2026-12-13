@@ -1,19 +1,27 @@
 import Foundation
 
-public struct SourceKey: Codable, Hashable, Sendable {
-    public let documentID: String
-    public let revision: UInt64
-    public init(documentID: String, revision: UInt64) {
+/// Names a formula's source inside the engine, so that diagnostics can say
+/// which source they refer to.
+package struct SourceKey: Codable, Hashable, Sendable {
+    package let documentID: String
+    package let revision: UInt64
+    package init(documentID: String, revision: UInt64) {
         self.documentID = documentID; self.revision = revision
     }
 }
 
-/// Half-open UTF-8 byte offsets; scalar boundaries, not UTF-16 or grapheme offsets.
+/// A range of a formula's source, as UTF-8 byte offsets.
+///
+/// The range is half-open: `start` is the first byte, `end` the byte after
+/// the last. Both fall on Unicode scalar boundaries. To get a Swift string
+/// range, index the source's `utf8` view.
 public struct SourceSpan: Codable, Hashable, Sendable {
-    public let source: SourceKey
+    package let source: SourceKey
+    /// The offset of the first byte.
     public let start: Int
+    /// The offset after the last byte.
     public let end: Int
-    public init(source: SourceKey, start: Int, end: Int) {
+    package init(source: SourceKey, start: Int, end: Int) {
         self.source = source; self.start = start; self.end = end
     }
 }

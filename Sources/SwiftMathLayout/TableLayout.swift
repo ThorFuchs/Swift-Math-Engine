@@ -226,7 +226,7 @@ struct TableLayoutGeometry {
         let verticalCountTotal = verticalRuleCounts.reduce(0, +)
         guard (horizontalDashed.isEmpty || horizontalDashed.count == horizontalCountTotal),
               (verticalDashed.isEmpty || verticalDashed.count == verticalCountTotal),
-              remainingDecorationOperations == nil || remainingDecorationOperations! >= 0,
+              (remainingDecorationOperations ?? 0) >= 0,
               !(horizontalDashed.contains(true) || verticalDashed.contains(true)) || remainingDecorationOperations != nil else {
             throw ContractError.invalid("Invalid selected decoration plan policy")
         }

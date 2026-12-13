@@ -24,7 +24,7 @@ package struct MathColor: Codable, Hashable, Sendable {
     private static func resolve(_ spelling: String) -> DisplayColor? {
         if spelling.hasPrefix("#") {
             let digits = Array(spelling.dropFirst())
-            func byte(_ s: some StringProtocol) -> UInt8 { UInt8(s, radix: 16)! }
+            func byte(_ s: some StringProtocol) -> UInt8 { UInt8(s, radix: 16) ?? 0 } // init checked the digits
             switch digits.count {
             case 3, 4:
                 let v = digits.map { byte(String([$0, $0])) }

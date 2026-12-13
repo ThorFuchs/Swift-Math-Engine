@@ -1,5 +1,5 @@
 import XCTest
-import SwiftMathStructural
+import SwiftMathML
 
 /// KaTeX's \fbox, \colorbox, \fcolorbox (src/functions/enclose.ts) and its
 /// \boxed macro.
