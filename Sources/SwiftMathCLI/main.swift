@@ -65,7 +65,7 @@ guard let command = args.first else { fail(usage, code: 2) }
 switch command {
 case "version":
     guard args.count == 1 else { fail("version takes no arguments", code: 2) }
-    print("swift-math 0.2.0-dev (KaTeX 0.19.1 input)")
+    print("swift-math 1.0.0-rc.1 (KaTeX 0.19.1 input)")
     exit(0)
 case "help", "--help", "-h":
     print(usage); exit(0)

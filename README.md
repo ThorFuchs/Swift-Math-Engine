@@ -8,7 +8,7 @@ Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, envi
 
 ## Development status
 
-`0.1.0` is an early development release. Its public API may change in any `0.x` minor release. The implementation and qualification records cover defined notation and layout profiles; they do not establish complete TeX, KaTeX or MathML compatibility.
+`1.0.0-rc.1` is the first release candidate of 1.0.0. Its public API is the one intended for 1.0; it changes before 1.0.0 only if the release candidate shows a problem, and the [changelog](CHANGELOG.md) will say so. From 1.0.0 on, a breaking change needs a new major version. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
 The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
@@ -17,7 +17,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "0.1.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.0.0-rc.1")
 ```
 
 | Product | Platforms | Entry point |
