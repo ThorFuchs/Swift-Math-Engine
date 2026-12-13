@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftHighlight
 import SwiftHighlightSwiftUI
 import SwiftHighlightEditor
-import SwiftMathGalleryEditing
+import SwiftMathEditing
 
 /// Write a formula and watch SwiftMath draw it as you type: in a LaTeX code
 /// editor that knows KaTeX's commands, on Liquid Glass, with every font if
@@ -19,8 +19,8 @@ struct PlaygroundView: View {
     @State private var showsMathML = false
     @Namespace private var glass
 
-    private var editing: PlaygroundEditing { PlaygroundEditing(display: model.playgroundDisplay) }
-    private var cursor: Int? { PlaygroundEditing.cursor(of: selection, in: model.playgroundSource) }
+    private var editing: FormulaEditing { FormulaEditing(display: model.playgroundDisplay) }
+    private var cursor: Int? { FormulaEditing.cursor(of: selection, in: model.playgroundSource) }
 
     var body: some View {
         ScrollView {
@@ -65,7 +65,7 @@ struct PlaygroundView: View {
             // it has with each edit, so it only gets new ones for its text.
             let found = editing.problems(in: settled)
             withAnimation(.smooth) { problems = found }
-            if settled == model.playgroundSource { diagnostics = PlaygroundEditing.diagnostics(found) }
+            if settled == model.playgroundSource { diagnostics = FormulaEditing.diagnostics(found) }
             if model.inspected?.id == "playground" {
                 model.inspected = InspectedFormula(id: "playground", source: settled, display: model.playgroundDisplay,
                                                   scale: GalleryModel.playgroundScale)
@@ -118,7 +118,7 @@ struct PlaygroundView: View {
         let source = model.playgroundSource
         if let cursor {
             if let help = editing.signature(in: source, at: cursor) {
-                Text(PlaygroundEditing.signatureText(help))
+                Text(FormulaEditing.signatureText(help))
                     .font(.system(.callout, design: .monospaced))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
@@ -157,9 +157,9 @@ struct PlaygroundView: View {
     }
 
     private func accept(_ suggestion: MathLanguageService.Suggestion, replacing range: Range<Int>) {
-        let (text, cursor) = PlaygroundEditing.accept(suggestion, replacing: range, in: model.playgroundSource)
+        let (text, cursor) = FormulaEditing.accept(suggestion, replacing: range, in: model.playgroundSource)
         model.playgroundSource = text
-        selection = PlaygroundEditing.selection(at: cursor, in: text)
+        selection = FormulaEditing.selection(at: cursor, in: text)
     }
 
     /// Every problem once, whichever fonts are shown; a click selects it.
@@ -168,7 +168,7 @@ struct PlaygroundView: View {
             ForEach(Array(problems.enumerated()), id: \.offset) { _, problem in
                 Button {
                     guard settled == model.playgroundSource else { return }
-                    selection = PlaygroundEditing.selection(of: problem.range, in: settled)
+                    selection = FormulaEditing.selection(of: problem.range, in: settled)
                 } label: {
                     Label(problem.message, systemImage: problem.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
                         .foregroundStyle(problem.severity == .error ? .red : .orange)

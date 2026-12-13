@@ -29,7 +29,9 @@ let package = Package(
     // drawing on Apple platforms. Every other target is package-internal.
     products: [
         .library(name: "SwiftMathML", targets: ["SwiftMathML"]),
-        .library(name: "SwiftMathLanguageService", targets: ["SwiftMathLanguageService"])
+        .library(name: "SwiftMathLanguageService", targets: ["SwiftMathLanguageService"]),
+        .library(name: "SwiftMathEditing", targets: ["SwiftMathEditing"]),
+        .library(name: "SwiftMathReference", targets: ["SwiftMathReference"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
@@ -69,6 +71,11 @@ let package = Package(
         .target(name: "SwiftMathLanguageService", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX"],
                 resources: [.process("Resources")]),
         .testTarget(name: "SwiftMathLanguageServiceTests", dependencies: ["SwiftMathLanguageService"]),
+        // A formula editor's logic without UI, and KaTeX's documented examples.
+        .target(name: "SwiftMathEditing", dependencies: ["SwiftMathLanguageService"]),
+        .testTarget(name: "SwiftMathEditingTests", dependencies: ["SwiftMathEditing"]),
+        .target(name: "SwiftMathReference", resources: [.process("Resources")]),
+        .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.

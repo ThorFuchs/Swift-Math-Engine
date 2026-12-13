@@ -1,0 +1,69 @@
+ReferenceCatalogue.Example.display: let display: Bool
+ReferenceCatalogue.Example.init(from:): init(from decoder: any Decoder) throws
+ReferenceCatalogue.Example.init(source:display:line:): init(source: String, display: Bool, line: Int)
+ReferenceCatalogue.Example.line: let line: Int
+ReferenceCatalogue.Example.source: let source: String
+ReferenceCatalogue.Example: conforms to Swift.Decodable
+ReferenceCatalogue.Example: conforms to Swift.Equatable
+ReferenceCatalogue.Example: conforms to Swift.Hashable
+ReferenceCatalogue.Example: conforms to Swift.Sendable
+ReferenceCatalogue.Example: struct Example
+ReferenceCatalogue.Group.examples: let examples: [Example]
+ReferenceCatalogue.Group.init(from:): init(from decoder: any Decoder) throws
+ReferenceCatalogue.Group.init(title:examples:): init(title: String, examples: [Example])
+ReferenceCatalogue.Group.title: let title: String
+ReferenceCatalogue.Group: conforms to Swift.Decodable
+ReferenceCatalogue.Group: conforms to Swift.Equatable
+ReferenceCatalogue.Group: conforms to Swift.Hashable
+ReferenceCatalogue.Group: conforms to Swift.Sendable
+ReferenceCatalogue.Group: struct Group
+ReferenceCatalogue.Page.file: let file: String
+ReferenceCatalogue.Page.id: let id: String
+ReferenceCatalogue.Page.init(from:): init(from decoder: any Decoder) throws
+ReferenceCatalogue.Page.init(id:title:file:sections:): init(id: String, title: String, file: String, sections: [Section])
+ReferenceCatalogue.Page.sections: let sections: [Section]
+ReferenceCatalogue.Page.title: let title: String
+ReferenceCatalogue.Page.webURL: var webURL: URL? { get }
+ReferenceCatalogue.Page: conforms to Swift.Decodable
+ReferenceCatalogue.Page: conforms to Swift.Equatable
+ReferenceCatalogue.Page: conforms to Swift.Hashable
+ReferenceCatalogue.Page: conforms to Swift.Identifiable
+ReferenceCatalogue.Page: conforms to Swift.Sendable
+ReferenceCatalogue.Page: struct Page
+ReferenceCatalogue.Section.count: var count: Int { get }
+ReferenceCatalogue.Section.groups: let groups: [Group]
+ReferenceCatalogue.Section.init(from:): init(from decoder: any Decoder) throws
+ReferenceCatalogue.Section.init(title:groups:): init(title: String, groups: [Group])
+ReferenceCatalogue.Section.title: let title: String
+ReferenceCatalogue.Section: conforms to Swift.Decodable
+ReferenceCatalogue.Section: conforms to Swift.Equatable
+ReferenceCatalogue.Section: conforms to Swift.Hashable
+ReferenceCatalogue.Section: conforms to Swift.Sendable
+ReferenceCatalogue.Section: struct Section
+ReferenceCatalogue.allExamples: var allExamples: [ReferenceExample] { get }
+ReferenceCatalogue.exampleCount: var exampleCount: Int { get }
+ReferenceCatalogue.examples(page:section:): func examples(page: String, section index: Int) -> [ReferenceExample]
+ReferenceCatalogue.examples(using:): func examples(using name: String) -> [ReferenceExample]
+ReferenceCatalogue.init(from:): init(from decoder: any Decoder) throws
+ReferenceCatalogue.init(katex:pages:): init(katex: String, pages: [Page])
+ReferenceCatalogue.katex: let katex: String
+ReferenceCatalogue.katexDocumentation: static let katexDocumentation: ReferenceCatalogue
+ReferenceCatalogue.pages: let pages: [Page]
+ReferenceCatalogue.source(_:uses:): static func source(_ source: String, uses name: String) -> Bool
+ReferenceCatalogue: conforms to Swift.Decodable
+ReferenceCatalogue: conforms to Swift.Equatable
+ReferenceCatalogue: conforms to Swift.Hashable
+ReferenceCatalogue: conforms to Swift.Sendable
+ReferenceCatalogue: struct ReferenceCatalogue
+ReferenceExample.display: let display: Bool
+ReferenceExample.group: let group: String
+ReferenceExample.id: let id: String
+ReferenceExample.init(id:source:display:page:section:group:): init(id: String, source: String, display: Bool, page: String, section: String, group: String)
+ReferenceExample.page: let page: String
+ReferenceExample.section: let section: String
+ReferenceExample.source: let source: String
+ReferenceExample: conforms to Swift.Equatable
+ReferenceExample: conforms to Swift.Hashable
+ReferenceExample: conforms to Swift.Identifiable
+ReferenceExample: conforms to Swift.Sendable
+ReferenceExample: struct ReferenceExample

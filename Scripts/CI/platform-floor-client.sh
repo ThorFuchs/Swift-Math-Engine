@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService"'
+portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -59,6 +59,18 @@ public func floorClientEditor(_ tex: String) -> Int {
     let suggestions = service.completions(in: tex, at: length)?.suggestions.map { ($0.label, $0.snippet) } ?? []
     _ = (service.signatureHelp(in: tex, at: length)?.activeParameter, service.hover(in: tex, at: 0)?.markdown)
     return problems.count + suggestions.count + service.tokens(in: tex).count
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientReference.swift" <<'SOURCE'
+import SwiftMathEditing
+import SwiftMathReference
+
+/// The editing logic and the documentation's examples on every platform.
+public func floorClientReference(_ tex: String) -> Int {
+    let editing = FormulaEditing(display: true)
+    let underlines = FormulaEditing.underlines(editing.problems(in: tex)).map(\.range)
+    let examples = ReferenceCatalogue.katexDocumentation.examples(using: #"\frac"#).map(\.source)
+    return underlines.count + examples.count + editing.highlights(in: tex).count
 }
 SOURCE
 cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'

@@ -1,12 +1,12 @@
 import Foundation
 import SwiftUI
 import SwiftHighlight
-import SwiftMathGalleryEditing
+import SwiftMathEditing
 
-// The playground's editing logic lives in SwiftMathGalleryEditing, which
+// The playground's editing logic lives in SwiftMathEditing, which
 // builds and is tested on every platform the engine supports. These are the
 // few conversions to the SwiftUI and Swift-Highlight types the editor uses.
-extension PlaygroundEditing {
+extension FormulaEditing {
     /// The problems as the editor's underlines and messages.
     static func diagnostics(_ problems: [MathLanguageService.Problem]) -> [CodeDiagnostic] {
         underlines(problems).map { underline in
