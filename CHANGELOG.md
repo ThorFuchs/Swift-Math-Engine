@@ -7,6 +7,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 ### Added
 
 - `SwiftMathLanguageService`, a new product for editors and language servers: `MathLanguageService` reports the parser's diagnostics with UTF-16 ranges, completes commands and environments (with Language Server Protocol snippets and plain insert text), gives signature help and hover, classifies tokens for semantic highlighting, and pairs braces, `\left`/`\right` and `\begin`/`\end`. Its command table comes from KaTeX 0.19.1's own tables and documentation (`Tools/LanguageService/make_commands.cjs`); the Linux CI job checks that it is current.
+- `SwiftMathTypst`, a new product that exports formulas as native Typst math for Typst 0.15.1 (ADR 0002). `TypstMathEngine` keeps KaTeX's classes, spacing, delimiter sizes, limits and table layout, reports each construct without an exact Typst form as an approximation with its source span, and fails on approximations with `TypstExportPolicy.strict`. `TypstFontPreset` gives document preambles for IBM Plex, STIX Two and New Computer Modern. `Diagnostic.Component` has the new case `typst`. The CLI has `--format typst` with `--strict` and `--links`. CI compiles every accepted corpus input with Typst and checks a ledger (`Docs/Coverage/ledger-typst.json`) and a golden corpus (`Tools/Coverage/typst.sh`).
 
 ## 1.0.0-rc.1 (2026-12-13)
 

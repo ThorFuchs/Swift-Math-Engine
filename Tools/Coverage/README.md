@@ -53,3 +53,11 @@ python3 Tools/Coverage/build_corpus.py
 ```
 
 It fails if a hand probe is rejected by KaTeX, or if a surface has no accepted probe. Run `run.sh --update` afterwards and commit both files.
+
+## Typst export
+
+```bash
+bash Tools/Coverage/typst.sh [--update]
+```
+
+This builds `TypstCoverageProbe`, exports the corpus through `TypstMathEngine`, downloads the pinned Typst CLI (`TYPST` names another binary of the same version) and runs `typst.py`: every accepted input must have an output, no output may contain `#` outside the exporter's templates, and every output must compile without errors or warnings with only Typst's embedded fonts. The ledger `Docs/Coverage/ledger-typst.json` counts exact, approximate and rejected inputs per surface, documentation example and fixture; `golden.py --target typst` compares the hash of every output. `--update` rewrites both. See [ADR 0002](../../Docs/ADR-0002-TYPST-OUTPUT.md).

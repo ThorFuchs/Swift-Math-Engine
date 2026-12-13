@@ -118,6 +118,20 @@ service.completions(in: #"\fr"#, at: 3)?.suggestions   // \frac{$1}{$2} first
 
 [Swift-Math-LSP](https://github.com/ThorFuchs/Swift-Math-LSP) serves it as a KaTeX language server to any editor that speaks the Language Server Protocol.
 
+### Typst
+
+`SwiftMathTypst` turns a formula into native Typst math for documents that Typst typesets, so the formula takes the document's font and stays text. It keeps KaTeX's look: atom classes, spacing, delimiter sizes, limits and the layout of matrices and environments. CI compiles every accepted input of the coverage corpus with Typst 0.15.1; 96 % look the same as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0002](Docs/ADR-0002-TYPST-OUTPUT.md)).
+
+```swift
+import SwiftMathTypst
+
+let document = try TypstMathEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
+print(document.markup)    // $ x^(2)\+frac(1, sqrt(x)) $
+print(document.fidelity)  // exact
+```
+
+`policy: .strict` fails instead of approximating, `links: true` keeps `\href` and `\url` as Typst links, and `TypstFontPreset` gives a preamble with fonts that match IBM Plex, STIX Two or KaTeX's Computer Modern. On the command line: `swift-math render --format typst [--strict] [--links]`.
+
 ### Source profile
 
 There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. Input the engine does not implement fails with an `unsupportedFeature` diagnostic instead of being drawn differently from KaTeX.
@@ -130,7 +144,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | --- | --- | --- |
 | macOS | 15 | All products |
 | iOS | 18 | All products |
-| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `swift-math` |
+| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathTypst`, `swift-math` |
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 
