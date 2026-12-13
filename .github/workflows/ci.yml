@@ -22,12 +22,18 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
-          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
+          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output;
+          # Node.js to rebuild the language service's command table from katex.js.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev nodejs
           swift --version
           python3 --version
       - name: No unchecked trap sites
         run: python3 Scripts/CI/crash-sites.py
+      - name: Language service command table matches KaTeX
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          node Tools/LanguageService/make_commands.cjs
+          git diff --exit-code -- Sources/SwiftMathLanguageService/Resources
       - name: Build and test
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
