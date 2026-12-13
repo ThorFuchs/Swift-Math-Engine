@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftHighlight
 import SwiftHighlightSwiftUI
 import SwiftHighlightEditor
-import SwiftMathLanguageService
+import SwiftMathGalleryEditing
 
 /// Write a formula and watch SwiftMath draw it as you type: in a LaTeX code
 /// editor that knows KaTeX's commands, on Liquid Glass, with every font if
@@ -104,7 +104,7 @@ struct PlaygroundView: View {
             .codeLineWrapping(true)
             .codeBracketClosing()
             .codeBracketMatching()
-            .codeSemanticHighlights(editing.highlights(in: model.playgroundSource))
+            .codeSemanticHighlights(editing.semanticHighlights(in: model.playgroundSource))
             .codeDiagnostics(diagnostics)
             .padding(10)
             .frame(minHeight: 110, maxHeight: 240)

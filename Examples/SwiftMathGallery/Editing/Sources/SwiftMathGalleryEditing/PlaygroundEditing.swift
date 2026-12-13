@@ -1,0 +1,147 @@
+import Foundation
+@_exported import SwiftMathLanguageService
+
+/// What the playground's editor shows besides the text: the problems in the
+/// formula, semantic colours, suggestions at the cursor and the arguments of
+/// the command the cursor is in. It's computed by SwiftMathLanguageService,
+/// in process, from the same KaTeX tables and parser that draw the formula.
+///
+/// Every offset and range here counts UTF-16 code units, as the language
+/// service and `NSRange` do. The SwiftUI types the editor uses are made from
+/// these values in the gallery, so this logic builds and is tested on every
+/// platform the engine supports.
+public struct PlaygroundEditing: Sendable {
+    public let service: MathLanguageService
+
+    public init(display: Bool, options: RenderOptions = .init()) {
+        service = MathLanguageService(options: options, mode: display ? .display : .inline)
+    }
+
+    // MARK: Problems
+
+    /// A problem as the editor underlines it.
+    public struct Underline: Hashable, Sendable {
+        public let range: NSRange
+        public let severity: MathLanguageService.Problem.Severity
+        public let message: String
+        /// Who reports the problem, shown with the message.
+        public let source: String
+    }
+
+    /// The problems in a formula, most severe first, for the editor and the
+    /// problem list.
+    public func problems(in source: String) -> [MathLanguageService.Problem] {
+        service.diagnostics(in: source)
+    }
+
+    /// The problems as the editor's underlines and messages.
+    public static func underlines(_ problems: [MathLanguageService.Problem]) -> [Underline] {
+        problems.map { Underline(range: nsRange(of: $0.range), severity: $0.severity, message: $0.message, source: "KaTeX") }
+    }
+
+    // MARK: Colours
+
+    /// A range the editor colours as a highlight.js scope.
+    public struct Highlight: Hashable, Sendable {
+        public let range: NSRange
+        public let scope: String
+    }
+
+    /// Semantic colours over the LaTeX grammar's: what each command is in
+    /// KaTeX, such as a symbol, a large operator or an unknown command.
+    /// Brackets keep the grammar's colour, so bracket matching shows.
+    public func highlights(in source: String) -> [Highlight] {
+        service.tokens(in: source).compactMap { token in
+            Self.scope(token.kind).map { Highlight(range: Self.nsRange(of: token.range), scope: $0) }
+        }
+    }
+
+    /// The highlight.js scope for a token, or `nil` to keep the grammar's.
+    public static func scope(_ kind: MathLanguageService.Token.Kind) -> String? {
+        switch kind {
+        case .function: "title.function"
+        case .symbol: "variable.constant"
+        case .operator, .largeOperator, .script: "operator"
+        case .delimiter, .alignment: "punctuation"
+        case .unknown: "deletion"
+        case .environment: "title.class"
+        case .parameter: "params"
+        case .number: "number"
+        case .variable: "variable"
+        case .text: "string"
+        case .comment: "comment"
+        case .bracket: nil
+        }
+    }
+
+    // MARK: Completion and signatures
+
+    /// Commands and environments that complete what is typed before a
+    /// UTF-16 offset.
+    public func completions(in source: String, at offset: Int) -> MathLanguageService.Completion? {
+        service.completions(in: source, at: offset)
+    }
+
+    /// The command whose argument the cursor is in.
+    public func signature(in source: String, at offset: Int) -> MathLanguageService.SignatureHelp? {
+        service.signatureHelp(in: source, at: offset)
+    }
+
+    /// The text after accepting a suggestion, and the UTF-16 offset of the
+    /// cursor in it: inside the first argument, if there is one.
+    ///
+    /// A range that no longer fits the text, because the text changed since
+    /// the suggestion was made, is clamped to it rather than trapping.
+    public static func accept(_ suggestion: MathLanguageService.Suggestion, replacing range: Range<Int>,
+                              in source: String) -> (text: String, cursor: Int) {
+        let length = source.utf16.count
+        let lower = min(max(0, range.lowerBound), length)
+        let upper = min(max(lower, range.upperBound), length)
+        let text = (source as NSString).replacingCharacters(in: NSRange(location: lower, length: upper - lower),
+                                                            with: suggestion.insertText)
+        let cursor = lower + min(max(0, suggestion.cursorOffset), suggestion.insertText.utf16.count)
+        return (text, cursor)
+    }
+
+    /// The active parameter's UTF-16 range in a signature's label, or `nil`
+    /// when there is none or it doesn't fit the label.
+    public static func activeParameter(of help: MathLanguageService.SignatureHelp) -> Range<Int>? {
+        guard help.parameters.indices.contains(help.activeParameter) else { return nil }
+        let range = help.parameters[help.activeParameter]
+        guard range.lowerBound >= 0, range.upperBound <= help.label.utf16.count else { return nil }
+        return range
+    }
+
+    // MARK: Offsets and indices
+
+    /// The UTF-16 offset of a string index, or `nil` when the index doesn't
+    /// belong to this text: it is past the end or inside a character's
+    /// UTF-16 encoding.
+    public static func offset(of index: String.Index, in text: String) -> Int? {
+        guard index <= text.endIndex, let valid = index.samePosition(in: text.utf16) else { return nil }
+        return text.utf16.distance(from: text.utf16.startIndex, to: valid)
+    }
+
+    /// The index at a UTF-16 offset, clamped to the text. An offset inside a
+    /// character, such as between the halves of a surrogate pair, moves back
+    /// to the start of that character.
+    public static func index(at offset: Int, in text: String) -> String.Index {
+        let utf16 = text.utf16
+        var index = utf16.index(utf16.startIndex, offsetBy: min(max(0, offset), utf16.count))
+        while index > utf16.startIndex, String.Index(index, within: text) == nil {
+            index = utf16.index(before: index)
+        }
+        return String.Index(index, within: text) ?? text.startIndex
+    }
+
+    /// The indices of a UTF-16 range, clamped to the text.
+    public static func indices(of range: Range<Int>, in text: String) -> Range<String.Index> {
+        let lower = index(at: range.lowerBound, in: text)
+        let upper = index(at: max(range.lowerBound, range.upperBound), in: text)
+        return lower..<max(lower, upper)
+    }
+
+    static func nsRange(of range: Range<Int>) -> NSRange {
+        NSRange(location: range.lowerBound, length: range.count)
+    }
+}

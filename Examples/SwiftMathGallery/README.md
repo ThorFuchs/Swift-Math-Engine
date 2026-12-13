@@ -62,8 +62,9 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 | Path | What it is |
 | --- | --- |
 | `Package.swift` | The `SwiftMathGallery` library (the whole app) and the macOS executable `swift-math-gallery`. |
-| `Sources/SwiftMathGallery` | Catalogue, background render store, views, export, the playground's editing support. |
-| `Tests/SwiftMathGalleryTests` | The store, the model and the playground's editing. |
+| `Sources/SwiftMathGallery` | Catalogue, background render store, views, export, and the editor's SwiftUI side. |
+| `Tests/SwiftMathGalleryTests` | The store, the model and the editor's SwiftUI side. |
+| `Editing/` | The playground's editing logic without SwiftUI: underlines, colours, accepting suggestions, UTF-16 offsets. It builds on macOS 15, iOS 18 and Linux, so `swift test --package-path Examples/SwiftMathGallery/Editing` runs anywhere. |
 | `Sources/SwiftMathGallery/Resources/catalogue.json` | The documentation's examples under their headings. |
 | `Sources/SwiftMathGalleryMac` | The `swift run` entry point. |
 | `App/` | The multiplatform Xcode app: one `@main` file around `GalleryView`. |
