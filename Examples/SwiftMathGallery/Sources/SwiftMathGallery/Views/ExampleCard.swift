@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One example: the formula, drawn by the selected engine or by all three,
+/// One example: the formula, drawn by the selected font or by all three,
 /// and its source, which the reader can edit and reset. Its controls sit on
 /// Liquid Glass; the reset button flows out of them when the source changes.
 struct ExampleCard: View {
@@ -8,10 +8,14 @@ struct ExampleCard: View {
     let example: GalleryExample
     @State private var exporting: ExportRequest?
     @State private var hovering = false
+    /// The source a moment after the last keystroke: the formula is drawn
+    /// from it, so typing doesn't draw every intermediate formula.
+    @State private var drawn: String?
     @Namespace private var glass
 
     private var source: String { model.source(of: example) }
     private var edited: Bool { source != example.source }
+    private var drawnSource: String { drawn ?? source }
     private var inspected: Bool { model.showsInspector && model.inspected?.id == example.id }
 
     var body: some View {
@@ -55,6 +59,12 @@ struct ExampleCard: View {
         .onHover { inside in withAnimation(.smooth(duration: 0.25)) { hovering = inside } }
         .animation(.smooth, value: inspected)
         .exportSheet($exporting)
+        .task(id: source) {
+            guard drawn != nil, drawn != source else { drawn = source; return }
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            drawn = source
+        }
     }
 
     /// Reset, inspect and the action menu, merged into one glass shape.
@@ -63,7 +73,10 @@ struct ExampleCard: View {
             HStack(spacing: 8) {
                 if edited {
                     Button("Reset", systemImage: "arrow.uturn.backward") {
-                        withAnimation(.smooth) { model.setSource(example.source, of: example) }
+                        withAnimation(.smooth) {
+                            model.setSource(example.source, of: example)
+                            drawn = example.source
+                        }
                     }
                     .labelStyle(.iconOnly)
                     .help("Restore the documented example")
@@ -85,35 +98,38 @@ struct ExampleCard: View {
     }
 
     @ViewBuilder private var formulas: some View {
-        let engines = model.engines
-        if engines.count == 1, let engine = engines.first {
-            FittedFormula(key: key(engine), store: model.store)
+        let fonts = model.fonts
+        if fonts.count == 1, let font = fonts.first {
+            FittedFormula(key: key(font), store: model.store)
+        } else if let failure = model.store.sharedFailure(fonts.map { key($0) }) {
+            // A parse error is the same in every font: show it once.
+            FailureLabel(failure: failure)
         } else {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 12) { ForEach(engines) { labelled($0) } }
-                VStack(alignment: .leading, spacing: 12) { ForEach(engines) { labelled($0) } }
+                HStack(alignment: .top, spacing: 12) { ForEach(fonts) { labelled($0) } }
+                VStack(alignment: .leading, spacing: 12) { ForEach(fonts) { labelled($0) } }
             }
         }
     }
 
-    private func labelled(_ engine: GalleryEngine) -> some View {
+    private func labelled(_ font: GalleryFont) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(engine.title)
+            Text(font.title)
                 .font(.caption.weight(.medium))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .glassEffect(.regular.tint(engine.tint.opacity(0.25)), in: .capsule)
-            FittedFormula(key: key(engine), store: model.store)
+                .glassEffect(.regular.tint(font.tint.opacity(0.25)), in: .capsule)
+            FittedFormula(key: key(font), store: model.store)
         }
         .frame(minWidth: 180, maxWidth: .infinity, alignment: .leading)
     }
 
-    private func key(_ engine: GalleryEngine) -> FormulaKey {
-        FormulaKey(source: source, display: example.display, engine: engine, pointSize: model.pointSize)
+    private func key(_ font: GalleryFont) -> FormulaKey {
+        FormulaKey(source: drawnSource, display: example.display, font: font, pointSize: model.pointSize)
     }
 
     private var renderTime: Double? {
-        guard case .rendered(let formula) = model.store.state(key(model.engines.first ?? model.engine)) else { return nil }
+        guard case .rendered(let formula) = model.store.state(key(model.fonts.first ?? model.font)) else { return nil }
         return formula.milliseconds
     }
 
@@ -129,11 +145,9 @@ struct ExampleCard: View {
                 if let markup = try? Export.mathML(source, display: example.display) { Clipboard.copy(markup) }
             }
             Divider()
-            ForEach(ExportFormat.allCases) { format in
-                Button("Export \(format.title)…", systemImage: format.symbol) {
-                    exporting = ExportRequest(source: source, display: example.display, engine: model.engine,
-                                              pointSize: model.pointSize, format: format)
-                }
+            ExportItems(fonts: model.fonts, title: { "Export \($0.title)…" }) { format, font in
+                exporting = ExportRequest(source: source, display: example.display, font: font,
+                                          pointSize: model.pointSize, format: format)
             }
         } label: {
             Label("Actions", systemImage: "ellipsis")

@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftMathSwiftUI
 
-/// One formula drawn by one engine, rendered in the background and kept.
+/// One formula drawn by one font, rendered in the background and kept.
 struct FormulaView: View {
     let key: FormulaKey
     let store: FormulaStore
@@ -15,11 +15,7 @@ struct FormulaView: View {
                 RenderedFormulaView(dark ?? formula.light, accessibilityLabel: key.source,
                                     tintsWithPrimary: formula.dark == nil)
             case .failed(let failure):
-                Label(failure.message, systemImage: "exclamationmark.triangle")
-                    .font(.callout)
-                    .foregroundStyle(.red)
-                    .lineLimit(3)
-                    .textSelection(.enabled)
+                FailureLabel(failure: failure)
             case nil:
                 ProgressView().controlSize(.small)
                     .frame(minHeight: key.pointSize * 1.4)
@@ -42,5 +38,19 @@ struct FittedFormula: View {
             }
         }
         .frame(maxWidth: .infinity, minHeight: key.pointSize * 1.6)
+    }
+}
+
+/// Why a formula did not draw, in red.
+struct FailureLabel: View {
+    let failure: FormulaFailure
+
+    var body: some View {
+        Label(failure.message, systemImage: "exclamationmark.triangle")
+            .font(.callout)
+            .foregroundStyle(.red)
+            .lineLimit(3)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

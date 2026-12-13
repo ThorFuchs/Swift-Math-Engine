@@ -44,7 +44,7 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
             }
             VStack(spacing: 14) {
-                FittedFormula(key: FormulaKey(source: item.source, display: true, engine: model.engine, pointSize: 30),
+                FittedFormula(key: FormulaKey(source: item.source, display: true, font: model.font, pointSize: 30),
                               store: model.store)
                     .id(item.source)
                     .transition(.blurReplace)
@@ -104,7 +104,7 @@ struct HomeView: View {
         GlassEffectContainer(spacing: 14) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 14)], spacing: 14) {
                 Stat(value: "\(model.catalogue.exampleCount)", label: "documented examples", symbol: "books.vertical")
-                Stat(value: "3", label: "native engines", symbol: "cpu")
+                Stat(value: "3", label: "math fonts", symbol: "cpu")
                 Stat(value: "4", label: "export formats", symbol: "square.and.arrow.up.on.square")
                 Stat(value: "\(model.catalogue.pages.reduce(0) { $0 + $1.sections.count })", label: "sections", symbol: "list.bullet.rectangle")
             }
@@ -118,7 +118,7 @@ struct HomeView: View {
                      text: "Type TeX and watch it drawn as you type, with errors marked in the source.") {
                     model.selection = .playground
                 }
-                Tile(title: "Compare engines", symbol: "rectangle.split.3x1", tint: .purple,
+                Tile(title: "Compare fonts", symbol: "rectangle.split.3x1", tint: .purple,
                      text: "KaTeX fonts, STIX Two and IBM Plex, side by side, on every example.") {
                     model.compare = true
                     model.selection = .section(page: "functions", index: 0)
@@ -130,7 +130,7 @@ struct HomeView: View {
                     }
                 }
                 Tile(title: "Inspector", symbol: "sidebar.trailing", tint: .green,
-                     text: "Pick any formula to see its size, its metrics, its render time per engine and its MathML.") {
+                     text: "Pick any formula to see its size, its metrics, its render time per font and its MathML.") {
                     model.showsInspector = true
                 }
             }
@@ -227,7 +227,7 @@ struct AuroraBackground: View {
     }
 }
 
-/// Formulas that show what the engine draws, for the front page.
+/// Formulas that show what the font draws, for the front page.
 enum Showcase {
     struct Item: Sendable {
         let title: String

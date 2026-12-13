@@ -41,19 +41,19 @@ struct ExportRequest: Identifiable, Sendable {
     let id = UUID()
     let source: String
     let display: Bool
-    let engine: GalleryEngine
+    let font: GalleryFont
     let pointSize: Double
     let format: ExportFormat
 }
 
 enum Export {
     /// The file's bytes: vector PDF and SVG, PNG at three pixels per point,
-    /// or Presentation MathML (which needs no engine).
+    /// or Presentation MathML (which needs no font).
     static func data(_ request: ExportRequest) throws -> Data {
         let output: OutputFormat = switch request.format {
-        case .pdf: .pdf(request.engine.font)
-        case .svg: .svg(request.engine.font)
-        case .png: .png(request.engine.font, pixelsPerPoint: 3)
+        case .pdf: .pdf(request.font.mathFont)
+        case .svg: .svg(request.font.mathFont)
+        case .png: .png(request.font.mathFont, pixelsPerPoint: 3)
         case .mathML: .presentationMathML
         }
         return try FormulaRenderer().render(RenderRequest(tex: request.source, mode: request.display ? .display : .inline,
@@ -108,5 +108,28 @@ enum Clipboard {
         #elseif canImport(UIKit)
         UIPasteboard.general.string = text
         #endif
+    }
+}
+
+/// The export buttons for a formula, one per format. When several fonts are
+/// shown, each drawn format asks for its font, so a file is never drawn in a
+/// font chosen out of sight.
+struct ExportItems: View {
+    let fonts: [GalleryFont]
+    let title: (ExportFormat) -> String
+    let export: (ExportFormat, GalleryFont) -> Void
+
+    var body: some View {
+        ForEach(ExportFormat.allCases) { format in
+            if format == .mathML || fonts.count < 2 {
+                Button(title(format), systemImage: format.symbol) { export(format, fonts.first ?? .kaTeXFonts) }
+            } else {
+                Menu(title(format), systemImage: format.symbol) {
+                    ForEach(fonts) { font in
+                        Button(font.title) { export(format, font) }
+                    }
+                }
+            }
+        }
     }
 }

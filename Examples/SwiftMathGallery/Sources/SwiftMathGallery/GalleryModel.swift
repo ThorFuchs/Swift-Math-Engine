@@ -9,8 +9,8 @@ import Observation
     private let everyExample: [GalleryExample]
 
     var selection: SidebarItem? = .home
-    var engine: GalleryEngine = .kaTeXFonts
-    /// Draws every example with all three engines side by side.
+    var font: GalleryFont = .kaTeXFonts
+    /// Draws every example with all three fonts side by side.
     var compare = false
     var pointSize: Double = 22
     var search = ""
@@ -22,6 +22,8 @@ import Observation
     var showsInspector = false
 
     static let pointSizes: [Double] = [16, 22, 28, 36]
+    /// The playground draws formulas this much larger than the gallery.
+    static let playgroundScale = 1.5
 
     init() {
         catalogue = Catalogue.load()
@@ -32,7 +34,9 @@ import Observation
 
     func setSource(_ source: String, of example: GalleryExample) {
         edits[example.id] = source == example.source ? nil : source
-        if inspected?.id == example.id { inspected = InspectedFormula(id: example.id, source: source, display: example.display) }
+        if inspected?.id == example.id {
+            inspected = InspectedFormula(id: example.id, source: source, display: example.display, scale: 1)
+        }
     }
 
     func openInPlayground(_ source: String, display: Bool) {
@@ -42,8 +46,13 @@ import Observation
         selection = .playground
     }
 
-    func inspect(_ source: String, display: Bool, id: String) {
-        inspected = InspectedFormula(id: id, source: source, display: display)
+    /// Shows a formula in the inspector.
+    ///
+    /// - Parameter scale: The formula's size relative to ``pointSize``, so
+    ///   the inspector measures it as it is drawn (the playground draws at
+    ///   1.5 times the size).
+    func inspect(_ source: String, display: Bool, id: String, scale: Double = 1) {
+        inspected = InspectedFormula(id: id, source: source, display: display, scale: scale)
         showsInspector = true
     }
 
@@ -53,7 +62,7 @@ import Observation
         return everyExample.filter { $0.source.localizedCaseInsensitiveContains(needle) }
     }
 
-    var engines: [GalleryEngine] { compare ? GalleryEngine.allCases : [engine] }
+    var fonts: [GalleryFont] { compare ? GalleryFont.allCases : [font] }
 
     /// One step up or down the size menu.
     func stepSize(_ direction: Int) {
@@ -68,4 +77,6 @@ struct InspectedFormula: Hashable, Sendable {
     let id: String
     let source: String
     let display: Bool
+    /// The size relative to the gallery's point size.
+    let scale: Double
 }

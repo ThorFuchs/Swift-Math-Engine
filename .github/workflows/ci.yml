@@ -143,6 +143,16 @@ jobs:
           persist-credentials: false
       - name: Package (macOS)
         run: swift build --package-path Examples/SwiftMathGallery
+      - name: Package tests (macOS)
+        run: |
+          # The gallery needs macOS 27 to run; on an older host its tests are
+          # built but not run.
+          if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 27 ]; then
+            swift test --package-path Examples/SwiftMathGallery
+          else
+            echo "::notice::macOS $(sw_vers -productVersion) cannot run the gallery's tests; building them only."
+            swift build --build-tests --package-path Examples/SwiftMathGallery
+          fi
       - name: App (iOS Simulator)
         run: |
           xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \

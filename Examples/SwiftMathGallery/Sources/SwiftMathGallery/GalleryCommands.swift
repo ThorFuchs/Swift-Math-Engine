@@ -5,7 +5,7 @@ extension FocusedValues {
     @Entry var galleryModel: GalleryModel?
 }
 
-/// The gallery's menus: engines, comparison, formula size, and the ways to
+/// The gallery's menus: fonts, comparison, formula size, and the ways to
 /// the front page, the playground and the inspector, all with shortcuts.
 public struct GalleryCommands: Commands {
     @FocusedValue(\.galleryModel) private var model
@@ -15,11 +15,11 @@ public struct GalleryCommands: Commands {
     public var body: some Commands {
         CommandMenu("Formula") {
             Group {
-                ForEach(Array(GalleryEngine.allCases.enumerated()), id: \.element) { index, engine in
-                    Button(engine.title) { model?.engine = engine; model?.compare = false }
+                ForEach(Array(GalleryFont.allCases.enumerated()), id: \.element) { index, font in
+                    Button(font.title) { model?.font = font; model?.compare = false }
                         .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
                 }
-                Button(model?.compare == true ? "Stop Comparing Engines" : "Compare Engines") { model?.compare.toggle() }
+                Button(model?.compare == true ? "Stop Comparing Fonts" : "Compare Fonts") { model?.compare.toggle() }
                     .keyboardShortcut("e", modifiers: [.command, .shift])
                 Divider()
                 Button("Bigger") { model?.stepSize(1) }
