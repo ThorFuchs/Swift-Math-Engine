@@ -1,8 +1,10 @@
 # Changelog
 
-This project uses [semantic versioning](https://semver.org). Before 1.0.0, any minor release may change the public API.
+This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version. Release candidates of 1.0.0 may still change it.
 
-## Unreleased
+## 1.0.0-rc.1 (2026-12-13)
+
+The first release candidate of 1.0.0, and the first published release: 0.1.0 is not available as a tag. It renames the public API after a review, completes KaTeX 0.19.1 coverage for MathML and all three fonts, and qualifies the engine on its floor operating systems.
 
 ### Breaking changes before 1.0
 
@@ -19,6 +21,10 @@ The API review before 1.0.0-rc.1 renamed and trimmed the public API. There are n
 - `RenderResult` has one `revision` string for cache keys in place of `compilerProducer`, `rendererRevision` and `mathMLProducer`. Its format is not part of the API.
 - `SourceKey` is no longer public, and neither are `SourceSpan.source`, `SourceSpan.init`, or `documentID` and `revision` on `RenderRequest`. A span is its UTF-8 `start` and `end`.
 - The initializers of `Measure`, `MathPoint`, `MathRect` and `FormulaMetrics` are no longer public: these values come from the engine.
+
+### Platforms
+
+- The `Runtime qualification` workflow builds the coverage probes and a SwiftUI and output-format probe with Xcode 27 and runs them on macOS 15 and in the oldest iOS 18 Simulator, against the same ledgers and golden corpus ([Tools/Qualification](Tools/Qualification/README.md)). Both passed, on macOS 15.8.3 and in the iOS 18.5 Simulator. `Docs/PLATFORMS.md` says what this proves.
 
 ### Strict mode
 
@@ -69,14 +75,13 @@ The API review before 1.0.0-rc.1 renamed and trimmed the public API. There are n
 
 ## 0.1.0 (2026-12-09)
 
-First tagged release. It is an early development release, made so that clients can depend on a version range.
+An early development release. It is not available as a tag, so no package can depend on it; its notes stay here as a record.
 
 ### Platforms
 
 - Deployment floors are now macOS 15 and iOS 18. They were macOS 27.
 - Linux builds `SwiftMathStructural`.
 - A CI workflow runs on every push. It tests on Linux and macOS, and it builds an outside client at the macOS 15 and iOS 18 floors, including an iOS Simulator build.
-- The `Runtime qualification` workflow builds the coverage probes and a SwiftUI and output-format probe with Xcode 27 and runs them on macOS 15 and in the oldest iOS 18 Simulator, against the same ledgers and golden corpus ([Tools/Qualification](Tools/Qualification/README.md)).
 
 ### Products and naming
 
