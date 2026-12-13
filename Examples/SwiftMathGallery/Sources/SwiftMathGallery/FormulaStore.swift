@@ -3,8 +3,8 @@ import Observation
 import SwiftUI
 import SwiftMathSwiftUI
 
-/// The three native engines of SwiftMath.
-public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendable {
+/// The three native fonts of SwiftMath.
+public enum GalleryFont: String, CaseIterable, Identifiable, Hashable, Sendable {
     case kaTeXFonts, stixTwo, ibmPlex
     public var id: Self { self }
     var title: String {
@@ -14,7 +14,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .ibmPlex: "IBM Plex"
         }
     }
-    /// A colour for the engine's label.
+    /// A colour for the font's label.
     var tint: Color {
         switch self {
         case .kaTeXFonts: .blue
@@ -22,7 +22,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .ibmPlex: .teal
         }
     }
-    var font: MathFont {
+    var mathFont: MathFont {
         switch self {
         case .kaTeXFonts: .kaTeXFonts
         case .stixTwo: .stixTwo
@@ -35,7 +35,7 @@ public enum GalleryEngine: String, CaseIterable, Identifiable, Hashable, Sendabl
 struct FormulaKey: Hashable, Sendable {
     let source: String
     let display: Bool
-    let engine: GalleryEngine
+    let font: GalleryFont
     let pointSize: Double
 
     /// A formula that sets its own colours is drawn once per appearance;
@@ -53,8 +53,8 @@ struct DrawnFormula: Sendable {
     let milliseconds: Double
 }
 
-/// Why a formula did not draw, with the source ranges the engine names.
-struct FormulaFailure: Sendable {
+/// Why a formula did not draw, with the source ranges the renderer names.
+struct FormulaFailure: Hashable, Sendable {
     let message: String
     let spans: [Range<Int>]
     init(_ message: String, spans: [Range<Int>] = []) { self.message = message; self.spans = spans }
@@ -70,19 +70,27 @@ enum FormulaState: Sendable {
     case failed(FormulaFailure)
 }
 
-/// Draws formulas off the main thread and keeps them. SwiftMath's native
-/// owners live on the thread of one synchronous render, so each render runs
-/// whole on one background task.
+/// Draws formulas off the main thread and keeps the most recently shown
+/// ones. SwiftMath's native owners live on the thread of one synchronous
+/// render, so each render runs whole on one background task.
 @MainActor @Observable final class FormulaStore {
     private(set) var states: [FormulaKey: FormulaState] = [:]
+    /// How many formulas the store keeps; the least recently shown go first.
+    @ObservationIgnored let capacity: Int
+    @ObservationIgnored private var lastUse: [FormulaKey: Int] = [:]
+    @ObservationIgnored private var clock = 0
     @ObservationIgnored private var inFlight: Set<FormulaKey> = []
     @ObservationIgnored private var running = 0
     @ObservationIgnored private var waiting: [CheckedContinuation<Void, Never>] = []
     @ObservationIgnored private let width = max(2, ProcessInfo.processInfo.activeProcessorCount - 1)
 
+    init(capacity: Int = 800) { self.capacity = max(1, capacity) }
+
     func state(_ key: FormulaKey) -> FormulaState? { states[key] }
 
+    /// Draws a formula unless the store has it, and marks it as just shown.
     func load(_ key: FormulaKey) async {
+        touch(key)
         guard states[key] == nil, !inFlight.contains(key) else { return }
         inFlight.insert(key)
         defer { inFlight.remove(key) }
@@ -94,15 +102,48 @@ enum FormulaState: Sendable {
         }
         guard !Task.isCancelled else { return }
         let state = await Task.detached(priority: .userInitiated) { Self.render(key) }.value
+        store(state, for: key)
+    }
+
+    /// Keeps a state, evicting the least recently shown formulas past the
+    /// capacity.
+    func store(_ state: FormulaState, for key: FormulaKey) {
         states[key] = state
+        touch(key)
+        guard states.count > capacity else { return }
+        // Evict down to 90% at once, so eviction doesn't run on every render.
+        let keep = max(1, capacity * 9 / 10)
+        let oldest = states.keys.sorted { (lastUse[$0] ?? 0) < (lastUse[$1] ?? 0) }.prefix(states.count - keep)
+        for evicted in oldest where evicted != key {
+            states[evicted] = nil
+            lastUse[evicted] = nil
+        }
+    }
+
+    private func touch(_ key: FormulaKey) {
+        clock += 1
+        lastUse[key] = clock
+    }
+
+    /// The one failure of a formula that failed the same way in every font,
+    /// such as a parse error, so it is shown once and not once per font.
+    func sharedFailure(_ keys: [FormulaKey]) -> FormulaFailure? {
+        guard keys.count > 1 else { return nil }
+        var shared: FormulaFailure?
+        for key in keys {
+            guard case .failed(let failure)? = states[key] else { return nil }
+            if let shared, shared != failure { return nil }
+            shared = failure
+        }
+        return shared
     }
 
     nonisolated static func render(_ key: FormulaKey) -> FormulaState {
-        let engine = FormulaRenderer()
+        let renderer = FormulaRenderer()
         let start = ContinuousClock.now
         func pdf(_ foreground: RGBAColor) throws -> RenderResult {
-            try engine.render(RenderRequest(tex: key.source, mode: key.display ? .display : .inline,
-                output: .pdf(key.engine.font), pointSize: key.pointSize, padding: 0, foreground: foreground))
+            try renderer.render(RenderRequest(tex: key.source, mode: key.display ? .display : .inline,
+                output: .pdf(key.font.mathFont), pointSize: key.pointSize, padding: 0, foreground: foreground))
         }
         do {
             let light = try pdf(.black)

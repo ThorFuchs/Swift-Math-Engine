@@ -4,7 +4,9 @@ import PackageDescription
 // SwiftMath Gallery: every example of KaTeX's documentation, drawn live by
 // SwiftMath on macOS, iPadOS and iOS. The library holds the whole app; the
 // macOS executable runs it with `swift run`, and App/SwiftMathGallery.xcodeproj
-// runs it on iPad, iPhone and Mac. The engine is this repository, by path.
+// runs it on iPad, iPhone and Mac. The engine is this repository, by path;
+// the playground's editor is Swift-Highlight's CodeEditor, and its editing
+// logic is the Editing package, which builds and is tested everywhere.
 let package = Package(
     name: "SwiftMathGallery",
     platforms: [.macOS(.v27), .iOS(.v27)],
@@ -13,13 +15,23 @@ let package = Package(
         .executable(name: "swift-math-gallery", targets: ["SwiftMathGalleryMac"])
     ],
     dependencies: [
-        .package(name: "Swift-Math-Engine", path: "../..")
+        .package(name: "Swift-Math-Engine", path: "../.."),
+        .package(name: "SwiftMathGalleryEditing", path: "Editing"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.5.1")
     ],
     targets: [
         .target(name: "SwiftMathGallery", dependencies: [
-            .product(name: "SwiftMathSwiftUI", package: "Swift-Math-Engine")
+            .product(name: "SwiftMathSwiftUI", package: "Swift-Math-Engine"),
+            .product(name: "SwiftMathGalleryEditing", package: "SwiftMathGalleryEditing"),
+            .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+            .product(name: "SwiftHighlightSwiftUI", package: "Swift-Highlight"),
+            .product(name: "SwiftHighlightEditor", package: "Swift-Highlight")
         ], resources: [.process("Resources")]),
-        .executableTarget(name: "SwiftMathGalleryMac", dependencies: ["SwiftMathGallery"])
+        .executableTarget(name: "SwiftMathGalleryMac", dependencies: ["SwiftMathGallery"]),
+        .testTarget(name: "SwiftMathGalleryTests", dependencies: [
+            "SwiftMathGallery",
+            .product(name: "SwiftMathGalleryEditing", package: "SwiftMathGalleryEditing")
+        ])
     ],
     swiftLanguageModes: [.v6]
 )

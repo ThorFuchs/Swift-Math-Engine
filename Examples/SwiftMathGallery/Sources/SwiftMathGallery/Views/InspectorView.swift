@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// What SwiftMath measured for the formula you picked: its box on each
-/// engine, how long each took to draw, and its MathML.
+/// font, how long each took to draw, and its MathML.
 struct InspectorView: View {
     @Bindable var model: GalleryModel
     @State private var mathML = ""
@@ -11,17 +11,17 @@ struct InspectorView: View {
             if let formula = model.inspected {
                 Form {
                     Section("Formula") {
-                        FittedFormula(key: key(formula, model.engine), store: model.store)
+                        FittedFormula(key: key(formula, model.font), store: model.store)
                             .padding(.vertical, 6)
                         Text(formula.source)
                             .font(.system(.callout, design: .monospaced))
                             .textSelection(.enabled)
                         LabeledContent("Style", value: formula.display ? "Display" : "Inline")
-                        LabeledContent("Size", value: "\(Int(model.pointSize)) pt")
+                        LabeledContent("Size", value: "\(Int(model.pointSize * formula.scale)) pt")
                     }
-                    ForEach(GalleryEngine.allCases) { engine in
-                        Section(engine.title) {
-                            Measurements(key: key(formula, engine), store: model.store)
+                    ForEach(GalleryFont.allCases) { font in
+                        Section(font.title) {
+                            Measurements(key: key(formula, font), store: model.store)
                         }
                     }
                     Section("MathML") {
@@ -48,12 +48,13 @@ struct InspectorView: View {
         .navigationTitle("Inspector")
     }
 
-    private func key(_ formula: InspectedFormula, _ engine: GalleryEngine) -> FormulaKey {
-        FormulaKey(source: formula.source, display: formula.display, engine: engine, pointSize: model.pointSize)
+    private func key(_ formula: InspectedFormula, _ font: GalleryFont) -> FormulaKey {
+        FormulaKey(source: formula.source, display: formula.display, font: font,
+                   pointSize: model.pointSize * formula.scale)
     }
 }
 
-/// One engine's box and render time for a formula.
+/// One font's box and render time for a formula.
 private struct Measurements: View {
     let key: FormulaKey
     let store: FormulaStore

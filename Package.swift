@@ -28,7 +28,8 @@ let package = Package(
     // portable TeX-to-MathML entry point; the native products below add
     // drawing on Apple platforms. Every other target is package-internal.
     products: [
-        .library(name: "SwiftMathML", targets: ["SwiftMathML"])
+        .library(name: "SwiftMathML", targets: ["SwiftMathML"]),
+        .library(name: "SwiftMathLanguageService", targets: ["SwiftMathLanguageService"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
@@ -65,6 +66,9 @@ let package = Package(
         .testTarget(name: "SwiftMathNotationTests", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation"]),
         .testTarget(name: "SwiftMathFoundationContractTests", dependencies: ["SwiftMathEngine", "SwiftMathContractFixtures", "SwiftMathModel", "SwiftMathCatalog"], path: "Tests/SwiftMathContractTests"),
         .testTarget(name: "SwiftMathFoundationOpenTypeContractTests", dependencies: sharedTestDependencies, path: "Tests/SwiftMathOpenTypeSharedTests"),
+        .target(name: "SwiftMathLanguageService", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX"],
+                resources: [.process("Resources")]),
+        .testTarget(name: "SwiftMathLanguageServiceTests", dependencies: ["SwiftMathLanguageService"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.

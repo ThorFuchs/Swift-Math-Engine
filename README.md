@@ -25,6 +25,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `SwiftMathML` | macOS 15, iOS 18, Linux | `MathMLEngine`: TeX to Presentation MathML |
 | `SwiftMathNative` | macOS 15, iOS 18, Linux | `FormulaRenderer`: TeX to SVG, PDF, PNG or MathML |
 | `SwiftMathSwiftUI` | macOS 15, iOS 18 | `MathView`, `RenderedFormulaView`; re-exports `SwiftMathNative` |
+| `SwiftMathLanguageService` | macOS 15, iOS 18, Linux | `MathLanguageService`: diagnostics, completion, signature help, hover and semantic tokens for editors |
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
@@ -103,6 +104,20 @@ Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz an
 
 [Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass, that draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, and has a playground for your own formulas and an inspector for their measurements. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
 
+### Editor support
+
+`SwiftMathLanguageService` helps people write formulas in an editor. Its diagnostics come from the parser that renders, so an editor marks exactly what will not render, with KaTeX's message. Completion, signature help and hover come from KaTeX 0.19.1's own tables: every command with its arguments, the character of each symbol, and the example and section of KaTeX's documentation. Tokens for semantic highlighting and pairs of braces, `\left`/`\right` and `\begin`/`\end` hold up while a formula is half typed. Offsets count UTF-16 code units, as text views and the Language Server Protocol do.
+
+```swift
+import SwiftMathLanguageService
+
+let service = MathLanguageService()
+service.diagnostics(in: #"\frac{a}{b"#)                 // the unclosed brace
+service.completions(in: #"\fr"#, at: 3)?.suggestions   // \frac{$1}{$2} first
+```
+
+[Swift-Math-LSP](https://github.com/ThorFuchs/Swift-Math-LSP) serves it as a KaTeX language server to any editor that speaks the Language Server Protocol.
+
 ### Source profile
 
 There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. Input the engine does not implement fails with an `unsupportedFeature` diagnostic instead of being drawn differently from KaTeX.
@@ -115,7 +130,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | --- | --- | --- |
 | macOS | 15 | All products |
 | iOS | 18 | All products |
-| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `swift-math` |
+| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `swift-math` |
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 

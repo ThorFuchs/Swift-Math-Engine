@@ -1,26 +1,41 @@
 import SwiftUI
+import SwiftHighlight
+import SwiftHighlightSwiftUI
+import SwiftHighlightEditor
+import SwiftMathGalleryEditing
 
-/// Write a formula and watch SwiftMath draw it as you type: on Liquid Glass,
-/// with every engine if you compare them, the part of the source an error
-/// names marked, and its measurements and MathML a click away.
+/// Write a formula and watch SwiftMath draw it as you type: in a LaTeX code
+/// editor that knows KaTeX's commands, on Liquid Glass, with every font if
+/// you compare them, and its measurements and MathML a click away.
 struct PlaygroundView: View {
     @Bindable var model: GalleryModel
     /// The source a moment after the last keystroke, so typing stays fluid.
     @State private var settled = ""
+    @State private var selection: TextSelection?
+    @State private var problems: [MathLanguageService.Problem] = []
+    @State private var diagnostics: [CodeDiagnostic] = []
     @State private var mathML = ""
     @State private var exporting: ExportRequest?
     @State private var showsMathML = false
     @Namespace private var glass
 
+    private var editing: PlaygroundEditing { PlaygroundEditing(display: model.playgroundDisplay) }
+    private var cursor: Int? { PlaygroundEditing.cursor(of: selection, in: model.playgroundSource) }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 presets
-                editor
-                controls
-                ForEach(model.engines) { engine in
-                    canvas(engine)
+                VStack(alignment: .leading, spacing: 10) {
+                    editor
+                    assistance
                 }
+                controls
+                if !problems.isEmpty {
+                    problemList
+                        .transition(.blurReplace)
+                }
+                formulas
                 if showsMathML {
                     Text(mathML)
                         .font(.system(.caption, design: .monospaced))
@@ -46,8 +61,14 @@ struct PlaygroundView: View {
         }
         .task(id: [settled, model.playgroundDisplay ? "display" : "inline"]) {
             mathML = (try? Export.mathML(settled, display: model.playgroundDisplay)) ?? ""
+            // Problems describe the settled text; the editor moves the ones
+            // it has with each edit, so it only gets new ones for its text.
+            let found = editing.problems(in: settled)
+            withAnimation(.smooth) { problems = found }
+            if settled == model.playgroundSource { diagnostics = PlaygroundEditing.diagnostics(found) }
             if model.inspected?.id == "playground" {
-                model.inspected = InspectedFormula(id: "playground", source: settled, display: model.playgroundDisplay)
+                model.inspected = InspectedFormula(id: "playground", source: settled, display: model.playgroundDisplay,
+                                                  scale: GalleryModel.playgroundScale)
             }
         }
     }
@@ -73,18 +94,114 @@ struct PlaygroundView: View {
         .scrollIndicators(.hidden)
     }
 
+    /// The LaTeX editor: syntax colours, KaTeX's meaning of each command,
+    /// closing and matching brackets, and the problems the parser finds.
     private var editor: some View {
-        TextEditor(text: $model.playgroundSource)
-            .font(.system(.title3, design: .monospaced))
-            .autocorrectionDisabled()
-            #if os(iOS)
-            .textInputAutocapitalization(.never)
-            #endif
-            .scrollContentBackground(.hidden)
-            .padding(14)
-            .frame(minHeight: 110, maxHeight: 220)
+        CodeEditor(text: $model.playgroundSource, selection: $selection, language: "latex")
+            .codeTheme(.xcode)
+            .codeLineNumbers(false)
+            .codeFolding(false)
+            .codeLineWrapping(true)
+            .codeBracketClosing()
+            .codeBracketMatching()
+            .codeSemanticHighlights(editing.semanticHighlights(in: model.playgroundSource))
+            .codeDiagnostics(diagnostics)
+            .padding(10)
+            .frame(minHeight: 110, maxHeight: 240)
             .glassEffect(.regular, in: .rect(cornerRadius: 22))
             .accessibilityLabel("TeX source")
+    }
+
+    /// The argument the cursor is in, and the commands that complete what is
+    /// typed before it.
+    @ViewBuilder private var assistance: some View {
+        let source = model.playgroundSource
+        if let cursor {
+            if let help = editing.signature(in: source, at: cursor) {
+                Text(PlaygroundEditing.signatureText(help))
+                    .font(.system(.callout, design: .monospaced))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .glassEffect(.regular, in: .capsule)
+                    .accessibilityLabel("Arguments of \(help.command.name)")
+            }
+            if let completion = editing.completions(in: source, at: cursor), !completion.suggestions.isEmpty {
+                ScrollView(.horizontal) {
+                    GlassEffectContainer(spacing: 6) {
+                        HStack(spacing: 6) {
+                            ForEach(completion.suggestions.prefix(12), id: \.self) { suggestion in
+                                Button {
+                                    accept(suggestion, replacing: completion.range)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(suggestion.label)
+                                            .font(.system(.callout, design: .monospaced))
+                                        if !suggestion.detail.isEmpty {
+                                            Text(suggestion.detail)
+                                                .font(.caption2)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                }
+                                .buttonStyle(.glass)
+                                .help(suggestion.command?.example ?? suggestion.label)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+                .scrollIndicators(.hidden)
+                .accessibilityLabel("Completions")
+            }
+        }
+    }
+
+    private func accept(_ suggestion: MathLanguageService.Suggestion, replacing range: Range<Int>) {
+        let (text, cursor) = PlaygroundEditing.accept(suggestion, replacing: range, in: model.playgroundSource)
+        model.playgroundSource = text
+        selection = PlaygroundEditing.selection(at: cursor, in: text)
+    }
+
+    /// Every problem once, whichever fonts are shown; a click selects it.
+    private var problemList: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(problems.enumerated()), id: \.offset) { _, problem in
+                Button {
+                    guard settled == model.playgroundSource else { return }
+                    selection = PlaygroundEditing.selection(of: problem.range, in: settled)
+                } label: {
+                    Label(problem.message, systemImage: problem.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
+                        .foregroundStyle(problem.severity == .error ? .red : .orange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .help("Select the part of the source this is about")
+            }
+        }
+        .font(.callout)
+        .padding(14)
+        .glassEffect(.regular.tint(.red.opacity(0.12)), in: .rect(cornerRadius: 18))
+    }
+
+    /// The formula in each shown font; a failure that every font shares,
+    /// such as a parse error, once.
+    @ViewBuilder private var formulas: some View {
+        let keys = model.fonts.map { key($0) }
+        if let failure = model.store.sharedFailure(keys) {
+            FailureLabel(failure: failure)
+                .padding(20)
+                .glassEffect(.regular, in: .rect(cornerRadius: 28))
+        } else {
+            ForEach(model.fonts) { font in
+                canvas(font)
+            }
+        }
+    }
+
+    private func key(_ font: GalleryFont) -> FormulaKey {
+        FormulaKey(source: settled, display: model.playgroundDisplay, font: font,
+                   pointSize: model.pointSize * GalleryModel.playgroundScale)
     }
 
     private var controls: some View {
@@ -103,16 +220,14 @@ struct PlaygroundView: View {
                 .buttonStyle(.glass)
                 .glassEffectID("mathml", in: glass)
                 Button("Inspect", systemImage: "ruler") {
-                    model.inspect(settled, display: model.playgroundDisplay, id: "playground")
+                    model.inspect(settled, display: model.playgroundDisplay, id: "playground", scale: GalleryModel.playgroundScale)
                 }
                 .buttonStyle(.glass)
                 .glassEffectID("inspect", in: glass)
                 Menu("Export", systemImage: "square.and.arrow.up") {
-                    ForEach(ExportFormat.allCases) { format in
-                        Button(format.title, systemImage: format.symbol) {
-                            exporting = ExportRequest(source: settled, display: model.playgroundDisplay,
-                                                      engine: model.engine, pointSize: model.pointSize * 1.5, format: format)
-                        }
+                    ExportItems(fonts: model.fonts, title: \.title) { format, font in
+                        exporting = ExportRequest(source: settled, display: model.playgroundDisplay, font: font,
+                                                  pointSize: model.pointSize * GalleryModel.playgroundScale, format: format)
                     }
                 }
                 .buttonStyle(.glassProminent)
@@ -123,48 +238,23 @@ struct PlaygroundView: View {
         }
     }
 
-    private func canvas(_ engine: GalleryEngine) -> some View {
-        let key = FormulaKey(source: settled, display: model.playgroundDisplay, engine: engine, pointSize: model.pointSize * 1.5)
+    private func canvas(_ font: GalleryFont) -> some View {
+        let formulaKey = key(font)
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(engine.title)
+                Text(font.title)
                     .font(.headline)
                 Spacer()
-                if case .rendered(let formula) = model.store.state(key) {
+                if case .rendered(let formula) = model.store.state(formulaKey) {
                     Text("\(formula.milliseconds, format: .number.precision(.fractionLength(1))) ms")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
             }
-            FittedFormula(key: key, store: model.store)
+            FittedFormula(key: formulaKey, store: model.store)
                 .frame(minHeight: 120)
-            if case .failed(let failure) = model.store.state(key), !failure.spans.isEmpty {
-                Text(Self.marking(settled, failure.spans))
-                    .font(.system(.callout, design: .monospaced))
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(12)
-                    .glassEffect(.regular.tint(.red.opacity(0.15)), in: .rect(cornerRadius: 14))
-                    .accessibilityLabel("The part of the source the error names")
-            }
         }
         .padding(20)
         .glassEffect(.regular, in: .rect(cornerRadius: 28))
-    }
-
-    /// The source with the byte ranges an error names marked in red.
-    static func marking(_ source: String, _ spans: [Range<Int>]) -> AttributedString {
-        var text = AttributedString(source)
-        let utf8 = source.utf8
-        for span in spans where span.lowerBound >= 0 && span.upperBound <= utf8.count {
-            let lower = utf8.index(utf8.startIndex, offsetBy: span.lowerBound)
-            var upper = utf8.index(utf8.startIndex, offsetBy: span.upperBound)
-            if lower == upper, upper < source.endIndex { upper = source.unicodeScalars.index(after: upper) }
-            guard let range = Range(lower..<upper, in: text) else { continue }
-            text[range].foregroundColor = Color.red
-            text[range].backgroundColor = Color.red.opacity(0.18)
-            text[range].underlineStyle = Text.LineStyle.single
-        }
-        return text
     }
 }

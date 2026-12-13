@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathML", "SwiftMathNative"'
+portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -46,6 +46,19 @@ import SwiftMathML
 
 public func floorClientMathML(_ tex: String) throws -> MathMLDocument {
     try MathMLEngine().render(tex, mode: .display, budgets: EngineBudgets())
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientEditor.swift" <<'SOURCE'
+import SwiftMathLanguageService
+
+/// The editor support on every platform.
+public func floorClientEditor(_ tex: String) -> Int {
+    let service = MathLanguageService(options: RenderOptions(), mode: .display)
+    let length = tex.utf16.count
+    let problems = service.diagnostics(in: tex).map { ($0.range, $0.severity, $0.message) }
+    let suggestions = service.completions(in: tex, at: length)?.suggestions.map { ($0.label, $0.snippet) } ?? []
+    _ = (service.signatureHelp(in: tex, at: length)?.activeParameter, service.hover(in: tex, at: 0)?.markdown)
+    return problems.count + suggestions.count + service.tokens(in: tex).count
 }
 SOURCE
 cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'

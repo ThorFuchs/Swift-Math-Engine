@@ -2,6 +2,12 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version. Release candidates of 1.0.0 may still change it.
 
+## Unreleased
+
+### Added
+
+- `SwiftMathLanguageService`, a new product for editors and language servers: `MathLanguageService` reports the parser's diagnostics with UTF-16 ranges, completes commands and environments (with Language Server Protocol snippets and plain insert text), gives signature help and hover, classifies tokens for semantic highlighting, and pairs braces, `\left`/`\right` and `\begin`/`\end`. Its command table comes from KaTeX 0.19.1's own tables and documentation (`Tools/LanguageService/make_commands.cjs`); the Linux CI job checks that it is current.
+
 ## 1.0.0-rc.1 (2026-12-13)
 
 The first release candidate of 1.0.0, and the first published release: 0.1.0 is not available as a tag. It renames the public API after a review, completes KaTeX 0.19.1 coverage for MathML and all three fonts, and qualifies the engine on its floor operating systems.

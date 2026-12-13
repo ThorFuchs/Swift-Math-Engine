@@ -79,15 +79,15 @@ private struct Sidebar: View {
     }
 }
 
-/// Engine, comparison and size in one Liquid Glass group, the inspector in
+/// Font, comparison and size in one Liquid Glass group, the inspector in
 /// its own.
 struct GalleryToolbar: ToolbarContent {
     @Bindable var model: GalleryModel
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Picker("Engine", selection: $model.engine) {
-                ForEach(GalleryEngine.allCases) { Text($0.title).tag($0) }
+            Picker("Font", selection: $model.font) {
+                ForEach(GalleryFont.allCases) { Text($0.title).tag($0) }
             }
             #if os(macOS)
             .pickerStyle(.segmented)
@@ -95,14 +95,14 @@ struct GalleryToolbar: ToolbarContent {
             .pickerStyle(.menu)
             #endif
             .disabled(model.compare)
-            .help("The engine that draws every formula")
+            .help("The font that draws every formula")
         }
         ToolbarSpacer(.fixed, placement: .primaryAction)
         ToolbarItemGroup(placement: .primaryAction) {
             Toggle(isOn: $model.compare.animation(.smooth)) {
-                Label("Compare engines", systemImage: "rectangle.split.3x1")
+                Label("Compare fonts", systemImage: "rectangle.split.3x1")
             }
-            .help("Draw every formula with all three engines side by side")
+            .help("Draw every formula with all three fonts side by side")
             Menu {
                 Picker("Size", selection: $model.pointSize) {
                     ForEach(GalleryModel.pointSizes, id: \.self) { Text("\(Int($0)) pt").tag($0) }
