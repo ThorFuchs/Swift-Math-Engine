@@ -11,7 +11,7 @@ struct ExampleList: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14, pinnedViews: []) {
+            LazyVStack(alignment: .leading, spacing: 16, pinnedViews: []) {
                 header
                 ForEach(Array(examples.enumerated()), id: \.element.id) { index, example in
                     if let heading = heading(at: index) {
@@ -25,6 +25,7 @@ struct ExampleList: View {
             .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
+        .scrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(title)
         #if os(macOS)
         .navigationSubtitle(subtitle)
@@ -38,6 +39,7 @@ struct ExampleList: View {
             if let webURL {
                 Link(destination: webURL) { Label("KaTeX documentation", systemImage: "safari") }
                     .font(.callout)
+                    .buttonStyle(.glass)
             }
         }
     }

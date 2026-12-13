@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 import PackageDescription
 
 // SwiftMath Gallery: every example of KaTeX's documentation, drawn live by
@@ -7,7 +7,7 @@ import PackageDescription
 // runs it on iPad, iPhone and Mac. The engine is this repository, by path.
 let package = Package(
     name: "SwiftMathGallery",
-    platforms: [.macOS(.v15), .iOS(.v18)],
+    platforms: [.macOS(.v27), .iOS(.v27)],
     products: [
         .library(name: "SwiftMathGallery", targets: ["SwiftMathGallery"]),
         .executable(name: "swift-math-gallery", targets: ["SwiftMathGalleryMac"])

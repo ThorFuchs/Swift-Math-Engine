@@ -12,7 +12,8 @@ struct GalleryMacApp: App {
         WindowGroup("SwiftMath Gallery") {
             GalleryView().frame(minWidth: 820, minHeight: 560)
         }
-        .defaultSize(width: 1280, height: 860)
+        .defaultSize(width: 1320, height: 880)
+        .commands { GalleryCommands() }
     }
 }
 
