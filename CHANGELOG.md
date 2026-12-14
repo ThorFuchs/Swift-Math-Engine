@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+## 1.0.0-rc.2 (2026-12-14)
+
+The second release candidate of 1.0.0. It adds four products for editors and documents. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.
+
 ### Added
 
 - `SwiftMathLanguageService`, a new product for editors and language servers: `MathLanguageService` reports the parser's diagnostics with UTF-16 ranges, completes commands and environments (with Language Server Protocol snippets and plain insert text), gives signature help and hover, classifies tokens for semantic highlighting, and pairs braces, `\left`/`\right` and `\begin`/`\end`. Its command table comes from KaTeX 0.19.1's own tables and documentation (`Tools/LanguageService/make_commands.cjs`); the Linux CI job checks that it is current.
