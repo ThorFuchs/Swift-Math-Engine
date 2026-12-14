@@ -1,16 +1,42 @@
 name: CI
-# General gate for every push and pull request.
+# General gate for pull requests and for main. A branch push without a pull
+# request runs nothing (start it by hand with workflow_dispatch), so that no
+# commit runs twice.
+#
+# The macOS runners are scarce: everything that behaves the same on every
+# platform (the gates on the golden corpus, Typst, the Linux coverage) runs
+# only on Linux. The macOS jobs check what only exists or only differs there
+# (Core Text, Quartz, SwiftUI, WebKit for KaTeX parity, the Apple floors), and
+# each starts only when the change touches what it checks: see
+# Scripts/CI/changed-areas.py. workflow_dispatch runs every job.
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  changes:
+    name: Which macOS jobs this change needs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      apple: ${{ steps.areas.outputs.apple }}
+      native: ${{ steps.areas.outputs.native }}
+      parity: ${{ steps.areas.outputs.parity }}
+      gallery: ${{ steps.areas.outputs.gallery }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: areas
+        run: python3 Scripts/CI/changed-areas.py
   linux:
     name: Linux (Swift 6.4.2)
     runs-on: ubuntu-24.04
@@ -74,6 +100,8 @@ jobs:
         run: bash Tools/Coverage/typst.sh
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -92,6 +120,8 @@ jobs:
         run: python3 Tools/Coverage/native.py
   parity:
     name: KaTeX parity (macOS)
+    needs: changes
+    if: needs.changes.outputs.parity == 'true'
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -109,6 +139,8 @@ jobs:
           if-no-files-found: ignore
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -138,6 +170,8 @@ jobs:
         run: bash Scripts/CI/docs.sh
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
+    needs: changes
+    if: needs.changes.outputs.gallery == 'true'
     runs-on: xcode-27
     timeout-minutes: 60
     steps:

@@ -34,7 +34,7 @@ This builds `CoverageProbe` in release mode, renders the corpus (about two minut
 bash Tools/Coverage/run.sh --update
 ```
 
-CI runs the check on every push.
+CI runs the check on Linux for every pull request and every commit to `main`.
 
 ### Native (macOS)
 
@@ -42,7 +42,7 @@ CI runs the check on every push.
 python3 Tools/Coverage/native.py
 ```
 
-This builds `NativeCoverageProbe` in release mode and renders the corpus as PDF with all three backends. It runs the corpus in shards. If a shard crashes or hangs, it runs again one input at a time; the input that brings the renderer down is reported and counted as missing. Then each backend is checked against its ledger and golden file, with the same rules as above. `--update` rewrites them. A target without a ledger prints the ledger it would write, so that a first run in CI can be committed. CI runs the native check on every push.
+This builds `NativeCoverageProbe` in release mode and renders the corpus as PDF with all three backends. It runs the corpus in shards. If a shard crashes or hangs, it runs again one input at a time; the input that brings the renderer down is reported and counted as missing. Then each backend is checked against its ledger and golden file, with the same rules as above. `--update` rewrites them. A target without a ledger prints the ledger it would write, so that a first run in CI can be committed. CI runs the native check on macOS for every pull request and commit to `main` that touches the native renderer, the corpus or the native ledgers (`Scripts/CI/changed-areas.py`).
 
 ## Regenerating the corpus
 
