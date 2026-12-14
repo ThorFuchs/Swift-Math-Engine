@@ -1,18 +1,21 @@
 import Foundation
 @_exported import SwiftMathLanguageService
 
-/// What the playground's editor shows besides the text: the problems in the
+/// What a formula editor shows besides the text: the problems in the
 /// formula, semantic colours, suggestions at the cursor and the arguments of
 /// the command the cursor is in. It's computed by SwiftMathLanguageService,
 /// in process, from the same KaTeX tables and parser that draw the formula.
 ///
 /// Every offset and range here counts UTF-16 code units, as the language
-/// service and `NSRange` do. The SwiftUI types the editor uses are made from
-/// these values in the gallery, so this logic builds and is tested on every
-/// platform the engine supports.
-public struct PlaygroundEditing: Sendable {
+/// service and `NSRange` do. An app makes its text view's types from these
+/// values, so this logic has no UI dependency and builds on every platform
+/// the engine supports. The SwiftMath Gallery's playground and MathDocs use it.
+public struct FormulaEditing: Sendable {
+    /// The language service that answers for the formula's mode and options.
     public let service: MathLanguageService
 
+    /// Editing for a formula in display or inline style, rendered with these
+    /// options.
     public init(display: Bool, options: RenderOptions = .init()) {
         service = MathLanguageService(options: options, mode: display ? .display : .inline)
     }
@@ -21,8 +24,11 @@ public struct PlaygroundEditing: Sendable {
 
     /// A problem as the editor underlines it.
     public struct Underline: Hashable, Sendable {
+        /// The UTF-16 range to underline.
         public let range: NSRange
+        /// How bad the problem is, which picks the underline's colour.
         public let severity: MathLanguageService.Problem.Severity
+        /// KaTeX's message for the problem.
         public let message: String
         /// Who reports the problem, shown with the message.
         public let source: String
@@ -43,7 +49,9 @@ public struct PlaygroundEditing: Sendable {
 
     /// A range the editor colours as a highlight.js scope.
     public struct Highlight: Hashable, Sendable {
+        /// The UTF-16 range to colour.
         public let range: NSRange
+        /// The highlight.js scope whose colour the range takes.
         public let scope: String
     }
 

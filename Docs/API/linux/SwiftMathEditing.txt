@@ -1,0 +1,357 @@
+ContractError.invalid(_:): case invalid(String)
+ContractError.limitExceeded(_:): case limitExceeded(String)
+ContractError: conforms to Swift.Equatable
+ContractError: conforms to Swift.Error
+ContractError: conforms to Swift.Sendable
+ContractError: enum ContractError
+Diagnostic.Code.cancelled: case cancelled
+Diagnostic.Code.fidelityLoss: case fidelityLoss
+Diagnostic.Code.init(rawValue:): init?(rawValue: String)
+Diagnostic.Code.invalidNotation: case invalidNotation
+Diagnostic.Code.invalidSyntax: case invalidSyntax
+Diagnostic.Code.malformedFont: case malformedFont
+Diagnostic.Code.missingGlyph: case missingGlyph
+Diagnostic.Code.resourceExhausted: case resourceExhausted
+Diagnostic.Code.resourceMismatch: case resourceMismatch
+Diagnostic.Code.unsupportedFeature: case unsupportedFeature
+Diagnostic.Code: conforms to Swift.Decodable
+Diagnostic.Code: conforms to Swift.Encodable
+Diagnostic.Code: conforms to Swift.Equatable
+Diagnostic.Code: conforms to Swift.Hashable
+Diagnostic.Code: conforms to Swift.RawRepresentable
+Diagnostic.Code: conforms to Swift.Sendable
+Diagnostic.Code: enum Code
+Diagnostic.Component.drawing: case drawing
+Diagnostic.Component.init(rawValue:): init?(rawValue: String)
+Diagnostic.Component.layout: case layout
+Diagnostic.Component.mathML: case mathML
+Diagnostic.Component.notation: case notation
+Diagnostic.Component.resources: case resources
+Diagnostic.Component.source: case source
+Diagnostic.Component.typst: case typst
+Diagnostic.Component: conforms to Swift.Decodable
+Diagnostic.Component: conforms to Swift.Encodable
+Diagnostic.Component: conforms to Swift.Equatable
+Diagnostic.Component: conforms to Swift.Hashable
+Diagnostic.Component: conforms to Swift.RawRepresentable
+Diagnostic.Component: conforms to Swift.Sendable
+Diagnostic.Component: enum Component
+Diagnostic.Severity.error: case error
+Diagnostic.Severity.init(rawValue:): init?(rawValue: String)
+Diagnostic.Severity.note: case note
+Diagnostic.Severity.warning: case warning
+Diagnostic.Severity: conforms to Swift.Decodable
+Diagnostic.Severity: conforms to Swift.Encodable
+Diagnostic.Severity: conforms to Swift.Equatable
+Diagnostic.Severity: conforms to Swift.Hashable
+Diagnostic.Severity: conforms to Swift.RawRepresentable
+Diagnostic.Severity: conforms to Swift.Sendable
+Diagnostic.Severity: enum Severity
+Diagnostic.code: let code: Diagnostic.Code
+Diagnostic.component: let component: Diagnostic.Component
+Diagnostic.featureID: let featureID: String?
+Diagnostic.init(from:): init(from decoder: any Decoder) throws
+Diagnostic.message: let message: String
+Diagnostic.severity: let severity: Diagnostic.Severity
+Diagnostic.spans: let spans: [SourceSpan]
+Diagnostic: conforms to Swift.Decodable
+Diagnostic: conforms to Swift.Encodable
+Diagnostic: conforms to Swift.Equatable
+Diagnostic: conforms to Swift.Hashable
+Diagnostic: conforms to Swift.Sendable
+Diagnostic: struct Diagnostic
+DrawingPointUnit: conforms to MathUnit
+DrawingPointUnit: conforms to Swift.Sendable
+DrawingPointUnit: enum DrawingPointUnit
+DrawingPoints: typealias DrawingPoints = Measure<DrawingPointUnit>
+EngineBudgets.depth: var depth: Int
+EngineBudgets.drawOperations: var drawOperations: Int
+EngineBudgets.expansionSteps: var expansionSteps: Int
+EngineBudgets.init(from:): init(from decoder: any Decoder) throws
+EngineBudgets.init(sourceBytes:tokens:expansionSteps:nodes:depth:drawOperations:): init(sourceBytes: Int = 65_536, tokens: Int = 16_384, expansionSteps: Int = 1_000, nodes: Int = 16_384, depth: Int = 128, drawOperations: Int = 65_536)
+EngineBudgets.nodes: var nodes: Int
+EngineBudgets.sourceBytes: var sourceBytes: Int
+EngineBudgets.tokens: var tokens: Int
+EngineBudgets.validate(): func validate() throws
+EngineBudgets: conforms to Swift.Decodable
+EngineBudgets: conforms to Swift.Encodable
+EngineBudgets: conforms to Swift.Equatable
+EngineBudgets: conforms to Swift.Hashable
+EngineBudgets: conforms to Swift.Sendable
+EngineBudgets: struct EngineBudgets
+FormulaEditing.Highlight.range: let range: NSRange
+FormulaEditing.Highlight.scope: let scope: String
+FormulaEditing.Highlight: conforms to Swift.Equatable
+FormulaEditing.Highlight: conforms to Swift.Hashable
+FormulaEditing.Highlight: conforms to Swift.Sendable
+FormulaEditing.Highlight: struct Highlight
+FormulaEditing.Underline.message: let message: String
+FormulaEditing.Underline.range: let range: NSRange
+FormulaEditing.Underline.severity: let severity: MathLanguageService.Problem.Severity
+FormulaEditing.Underline.source: let source: String
+FormulaEditing.Underline: conforms to Swift.Equatable
+FormulaEditing.Underline: conforms to Swift.Hashable
+FormulaEditing.Underline: conforms to Swift.Sendable
+FormulaEditing.Underline: struct Underline
+FormulaEditing.accept(_:replacing:in:): static func accept(_ suggestion: MathLanguageService.Suggestion, replacing range: Range<Int>, in source: String) -> (text: String, cursor: Int)
+FormulaEditing.activeParameter(of:): static func activeParameter(of help: MathLanguageService.SignatureHelp) -> Range<Int>?
+FormulaEditing.completions(in:at:): func completions(in source: String, at offset: Int) -> MathLanguageService.Completion?
+FormulaEditing.highlights(in:): func highlights(in source: String) -> [Highlight]
+FormulaEditing.index(at:in:): static func index(at offset: Int, in text: String) -> String.Index
+FormulaEditing.indices(of:in:): static func indices(of range: Range<Int>, in text: String) -> Range<String.Index>
+FormulaEditing.init(display:options:): init(display: Bool, options: RenderOptions = .init())
+FormulaEditing.offset(of:in:): static func offset(of index: String.Index, in text: String) -> Int?
+FormulaEditing.problems(in:): func problems(in source: String) -> [MathLanguageService.Problem]
+FormulaEditing.scope(_:): static func scope(_ kind: MathLanguageService.Token.Kind) -> String?
+FormulaEditing.service: let service: MathLanguageService
+FormulaEditing.signature(in:at:): func signature(in source: String, at offset: Int) -> MathLanguageService.SignatureHelp?
+FormulaEditing.underlines(_:): static func underlines(_ problems: [MathLanguageService.Problem]) -> [Underline]
+FormulaEditing: conforms to Swift.Sendable
+FormulaEditing: struct FormulaEditing
+FormulaMetrics.advance: let advance: DrawingPoints
+FormulaMetrics.ascent: let ascent: DrawingPoints
+FormulaMetrics.descent: let descent: DrawingPoints
+FormulaMetrics.init(from:): init(from decoder: any Decoder) throws
+FormulaMetrics.inkBounds: let inkBounds: MathRect
+FormulaMetrics.mathAxis: let mathAxis: DrawingPoints
+FormulaMetrics: conforms to Swift.Decodable
+FormulaMetrics: conforms to Swift.Encodable
+FormulaMetrics: conforms to Swift.Equatable
+FormulaMetrics: conforms to Swift.Hashable
+FormulaMetrics: conforms to Swift.Sendable
+FormulaMetrics: struct FormulaMetrics
+MathLanguageService.Command.Kind.function: case function
+MathLanguageService.Command.Kind.init(rawValue:): init?(rawValue: String)
+MathLanguageService.Command.Kind.macro: case macro
+MathLanguageService.Command.Kind.symbol: case symbol
+MathLanguageService.Command.Kind.unsupported: case unsupported
+MathLanguageService.Command.Kind: conforms to Swift.Equatable
+MathLanguageService.Command.Kind: conforms to Swift.Hashable
+MathLanguageService.Command.Kind: conforms to Swift.RawRepresentable
+MathLanguageService.Command.Kind: conforms to Swift.Sendable
+MathLanguageService.Command.Kind: enum Kind
+MathLanguageService.Command.argumentTypes: let argumentTypes: [String]
+MathLanguageService.Command.arguments: let arguments: Int?
+MathLanguageService.Command.character: let character: String?
+MathLanguageService.Command.example: let example: String?
+MathLanguageService.Command.isMath: var isMath: Bool { get }
+MathLanguageService.Command.isText: var isText: Bool { get }
+MathLanguageService.Command.kind: let kind: MathLanguageService.Command.Kind
+MathLanguageService.Command.modes: let modes: [String]
+MathLanguageService.Command.name: let name: String
+MathLanguageService.Command.note: let note: String?
+MathLanguageService.Command.optionalArguments: let optionalArguments: Int
+MathLanguageService.Command.section: let section: String?
+MathLanguageService.Command.signature: var signature: (label: String, parameters: [Range<Int>]) { get }
+MathLanguageService.Command.symbolClass: let symbolClass: String?
+MathLanguageService.Command.uses: let uses: Int
+MathLanguageService.Command: conforms to Swift.Equatable
+MathLanguageService.Command: conforms to Swift.Hashable
+MathLanguageService.Command: conforms to Swift.Sendable
+MathLanguageService.Command: struct Command
+MathLanguageService.Completion.range: let range: Range<Int>
+MathLanguageService.Completion.suggestions: let suggestions: [MathLanguageService.Suggestion]
+MathLanguageService.Completion: conforms to Swift.Equatable
+MathLanguageService.Completion: conforms to Swift.Hashable
+MathLanguageService.Completion: conforms to Swift.Sendable
+MathLanguageService.Completion: struct Completion
+MathLanguageService.DelimiterPair.close: let close: Range<Int>
+MathLanguageService.DelimiterPair.open: let open: Range<Int>
+MathLanguageService.DelimiterPair: conforms to Swift.Equatable
+MathLanguageService.DelimiterPair: conforms to Swift.Hashable
+MathLanguageService.DelimiterPair: conforms to Swift.Sendable
+MathLanguageService.DelimiterPair: struct DelimiterPair
+MathLanguageService.Environment.arguments: let arguments: Int
+MathLanguageService.Environment.name: let name: String
+MathLanguageService.Environment.section: let section: String?
+MathLanguageService.Environment.uses: let uses: Int
+MathLanguageService.Environment: conforms to Swift.Equatable
+MathLanguageService.Environment: conforms to Swift.Hashable
+MathLanguageService.Environment: conforms to Swift.Sendable
+MathLanguageService.Environment: struct Environment
+MathLanguageService.EnvironmentRange.isClosed: let isClosed: Bool
+MathLanguageService.EnvironmentRange.name: let name: String
+MathLanguageService.EnvironmentRange.nameRange: let nameRange: Range<Int>
+MathLanguageService.EnvironmentRange.range: let range: Range<Int>
+MathLanguageService.EnvironmentRange: conforms to Swift.Equatable
+MathLanguageService.EnvironmentRange: conforms to Swift.Hashable
+MathLanguageService.EnvironmentRange: conforms to Swift.Sendable
+MathLanguageService.EnvironmentRange: struct EnvironmentRange
+MathLanguageService.HoverInfo.command: let command: MathLanguageService.Command?
+MathLanguageService.HoverInfo.environment: let environment: MathLanguageService.Environment?
+MathLanguageService.HoverInfo.markdown: let markdown: String
+MathLanguageService.HoverInfo.range: let range: Range<Int>
+MathLanguageService.HoverInfo: conforms to Swift.Equatable
+MathLanguageService.HoverInfo: conforms to Swift.Hashable
+MathLanguageService.HoverInfo: conforms to Swift.Sendable
+MathLanguageService.HoverInfo: struct HoverInfo
+MathLanguageService.Problem.Severity.<(_:_:): static func < (lhs: MathLanguageService.Problem.Severity, rhs: MathLanguageService.Problem.Severity) -> Bool
+MathLanguageService.Problem.Severity.error: case error
+MathLanguageService.Problem.Severity.information: case information
+MathLanguageService.Problem.Severity.init(rawValue:): init?(rawValue: Int)
+MathLanguageService.Problem.Severity.warning: case warning
+MathLanguageService.Problem.Severity: conforms to Swift.Comparable
+MathLanguageService.Problem.Severity: conforms to Swift.Equatable
+MathLanguageService.Problem.Severity: conforms to Swift.Hashable
+MathLanguageService.Problem.Severity: conforms to Swift.RawRepresentable
+MathLanguageService.Problem.Severity: conforms to Swift.Sendable
+MathLanguageService.Problem.Severity: enum Severity
+MathLanguageService.Problem.code: let code: String?
+MathLanguageService.Problem.message: let message: String
+MathLanguageService.Problem.range: let range: Range<Int>
+MathLanguageService.Problem.severity: let severity: MathLanguageService.Problem.Severity
+MathLanguageService.Problem: conforms to Swift.Equatable
+MathLanguageService.Problem: conforms to Swift.Hashable
+MathLanguageService.Problem: conforms to Swift.Sendable
+MathLanguageService.Problem: struct Problem
+MathLanguageService.SignatureHelp.activeParameter: let activeParameter: Int
+MathLanguageService.SignatureHelp.command: let command: MathLanguageService.Command
+MathLanguageService.SignatureHelp.label: let label: String
+MathLanguageService.SignatureHelp.parameters: let parameters: [Range<Int>]
+MathLanguageService.SignatureHelp: conforms to Swift.Equatable
+MathLanguageService.SignatureHelp: conforms to Swift.Hashable
+MathLanguageService.SignatureHelp: conforms to Swift.Sendable
+MathLanguageService.SignatureHelp: struct SignatureHelp
+MathLanguageService.Suggestion.Kind.command: case command
+MathLanguageService.Suggestion.Kind.environment: case environment
+MathLanguageService.Suggestion.Kind: conforms to Swift.Equatable
+MathLanguageService.Suggestion.Kind: conforms to Swift.Hashable
+MathLanguageService.Suggestion.Kind: conforms to Swift.Sendable
+MathLanguageService.Suggestion.Kind: enum Kind
+MathLanguageService.Suggestion.command: let command: MathLanguageService.Command?
+MathLanguageService.Suggestion.cursorOffset: let cursorOffset: Int
+MathLanguageService.Suggestion.detail: let detail: String
+MathLanguageService.Suggestion.environment: let environment: MathLanguageService.Environment?
+MathLanguageService.Suggestion.insertText: let insertText: String
+MathLanguageService.Suggestion.kind: let kind: MathLanguageService.Suggestion.Kind
+MathLanguageService.Suggestion.label: let label: String
+MathLanguageService.Suggestion.snippet: let snippet: String
+MathLanguageService.Suggestion: conforms to Swift.Equatable
+MathLanguageService.Suggestion: conforms to Swift.Hashable
+MathLanguageService.Suggestion: conforms to Swift.Sendable
+MathLanguageService.Suggestion: struct Suggestion
+MathLanguageService.Token.Kind.alignment: case alignment
+MathLanguageService.Token.Kind.bracket: case bracket
+MathLanguageService.Token.Kind.comment: case comment
+MathLanguageService.Token.Kind.delimiter: case delimiter
+MathLanguageService.Token.Kind.environment: case environment
+MathLanguageService.Token.Kind.function: case function
+MathLanguageService.Token.Kind.init(rawValue:): init?(rawValue: String)
+MathLanguageService.Token.Kind.largeOperator: case largeOperator
+MathLanguageService.Token.Kind.number: case number
+MathLanguageService.Token.Kind.operator: case `operator`
+MathLanguageService.Token.Kind.parameter: case parameter
+MathLanguageService.Token.Kind.script: case script
+MathLanguageService.Token.Kind.symbol: case symbol
+MathLanguageService.Token.Kind.text: case text
+MathLanguageService.Token.Kind.unknown: case unknown
+MathLanguageService.Token.Kind.variable: case variable
+MathLanguageService.Token.Kind: conforms to Swift.CaseIterable
+MathLanguageService.Token.Kind: conforms to Swift.Equatable
+MathLanguageService.Token.Kind: conforms to Swift.Hashable
+MathLanguageService.Token.Kind: conforms to Swift.RawRepresentable
+MathLanguageService.Token.Kind: conforms to Swift.Sendable
+MathLanguageService.Token.Kind: enum Kind
+MathLanguageService.Token.kind: let kind: MathLanguageService.Token.Kind
+MathLanguageService.Token.range: let range: Range<Int>
+MathLanguageService.Token: conforms to Swift.Equatable
+MathLanguageService.Token: conforms to Swift.Hashable
+MathLanguageService.Token: conforms to Swift.Sendable
+MathLanguageService.Token: struct Token
+MathLanguageService.command(named:): static func command(named name: String) -> MathLanguageService.Command?
+MathLanguageService.commands: static var commands: [MathLanguageService.Command] { get }
+MathLanguageService.completions(in:at:): func completions(in source: String, at offset: Int) -> MathLanguageService.Completion?
+MathLanguageService.delimiterPairs(in:): func delimiterPairs(in source: String) -> [MathLanguageService.DelimiterPair]
+MathLanguageService.diagnostics(in:): func diagnostics(in source: String) -> [MathLanguageService.Problem]
+MathLanguageService.environments(in:): func environments(in source: String) -> [MathLanguageService.EnvironmentRange]
+MathLanguageService.environments: static var environments: [MathLanguageService.Environment] { get }
+MathLanguageService.hover(in:at:): func hover(in source: String, at offset: Int) -> MathLanguageService.HoverInfo?
+MathLanguageService.init(options:mode:): init(options: RenderOptions = .init(), mode: MathMode = .display)
+MathLanguageService.mode: var mode: MathMode
+MathLanguageService.options: var options: RenderOptions
+MathLanguageService.signatureHelp(in:at:): func signatureHelp(in source: String, at offset: Int) -> MathLanguageService.SignatureHelp?
+MathLanguageService.tokens(in:): func tokens(in source: String) -> [MathLanguageService.Token]
+MathLanguageService: conforms to Swift.Sendable
+MathLanguageService: struct MathLanguageService
+MathMode.display: case display
+MathMode.init(rawValue:): init?(rawValue: String)
+MathMode.inline: case inline
+MathMode: conforms to Swift.Decodable
+MathMode: conforms to Swift.Encodable
+MathMode: conforms to Swift.Equatable
+MathMode: conforms to Swift.Hashable
+MathMode: conforms to Swift.RawRepresentable
+MathMode: conforms to Swift.Sendable
+MathMode: enum MathMode
+MathPoint.init(from:): init(from decoder: any Decoder) throws
+MathPoint.x: let x: DrawingPoints
+MathPoint.y: let y: DrawingPoints
+MathPoint: conforms to Swift.Decodable
+MathPoint: conforms to Swift.Encodable
+MathPoint: conforms to Swift.Equatable
+MathPoint: conforms to Swift.Hashable
+MathPoint: conforms to Swift.Sendable
+MathPoint: struct MathPoint
+MathRect.height: let height: DrawingPoints
+MathRect.init(from:): init(from decoder: any Decoder) throws
+MathRect.origin: let origin: MathPoint
+MathRect.width: let width: DrawingPoints
+MathRect: conforms to Swift.Decodable
+MathRect: conforms to Swift.Encodable
+MathRect: conforms to Swift.Equatable
+MathRect: conforms to Swift.Hashable
+MathRect: conforms to Swift.Sendable
+MathRect: struct MathRect
+MathUnit: conforms to Swift.Sendable
+MathUnit: protocol MathUnit : Sendable
+Measure.encode(to:): func encode(to encoder: any Encoder) throws
+Measure.init(from:): init(from decoder: any Decoder) throws
+Measure.value: let value: Double
+Measure.zero: static var zero: Measure<Unit> { get }
+Measure: conforms to Swift.Decodable
+Measure: conforms to Swift.Encodable
+Measure: conforms to Swift.Equatable
+Measure: conforms to Swift.Hashable
+Measure: conforms to Swift.Sendable
+Measure: struct Measure<Unit> where Unit : MathUnit
+RenderOptions.colorIsTextColor: var colorIsTextColor: Bool
+RenderOptions.errorColor: var errorColor: String
+RenderOptions.fleqn: var fleqn: Bool
+RenderOptions.globalGroup: var globalGroup: Bool
+RenderOptions.init(macros:throwOnError:errorColor:provenance:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
+RenderOptions.leqno: var leqno: Bool
+RenderOptions.macros: var macros: [String : String]
+RenderOptions.maxExpand: var maxExpand: Int?
+RenderOptions.maxSize: var maxSize: Double
+RenderOptions.minRuleThickness: var minRuleThickness: Double
+RenderOptions.provenance: var provenance: Bool
+RenderOptions.throwOnError: var throwOnError: Bool
+RenderOptions.trust: var trust: TrustPolicy
+RenderOptions.validate(): func validate() throws
+RenderOptions: conforms to Swift.Equatable
+RenderOptions: conforms to Swift.Hashable
+RenderOptions: conforms to Swift.Sendable
+RenderOptions: struct RenderOptions
+SourceSpan.end: let end: Int
+SourceSpan.init(from:): init(from decoder: any Decoder) throws
+SourceSpan.start: let start: Int
+SourceSpan: conforms to Swift.Decodable
+SourceSpan: conforms to Swift.Encodable
+SourceSpan: conforms to Swift.Equatable
+SourceSpan: conforms to Swift.Hashable
+SourceSpan: conforms to Swift.Sendable
+SourceSpan: struct SourceSpan
+TrustPolicy.all: static let all: TrustPolicy
+TrustPolicy.commands: var commands: Set<String>
+TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)
+TrustPolicy.init(from:): init(from decoder: any Decoder) throws
+TrustPolicy.links: static let links: TrustPolicy
+TrustPolicy.none: static let none: TrustPolicy
+TrustPolicy.protocols: var protocols: Set<String>?
+TrustPolicy.trustableCommands: static let trustableCommands: Set<String>
+TrustPolicy: conforms to Swift.Decodable
+TrustPolicy: conforms to Swift.Encodable
+TrustPolicy: conforms to Swift.Equatable
+TrustPolicy: conforms to Swift.Hashable
+TrustPolicy: conforms to Swift.Sendable
+TrustPolicy: struct TrustPolicy

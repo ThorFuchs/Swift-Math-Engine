@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import Testing
 import SwiftHighlight
-import SwiftMathGalleryEditing
+import SwiftMathEditing
 @testable import SwiftMathGallery
 
 @MainActor @Suite struct FormulaStoreTests {
@@ -94,14 +94,14 @@ import SwiftMathGalleryEditing
     }
 }
 
-/// The SwiftUI side of the playground's editing. The logic itself is tested
-/// in Editing/Tests, on every platform.
+/// The SwiftUI side of the playground's editing. The logic itself is the
+/// engine's SwiftMathEditing, tested on every platform.
 @Suite struct PlaygroundEditorTests {
-    private let editing = PlaygroundEditing(display: true)
+    private let editing = FormulaEditing(display: true)
 
     @Test func problemsBecomeEditorDiagnostics() throws {
         let problems = editing.problems(in: #"\frac{a}{"#)
-        let diagnostic = try #require(PlaygroundEditing.diagnostics(problems).first)
+        let diagnostic = try #require(FormulaEditing.diagnostics(problems).first)
         #expect(diagnostic.severity == .error)
         #expect(diagnostic.source == "KaTeX")
         #expect(editing.problems(in: #"\frac{a}{b}"#).isEmpty)
@@ -110,21 +110,21 @@ import SwiftMathGalleryEditing
     @Test func selectionsAndOffsetsRoundTrip() {
         let text = "α + 𝑥 + \\beta"
         for offset in [0, 1, 4, 6, text.utf16.count] {
-            let selection = PlaygroundEditing.selection(at: offset, in: text)
-            #expect(PlaygroundEditing.cursor(of: selection, in: text) == offset)
+            let selection = FormulaEditing.selection(at: offset, in: text)
+            #expect(FormulaEditing.cursor(of: selection, in: text) == offset)
         }
-        #expect(PlaygroundEditing.cursor(of: nil, in: text) == nil)
+        #expect(FormulaEditing.cursor(of: nil, in: text) == nil)
     }
 
     @Test func aProblemsRangeBecomesASelection() {
         let text = #"\frac{a}{b}"#
-        let selection = PlaygroundEditing.selection(of: 1..<5, in: text)
-        #expect(PlaygroundEditing.cursor(of: selection, in: text) == 5)
+        let selection = FormulaEditing.selection(of: 1..<5, in: text)
+        #expect(FormulaEditing.cursor(of: selection, in: text) == 5)
     }
 
     @Test func signatureMarksTheActiveArgument() throws {
         let help = try #require(editing.signature(in: #"\frac{a}{b}"#, at: 9))
-        let text = PlaygroundEditing.signatureText(help)
+        let text = FormulaEditing.signatureText(help)
         #expect(String(text.characters) == help.label)
         #expect(text.runs.contains { $0.inlinePresentationIntent == .stronglyEmphasized })
     }

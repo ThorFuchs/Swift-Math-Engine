@@ -30,6 +30,8 @@ let package = Package(
     products: [
         .library(name: "SwiftMathML", targets: ["SwiftMathML"]),
         .library(name: "SwiftMathLanguageService", targets: ["SwiftMathLanguageService"]),
+        .library(name: "SwiftMathEditing", targets: ["SwiftMathEditing"]),
+        .library(name: "SwiftMathReference", targets: ["SwiftMathReference"]),
         .library(name: "SwiftMathTypst", targets: ["SwiftMathTypst"])
     ],
     dependencies: [
@@ -73,6 +75,11 @@ let package = Package(
         .target(name: "SwiftMathLanguageService", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX"],
                 resources: [.process("Resources")]),
         .testTarget(name: "SwiftMathLanguageServiceTests", dependencies: ["SwiftMathLanguageService"]),
+        // A formula editor's logic without UI, and KaTeX's documented examples.
+        .target(name: "SwiftMathEditing", dependencies: ["SwiftMathLanguageService"]),
+        .testTarget(name: "SwiftMathEditingTests", dependencies: ["SwiftMathEditing"]),
+        .target(name: "SwiftMathReference", resources: [.process("Resources")]),
+        .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.

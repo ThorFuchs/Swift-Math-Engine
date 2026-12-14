@@ -30,7 +30,7 @@ example of KaTeX 0.19.1's documentation, live, on the device, in Liquid Glass.
   shows the arguments of the command you are in, and underlines what KaTeX would
   reject, with the problems listed once below the editor; click one to select it.
   The formula is drawn in display or inline style, in every font you compare. The
-  editing features come from `SwiftMathLanguageService`.
+  editing features come from `SwiftMathLanguageService` and `SwiftMathEditing`.
 - **Search:** finds every example that uses a command, such as `\frac`, `cases` or `CD`.
 - **Menus:** ⌘1, ⌘2 and ⌘3 choose the font, ⇧⌘E compares them, ⌘+ and ⌘− change the
   size, ⇧⌘H and ⇧⌘P open the home page and the playground, ⌥⌘I the inspector.
@@ -62,18 +62,18 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 | Path | What it is |
 | --- | --- |
 | `Package.swift` | The `SwiftMathGallery` library (the whole app) and the macOS executable `swift-math-gallery`. |
-| `Sources/SwiftMathGallery` | Catalogue, background render store, views, export, and the editor's SwiftUI side. |
+| `Sources/SwiftMathGallery` | Background render store, views, export, and the editor's SwiftUI side. |
 | `Tests/SwiftMathGalleryTests` | The store, the model and the editor's SwiftUI side. |
-| `Editing/` | The playground's editing logic without SwiftUI: underlines, colours, accepting suggestions, UTF-16 offsets. It builds on macOS 15, iOS 18 and Linux, so `swift test --package-path Examples/SwiftMathGallery/Editing` runs anywhere. |
-| `Sources/SwiftMathGallery/Resources/catalogue.json` | The documentation's examples under their headings. |
 | `Sources/SwiftMathGalleryMac` | The `swift run` entry point. |
 | `App/` | The multiplatform Xcode app: one `@main` file around `GalleryView`. |
-| `Tools/make_catalogue.py` | Rebuilds `catalogue.json` from the coverage corpus. |
 
-The catalogue comes from `Tools/Coverage/corpus.jsonl`, which holds every example
-on KaTeX's two pinned documentation pages that KaTeX accepts. After the corpus
-changes, run:
+The editing logic without SwiftUI (underlines, colours, accepting suggestions,
+UTF-16 offsets) is the engine's `SwiftMathEditing` product, and the catalogue of
+documented examples is `SwiftMathReference`; both build and are tested on macOS
+15, iOS 18 and Linux with the engine's own tests. The catalogue comes from
+`Tools/Coverage/corpus.jsonl`, which holds every example on KaTeX's two pinned
+documentation pages that KaTeX accepts. After the corpus changes, run:
 
 ```bash
-python3 Examples/SwiftMathGallery/Tools/make_catalogue.py
+python3 Tools/Reference/make_catalogue.py
 ```

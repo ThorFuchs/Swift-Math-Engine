@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build the gallery's catalogue from the coverage corpus and the pinned KaTeX pages.
+"""Build SwiftMathReference's catalogue from the coverage corpus and the pinned KaTeX pages.
 
 Every example on KaTeX 0.19.1's two documentation pages that KaTeX accepts is in
 Tools/Coverage/corpus.jsonl (group "doc"), keyed by its page and line. This script
-files each under the page's headings and writes Sources/SwiftMathGallery/Resources/
+files each under the page's headings and writes Sources/SwiftMathReference/Resources/
 catalogue.json. Run it after build_corpus.py changes the corpus:
 
-    python3 Examples/SwiftMathGallery/Tools/make_catalogue.py
+    python3 Tools/Reference/make_catalogue.py
 """
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 DOCS = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Docs')
 PAGES = [('supported.md', 'functions', 'Supported Functions'), ('support_table.md', 'table', 'Support Table')]
 
@@ -60,7 +60,7 @@ def main():
                 groups.append({'title': subsection or '', 'examples': []})
             groups[-1]['examples'].append({'source': source, 'display': display(source, modes), 'line': n})
         pages.append({'id': ident, 'title': title, 'file': name, 'sections': sections})
-    out = os.path.join(HERE, '..', 'Sources', 'SwiftMathGallery', 'Resources', 'catalogue.json')
+    out = os.path.join(ROOT, 'Sources', 'SwiftMathReference', 'Resources', 'catalogue.json')
     with open(out, 'w', encoding='utf-8') as f:
         json.dump({'katex': '0.19.1', 'pages': pages}, f, ensure_ascii=False, indent=1)
         f.write('\n')

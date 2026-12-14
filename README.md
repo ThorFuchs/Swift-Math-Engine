@@ -26,6 +26,9 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `SwiftMathNative` | macOS 15, iOS 18, Linux | `FormulaRenderer`: TeX to SVG, PDF, PNG or MathML |
 | `SwiftMathSwiftUI` | macOS 15, iOS 18 | `MathView`, `RenderedFormulaView`; re-exports `SwiftMathNative` |
 | `SwiftMathLanguageService` | macOS 15, iOS 18, Linux | `MathLanguageService`: diagnostics, completion, signature help, hover and semantic tokens for editors |
+| `SwiftMathEditing` | macOS 15, iOS 18, Linux | `FormulaEditing`: underlines, colours, accepted suggestions and UTF-16 offsets for a formula editor's text view |
+| `SwiftMathReference` | macOS 15, iOS 18, Linux | `ReferenceCatalogue`: the examples of KaTeX's documentation, for an in-app reference |
+| `SwiftMathTypst` | macOS 15, iOS 18, Linux | `TypstMathEngine`: TeX to native Typst math, with font presets for Typst documents |
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
@@ -118,6 +121,8 @@ service.completions(in: #"\fr"#, at: 3)?.suggestions   // \frac{$1}{$2} first
 
 [Swift-Math-LSP](https://github.com/ThorFuchs/Swift-Math-LSP) serves it as a KaTeX language server to any editor that speaks the Language Server Protocol.
 
+An app with its own formula editor adds `SwiftMathEditing`, which turns the service's answers into what a text view draws (underlines, highlight.js scopes, the text after accepting a suggestion), and `SwiftMathReference`, the examples of KaTeX's documentation for an in-app reference. Neither depends on a UI framework.
+
 ### Typst
 
 `SwiftMathTypst` turns a formula into native Typst math for documents that Typst typesets, so the formula takes the document's font and stays text. It keeps KaTeX's look: atom classes, spacing, delimiter sizes, limits and the layout of matrices and environments. CI compiles every accepted input of the coverage corpus with Typst 0.15.1; 96 % look the same as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0002](Docs/ADR-0002-TYPST-OUTPUT.md)).
@@ -144,7 +149,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | --- | --- | --- |
 | macOS | 15 | All products |
 | iOS | 18 | All products |
-| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathTypst`, `swift-math` |
+| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `swift-math` |
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 

@@ -38,8 +38,6 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           bash Scripts/CI/test.sh
-      - name: Gallery editing logic
-        run: swift test --package-path Examples/SwiftMathGallery/Editing
       - name: Downstream floor client (portable products)
         run: bash Scripts/CI/platform-floor-client.sh
       - name: Public API baseline
@@ -146,8 +144,6 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Editing logic (macOS)
-        run: swift test --package-path Examples/SwiftMathGallery/Editing
       - name: Package (macOS)
         run: swift build --package-path Examples/SwiftMathGallery
       - name: Package tests (macOS)
