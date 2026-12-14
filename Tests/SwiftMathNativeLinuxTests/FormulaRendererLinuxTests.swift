@@ -405,6 +405,15 @@ final class FormulaRendererLinuxTests: XCTestCase {
         let result = try FormulaRenderer().write(.init(tex: #"\sum_{k=1}^n k"#, mode: .display, output: .svg(.kaTeXFonts)), to: url)
         XCTAssertEqual(try Data(contentsOf: url), result.data)
     }
+
+    func testFailureReadsAsItsMessage() {
+        XCTAssertThrowsError(try FormulaRenderer().render(.init(tex: #"\frac{a"#, output: .svg(.stixTwo)))) { error in
+            guard let failure = error as? RenderFailure else { return XCTFail("unexpected error \(error)") }
+            XCTAssertEqual(failure.errorDescription, failure.message)
+            XCTAssertEqual(failure.localizedDescription, failure.message)
+            XCTAssertEqual(String(describing: failure), failure.message)
+        }
+    }
 }
 
 final class RendererRenderOptionsLinuxTests: XCTestCase {

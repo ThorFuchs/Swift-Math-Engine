@@ -584,3 +584,15 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         Issue.record("Missing STIX font unexpectedly succeeded")
     } catch let failure as RenderFailure { #expect(failure.stage == .resources) }
 }
+
+@Test func renderFailureReadsAsItsMessage() throws {
+    do {
+        _ = try FormulaRenderer().render(RenderRequest(tex: #"\frac{a"#, output: .svg(.stixTwo)))
+        Issue.record("an unclosed brace rendered")
+    } catch let failure as RenderFailure {
+        #expect(failure.stage == .source)
+        #expect(failure.errorDescription == failure.message)
+        #expect(failure.localizedDescription == failure.message)
+        #expect(String(describing: failure) == failure.message)
+    }
+}

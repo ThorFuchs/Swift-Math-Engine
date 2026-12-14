@@ -49,6 +49,13 @@ public struct MathMLFailure: Error, Sendable {
     }
 }
 
+extension MathMLFailure: LocalizedError, CustomStringConvertible {
+    /// The failure's ``message``, for `localizedDescription` and error reports.
+    public var errorDescription: String? { message }
+    /// The failure's ``message``.
+    public var description: String { message }
+}
+
 /// Converts TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
 ///
 /// ```swift

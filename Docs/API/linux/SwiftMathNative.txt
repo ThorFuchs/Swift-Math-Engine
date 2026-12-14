@@ -186,9 +186,13 @@ RenderFailure.Stage: conforms to Swift.Hashable
 RenderFailure.Stage: conforms to Swift.RawRepresentable
 RenderFailure.Stage: conforms to Swift.Sendable
 RenderFailure.Stage: enum Stage
+RenderFailure.description: var description: String { get }
 RenderFailure.diagnostics: let diagnostics: [Diagnostic]
+RenderFailure.errorDescription: var errorDescription: String? { get }
 RenderFailure.message: let message: String
 RenderFailure.stage: let stage: Stage
+RenderFailure: conforms to FoundationEssentials.LocalizedError
+RenderFailure: conforms to Swift.CustomStringConvertible
 RenderFailure: conforms to Swift.Error
 RenderFailure: conforms to Swift.Sendable
 RenderFailure: struct RenderFailure

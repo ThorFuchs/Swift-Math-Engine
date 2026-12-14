@@ -112,9 +112,13 @@ MathMLFailure.Stage: conforms to Swift.Hashable
 MathMLFailure.Stage: conforms to Swift.RawRepresentable
 MathMLFailure.Stage: conforms to Swift.Sendable
 MathMLFailure.Stage: enum Stage
+MathMLFailure.description: var description: String { get }
 MathMLFailure.diagnostics: let diagnostics: [Diagnostic]
+MathMLFailure.errorDescription: var errorDescription: String? { get }
 MathMLFailure.message: let message: String
 MathMLFailure.stage: let stage: Stage
+MathMLFailure: conforms to FoundationEssentials.LocalizedError
+MathMLFailure: conforms to Swift.CustomStringConvertible
 MathMLFailure: conforms to Swift.Error
 MathMLFailure: conforms to Swift.Sendable
 MathMLFailure: struct MathMLFailure

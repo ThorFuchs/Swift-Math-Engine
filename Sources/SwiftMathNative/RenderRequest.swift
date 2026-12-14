@@ -200,6 +200,13 @@ public struct RenderFailure: Error, Sendable {
     }
 }
 
+extension RenderFailure: LocalizedError, CustomStringConvertible {
+    /// The failure's ``message``, for `localizedDescription` and error reports.
+    public var errorDescription: String? { message }
+    /// The failure's ``message``.
+    public var description: String { message }
+}
+
 /// The frame of a drawn formula, in points.
 public struct RenderViewport: Sendable {
     /// The width of the output in points, including the padding.

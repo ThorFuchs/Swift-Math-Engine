@@ -57,6 +57,21 @@ let engine = TypstMathEngine()
         #expect(try engine.render(#"\frac ab"#, policy: .strict).fidelity == .exact)
     }
 
+    @Test func failureReadsAsItsMessage() throws {
+        do {
+            _ = try engine.render(#"\smash{b}"#, policy: .strict)
+            Issue.record("strict policy accepted an approximation")
+        } catch let failure as TypstMathFailure {
+            #expect(failure.stage == .export)
+            #expect(failure.errorDescription == failure.message)
+            #expect(failure.description == failure.message)
+            #expect(failure.localizedDescription == failure.message)
+            #expect(String(describing: failure) == failure.message)
+            let error: any Error = failure
+            #expect((error as? any LocalizedError)?.errorDescription == "The formula has no exact Typst form")
+        }
+    }
+
     @Test func rejectedSourceFollowsThrowOnError() throws {
         #expect(throws: TypstMathFailure.self) { try engine.render(#"\frac{a"#) }
         var options = RenderOptions()
