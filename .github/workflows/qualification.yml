@@ -17,7 +17,10 @@ permissions:
   contents: read
 concurrency:
   group: qualification-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer commit cancels an older run on a pull request, never on main: each
+  # main run checks only that commit's change, so a cancelled one would leave
+  # its macOS checks undone.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   changes:
     name: Whether this change needs the qualification
