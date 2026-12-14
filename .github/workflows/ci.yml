@@ -63,12 +63,15 @@ jobs:
       - name: Toolchain
         run: |
           # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
-          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev
+          # curl and xz-utils fetch the pinned Typst CLI for the Typst gate.
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev curl xz-utils
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh
       - name: Native goldens on FreeType, HarfBuzz and Cairo
         run: bash Tools/Coverage/freetype.sh
+      - name: Typst export compiles, ledger and goldens
+        run: bash Tools/Coverage/typst.sh
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
     runs-on: xcode-27

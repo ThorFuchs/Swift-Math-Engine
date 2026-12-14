@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference"'
+portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -71,6 +71,16 @@ public func floorClientReference(_ tex: String) -> Int {
     let underlines = FormulaEditing.underlines(editing.problems(in: tex)).map(\.range)
     let examples = ReferenceCatalogue.katexDocumentation.examples(using: #"\frac"#).map(\.source)
     return underlines.count + examples.count + editing.highlights(in: tex).count
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientTypst.swift" <<'SOURCE'
+import SwiftMathTypst
+
+/// The Typst export and its font presets on every platform.
+public func floorClientTypst(_ tex: String) throws -> String {
+    let document = try TypstMathEngine().render(tex, mode: .display, policy: .approximate)
+    _ = (document.fidelity, document.tag, document.diagnostics.map(\.message), TypstMathEngine.typstVersion)
+    return TypstFontPreset.ibmPlex.preamble + "\n" + document.markup
 }
 SOURCE
 cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'

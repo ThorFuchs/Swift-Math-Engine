@@ -1,13 +1,14 @@
 import Foundation
 import SwiftMathNative
+import SwiftMathTypst
 
-// swift-math: check KaTeX input, or render it as MathML, SVG, PNG or PDF.
+// swift-math: check KaTeX input, or render it as MathML, Typst, SVG, PNG or PDF.
 // The same FormulaRenderer draws with Core Text on Apple platforms and with
 // FreeType, HarfBuzz and Cairo on Linux.
 
 let usage = """
 usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
-       swift-math render [FILE|-] --format mathml|svg|png|pdf [options]
+       swift-math render [FILE|-] --format mathml|typst|svg|png|pdf [options]
        swift-math version
 
   --display            display style instead of inline
@@ -17,6 +18,8 @@ usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
                        text in the error colour instead of failing
   --error-color RGB    error colour, #rgb or #rrggbb (default #cc0000)
   --provenance         MathML: keep the source span of every element
+  --strict             Typst: fail when the formula has no exact Typst form
+  --links              Typst: write \\href and \\url as Typst links
   --trust              let \\href, \\url and the \\html commands take effect
   --color-is-text-color  \\color takes an argument, as \\textcolor does
   --max-size EMS       cap every size written in the source at EMS ems
@@ -102,6 +105,7 @@ while index < args.count {
     case "--no-throw": options.throwOnError = false; renderOptions.insert(arg)
     case "--error-color": options.errorColor = value()
     case "--provenance": options.provenance = true; renderOptions.insert(arg)
+    case "--strict", "--links": renderOptions.insert(arg)
     case "--trust": options.trust = .all; renderOptions.insert(arg)
     case "--color-is-text-color": options.colorIsTextColor = true; renderOptions.insert(arg)
     case "--leqno": options.leqno = true; renderOptions.insert(arg)
@@ -141,12 +145,16 @@ while index < args.count {
 if command == "check" && !renderOptions.isEmpty { fail("check takes only an input, --display and --macro", code: 2) }
 do { try options.validate() } catch { fail("\(error)", code: 2) }
 if command == "render" {
-    guard let format else { fail("render requires --format mathml, svg, png or pdf", code: 2) }
-    guard ["mathml", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
+    guard let format else { fail("render requires --format mathml, typst, svg, png or pdf", code: 2) }
+    guard ["mathml", "typst", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
     if format != "mathml" && stylesheet != nil { fail("--stylesheet is only available for MathML", code: 2) }
     if format != "mathml" && options.provenance { fail("--provenance is only available for MathML", code: 2) }
-    if format == "mathml" && !renderOptions.isDisjoint(with: ["--font", "--size", "--padding", "--scale", "--color", "--background"]) {
-        fail("drawing options do not apply to MathML", code: 2)
+    if format != "typst" && !renderOptions.isDisjoint(with: ["--strict", "--links"]) {
+        fail("--strict and --links are only available for Typst", code: 2)
+    }
+    if (format == "mathml" || format == "typst")
+        && !renderOptions.isDisjoint(with: ["--font", "--size", "--padding", "--scale", "--color", "--background"]) {
+        fail("drawing options do not apply to \(format == "typst" ? "Typst" : "MathML")", code: 2)
     }
     if format != "png" && renderOptions.contains("--scale") { fail("--scale is only available for PNG", code: 2) }
     if format == "pdf" && renderOptions.contains("--background") { fail("PDF output has no background", code: 2) }
@@ -172,6 +180,29 @@ do {
     source = text.hasSuffix("\n") ? String(text.dropLast()) : text
 } catch { fail("cannot read input: \(error)", code: 2) }
 
+@MainActor func write(_ data: Data) throws {
+    if let output, output != "-" { try data.write(to: URL(fileURLWithPath: output), options: .atomic) }
+    else { try FileHandle.standardOutput.write(contentsOf: data) }
+}
+
+if command == "render" && format == "typst" {
+    do {
+        let document = try TypstMathEngine().render(source, mode: display ? .display : .inline, options: options,
+                                                     policy: renderOptions.contains("--strict") ? .strict : .approximate,
+                                                     links: renderOptions.contains("--links"))
+        report(document.diagnostics)
+        try write(Data((document.markup + "\n").utf8))
+        exit(0)
+    } catch let failure as TypstMathFailure {
+        report(failure.diagnostics)
+        switch failure.stage {
+        case .request: fail(failure.message, code: 2)
+        case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(2)
+        case .export: fail(failure.message, code: 3)
+        }
+    } catch { fail("cannot write output: \(error)", code: 70) }
+}
+
 let outputFormat: OutputFormat
 switch command == "check" ? "mathml" : format ?? "mathml" {
 case "svg": outputFormat = .svg(font)
@@ -189,8 +220,7 @@ do {
     if let stylesheet, let css = result.stylesheet {
         try Data(css.utf8).write(to: URL(fileURLWithPath: stylesheet), options: .atomic)
     }
-    if let output, output != "-" { try result.data.write(to: URL(fileURLWithPath: output), options: .atomic) }
-    else { try FileHandle.standardOutput.write(contentsOf: result.data) }
+    try write(result.data)
 } catch let failure as RenderFailure {
     report(failure.diagnostics)
     switch failure.stage {

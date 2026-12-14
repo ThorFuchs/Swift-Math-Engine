@@ -187,6 +187,8 @@ public struct Diagnostic: Codable, Hashable, Sendable {
         case drawing
         /// MathML export.
         case mathML
+        /// Typst export.
+        case typst
     }
     /// What kind of problem this is.
     public let code: Code

@@ -2,7 +2,7 @@
 
 These lists record the public API, one file per module and platform:
 
-- `linux/`: `SwiftMathML`, `SwiftMathNative` and `SwiftMathModel`, which both re-export.
+- `linux/`: `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathTypst` and `SwiftMathModel`, which they re-export.
 - `macos/`: the same modules, plus `SwiftMathSwiftUI` and `SwiftMathQuartz`, which `SwiftMathNative` and `SwiftMathSwiftUI` re-export.
 
 Each line is a public declaration (`Path: declaration`) or a protocol conformance (`Path: conforms to Protocol`). `Tools/API/api.py` builds the lists from the compiler's symbol graphs. CI compares them with these files on Linux and on macOS, and any difference fails. It also fails when a public declaration has no documentation comment.

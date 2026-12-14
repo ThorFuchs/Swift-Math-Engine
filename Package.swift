@@ -31,7 +31,8 @@ let package = Package(
         .library(name: "SwiftMathML", targets: ["SwiftMathML"]),
         .library(name: "SwiftMathLanguageService", targets: ["SwiftMathLanguageService"]),
         .library(name: "SwiftMathEditing", targets: ["SwiftMathEditing"]),
-        .library(name: "SwiftMathReference", targets: ["SwiftMathReference"])
+        .library(name: "SwiftMathReference", targets: ["SwiftMathReference"]),
+        .library(name: "SwiftMathTypst", targets: ["SwiftMathTypst"])
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
@@ -50,6 +51,9 @@ let package = Package(
         .target(name: "SwiftMathTeX", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathNotation"]),
         .target(name: "SwiftMathMathML", dependencies: ["SwiftMathModel", "SwiftMathCatalog"]),
         .target(name: "SwiftMathML", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathMathML"]),
+        // Native Typst math from the same notation tree; portable like SwiftMathML.
+        .target(name: "SwiftMathTypst", dependencies: ["SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX"]),
+        .testTarget(name: "SwiftMathTypstTests", dependencies: ["SwiftMathTypst", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX"]),
         .target(name: "SwiftMathFontData", dependencies: ["SwiftMathModel", "SwiftMathDigest"]),
         .target(name: "SwiftMathKaTeXResources", resources: [.copy("Resources")]),
         .target(name: "SwiftMathOpenTypeResources", dependencies: ["SwiftMathModel", "SwiftMathDigest"], resources: [.process("Resources")]),
@@ -79,7 +83,9 @@ let package = Package(
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.
-        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathML", "SwiftMathDigest"], path: "Tools/Coverage/Probe")
+        .executableTarget(name: "CoverageProbe", dependencies: ["SwiftMathML", "SwiftMathDigest"], path: "Tools/Coverage/Probe"),
+        // Typst export gate (Tools/Coverage/typst.sh). Not a product.
+        .executableTarget(name: "TypstCoverageProbe", dependencies: ["SwiftMathTypst", "SwiftMathDigest"], path: "Tools/Coverage/TypstProbe")
     ],
     swiftLanguageModes: [.v6]
 )
@@ -105,7 +111,7 @@ package.targets += [
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
-    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative", "SwiftMathTypst"]),
     .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
     .target(name: "SwiftMathSwiftUI", dependencies: ["SwiftMathModel", "SwiftMathQuartz", "SwiftMathNative"]),
     .testTarget(name: "SwiftMathSwiftUITests", dependencies: ["SwiftMathModel", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures", "SwiftMathQuartz", "SwiftMathSwiftUI"]),
@@ -125,7 +131,7 @@ package.products += [
     .executable(name: "swift-math", targets: ["SwiftMathCLI"])
 ]
 package.targets += [
-    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative"]),
+    .executableTarget(name: "SwiftMathCLI", dependencies: ["SwiftMathNative", "SwiftMathTypst"]),
     .testTarget(name: "SwiftMathCLITests", dependencies: ["SwiftMathCLI"]),
     // The same public FormulaRenderer as on Apple platforms, drawn with FreeType.
     .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX",

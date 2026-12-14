@@ -28,6 +28,7 @@ Diagnostic.Component.mathML: case mathML
 Diagnostic.Component.notation: case notation
 Diagnostic.Component.resources: case resources
 Diagnostic.Component.source: case source
+Diagnostic.Component.typst: case typst
 Diagnostic.Component: conforms to Swift.Decodable
 Diagnostic.Component: conforms to Swift.Encodable
 Diagnostic.Component: conforms to Swift.Equatable
