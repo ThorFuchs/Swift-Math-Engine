@@ -36,6 +36,8 @@ Run the checks CI runs. Each one fails with a list of what changed:
 | No unchecked trap sites | `python3 Scripts/CI/crash-sites.py` | Linux |
 | Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
 
+CI runs on pull requests and on `main`, not on a branch push alone; start the workflow by hand for a branch without a pull request. The Linux checks always run. The macOS checks run only when a change touches what they check, as decided by `Scripts/CI/changed-areas.py` (`python3 Scripts/CI/changed-areas.py --diff origin/main HEAD` shows the decision). A new module that the native renderer, the SwiftUI views or the gallery uses needs nothing there, since unknown paths run everything; a new module they do not use belongs in its lists.
+
 When a change is meant to alter what a gate records, update the record in the same pull request and explain why in its description:
 
 - More coverage, or a deliberate change of output: `bash Tools/Coverage/run.sh --update` for MathML, `python3 Tools/Coverage/native.py --update` on macOS for the native ledgers and golden files (see [Tools/Coverage/README.md](Tools/Coverage/README.md)).
