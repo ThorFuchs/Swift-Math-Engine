@@ -35,7 +35,8 @@ jobs:
   build:
     name: Build probes (Xcode 27)
     needs: changes
-    if: needs.changes.outputs.qualification == 'true'
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.qualification == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:

@@ -101,7 +101,8 @@ jobs:
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
     needs: changes
-    if: needs.changes.outputs.native == 'true'
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.native == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -121,7 +122,8 @@ jobs:
   parity:
     name: KaTeX parity (macOS)
     needs: changes
-    if: needs.changes.outputs.parity == 'true'
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.parity == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -140,7 +142,8 @@ jobs:
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
     needs: changes
-    if: needs.changes.outputs.apple == 'true'
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.apple == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -171,7 +174,8 @@ jobs:
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
     needs: changes
-    if: needs.changes.outputs.gallery == 'true'
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.gallery == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
