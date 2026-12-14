@@ -69,6 +69,13 @@ public struct TypstMathFailure: Error, Sendable {
     }
 }
 
+extension TypstMathFailure: LocalizedError, CustomStringConvertible {
+    /// The failure's ``message``, for `localizedDescription` and error reports.
+    public var errorDescription: String? { message }
+    /// The failure's ``message``.
+    public var description: String { message }
+}
+
 /// Converts TeX to native Typst math, as KaTeX 0.19.1 reads it, on every platform.
 ///
 /// ```swift

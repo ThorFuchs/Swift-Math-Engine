@@ -172,4 +172,13 @@ final class MathMLEngineTests: XCTestCase {
             XCTAssertFalse(failure.diagnostics.isEmpty)
         }
     }
+
+    func testFailureReadsAsItsMessage() {
+        XCTAssertThrowsError(try MathMLEngine().render(#"\frac{a"#)) { error in
+            guard let failure = error as? MathMLFailure else { return XCTFail("unexpected error \(error)") }
+            XCTAssertEqual(failure.errorDescription, failure.message)
+            XCTAssertEqual(failure.localizedDescription, failure.message)
+            XCTAssertEqual(String(describing: failure), failure.message)
+        }
+    }
 }

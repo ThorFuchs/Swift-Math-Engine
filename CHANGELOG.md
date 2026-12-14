@@ -6,7 +6,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## 1.0.0-rc.2 (2026-12-14)
 
-The second release candidate of 1.0.0. It adds four products for editors and documents. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.
+The second release candidate of 1.0.0. It adds four products for editors and documents, and makes the engines' failures readable as text. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.
 
 ### Added
 
@@ -14,6 +14,8 @@ The second release candidate of 1.0.0. It adds four products for editors and doc
 - `SwiftMathEditing`, a new product for apps with a formula editor: `FormulaEditing` turns the language service's answers into a text view's underlines, highlight.js scopes, accepted suggestions and UTF-16 offsets. It was the SwiftMath Gallery's `Editing` package.
 - `SwiftMathReference`, a new product with the examples of KaTeX 0.19.1's Supported Functions page and Support Table (`ReferenceCatalogue`), for in-app references; it finds the examples that use a command or environment. It was the SwiftMath Gallery's catalogue (`Tools/Reference/make_catalogue.py` rebuilds it).
 - `SwiftMathTypst`, a new product that exports formulas as native Typst math for Typst 0.15.1 (ADR 0002). `TypstMathEngine` keeps KaTeX's classes, spacing, delimiter sizes, limits and table layout, reports each construct without an exact Typst form as an approximation with its source span, and fails on approximations with `TypstExportPolicy.strict`. `TypstFontPreset` gives document preambles for IBM Plex, STIX Two and New Computer Modern. `Diagnostic.Component` has the new case `typst`. The CLI has `--format typst` with `--strict` and `--links`. CI compiles every accepted corpus input with Typst and checks a ledger (`Docs/Coverage/ledger-typst.json`) and a golden corpus (`Tools/Coverage/typst.sh`).
+
+- `TypstMathFailure`, `MathMLFailure` and `RenderFailure` conform to `LocalizedError` and `CustomStringConvertible`: `errorDescription`, `localizedDescription` and `description` are the failure's `message`, so a host that reports an error as text shows the reason instead of the whole structure.
 
 ## 1.0.0-rc.1 (2026-12-13)
 

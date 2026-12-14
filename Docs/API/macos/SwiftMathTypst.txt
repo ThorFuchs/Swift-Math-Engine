@@ -225,9 +225,13 @@ TypstMathFailure.Stage: conforms to Swift.Hashable
 TypstMathFailure.Stage: conforms to Swift.RawRepresentable
 TypstMathFailure.Stage: conforms to Swift.Sendable
 TypstMathFailure.Stage: enum Stage
+TypstMathFailure.description: var description: String { get }
 TypstMathFailure.diagnostics: let diagnostics: [Diagnostic]
+TypstMathFailure.errorDescription: var errorDescription: String? { get }
 TypstMathFailure.message: let message: String
 TypstMathFailure.stage: let stage: Stage
+TypstMathFailure: conforms to Foundation.LocalizedError
+TypstMathFailure: conforms to Swift.CustomStringConvertible
 TypstMathFailure: conforms to Swift.Error
 TypstMathFailure: conforms to Swift.Sendable
 TypstMathFailure: struct TypstMathFailure
