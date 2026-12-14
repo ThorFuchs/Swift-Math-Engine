@@ -3,8 +3,15 @@ name: Runtime qualification
 # macOS 15 and in the oldest iOS 18 Simulator: the MathML and native coverage
 # gates against the golden corpus, the output formats and the SwiftUI views.
 # See Tools/Qualification/README.md.
+#
+# Runs for pull requests and on main, and only when the change touches the
+# probes' code or the corpus (Scripts/CI/changed-areas.py, area
+# "qualification"); workflow_dispatch always runs.
 on:
   push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,8 +19,24 @@ concurrency:
   group: qualification-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  changes:
+    name: Whether this change needs the qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      qualification: ${{ steps.areas.outputs.qualification }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: areas
+        run: python3 Scripts/CI/changed-areas.py
   build:
     name: Build probes (Xcode 27)
+    needs: changes
+    # Runs when the change needs it, and also when the decision failed.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.qualification == 'true') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:

@@ -28,4 +28,4 @@ bash Tools/Qualification/run.sh ios-simulator probes-ios.tar.gz
 
 For the simulator, the script creates and boots a simulator with the oldest installed iOS 18 runtime and runs the probes in it with `xcrun simctl spawn`. Python 3 is needed; Swift is not.
 
-The `Runtime qualification` workflow does this on every push: one job builds on the `xcode-27` image, two jobs run on the `macos-15` image, natively and in the simulator.
+The `Runtime qualification` workflow does this for pull requests and on `main` when the change touches the probes, the corpus or the code they run (`Scripts/CI/changed-areas.py`), and on request: one job builds on the `xcode-27` image, two jobs run on the `macos-15` image, natively and in the simulator.

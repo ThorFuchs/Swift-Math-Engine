@@ -139,6 +139,8 @@ Status: every option but `strict` is in `RenderOptions`. `maxExpand` counts auth
 
 Each package lists the surfaces it closes, what has to be built, and a rough size: S is days, M is one to two weeks, L is several weeks. Sizes assume F2 is in place.
 
+All work packages are done (see [Where we stand](#where-we-stand)). The table keeps the plan as written on 2026-12-09: the surface counts are what each package had open then.
+
 | Package | Surfaces | What to build | Size |
 | ---: | ---: | --- | :---: |
 | **WP1** MathML export policy | **done:** 5 (+8 docs, 13 fixtures) | Negative spaces `\!`, `\negthinspace`, `\negmedspace` and `\negthickspace` as an empty `mspace` with a negative inline-start margin, because MathML Core has no negative width. Row distances `\\[…]` in every table environment, with KaTeX's row model (`\arraystretch` of the environment, `\jot` only in the alignment environments). Two solid rules on one boundary (`\hline\hline`, `\|\|`) as a CSS double border. Mixed or triple rules on one boundary are still refused. | S |
@@ -157,9 +159,11 @@ Each package lists the surfaces it closes, what has to be built, and a rough siz
 | **WP4k** Generalized fractions | **already covered:** 4 | The internal `\\atopfrac`, `\\bracefrac`, `\\brackfrac` and `\\abovefrac`, which `\atop`, `\brace`, `\brack` and `\above` expand to. The 0.1.0 probes could not reach them; the hand-written probes in F0 show they work. | – |
 | **WP5** Text-mode symbols | 645 | Inside `\text{…}`: 540 mathematical alphanumeric characters, 45 text commands (`\S`, `\P`, `\dag`, `\ss`, `\ae`, `\o`, `\i`, `\j`, `\textless`, `\textbackslash`, `\textdegree`, quotes and dashes), accented Latin, `¥`, `°` and more. One text symbol table from KaTeX's `symbols.ts`, plus native font coverage for characters the KaTeX fonts lack (KaTeX falls back to system fonts). | M |
 | **WP6** Native parity | 0 (done) | Surfaces that export as MathML but do not draw natively (F1). Done: the ordinary delimiters with KaTeX fonts; the structural W26 layout on OpenType (generalized fractions, matrix and display environments, `cases` variants, `subarray`, `\substack`, table rules, `\imath`, `\jmath`, wide decorations); `\textsf` and `\texttt` in IBM Plex Sans and Mono; the text accents `\^`, `\~`, `\c`, `\textcircled` with KaTeX fonts; the STIX Two fallback face for glyphs the KaTeX fonts lack; wide accents over long bodies; `\H` in math on OpenType and IBM Plex. | M |
-| | **1,043 open** | | |
+| | **1,043 open on 2026-12-09, none open now** | | |
 
 ## Order and milestones
+
+The intermediate releases 0.2 to 0.6 were not published: their content shipped together in 1.0.0-rc.1, with native coverage at 100 %, the API review and the release qualification.
 
 | Release | Content | Expected surfaces |
 | --- | --- | ---: |

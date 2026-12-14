@@ -59,14 +59,14 @@ SwiftPM resolves both packages on every platform, including Apple platforms wher
 
 ## Verification
 
-The `CI` workflow runs on every push:
+The `CI` workflow runs on every pull request and on every commit to `main`. The Linux jobs always run. Each macOS job runs only when the change touches what it checks, for example the native renderer for the native coverage gate (`Scripts/CI/changed-areas.py`); a run started by hand runs all of them.
 
 - **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against the portable products (`SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`) and calls their public API. The coverage job also renders the whole corpus with FreeType in all three fonts and compares every accepted input with the golden drawings recorded on macOS (`Tools/Coverage/freetype.sh`), and exports the corpus as Typst and compiles it with the pinned Typst CLI (`Tools/Coverage/typst.sh`).
 - **macOS:** Xcode 27. It builds and tests the package. It then builds the same external client against all products, using only their public API. It checks that the engine's modules compile for `macos15.0` and for nothing newer, and it builds the client for the generic iOS Simulator with an iOS 18.0 target.
 
 What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph, and the public API is enough to render a formula.
 
-The `Runtime qualification` workflow runs the engine on the floor operating systems. It builds probes with Xcode 27 for a macOS 15 and an iOS 18 target and runs them on a `macos-15` runner: once on macOS itself, once in the oldest iOS 18 Simulator runtime installed there. Each probe runs the MathML coverage gate, the native coverage gate in all three fonts against the golden corpus, and the output and SwiftUI checks (`Tools/Qualification`).
+The `Runtime qualification` workflow runs the engine on the floor operating systems, for pull requests and on `main` when the change touches the code the probes run. It builds probes with Xcode 27 for a macOS 15 and an iOS 18 target and runs them on a `macos-15` runner: once on macOS itself, once in the oldest iOS 18 Simulator runtime installed there. Each probe runs the MathML coverage gate, the native coverage gate in all three fonts against the golden corpus, and the output and SwiftUI checks (`Tools/Qualification`).
 
 What the qualification proves: the engine runs and draws the whole coverage corpus correctly on macOS 15 and in the iOS 18 Simulator. The last run used macOS 15.8.3 (24H241) and the iOS 18.5 Simulator.
 
