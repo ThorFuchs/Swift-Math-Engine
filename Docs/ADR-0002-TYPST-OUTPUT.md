@@ -29,6 +29,6 @@ At acceptance, 39,290 of 40,824 outputs (96.2 %) and 1,386 of 1,456 documentatio
 
 ## Consequences
 
-- The Typst export ships in 1.1.0, after 1.0.0. It adds a product, `Diagnostic.Component.typst`, and the CLI format `typst`; nothing else in the public API changes.
+- The Typst export ships in 1.0.0-rc.2 (decided 2026-12-14, in place of the planned 1.1.0): it is additive and was merged before the release candidate. It adds a product, `Diagnostic.Component.typst`, and the CLI format `typst`; nothing else in the public API changes.
 - A change to the notation tree now also shows in the Typst golden corpus.
 - The approximations are the list of what Typst cannot yet express. Each one that a later Typst version can express exactly moves out of the ledger's approximate column when the pinned version is raised.
