@@ -29,7 +29,7 @@ Before 1.0 the API was reviewed once and renamed where a name described how the 
 ### Renamed members
 
 - `HeadlessBackend.openType` is ``MathFont/stixTwo``.
-- `HeadlessEngine(openTypeResources:)` is ``FormulaRenderer/init(fontResources:)``.
+- `HeadlessEngine(openTypeResources:)` is ``FormulaRenderer/init(fontResources:textFallback:)``.
 - `HeadlessResult.backend` is ``RenderResult/font``, and `nativePDF` is `renderedFormula`.
 - `Diagnostic.backend` is ``Diagnostic/component``; its cases `quartz` and `core` are `drawing` and `mathML`.
 - The static `TrustPolicy.commands` is ``TrustPolicy/trustableCommands``.

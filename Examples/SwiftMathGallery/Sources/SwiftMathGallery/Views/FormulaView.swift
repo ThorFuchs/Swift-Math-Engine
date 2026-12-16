@@ -43,7 +43,7 @@ struct FittedFormula: View {
 
 /// Why a formula did not draw, in red.
 struct FailureLabel: View {
-    let failure: FormulaFailure
+    let failure: DrawingFailure
 
     var body: some View {
         Label(failure.message, systemImage: "exclamationmark.triangle")

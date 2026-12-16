@@ -36,6 +36,8 @@ usage: swift-math check [FILE|-] [KaTeX options]
   --color COLOR        foreground colour, #rgb, #rrggbb or #rrggbbaa
                        (default #000000)
   --background COLOR   PNG and SVG background (default transparent)
+  --no-system-fonts    fail on text characters the font lacks instead of
+                       drawing them with an installed font
   -o, --output PATH    write here instead of standard output
   --stylesheet PATH    save the stylesheet that goes with MathML
 
@@ -106,7 +108,7 @@ default: fail("unknown command: \(command); run swift-math help", code: 2)
 }
 
 var input: String?, output: String?, format: String?, stylesheet: String?
-var display = false, provenance = false, font = MathFont.stixTwo, size = 20.0, padding = 2.0, scale = 2.0
+var display = false, provenance = false, systemFonts = true, font = MathFont.stixTwo, size = 20.0, padding = 2.0, scale = 2.0
 var foreground = RGBAColor.black, background = RGBAColor.clear
 var renderOptions = Set<String>()
 var options = RenderOptions()
@@ -166,6 +168,7 @@ while index < args.count {
         }
     case "--size": size = number(value(), option: arg)
     case "--padding": padding = number(value(), option: arg)
+    case "--no-system-fonts": systemFonts = false; renderOptions.insert(arg)
     case "--scale": scale = number(value(), option: arg)
     case "--color": foreground = color(value(), option: arg)
     case "--background": background = color(value(), option: arg)
@@ -179,7 +182,7 @@ while index < args.count {
 
 // check parses as render does, so it takes KaTeX's options; the others choose an output.
 let outputOptions: Set<String> = ["--format", "--output", "--stylesheet", "--provenance", "--strict", "--links",
-                                  "--font", "--size", "--padding", "--scale", "--color", "--background"]
+                                  "--font", "--size", "--padding", "--scale", "--color", "--background", "--no-system-fonts"]
 if command == "check", let option = renderOptions.intersection(outputOptions).sorted().first {
     fail("check does not take \(option), which chooses an output", code: 2)
 }
@@ -193,7 +196,7 @@ if command == "render" {
         fail("--strict and --links are only available for Typst", code: 2)
     }
     if (format == "mathml" || format == "typst")
-        && !renderOptions.isDisjoint(with: ["--font", "--size", "--padding", "--scale", "--color", "--background"]) {
+        && !renderOptions.isDisjoint(with: ["--font", "--size", "--padding", "--scale", "--color", "--background", "--no-system-fonts"]) {
         fail("drawing options do not apply to \(format == "typst" ? "Typst" : "MathML")", code: 2)
     }
     if format != "png" && renderOptions.contains("--scale") { fail("--scale is only available for PNG", code: 2) }
@@ -270,7 +273,7 @@ let request = RenderRequest(tex: source, mode: display ? .display : .inline, out
                             pointSize: size, padding: padding, foreground: foreground, background: background,
                             options: options, documentID: input ?? "stdin")
 do {
-    let result = try FormulaRenderer().render(request)
+    let result = try FormulaRenderer(textFallback: systemFonts ? .systemFonts : .disabled).render(request)
     report(result.diagnostics)
     if command == "check" { exit(0) }
     if let stylesheet, let css = result.stylesheet { write(Data(css.utf8), to: stylesheet) }

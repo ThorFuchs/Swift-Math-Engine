@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Added
+
+- Text characters that the selected math fonts lack, such as CJK, Cyrillic, Hangul or `€` (`\text{試験}`, `\text{Привет}`, `5€`), are drawn with an installed font, as a browser draws them for KaTeX: Core Text's font cascade on Apple platforms, fontconfig on Linux, matching the text's family, weight and slant. On KaTeX fonts the character takes its height and depth from `M`, as in KaTeX. `FormulaRenderer(textFallback: .disabled)` fails on such characters instead, so that output stays the same on every system; the CLI's `--no-system-fonts` does the same. On Linux, `SwiftMathNative` now also needs `libfontconfig-dev`. Coverage probes and goldens render without the fallback.
+
 ### Changed
 
 Breaking changes to the public API, so that the engines read alike (they need 1.0.0-rc.3):
@@ -29,7 +33,7 @@ Other changes:
 - Inputs from KaTeX 0.19.1's own tests that were rejected now render as in KaTeX: `\begingroup … \endgroup` (a scope for `\def`, also inside `\text`), `\cr` followed by `[` (the bracket is content, since `\cr` is `\\\relax`), `\newline[…]` and `\\ [` likewise, and row distances such as `\\[1cm]`, `\\[2mm]` or `\\[2mu]` in every TeX unit, not only `pt`, `em` and `ex`. An unknown unit fails with KaTeX's "Invalid unit".
 - `\operatorname` with an operator, a fraction or a symbol that is not a letter in its name (`\operatorname{x\sum\frac a b}`) was rejected; as in KaTeX, those keep their own form inside the name. Repeated rules of mixed style on one table boundary (`\hline\hdashline`, `{|:c}`, three rules) were rejected in MathML; they now keep the first rule's style there, as KaTeX's own MathML does, and draw every rule natively.
 - In `\text`, `\phantom`, `\hphantom`, `\vphantom`, `\smash` and `\reflectbox` were rejected, and so were text accents on `\i` and `\j` (`\text{\'\i}`).
-- Unicode input that KaTeX reads was rejected. As in KaTeX, superscript and subscript characters now become scripts (`x²` is `x^{2}`, `x₁²` is `x_{1}^{2}`), precomposed accented letters become accent commands (`é` is `\acute{e}`, `ǘ` stacks two accents), and any other non-ASCII character, in math or in `\text`, is set as text (`試`, `€`, `\text{Привет}`, Persian digits). MathML and Typst export these now; the native renderers still report a missing glyph for characters that the KaTeX, STIX Two or IBM Plex fonts don't have.
+- Unicode input that KaTeX reads was rejected. As in KaTeX, superscript and subscript characters now become scripts (`x²` is `x^{2}`, `x₁²` is `x_{1}^{2}`), precomposed accented letters become accent commands (`é` is `\acute{e}`, `ǘ` stacks two accents), and any other non-ASCII character, in math or in `\text`, is set as text (`試`, `€`, `\text{Привет}`, Persian digits). MathML and Typst export them, and the native renderers draw characters that their fonts lack with an installed font (see Added).
 - Two inputs that KaTeX rejects were accepted: a definition as a script (`2^\def\foo{1}2`, now "Got function '\def' with no arguments as superscript") and a size cut by `\relax` (`\kern2\relax em`).
 - Typst: `px` was converted at 96 pixels per inch; as in KaTeX it is now a big point. A one-column `subarray` or `\substack` inside a matrix cell no longer writes line breaks, which Typst ignores in cells.
 - `MathMLEngine` no longer returns the exporter's internal notes (such as "Presentation MathML requires its exact W26 stylesheet …") in `MathMLDocument.diagnostics`. Every rendered formula carried at least one; they described the exporter's internal targets, not the formula. `diagnostics` is now empty for a formula that renders, as `RenderResult.diagnostics` already was. The MathML coverage gate counts an accepted input with diagnostics as a failure.

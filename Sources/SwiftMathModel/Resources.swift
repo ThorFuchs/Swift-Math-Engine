@@ -135,8 +135,10 @@ package struct FontClosure: Codable, Hashable, Sendable {
             }
         case .openTypeSharedMathText(let identity):
             let expected = try [identity.font] + identity.face.textFaces.map { try $0.resource() }
+            // System fonts for missing text characters may join the closure.
+            let pinned = fonts.filter { !$0.id.rawValue.hasPrefix(SystemTextFallback.fontIDPrefix) }
             guard identity == (try OpenTypeMathResourceIdentity.packaged(identity.face)),
-                  fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
+                  pinned.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
             }
         case .typographyAdapter: break

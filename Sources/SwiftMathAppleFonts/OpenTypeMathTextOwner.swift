@@ -65,7 +65,8 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         }
     }
 
-    package func prepareShared(_ projection: SharedOpenTypeTextProjection) throws -> PreparedOpenTypeSharedText {
+    package func prepareShared(_ projection: SharedOpenTypeTextProjection,
+                               fallback: SystemTextFallback? = nil) throws -> PreparedOpenTypeSharedText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
               (math.profile == .openTypeSharedText),
@@ -74,7 +75,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         }
         try math.requestGate.validate(mathRequest, token: token)
         let prepared = try SharedTextRunPreparer.prepare(projection, request: request, mathRequest: mathRequest, token: token,
-            math: math.metrics, mathFace: mathFace, size: size) { face, text in
+            math: math.metrics, mathFace: mathFace, size: size, fallback: fallback) { face, text in
             guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
             return try shaper.shapeShared(text)
         }

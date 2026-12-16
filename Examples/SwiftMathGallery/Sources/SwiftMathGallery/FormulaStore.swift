@@ -54,7 +54,7 @@ struct DrawnFormula: Sendable {
 }
 
 /// Why a formula did not draw, with the source ranges the renderer names.
-struct FormulaFailure: Hashable, Sendable {
+struct DrawingFailure: Hashable, Sendable {
     let message: String
     let spans: [Range<Int>]
     init(_ message: String, spans: [Range<Int>] = []) { self.message = message; self.spans = spans }
@@ -67,7 +67,7 @@ struct FormulaFailure: Hashable, Sendable {
 
 enum FormulaState: Sendable {
     case rendered(DrawnFormula)
-    case failed(FormulaFailure)
+    case failed(DrawingFailure)
 }
 
 /// Draws formulas off the main thread and keeps the most recently shown
@@ -127,9 +127,9 @@ enum FormulaState: Sendable {
 
     /// The one failure of a formula that failed the same way in every font,
     /// such as a parse error, so it is shown once and not once per font.
-    func sharedFailure(_ keys: [FormulaKey]) -> FormulaFailure? {
+    func sharedFailure(_ keys: [FormulaKey]) -> DrawingFailure? {
         guard keys.count > 1 else { return nil }
-        var shared: FormulaFailure?
+        var shared: DrawingFailure?
         for key in keys {
             guard case .failed(let failure)? = states[key] else { return nil }
             if let shared, shared != failure { return nil }
@@ -149,15 +149,15 @@ enum FormulaState: Sendable {
             let light = try pdf(.black)
             let dark = key.setsOwnColors ? try pdf(RGBAColor(red: 1, green: 1, blue: 1)).renderedFormula : nil
             guard let artifact = light.renderedFormula else {
-                return .failed(FormulaFailure("No PDF was drawn"))
+                return .failed(DrawingFailure("No PDF was drawn"))
             }
             let elapsed = ContinuousClock.now - start
             let ms = Double(elapsed.components.seconds) * 1000 + Double(elapsed.components.attoseconds) / 1e15
             return .rendered(.init(light: artifact, dark: dark, metrics: light.metrics, milliseconds: ms))
         } catch let failure as FormulaFailure {
-            return .failed(FormulaFailure(failure))
+            return .failed(DrawingFailure(failure))
         } catch {
-            return .failed(FormulaFailure(String(describing: error)))
+            return .failed(DrawingFailure(String(describing: error)))
         }
     }
 }

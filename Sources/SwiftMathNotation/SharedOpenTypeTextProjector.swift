@@ -1,12 +1,11 @@
 import SwiftMathModel
 
 /// Bounded projection of a live shared-source result. It keeps the original
-/// text spans and math meaning; no font fallback or caller-supplied map.
+/// text spans and math meaning; no caller-supplied map. A text character
+/// that the text faces lack is left to the run preparation, which draws it
+/// with an installed font or fails.
 package struct SharedOpenTypeTextProjector: Sendable {
     package init() {}
-    /// The text scalars the one grammar admits (ParseTextFrame).
-    private static let textScalars = TextOpenTypeUnicodeResourcePolicy.textScalars
-        .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1]).union(KaTeXTextSymbols.scalars)
     /// The one grammar's notation with text, on the shared text profile.
     package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
         guard doc.draft.registry == (try SourceContract.sourceRegistry) else {
@@ -48,9 +47,8 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 // A styled Unicode letter in text is drawn as its math recipe.
                 if let leaf = node.textIntent?.leafContent, node.fontRecipe == nil, node.compatibilityFace == nil {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
-                    guard styles[node.id] != nil, scalars.count == 1,
-                          scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
-                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "The math font has no text glyph for " + Self.quoted(leaf.logicalText))
+                    guard styles[node.id] != nil, scalars.count == 1, remaining >= scalars.count else {
+                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Text characters must be single Unicode scalars")
                     }
                     remaining -= scalars.count
                 } else {
@@ -86,13 +84,3 @@ package struct SharedOpenTypeTextProjector: Sendable {
     }
 }
 
-extension SharedOpenTypeTextProjector {
-    /// Spells text for a diagnostic as `'試' (U+8A66)`, one entry per scalar.
-    static func quoted(_ text: String) -> String {
-        text.unicodeScalars.map { scalar in
-            let hex = String(scalar.value, radix: 16, uppercase: true)
-            let code = "U+" + String(repeating: "0", count: max(0, 4 - hex.count)) + hex
-            return scalar.properties.isWhitespace ? code : "'\(scalar)' (" + code + ")"
-        }.joined(separator: " ")
-    }
-}

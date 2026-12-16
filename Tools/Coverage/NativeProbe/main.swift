@@ -69,7 +69,7 @@ func render(_ engine: FormulaRenderer, _ source: String, _ mode: String, _ backe
 }
 
 func probe() -> [Result] {
-    let engine = FormulaRenderer(), results = Results(count: inputs.count * backends.count)
+    let engine = FormulaRenderer(textFallback: .disabled), results = Results(count: inputs.count * backends.count)
     let work = { (i: Int) in
         let (source, mode) = inputs[i]
         for (b, backend) in backends.enumerated() { results.set(i * backends.count + b, render(engine, source, mode, backend)) }

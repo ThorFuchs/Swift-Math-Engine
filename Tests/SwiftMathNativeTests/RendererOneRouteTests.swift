@@ -184,7 +184,7 @@ final class RendererOneRouteTests: XCTestCase {
             for fragment in expected { XCTAssertTrue(xml.contains(fragment), "\(tex): \(xml)") }
         }
         for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] { _ = try pdf(#"\overrightarrow{xy}"#, backend) }
-        for tex in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#, #"\cdots,"#] { rejects(tex) }
+        for tex in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#] { rejects(tex) }
         rejects(#"\big{(}"#, budgets: .init(tokens: 1))
     }
 
@@ -199,7 +199,8 @@ final class RendererOneRouteTests: XCTestCase {
                 if tex.contains(#"\text"#) { XCTAssertTrue(xml.contains("terms"), xml) }
             }
         }
-        rejects(#"\cdots,"#)
+        // As in KaTeX, dots before punctuation take a thin space.
+        XCTAssertNoThrow(try markup(#"\cdots,"#))
         XCTAssertNoThrow(try markup("x"))
     }
 

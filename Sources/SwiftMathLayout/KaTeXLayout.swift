@@ -20,7 +20,8 @@ package struct KaTeXLayout: MathLayingOut {
     /// The one grammar's notation when it contains text: the same prepared
     /// KaTeX text faces as the shared macro layout.
     package func layoutWithText(_ notation: ValidatedNotationDocument, spaces: PreparedStyledTextSpaces,
-                                nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded) throws -> NativeOutcome {
+                                nominalSize: DrawingPoints, overflow: OverflowPolicy = .unbounded,
+                                fallback: SystemTextFallback? = nil) throws -> NativeOutcome {
         guard spaces.resources == metrics.closure, spaces.unicodeSelection,
               spaces.sharedV9Accents == true, spaces.sharedV11Dotless == true, spaces.sharedV12Accents == true,
               let mainSpace = spaces.space(for: KaTeXFace.main.fontID) else {
@@ -28,11 +29,12 @@ package struct KaTeXLayout: MathLayingOut {
         }
         let request = try LayoutRequest(notation: notation, profile: .kaTeXSharedText,
                                         nominalSize: nominalSize, resources: spaces.resources, overflow: overflow)
-        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces)
+        return try layoutInternal(request, textSpace: mainSpace, styledSpaces: spaces, fallback: fallback)
     }
 
     private func layoutInternal(_ request: LayoutRequest, textSpace: PreparedTextSpace?,
-                                styledSpaces: PreparedStyledTextSpaces? = nil) throws -> NativeOutcome {
+                                styledSpaces: PreparedStyledTextSpaces? = nil,
+                                fallback: SystemTextFallback? = nil) throws -> NativeOutcome {
         if let rejection = try validateLayoutRequest(request, textSpace: textSpace, sharedText: styledSpaces != nil) {
             return rejection
         }
@@ -40,7 +42,8 @@ package struct KaTeXLayout: MathLayingOut {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
         do {
-            return .laidOut(try Worker(request: request, metrics: metrics, textSpace: textSpace, styledSpaces: styledSpaces).run())
+            return .laidOut(try Worker(request: request, metrics: metrics, textSpace: textSpace, styledSpaces: styledSpaces,
+                                       fallback: fallback).run())
         } catch let failure as EmptyFractionGeometry.Failure {
             return .failed([diagnostic(failure.code, failure.message, spans: failure.spans)])
         } catch let failure as Unsupported {
@@ -129,6 +132,8 @@ struct Ink {
 
 enum Primitive {
     case glyph(KaTeXFace, GlyphID, Double, Double, Double, NodeID)
+    /// A glyph of an installed font for a text character no KaTeX font has.
+    case systemGlyph(FontResource, GlyphID, Double, Double, Double, NodeID)
     case rule(Double, Double, Double, Double, NodeID)
     case radical(Int, Double, Double, Double, Double, Double, NodeID) // shape, em, width, x, top, extra vinculum (em)
     case featurePath(FeaturePathDrawing, NodeID)
@@ -157,6 +162,8 @@ enum Primitive {
         case .featurePath(let path, let node): .featurePath(path.translated(x, y), node)
         case .glyph(let face, let glyph, let size, let px, let py, let node):
             .glyph(face, glyph, size, px + x, py + y, node)
+        case .systemGlyph(let font, let glyph, let size, let px, let py, let node):
+            .systemGlyph(font, glyph, size, px + x, py + y, node)
         case .rule(let px, let py, let w, let h, let node): .rule(px + x, py + y, w, h, node)
         case .radical(let shape, let em, let width, let px, let top, let extra, let node):
             .radical(shape, em, width, px + x, top + y, extra, node)
@@ -250,6 +257,8 @@ struct Worker {
     let metrics: PreparedKaTeXMetrics
     var textSpace: PreparedTextSpace? = nil
     var styledSpaces: PreparedStyledTextSpaces? = nil
+    /// Installed fonts for text characters that no KaTeX font has.
+    var fallback: SystemTextFallback? = nil
     /// The one grammar's text-bearing layout: prepared text faces, Unicode
     /// and accented text.
     var sharedText: Bool { styledSpaces != nil }
@@ -425,6 +434,7 @@ struct Worker {
         if root.width < 0 { root.width = 0 }
         try preflightFeatureOutput(root.primitives)
         var operations: [DisplayOperation] = []
+        var systemFonts: [FontResource] = []
         for primitive in root.primitives {
             switch primitive {
             case .featurePath(let path, let node):
@@ -434,6 +444,10 @@ struct Worker {
                 operations.append(.popState)
             case .glyph(let face, let glyph, let size, let x, let y, let node):
                 operations.append(.glyphs(.init(font: face.fontID, pointSize: try DrawingPoints(size),
+                    glyphs: [.init(glyph: glyph, position: try point(x, y))], node: node)))
+            case .systemGlyph(let font, let glyph, let size, let x, let y, let node):
+                systemFonts.append(font)
+                operations.append(.glyphs(.init(font: font.id, pointSize: try DrawingPoints(size),
                     glyphs: [.init(glyph: glyph, position: try point(x, y))], node: node)))
             case .rule(let x, let y, let w, let h, let node):
                 operations.append(.fillRule(try rect(x, y, w, h), node: node))
@@ -465,7 +479,8 @@ struct Worker {
             descent: DrawingPoints(max(0, root.depth)), mathAxis: DrawingPoints(nominal * 0.25 *
                 rootAxisMultiplier),
             inkBounds: publicInk)
-        let list = try DisplayList(profile: request.profile, resources: request.resources, metrics: formula,
+        let list = try DisplayList(profile: request.profile,
+            resources: SystemTextFallback.closure(request.resources, adding: systemFonts), metrics: formula,
             producer: .layoutEngine(revision: sharedText ? "RC1.S2.C.katex.macro.shared.v15" : KaTeXLayout(metrics: metrics).producerRevision), operations: operations,
             budgets: request.notation.budgets, knownNodes: Set(draft.nodes.map(\.id)))
         return try LayoutResult(request: request, displayList: list)
@@ -900,7 +915,8 @@ struct Worker {
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
                                 || (sharedText && KaTeXTextSymbols.scalars.contains(scalar.value))
                                 || ((request.profile == .kaTeXSharedText) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
-                            throw unsupported(node, "The KaTeX fonts have no glyph for " + KaTeXFace.quoted(scalar.value))
+                            box = try systemTextGlyph(scalar.value, face: face, em: em, node: node)
+                            break
                         }
                         if let styledSpaces {
                             box = try styledTextGlyph(scalar.value, face: face, em: em, node: node, resources: styledSpaces)
@@ -979,6 +995,28 @@ struct Worker {
             row.isSymbol = only.isSymbol; row.italic = only.italic
         }
         return row
+    }
+
+    /// A text character that no KaTeX font has, from an installed font. As
+    /// in KaTeX (getCharacterMetrics), the box takes its height and depth
+    /// from 'M' in the requested face; the width is the glyph's own advance,
+    /// which the browser sets.
+    private func systemTextGlyph(_ scalar: UInt32, face: KaTeXFace, em: Double, node: NotationNode) throws -> Box {
+        let style = SystemTextFallback.Style(
+            family: [.sansSerif, .sansSerifBold, .sansSerifItalic].contains(face) ? .sans : face == .typewriter ? .monospace : .roman,
+            bold: [.mainBold, .mainBoldItalic, .sansSerifBold].contains(face),
+            italic: [.mainItalic, .mainBoldItalic, .sansSerifItalic].contains(face))
+        guard let found = try fallback?.glyph(scalar, style: style), let m = KaTeXMetrics.character(77, face: face) else {
+            throw unsupported(node, "The KaTeX fonts have no glyph for " + KaTeXFace.quoted(scalar))
+        }
+        var box = Box(); box.width = found.advanceEm * em; box.height = m.height * em; box.depth = m.depth * em
+        box.italic = 0; box.atom = .ordinary
+        if found.inkWidth > 0 && found.inkHeight > 0 {
+            box.ink = .init(minX: found.inkX * em, minY: found.inkY * em,
+                maxX: (found.inkX + found.inkWidth) * em, maxY: (found.inkY + found.inkHeight) * em)
+        }
+        box.primitives = [.systemGlyph(found.font, found.glyph, em, 0, 0, node.id)]; box.isSymbol = true
+        return box
     }
 
     private func styledTextGlyph(_ scalar: UInt32, face: KaTeXFace, em: Double, node: NotationNode,

@@ -30,7 +30,8 @@ package enum SharedTextRunPreparer {
 
     package static func prepare(_ projection: SharedOpenTypeTextProjection, request: LayoutRequest, mathRequest: LayoutRequest,
                                 token: RequestToken, math: PreparedOpenTypeMetrics, mathFace: OpenTypeMathFace,
-                                size: DrawingPoints, shape: Shape) throws -> PreparedOpenTypeSharedText {
+                                size: DrawingPoints, fallback: SystemTextFallback? = nil,
+                                shape: Shape) throws -> PreparedOpenTypeSharedText {
         guard projection.profile == math.profile, projection.notation == request.notation else {
             throw ContractError.invalid("Shared shaping requires its current authenticated source and owner")
         }
@@ -41,6 +42,7 @@ package enum SharedTextRunPreparer {
         let nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
         let atoms = Dictionary(uniqueKeysWithValues: projection.atoms.map { ($0.nodeID, $0) })
         var pending = [request.notation.draft.root], covered = Set<NodeID>(), runs: [PreparedOpenTypeMixedText.Run] = []
+        var systemFonts: [FontResource] = []
         while let id = pending.popLast() {
             guard let node = nodes[id] else { throw ContractError.invalid("Missing shared text source node") }
             // A text accent shapes its one base letter with the combining mark,
@@ -91,19 +93,42 @@ package enum SharedTextRunPreparer {
                     guard let leaf = nodes[first], let content = leaf.textIntent?.leafContent,
                           content.kind == .ordinary || content.kind == .space, atoms[first]?.textStyle != nil else { offset += 1; continue }
                     var group: [(NodeID, [SourceSpan], String)] = [(first, content.spans, content.logicalText)]; offset += 1
+                    // Characters the text faces have are shaped together; each
+                    // other one is drawn on its own with an installed font.
+                    let admitted = admits(content.logicalText)
                     // A run holds at most 1,024 characters; longer text, such as a
                     // long \text{…} or a formula drawn as its source after an
                     // error, continues in the next run.
                     while offset < children.count, group.count < 1024, let next = nodes[children[offset]],
                           let nextContent = next.textIntent?.leafContent,
-                          nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle {
+                          nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle,
+                          admitted, admits(nextContent.logicalText) {
                         group.append((next.id, nextContent.spans, nextContent.logicalText)); offset += 1
                     }
-                    guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 }),
-                          group.allSatisfy({ covered.insert($0.0).inserted }) else { throw ContractError.invalid("Invalid shared text run") }
                     guard let style = atoms[first]?.textStyle, style.inheritedMathFont == nil else {
                         throw ContractError.invalid("Unselected shared text family")
                     }
+                    if !admitted {
+                        guard let scalar = content.logicalText.unicodeScalars.first?.value,
+                              content.logicalText.unicodeScalars.count == 1, covered.insert(first).inserted else {
+                            throw ContractError.invalid("Invalid shared text run")
+                        }
+                        let wanted = SystemTextFallback.Style(family: style.family ?? .roman, bold: style.weight == .bold,
+                                                              italic: style.shape == .italic)
+                        guard let found = try fallback?.glyph(scalar, style: wanted) else {
+                            throw ContractError.invalid("The math font has no text glyph for " + KaTeXFace.quoted(scalar))
+                        }
+                        let em = size.value
+                        if !systemFonts.contains(where: { $0.id == found.font.id }) { systemFonts.append(found.font) }
+                        let glyph = PreparedOpenTypeStyledText.Glyph(glyph: found.glyph, x: 0, y: 0, inkX: found.inkX * em,
+                            inkY: found.inkY * em, inkWidth: found.inkWidth * em, inkHeight: found.inkHeight * em,
+                            nodes: [first], spans: content.spans, font: found.font.id)
+                        runs.append(.init(owner: first, covered: [first], face: found.font.id, glyphs: [glyph],
+                                          advance: found.advanceEm * em))
+                        continue
+                    }
+                    guard group.count <= 1024, group.allSatisfy({ $0.2.utf16.count == 1 }),
+                          group.allSatisfy({ covered.insert($0.0).inserted }) else { throw ContractError.invalid("Invalid shared text run") }
                     let face = try OpenTypeTextFace.selecting(style, math: mathFace)
                     let shaped = try shapeText(face, group.map(\.2).joined())
                     let starts = Array(Set(shaped.glyphs.map(\.utf16Index))).sorted()
@@ -137,6 +162,6 @@ package enum SharedTextRunPreparer {
             throw ContractError.invalid("Incomplete shared text source preparation")
         }
         return .init(notation: projection.notation, profile: projection.profile, mathRequest: mathRequest, request: request,
-                     token: token, owner: math.ownerIdentity, runs: runs)
+                     token: token, owner: math.ownerIdentity, runs: runs, systemFonts: systemFonts)
     }
 }

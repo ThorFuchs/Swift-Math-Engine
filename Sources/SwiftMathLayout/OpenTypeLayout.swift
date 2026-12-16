@@ -228,6 +228,8 @@ private struct OpenTypeWorker {
     let nodes: [NodeID: NotationNode]
     let atoms: [NodeID: OpenTypeWorkerAtom]
     let mixedRuns: [NodeID: PreparedOpenTypeMixedText.Run]
+    /// Installed fonts that draw text characters the text faces lack.
+    var systemFonts: [FontResource] = []
     let mixedCovered: Set<NodeID>
     let mixedExpanded: Bool
     let hasMixed: Bool
@@ -285,6 +287,7 @@ private struct OpenTypeWorker {
         self.request = request; self.metrics = metrics
         self.mixedRuns = Dictionary(uniqueKeysWithValues: prepared.runs.map { ($0.owner, $0) })
         self.mixedCovered = Set(prepared.runs.flatMap(\.covered)); self.mixedExpanded = true
+        self.systemFonts = prepared.systemFonts
         self.hasMixed = true; self.captureClusters = false
         collectAccounting = false; outputLimit = cap; reservedProjectionScalars = count; remainingRules = cap - count
         nodes = Dictionary(uniqueKeysWithValues: request.notation.draft.nodes.map { ($0.id, $0) })
@@ -368,7 +371,8 @@ private struct OpenTypeWorker {
         let formula = try FormulaMetrics(advance:DrawingPoints(box.width),ascent:DrawingPoints(max(0,box.top)),descent:DrawingPoints(max(0,-box.bottom)),
             mathAxis:metrics.data.points(metrics.data.length(.axisHeight),at:axisSize),
             inkBounds:.init(origin:.init(x:DrawingPoints(ink.minX),y:DrawingPoints(ink.minY)),width:DrawingPoints(ink.maxX-ink.minX),height:DrawingPoints(ink.maxY-ink.minY)))
-        let list = try DisplayList(profile:request.profile,resources:hasMixed ? request.resources : metrics.closure,metrics:formula,
+        let list = try DisplayList(profile:request.profile,
+            resources:hasMixed ? SystemTextFallback.closure(request.resources, adding: systemFonts) : metrics.closure,metrics:formula,
             producer:.layoutEngine(revision:hasMixed ? "RC1.S2.C.opentype-layout.shared-text.v15" : OpenTypeLayout.revision(for:request.profile)),operations:operations,budgets:request.notation.budgets,
             knownNodes:Set(nodes.keys))
         selections = box.selections

@@ -425,7 +425,7 @@ struct TableLayoutGeometry {
         for primitive in box.primitives {
             let coordinates: [Double]
             switch primitive {
-            case .glyph(_, _, let size, let x, let y, _): coordinates = [size, x, y]
+            case .glyph(_, _, let size, let x, let y, _), .systemGlyph(_, _, let size, let x, let y, _): coordinates = [size, x, y]
             case .rule(let x, let y, let w, let h, _): coordinates = [x, y, w, h]
             case .radical(_, let em, let width, let x, let top, let extra, _): coordinates = [em, width, x, top, extra]
             case .operatorPath(_, let middle, let em, let x, let top, _): coordinates = [middle, em, x, top]

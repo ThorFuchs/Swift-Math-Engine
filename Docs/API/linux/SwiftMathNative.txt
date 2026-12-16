@@ -112,8 +112,9 @@ FormulaMetrics: conforms to Swift.Hashable
 FormulaMetrics: conforms to Swift.Sendable
 FormulaMetrics: struct FormulaMetrics
 FormulaRenderer.fontResources: let fontResources: MathFontResources
-FormulaRenderer.init(fontResources:): init(fontResources: MathFontResources = .packaged)
+FormulaRenderer.init(fontResources:textFallback:): init(fontResources: MathFontResources = .packaged, textFallback: TextFallback = .systemFonts)
 FormulaRenderer.render(_:): func render(_ request: RenderRequest) throws -> RenderResult
+FormulaRenderer.textFallback: let textFallback: TextFallback
 FormulaRenderer.write(_:to:): @discardableResult func write(_ request: RenderRequest, to url: URL) throws -> RenderResult
 FormulaRenderer: conforms to Swift.Sendable
 FormulaRenderer: struct FormulaRenderer
@@ -260,6 +261,12 @@ TextFace: conforms to Swift.Hashable
 TextFace: conforms to Swift.RawRepresentable
 TextFace: conforms to Swift.Sendable
 TextFace: enum TextFace
+TextFallback.disabled: case disabled
+TextFallback.systemFonts: case systemFonts
+TextFallback: conforms to Swift.Equatable
+TextFallback: conforms to Swift.Hashable
+TextFallback: conforms to Swift.Sendable
+TextFallback: enum TextFallback
 TrustPolicy.all: static let all: TrustPolicy
 TrustPolicy.commands: var commands: Set<String>
 TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)

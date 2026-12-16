@@ -85,6 +85,7 @@ For SVG, PNG and PDF:
 | `--scale N` | PNG pixels per point, up to 8 (2 by default). |
 | `--color COLOR` | The foreground colour, `#rgb`, `#rrggbb` or `#rrggbbaa` (the `#` may be left out); black by default. |
 | `--background COLOR` | The background of a PNG or SVG, in the same forms (transparent by default). PDF has none. |
+| `--no-system-fonts` | Fail, with status 3, on a text character that the font lacks (`\text{試}`), instead of drawing it with an installed font. The output is then the same on every system. |
 
 `-o PATH` (or `--output PATH`) writes to a file instead of standard output.
 

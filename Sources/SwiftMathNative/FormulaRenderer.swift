@@ -60,17 +60,24 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
 public struct FormulaRenderer: Sendable {
     /// Where ``MathFont/stixTwo`` reads its STIX Two fonts from.
     public let fontResources: MathFontResources
+    /// What happens to text characters that the selected fonts don't have.
+    public let textFallback: TextFallback
     private let testHooks: RendererTestHooks?
     /// A renderer.
     ///
-    /// - Parameter fontResources: Where ``MathFont/stixTwo`` reads its fonts
-    ///   from; by default the copies packaged with `SwiftMathNative`.
-    public init(fontResources: MathFontResources = .packaged) {
+    /// - Parameters:
+    ///   - fontResources: Where ``MathFont/stixTwo`` reads its fonts from; by
+    ///     default the copies packaged with `SwiftMathNative`.
+    ///   - textFallback: What happens to text characters that the selected
+    ///     fonts don't have; by default they are drawn with installed fonts.
+    public init(fontResources: MathFontResources = .packaged, textFallback: TextFallback = .systemFonts) {
         self.fontResources = fontResources
+        self.textFallback = textFallback
         self.testHooks = nil
     }
-    init(fontResources: MathFontResources = .packaged, testHooks: RendererTestHooks) {
+    init(fontResources: MathFontResources = .packaged, textFallback: TextFallback = .systemFonts, testHooks: RendererTestHooks) {
         self.fontResources = fontResources
+        self.textFallback = textFallback
         self.testHooks = testHooks
     }
 
@@ -151,11 +158,14 @@ public struct FormulaRenderer: Sendable {
         return try withHeadlessResource({
             try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .katexEveryday, resources: owner.closure)) })
             let spaces = try stage(.resources) { try owner.prepareSharedV12TextSpaces() }
+            let system = textFallback == .systemFonts ? CoreTextSystemFonts() : nil
             let layout = try requireLayout(stage(.layout) {
-                try KaTeXLayout(metrics: owner.metrics).layoutWithText(document, spaces: spaces, nominalSize: DrawingPoints(request.pointSize))
+                try KaTeXLayout(metrics: owner.metrics).layoutWithText(document, spaces: spaces, nominalSize: DrawingPoints(request.pointSize),
+                                                                       fallback: system?.fallback)
             })
             try cancelled()
-            return try nativeResult(layout, fonts: owner, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+            return try nativeResult(layout, fonts: drawingFonts(owner, system, layout), request: request, profile: .katex0191,
+                                    registry: registry.identity, producer: producer)
         }, close: { try closeOwner(owner) })
     }
 
@@ -211,11 +221,13 @@ public struct FormulaRenderer: Sendable {
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
             return try owner.performShared(token: token, notation: notation, profile: profile) { current, _ in
-                let prepared = try stage(.layout) { try current.prepareShared(projection) }
+                let system = textFallback == .systemFonts ? CoreTextSystemFonts() : nil
+                let prepared = try stage(.layout) { try current.prepareShared(projection, fallback: system?.fallback) }
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }
                 try cancelled()
-                return try nativeResult(result, fonts: current, request: request, profile: .katex0191, registry: registry.identity, producer: producer)
+                return try nativeResult(result, fonts: drawingFonts(current, system, result), request: request, profile: .katex0191,
+                                        registry: registry.identity, producer: producer)
             }
         }, close: { try closeOwner(owner) })
     }
@@ -350,6 +362,12 @@ public struct FormulaRenderer: Sendable {
             rendererRevision: QuartzRenderer.revision, fontResources: list.resources.fonts,
             metrics: list.metrics, viewport: frame, mathMLTarget: nil, mathMLProducer: nil,
             nativeLayout: layout, renderedFormula: pdf)
+    }
+    /// The owner, joined by the installed fonts when the layout used any.
+    private func drawingFonts(_ owner: any NativeFontAccess, _ system: CoreTextSystemFonts?,
+                              _ layout: LayoutResult) -> any NativeFontAccess {
+        guard let system, layout.displayList.resources != owner.closure else { return owner }
+        return SystemFontAccess(base: owner, system: system, closure: layout.displayList.resources)
     }
     private func svgColor(_ c: RGBAColor) -> SVGRenderer.Color { .init(red: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }
     private func cgColor(_ c: RGBAColor) -> CGColor { CGColor(srgbRed: c.red, green: c.green, blue: c.blue, alpha: c.alpha) }

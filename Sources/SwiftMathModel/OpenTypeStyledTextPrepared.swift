@@ -40,9 +40,11 @@ package struct PreparedOpenTypeSharedText: Sendable {
     package let token: RequestToken
     package let owner: UUID
     package let runs: [PreparedOpenTypeMixedText.Run]
+    /// Installed fonts that draw text characters the text faces lack.
+    package let systemFonts: [FontResource]
     package init(notation: ValidatedNotationDocument, profile: LayoutProfile, mathRequest: LayoutRequest, request: LayoutRequest,
-                 token: RequestToken, owner: UUID, runs: [PreparedOpenTypeMixedText.Run]) {
+                 token: RequestToken, owner: UUID, runs: [PreparedOpenTypeMixedText.Run], systemFonts: [FontResource] = []) {
         self.notation = notation; self.profile = profile; self.mathRequest = mathRequest; self.request = request
-        self.token = token; self.owner = owner; self.runs = runs
+        self.token = token; self.owner = owner; self.runs = runs; self.systemFonts = systemFonts
     }
 }

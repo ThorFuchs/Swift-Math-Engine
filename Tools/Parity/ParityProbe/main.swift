@@ -58,7 +58,7 @@ let strut = try NSRegularExpression(pattern: #"class="(?:katex-)?strut" style="h
     let decoder = JSONDecoder()
     let samples = try String(contentsOfFile: samplesPath, encoding: .utf8).split(separator: "\n")
         .map { try decoder.decode(Sample.self, from: Data($0.utf8)) }
-    let ours = FormulaRenderer()
+    let ours = FormulaRenderer(textFallback: .disabled)
     let size = 100.0
     var rows: [Row] = []
     for sample in samples {

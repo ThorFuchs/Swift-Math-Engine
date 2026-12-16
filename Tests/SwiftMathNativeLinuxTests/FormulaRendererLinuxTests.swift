@@ -26,6 +26,22 @@ final class FormulaRendererLinuxTests: XCTestCase {
         }
     }
 
+    func testTextCharactersTheFontsLackUseAnInstalledFont() throws {
+        // CI installs DejaVu, which has Cyrillic and the euro sign.
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+            for source in [#"\text{Жук} = 5€"#, #"\textbf{Ж}"#] {
+                let drawn = try FormulaRenderer().render(.init(tex: source, output: .svg(backend)))
+                XCTAssertGreaterThan(try XCTUnwrap(drawn.metrics).advance.value, 0, source)
+                XCTAssertThrowsError(try FormulaRenderer(textFallback: .disabled).render(.init(tex: source, output: .svg(backend)))) { error in
+                    let failure = error as? FormulaFailure
+                    XCTAssertEqual(failure?.stage, .layout, "\(backend) \(source)")
+                    let text = (failure?.message ?? "") + (failure?.diagnostics.map(\.message).joined() ?? "")
+                    XCTAssertTrue(text.contains("no glyph") || text.contains("no text glyph"), text)
+                }
+            }
+        }
+    }
+
     func testCenteredDotsBeforePunctuationOnEveryBackend() throws {
         // KaTeX adds a thin space after \cdots before punctuation and closers.
         let engine = FormulaRenderer()

@@ -92,3 +92,4 @@ On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws 
 - ``MathFontResources``
 - ``MathFontData``
 - ``TextFace``
+- ``TextFallback``

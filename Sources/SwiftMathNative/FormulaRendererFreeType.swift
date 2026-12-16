@@ -24,12 +24,18 @@ import SwiftMathFreeType
 public struct FormulaRenderer: Sendable {
     /// Where ``MathFont/stixTwo`` reads its STIX Two fonts from.
     public let fontResources: MathFontResources
+    /// What happens to text characters that the selected fonts don't have.
+    public let textFallback: TextFallback
     /// A renderer.
     ///
-    /// - Parameter fontResources: Where ``MathFont/stixTwo`` reads its fonts
-    ///   from; by default the copies packaged with `SwiftMathNative`.
-    public init(fontResources: MathFontResources = .packaged) {
+    /// - Parameters:
+    ///   - fontResources: Where ``MathFont/stixTwo`` reads its fonts from; by
+    ///     default the copies packaged with `SwiftMathNative`.
+    ///   - textFallback: What happens to text characters that the selected
+    ///     fonts don't have; by default they are drawn with installed fonts.
+    public init(fontResources: MathFontResources = .packaged, textFallback: TextFallback = .systemFonts) {
         self.fontResources = fontResources
+        self.textFallback = textFallback
     }
 
     func renderSource(_ request: RenderRequest) throws -> RenderResult {
@@ -69,7 +75,7 @@ public struct FormulaRenderer: Sendable {
                 backend: backend, outputs: [output], pointSize: request.pointSize, padding: request.padding,
                 color: (f.red, f.green, f.blue, f.alpha), background: (b.red, b.green, b.blue, b.alpha),
                 maxPixels: request.maxPixels, documentID: request.documentID, revision: request.revision, budgets: request.budgets,
-                options: request.options)
+                options: request.options, systemFonts: textFallback == .systemFonts)
         } catch let failure as FreeTypeEngine.Failure {
             throw FormulaFailure(failure.stage == .projection ? .layout : FormulaFailure.Stage(rawValue: failure.stage.rawValue) ?? .drawing, failure.message, diagnostics: failure.diagnostics)
         }
