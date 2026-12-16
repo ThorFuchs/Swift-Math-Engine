@@ -173,10 +173,11 @@ package enum TeXExpansionStage {
                 for piece in ["\\text", "{", spelling, "}"] { try emit(token, as: piece) }
                 continue
             }
-            if spelling == "\\cdots", !inText,
-               KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil, future: stream.peek()?.spelling) == [.centered] {
-                // KaTeX's \cdots is \@cdots unless a closing token follows.
+            if spelling == "\\cdots", !inText {
+                // KaTeX's \cdots is \@cdots, followed by a thin space before
+                // a closing delimiter or punctuation (its spaceAfterDots).
                 try emit(token, as: "\\@cdots")
+                if KaTeX0191Dots.spaceFollows(stream.peek()?.spelling) { try emit(token, as: "\\,") }
                 continue
             }
             if spelling == "\\begin", !inText, let stretch = state.authoredText(of: "\\arraystretch") {

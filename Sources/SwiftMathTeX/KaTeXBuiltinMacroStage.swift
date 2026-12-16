@@ -319,9 +319,10 @@ enum KaTeXBuiltinMacroStage {
             }
             guard choice != nil || body != nil else {
                 var spelling = head.spelling
-                if spelling == "\\cdots", KaTeX0191Dots.resolve(.centered, expandedNext: nil, expandedNextFamily: nil,
-                        future: pending.last?.spelling) == [.centered] {
-                    spelling = "\\@cdots" // as in the authored stage: \@cdots unless a closing token follows
+                if spelling == "\\cdots" {
+                    // As in the authored stage: \@cdots, and a thin space before a closing token.
+                    spelling = "\\@cdots"
+                    if KaTeX0191Dots.spaceFollows(pending.last?.spelling) { pending.append((head.token, "\\,")) }
                 }
                 guard tokens.count < budgets.tokens else {
                     throw TeXFailure(code: .resourceExhausted, message: "Macro expansion budget exhausted: expanded tokens",

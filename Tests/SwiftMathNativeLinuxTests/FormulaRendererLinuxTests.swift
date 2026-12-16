@@ -26,6 +26,17 @@ final class FormulaRendererLinuxTests: XCTestCase {
         }
     }
 
+    func testCenteredDotsBeforePunctuationOnEveryBackend() throws {
+        // KaTeX adds a thin space after \cdots before punctuation and closers.
+        let engine = FormulaRenderer()
+        for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+            let dots = try engine.render(.init(tex: #"a_1,\cdots,a_n"#, output: .svg(backend)))
+            let spaced = try engine.render(.init(tex: #"a_1,\cdots\,,a_n"#, output: .svg(backend)))
+            XCTAssertEqual(dots.metrics, spaced.metrics, "\(backend)")
+            XCTAssertNoThrow(try engine.render(.init(tex: #"\left(x_1,\cdots,x_n\right)"#, output: .png(backend, pixelsPerPoint: 1))))
+        }
+    }
+
     func testSizingScalesTheTextSizeOnEveryBackend() throws {
         let engine = FormulaRenderer()
         for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {

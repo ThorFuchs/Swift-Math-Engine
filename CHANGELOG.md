@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Fixed
+
+- `\cdots` followed by a closing delimiter or punctuation (`)`, `]`, `\}`, `\rangle`, `\right`, `\bigr`, `,`, `;`, `.` and the rest of KaTeX's `spaceAfterDots`) was rejected as unsupported in every output, and so were `\dotsb`, `\dotsm` and `\dotsi`, which go through `\cdots`. Everyday formulas such as `a_1,\cdots,a_n` or `(x_1,\cdots,x_n)` failed. As in KaTeX, these dots are now followed by a thin space.
+
 ## 1.0.0-rc.2 (2026-12-14)
 
 The second release candidate of 1.0.0. It adds four products for editors and documents, and makes the engines' failures readable as text. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.
