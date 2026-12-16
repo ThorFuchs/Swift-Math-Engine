@@ -100,12 +100,7 @@ extension Worker {
             horizontal = Array(repeating: 0, count: rows.count + 1)
             vertical = Array(repeating: 0, count: columns + 1)
             for distance in authoring.rowDistances {
-                let converted: Double
-                switch distance.length.unit {
-                case .pt: converted = try ExplicitSpaceGeometry.texPoints(distance.length.value, nominal: nominal)
-                case .em: converted = try ExplicitSpaceGeometry.textEm(distance.length.value, nominal: nominal, style: style)
-                case .ex: converted = try ExplicitSpaceGeometry.textEx(distance.length.value, nominal: nominal, style: style)
-                }
+                let converted = try FeatureGeometry.lengthPoints(distance.length, nominal: nominal, style: style, settings: settings)
                 if distance.length.value != 0 && converted == 0 {
                     throw ContractError.limitExceeded("Nonzero authored row distance converted to zero")
                 }

@@ -7,6 +7,13 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 ### Fixed
 
 - `\cdots` followed by a closing delimiter or punctuation (`)`, `]`, `\}`, `\rangle`, `\right`, `\bigr`, `,`, `;`, `.` and the rest of KaTeX's `spaceAfterDots`) was rejected as unsupported in every output, and so were `\dotsb`, `\dotsm` and `\dotsi`, which go through `\cdots`. Everyday formulas such as `a_1,\cdots,a_n` or `(x_1,\cdots,x_n)` failed. As in KaTeX, these dots are now followed by a thin space.
+- Inputs from KaTeX 0.19.1's own tests that were rejected now render as in KaTeX: `\begingroup … \endgroup` (a scope for `\def`, also inside `\text`), `\cr` followed by `[` (the bracket is content, since `\cr` is `\\\relax`), `\newline[…]` and `\\ [` likewise, and row distances such as `\\[1cm]`, `\\[2mm]` or `\\[2mu]` in every TeX unit, not only `pt`, `em` and `ex`. An unknown unit fails with KaTeX's "Invalid unit".
+- Two inputs that KaTeX rejects were accepted: a definition as a script (`2^\def\foo{1}2`, now "Got function '\def' with no arguments as superscript") and a size cut by `\relax` (`\kern2\relax em`).
+- Typst: `px` was converted at 96 pixels per inch; as in KaTeX it is now a big point. A one-column `subarray` or `\substack` inside a matrix cell no longer writes line breaks, which Typst ignores in cells.
+
+### Coverage
+
+- The coverage corpus has a fourth source, KaTeX 0.19.1's own tests: every input of `test/katex-spec.ts` that must parse or build, and every case of the screenshotter's `ss_data.yaml` (vendored under `ThirdParty/KaTeX-0.19.1/Source/test`). A new negative gate (`Tools/Coverage/rejected.py`) fails when the engine accepts an input that KaTeX's tests expect to fail; none is accepted now.
 
 ## 1.0.0-rc.2 (2026-12-14)
 

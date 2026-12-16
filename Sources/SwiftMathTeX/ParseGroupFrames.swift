@@ -24,7 +24,6 @@ final class TeXGroupFrame: TeXParseFrame {
             if ["\\hline", "\\hdashline"].contains(spelling) { throw p.failure(.invalidSyntax, "Table rules require an exposed row boundary") }
             if spelling == "\\cr" {
                 if p.authoringSelection?.permitsCr == true {
-                    try p.rejectBareCrBracket(at: p.cursor)
                     throw p.failure(.invalidSyntax, "Misplaced table row break")
                 }
                 throw p.failure(.unsupportedFeature, "Bare cr is reserved to a separate stretch selection")

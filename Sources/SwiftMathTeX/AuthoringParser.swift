@@ -41,15 +41,6 @@ extension CompatibilityParser {
         }
     }
 
-    /// The finite cr alias never acquires the explicit-double-backslash option.
-    /// Report adjacent brackets without consuming or inventing a distance record.
-    func rejectBareCrBracket(at index: Int) throws {
-        let next = index + 1
-        guard next < limit, text(at: next) == "[" else { return }
-        throw TeXFailure(code: .unsupportedFeature, message: "Bare cr has no selected optional row-distance production",
-            range: tokens[index].spellingRange.lowerBound..<tokens[next].spellingRange.upperBound)
-    }
-
     /// Read the token spellings between the brackets, as the pinned
     /// parseSizeGroup does: macro expansion runs before parsing (ADR 0001), so
     /// the tokens may come from a definition. Spaces read as one ASCII space.
@@ -88,9 +79,7 @@ extension CompatibilityParser {
         let unit = String(decoding: bytes[unitStart..<i], as: UTF8.self)
         spaces()
         guard i == end else { throw fail(.invalidSyntax, "Row distance must fully match the finite literal grammar") }
-        let admittedUnit = TableLengthUnit(rawValue: unit)
-        let excludedUnits = ["mm", "cm", "in", "bp", "pc", "dd", "cc", "nd", "nc", "sp", "px", "mu"]
-        guard admittedUnit != nil || excludedUnits.contains(unit) else { throw fail(.invalidSyntax, "Unknown row distance unit") }
+        guard let admittedUnit = FeatureLengthUnit(rawValue: unit) else { throw fail(.invalidSyntax, "Invalid unit: '\(unit)'") }
         guard digits <= AuthoringContract.maximumNumericDigits, fractionDigits <= AuthoringContract.maximumFractionDigits else {
             throw fail(.resourceExhausted, "Row distance authored digit budget exhausted")
         }
@@ -98,7 +87,6 @@ extension CompatibilityParser {
               value <= AuthoringContract.maximumLengthMagnitude else {
             throw fail(.resourceExhausted, "Row distance magnitude exceeds the finite budget")
         }
-        guard let admittedUnit else { throw fail(.unsupportedFeature, "Row distance unit is outside pt/em/ex selection") }
         guard !negative || authoringSelection?.permitsNegative == true else { throw fail(.unsupportedFeature, "Negative row distances are reserved to a separate stretch selection") }
         try authoringRecord(isRule: false, at: breakIndex)
         return (.init(value: negative ? -value : value, unit: admittedUnit), close + 1,

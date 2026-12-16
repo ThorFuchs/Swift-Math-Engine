@@ -1,18 +1,1 @@
-[
- {
-  "mode": "display",
-  "source": "2^\\def\\foo{1}2"
- },
- {
-  "mode": "display",
-  "source": "\\kern2\\relax em"
- },
- {
-  "mode": "inline",
-  "source": "2^\\def\\foo{1}2"
- },
- {
-  "mode": "inline",
-  "source": "\\kern2\\relax em"
- }
-]
+[]

@@ -55,6 +55,18 @@ enum CoreW23DisplayGaps {
         case .em: return Rational(raw, 1_000_000)
         case .pt: return Rational(raw, 10_000_000)
         case .ex: return Rational(raw * 431, 1_000_000_000)
+        // Text and display style: one mu is an eighteenth of the quad.
+        case .mu: return Rational(raw, 18_000_000)
+        case .mm: return Rational(raw * 7227, 25_400_000_000)
+        case .cm: return Rational(raw * 7227, 2_540_000_000)
+        case .in: return Rational(raw * 7227, 1_000_000_000)
+        case .bp, .px: return Rational(raw * 803, 8_000_000_000)
+        case .pc: return Rational(raw * 12, 10_000_000)
+        case .dd: return Rational(raw * 1238, 11_570_000_000)
+        case .cc: return Rational(raw * 14856, 11_570_000_000)
+        case .nd: return Rational(raw * 685, 6_420_000_000)
+        case .nc: return Rational(raw * 1370, 1_070_000_000)
+        case .sp: return Rational(raw, 655_360_000_000)
         }
     }
     static func plan(rows: [[NodeID]], intent: TableIntent, style: MathStyle, permitsRules: Bool = false) throws -> Plan {

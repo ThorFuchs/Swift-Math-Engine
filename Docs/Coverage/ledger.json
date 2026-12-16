@@ -1,5 +1,5 @@
 {
-"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1456, "total": 1456}, "fixtures": {"covered": 217, "total": 217}, "katexTests": {"covered": 360, "total": 390}},
+"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1456, "total": 1456}, "fixtures": {"covered": 217, "total": 217}, "katexTests": {"covered": 363, "total": 390}},
 "surfaces": [
 {"key": "e26.surface.51a7cafb6a2474e39bb47086", "label": "environments \\begin{Bmatrix*}...\\end{Bmatrix*}", "status": "covered", "example": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}"},
 {"key": "e26.surface.db8079737540b2140de8b1d6", "label": "environments \\begin{Bmatrix}...\\end{Bmatrix}", "status": "covered", "example": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"},
@@ -4634,7 +4634,7 @@
 {"key": "test/katex-spec.ts:1379", "label": "katex-spec.ts:1379", "status": "covered", "example": "\\begin{matrix}\\hdashline a&b\\\\ \\hdashline c&d\\end{matrix}"},
 {"key": "test/katex-spec.ts:1410", "label": "katex-spec.ts:1410", "status": "covered", "example": "\\begin{matrix}0&1\\over2&3\\\\4&5&6\\end{matrix}"},
 {"key": "test/katex-spec.ts:1420", "label": "katex-spec.ts:1420", "status": "covered", "example": "\\begin{matrix}a&b\\cr c&d\\end{matrix}"},
-{"key": "test/katex-spec.ts:1425", "label": "katex-spec.ts:1425", "status": "missing", "example": "\\begin{matrix}a&b\\cr[c]&d\\end{matrix}"},
+{"key": "test/katex-spec.ts:1425", "label": "katex-spec.ts:1425", "status": "covered", "example": "\\begin{matrix}a&b\\cr[c]&d\\end{matrix}"},
 {"key": "test/katex-spec.ts:1429", "label": "katex-spec.ts:1429", "status": "covered", "example": "\\begin{matrix}a&b\\\\ [c]&d\\end{matrix}"},
 {"key": "test/katex-spec.ts:1430", "label": "katex-spec.ts:1430", "status": "covered", "example": "a\\\\ [b]"},
 {"key": "test/katex-spec.ts:1444", "label": "katex-spec.ts:1444", "status": "covered", "example": "\\begin{matrix*}[r] a & -1 \\\\ -1 & d \\end{matrix*}"},
@@ -4829,7 +4829,7 @@
 {"key": "test/katex-spec.ts:3501", "label": "katex-spec.ts:3501", "status": "covered", "example": "\\includegraphics{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}"},
 {"key": "test/katex-spec.ts:352", "label": "katex-spec.ts:352", "status": "covered", "example": "{xy}"},
 {"key": "test/katex-spec.ts:3688", "label": "katex-spec.ts:3688", "status": "missing", "example": "\\text{\\' }"},
-{"key": "test/katex-spec.ts:369", "label": "katex-spec.ts:369", "status": "missing", "example": "\\begingroup xy \\endgroup"},
+{"key": "test/katex-spec.ts:369", "label": "katex-spec.ts:369", "status": "covered", "example": "\\begingroup xy \\endgroup"},
 {"key": "test/katex-spec.ts:3795", "label": "katex-spec.ts:3795", "status": "covered", "example": "\\overset{f}{\\rightarrow} Y"},
 {"key": "test/katex-spec.ts:3796", "label": "katex-spec.ts:3796", "status": "covered", "example": "\\underset{f}{\\rightarrow} Y"},
 {"key": "test/katex-spec.ts:3800", "label": "katex-spec.ts:3800", "status": "covered", "example": "X \\iff Y"},
@@ -4846,7 +4846,7 @@
 {"key": "test/katex-spec.ts:4557", "label": "katex-spec.ts:4557", "status": "covered", "example": "\\gdef\\foo{1}\\foo"},
 {"key": "test/katex-spec.ts:458", "label": "katex-spec.ts:458", "status": "covered", "example": "\\div"},
 {"key": "test/katex-spec.ts:462", "label": "katex-spec.ts:462", "status": "covered", "example": "\\blue x"},
-{"key": "test/katex-spec.ts:4623", "label": "katex-spec.ts:4623", "status": "missing", "example": "hello \\newline[w]orld"},
+{"key": "test/katex-spec.ts:4623", "label": "katex-spec.ts:4623", "status": "covered", "example": "hello \\newline[w]orld"},
 {"key": "test/katex-spec.ts:466", "label": "katex-spec.ts:466", "status": "covered", "example": "\\frac 1 2"},
 {"key": "test/katex-spec.ts:4710", "label": "katex-spec.ts:4710", "status": "missing", "example": "\\text{é試}"},
 {"key": "test/katex-spec.ts:484", "label": "katex-spec.ts:484", "status": "covered", "example": "\\frac12"},

@@ -16,13 +16,8 @@ package enum ExplicitSpaceIntent: String, Codable, Hashable, Sendable, CaseItera
     package var isNegative: Bool { value < 0 }
 }
 package enum AuthoringTier: String, Codable, Hashable, Sendable { case primary, stretch }
-package enum TableLengthUnit: String, Codable, Hashable, Sendable { case pt, em, ex }
-/// Logical TeX length, not measured drawing coordinates. Layout owns conversion.
-package struct TableLength: Codable, Hashable, Sendable {
-    package let value: Double
-    package let unit: TableLengthUnit
-    package init(value: Double, unit: TableLengthUnit) { self.value = value; self.unit = unit }
-}
+/// Row distances are TeX lengths in KaTeX's full units.ts vocabulary.
+package typealias TableLength = FeatureLength
 package struct TableRowDistance: Codable, Hashable, Sendable {
     package let row: Int
     package let length: TableLength

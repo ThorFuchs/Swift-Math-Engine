@@ -29,7 +29,7 @@ package enum TeXExpansionStage {
         !tape.spellings.contains {
             definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
                 || mathTextAccents[$0] != nil
-                || latin1Text.contains($0)
+                || latin1Text.contains($0) || $0 == "\\begingroup" || $0 == "\\endgroup"
         }
     }
 
@@ -101,8 +101,19 @@ package enum TeXExpansionStage {
         var groups: [Bool] = []
         var textArgumentPending = false, rawArgumentPending = false
         var textMath = false
+        // The brace depth at each open \begingroup.
+        var semisimple: [Int] = []
         // A pending \global or \long prefix, and whether it includes \global.
         var prefixed = false, globalPrefix = false
+        /// KaTeX's \def, \let and their prefixes are functions without
+        /// arguments, so none of them can be a script on its own.
+        func rejectAsScript(_ head: TextMacroTokenReference) throws {
+            guard let script = zip(tokens, spellings).reversed().first(where: { !$0.0.isSpace })?.1,
+                  script == "^" || script == "_" else { return }
+            throw TeXFailure(code: .invalidSyntax,
+                             message: "Got function '\(head.spelling)' with no arguments as \(script == "^" ? "superscript" : "subscript")",
+                             range: try state.parserToken(for: head).spellingRange)
+        }
         func emit(_ reference: TextMacroTokenReference, as spelling: String? = nil, space: Bool? = nil) throws {
             guard tokens.count < budgets.tokens else {
                 throw ContractError.limitExceeded("expanded tokens")
@@ -120,6 +131,26 @@ package enum TeXExpansionStage {
                 break
             }
             if prefixed, !prefixable.contains(head.spelling) { throw ContractError.invalid("Invalid token after macro prefix") }
+            if !prefixed, prefixable.contains(head.spelling) || ["\\global", "\\long"].contains(head.spelling) {
+                try rejectAsScript(head)
+            }
+            if head.spelling == "\\begingroup" || head.spelling == "\\endgroup" {
+                // A group for definitions only: KaTeX's semisimple group sets its
+                // contents in the surrounding list, without an atom of its own.
+                let token = try state.parserToken(for: head)
+                _ = try state.pop(from: &stream)
+                if head.spelling == "\\begingroup" {
+                    semisimple.append(groups.count)
+                    try state.enterScope()
+                } else {
+                    guard semisimple.last == groups.count else {
+                        throw TeXFailure(code: .invalidSyntax, message: "Unexpected \\endgroup", range: token.spellingRange)
+                    }
+                    semisimple.removeLast()
+                    try state.leaveScope()
+                }
+                continue
+            }
             if head.spelling == "\\global" || head.spelling == "\\long" {
                 _ = try state.pop(from: &stream)
                 prefixed = true
@@ -202,6 +233,9 @@ package enum TeXExpansionStage {
                 textArgumentPending = false
                 try state.enterScope()
             case "}":
+                if let open = semisimple.last, open == groups.count {
+                    throw TeXFailure(code: .invalidSyntax, message: "Expected \\endgroup before }", range: try state.parserToken(for: popped).spellingRange)
+                }
                 if !groups.isEmpty { groups.removeLast(); try state.leaveScope() }
             case "$" where groups.last ?? false:
                 textMath.toggle()
@@ -214,6 +248,9 @@ package enum TeXExpansionStage {
             default:
                 textArgumentPending = false
             }
+        }
+        if !semisimple.isEmpty {
+            throw TeXFailure(code: .invalidSyntax, message: "Expected \\endgroup", range: position)
         }
         return Expansion(tape: tape.replacing(tokens: tokens, spellings: spellings), macros: state.globalMacros(),
                          expansions: state.work.referenceMaxExpand)

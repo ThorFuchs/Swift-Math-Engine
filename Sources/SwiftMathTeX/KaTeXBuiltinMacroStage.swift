@@ -176,7 +176,23 @@ enum KaTeXBuiltinMacroStage {
             let body = user ?? KaTeXBuiltinMacroTable.definitions[head.spelling]
             // \relax is a no-op; \allowbreak and \nobreak are glyphless spacing
             // symbols whose only effect, a line-break hint, has no meaning here.
-            if user == nil, ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) { continue }
+            if user == nil, ["\\relax", "\\allowbreak", "\\nobreak"].contains(head.spelling) {
+                // \relax still ends what came before it: after \\ (and \newline,
+                // which is \\\relax) a bracket is content, as after a space, and a
+                // number before it does not run on into a unit after it.
+                if head.spelling == "\\relax", let next = pending.last(where: { !$0.token.isSpace }) {
+                    if next.spelling == "[" {
+                        tokens.append(TeXToken(range: head.token.range, spellingRange: head.token.spellingRange, isSpace: true))
+                        spellings.append(" ")
+                    } else if let last = spellings.last, last.count == 1, last.first!.isNumber || last == ".",
+                              next.spelling.first?.isLetter == true {
+                        for brace in ["{", "}"] {
+                            tokens.append(head.token); spellings.append(brace)
+                        }
+                    }
+                }
+                continue
+            }
             if user == nil, primitives.contains(head.spelling) {
                 try step(head.token.spellingRange)
                 let site = head.token.spellingRange

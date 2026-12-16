@@ -265,10 +265,9 @@ extension CompatibilityParser {
                 if token == "&", let maximumColumns, row.count + 1 >= maximumColumns {
                     throw environmentFailure(.invalidSyntax, "Too many tab characters in this display environment", at: i)
                 }
-                // Bare cr charges one source-parser step. The real table/source
-                // spans retain provenance; no synthetic relax/break node is made.
+                // \cr is KaTeX's \\\relax: one source-parser step, and the
+                // \relax keeps a following `[` as cell content, not a distance.
                 if token == "\\cr" {
-                    try rejectBareCrBracket(at: i)
                     guard expansionCount < request.budgets.expansionSteps else {
                         throw environmentFailure(.resourceExhausted, "Bare cr alias work budget exhausted", at: i)
                     }
