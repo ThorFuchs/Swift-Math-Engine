@@ -97,6 +97,7 @@ try svg.data.write(to: URL(fileURLWithPath: "formula.svg"))
 ```
 
 ```swift
+import SwiftUI
 import SwiftMathSwiftUI
 
 HStack(alignment: .firstTextBaseline) {

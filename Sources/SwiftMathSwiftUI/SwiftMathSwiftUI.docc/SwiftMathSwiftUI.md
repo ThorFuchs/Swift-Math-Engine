@@ -7,6 +7,7 @@ Show TeX formulas in SwiftUI, drawn as vectors.
 ``MathView`` draws a formula from its TeX source and shows it as vector graphics. It sits on the baseline of surrounding text, follows the environment's primary colour and adapts to dark mode.
 
 ```swift
+import SwiftUI
 import SwiftMathSwiftUI
 
 struct Formula: View {
