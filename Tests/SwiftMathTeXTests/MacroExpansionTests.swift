@@ -7,10 +7,10 @@ import SwiftMathTeX
 /// Macro expansion is a pre-stage of the one grammar (ADR 0001): every case
 /// compiles through the ordinary compiler and is judged by the notation it yields.
 final class MacroExpansionTests: XCTestCase {
-    private static let registry = Result { try RegistrySnapshot.w24EverydaySource() }
+    private static let registry = Result { try RegistrySnapshot.everydaySource() }
     private func compile(_ text: String, budgets: EngineBudgets = .init(), revision: UInt64 = 1) throws -> CompileOutcome {
         let registry = try Self.registry.get()
-        let source = SourceDocument(key: .init(documentID: "macro-expansion", revision: revision), text: text, profile: W24Contract.sourceProfile)
+        let source = SourceDocument(key: .init(documentID: "macro-expansion", revision: revision), text: text, profile: SourceContract.sourceProfile)
         let request = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline, budgets: budgets)
         return try TeXCompiler(registry: registry).compile(request)
     }

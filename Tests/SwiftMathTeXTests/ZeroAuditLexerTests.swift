@@ -7,7 +7,7 @@ final class ZeroAuditLexerTests: XCTestCase {
     struct Token: Encodable { let spelling: String; let startUTF8, endUTF8: Int }
     struct Row: Encodable { let id, source, status: String; let tokens: [Token]; let error: String? }
     func testLexerAudit() throws {
-        guard let path = ProcessInfo.processInfo.environment["RHOE_ZERO_LEXER_DIR"] else { throw XCTSkip("Explicit audit output directory is required") }
+        guard let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/lexer-audit" }) else { throw XCTSkip("Explicit audit output directory is required") }
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let input = try JSONDecoder().decode(Input.self, from: Data(contentsOf: root.appendingPathComponent("Tests/Fixtures/TeX/LEXER_CASES.json")))
         XCTAssertEqual(input.cases.count, 20); XCTAssertEqual(Set(input.cases.map(\.id)).count, 20)

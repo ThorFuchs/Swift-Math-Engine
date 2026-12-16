@@ -6,12 +6,12 @@ import SwiftMathCatalog
 final class TextMacroFrontendStateTests: XCTestCase {
     func testProductionParserAndMacroStateShareTheExactAuthoredTape() throws {
         let source = SourceDocument(key: .init(documentID: "shared-tape", revision: 7),
-            text: "\\def\\f#1{#1+#1}\\f{x}", profile: W24Contract.sourceProfile)
-        let registry = try RegistrySnapshot.w24EverydaySource()
+            text: "\\def\\f#1{#1+#1}\\f{x}", profile: SourceContract.sourceProfile)
+        let registry = try RegistrySnapshot.everydaySource()
         let request = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline)
         let parser = try CompatibilityParser(request: request, registry: registry,
             lexer: .init(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens),
-            compilerRevision: W24Contract.compilerProducer, fontRecipes: [:])
+            compilerRevision: SourceContract.compilerProducer, fontRecipes: [:])
         let shared = try TextMacroFrontendState(source: source, budgets: request.budgets, parserTape: parser.tokenTape)
         let separatelyScanned = try TextMacroFrontendState(source: source, budgets: request.budgets)
         XCTAssertEqual(shared.references.map(\.id), separatelyScanned.references.map(\.id))
@@ -45,7 +45,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testSharedTapeRejectsChangedSourceIdentityAndBytes() throws {
         let source = SourceDocument(key: .init(documentID: "tape", revision: 1),
-                                    text: "é", profile: W24Contract.sourceProfile)
+                                    text: "é", profile: SourceContract.sourceProfile)
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: 100)
         let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer)
         let wrongRevision = SourceDocument(key: .init(documentID: "tape", revision: 2), text: source.text, profile: source.profile)
@@ -63,7 +63,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testSharedTapeChargesTheSameLexicalWorkBeforeReferences() throws {
         let source = SourceDocument(key: .init(documentID: "budget-tape", revision: 1),
-                                    text: "x+y", profile: W24Contract.sourceProfile)
+                                    text: "x+y", profile: SourceContract.sourceProfile)
         let lexer = TeXLexer(bytes: Array(source.text.utf8), tokenBudget: 100)
         let tape = try TeXParserTokenTape.scan(source: source, lexer: lexer)
         let limits = EngineBudgets(tokens: 2)
@@ -85,7 +85,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testRequestLocalMacroArenaRejectsCrossRequestTokenReplay() throws {
         let source = SourceDocument(key: .init(documentID: "arena-replay", revision: 1),
-                                    text: "\\def\\f{x}\\f", profile: W24Contract.sourceProfile)
+                                    text: "\\def\\f{x}\\f", profile: SourceContract.sourceProfile)
         let first = try TextMacroFrontendState(source: source, budgets: .init())
         let second = try TextMacroFrontendState(source: source, budgets: .init())
         let foreign = try XCTUnwrap(second.references.first)
@@ -117,12 +117,12 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testCreatingMacroStateDoesNotChangeRealParserOutput() throws {
         let source = SourceDocument(key: .init(documentID: "shared-parser-control", revision: 1),
-                                    text: "x+y", profile: W24Contract.sourceProfile)
-        let registry = try RegistrySnapshot.w24EverydaySource()
+                                    text: "x+y", profile: SourceContract.sourceProfile)
+        let registry = try RegistrySnapshot.everydaySource()
         let request = try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: .inline)
         let parser = try CompatibilityParser(request: request, registry: registry,
             lexer: .init(bytes: Array(source.text.utf8), tokenBudget: request.budgets.tokens),
-            compilerRevision: W24Contract.compilerProducer, fontRecipes: [:])
+            compilerRevision: SourceContract.compilerProducer, fontRecipes: [:])
         _ = try TextMacroFrontendState(source: source, budgets: request.budgets, parserTape: parser.tokenTape)
         let actual = try parser.run()
         guard case .compiled(let expected) = try TeXCompiler(registry: registry).compile(request) else {
@@ -132,7 +132,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
     }
     func testActualExpansionTraceRetainsDefinitionAndGeneratedLinks() throws {
         let source = SourceDocument(key: .init(documentID: "trace", revision: 1),
-            text: "\\def\\f#1{#1+#1}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\f#1{#1+#1}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -152,7 +152,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testParserHeadExpansionDoesNotRunLaterDefinitionsEarly() throws {
         let source = SourceDocument(key: .init(documentID: "parser-head", revision: 1),
-            text: "\\def\\f{x}\\f\\def\\f{y}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\f{x}\\f\\def\\f{y}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
@@ -175,7 +175,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testParserHeadRespectsActualParserScopeTransitions() throws {
         let source = SourceDocument(key: .init(documentID: "parser-scope", revision: 1),
-            text: "\\def\\f{x}{\\def\\f{y}\\f}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\f{x}{\\def\\f{y}\\f}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
@@ -194,7 +194,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testNestedGeneratedContributionWalkKeepsActualAuthoredSpans() throws {
         let source = SourceDocument(key: .init(documentID: "nested-contributors", revision: 7),
-            text: "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -210,7 +210,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testActualLexerDefinitionInvocationAndSourceProvenance() throws {
         let source = SourceDocument(key: .init(documentID: "macro-input", revision: 4),
-            text: "\\def\\f#1{#1+#1}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\f#1{#1+#1}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -229,7 +229,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testNestedExpansionUsesEarlierGeneratedTokenWithoutInventedSpan() throws {
         let source = SourceDocument(key: .init(documentID: "nested", revision: 2),
-            text: "\\def\\g{x}\\def\\f{\\g}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\g{x}\\def\\f{\\g}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -251,7 +251,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testIterativeNestedStreamUsesOriginalSourceAndGeneratedAncestry() throws {
         let source = SourceDocument(key: .init(documentID: "stream", revision: 1),
-            text: "\\def\\g{x}\\def\\f{\\g}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\g{x}\\def\\f{\\g}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -265,7 +265,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testIterativeRecursiveStreamFailsAtBudgetAndNewRequestRecovers() throws {
         let source = SourceDocument(key: .init(documentID: "stream-loop", revision: 1),
-            text: "\\def\\f{\\f}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\f{\\f}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init(expansionSteps: 3))
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -274,7 +274,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
         }
         XCTAssertEqual(state.work.expansionSteps, 3)
         let healthySource = SourceDocument(key: .init(documentID: "healthy", revision: 1),
-            text: "\\def\\f{x}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\f{x}\\f", profile: SourceContract.sourceProfile)
         let healthy = try TextMacroFrontendState(source: healthySource, budgets: .init())
         var healthyCursor = 0
         try healthy.define(cursor: &healthyCursor)
@@ -283,7 +283,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testDefinitionAndInvocationConsumeTheSameActualTokenStream() throws {
         let source = SourceDocument(key: .init(documentID: "one-stream", revision: 1),
-            text: "\\def\\f#1{#1+#1}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\f#1{#1+#1}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
@@ -299,7 +299,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testParameterizedNestedExpansionConsumesArgumentAcrossChunks() throws {
         let source = SourceDocument(key: .init(documentID: "chunk-argument", revision: 1),
-            text: "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\g#1{#1+#1}\\def\\f{\\g}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -319,7 +319,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testRecursiveExpansionStopsOnBudgetAndFreshStateRecovers() throws {
         let source = SourceDocument(key: .init(documentID: "loop", revision: 1),
-            text: "\\def\\f{\\f}\\f", profile: W24Contract.sourceProfile)
+            text: "\\def\\f{\\f}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init(expansionSteps: 3))
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -342,7 +342,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testForgedArgumentSpellingIsRejectedBeforeSubstitution() throws {
         let source = SourceDocument(key: .init(documentID: "forgery", revision: 1),
-            text: "\\def\\f#1{#1}\\f{x}", profile: W24Contract.sourceProfile)
+            text: "\\def\\f#1{#1}\\f{x}", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.define(cursor: &cursor)
@@ -358,7 +358,7 @@ final class TextMacroFrontendStateTests: XCTestCase {
 
     func testGlobalDefinitionSurvivesScopeAndNewRequestHasNoBinding() throws {
         let source = SourceDocument(key: .init(documentID: "global", revision: 1),
-            text: "\\gdef\\f{x}\\f", profile: W24Contract.sourceProfile)
+            text: "\\gdef\\f{x}\\f", profile: SourceContract.sourceProfile)
         let state = try TextMacroFrontendState(source: source, budgets: .init())
         var cursor = 0
         try state.enterScope()

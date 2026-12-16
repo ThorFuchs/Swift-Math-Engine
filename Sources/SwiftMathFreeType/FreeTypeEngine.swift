@@ -43,7 +43,7 @@ package final class FreeTypeEngine {
     private var textFaces: [String: HarfBuzzTextFace] = [:]
 
     package init() throws {
-        registry = try RegistrySnapshot.w24EverydaySourceShared()
+        registry = try RegistrySnapshot.everydaySourceShared()
         compiler = TeXCompiler(registry: registry)
     }
 
@@ -191,7 +191,7 @@ package final class FreeTypeEngine {
 
     private func kaTeXFonts() throws -> FreeTypeKaTeXFonts {
         if let kaTeX { return kaTeX }
-        let fonts = try stage(.resources) { try FreeTypeKaTeXFonts(selections: RegistrySnapshot.w24EverydayOwnerSelectionsShared()) }
+        let fonts = try stage(.resources) { try FreeTypeKaTeXFonts(selections: RegistrySnapshot.everydayOwnerSelectionsShared()) }
         kaTeX = fonts
         return fonts
     }

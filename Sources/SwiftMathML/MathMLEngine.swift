@@ -79,7 +79,7 @@ public struct MathMLEngine: Sendable {
         let exporter: CoreExporter
     }
     private static let pipeline = Result { () throws -> Pipeline in
-        let registry = try RegistrySnapshot.w24EverydaySourceShared()
+        let registry = try RegistrySnapshot.everydaySourceShared()
         return Pipeline(registry: registry, compiler: TeXCompiler(registry: registry),
                         exporter: CoreExporter(registry: registry, middleSpacing: .classlessMiddle))
     }

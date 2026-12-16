@@ -29,22 +29,22 @@ private enum M13Contract {
 
         init(_ label: String, evidenceRoot: URL? = nil, sourcePrefix: String = "M13.",
              countTag: String = "M13_METHOD_COUNTS") throws {
-            registry = try .w24EverydaySource()
+            registry = try .everydaySource()
             compiler = TeXCompiler(registry: registry)
             exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
             self.sourcePrefix = sourcePrefix
             self.countTag = countTag
-            let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["RHOE_M13_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+            let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-contract" }).map { URL(fileURLWithPath: $0) }
                 ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w24")
             directory = parent.appendingPathComponent(label + "-" + UUID().uuidString)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
         mutating func compile(_ text: String, mode: MathMode = .display, stem: String) throws -> ValidatedNotationDocument {
-            guard compiler.producerRevision == W24Contract.compilerProducer else {
+            guard compiler.producerRevision == SourceContract.compilerProducer else {
                 throw ContractError.invalid("M13 requires the actual released W24 compiler; candidate source is not an executed call")
             }
             let request = try CompileRequest(sources: .init(primary: .init(
-                key: .init(documentID: sourcePrefix + stem, revision: 1), text: text, profile: W24Contract.sourceProfile)),
+                key: .init(documentID: sourcePrefix + stem, revision: 1), text: text, profile: SourceContract.sourceProfile)),
                 registry: registry.identity, mode: mode)
             try InspectionEncoding.encode(request).write(to: directory.appendingPathComponent(stem + ".REQUEST.json"), options: .withoutOverwriting)
             sourceCalls += 1
@@ -58,7 +58,7 @@ private enum M13Contract {
             guard case .compiled(let document) = result else {
                 throw ContractError.invalid("M13 source did not compile; exact actual outcome retained")
             }
-            #expect(document.schemaVersion == W24Contract.notationSchemaVersion)
+            #expect(document.schemaVersion == SourceContract.notationSchemaVersion)
             #expect(document.draft.registry == registry.identity && document.draft.sources == request.sources)
             return document
         }
@@ -90,7 +90,7 @@ private enum M13Contract {
             let counts: [String: Any] = ["sourceCalls": sourceCalls, "CoreCalls": coreCalls,
                 "browserRuns": 0, "nativeRuns": 0, "frameworkAssertionsAreSeparate": true,
                 "policyRevision": exporter.producerRevision,
-                "registrySHA256": W24Contract.registryDigest, "evidenceDirectory": directory.path]
+                "registrySHA256": SourceContract.registryDigest, "evidenceDirectory": directory.path]
             let data = try JSONSerialization.data(withJSONObject: counts, options: [.sortedKeys])
             try data.write(to: directory.appendingPathComponent("COUNTS.json"), options: .withoutOverwriting)
             print(countTag + "=" + String(decoding: data, as: UTF8.self))
@@ -178,7 +178,7 @@ private enum M13Contract {
         #expect(bundle.notation == document)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == text)
         if index < 2 {
-            let atom = try #require(document.draft.nodes.first { $0.fontRecipe?.id == W24Contract.intrinsicAlphaRecipeID })
+            let atom = try #require(document.draft.nodes.first { $0.fontRecipe?.id == SourceContract.intrinsicAlphaRecipeID })
             let span = try #require(atom.origin.spans.first)
             #expect(try document.draft.sources.primary.slice(span).utf8.elementsEqual("𝛼".utf8))
             #expect(span.end - span.start == 4)
@@ -219,7 +219,7 @@ private enum M13Contract {
 // source calls only when E executes them; native support is not inferred here.
 private enum M25Contract {
     static func run(_ family: String) throws -> M13Contract.Run {
-        let root = ProcessInfo.processInfo.environment["RHOE_M25_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+        let root = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-decorations" }).map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w25")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M25.", countTag: "M25_METHOD_COUNTS")
     }
@@ -448,7 +448,7 @@ private enum M25Contract {
     }
     // Exact display-only negative, then normal recovery on the same compiler.
     let rejectedRequest = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "M25.T1-inline-negative", revision: 1),
-        text: displaySource, profile: W24Contract.sourceProfile)), registry: run.registry.identity, mode: .inline)
+        text: displaySource, profile: SourceContract.sourceProfile)), registry: run.registry.identity, mode: .inline)
     try InspectionEncoding.encode(rejectedRequest).write(to: run.directory.appendingPathComponent("T1-inline-negative.REQUEST.json"), options: .withoutOverwriting)
     run.sourceCalls += 1
     let rejected = try run.compiler.compile(rejectedRequest)
@@ -466,7 +466,7 @@ private enum M25Contract {
 private enum M26Contract {
     static let cssSHA256 = "2d8452bdc2c1155221a8700825df1c5b505252ae7147ee022b2bf107167ea466"
     static func run(_ family: String) throws -> M13Contract.Run {
-        let root = ProcessInfo.processInfo.environment["RHOE_M26_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+        let root = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-tables" }).map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w26")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M26.", countTag: "M26_METHOD_COUNTS")
     }

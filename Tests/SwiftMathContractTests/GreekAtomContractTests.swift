@@ -31,7 +31,7 @@ private func greekDraft(_ text: String = "Γ", face: KaTeXAtomFace = .mainRegula
 
 @Test func everyPinnedAliasRetainsActualSourceLineAndRejectsDefinitionTampering() throws {
     let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    let source = try String(contentsOf: repository.appendingPathComponent("ThirdParty/KaTeX/Source/src/macros.ts"), encoding: .utf8)
+    let source = try String(contentsOf: repository.appendingPathComponent("ThirdParty/KaTeX-0.19.1/Source/src/macros.ts"), encoding: .utf8)
     let lines = source.components(separatedBy: "\n")
     #expect(PinnedBuiltinDefinition.names.count == 25)
     for name in PinnedBuiltinDefinition.names {

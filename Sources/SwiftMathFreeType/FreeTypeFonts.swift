@@ -20,8 +20,8 @@ package final class FreeTypeKaTeXFonts {
     package let metrics: PreparedKaTeXMetrics
     private var faces: [FontID: FreeTypeOutlineFont]
 
-    package init(selections: W24OwnerSelections) throws {
-        let context = KaTeXPreparationContext.w24EverydaySource
+    package init(selections: EverydayOwnerSelections) throws {
+        let context = KaTeXPreparationContext.everydaySource
         let operators = selections.operatorDelimiter, selection = operators.fontStyle
         let inventoryData = try Data(contentsOf: KaTeXFontAssets.inventoryURL)
         guard Digest.hex(Digest.sha256(inventoryData)) == Self.inventoryHash else {

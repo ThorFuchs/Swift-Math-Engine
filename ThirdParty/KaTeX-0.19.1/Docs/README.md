@@ -9,4 +9,4 @@
 | `supported.md` | `c288894ea2422cd6e1b1cec7ced0adac3b00ae3f8795e203a10ace4a82effc69` |
 | `support_table.md` | `c96f4387c87b00fd85da08772cbd7c2f9b5e7860188045c5562490001b1fcf16` |
 
-KaTeX is MIT-licensed; see [ThirdParty/KaTeX](../../KaTeX/LICENSE).
+KaTeX is MIT-licensed; see [LICENSE](../LICENSE).

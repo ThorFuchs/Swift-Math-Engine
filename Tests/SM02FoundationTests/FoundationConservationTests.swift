@@ -6,11 +6,11 @@ import SwiftMathNotation
 import SwiftMathCatalog
 
 @Test func catalogBundleAndFrozenDigestAreConserved() throws {
-    let data = try RegistrySnapshot.w24EverydaySourceManifestData()
-    let identity = try W24Contract.sourceRegistry
+    let data = try RegistrySnapshot.everydaySourceManifestData()
+    let identity = try SourceContract.sourceRegistry
     let expected = identity.digest.hex
     #expect(Digest.hex(Digest.sha256(data)) == expected)
-    let registry = try RegistrySnapshot.w24EverydaySource()
+    let registry = try RegistrySnapshot.everydaySource()
     #expect(registry.identity == identity)
     #expect(registry.identity.digest.hex == expected)
     var changed = data

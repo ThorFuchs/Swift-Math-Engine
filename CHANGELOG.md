@@ -35,6 +35,12 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 - The coverage corpus has a fourth source, KaTeX 0.19.1's own tests: every input of `test/katex-spec.ts` that must parse or build, and every case of the screenshotter's `ss_data.yaml` (vendored under `ThirdParty/KaTeX-0.19.1/Source/test`). A new negative gate (`Tools/Coverage/rejected.py`) fails when the engine accepts an input that KaTeX's tests expect to fail; none is accepted now.
 
+### Maintenance
+
+- The vendored KaTeX 0.19.1 files live in one folder, `ThirdParty/KaTeX-0.19.1`; its `PIN.json` lists every file with its digest, and `Scripts/CI/katex-pin.py` checks them in CI. The stale archive records of the old pin are gone.
+- Internal types and files no longer carry release codenames (`W24Contract` is `SourceContract`, `OpenTypeW26DotlessContract` is `OpenTypeDotlessContract`, and so on); test files follow. Unused declarations and two dead files are removed, and the build has no compiler warnings.
+- The test suite writes its artefacts below one variable, `SWIFT_MATH_TEST_OUTPUT`, instead of a set of `RHOE_*` variables.
+
 ## 1.0.0-rc.2 (2026-12-14)
 
 The second release candidate of 1.0.0. It adds four products for editors and documents, and makes the engines' failures readable as text. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.

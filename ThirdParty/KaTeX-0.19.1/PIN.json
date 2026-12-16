@@ -2,47 +2,68 @@
   "version": "0.19.1",
   "tag": "v0.19.1",
   "commit": "8000fbd4e29cca2c0cb1e88b745af3ed2f436b66",
-  "sourceArchive": {
-    "path": "source.tar.gz",
-    "bytes": 15581333,
-    "sha256": "ce1f12db7e012926ae6e0e1d6356277cb5d80139d94d32862a3b3fd3df2acfc8"
-  },
-  "distributionArchive": {
-    "path": "distribution.tar.gz",
-    "bytes": 1314797,
-    "sha256": "751e29ffb0c5bc184f08692a0aa905ff86a59ced07f635a27e72a7b7bc53036c"
-  },
-  "selectedSourceManifestSHA256": "7ca9db99ea42b41336f9673105696afdb17934bf73fe0e117f9f1e4ad031caad",
-  "pinnedDocsInventorySHA256": "a06d5761955eb2b8530973c8364b2402837a5ba8b19c23fef8d3f4c44fd6f8b8",
-  "pinnedDocsFiles": 14,
-  "settings": {
-    "path": "ThirdParty/KaTeX-0.19.1/Source/src/Settings.ts",
-    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Settings.ts",
-    "bytes": 13234,
-    "sha256": "a3b04291805997c2a7f0c7600f78034b4ea79783ce2f238e5ca81ef52265acb1",
-    "mode": "0o664"
-  },
-  "rawParser": {
-    "path": "ThirdParty/KaTeX-0.19.1/Source/src/Parser.ts",
-    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/src/Parser.ts",
-    "bytes": 39825,
-    "sha256": "800a057a89dfc4825c55aad4d45d8003e6060a5fe86aff4f3f22688053b6eeb9",
-    "mode": "0o664"
-  },
-  "upstreamChangeTests": {
-    "path": "ThirdParty/KaTeX-0.19.1/Source/test/katex-spec.ts",
-    "archiveMember": "KaTeX-8000fbd4e29cca2c0cb1e88b745af3ed2f436b66/test/katex-spec.ts",
-    "bytes": 190176,
-    "sha256": "e5888c523a88ff0ede04cc1c0a9292ab9621a228ebba853d45eb44f38b2b3b7b",
-    "mode": "0o664"
-  },
-  "fontComparisons": {
-    "count": 60,
-    "allByteEqualToFrozen0190": true,
-    "actualManifest": "source-resource-manifest.json"
-  },
-  "sourceAssetsAcquired": true,
-  "nativeOrReferenceRuntimeExecuted": false,
-  "old0190Modified": false,
-  "RC1Admitted": false
+  "source": "https://github.com/KaTeX/KaTeX/tree/v0.19.1",
+  "note": "Unmodified upstream files the ports, coverage corpus and tests are checked against. Distribution/ is the npm katex@0.19.1 build; Source/ and Docs/ come from the tag. Regenerate the digests with Scripts/CI/katex-pin.py --update.",
+  "files": [
+    {
+      "path": "Distribution/katex.css",
+      "bytes": 33084,
+      "sha256": "042b367bf8d89aef200f567f27aba119ec4204f9594e697609951e1295362ce8"
+    },
+    {
+      "path": "Distribution/katex.js",
+      "bytes": 621475,
+      "sha256": "8f4f4efac9e80863b0ef9946c004928ad3bd33bbbeabcc8531c605c82a1bb545"
+    },
+    {
+      "path": "Docs/support_table.md",
+      "bytes": 52570,
+      "sha256": "c96f4387c87b00fd85da08772cbd7c2f9b5e7860188045c5562490001b1fcf16"
+    },
+    {
+      "path": "Docs/supported.md",
+      "bytes": 48268,
+      "sha256": "c288894ea2422cd6e1b1cec7ced0adac3b00ae3f8795e203a10ace4a82effc69"
+    },
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 7843,
+      "sha256": "d57533af95e6b8daf6cd9180282564dc08c7a3be71c1c0363dbd2d78ff531653"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1107,
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "path": "Source/src/Parser.ts",
+      "bytes": 39825,
+      "sha256": "800a057a89dfc4825c55aad4d45d8003e6060a5fe86aff4f3f22688053b6eeb9"
+    },
+    {
+      "path": "Source/src/Settings.ts",
+      "bytes": 13234,
+      "sha256": "a3b04291805997c2a7f0c7600f78034b4ea79783ce2f238e5ca81ef52265acb1"
+    },
+    {
+      "path": "Source/src/fontMetricsData.js",
+      "bytes": 95879,
+      "sha256": "1e72fc6b451a565e60b1eb7e89f4738eb74f35edfcf3c9c273015700b42ae04d"
+    },
+    {
+      "path": "Source/src/macros.ts",
+      "bytes": 41536,
+      "sha256": "13adf540091b6c4d4a31bcd65fe325b74beffc37f2ddb8017f52d024c73a1fdc"
+    },
+    {
+      "path": "Source/test/katex-spec.ts",
+      "bytes": 190176,
+      "sha256": "e5888c523a88ff0ede04cc1c0a9292ab9621a228ebba853d45eb44f38b2b3b7b"
+    },
+    {
+      "path": "Source/test/screenshotter/ss_data.yaml",
+      "bytes": 22385,
+      "sha256": "a5b1fb7b123dea398d04ffddef530a26af9e5f099244be2675f11aceb3f5baba"
+    }
+  ]
 }

@@ -15,7 +15,7 @@ import SwiftMathOpenTypeResources
         let decorationRoles: File
         let sourceRegistry: RegistryIdentity
     }
-    let map = try OpenTypeW26DotlessContract.logicalMapIdentity
+    let map = try OpenTypeDotlessContract.logicalMapIdentity
     for face in OpenTypeMathFace.allCases {
         let identity = try OpenTypeMathResourceIdentity.packaged(face)
         #expect(try identity.face == face && identity.font == face.font())
@@ -33,7 +33,7 @@ import SwiftMathOpenTypeResources
                 && manifest.physicalRoles.sha256 == face.accentRoles.sha256)
         #expect(manifest.decorationRoles.path == face.resourcePrefix + "DECORATION-ROLES.json"
                 && manifest.decorationRoles.sha256 == face.decorationRoles.sha256)
-        #expect(manifest.sourceRegistry == (try W24Contract.sourceRegistry))
+        #expect(manifest.sourceRegistry == (try SourceContract.sourceRegistry))
         #expect(try OpenTypeMathResources.mathData(face).count > 0)
     }
     #expect(try OpenTypeMathResourceIdentity.packaged(.stixTwo) != OpenTypeMathResourceIdentity.packaged(.ibmPlex))
@@ -64,18 +64,18 @@ import SwiftMathOpenTypeResources
         let logicalScalars: [UInt32]
     }
     let map = try JSONDecoder().decode(Map.self, from: OpenTypeMathResources.logicalMapData())
-    #expect(map.revision == OpenTypeW26DotlessContract.logicalMapRevision)
-    #expect(map.sourceRegistry == (try W24Contract.sourceRegistry))
-    #expect(map.sourceProfile == W24Contract.sourceProfile && map.pin == W24Contract.katexCommit)
+    #expect(map.revision == OpenTypeDotlessContract.logicalMapRevision)
+    #expect(map.sourceRegistry == (try SourceContract.sourceRegistry))
+    #expect(map.sourceProfile == SourceContract.sourceProfile && map.pin == SourceContract.katexCommit)
     #expect(map.logicalScalars.count == 1130 && Set(map.logicalScalars).count == 1130)
-    #expect(Set(map.logicalScalars) == OpenTypeW26DotlessContract.logicalScalars.subtracting(SymbolAtomContract.katexExtensionScalars))
-    #expect(OpenTypeW26DotlessContract.logicalScalars.isSuperset(of: OpenTypeW25Contract.accentScalars.union([0x1D6A4, 0x1D6A5])))
+    #expect(Set(map.logicalScalars) == OpenTypeDotlessContract.logicalScalars.subtracting(SymbolAtomContract.katexExtensionScalars))
+    #expect(OpenTypeDotlessContract.logicalScalars.isSuperset(of: OpenTypeStructuralContract.accentScalars.union([0x1D6A4, 0x1D6A5])))
 }
 
 @Test func semanticAtomsNameTheOneLogicalMap() throws {
-    let selected = try OpenTypeW26DotlessContract.logicalMapIdentity
+    let selected = try OpenTypeDotlessContract.logicalMapIdentity
     let id = NodeID(rawValue: 1)
-    for scalar in OpenTypeW25Contract.accentScalars.union([0x1D6A4, 0x1D6A5]) {
+    for scalar in OpenTypeStructuralContract.accentScalars.union([0x1D6A4, 0x1D6A5]) {
         let atom = try OpenTypeSemanticAtom(nodeID: id, scalars: [scalar], atomClass: .ordinary, variant: .normal, selection: selected)
         #expect(try JSONDecoder().decode(OpenTypeSemanticAtom.self, from: InspectionEncoding.encode(atom)) == atom)
         let other = try RegistryIdentity(revision: "W24.E.logical-everyday-envelope.v2",

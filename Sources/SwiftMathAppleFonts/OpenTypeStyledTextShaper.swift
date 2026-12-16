@@ -66,19 +66,6 @@ package final class OpenTypeStyledTextShaper {
         return try shapeInternal(String(letter) + String(mark), accent: true, allowNBSP: true, expandedUnicode: false)
     }
 
-    /// Separately selected mixed-text run admits the authored NBSP blank.
-    package func shapeTextRun(_ text: String) throws -> Run { try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: false) }
-
-    /// V4 finite Unicode repertoire; unsupported scalars are not substituted.
-    package func shapeExpandedText(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true)
-    }
-
-    /// Shared selection with an explicit finite precomposed repertoire.
-    package func shapeSharedV12Text(_ text: String) throws -> Run {
-        try shapeInternal(text, accent: false, allowNBSP: true, expandedUnicode: true, sharedV12: true)
-    }
-
     /// The portable preparer's request: a shared text run, or one letter with
     /// a combining mark, which shapes as an accent.
     package func shapeShared(_ text: String) throws -> SharedTextShapedRun {

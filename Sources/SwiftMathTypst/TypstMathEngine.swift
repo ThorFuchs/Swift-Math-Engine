@@ -102,7 +102,7 @@ public struct TypstMathEngine: Sendable {
         let compiler: TeXCompiler
     }
     private static let pipeline = Result { () throws -> Pipeline in
-        let registry = try RegistrySnapshot.w24EverydaySourceShared()
+        let registry = try RegistrySnapshot.everydaySourceShared()
         return Pipeline(registry: registry, compiler: TeXCompiler(registry: registry))
     }
 

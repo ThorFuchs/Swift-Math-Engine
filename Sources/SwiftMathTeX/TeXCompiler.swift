@@ -13,7 +13,7 @@ package struct TeXCompiler: CompatibilityCompiling {
     package let registry: RegistrySnapshot
     let fontRecipes: [FontRecipeKey: FontAtomRecipe]
     package var producerRevision: String {
-        registry.isW24EverydaySource ? W24Contract.compilerProducer : Self.revision
+        registry.isEverydaySource ? SourceContract.compilerProducer : Self.revision
     }
 
     package init(registry: RegistrySnapshot) {
@@ -44,9 +44,9 @@ package struct TeXCompiler: CompatibilityCompiling {
         guard request.registry == registry.identity, source.profile == registry.manifest.sourceProfile else {
             return reject(.resourceMismatch, "Compiler registry/source profile does not match the request", 0..<0)
         }
-        // Only the W24 everyday registry and the original ordinary
+        // Only the everyday registry and the original ordinary
         // registries without an atom contract can still be loaded.
-        guard registry.isW24EverydaySource || registry.manifest.atomContractRevision == nil else {
+        guard registry.isEverydaySource || registry.manifest.atomContractRevision == nil else {
             return reject(.resourceMismatch, "Compiler requires the W24 everyday registry or an ordinary registry", 0..<0)
         }
         guard request.sources.definitions.isEmpty else {
@@ -106,8 +106,6 @@ final class CompatibilityParser {
     var builder: NotationBuilder
     var cursor = 0
     var expansionCount = 0
-    var rawMetadataBytes = 0
-    var rawMetadataSpansAndPairs = 0
     var authoringMetadataCount = 0
     var authoringRuleCount = 0
     var pinnedDefinitions = Set<String>()

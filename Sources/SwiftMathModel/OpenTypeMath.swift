@@ -30,7 +30,7 @@ package enum OpenTypeMathContract {
     }
     package static func metricsRevision(for profile: LayoutProfile) throws -> String {
         switch profile {
-        case .openTypeSharedText: OpenTypeW26DotlessContract.metricsRevision
+        case .openTypeSharedText: OpenTypeDotlessContract.metricsRevision
         default: throw ContractError.invalid("Unadmitted OpenType metrics profile")
         }
     }
@@ -45,7 +45,7 @@ package enum OpenTypeMathContract {
     package static let manifestSHA256 = "62ff1a3f63b196ee0b2e55e75aab86a4120325170e85f044c4ac713d058630b8"
     package static func semanticMapIdentity(for profile: LayoutProfile) throws -> RegistryIdentity {
         _ = try projectionProducer(for: profile)
-        return try OpenTypeW26DotlessContract.logicalMapIdentity
+        return try OpenTypeDotlessContract.logicalMapIdentity
     }
     /// Logical delimiter meanings stay separate from physical construction lookup.
     package static let delimiterSemanticScalars: Set<UInt32> = [40, 41, 91, 93, 123, 125, 8739, 8741, 8968, 8969, 8970, 8971, 10216, 10217]
@@ -81,7 +81,7 @@ package struct OpenTypeMathResourceIdentity: Codable, Hashable, Sendable {
                 decoderRevision: String, devicePolicy: String, semanticMap: RegistryIdentity) throws {
         // Each admitted face has one resource manifest and the shared logical map.
         guard let face = OpenTypeMathFace.of(font), revision == face.resourceRevision,
-              manifestSHA256.hex == face.manifestSHA256, semanticMap == (try OpenTypeW26DotlessContract.logicalMapIdentity),
+              manifestSHA256.hex == face.manifestSHA256, semanticMap == (try OpenTypeDotlessContract.logicalMapIdentity),
               mathSHA256.hex == face.mathSHA256,
               decoderRevision == OpenTypeMathContract.decoderRevision, devicePolicy == OpenTypeMathContract.devicePolicy else {
             throw ContractError.invalid("Unadmitted OpenType resource selection")
@@ -109,10 +109,10 @@ package struct OpenTypeSemanticAtom: Codable, Hashable, Sendable {
     package init(nodeID: NodeID, scalars: [UInt32], atomClass: AtomClass, variant: MathVariant,
                 selection: RegistryIdentity) throws {
         guard !scalars.isEmpty, scalars.count <= 16_384 else { throw ContractError.invalid("Empty or oversized semantic scalar payload") }
-        guard selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) else {
+        guard selection == (try OpenTypeDotlessContract.logicalMapIdentity) else {
             throw ContractError.invalid("Unadmitted logical map selection")
         }
-        guard scalars.allSatisfy({ OpenTypeW26DotlessContract.logicalScalars.contains($0) }) else {
+        guard scalars.allSatisfy({ OpenTypeDotlessContract.logicalScalars.contains($0) }) else {
             throw ContractError.invalid("Unselected logical scalar payload")
         }
         self.nodeID = nodeID; self.scalars = scalars; self.atomClass = atomClass; self.variant = variant
@@ -136,10 +136,10 @@ package struct OpenTypeSemanticDelimiter: Codable, Hashable, Sendable {
     package let selection: RegistryIdentity
     package init(nodeID: NodeID, logicalScalar: UInt32?, intent: DelimiterIntent,
                 selection: RegistryIdentity) throws {
-        guard selection == (try OpenTypeW26DotlessContract.logicalMapIdentity) else {
+        guard selection == (try OpenTypeDotlessContract.logicalMapIdentity) else {
             throw ContractError.invalid("Unadmitted logical map selection")
         }
-        let ids = OpenTypeW26DotlessContract.delimiterIDs, scalars = OpenTypeW26DotlessContract.logicalScalars
+        let ids = OpenTypeDotlessContract.delimiterIDs, scalars = OpenTypeDotlessContract.logicalScalars
         guard ids.contains(intent.definitionID), logicalScalar.map({ scalars.contains($0) }) ?? true else {
             throw ContractError.invalid("Unselected delimiter meaning")
         }
@@ -173,11 +173,11 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
               producer == (try OpenTypeMathContract.projectionProducer(for: profile)) else {
             throw ContractError.invalid("Foreign OpenType semantic/source binding")
         }
-        guard document.schemaVersion == W24Contract.notationSchemaVersion,
-              document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer),
+        guard document.schemaVersion == SourceContract.notationSchemaVersion,
+              document.draft.producer == .compatibilityCompiler(revision: SourceContract.compilerProducer),
               document.draft.atomContractRevision == FeatureContract.revision,
-              document.draft.registry == (try W24Contract.sourceRegistry),
-              document.draft.sources.primary.profile == W24Contract.sourceProfile else {
+              document.draft.registry == (try SourceContract.sourceRegistry),
+              document.draft.sources.primary.profile == SourceContract.sourceProfile else {
             throw ContractError.invalid("Foreign semantic/source binding")
         }
         guard atoms.count <= document.budgets.nodes else { throw ContractError.limitExceeded("OpenType projection nodes") }

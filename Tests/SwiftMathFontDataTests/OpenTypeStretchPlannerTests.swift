@@ -90,7 +90,7 @@ private func constructionData() throws -> OpenTypeFontData {
     #expect(tall.glyphs.map(\.copyIndex) == [0,0,1,0,0,1,0])
     #expect(tall.extent.value == 7000)
     observed.append(tall)
-    if let folder = ProcessInfo.processInfo.environment["RHOE_C18_EVIDENCE_DIR"] {
+    if let folder = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/opentype-stretch" }) {
         let url = URL(fileURLWithPath: folder, isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted,.sortedKeys]

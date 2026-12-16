@@ -12,16 +12,12 @@ cd "$repo"
 base="${RUNNER_TEMP:-$(mktemp -d)}/swift-math-engine-ci"
 out="$base/output"
 rm -rf "$base"
-mkdir -p "$out"/{m02,m05,m13,m25,m26}-output \
-         "$out"/{lexer-audit,macro-presentation}
-
-export RHOE_ZERO_LEXER_DIR="$out/lexer-audit"
-export RHOE_S2_MACRO_ARTIFACT_DIR="$out/macro-presentation"
-export RHOE_M02_EVIDENCE_DIR="$out/m02-output"
-export RHOE_M05_EVIDENCE_DIR="$out/m05-output"
-export RHOE_M13_EVIDENCE_ROOT="$out/m13-output"
-export RHOE_M25_EVIDENCE_ROOT="$out/m25-output"
-export RHOE_M26_EVIDENCE_ROOT="$out/m26-output"
+# Tests that write inspection files put them under SWIFT_MATH_TEST_OUTPUT,
+# one folder each.
+mkdir -p "$out"/{lexer-audit,macro-presentation,core-target,feature-core-target,mathml-contract} \
+         "$out"/{mathml-decorations,mathml-tables,authoring-layout,authoring,opentype-boundary} \
+         "$out"/{opentype-stretch,physical-accents,quartz,renderer,composition,unicode}
+export SWIFT_MATH_TEST_OUTPUT="$out"
 
 # Timing-sensitive: its 15-second test semaphore can expire under load, so it
 # runs on its own after the main pass.

@@ -16,7 +16,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
     private let glyphs: [UInt32: OpenTypeGlyphMeasurement]
     /// The accents of `OpenTypeLatestAccents` that this font maps, measured.
     private let latestAccents: [UInt32: OpenTypeGlyphMeasurement]
-    package let structuralInventory: OpenTypeW25FontInventory?
+    package let structuralInventory: OpenTypeStructuralFontInventory?
     package let physicalAccentRoles: OpenTypeAccentRoleInventory?
     package let decorationRoles: OpenTypeDecorationRoleInventory?
     private let physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement]
@@ -32,8 +32,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
         layoutPolicy = try OpenTypeMathContract.layoutPolicy(for:profile)
         self.profile = profile
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
-        // The one structural W26 envelope.
-        let structural = try OpenTypeW25FontInventory(data:data,profile:profile)
+        // The one structural envelope.
+        let structural = try OpenTypeStructuralFontInventory(data:data,profile:profile)
         let selectedScalars = structural.scalars
         let expectedScalars = Set(selectedScalars.filter { $0.glyph != nil }.map(\.logicalScalar))
         guard identity == selected, closure.resolution == .openTypeMath(identity),
@@ -107,7 +107,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
             }
             return glyph
         }
-        let selected = OpenTypeW26DotlessContract.logicalScalars
+        let selected = OpenTypeDotlessContract.logicalScalars
         guard selected.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Scalar outside the exact logical source envelope")
         }
@@ -150,7 +150,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     /// Only the actual E-selected accent meanings may use horizontal closure.
     package func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
-        guard OpenTypeW25Contract.accentScalars.contains(scalar) else {
+        guard OpenTypeStructuralContract.accentScalars.contains(scalar) else {
             throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside accent selection")
         }
         let glyph = try glyph(for:scalar).glyph
@@ -162,7 +162,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
 
     /// Typed role lookup only within the exact prepared v3 physical closure.
     /// Nil is the selected uncovered-glyph policy, not an inherited metric.
-    package func physicalSubstitution(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) throws -> OpenTypeGlyphMeasurement? {
+    package func physicalSubstitution(for glyph: GlyphID, role: OpenTypeAccentContract.PhysicalRole) throws -> OpenTypeGlyphMeasurement? {
         guard let roles = physicalAccentRoles else {
             throw ContractError.invalid("Physical accent substitution requires exact v3 preparation")
         }

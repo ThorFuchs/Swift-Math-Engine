@@ -61,13 +61,13 @@ package enum KaTeXFace: String, CaseIterable, Sendable {
 }
 
 /// Explicit prepared scope. Adding an enum face never expands the legacy closure.
-/// The one KaTeX preparation context. The historical W01–W23 contexts were
+/// The one KaTeX preparation context. The historical contexts were
 /// retired with their registries (ADR 0001 step 4); the raw value is kept.
 package enum KaTeXPreparationContext: String, Codable, CaseIterable, Hashable, Sendable {
-    case w24EverydaySource = "W24.C.katex-everyday.v1"
-    package var sourceProfile: SourceProfile { W24Contract.sourceProfile }
-    package var layoutProfile: LayoutProfile { .rhoeTeXW24 }
-    package var notationSchemaVersion: Int { W24Contract.notationSchemaVersion }
+    case everydaySource = "W24.C.katex-everyday.v1"
+    package var sourceProfile: SourceProfile { SourceContract.sourceProfile }
+    package var layoutProfile: LayoutProfile { .katexEveryday }
+    package var notationSchemaVersion: Int { SourceContract.notationSchemaVersion }
     package func admitsTableEnvironment(_ environment: TableEnvironment) -> Bool {
         if environment.isDisplayEnvironment || TableEnvironment.primary.contains(environment) { return true }
         // Finite activated tier, not implicit admission of future enum cases.
@@ -224,7 +224,7 @@ package enum KaTeXMetrics {
     /// operator and the admitted symbol tuples. The pinned Main-Regular degree
     /// stays out: its raw TeX advance 0.75em differs from the native hmtx 0.5em.
     private static func baseScalars(face: KaTeXFace) -> [UInt32] {
-        guard KaTeXPreparationContext.w24EverydaySource.faces.contains(face), let table = tables[face] ?? greekTables[face] else { return [] }
+        guard KaTeXPreparationContext.everydaySource.faces.contains(face), let table = tables[face] ?? greekTables[face] else { return [] }
         let historical = table.keys.filter { (33...126).contains($0) || $0 == 0x2211 }
         let intent: KaTeXAtomFace
         switch face {
@@ -240,7 +240,7 @@ package enum KaTeXMetrics {
             return intent.admits(text: String(scalar), role: .identifier, atomClass: .ordinary, variant: variant)
         }
         let symbols = SymbolAtomContract.additionalTuples.filter {
-            $0.compatibilityFace == intent && KaTeXPreparationContext.w24EverydaySource.admits($0)
+            $0.compatibilityFace == intent && KaTeXPreparationContext.everydaySource.admits($0)
         }.compactMap { tuple -> UInt32? in
             guard tuple.text.unicodeScalars.count == 1 else { return nil }
             return tuple.text.unicodeScalars.first?.value

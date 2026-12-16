@@ -15,13 +15,13 @@ func runProfile() throws {
         let ms = Double(DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1e6 / Double(count)
         print("PROFILE \(name): " + String(format: "%.2f", ms) + " ms")
     }
-    let registry = try RegistrySnapshot.w24EverydaySourceShared()
+    let registry = try RegistrySnapshot.everydaySourceShared()
     time("registry selections") {
         _ = try registry.operatorDelimiterSelection(); _ = try registry.tableSelection()
         _ = try registry.authoringSelection(); _ = try registry.featureSelection()
     }
     time("KaTeX owner") {
-        let owner = try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
+        let owner = try KaTeXFontProvider(context: .everydaySource, operatorSelection: registry.operatorDelimiterSelection(),
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
         try owner.close()
     }

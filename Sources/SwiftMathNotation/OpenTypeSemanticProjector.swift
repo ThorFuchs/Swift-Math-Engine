@@ -17,7 +17,7 @@ package struct OpenTypeProjectionFailure: Error, Equatable, Sendable {
 package struct OpenTypeSemanticProjector: Sendable {
     package init() {}
 
-    /// The W24 envelope and the structural profiles share the everyday
+    /// The envelope and the structural profiles share the everyday
     /// projection; physical accent and decoration roles do not change the
     /// retained logical document.
     package func project(_ document: ValidatedNotationDocument, profile: LayoutProfile) throws -> OpenTypeSemanticProjection {

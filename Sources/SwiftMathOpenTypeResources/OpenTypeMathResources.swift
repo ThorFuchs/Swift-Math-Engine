@@ -11,7 +11,7 @@ package enum OpenTypeMathResources {
     package static func stixData() throws -> Data { try mathData(.stixTwo) }
     /// The logical map both math faces share.
     package static func logicalMapData() throws -> Data {
-        try bytes("LOGICAL-MAP", extension: "json", sha256: OpenTypeW26DotlessContract.logicalMapSHA256)
+        try bytes("LOGICAL-MAP", extension: "json", sha256: OpenTypeDotlessContract.logicalMapSHA256)
     }
     /// A face's one resource manifest, naming its font, the logical map and its role files.
     package static func layoutManifestData(_ face: OpenTypeMathFace) throws -> Data {

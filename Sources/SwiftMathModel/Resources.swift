@@ -111,8 +111,8 @@ package struct TypographySelection: Codable, Hashable, Sendable {
 package enum ResourceResolution: Codable, Hashable, Sendable {
     /// Exact one-face production OpenType selection. Not compatibility/test resources.
     case openTypeMath(OpenTypeMathResourceIdentity)
-    /// Separately selected exact W24 math face and the four pinned STIX text faces.
-    /// Explicit W26 math and pinned STIX text faces for shared authenticated source.
+    /// Separately selected exact math face and the four pinned STIX text faces.
+    /// Explicit math and pinned STIX text faces for shared authenticated source.
     case openTypeSharedMathText(OpenTypeMathResourceIdentity)
     case typographyAdapter(TypographySelection)
     /// Production compatibility resources, separate from the semantic typography alias catalogue.

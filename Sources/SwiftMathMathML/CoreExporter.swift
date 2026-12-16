@@ -9,7 +9,7 @@ package enum CoreMiddleSpacing: String, Codable, Hashable, Sendable {
 }
 
 /// Direct logical MathML recipes, independent of native layout. Historical Core
-/// policies stay frozen; explicit W23 Presentation output requires its exact CSS.
+/// policies stay frozen; explicit Presentation output requires its exact CSS.
 /// No exact-font or browser-rendering fidelity is implied by structural export.
 package struct CoreExporter: CoreExporting {
     /// Legacy exports stay reproducible; extended contexts name the new recipe.
@@ -21,9 +21,9 @@ package struct CoreExporter: CoreExporting {
     package let middleSpacing: CoreMiddleSpacing
     private let selectedFontRecipes: [String: FontAtomRecipe]
     private let selectedDotlessDefinitions: Set<PinnedBuiltinDefinition>
-    private var supportsW24Source: Bool {
-        registry.isW24EverydaySource
-            && registry.identity == (try? W24Contract.sourceRegistry)
+    private var supportsEverydaySource: Bool {
+        registry.isEverydaySource
+            && registry.identity == (try? SourceContract.sourceRegistry)
             && registry.manifest.atomContractRevision == FeatureContract.revision
             && registry.manifest.featureFamily?.tier == .stretch
     }
@@ -34,17 +34,17 @@ package struct CoreExporter: CoreExporting {
     package static let presentationW25Revision = "W25.M.presentation.v1"
     package static let presentationW26Revision = "W26.M.presentation.v1"
 
-    /// The one live presentation: the W24 source registry with classless middle spacing.
-    private var livePresentation: Bool { supportsW24Source && middleSpacing == .classlessMiddle }
+    /// The one live presentation: the source registry with classless middle spacing.
+    private var livePresentation: Bool { supportsEverydaySource && middleSpacing == .classlessMiddle }
 
     package func producerRevision(for target: CoreTarget) -> String? {
         switch target {
         case .presentationW23: return livePresentation ? Self.presentationW26Revision : nil
-        case .candidate2025: return supportsW24Source ? nil : producerRevision
+        case .candidate2025: return supportsEverydaySource ? nil : producerRevision
         }
     }
     package var producerRevision: String {
-        supportsW24Source ? Self.presentationW26Revision : Self.revision
+        supportsEverydaySource ? Self.presentationW26Revision : Self.revision
     }
 
     package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations) {
@@ -75,26 +75,24 @@ package struct CoreExporter: CoreExporting {
         }
         // The one grammar: text and macro expansion are part of every source.
         let styledText = livePresentation
-        let w26Presentation = livePresentation
-        let w25Presentation = livePresentation
-        if supportsW24Source {
+        if supportsEverydaySource {
             guard target == .presentationW23 else {
                 return .unsupported([diagnostic(.resourceMismatch, "Presentation requires the Presentation target")])
             }
         }
-        guard middleSpacing == .legacyRelations || supportsW24Source else {
+        guard middleSpacing == .legacyRelations || supportsEverydaySource else {
             return .unsupported([diagnostic(.resourceMismatch, "Classless middle Core policy requires the exact operator/delimiter selection")])
         }
-        var presentationGaps: [NodeID: CoreW23DisplayGaps.Plan] = [:]
-        var presentationRules: [NodeID: CoreW26TableRules.Plan] = [:]
-        var usesW26GapRows = false, usesW26DoubleRules = false
+        var presentationGaps: [NodeID: CoreDisplayGaps.Plan] = [:]
+        var presentationRules: [NodeID: CoreTableRules.Plan] = [:]
+        var usesGapRows = false, usesDoubleRules = false
         let featureContext = registry.manifest.atomContractRevision == FeatureContract.revision
-        guard !featureContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
+        guard !featureContext || (supportsEverydaySource && middleSpacing == .classlessMiddle) else {
             return .unsupported([diagnostic(.resourceMismatch, "Feature Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let authoringContext = registry.manifest.atomContractRevision == AuthoringContract.revision || featureContext
         let tableContext = registry.manifest.atomContractRevision == TableContract.revision || authoringContext
-        guard !tableContext || (supportsW24Source && middleSpacing == .classlessMiddle) else {
+        guard !tableContext || (supportsEverydaySource && middleSpacing == .classlessMiddle) else {
             return .unsupported([diagnostic(.resourceMismatch, "Table Core requires the exact released selection and explicit classlessMiddle policy")])
         }
         let operatorContext = tableContext || registry.manifest.atomContractRevision == OperatorDelimiterContract.revision
@@ -115,42 +113,42 @@ package struct CoreExporter: CoreExporting {
             for node in notation.draft.nodes {
                 for expansion in node.origin.expansions {
                     if let definition = expansion.pinnedDefinition, definition.recipe == .dualOutputDotless {
-                        guard supportsW24Source,
+                        guard supportsEverydaySource,
                               selectedDotlessDefinitions.contains(definition) else {
                             return .unsupported([diagnostic(.resourceMismatch, "Dotless provenance is outside this exact Core selection", node: node)])
                         }
                     }
                 }
                 if let decoration = node.decorationIntent,
-                   !featureContext || (!decoration.kind.isPrimary && !supportsW24Source)
+                   !featureContext || (!decoration.kind.isPrimary && !supportsEverydaySource)
                     || (registry.manifest.featureFamily?.decorations.contains(decoration.kind) != true && !decoration.kind.isExtension) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Decoration is outside the implemented primary Core target", node: node)])
                 }
                 if let fraction = node.generalizedFractionIntent,
-                   !featureContext || (!fraction.command.isPrimary && !supportsW24Source)
+                   !featureContext || (!fraction.command.isPrimary && !supportsEverydaySource)
                     || registry.manifest.featureFamily?.fractions.contains(fraction.command) != true {
                     return .unsupported([diagnostic(.unsupportedFeature, "Fraction is outside the implemented primary Core target", node: node)])
                 }
-                if let space = node.spaceIntent, !authoringContext || (space.isNegative && !w26Presentation) {
+                if let space = node.spaceIntent, !authoringContext || (space.isNegative && !livePresentation) {
                     return .unsupported([diagnostic(.unsupportedFeature, "Explicit spacing is outside this Core selection", node: node)])
                 }
                 if case .table(let rows, let intent) = node.kind, let a = intent.authoring, !a.isEmpty {
                     let origins = a.rowDistances.map(\.origin) + a.horizontalRules.map(\.origin) + a.verticalRules.map(\.origin)
                     if target == .presentationW23 {
                         do {
-                            if w26Presentation {
+                            if livePresentation {
                                 if !a.horizontalRules.isEmpty || !a.verticalRules.isEmpty {
-                                    presentationRules[node.id] = try CoreW26TableRules.plan(rows: intent.body(rows), intent: intent)
+                                    presentationRules[node.id] = try CoreTableRules.plan(rows: intent.body(rows), intent: intent)
                                 }
                                 if !a.rowDistances.isEmpty {
-                                    presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display, permitsRules: true)
+                                    presentationGaps[node.id] = try CoreDisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display, permitsRules: true)
                                 }
                             } else {
-                                presentationGaps[node.id] = try CoreW23DisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display)
+                                presentationGaps[node.id] = try CoreDisplayGaps.plan(rows: intent.body(rows), intent: intent, style: .display)
                             }
-                        } catch let failure as CoreW26TableRules.Failure {
+                        } catch let failure as CoreTableRules.Failure {
                             return .unsupported([diagnostic(.unsupportedFeature, failure.message, node: node, spans: origins.flatMap(\.spans))])
-                        } catch let failure as CoreW23DisplayGaps.Failure {
+                        } catch let failure as CoreDisplayGaps.Failure {
                             return .unsupported([diagnostic(.unsupportedFeature, failure.message, node: node, spans: origins.flatMap(\.spans))])
                         } catch let failure as CoreConvergenceLength.Failure {
                             return .unsupported([diagnostic(.unsupportedFeature, failure.message, node: node, spans: origins.flatMap(\.spans))])
@@ -304,7 +302,7 @@ package struct CoreExporter: CoreExporting {
         var roundedLengthSpans: [SourceSpan] = []
         var current: NotationNode?
         do {
-            let operatorAlphabets = supportsW24Source ? try Self.presentationOperatorAlphabets(notation) : [:]
+            let operatorAlphabets = supportsEverydaySource ? try Self.presentationOperatorAlphabets(notation) : [:]
             var writer = XMLWriter(maximum: Self.maximumMarkupBytes)
             let source = notation.draft.sources.primary
             let display = notation.draft.mode == .display
@@ -364,8 +362,8 @@ package struct CoreExporter: CoreExporting {
                     case .atom(let text, let role, let atomClass, let variant):
                         attributes += " data-atom-class=\"" + atomClass.rawValue + "\" data-atom-role=\"" + role.rawValue + "\""
                         // Model authenticates the finite canonical relation and
-                        // original typed provenance only in this exact W24 tuple.
-                        let selectedRelation = supportsW24Source && node.negatedRelationIntent != nil
+                        // original typed provenance only in this exact tuple.
+                        let selectedRelation = supportsEverydaySource && node.negatedRelationIntent != nil
                         if let relation = node.negatedRelationIntent {
                             guard selectedRelation, text.utf8.elementsEqual(relation.kind.logicalText.utf8),
                                   role == .symbol, atomClass == .relation, variant == .normal else {
@@ -395,7 +393,7 @@ package struct CoreExporter: CoreExporting {
                             } else {
                                 tag = "mo"
                                 let fence: Bool
-                                if w25Presentation, case .fixed(_, _) = delimiter.size {
+                                if livePresentation, case .fixed(_, _) = delimiter.size {
                                     // Pinned delimsizing.ts: only fixed mopen/mclose
                                     // act as fences; mord/mrel explicitly disable it.
                                     fence = delimiter.atomClass == .open || delimiter.atomClass == .close
@@ -593,7 +591,7 @@ package struct CoreExporter: CoreExporting {
                             } else { attributes += " width=\"" + width + "\"" }
                             break
                         }
-                        if let space = node.spaceIntent, space.isNegative, w26Presentation, authoringContext,
+                        if let space = node.spaceIntent, space.isNegative, livePresentation, authoringContext,
                            let magnitude = CoreAuthoringSpace.negativeMagnitude(space, style: style) {
                             tag = "mspace"
                             attributes += " width=\"0em\" data-tex-mu=\"\(Int(space.value))\" style=\"margin-inline-start:-" + magnitude + "\""
@@ -730,7 +728,7 @@ package struct CoreExporter: CoreExporting {
                                     .raw("<mspace class=\"swiftmath-segment-shaft\" width=\"0em\" aria-hidden=\"true\"></mspace>")]
                             } else {
                                 guard featureContext, let carrier = CoreFeatureCarriers.text(for: decoration.kind) else {
-                                    throw CoreFailure.unsupported(supportsW24Source
+                                    throw CoreFailure.unsupported(supportsEverydaySource
                                         ? "Decoration has no declared logical carrier in this finite Core policy"
                                         : "Decoration has no admitted primary logical carrier")
                                 }
@@ -765,17 +763,17 @@ package struct CoreExporter: CoreExporting {
                             guard [.text, .display].contains(style) else {
                                 throw CoreFailure.unsupported("Display-gap carrier requires a text/display parent; script parent is not silently rescaled")
                             }
-                            // Display environments keep their frozen W23 cell model; other
-                            // environments keep their column padding (W26 only).
-                            if intent.environment.isDisplayEnvironment || !w26Presentation {
+                            // Display environments keep their frozen cell model; other
+                            // environments keep their column padding.
+                            if intent.environment.isDisplayEnvironment || !livePresentation {
                                 tableClasses.append("swiftmath-gap-table")
                             } else {
-                                tableClasses.append("swiftmath-gap-rows"); usesW26GapRows = true
+                                tableClasses.append("swiftmath-gap-rows"); usesGapRows = true
                             }
                         }
                         if let rulePlan {
                             tableClasses.append("swiftmath-rule-table")
-                            if rulePlan.usesDouble { usesW26DoubleRules = true }
+                            if rulePlan.usesDouble { usesDoubleRules = true }
                         }
                         if !tableClasses.isEmpty { attributes += " class=\"" + tableClasses.joined(separator: " ") + "\"" }
                         // KaTeX's tagged and numbered equations: the table spans the
@@ -784,12 +782,12 @@ package struct CoreExporter: CoreExporting {
                         // cd.ts: \enskip between columns and a quarter em between rows.
                         if intent.environment == .cd { attributes += " rowspacing=\"0.25em\" columnspacing=\"0.5em\"" }
                         let labels = intent.labels(rows)
-                        if w26Presentation, let authoring = intent.authoring, !authoring.isEmpty {
+                        if livePresentation, let authoring = intent.authoring, !authoring.isEmpty {
                             let record = String(decoding: try InspectionEncoding.encode(authoring), as: UTF8.self)
                             attributes += " data-swiftmath-table-authoring=\"" + (try XMLWriter.escape(record)) + "\""
                         }
                         if intent.environment.isDisplayEnvironment {
-                            guard supportsW24Source, notation.draft.mode == .display, intent.displayProvenance != nil else {
+                            guard supportsEverydaySource, notation.draft.mode == .display, intent.displayProvenance != nil else {
                                 throw CoreFailure.unsupported("Authored display table requires its exact logical Core context")
                             }
                             attributes += " data-display-environment=\"" + (try XMLWriter.escape(intent.environment.rawValue)) + "\""
@@ -857,7 +855,7 @@ package struct CoreExporter: CoreExporting {
                     case .fraction(let numerator, let denominator, let fractionStyle, let bar):
                         let effective: MathStyle
                         var styleAttributes = ""
-                        if supportsW24Source, let sourceFraction = node.generalizedFractionIntent {
+                        if supportsEverydaySource, let sourceFraction = node.generalizedFractionIntent {
                             switch sourceFraction.style {
                             case .inherited: effective = style
                             case .display: effective = .display; styleAttributes = " displaystyle=\"true\" scriptlevel=\"0\""
@@ -883,7 +881,7 @@ package struct CoreExporter: CoreExporting {
                         }
                         var fractionAttributes = styleAttributes
                         if !bar { fractionAttributes += " linethickness=\"0\"" }
-                        else if supportsW24Source, let fraction = node.generalizedFractionIntent,
+                        else if supportsEverydaySource, let fraction = node.generalizedFractionIntent,
                                 case .explicit(let length) = fraction.thickness {
                             let value: String
                             if target == .presentationW23 {
@@ -915,7 +913,7 @@ package struct CoreExporter: CoreExporting {
                         let childStyle: MathStyle = effective == .display ? .text : Self.scriptStyle(effective)
                         if let fraction = node.generalizedFractionIntent,
                            fraction.leftDelimiterID != nil || fraction.rightDelimiterID != nil {
-                            if supportsW24Source {
+                            if supportsEverydaySource {
                                 let left = fraction.leftDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 let right = fraction.rightDelimiterID.flatMap { OperatorDelimiterContract.delimiterDefinition(id: $0)?.logicalText }
                                 guard fraction.leftDelimiterID == nil || left != nil,
@@ -1089,7 +1087,7 @@ package struct CoreExporter: CoreExporting {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-tables", message: "Logical table rows, cell styles and finite text alignment are exported; browser spacing, native geometry and accessibility are unverified."))
             }
-            if supportsW24Source {
+            if supportsEverydaySource {
                 var displaySpans: [SourceSpan] = []
                 for node in notation.draft.nodes {
                     guard case .table(_, let intent) = node.kind, intent.environment.isDisplayEnvironment else { continue }
@@ -1121,17 +1119,17 @@ package struct CoreExporter: CoreExporting {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-features", spans: featureSpans,
                     message: (target == .presentationW23 ? outputProducer
-                        : supportsW24Source ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
+                        : supportsEverydaySource ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
                         + " exports logical decorations, labels and fraction styles/fences; target fonts, stretch shape, skew/attachment, native/physical geometry, accessibility and browser rendering remain unverified."))
-                if supportsW24Source, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
+                if supportsEverydaySource, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
                     notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                         featureID: "core-continued-fraction-strut", spans: featureSpans,
                         message: "cfrac remains a distinct display fraction; its pinned numerator strut is not encoded as native geometry in logical Core."))
                 }
             }
             let css = target == .presentationW23
-                ? CoreFeatureCarriers.presentationW26CSS + (usesW26GapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
-                    + (usesW26DoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "") : ""
+                ? CoreFeatureCarriers.presentationW26CSS + (usesGapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
+                    + (usesDoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "") : ""
             return .exported(.init(notation: notation, coreSnapshot: target, markup: writer.text, css: css,
                 stylesheetRevision: outputProducer, resourceDependencies: [], diagnostics: notes))
         } catch CoreFailure.unsupported(let message) {

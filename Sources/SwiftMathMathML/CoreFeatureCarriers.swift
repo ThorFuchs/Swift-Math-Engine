@@ -42,7 +42,7 @@ enum CoreFeatureCarriers {
 
 // Additive custom CSS presentation policy; old text(for:) remains unchanged.
 extension CoreFeatureCarriers {
-    // Exact selector-only derivation of the separately released 2374-byte W24
+    // Exact selector-only derivation of the separately released 2374-byte
     // policy. The immutable v3 literal below remains byte-for-byte unchanged.
     static let presentationW24CSS = presentationCSS.replacingOccurrences(
         of: CoreExporter.presentationRevision, with: CoreExporter.presentationW24Revision)
@@ -54,7 +54,7 @@ extension CoreFeatureCarriers {
     // Closed generated selectors: authored strings never become CSS. Rule
     // thickness is an explicit logical recipe, not a measured native metric.
     // Appended only to documents that carry row distances outside the display
-    // environments, so every earlier W26 stylesheet stays byte-identical.
+    // environments, so every earlier stylesheet stays byte-identical.
     static let presentationW26GapRowsCSS = """
     math[data-swiftmath-presentation="W26.M.presentation.v1"] mtable.swiftmath-gap-rows > mtr > mtd {
       padding-top: 0;

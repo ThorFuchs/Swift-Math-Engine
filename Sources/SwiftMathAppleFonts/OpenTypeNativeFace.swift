@@ -114,7 +114,7 @@ package final class OpenTypeNativeFace {
     /// remains unchanged; a new-profile caller must authenticate membership first.
     package func measureBatch(_ glyphs: [GlyphID]) throws -> (measurements: [OpenTypeGlyphMeasurement], receipt: FontUseReceipt) {
         try checkThread()
-        guard !glyphs.isEmpty, glyphs.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs,
+        guard !glyphs.isEmpty, glyphs.count <= OpenTypeFontInventory.maximumPhysicalGlyphs,
               Set(glyphs).count == glyphs.count else {
             throw ContractError.invalid("Empty, duplicate or oversized OpenType measurement batch")
         }

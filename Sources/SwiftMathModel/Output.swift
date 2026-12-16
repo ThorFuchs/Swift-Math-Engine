@@ -9,7 +9,7 @@ package struct RequestToken: Codable, Hashable, Sendable {
 package enum CoreTarget: String, Codable, Hashable, Sendable {
     case candidate2025 = "https://www.w3.org/TR/2025/CR-mathml-core-20250624/"
     /// Explicit broader output policy; never labelled strict MathML Core.
-    /// Its permitted carriers and exact CSS require the separate W23 target review.
+    /// Its permitted carriers and exact CSS require the separate target review.
     case presentationW23 = "urn:swiftmath:mathml-presentation:w23:v1"
 
     package var classification: MathMLTargetClassification {

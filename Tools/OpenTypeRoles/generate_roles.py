@@ -15,7 +15,7 @@ Requires fontTools. Run with python3 -I.
 import argparse, hashlib, json, sys
 from fontTools.ttLib import TTFont
 
-# OpenTypeW26DecorationContract.decorationScalars, in the order of the STIX file.
+# OpenTypeDecorationContract.decorationScalars, in the order of the STIX file.
 DECORATIONS = [
     ("overbrace", 9182), ("underbrace", 9183), ("overbracket", 9140), ("underbracket", 9141),
     ("overgroup", 9184), ("undergroup", 9185), ("overleftarrow", 8592), ("underleftarrow", 8592),

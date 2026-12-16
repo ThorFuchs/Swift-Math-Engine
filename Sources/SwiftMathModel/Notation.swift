@@ -221,7 +221,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             // Existing decodable documents have no authority for text data.
             // A future explicit authenticated selection must validate it via a
             // separate path before any backend can consume it.
-            try W24Contract.validateRelation(node,in:draft)
+            try SourceContract.validateRelation(node,in:draft)
             guard node.origin.spans.count <= budgets.tokens,
                   node.origin.expansions.count <= budgets.expansionSteps else {
                 throw ContractError.limitExceeded("origin records")
@@ -395,7 +395,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 let alphabet = node.fontScope ?? inheritedAlphabet
                 if fonts, case .atom = node.kind, let alphabet,
                    !(operators && (node.operatorNameAtom != nil || node.delimiterIntent != nil
-                    || (node.negatedRelationIntent != nil && draft.registry == (try? W24Contract.sourceRegistry)))) {
+                    || (node.negatedRelationIntent != nil && draft.registry == (try? SourceContract.sourceRegistry)))) {
                     guard let recipe = node.fontRecipe,
                           recipe.requestedAlphabet == alphabet || (recipe.sourceKind == .wideLiteral && recipe.requestedAlphabet == nil) else {
                         throw ContractError.invalid("Font scope contains an unresolved or wrong-alphabet atom")
@@ -454,7 +454,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
             guard source.text.utf8.count <= remainingRelationBytes else { throw ContractError.limitExceeded("relation definition bytes") }
             remainingRelationBytes -= source.text.utf8.count
         }
-        self.schemaVersion = draft.registry == (try W24Contract.sourceRegistry) ? W24Contract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
+        self.schemaVersion = draft.registry == (try SourceContract.sourceRegistry) ? SourceContract.notationSchemaVersion : features ? FeatureContract.schemaVersion : authoring ? AuthoringContract.schemaVersion : tables ? TableContract.schemaVersion : operators ? OperatorDelimiterContract.schemaVersion : fonts ? FontStyleContract.schemaVersion : symbols ? SymbolAtomContract.schemaVersion
             : (draft.nodes.contains { $0.compatibilityFace != nil } || !pinned.isEmpty
                 ? GreekAtomContract.schemaVersion : EngineContract.schemaVersion)
         self.draft = draft; self.budgets = budgets
@@ -467,7 +467,7 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
         guard version == EngineContract.schemaVersion || version == GreekAtomContract.schemaVersion
             || version == SymbolAtomContract.schemaVersion || version == FontStyleContract.schemaVersion || version == OperatorDelimiterContract.schemaVersion
             || version == TableContract.schemaVersion || version == AuthoringContract.schemaVersion
-            || version == FeatureContract.schemaVersion || version == W24Contract.notationSchemaVersion else {
+            || version == FeatureContract.schemaVersion || version == SourceContract.notationSchemaVersion else {
             throw ContractError.invalid("Unsupported notation schema")
         }
         try self.init(container.decode(NotationDraft.self, forKey: .draft),

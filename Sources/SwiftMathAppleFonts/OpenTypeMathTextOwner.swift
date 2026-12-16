@@ -5,7 +5,7 @@ import SwiftMathModel
 import SwiftMathFontData
 import SwiftMathNativeContracts
 
-/// A new combined resource owner around the unchanged W24 math request gate.
+/// A new combined resource owner around the unchanged math request gate.
 /// The initial physical selection is one same-style text-only source run.
 package final class OpenTypeMathTextOwner: NativeFontAccess {
     package let math: OpenTypeFontProvider
@@ -20,7 +20,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     private var expandedFonts = false
     private var closed = false
 
-    /// Explicit combined owner for the shared macro source and pinned W26 roles.
+    /// Explicit combined owner for the shared macro source and pinned roles.
     package convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
                             sharedProfile: LayoutProfile = .openTypeSharedText, face: OpenTypeMathFace = .stixTwo) throws {

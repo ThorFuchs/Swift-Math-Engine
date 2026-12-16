@@ -188,7 +188,7 @@ private struct OpenTypeBox {
     var atomClass = AtomClass.ordinary
     var isExplicitGlue = false
     var spacingSize: DrawingPoints?
-    // W24 transparent rows keep flat atomic capsules with fragments=nil.
+    // transparent rows keep flat atomic capsules with fragments=nil.
     // Groups/operators/structures end transparency; input depth therefore does
     // not become recursive Box ownership during cleanup or destruction.
     var fragments: [OpenTypeBox]?
@@ -238,8 +238,8 @@ private struct OpenTypeWorker {
     var fixedDelimiterSelections: [OpenTypeFixedDelimiterSelection] = []
     var physicalAccentSelections: [OpenTypePhysicalAccentSelection] = []
     var outputClusters: [OpenTypeTextClusterArchive.Cluster] = []
-    /// The structural W26 envelope (W25V5, brace labels, macros), as opposed to
-    /// the W24 everyday envelope.
+    /// The structural envelope, as opposed to
+    /// the everyday envelope.
     private var structural: Bool { true }
     private var work = OpenTypeWorkerBudgetSnapshot.geometryWorkLimit
     private var remainingRules: Int
@@ -705,7 +705,7 @@ private struct OpenTypeWorker {
             $0.kind.recipe == .fixedAccent || OpenTypeAccentPolicy.stretches($0.kind)
         } ?? false)
         let isSegmentDecoration = structural && (node.decorationIntent?.kind == .overlinesegment || node.decorationIntent?.kind == .underlinesegment)
-        let isAdditionalDecoration = structural && node.decorationIntent.map { OpenTypeW26DecorationContract.decorationScalars[$0.kind] != nil } == true
+        let isAdditionalDecoration = structural && node.decorationIntent.map { OpenTypeDecorationContract.decorationScalars[$0.kind] != nil } == true
         if (!isRuleDecoration && !isAccentDecoration && !isSegmentDecoration && !isAdditionalDecoration && node.decorationIntent != nil) || node.glueIntent != nil || node.spaceIntent != nil {
             throw Unsupported(message:"Decoration/explicit glue/space geometry not implemented",spans:node.origin.spans)
         }
@@ -836,7 +836,7 @@ private struct OpenTypeWorker {
                     result = try ruleDecoration(node,kind:decoration.kind,body:children[0],size:size)
                 } else if decoration.kind == .overlinesegment || decoration.kind == .underlinesegment {
                     result = try segmentDecoration(node,intent:decoration,body:children[0],size:size)
-                } else if structural, OpenTypeW26DecorationContract.decorationScalars[decoration.kind] != nil {
+                } else if structural, OpenTypeDecorationContract.decorationScalars[decoration.kind] != nil {
                     result = try additionalDecoration(node,intent:decoration,body:children[0],style:style,size:size)
                 } else {
                     result = try accent(node,intent:decoration,body:children[0],style:style,size:size)
@@ -1306,7 +1306,7 @@ private struct OpenTypeWorker {
     private mutating func additionalDecoration(_ node: NotationNode, intent: DecorationIntent, body: OpenTypeBox,
                                               style: OpenTypeStyle, size: DrawingPoints) throws -> OpenTypeBox {
         guard body.width >= 0 else { throw Unsupported(message:"Negative native decoration body advance",spans:node.origin.spans) }
-        guard let scalar = OpenTypeW26DecorationContract.decorationScalars[intent.kind] else {
+        guard let scalar = OpenTypeDecorationContract.decorationScalars[intent.kind] else {
             throw Unsupported(message:"Decoration lacks its exact v4 physical role",spans:node.origin.spans)
         }
         guard remainingRules > 0, remainingStretchParts > 0, remainingStretchWork > 0, work > 0 else {
@@ -1361,7 +1361,7 @@ private struct OpenTypeWorker {
             placements.append(try .init(measurement:glyph,x:FontDesignUnits(x/scale),baseline:FontDesignUnits(y/scale)))
         }
         result.logicalBottom = geometry.logicalBottom; result.logicalTop = geometry.logicalTop
-        result.constructionSelections.append(try .init(kind:.horizontalDecoration,nodeID:node.id,sourceOrigin:node.origin,
+        result.constructionSelections.append(.init(kind:.horizontalDecoration,nodeID:node.id,sourceOrigin:node.origin,
             logicalScalar:scalar,style:style.math,cramped:style.cramped,pointSize:size,plan:plan,displayOperator:nil,
             placements:placements,origin:.init(x:.zero,y:.zero)))
         return result
@@ -1460,7 +1460,7 @@ private struct OpenTypeWorker {
             var null = OpenTypeBox(); null.width = 0.12*request.nominalSize.value
             return null
         }
-        guard OpenTypeW25Contract.delimiterIDs.contains(id),
+        guard OpenTypeStructuralContract.delimiterIDs.contains(id),
               let definition = OperatorDelimiterContract.delimiterDefinition(id:id) else {
             throw Unsupported(message:"Fraction delimiter outside exact selected logical contract",spans:node.origin.spans)
         }
@@ -1470,7 +1470,7 @@ private struct OpenTypeWorker {
         }
         let scalars = definition.logicalText.unicodeScalars
         guard scalars.count == 1, let scalar = scalars.first?.value,
-              OpenTypeW25Contract.logicalScalars.contains(scalar) else {
+              OpenTypeStructuralContract.logicalScalars.contains(scalar) else {
             throw Unsupported(message:"Fraction delimiter requires one selected original logical scalar",spans:node.origin.spans)
         }
         let target = try structuralFenceTarget(body:body,style:style,size:size)
@@ -1687,7 +1687,7 @@ private struct OpenTypeWorker {
         }
         box.width = try p(width); box.logicalBottom = bottom; box.logicalTop = bottom + (try p(plan.extent.value))
         box.operatorItalicCorrection = try plan.italicCorrection.map { try metrics.data.points($0,at:size).value }
-        box.constructionSelections = [try .init(kind:kind,nodeID:node.id,sourceOrigin:node.origin,logicalScalar:scalar,
+        box.constructionSelections = [.init(kind:kind,nodeID:node.id,sourceOrigin:node.origin,logicalScalar:scalar,
             style:style.math,cramped:style.cramped,pointSize:size,plan:plan,displayOperator:displayOperator,
             placements:placements,origin:.init(x:.zero,y:.zero))]
         return box
@@ -1865,7 +1865,7 @@ private struct OpenTypeWorker {
                 logicalBottom:geometry.logicalBottom,advance:geometry.advance,
                 nullAdvance:DrawingPoints(physical == nil ? box.width:0),plan:physical,placements:geometry.placements,origin:.init(x:.zero,y:.zero))]
         } else {
-            box.fixedSelections = [try .init(nodeID:node.id,sourceOrigin:node.origin,logicalScalar:projected.logicalScalar,
+            box.fixedSelections = [.init(nodeID:node.id,sourceOrigin:node.origin,logicalScalar:projected.logicalScalar,
                 intent:projected.intent,style:style.math,cramped:style.cramped,pointSize:size,axis:axis,target:target,
                 logicalBottom:geometry.logicalBottom,advance:geometry.advance,plan:physical,
                 placements:geometry.placements,origin:.init(x:.zero,y:.zero))]

@@ -36,7 +36,7 @@ private enum ParserWorkerStack {
                 guard size >= stackBytes else {
                     throw ContractError.invalid("Requested parser worker stack was not provided")
                 }
-                let compiler = TeXCompiler(registry: try .w24EverydaySource())
+                let compiler = TeXCompiler(registry: try .everydaySource())
                 var outcomes: [Data] = []
                 for request in requests {
                     try progress(phase: "beforeCompile", requested: stackBytes, observed: size, request: request)
@@ -103,9 +103,9 @@ private enum ParserWorkerStack {
 
 final class ParserWorkerStackTests: XCTestCase {
     func testBoundedWorkerMatchesLargeStackWithUnchangedBudgetAndFailedCallState() throws {
-        let registry = try RegistrySnapshot.w24EverydaySource()
+        let registry = try RegistrySnapshot.everydaySource()
         func request(_ source: String, id: String, budgets: EngineBudgets = .init()) throws -> CompileRequest {
-            try .init(sources: .init(primary: .init(key: .init(documentID: id, revision: 1), text: source, profile: W24Contract.sourceProfile)),
+            try .init(sources: .init(primary: .init(key: .init(documentID: id, revision: 1), text: source, profile: SourceContract.sourceProfile)),
                       registry: registry.identity, mode: .display, budgets: budgets)
         }
         func fractions(_ count: Int) -> String {

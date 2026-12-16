@@ -13,8 +13,7 @@ MIT License: Sources/SwiftMathKaTeXResources/Resources/LICENSE
 
   Swift ports of KaTeX's font metrics, symbol tables, macros and layout
   geometry (for example Sources/SwiftMathFontData/KaTeXMetricTables.swift and
-  Sources/SwiftMathLayout/RadicalGeometry.swift). ThirdParty/KaTeX and
-  ThirdParty/KaTeX-0.19.1 hold the pinned KaTeX sources and distribution the
+  Sources/SwiftMathLayout/RadicalGeometry.swift). ThirdParty/KaTeX-0.19.1 holds the pinned KaTeX sources and distribution the
   ports and tests are checked against.
 
 

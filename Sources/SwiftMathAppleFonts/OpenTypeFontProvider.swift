@@ -13,7 +13,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
     package var closure: FontClosure { metrics.closure }
     package var creatingPhysicalThread: UInt64 { face.creatingPhysicalThread }
     package var profile: LayoutProfile { metrics.profile }
-    package var providerRevision: String { OpenTypeW26DotlessContract.providerProducer }
+    package var providerRevision: String { OpenTypeDotlessContract.providerProducer }
     private let face: OpenTypeNativeFace
     private var performing = false
 
@@ -21,7 +21,7 @@ package final class OpenTypeFontProvider: NativeFontAccess, MathResourcePreparin
                 limits: OpenTypeDecodeLimits = .init(), physicalRoleData: Data? = nil, decorationRoleData: Data? = nil) throws {
         _ = try OpenTypeMathContract.layoutPolicy(for:profile)
         let selected = try OpenTypeMathResourceIdentity.selected(for: profile, face: identity.face)
-        // The one structural W26 envelope carries physical accent and decoration roles.
+        // The one structural envelope carries physical accent and decoration roles.
         guard identity == selected, (1...16_384).contains(maximumRequests),
               physicalRoleData != nil, decorationRoleData != nil else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")

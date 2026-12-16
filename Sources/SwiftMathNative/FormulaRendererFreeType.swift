@@ -81,7 +81,7 @@ public struct FormulaRenderer: Sendable {
             pixels = (Int(ceil(drawn.width * scale)), Int(ceil(drawn.height * scale)))
         } else { pixels = nil }
         let frame = RenderViewport(width: drawn.width, height: drawn.height, baselineX: drawn.baselineX, baselineY: drawn.baseline, pixelWidth: pixels?.0, pixelHeight: pixels?.1)
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
+        let registry = try stage(.resources) { try RegistrySnapshot.everydaySourceShared() }
         return RenderResult(data: drawn.data, mediaType: drawn.mediaType, stylesheet: nil,
             sourceDocument: rendered.layout.request.notation.draft.sources.primary, sourceProfile: .katex0191,
             registry: registry.identity, compilerProducer: TeXCompiler(registry: registry).producerRevision,
@@ -110,7 +110,7 @@ public struct FormulaRenderer: Sendable {
     }
 
     private func mathML(_ request: RenderRequest) throws -> RenderResult {
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
+        let registry = try stage(.resources) { try RegistrySnapshot.everydaySourceShared() }
         let source = SourceDocument(key: .init(documentID: request.documentID, revision: request.revision),
                                     text: request.source, profile: .katex0191)
         let compileRequest = try stage(.source) {

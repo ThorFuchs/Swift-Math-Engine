@@ -1,7 +1,7 @@
 // Copyright (c) 2013-2020 Khan Academy and other contributors (MIT).
 // Finite data port of pinned KaTeX 0.19.0 src/svgGeometry.ts.
 // Source SHA256 ef252fb6007a382c47bcd01852c168ad96b577d046872e5b4bc0b18f4a75718f
-// Preserve ThirdParty/KaTeX/Source/LICENSE and ThirdParty/KaTeX/FONT-LICENSE.txt.
+// Preserve ThirdParty/KaTeX-0.19.1/LICENSE and ThirdParty/KaTeX-0.19.1/FONT-LICENSE.txt.
 // Includes font-derived geometry; original notices remain authoritative.
 // Generated offline by C15/Tooling/port_feature_paths.py; no runtime SVG parser.
 enum FeaturePathCommand {

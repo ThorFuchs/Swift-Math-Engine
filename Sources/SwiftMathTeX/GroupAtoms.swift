@@ -79,14 +79,14 @@ extension CompatibilityParser {
 
 
     private func validateIntrinsicSymbol(_ symbol: SymbolDeclaration, spelling: String, range: Range<Int>) throws {
-        if registry.isW24EverydaySource, spelling.utf8.elementsEqual(W24Contract.intrinsicAlphaInput.utf8) {
+        if registry.isEverydaySource, spelling.utf8.elementsEqual(SourceContract.intrinsicAlphaInput.utf8) {
             guard alphabet == nil || alphabet == .normal else {
                 throw TeXFailure(code: .unsupportedFeature,
                     message: "This letter cannot take a math font",
                     range: range)
             }
-            guard symbol.id == W24Contract.intrinsicAlphaSymbolID,
-                  symbol.fontRecipeID == W24Contract.intrinsicAlphaRecipeID else {
+            guard symbol.id == SourceContract.intrinsicAlphaSymbolID,
+                  symbol.fontRecipeID == SourceContract.intrinsicAlphaRecipeID else {
                 throw TeXFailure(code: .resourceMismatch, message: "Intrinsic alpha lost its exact selected recipe",
                                  range: range)
             }

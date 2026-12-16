@@ -91,7 +91,7 @@ public struct FormulaRenderer: Sendable {
             throw RenderFailure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
         }
         try stage(.request) { try request.budgets.validate() }
-        let registry = try stage(.resources) { try RegistrySnapshot.w24EverydaySourceShared() }
+        let registry = try stage(.resources) { try RegistrySnapshot.everydaySourceShared() }
         let profile: SourceProfile = .katex0191
         let source = SourceDocument(key: .init(documentID: request.documentID, revision: request.revision),
                                     text: request.source, profile: profile)
@@ -149,7 +149,7 @@ public struct FormulaRenderer: Sendable {
         let owner = try stage(.resources) { try kaTeXOwner(registry) }
         // One layout for every formula, with or without text (ADR 0001, phase B).
         return try withHeadlessResource({
-            try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .rhoeTeXW24, resources: owner.closure)) })
+            try requirePrepared(stage(.resources) { try owner.prepare(.init(profile: .katexEveryday, resources: owner.closure)) })
             let spaces = try stage(.resources) { try owner.prepareSharedV12TextSpaces() }
             let layout = try requireLayout(stage(.layout) {
                 try KaTeXLayout(metrics: owner.metrics).layoutWithText(document, spaces: spaces, nominalSize: DrawingPoints(request.pointSize))
@@ -250,12 +250,12 @@ public struct FormulaRenderer: Sendable {
         }
     }
     private func kaTeXOwner(_ registry: RegistrySnapshot) throws -> KaTeXFontProvider {
-        let shared = try RegistrySnapshot.w24EverydayOwnerSelectionsShared()
+        let shared = try RegistrySnapshot.everydayOwnerSelectionsShared()
         if shared.registry == registry.identity {
-            return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: shared.operatorDelimiter,
+            return try KaTeXFontProvider(context: .everydaySource, operatorSelection: shared.operatorDelimiter,
                 tableSelection: shared.table, authoringSelection: shared.authoring, featureSelection: shared.feature)
         }
-        return try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
+        return try KaTeXFontProvider(context: .everydaySource, operatorSelection: registry.operatorDelimiterSelection(),
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
     }
     private func backend(_ output: OutputFormat) -> MathFont? {

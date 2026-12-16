@@ -80,7 +80,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     // The one grammar reads a barless fraction inside text as well.
     #expect(CGDataProvider(data: try engine.render(.init(tex: #"\text{é $\binom{x}{y}$}"#, output: .pdf(.stixTwo))).data as CFData)
         .flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-    if let path = ProcessInfo.processInfo.environment["RHOE_S2_COMPOSITION_ARTIFACT_DIR"] {
+    if let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/composition" }) {
         let directory = URL(fileURLWithPath: path, isDirectory: true)
         try pdf.data.write(to: directory.appendingPathComponent("opentype.pdf"), options: .withoutOverwriting)
         try png.data.write(to: directory.appendingPathComponent("opentype.png"), options: .withoutOverwriting)
@@ -117,7 +117,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     let xml = String(decoding: mathML.data, as: UTF8.self)
     for scalar in ["é", "ü", "£", "x"] { #expect(xml.contains(scalar)) }
     #expect(mathML.compilerProducer == pdf.compilerProducer)
-    if let path = ProcessInfo.processInfo.environment["RHOE_S2_UNICODE_ARTIFACT_DIR"] {
+    if let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/unicode" }) {
         let directory = URL(fileURLWithPath: path, isDirectory: true)
         try pdf.data.write(to: directory.appendingPathComponent("opentype.pdf"), options: .withoutOverwriting)
         try png.data.write(to: directory.appendingPathComponent("opentype.png"), options: .withoutOverwriting)
@@ -509,7 +509,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 }
 
 @Test func headlessRecordsExactMixedSliceEvidenceWhenRequested() throws {
-    let directory = ProcessInfo.processInfo.environment["RHOE_S1_ARTIFACT_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
+    let directory = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/renderer" }).map { URL(fileURLWithPath: $0, isDirectory: true) }
     let source = #"\text{rate \textbf{fast} \'{a} $\frac{x}{y}$}"#
     let engine = FormulaRenderer()
     var rows: [[String: Any]] = []

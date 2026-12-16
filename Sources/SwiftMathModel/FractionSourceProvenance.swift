@@ -31,9 +31,9 @@ package struct FractionSourceProvenance: Codable, Hashable, Sendable {
 extension FeatureContract {
     static func validateFractionProvenance(_ fraction: GeneralizedFractionIntent, draft: NotationDraft,
         budgets: EngineBudgets, spanWork: inout Int, expansionWork: inout Int) throws {
-        let everyday = draft.registry == (try W24Contract.sourceRegistry)
-            && draft.sources.primary.profile == W24Contract.sourceProfile
-            && draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
+        let everyday = draft.registry == (try SourceContract.sourceRegistry)
+            && draft.sources.primary.profile == SourceContract.sourceProfile
+            && draft.producer == .compatibilityCompiler(revision: SourceContract.compilerProducer)
         let selected = everyday
         guard let provenance = fraction.provenance else {
             guard !selected || fraction.command.isPrimary else {

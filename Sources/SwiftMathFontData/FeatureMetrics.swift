@@ -89,7 +89,7 @@ package enum KaTeXFeatureMetrics {
 extension KaTeXPreparationContext {
     package func validateFeatureSelection(_ selection: FeatureSelection?, registry: RegistryIdentity?) throws {
         guard let selection, selection.tier == .stretch, selection.registry == registry,
-              selection.registry == (try W24Contract.sourceRegistry) else {
+              selection.registry == (try SourceContract.sourceRegistry) else {
             throw ContractError.invalid("Preparation requires its exact everyday source registry/tier")
         }
         try KaTeXFeatureMetrics.validateAll()

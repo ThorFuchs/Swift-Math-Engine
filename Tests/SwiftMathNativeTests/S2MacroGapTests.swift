@@ -49,7 +49,7 @@ private struct MacroProbeFile: Decodable {
     #expect(rows.count == cases.count)
     let output = try JSONSerialization.data(withJSONObject: ["kind": "RC1.S2.MacroPublicObserved.v1", "rows": rows],
                                              options: [.prettyPrinted, .sortedKeys])
-    if let path = ProcessInfo.processInfo.environment["RHOE_S2_MACRO_ARTIFACT_DIR"] {
+    if let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/macro-presentation" }) {
         try output.write(to: URL(fileURLWithPath: path).appendingPathComponent("macro-observed.json"), options: .withoutOverwriting)
     }
 }

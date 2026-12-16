@@ -27,7 +27,7 @@ final class IBMPlexMathFaceTests: XCTestCase {
 
     func testPlexDecodesWithTheStructuralInventory() throws {
         let (dotless, _) = try data()
-        XCTAssertNoThrow(try OpenTypeW25FontInventory(data: dotless, profile: .openTypeSharedText))
+        XCTAssertNoThrow(try OpenTypeStructuralFontInventory(data: dotless, profile: .openTypeSharedText))
     }
 
     func testPlexAccentRolesAreDotlessOnlyAndFlattenedAccentsStayAbsent() throws {

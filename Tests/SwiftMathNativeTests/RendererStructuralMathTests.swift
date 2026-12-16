@@ -15,7 +15,7 @@ final class RendererStructuralMathTests: XCTestCase {
             XCTAssertEqual(result.layoutProfile, .openTypeSharedText)
             XCTAssertEqual(result.font, .stixTwo)
             XCTAssertEqual(result.sourceDocument.text, source)
-            XCTAssertEqual(result.registry, try W24Contract.sourceRegistry)
+            XCTAssertEqual(result.registry, try SourceContract.sourceRegistry)
             XCTAssertEqual(result.fontResources.first?.binarySHA256.hex,
                            "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c")
             let provider = try XCTUnwrap(CGDataProvider(data: result.data as CFData))

@@ -9,7 +9,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
         .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1]).union(KaTeXTextSymbols.scalars)
     /// The one grammar's notation with text, on the shared text profile.
     package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
-        guard doc.draft.registry == (try W24Contract.sourceRegistry) else {
+        guard doc.draft.registry == (try SourceContract.sourceRegistry) else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
         }
         let nodes = Dictionary(uniqueKeysWithValues: doc.draft.nodes.map { ($0.id, $0) })
@@ -55,7 +55,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                     remaining -= scalars.count
                 } else {
                     scalars = try OpenTypeLogicalScalars.atom(node, remaining: &remaining)
-                    guard scalars.allSatisfy(OpenTypeW26DotlessContract.logicalScalars.contains) else {
+                    guard scalars.allSatisfy(OpenTypeDotlessContract.logicalScalars.contains) else {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared math leaf outside the pinned logical map")
                     }
                 }
@@ -76,11 +76,10 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 case .builtInName: scalars = try OpenTypeLogicalScalars.namedOperator(node, remaining: &remaining)
                 default: throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Body operator is not selected")
                 }
-                guard scalars.allSatisfy(OpenTypeW26DotlessContract.logicalScalars.contains) else {
+                guard scalars.allSatisfy(OpenTypeDotlessContract.logicalScalars.contains) else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared operator is outside the pinned map")
                 }
                 atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: .operator, variant: .normal, textStyle: nil))
-            default: throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared structure is outside the selected slice")
             }
         }
         return .init(notation: doc, profile: profile, atoms: atoms, delimiters: delimiters)

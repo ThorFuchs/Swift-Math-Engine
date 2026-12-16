@@ -58,13 +58,13 @@ package struct SHA256Digest: Hashable, Sendable, Codable {
 
 package enum SourceProfile: String, Codable, Hashable, Sendable {
     case katex019 = "KaTeXCompatibility.v0_19_0"
-    /// Additive W23 selector. Declaring it does not admit a compiler or RC1 parity.
+    /// Additive selector. Declaring it does not admit a compiler or RC1 parity.
     case katex0191 = "KaTeXCompatibility.v0_19_1"
 }
 
 package enum LayoutProfile: String, Codable, Hashable, Sendable {
-    case rhoeTeXW24 = "RhoeTeX.W24.v1"
-    /// The one grammar's KaTeX layout with text; W24 resource bytes are reused.
+    case katexEveryday = "RhoeTeX.W24.v1"
+    /// The one grammar's KaTeX layout with text; resource bytes are reused.
     case kaTeXSharedText = "RC1.S2.RhoeTeX.macro.shared.v15"
     /// The one grammar's OpenType layout with text and structures.
     case openTypeSharedText = "RC1.S2.OpenType.macro.shared.v15"

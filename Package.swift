@@ -14,8 +14,7 @@ let nativeLayoutExcludes: [String] = [
     "C04Support.swift",
     "TableGeometryTests.swift",
     "TableRuleExtentRegressionTests.swift",
-    "W24SourceNativeLayoutTests.swift",
-    "W26SourcePhysicalAccentTests.swift",
+    "SourcePhysicalAccentTests.swift",
 ]
 #endif
 

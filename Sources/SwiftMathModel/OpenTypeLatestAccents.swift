@@ -1,4 +1,4 @@
-/// Accents of the one living grammar beyond the frozen W25/W26 accent
+/// Accents of the one living grammar beyond the frozen accent
 /// envelope. Each is a combining mark that the pinned math font maps in its
 /// own cmap; it is measured with the other physical glyphs when the font is
 /// prepared and drawn like the envelope's fixed accents. Nothing here changes

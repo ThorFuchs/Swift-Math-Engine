@@ -1,5 +1,5 @@
 // KaTeX-derived dispatch/control rules: pinned op.ts, operatorname.ts, Parser.ts.
-// MIT notice and exact third-party pin: TeXLexer.swift / ThirdParty/KaTeX.
+// MIT notice and exact third-party pin: TeXLexer.swift / ThirdParty/KaTeX-0.19.1.
 import Foundation
 import SwiftMathModel
 import SwiftMathCatalog

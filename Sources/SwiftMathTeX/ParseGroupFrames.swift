@@ -54,7 +54,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXOperatorFrame(depth: depth, primitive: primitive)); return
             }
         }
-        if let result = try p.w24RelationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
+        if let result = try p.relationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
         if let result = try p.pinnedFontCompanionGroup(spelling: spelling, token: token) { m.finishNode(result); return }
         if let command = p.registry.fontCommand(for: spelling) ?? Self.oldFontSwitch(spelling, registry: p.registry) {
             try m.push(TeXFontFrame(command: command, token: token, depth: depth, primitive: primitive)); return

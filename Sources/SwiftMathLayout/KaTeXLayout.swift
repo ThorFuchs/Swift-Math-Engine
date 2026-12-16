@@ -60,9 +60,9 @@ package struct KaTeXLayout: MathLayingOut {
         func diagnostic(_ code: Diagnostic.Code, _ message: String, spans: [SourceSpan] = []) -> Diagnostic {
             self.diagnostic(code,message,spans:spans,sourceProfile:request.notation.draft.sources.primary.profile)
         }
-        let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-            && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
-        guard request.notation.draft.registry == (try W24Contract.sourceRegistry), sharedText || oldMatch else {
+        let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == SourceContract.sourceProfile
+            && request.notation.draft.producer == .compatibilityCompiler(revision:SourceContract.compilerProducer)
+        guard request.notation.draft.registry == (try SourceContract.sourceRegistry), sharedText || oldMatch else {
             return .unsupported([diagnostic(.resourceMismatch,"Layout requires its exact everyday source/profile/producer")])
         }
         guard (request.profile == metrics.context.layoutProfile || (sharedText && request.profile == .kaTeXSharedText)), request.resources == metrics.closure else {
@@ -777,7 +777,7 @@ struct Worker {
                     break
                 }
                 if let relation = node.negatedRelationIntent {
-                    guard request.profile == .rhoeTeXW24 || (request.profile == .kaTeXSharedText) else {
+                    guard request.profile == .katexEveryday || (request.profile == .kaTeXSharedText) else {
                         throw unsupported(node, "Negated relation requires the exact new everyday profile")
                     }
                     let alphabet = nameScopes[id]?.alphabet

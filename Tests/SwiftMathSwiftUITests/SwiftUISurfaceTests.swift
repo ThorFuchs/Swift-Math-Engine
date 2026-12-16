@@ -109,13 +109,13 @@ final class SwiftUISurfaceTests: XCTestCase {
 }
 
 private func writeEvidence(_ image: CGImage, name: String) throws {
-    guard let directory = ProcessInfo.processInfo.environment["RHOE_D_EVIDENCE_DIRECTORY"] else { return }
+    guard let directory = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/quartz" }) else { return }
     let url = URL(fileURLWithPath: directory).appendingPathComponent(name + ".png")
     let destination = try XCTUnwrap(CGImageDestinationCreateWithURL(url as CFURL,
         UTType.png.identifier as CFString, 1, nil))
     CGImageDestinationAddImage(destination, image, nil)
     XCTAssertTrue(CGImageDestinationFinalize(destination))
-    if ProcessInfo.processInfo.environment["RHOE_D_CAPTURE_CONTEXT"] == "1" {
+    if ProcessInfo.processInfo.environment["SWIFT_MATH_CAPTURE_CONTEXT"] == "1" {
         var metadata = imageDescriptor(image)
         metadata["imageDescriptorID"] = try descriptorID(image)
         metadata["originalPNG"] = name + ".png"
@@ -126,8 +126,8 @@ private func writeEvidence(_ image: CGImage, name: String) throws {
         metadata["mainThread"] = Thread.isMainThread
         metadata["callerEnvironment"] = ProcessInfo.processInfo.environment.filter {
             ["DEVELOPER_DIR", "SDKROOT", "CLANG_MODULE_CACHE_PATH", "SWIFTPM_MODULECACHE_OVERRIDE",
-             "PACKAGE_RESOURCE_BUNDLE_PATH", "RHOE_D_EVIDENCE_DIRECTORY", "RHOE_D_CAPTURE_CONTEXT",
-             "RHOE_D_TESTED_SOURCE_SHA"].contains($0.key)
+             "PACKAGE_RESOURCE_BUNDLE_PATH", "SWIFT_MATH_TEST_OUTPUT", "SWIFT_MATH_CAPTURE_CONTEXT",
+             "SWIFT_MATH_TESTED_SOURCE"].contains($0.key)
         }
         metadata["frameworks"] = Bundle.allFrameworks.filter {
             ["com.apple.SwiftUI", "com.apple.SwiftUICore", "com.apple.CoreGraphics", "com.apple.CoreText", "com.apple.ImageIO"]
@@ -150,8 +150,8 @@ private func rgba(_ image: CGImage) throws -> [UInt8] {
     context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
     let pixels = Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self),
                                          count: image.width * image.height * 4))
-    if ProcessInfo.processInfo.environment["RHOE_D_CAPTURE_CONTEXT"] == "1",
-       let directory = ProcessInfo.processInfo.environment["RHOE_D_EVIDENCE_DIRECTORY"] {
+    if ProcessInfo.processInfo.environment["SWIFT_MATH_CAPTURE_CONTEXT"] == "1",
+       let directory = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/quartz" }) {
         let rgbaBytes = Data(pixels), alphaBytes = Data(stride(from: 3, to: pixels.count, by: 4).map { pixels[$0] })
         let id = try descriptorID(image), rgbaHash = captureHash(rgbaBytes)
         let prefix = "extraction-" + id + "-" + rgbaHash
