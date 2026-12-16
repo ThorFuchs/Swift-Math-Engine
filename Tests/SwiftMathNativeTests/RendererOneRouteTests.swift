@@ -144,7 +144,10 @@ final class RendererOneRouteTests: XCTestCase {
             if tex.contains(#"\textbf"#) { XCTAssertTrue(xml.contains("font-weight:bold"), xml) }
             if tex.contains(#"\textit"#) { XCTAssertTrue(xml.contains("font-style:italic"), xml) }
         }
-        for tex in [#"\text{☃}"#, #"\text{😀}"#, #"\text{\unknown}"#] { rejects(tex) }
+        // As in KaTeX, any character is text; the native fonts lack these, so
+        // an installed font draws them.
+        for tex in [#"\text{☃}"#, #"\text{😀}"#] { XCTAssertTrue(try markup(tex).contains("<mtext"), tex) }
+        rejects(#"\text{\unknown}"#)
         rejects(#"\def\f{\f}\text{\f}"#, budgets: .init(expansionSteps: 8))
         XCTAssertNoThrow(try markup(#"\text{ok}"#))
     }

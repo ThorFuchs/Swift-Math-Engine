@@ -139,10 +139,17 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     }
     let alpha = try engine.render(.init(tex: #"\text{α}"#, output: .pdf(.stixTwo)))
     #expect(CGDataProvider(data: alpha.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
-    do {
-        _ = try engine.render(.init(tex: #"\text{Ж}"#, output: .presentationMathML()))
-        Issue.record("Unselected Unicode unexpectedly compiled")
-    } catch let failure as FormulaFailure { #expect(failure.stage == .source) }
+    // A character the fonts lack is drawn with an installed font, or fails
+    // when the fallback is disabled.
+    _ = try engine.render(.init(tex: #"\text{Ж}"#, output: .presentationMathML()))
+    for font in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+        let drawn = try engine.render(.init(tex: #"\text{Ж}"#, output: .pdf(font)))
+        #expect(drawn.fontResources.contains { $0.id.rawValue.hasPrefix("system/") })
+        do {
+            _ = try FormulaRenderer(textFallback: .disabled).render(.init(tex: #"\text{Ж}"#, output: .pdf(font)))
+            Issue.record("Disabled fallback drew a missing character")
+        } catch let failure as FormulaFailure { #expect(failure.stage == .layout) }
+    }
 }
 
 @Test func headlessRealDrawingFailureClosesAndDoesNotPublish() throws {
