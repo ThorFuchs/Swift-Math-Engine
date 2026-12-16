@@ -30,6 +30,7 @@ package enum TeXExpansionStage {
             definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
                 || mathTextAccents[$0] != nil
                 || latin1Text.contains($0) || $0 == "\\begingroup" || $0 == "\\endgroup"
+                || KaTeXUnicodeScripts.mapped[$0] != nil || KaTeXUnicodeScripts.accented($0) != nil
         }
     }
 
@@ -202,6 +203,31 @@ package enum TeXExpansionStage {
             let token = popped
             if !inText, latin1Text.contains(spelling) {
                 for piece in ["\\text", "{", spelling, "}"] { try emit(token, as: piece) }
+                continue
+            }
+            if !inText, let script = KaTeXUnicodeScripts.mapped[spelling],
+               let previous = zip(tokens, spellings).reversed().first(where: { !$0.0.isSpace })?.1,
+               !KaTeXUnicodeScripts.noBase.contains(previous) {
+                // KaTeX reads a run of Unicode superscripts or subscripts
+                // after a base as one script (Parser.ts, handleSupSubscript).
+                let isSubscript = KaTeXUnicodeScripts.subscripts.contains(spelling)
+                try emit(token, as: isSubscript ? "_" : "^")
+                try emit(token, as: "{")
+                try emit(token, as: script)
+                while let next = stream.peek(), let more = KaTeXUnicodeScripts.mapped[next.spelling],
+                      KaTeXUnicodeScripts.subscripts.contains(next.spelling) == isSubscript,
+                      let consumed = try state.pop(from: &stream) {
+                    try emit(consumed, as: more)
+                }
+                try emit(token, as: "}")
+                continue
+            }
+            if !inText, let (base, accents) = KaTeXUnicodeScripts.accented(spelling) {
+                // KaTeX reads an accented letter in math as the letter under
+                // its math accents (Parser.ts, parseSymbol).
+                for accent in accents.reversed() { try emit(token, as: accent); try emit(token, as: "{") }
+                try emit(token, as: base)
+                for _ in accents { try emit(token, as: "}") }
                 continue
             }
             if spelling == "\\cdots", !inText {

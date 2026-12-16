@@ -108,7 +108,7 @@ private func relationNode(_ document: ValidatedNotationDocument) throws -> Notat
     let compiler = TeXCompiler(registry: try .everydaySource())
     let valid = try everydayRequest("𝛼+x")
     let before = try InspectionEncoding.encode(compiler.compile(valid))
-    for text in [#"\mathbf{𝛼}"#, #"\boldsymbol{𝛼}"#, #"\mathit{𝛼}"#, #"\mathrm{𝛼}"#, "𝛽"] {
+    for text in [#"\mathbf{𝛼}"#, #"\boldsymbol{𝛼}"#, #"\mathit{𝛼}"#, #"\mathrm{𝛼}"#] {
         let request = try everydayRequest(text)
         guard case .rejected(let diagnostics) = try compiler.compile(request) else {
             Issue.record("Intrinsic alpha escaped its explicit normal-only contract"); continue

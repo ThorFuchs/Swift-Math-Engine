@@ -45,7 +45,7 @@ final class SwiftMathCLITests: XCTestCase {
         let undefined = try run(["check"], input: #"\foo"#)
         XCTAssertEqual(undefined.status, 2)
         XCTAssertTrue(undefined.err.contains("Undefined control sequence: \\foo"), undefined.err)
-        XCTAssertEqual(try run(["check"], input: #"\text{試}"#).status, 3)
+        XCTAssertEqual(try run(["check"], input: #"\text{\underline{a}}"#).status, 3)
         XCTAssertEqual(try run(["check"], input: #"\def\a{\a}\a"#).status, 4)
         let missing = try run(["check", "/nonexistent/formula.tex"])
         XCTAssertEqual(missing.status, 2)

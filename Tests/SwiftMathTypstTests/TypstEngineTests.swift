@@ -185,3 +185,8 @@ let engine = TypstEngine()
     #expect(display.mode == .display && display.markup == "$ x $")
     #expect(inline.mode == .inline && inline.markup == "$x$")
 }
+
+@Test func unicodeScriptsAccentsAndTextExport() throws {
+    #expect(try TypstEngine().render("x²").markup == (try TypstEngine().render("x^{2}").markup))
+    #expect(try TypstEngine().render("試").markup.contains("\"試\""))
+}

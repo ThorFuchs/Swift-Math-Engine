@@ -50,7 +50,7 @@ package struct SharedOpenTypeTextProjector: Sendable {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
                     guard styles[node.id] != nil, scalars.count == 1,
                           scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
-                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared text leaf outside selected resources")
+                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "The math font has no text glyph for " + Self.quoted(leaf.logicalText))
                     }
                     remaining -= scalars.count
                 } else {
@@ -83,5 +83,16 @@ package struct SharedOpenTypeTextProjector: Sendable {
             }
         }
         return .init(notation: doc, profile: profile, atoms: atoms, delimiters: delimiters)
+    }
+}
+
+extension SharedOpenTypeTextProjector {
+    /// Spells text for a diagnostic as `'試' (U+8A66)`, one entry per scalar.
+    static func quoted(_ text: String) -> String {
+        text.unicodeScalars.map { scalar in
+            let hex = String(scalar.value, radix: 16, uppercase: true)
+            let code = "U+" + String(repeating: "0", count: max(0, 4 - hex.count)) + hex
+            return scalar.properties.isWhitespace ? code : "'\(scalar)' (" + code + ")"
+        }.joined(separator: " ")
     }
 }

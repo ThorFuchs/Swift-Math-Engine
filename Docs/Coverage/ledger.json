@@ -1,5 +1,5 @@
 {
-"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1456, "total": 1456}, "fixtures": {"covered": 217, "total": 217}, "katexTests": {"covered": 371, "total": 390}},
+"summary": {"surfaces": {"covered": 2934, "total": 2934}, "docs": {"covered": 1456, "total": 1456}, "fixtures": {"covered": 217, "total": 217}, "katexTests": {"covered": 375, "total": 390}},
 "surfaces": [
 {"key": "e26.surface.51a7cafb6a2474e39bb47086", "label": "environments \\begin{Bmatrix*}...\\end{Bmatrix*}", "status": "covered", "example": "\\begin{Bmatrix*}a&b\\\\c&d\\end{Bmatrix*}"},
 {"key": "e26.surface.db8079737540b2140de8b1d6", "label": "environments \\begin{Bmatrix}...\\end{Bmatrix}", "status": "covered", "example": "\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"},
@@ -4848,9 +4848,9 @@
 {"key": "test/katex-spec.ts:462", "label": "katex-spec.ts:462", "status": "covered", "example": "\\blue x"},
 {"key": "test/katex-spec.ts:4623", "label": "katex-spec.ts:4623", "status": "covered", "example": "hello \\newline[w]orld"},
 {"key": "test/katex-spec.ts:466", "label": "katex-spec.ts:466", "status": "covered", "example": "\\frac 1 2"},
-{"key": "test/katex-spec.ts:4710", "label": "katex-spec.ts:4710", "status": "missing", "example": "\\text{é試}"},
+{"key": "test/katex-spec.ts:4710", "label": "katex-spec.ts:4710", "status": "covered", "example": "\\text{é試}"},
 {"key": "test/katex-spec.ts:484", "label": "katex-spec.ts:484", "status": "covered", "example": "\\frac12"},
-{"key": "test/katex-spec.ts:4871", "label": "katex-spec.ts:4871", "status": "missing", "example": "۹۹^{۱۱}"},
+{"key": "test/katex-spec.ts:4871", "label": "katex-spec.ts:4871", "status": "covered", "example": "۹۹^{۱۱}"},
 {"key": "test/katex-spec.ts:488", "label": "katex-spec.ts:488", "status": "covered", "example": "\\;x"},
 {"key": "test/katex-spec.ts:4882", "label": "katex-spec.ts:4882", "status": "covered", "example": "\\message{Hello, world}"},
 {"key": "test/katex-spec.ts:4891", "label": "katex-spec.ts:4891", "status": "covered", "example": "\\errmessage{Hello, world}"},
@@ -5000,9 +5000,9 @@
 {"key": "test/screenshotter/ss_data.yaml:TextSpace", "label": "screenshot TextSpace", "status": "covered", "example": "\\begin{array}{l} \\texttt{12345678901234} \\\\ \\texttt{A test  1~~2\\ \\ 3} \\\\ \\verb|A test 1  2  3| \\end{array}"},
 {"key": "test/screenshotter/ss_data.yaml:TextStacked", "label": "screenshot TextStacked", "status": "covered", "example": "\\begin{matrix} \\textsf{abc123 \\textbf{abc123} \\textit{abc123}}\\\\ \\text{abc123 \\textbf{abc123} \\textit{abc123}}\\\\ \\textrm{abc123 \\textbf{abc123} \\textit{abc123}}\\\\ \\textsf{\\textrm{\\textbf{abc123}} \\textbf{abc123} \\textit{abc123}}\\\\ \\textit{abc123 \\textbf{abc123} \\textsf{abc123}}\\\\ \\end{matrix}"},
 {"key": "test/screenshotter/ss_data.yaml:TextWithMath", "label": "screenshot TextWithMath", "status": "covered", "example": "\\begin{matrix} \\text{for $a < b$ and $ c < d $}. \\\\ \\textsf{for $a < b$ and $ c < d $}. \\\\ \\textsf{for $a < b \\textbf{ and } c < d $} \\\\ \\text{\\sf for $a < b$ and $c < d$.} \\end{matrix}"},
-{"key": "test/screenshotter/ss_data.yaml:Unicode", "label": "screenshot Unicode", "status": "missing", "example": "\\begin{matrix}\\text{ÀàÇçÉéÏïÖöÛû} \\\\ \\text{БГДЖЗЙЛФЦШЫЮЯ} \\\\ \\text{여보세요} \\\\ \\text{私はバナナです} \\end{matrix}"},
+{"key": "test/screenshotter/ss_data.yaml:Unicode", "label": "screenshot Unicode", "status": "covered", "example": "\\begin{matrix}\\text{ÀàÇçÉéÏïÖöÛû} \\\\ \\text{БГДЖЗЙЛФЦШЫЮЯ} \\\\ \\text{여보세요} \\\\ \\text{私はバナナです} \\end{matrix}"},
 {"key": "test/screenshotter/ss_data.yaml:Units", "label": "screenshot Units", "status": "covered", "example": "\\begin{array}{ll}\n  \\mathrm H\\kern 1em\\mathrm H \\text{\\tiny (1em)}\n  & \\mathrm H\\kern 1ex\\mathrm H \\text{\\tiny (1ex)} \\\\\n  \\mathrm H{\\scriptstyle \\kern 1em}\\mathrm H \\text{\\tiny (ss 1em)}\n  & \\mathrm H{\\scriptstyle \\kern 1ex}\\mathrm H \\text{\\tiny (ss 1ex)} \\\\\n  \\mathrm H{\\small \\kern 1em}\\mathrm H \\text{\\tiny (sm 1em)}\n  & \\mathrm H{\\small \\kern 1ex}\\mathrm H \\text{\\tiny (sm 1ex)} \\\\\n  \\mathrm H\\mkern 18mu\\mathrm H \\text{\\tiny (18mu)}\n  & \\mathrm H\\kern 1cm\\mathrm H \\text{\\tiny (1cm)} \\\\\n  \\mathrm H{\\scriptstyle \\mkern 18mu}\\mathrm H \\text{\\tiny (ss 18mu)}\n  & \\mathrm H{\\scriptstyle \\kern 1cm}\\mathrm H \\text{\\tiny (ss 1cm)} \\\\\n  \\mathrm H{\\small \\mkern 18mu}\\mathrm H \\text{\\tiny (sm 18mu)}\n  & \\mathrm H{\\small \\kern 1cm}\\mathrm H \\text{\\tiny (sm 1cm)}\n\\end{array}\n"},
-{"key": "test/screenshotter/ss_data.yaml:Verb", "label": "screenshot Verb", "status": "missing", "example": "\\begin{array}{ll}\n  \\verb \\verb ,   & \\verb|\\verb  |, \\\\\n  \\verb* \\verb* , & \\verb*|\\verb* |, \\\\\n  \\verb!<x> & </y>! & \\scriptstyle\\verb|ss verb| \\\\\n  \\verb*!<x> & </y>! & \\small\\verb|sm verb| \\\\\n  \\verb|``---''~|\n\\end{array}\n"},
+{"key": "test/screenshotter/ss_data.yaml:Verb", "label": "screenshot Verb", "status": "covered", "example": "\\begin{array}{ll}\n  \\verb \\verb ,   & \\verb|\\verb  |, \\\\\n  \\verb* \\verb* , & \\verb*|\\verb* |, \\\\\n  \\verb!<x> & </y>! & \\scriptstyle\\verb|ss verb| \\\\\n  \\verb*!<x> & </y>! & \\small\\verb|sm verb| \\\\\n  \\verb|``---''~|\n\\end{array}\n"},
 {"key": "test/screenshotter/ss_data.yaml:VerticalSpacing", "label": "screenshot VerticalSpacing", "status": "covered", "example": "x^{\\Huge y}z"}
 ]
 }

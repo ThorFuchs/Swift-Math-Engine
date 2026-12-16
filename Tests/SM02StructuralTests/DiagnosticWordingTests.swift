@@ -20,13 +20,13 @@ final class DiagnosticWordingTests: XCTestCase {
 
     func testKnownCommandsInTheWrongModeAndUnknownCharactersAreNamed() {
         XCTAssertEqual(diagnostic(#"\text{\frac12}"#)?.message, #"\frac is not supported in text mode"#)
-        XCTAssertEqual(diagnostic(#"\text{試}"#)?.message, "Unsupported character in text mode: 試 (U+8A66)")
-        XCTAssertEqual(diagnostic(#"\text{試}"#)?.code, .unsupportedFeature)
+        XCTAssertEqual(diagnostic("\u{7}")?.message, "Unexpected character")
+        XCTAssertEqual(diagnostic("\u{7}")?.code, .invalidSyntax)
     }
 
     func testMessagesCarryNoInternalVocabulary() throws {
         let jargon = try NSRegularExpression(pattern: #"\b[WE][0-9]{2}\b|registry|released|selection|slice"#)
-        for tex in [#"\foo"#, #"\text{試}"#, #"\begin{aligned}a\\[-3mm]b\end{aligned}"#, #"\begin{foo}a\end{foo}"#] {
+        for tex in [#"\foo"#, #"\text{\underline{a}}"#, #"\begin{aligned}a\\[-3mm]b\end{aligned}"#, #"\begin{foo}a\end{foo}"#] {
             let message = diagnostic(tex)?.message ?? ""
             XCTAssertFalse(message.isEmpty, tex)
             XCTAssertNil(jargon.firstMatch(in: message, range: NSRange(message.startIndex..., in: message)), message)

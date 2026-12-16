@@ -900,7 +900,7 @@ struct Worker {
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
                                 || (sharedText && KaTeXTextSymbols.scalars.contains(scalar.value))
                                 || ((request.profile == .kaTeXSharedText) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
-                            throw unsupported(node, "This text character is not available in the KaTeX fonts")
+                            throw unsupported(node, "The KaTeX fonts have no glyph for " + KaTeXFace.quoted(scalar.value))
                         }
                         if let styledSpaces {
                             box = try styledTextGlyph(scalar.value, face: face, em: em, node: node, resources: styledSpaces)

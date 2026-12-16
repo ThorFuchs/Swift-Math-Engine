@@ -34,11 +34,14 @@ final class TeXTextFrame: TeXParseFrame {
     let remainder: Bool
     /// A bare brace group in text: no command, the outer style, its own scope.
     let group: Bool
+    /// One Unicode character in math that no math symbol table knows. KaTeX
+    /// reads it as text (Parser.ts, parseSymbol), so it is a text scope of its own.
+    let character: Bool
 
     init(command: TextStyleCommand, outerStyle: TextStyleIntent, depth: Int,
-         replacement: TextStyleIntent? = nil, remainder: Bool = false, group: Bool = false) {
+         replacement: TextStyleIntent? = nil, remainder: Bool = false, group: Bool = false, character: Bool = false) {
         self.command = command; self.outerStyle = outerStyle; self.depth = depth
-        self.replacement = replacement; self.remainder = remainder; self.group = group
+        self.replacement = replacement; self.remainder = remainder; self.group = group; self.character = character
     }
 
     /// KaTeX's old font switches in text (src/functions/font.ts): each selects
@@ -60,7 +63,11 @@ final class TeXTextFrame: TeXParseFrame {
             try p.checkDepth(depth)
             guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Missing text command") }
             let commandToken = p.tokens[p.cursor].spellingRange
-            if group {
+            if character {
+                commandRange = commandToken.lowerBound..<commandToken.lowerBound
+                window = TeXArgumentWindow(outerLimit: p.limit, after: p.cursor + 1, range: p.tokens[p.cursor].range)
+                p.limit = p.cursor + 1
+            } else if group {
                 commandRange = commandToken.lowerBound..<commandToken.lowerBound
                 window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
             } else if remainder {
@@ -228,7 +235,10 @@ final class TeXTextFrame: TeXParseFrame {
                 let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy {
                     [0x00a3, 0x00e9, 0x00fc, 0x03b1].contains($0.value) || SharedTextUnicodeV12.scalars.contains($0.value)
                 }
-                guard safeASCII || selectedUnicode else { throw p.unknownInput(spelling, mode: "text") }
+                // KaTeX takes every character beyond ASCII in text; one
+                // that its fonts lack is drawn from the system's fonts.
+                let unicode = spelling.unicodeScalars.first.map { $0.value >= 0x80 } ?? false
+                guard safeASCII || selectedUnicode || unicode else { throw p.unknownInput(spelling, mode: "text") }
                 logical = spelling; kind = .ordinary
             }
             let span = try source.span(token.spellingRange.lowerBound..<p.tokens[p.cursor + consumed - 1].spellingRange.upperBound)

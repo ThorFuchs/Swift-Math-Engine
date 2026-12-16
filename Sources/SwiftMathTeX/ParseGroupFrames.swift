@@ -123,6 +123,12 @@ final class TeXGroupFrame: TeXParseFrame {
             try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
         }
         if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
+        // KaTeX reads a character beyond ASCII that no math table knows as
+        // text, as if it were in \text (Parser.ts, parseSymbol).
+        if p.textConstructionEnabled, p.alphabet == nil, !spelling.hasPrefix("\\"),
+           let first = spelling.unicodeScalars.first, first.value >= 0x80 {
+            try m.push(TeXTextFrame(command: .text, outerStyle: .init(), depth: depth, character: true)); return
+        }
         throw p.unknownInput(spelling, mode: "math")
     }
 }
