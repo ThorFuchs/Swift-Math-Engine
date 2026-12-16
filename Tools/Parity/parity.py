@@ -14,6 +14,9 @@ ems. The result is compared with Docs/Coverage/parity-katex-fonts.json: the gate
 fails when a recorded match no longer matches, and when a new match is not
 recorded, so that every gain is recorded in the change that makes it. With
 --update, or when there is no ledger yet, the ledger is written from this run.
+When the gate fails, it also prints this run's ledger, gzipped and in base64,
+so that the ledger can be recorded from the CI log on a machine without
+WebKit: python3 Tools/Parity/parity.py --from-log LOG writes it.
 
 A sample that differs is a fallback, not a difference, when KaTeX cannot
 describe what it draws: the formula has a character the KaTeX fonts have no
@@ -21,7 +24,7 @@ glyph for (katex-font-coverage.txt), which the browser draws in a fallback
 font, or KaTeX reports a character without metrics. Formulas KaTeX breaks
 into lines compare by width only.
 """
-import json, os, statistics, subprocess, sys, tempfile
+import base64, gzip, json, os, statistics, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -93,7 +96,27 @@ def classify(r):
     fallback = k.get('fallback') or outside_fonts(r['source'])
     return ('fallback' if fallback else 'differs'), {d: round(v, 4) for d, v in delta.items()}
 
+LOG_MARK = 'parity-ledger-gzip-base64:'
+
+def from_log(path):
+    """Writes the ledger printed in a failed run's CI log."""
+    chunks = [line.split(LOG_MARK, 1)[1].strip() for line in open(path, encoding='utf-8') if LOG_MARK in line]
+    if not chunks:
+        print(f"no ledger in {path}"); return 1
+    ledger = json.loads(gzip.decompress(base64.b64decode(''.join(chunks))))
+    with open(LEDGER, 'w') as f:
+        json.dump(ledger, f, indent=1, ensure_ascii=False); f.write('\n')
+    print(f"wrote {os.path.relpath(LEDGER, REPO)} from {path}")
+    return 0
+
+def print_ledger(ledger):
+    data = base64.b64encode(gzip.compress(json.dumps(ledger, ensure_ascii=False).encode(), mtime=0)).decode()
+    for i in range(0, len(data), 4000):
+        print(LOG_MARK + data[i:i + 4000])
+
 def main():
+    if sys.argv[1:2] == ['--from-log']:
+        return from_log(sys.argv[2])
     update = '--update' in sys.argv[1:]
     rows = samples()
     labels = {(s['group'], s['key']): s['label'] for s in rows}
@@ -158,6 +181,7 @@ def main():
         print(f"  newly matches (unrecorded): {labels.get(k, k[1])}")
     if lost or gained:
         print("parity changed; run with --update and commit the ledger if the change is intended")
+        print_ledger(ledger)
         return 1
     print("parity as recorded")
     return 0
