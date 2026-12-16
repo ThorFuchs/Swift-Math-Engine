@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bewertet results/*.jsonl gegen corpus.json (normalizedLabel aus MathWriting).
+Jeder Lauf wird nur über die Bilder bewertet, die er bearbeitet hat (n).
 Metriken: exakt nach Normalisierung (ExpRate), <=1 und <=2 Token-Fehler, Token-Fehlerrate."""
 import sys, os, re, json, glob
 
@@ -55,9 +56,11 @@ def main():
         for l in open(f):
             if l.strip():
                 r = json.loads(l); recs[r["id"]] = r
-        n = len(corpus); ok = e1 = e2 = errs = 0; dist = tot = 0; secs = []
+        ids = [sid for sid in corpus if sid in recs]      # only the images this run attempted
+        n = len(ids); ok = e1 = e2 = errs = 0; dist = tot = 0; secs = []
         detail = []
-        for sid, s in corpus.items():
+        for sid in ids:
+            s = corpus[sid]
             r = recs.get(sid)
             gt = tokens(s["normalized"])
             if not r or "error" in r:
@@ -69,7 +72,7 @@ def main():
         name = os.path.basename(f)[:-6]
         json.dump(detail, open(os.path.join(HERE, "results", name + ".scored.json"), "w"), indent=1, ensure_ascii=False)
         secs.sort()
-        rows.append((name, n, errs, 100 * ok / n, 100 * e1 / n, 100 * e2 / n, 100 * dist / tot, secs[len(secs) // 2] if secs else 0))
+        rows.append((name, n, errs, 100 * ok / max(n, 1), 100 * e1 / max(n, 1), 100 * e2 / max(n, 1), 100 * dist / max(tot, 1), secs[len(secs) // 2] if secs else 0))
     print(f"{'Modell':34} {'n':>4} {'Fehl':>5} {'exakt%':>7} {'<=1%':>6} {'<=2%':>6} {'TokErr%':>8} {'Median s':>9}")
     for r in rows:
         print(f"{r[0]:34} {r[1]:4} {r[2]:5} {r[3]:7.1f} {r[4]:6.1f} {r[5]:6.1f} {r[6]:8.1f} {r[7]:9.1f}")
