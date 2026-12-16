@@ -40,14 +40,32 @@ enum KaTeXUnicodeScripts {
         "\u{0307}": "\\dot", "\u{030A}": "\\mathring"]
     private static let letters = Set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZαβγδεϵζηθϑικλμνξοπϖρϱςστυφϕχψωΓΔΘΛΞΠΣΥΦΨΩ".unicodeScalars)
 
+    /// KaTeX's text accents for combining marks (unicodeAccents.ts).
+    private static let textAccents: [Unicode.Scalar: String] = [
+        "\u{0301}": "\\'", "\u{0300}": "\\`", "\u{0308}": "\\\"", "\u{0303}": "\\~", "\u{0304}": "\\=",
+        "\u{0306}": "\\u", "\u{030C}": "\\v", "\u{0302}": "\\^", "\u{0307}": "\\.", "\u{030A}": "\\r",
+        "\u{030B}": "\\H", "\u{0327}": "\\c"]
+
     /// An accented letter as its base letter and its math accents, innermost
-    /// first; nil for any other character.
+    /// first; nil for any other character. The letter may be precomposed or
+    /// followed by combining marks.
     static func accented(_ spelling: String) -> (base: String, accents: [String])? {
-        guard spelling.unicodeScalars.count == 1, let scalar = spelling.unicodeScalars.first, scalar.value >= 0x80,
-              spelling.precomposedStringWithCanonicalMapping == spelling else { return nil }
+        guard let first = spelling.unicodeScalars.first,
+              spelling.unicodeScalars.count > 1 || first.value >= 0x80 else { return nil }
         let parts = Array(spelling.decomposedStringWithCanonicalMapping.unicodeScalars)
         guard parts.count > 1, letters.contains(parts[0]) else { return nil }
         let marks = parts.dropFirst().compactMap { accents[$0] }
+        guard marks.count == parts.count - 1 else { return nil }
+        return (String(parts[0]), marks)
+    }
+
+    /// A letter followed by combining marks, in text, as its base letter and
+    /// KaTeX's text accents, innermost first. Precomposed letters are text
+    /// characters of their own and give nil.
+    static func textAccented(_ spelling: String) -> (base: String, accents: [String])? {
+        let parts = Array(spelling.unicodeScalars)
+        guard parts.count > 1, parts[0].isASCII, parts[0].properties.isAlphabetic else { return nil }
+        let marks = parts.dropFirst().compactMap { textAccents[$0] }
         guard marks.count == parts.count - 1 else { return nil }
         return (String(parts[0]), marks)
     }

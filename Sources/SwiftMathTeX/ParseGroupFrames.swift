@@ -13,7 +13,6 @@ final class TeXGroupFrame: TeXParseFrame {
         guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected math group") }
         let token = p.tokens[p.cursor], spelling = p.text(at: p.cursor)
         if p.textConstructionEnabled, let command = TextStyleCommand(rawValue: spelling) {
-            guard p.alphabet == nil else { throw p.failure(.unsupportedFeature, "Text is not supported inside a math font command") }
             try m.push(TeXTextFrame(command: command, outerStyle: .init(), depth: depth)); return
         }
         if spelling == "{" { try m.push(TeXScannedGroupFrame(optional: false, depth: depth)); return }

@@ -33,4 +33,26 @@ final class UnicodeInputTests: XCTestCase {
         XCTAssertTrue(mixed.contains(">é</mtext>") && mixed.contains(">試</mtext>"))
         XCTAssertTrue(try markup("۹۹^{۱۱}").contains("<msup>"))
     }
+
+    func testTextInsideMathFontsKeepsUprightText() throws {
+        let bold = try markup(#"\mathbf{\text{ab}}"#)
+        XCTAssertTrue(bold.contains("font-weight:normal;font-style:normal\">a</mtext>"))
+        XCTAssertFalse(bold.contains("mathvariant=\"bold\""))
+        XCTAssertNoThrow(try markup(#"\mathbf{\KaTeX}"#))
+        XCTAssertNoThrow(try markup(#"\mathsf{a\text{b}c}"#))
+    }
+
+    func testUnderlineInsideText() throws {
+        let underlined = try markup(#"\text{a \underline{text} b}"#)
+        XCTAssertTrue(underlined.contains("<munder"))
+        XCTAssertTrue(underlined.contains(">t</mtext>"))
+        XCTAssertEqual(try markup(#"\text{\underline x}"#), try markup(#"\text{\underline{x}}"#))
+        XCTAssertThrowsError(try markup(#"\text{\underline}"#))
+    }
+
+    func testCombiningMarksBecomeAccents() throws {
+        XCTAssertEqual(try markup("e\u{0301}"), try markup("é"))
+        XCTAssertEqual(try markup("\\text{e\u{030B}}"), try markup(#"\text{\H{e}}"#))
+        XCTAssertEqual(try markup("\\text{c\u{0327}}"), try markup(#"\text{\c{c}}"#))
+    }
 }

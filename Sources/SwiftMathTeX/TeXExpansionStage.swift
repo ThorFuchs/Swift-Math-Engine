@@ -29,8 +29,9 @@ package enum TeXExpansionStage {
         !tape.spellings.contains {
             definitionPrimitives.contains($0) || expandedControls.contains($0) || assignmentPrimitives.contains($0)
                 || mathTextAccents[$0] != nil
-                || latin1Text.contains($0) || $0 == "\\begingroup" || $0 == "\\endgroup"
+                || latin1Text.contains($0) || $0 == "\\begingroup" || $0 == "\\endgroup" || $0 == "\\underline"
                 || KaTeXUnicodeScripts.mapped[$0] != nil || KaTeXUnicodeScripts.accented($0) != nil
+                || KaTeXUnicodeScripts.textAccented($0) != nil
         }
     }
 
@@ -102,6 +103,9 @@ package enum TeXExpansionStage {
         var groups: [Bool] = []
         var textArgumentPending = false, rawArgumentPending = false
         var textMath = false
+        // Group depths of text arguments of \underline in text, each closed
+        // with one more brace (see below).
+        var textUnderlines: [Int] = []
         // The brace depth at each open \begingroup.
         var semisimple: [Int] = []
         // A pending \global or \long prefix, and whether it includes \global.
@@ -230,6 +234,37 @@ package enum TeXExpansionStage {
                 for _ in accents { try emit(token, as: "}") }
                 continue
             }
+            if inText, let (base, accents) = KaTeXUnicodeScripts.textAccented(spelling) {
+                // A letter with combining marks in text takes KaTeX's text
+                // accents (Parser.ts, parseSymbol).
+                for accent in accents.reversed() { try emit(token, as: accent); try emit(token, as: "{") }
+                try emit(token, as: base)
+                for _ in accents { try emit(token, as: "}") }
+                continue
+            }
+            if spelling == "\\underline", inText, stream.peek()?.spelling == "{" {
+                // KaTeX underlines text in text mode (underline.ts). Read it as
+                // \underline{\text{…}}, as KaTeX's own \underbar macro does.
+                try emit(token, as: "\\underline")
+                try emit(token, as: "{")
+                groups.append(false); try state.enterScope()
+                try emit(token, as: "\\text")
+                textArgumentPending = true
+                textUnderlines.append(groups.count + 1)
+                continue
+            }
+            if spelling == "\\underline", inText {
+                // An unbraced argument: the next token alone.
+                while let next = stream.peek(), next.spelling == " " { _ = try state.pop(from: &stream) }
+                guard stream.peek().map({ $0.spelling != "}" && $0.spelling != "$" }) ?? false,
+                      let argument = try state.pop(from: &stream) else {
+                    throw TeXFailure(code: .invalidSyntax, message: "Expected group as argument to '\\underline'", range: position)
+                }
+                for piece in ["\\underline", "{", "\\text", "{"] { try emit(token, as: piece) }
+                try emit(argument)
+                for _ in 0..<2 { try emit(argument, as: "}") }
+                continue
+            }
             if spelling == "\\cdots", !inText {
                 // KaTeX's \cdots is \@cdots, followed by a thin space before
                 // a closing delimiter or punctuation (its spaceAfterDots).
@@ -261,6 +296,11 @@ package enum TeXExpansionStage {
             case "}":
                 if let open = semisimple.last, open == groups.count {
                     throw TeXFailure(code: .invalidSyntax, message: "Expected \\endgroup before }", range: try state.parserToken(for: popped).spellingRange)
+                }
+                if let open = textUnderlines.last, open == groups.count {
+                    textUnderlines.removeLast()
+                    groups.removeLast(); try state.leaveScope()
+                    try emit(popped, as: "}")
                 }
                 if !groups.isEmpty { groups.removeLast(); try state.leaveScope() }
             case "$" where groups.last ?? false:

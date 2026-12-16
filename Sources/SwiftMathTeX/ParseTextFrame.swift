@@ -14,7 +14,7 @@ final class TeXTextFrame: TeXParseFrame {
     }
     /// Commands KaTeX reads alike in text and math: each is parsed as math
     /// and kept in the text as an implicit math transition.
-    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox", "\\reflectbox",
+    static let embeddedCommands: Set<String> = ["\\underline", "\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox", "\\reflectbox",
         "\\,", "\\:", "\\;", "\\!", "\\>", "\\quad", "\\qquad", "\\enspace", "\\thinspace", "\\medspace",
         "\\thickspace", "\\negthinspace", "\\negmedspace", "\\negthickspace", "\\enskip"]
     /// KaTeX's enclosures and laps that text allows: their argument stays text.
@@ -27,6 +27,9 @@ final class TeXTextFrame: TeXParseFrame {
     private var commandRange: Range<Int>?
     private var pending: Pending?
     private var children: [NodeID] = []
+    /// The math font around the text: text inside \mathbf{…} is plain text,
+    /// as in KaTeX, and the font returns after it.
+    private var outerAlphabet: MathAlphabet?
 
     /// An old font switch's style, which replaces the outer one; nil applies `command`.
     let replacement: TextStyleIntent?
@@ -60,6 +63,7 @@ final class TeXTextFrame: TeXParseFrame {
         let source = p.request.sources.primary
         let style = replacement ?? outerStyle.applying(command)
         if window == nil {
+            outerAlphabet = p.alphabet; p.alphabet = nil
             try p.checkDepth(depth)
             guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Missing text command") }
             let commandToken = p.tokens[p.cursor].spellingRange
@@ -254,7 +258,7 @@ final class TeXTextFrame: TeXParseFrame {
             try add(leaf, parser: p)
         }
         guard let window, let commandRange else { throw ContractError.invalid("Missing text owner window") }
-        p.limit = window.outerLimit; p.cursor = window.after
+        p.limit = window.outerLimit; p.cursor = window.after; p.alphabet = outerAlphabet
         let commandSpan = try source.span(commandRange), argumentSpan = try source.span(window.range)
         let origin = try NotationOrigin(spans: [source.span(commandRange.lowerBound..<window.range.upperBound)], recipeID: "text-owner")
         let owner = try p.builder.append(.row(children), origin: origin,
@@ -269,5 +273,6 @@ final class TeXTextFrame: TeXParseFrame {
 
     func unwind(_ m: TeXParseMachine, error: inout any Error) {
         if let window { m.parser.limit = window.outerLimit }
+        m.parser.alphabet = outerAlphabet
     }
 }

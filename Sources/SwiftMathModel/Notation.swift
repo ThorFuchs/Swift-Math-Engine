@@ -402,7 +402,10 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                     }
                 }
                 let cellAlphabet: MathAlphabet?
-                if case .table = node.kind { cellAlphabet = nil } else { cellAlphabet = alphabet }
+                // Table cells and text start without the math font: text in
+                // \mathbf{…} is plain text, as in KaTeX.
+                if case .table = node.kind { cellAlphabet = nil }
+                else if node.textIntent?.scopeContent != nil { cellAlphabet = nil } else { cellAlphabet = alphabet }
                 for child in node.kind.children { stack.append((child, depth + 1, cellAlphabet)) }
             }
         }

@@ -26,7 +26,7 @@ final class DiagnosticWordingTests: XCTestCase {
 
     func testMessagesCarryNoInternalVocabulary() throws {
         let jargon = try NSRegularExpression(pattern: #"\b[WE][0-9]{2}\b|registry|released|selection|slice"#)
-        for tex in [#"\foo"#, #"\text{\underline{a}}"#, #"\begin{aligned}a\\[-3mm]b\end{aligned}"#, #"\begin{foo}a\end{foo}"#] {
+        for tex in [#"\foo"#, #"\mathbf{𝛼}"#, #"\begin{aligned}a\\[-3mm]b\end{aligned}"#, #"\begin{foo}a\end{foo}"#] {
             let message = diagnostic(tex)?.message ?? ""
             XCTAssertFalse(message.isEmpty, tex)
             XCTAssertNil(jargon.firstMatch(in: message, range: NSRange(message.startIndex..., in: message)), message)
