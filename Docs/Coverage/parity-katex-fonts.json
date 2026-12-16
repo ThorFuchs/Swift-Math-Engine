@@ -1,7 +1,7 @@
 {
  "tolerance": 0.01,
  "summary": {
-  "match": 4781,
+  "match": 4793,
   "differs": 23,
   "unmeasured": 58,
   "fallback": 114
@@ -25455,6 +25455,19 @@
   },
   {
    "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:LowerAccent",
+   "label": "screenshot LowerAccent",
+   "source": "\\begin{matrix}\n    \\underleftarrow{AB} \\quad \\underrightarrow{AB} \\quad \\underleftrightarrow{AB} \\quad \\undergroup{AB} \\\\\n    \\underlinesegment{AB} \\quad \\utilde{AB}  \\quad \\color{green}{\\underrightarrow{AB}} \\\\\n    \\underrightarrow{F} + \\underrightarrow{AB} + \\underrightarrow{AB}^2 + \\underrightarrow{AB}_2 \\\\\n    \\frac{\\underrightarrow{AB}}{\\underrightarrow{AB}} + \\sqrt{\\underrightarrow{AB}} + \\left\\lvert\\underrightarrow{AB}\\right\\rvert \\\\\n    \\text{\\underline{text}}\n\\end{matrix}\n",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0001,
+    "depth": -0.0,
+    "width": -0.0025
+   }
+  },
+  {
+   "group": "katex-test",
    "key": "test/screenshotter/ss_data.yaml:Mapsfrom",
    "label": "screenshot Mapsfrom",
    "source": "\\begin{gathered}\n    a \\mapsfrom b \\quad c ↤ d \\quad \\mapsfrom -x \\\\\n    x_{a \\mapsfrom b} \\quad x_{y_{a \\mapsfrom b}}\n\\end{gathered}\n",
@@ -25494,6 +25507,45 @@
   },
   {
    "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathBb",
+   "label": "screenshot MathBb",
+   "source": "\\mathbb{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0014
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathBf",
+   "label": "screenshot MathBf",
+   "source": "\\mathbf{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": -0.0,
+    "depth": 0.0,
+    "width": -0.0006
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathCal",
+   "label": "screenshot MathCal",
+   "source": "\\mathcal{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0011
+   }
+  },
+  {
+   "group": "katex-test",
    "key": "test/screenshotter/ss_data.yaml:MathChoice",
    "label": "screenshot MathChoice",
    "source": "{\\displaystyle\\mathchoice{D}{T}{S}{SS}} {\\textstyle\\mathchoice{D}{T}{S}{SS}} {\\scriptstyle \\mathchoice{D}{T}{S}{SS}} {\\scriptscriptstyle\\mathchoice{D}{T}{S}{SS}} \\displaystyle X_{\\mathchoice{D}{T}{S}{SS}_{\\mathchoice{D}{T}{S}{SS}}}\n",
@@ -25520,6 +25572,45 @@
   },
   {
    "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathFrak",
+   "label": "screenshot MathFrak",
+   "source": "\\mathfrak{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": -0.0,
+    "depth": 0.0,
+    "width": -0.0004
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathIt",
+   "label": "screenshot MathIt",
+   "source": "\\mathit{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0006
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathNormal",
+   "label": "screenshot MathNormal",
+   "source": "\\mathnormal{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0013
+   }
+  },
+  {
+   "group": "katex-test",
    "key": "test/screenshotter/ss_data.yaml:MathOp",
    "label": "screenshot MathOp",
    "source": "a\\mathop+b\\mathop:c\\mathop{\\delta}e\\mathop{\\textrm{and}}f\\mathrel{\\mathop{:}}=g\\sin h",
@@ -25529,6 +25620,71 @@
     "height": -0.0001,
     "depth": 0.0,
     "width": -0.0023
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathRm",
+   "label": "screenshot MathRm",
+   "source": "\\mathrm{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0009
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathScr",
+   "label": "screenshot MathScr",
+   "source": "\\mathscr{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.002
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathSf",
+   "label": "screenshot MathSf",
+   "source": "\\mathsf{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": -0.0,
+    "depth": 0.0,
+    "width": -0.001
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathSfIt",
+   "label": "screenshot MathSfIt",
+   "source": "\\mathsfit{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": -0.0,
+    "depth": 0.0,
+    "width": -0.0009
+   }
+  },
+  {
+   "group": "katex-test",
+   "key": "test/screenshotter/ss_data.yaml:MathTt",
+   "label": "screenshot MathTt",
+   "source": "\\mathtt{Ax2k\\breve{a}\\omega\\Omega\\imath+\\KaTeX}",
+   "mode": "inline",
+   "status": "match",
+   "delta": {
+    "height": 0.0,
+    "depth": 0.0,
+    "width": -0.0004
    }
   },
   {
