@@ -91,7 +91,7 @@ FormulaFailure.description: var description: String { get }
 FormulaFailure.diagnostics: let diagnostics: [Diagnostic]
 FormulaFailure.errorDescription: var errorDescription: String? { get }
 FormulaFailure.message: let message: String
-FormulaFailure.stage: let stage: Stage
+FormulaFailure.stage: let stage: FormulaFailure.Stage
 FormulaFailure: conforms to Foundation.LocalizedError
 FormulaFailure: conforms to Swift.CustomStringConvertible
 FormulaFailure: conforms to Swift.Equatable
