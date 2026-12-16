@@ -23,4 +23,14 @@ Every offset counts UTF-16 code units, as `NSRange` does. The SwiftMath Gallery'
 
 ### Essentials
 
+- <doc:BuildingAFormulaEditor>
 - ``FormulaEditing``
+
+### Values for the text view
+
+- ``FormulaEditing/Underline``
+- ``FormulaEditing/Highlight``
+
+### The language service
+
+- ``MathLanguageService``

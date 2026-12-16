@@ -12,6 +12,22 @@ final class MathMLEngineTests: XCTestCase {
         return (engine, try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode))
     }
 
+    /// A formula that renders reports nothing: the exporter's notes about its
+    /// internal targets are not about the formula.
+    func testARenderedFormulaHasNoDiagnostics() throws {
+        for tex in [#"x^2"#, #"\acute{x}"#, #"\begin{align}a&=b\\c&=d\end{align}"#, #"\cfrac{1}{x}"#, #"a\iff b"#] {
+            XCTAssertEqual(try MathMLEngine().render(tex, mode: .display).diagnostics, [], tex)
+        }
+        let failed = try MathMLEngine().render(#"\frac{1"#, options: .init(throwOnError: false))
+        XCTAssertEqual(failed.diagnostics.map(\.code), [.invalidSyntax])
+    }
+
+    func testAnInvalidRequestSaysWhyInWords() {
+        XCTAssertThrowsError(try MathMLEngine().render("x", budgets: .init(depth: 0))) {
+            XCTAssertEqual(($0 as? MathMLFailure)?.message, "Budgets must be positive")
+        }
+    }
+
     func testStandardSourceMatchesTheStandardRoute() throws {
         let tex = #"x^2+\frac{1}{\sqrt{x}}"#
         for mode in [MathMode.inline, .display] {

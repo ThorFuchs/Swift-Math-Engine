@@ -21,5 +21,13 @@ The catalogue is data only; it has no UI dependency and builds on macOS, iOS and
 
 ### Essentials
 
+- <doc:BuildingAnInAppReference>
 - ``ReferenceCatalogue``
 - ``ReferenceExample``
+
+### Pages, sections and groups
+
+- ``ReferenceCatalogue/Page``
+- ``ReferenceCatalogue/Section``
+- ``ReferenceCatalogue/Group``
+- ``ReferenceCatalogue/Example``

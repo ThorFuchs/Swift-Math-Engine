@@ -527,3 +527,38 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
         }
     }
 }
+
+extension FormulaRendererLinuxTests {
+    /// Text longer than one shaped run (1,024 characters) draws in every font,
+    /// and so does a formula drawn as its long source (1,261 characters) after
+    /// exceeding the depth budget.
+    func testLongTextAndTheErrorFallbackDrawInEveryFont() throws {
+        let engine = FormulaRenderer()
+        let long = #"\text{"# + String(repeating: "a", count: 1_100) + "}"
+        let deep = String(repeating: #"\sqrt{"#, count: 180) + "x" + String(repeating: "}", count: 180)
+        for font in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+            XCTAssertNoThrow(try engine.render(.init(tex: long, output: .svg(font))), "\(font)")
+            let fallback = try engine.render(.init(tex: deep, output: .svg(font), options: .init(throwOnError: false)))
+            XCTAssertEqual(fallback.diagnostics.first?.code, .resourceExhausted, "\(font)")
+        }
+    }
+}
+
+extension FormulaRendererLinuxTests {
+    /// A render that stops at a limit says so in words, not as an internal value.
+    func testFailuresAtALimitHaveReadableMessages() throws {
+        let engine = FormulaRenderer()
+        for output in [OutputFormat.svg(.stixTwo), .png(.ibmPlex, pixelsPerPoint: 2), .pdf(.kaTeXFonts)] {
+            do {
+                _ = try engine.render(.init(tex: #"\frac{a+b}{c}"#, output: output, budgets: .init(drawOperations: 2)))
+                XCTFail("\(output) rendered beyond its budget")
+            } catch let failure as RenderFailure {
+                XCTAssertFalse(failure.message.contains("Failure("), failure.message)
+                XCTAssertFalse(failure.message.contains("limitExceeded("), failure.message)
+            }
+        }
+        XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .png(.ibmPlex, pixelsPerPoint: 2), maxPixels: 10))) {
+            XCTAssertEqual(($0 as? RenderFailure)?.message, "Limit exceeded: PNG dimensions or pixel limit")
+        }
+    }
+}

@@ -6,7 +6,9 @@ can import to one sorted text list per module: every public declaration and
 every protocol conformance. The lists for this platform are compared with the
 committed baseline in Docs/API/<platform>; any difference fails, so every API
 change is reviewed in the diff of that baseline. It also fails when a public
-declaration has no documentation comment.
+declaration has no documentation comment, and when the comment of a function,
+initializer or subscript leaves out its parameters (`- Parameter`,
+`- Parameters`), its result (`- Returns`) or what it throws (`- Throws`).
 
 Usage:
   python3 Tools/API/api.py               # compare with the baseline
@@ -61,6 +63,31 @@ def declaration(symbol):
     return text
 
 
+CALLABLE = {'swift.func', 'swift.method', 'swift.type.method', 'swift.init', 'swift.subscript',
+            'swift.type.subscript'}
+# Witnesses of standard protocols, whose meaning the protocol documents.
+WITNESSES = {'init(from:)', 'encode(to:)', 'hash(into:)'}
+
+
+def missing_sections(symbol):
+    """The callout sections a callable's documentation comment leaves out."""
+    if symbol['kind']['identifier'] not in CALLABLE or symbol['pathComponents'][-1] in WITNESSES:
+        return []
+    doc = '\n'.join(line['text'] for line in symbol['docComment'].get('lines', []))
+    signature = symbol.get('functionSignature', {})
+    missing = []
+    if signature.get('parameters') and not re.search(r'^\s*- Parameters?\b', doc, re.M):
+        missing.append('Parameters')
+    returns = ''.join(f['spelling'] for f in signature.get('returns', []))
+    if symbol['kind']['identifier'] != 'swift.init' and returns not in ('', '()', 'Void') \
+            and not re.search(r'^\s*- Returns:', doc, re.M):
+        missing.append('Returns')
+    declaration = ''.join(f['spelling'] for f in symbol.get('declarationFragments', []))
+    if re.search(r'\bthrows\b', declaration) and not re.search(r'^\s*- Throws:', doc, re.M):
+        missing.append('Throws')
+    return missing
+
+
 def module_lines(directory, module, undocumented):
     with open(os.path.join(directory, module + '.symbols.json')) as handle:
         graph = json.load(handle)
@@ -78,6 +105,10 @@ def module_lines(directory, module, undocumented):
         if location and not symbol.get('docComment'):
             file = location['uri'].split('/Sources/')[-1]
             undocumented.add(f"Sources/{file}:{location['position']['line'] + 1}: {path}")
+        elif location and (missing := missing_sections(symbol)):
+            file = location['uri'].split('/Sources/')[-1]
+            undocumented.add(f"Sources/{file}:{location['position']['line'] + 1}: {path} "
+                             f"(no {', '.join(missing)})")
     for relation in graph['relationships']:
         if relation['kind'] != 'conformsTo' or '::SYNTHESIZED::' in relation['source']:
             continue
@@ -124,7 +155,8 @@ def main():
         for line in added:
             print(f'  + {line}')
     if undocumented:
-        print(f'{len(undocumented)} public declarations have no documentation comment:')
+        print(f'{len(undocumented)} public declarations have no documentation comment, '
+              'or one without the sections of its parameters, result or errors:')
         for line in sorted(undocumented):
             print(f'  {line}')
         failed = True

@@ -39,6 +39,10 @@ public struct MathLanguageService: Sendable {
     public static var environments: [Environment] { CommandTable.shared.environments }
 
     /// The command with this name, such as `\frac`.
+    ///
+    /// - Parameter name: The command with its backslash, such as `\frac`.
+    /// - Returns: The command from KaTeX 0.19.1's tables, or `nil` when KaTeX
+    ///   has no command of that name.
     public static func command(named name: String) -> Command? { CommandTable.shared.byName[name] }
 
     private var table: CommandTable { .shared }
@@ -93,7 +97,7 @@ extension MathLanguageService {
             }
         } catch {
             let length = source.utf16.count
-            return [Problem(range: 0..<length, severity: .error, message: String(describing: error), code: nil)]
+            return [Problem(range: 0..<length, severity: .error, message: ContractError.message(for: error), code: nil)]
         }
         return found.map { problem($0, in: source) }.sorted { $0.range.lowerBound < $1.range.lowerBound }
     }

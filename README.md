@@ -4,7 +4,7 @@
 
 Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
 
-[Platforms](Docs/PLATFORMS.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence](LICENSE)
+[Platforms](Docs/PLATFORMS.md) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence](LICENSE)
 
 ## Development status
 
@@ -16,6 +16,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 
 ## Installation
 
+<!-- doc-examples: skip -->
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.0.0-rc.2")
 ```
@@ -35,7 +36,19 @@ All other modules are internal to the package.
 
 ## Documentation
 
-Each product has DocC documentation: an overview, examples, a guide for migrating from 0.1, and every public declaration. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation. The [changelog](CHANGELOG.md) lists every change, with the breaking changes before 1.0 first.
+Each product has DocC documentation: an overview, guides for its common tasks, and every public declaration with its parameters, result and errors. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
+
+| Product | Guides |
+| --- | --- |
+| `SwiftMathML` | Publishing formulas on the web; migrating from 0.1 |
+| `SwiftMathNative` | Placing formulas in text; rendering formulas from untrusted sources; migrating from 0.1 |
+| `SwiftMathSwiftUI` | Formulas in SwiftUI layouts; migrating from 0.1 |
+| `SwiftMathLanguageService` | Formulas in a document (editors and language servers) |
+| `SwiftMathEditing` | Building a formula editor |
+| `SwiftMathReference` | Building an in-app reference |
+| `SwiftMathTypst` | Writing a Typst document |
+
+The guides are in `Sources/<Product>/<Product>.docc`. Every Swift example in them, in this README and in the documentation comments compiles in CI against the public API (`python3 Scripts/CI/doc-examples.py`). The [command-line reference](Docs/CLI.md) covers `swift-math`, and the [changelog](CHANGELOG.md) lists every change, with the breaking changes before 1.0 first.
 
 ## Usage
 
@@ -52,6 +65,9 @@ The markup carries only what browsers and the stylesheet read, plus the TeX sour
 Both engines take KaTeX's render options as `RenderOptions`:
 
 ```swift
+import SwiftMathML
+import SwiftMathNative
+
 let options = RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#], throwOnError: false, errorColor: "#cc0000")
 let markup = try MathMLEngine().render(#"\RR^n"#, options: options).markup
 let png = try FormulaRenderer().render(RenderRequest(tex: #"\RR^n"#, output: .png(.stixTwo, pixelsPerPoint: 2), options: options))
@@ -69,7 +85,7 @@ let png = try FormulaRenderer().render(RenderRequest(tex: #"\RR^n"#, output: .pn
 - SwiftMath has no `strict` option. It accepts KaTeX's non-strict constructs that it implements, such as a `%` comment at the end of a formula, without a warning, as KaTeX does with `strict: "ignore"`. Accented Unicode letters in math mode (`é` outside `\text`) are rejected as unsupported, where KaTeX's default accepts them with a warning; in `\text` they work.
 - `leqno: true` puts equation tags on the left. `fleqn: true` sets tagged display equations flush left in the native outputs; KaTeX applies it only through CSS, so MathML leaves it to the stylesheet.
 
-The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--max-expand N`, `--leqno` and `--fleqn`.
+The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--max-expand N`, `--leqno` and `--fleqn` ([reference](Docs/CLI.md)).
 
 ```swift
 import SwiftMathNative
@@ -81,6 +97,7 @@ try svg.data.write(to: URL(fileURLWithPath: "formula.svg"))
 ```
 
 ```swift
+import SwiftUI
 import SwiftMathSwiftUI
 
 HStack(alignment: .firstTextBaseline) {
@@ -135,7 +152,7 @@ print(document.markup)    // $ x^(2)\+frac(1, sqrt(x)) $
 print(document.fidelity)  // exact
 ```
 
-`policy: .strict` fails instead of approximating, `links: true` keeps `\href` and `\url` as Typst links, and `TypstFontPreset` gives a preamble with fonts that match IBM Plex, STIX Two or KaTeX's Computer Modern. On the command line: `swift-math render --format typst [--strict] [--links]`.
+`policy: .strict` fails instead of approximating, `links: true` keeps trusted `\href` and `\url` as Typst links, and `TypstFontPreset` gives a preamble with fonts that match IBM Plex, STIX Two or KaTeX's Computer Modern. On the command line: `swift-math render --format typst [--strict] [--links]`.
 
 ### Source profile
 

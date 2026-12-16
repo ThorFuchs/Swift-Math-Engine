@@ -47,6 +47,8 @@ On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws 
 
 ### Essentials
 
+- <doc:PlacingFormulasInText>
+- <doc:RenderingUntrustedFormulas>
 - <doc:MigratingFrom0.1>
 
 ### Rendering

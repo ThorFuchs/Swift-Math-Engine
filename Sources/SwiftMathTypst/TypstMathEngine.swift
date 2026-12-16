@@ -79,6 +79,7 @@ extension TypstMathFailure: LocalizedError, CustomStringConvertible {
 /// Converts TeX to native Typst math, as KaTeX 0.19.1 reads it, on every platform.
 ///
 /// ```swift
+/// var source = "The quotient\n"
 /// let document = try TypstMathEngine().render(#"\frac{a}{b}"#, mode: .display)
 /// source += document.markup    // $ frac(a, b) $
 /// ```
@@ -113,8 +114,9 @@ public struct TypstMathEngine: Sendable {
     ///   - options: KaTeX's render options.
     ///   - budgets: Limits on the work of this render.
     ///   - policy: Whether approximations are exported or fail the render.
-    ///   - links: Whether `\href` and `\url` become Typst links. Off by
-    ///     default: the content is exported and the target dropped.
+    ///   - links: Whether `\href` and `\url` become Typst links, when
+    ///     `options.trust` trusts them. Off by default: the content is
+    ///     exported and the target dropped.
     /// - Returns: The Typst math, its fidelity and any notes.
     /// - Throws: ``TypstMathFailure`` when the options are invalid, when the
     ///   source is rejected and `options.throwOnError` is true, or when the
@@ -128,7 +130,7 @@ public struct TypstMathEngine: Sendable {
             try options.validate()
             pipeline = try Self.pipeline.get()
         } catch {
-            throw TypstMathFailure(.request, String(describing: error))
+            throw TypstMathFailure(.request, ContractError.message(for: error))
         }
         let request: CompileRequest
         do {
@@ -136,11 +138,11 @@ public struct TypstMathEngine: Sendable {
             request = try CompileRequest(sources: .init(primary: source), registry: pipeline.registry.identity, mode: mode,
                                          budgets: budgets, options: options)
         } catch {
-            throw TypstMathFailure(.request, String(describing: error))
+            throw TypstMathFailure(.request, ContractError.message(for: error))
         }
         let outcome: CompileOutcome
         do { outcome = try pipeline.compiler.compile(request) } catch {
-            throw TypstMathFailure(.source, String(describing: error))
+            throw TypstMathFailure(.source, ContractError.message(for: error))
         }
         let display = mode == .display
         switch outcome {

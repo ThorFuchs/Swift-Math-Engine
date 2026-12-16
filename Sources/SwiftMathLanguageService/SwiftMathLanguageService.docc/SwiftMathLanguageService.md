@@ -30,6 +30,7 @@ The KaTeX language server, [Swift-Math-LSP](https://github.com/ThorFuchs/Swift-M
 ### Essentials
 
 - ``MathLanguageService``
+- <doc:FormulasInADocument>
 
 ### Diagnostics
 

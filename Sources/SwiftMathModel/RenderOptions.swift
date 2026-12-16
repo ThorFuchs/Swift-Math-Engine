@@ -54,6 +54,22 @@ public struct RenderOptions: Sendable, Hashable {
     public var globalGroup: Bool
 
     /// Options with KaTeX's defaults, except where an argument is given.
+    ///
+    /// - Parameters:
+    ///   - macros: Macros for every formula, such as `[#"\RR"#: #"\mathbb{R}"#]`.
+    ///   - throwOnError: False draws a formula that does not compile as its
+    ///     source text in `errorColor` instead of throwing.
+    ///   - errorColor: A `#rgb` or `#rrggbb` colour for errors.
+    ///   - provenance: MathML only: keep each element's source span and node id.
+    ///   - trust: Which of `\href`, `\url` and the `\html…` commands take effect.
+    ///   - colorIsTextColor: `\color` takes an argument, as `\textcolor` does.
+    ///   - maxSize: The largest size written in the source, in ems.
+    ///   - minRuleThickness: The least thickness of bars, lines and borders, in ems.
+    ///   - leqno: Equation numbers and tags on the left.
+    ///   - fleqn: A tagged displayed formula flush left.
+    ///   - maxExpand: The most macro expansions in one formula, or `nil` for
+    ///     no limit beyond the budgets.
+    ///   - globalGroup: Definitions outside any group are global.
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
                 provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
                 maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false,
@@ -86,6 +102,10 @@ public struct RenderOptions: Sendable, Hashable {
 
     /// Checks what a request cannot carry: a macro name that is not one
     /// control sequence or character, or a colour that is not hexadecimal.
+    /// The engines call it before a render.
+    ///
+    /// - Throws: ``ContractError/invalid(_:)`` naming the first option that
+    ///   is out of range.
     public func validate() throws {
         for name in macros.keys {
             let isControl = name.hasPrefix("\\") && name.count > 1

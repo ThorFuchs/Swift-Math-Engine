@@ -10,6 +10,18 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - Inputs from KaTeX 0.19.1's own tests that were rejected now render as in KaTeX: `\begingroup … \endgroup` (a scope for `\def`, also inside `\text`), `\cr` followed by `[` (the bracket is content, since `\cr` is `\\\relax`), `\newline[…]` and `\\ [` likewise, and row distances such as `\\[1cm]`, `\\[2mm]` or `\\[2mu]` in every TeX unit, not only `pt`, `em` and `ex`. An unknown unit fails with KaTeX's "Invalid unit".
 - Two inputs that KaTeX rejects were accepted: a definition as a script (`2^\def\foo{1}2`, now "Got function '\def' with no arguments as superscript") and a size cut by `\relax` (`\kern2\relax em`).
 - Typst: `px` was converted at 96 pixels per inch; as in KaTeX it is now a big point. A one-column `subarray` or `\substack` inside a matrix cell no longer writes line breaks, which Typst ignores in cells.
+- `MathMLEngine` no longer returns the exporter's internal notes (such as "Presentation MathML requires its exact W26 stylesheet …") in `MathMLDocument.diagnostics`. Every rendered formula carried at least one; they described the exporter's internal targets, not the formula. `diagnostics` is now empty for a formula that renders, as `RenderResult.diagnostics` already was. The MathML coverage gate counts an accepted input with diagnostics as a failure.
+- STIX Two and IBM Plex drew no text longer than 1,024 characters, such as a long `\text{…}` or a long formula shown as its source with `throwOnError: false`: the render failed at the `projection` stage with "Invalid shared text run". Longer text is now shaped in runs of 1,024 characters.
+- Failures caused inside the engine carry readable messages, such as "Limit exceeded: PNG dimensions or pixel limit" or "Budgets must be positive", instead of internal values such as `limitExceeded("…")` or `OpenTypeProjectionFailure(code: …)`. This applies to `RenderFailure`, `MathMLFailure`, `TypstMathFailure` and the language service's problems.
+
+### Documentation
+
+- Guides for every product: publishing MathML on the web, placing formulas in text, rendering untrusted formulas, formulas in SwiftUI layouts, formulas of a document in an editor or language server, building a formula editor, building an in-app reference and writing a Typst document. `SwiftMathSwiftUI` has its own migration guide from 0.1.
+- Every public function, initializer and subscript documents its parameters, result and errors; `Tools/API/api.py` now fails when one does not.
+- `Scripts/CI/doc-examples.py` compiles every Swift example of the README, the DocC catalogs and the documentation comments against the public API; CI runs it on Linux and macOS. Five examples that did not compile are fixed.
+- `Docs/CLI.md` is a reference for the `swift-math` command, with its exit statuses.
+- Corrections: `MathMLDocument.stylesheet` is empty for a formula shown as its source text; `links: true` (and `--links`) makes Typst links only of `\href` and `\url` that the trust policy trusts.
+- `.spi.yml` lists all seven library products for the Swift Package Index's documentation.
 
 ### Coverage
 

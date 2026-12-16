@@ -58,6 +58,8 @@ extension RenderedFormula {
         ///
         /// - Parameter coordinates: The coordinate system of the context the
         ///   formula is drawn into.
+        /// - Returns: The transform that maps the formula's coordinates to the
+        ///   frame's in that coordinate system.
         public func transform(to coordinates: Coordinates) -> CGAffineTransform {
             switch coordinates {
             case .topLeftYDown:
