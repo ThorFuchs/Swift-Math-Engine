@@ -7,16 +7,17 @@ import SwiftMathTypst
 // FreeType, HarfBuzz and Cairo on Linux.
 
 let usage = """
-usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
+usage: swift-math check [FILE|-] [KaTeX options]
        swift-math render [FILE|-] --format mathml|typst|svg|png|pdf [options]
-       swift-math version
+       swift-math version | --version
+       swift-math help | --help
 
   --display            display style instead of inline
   --macro NAME=BODY    a macro for the formula, as KaTeX's macros option,
                        e.g. '\\RR=\\mathbb{R}'; may be repeated
   --no-throw           draw a formula that does not parse as its source
                        text in the error colour instead of failing
-  --error-color RGB    error colour, #rgb or #rrggbb (default #cc0000)
+  --error-color COLOR  error colour, #rgb or #rrggbb (default #cc0000)
   --provenance         MathML: keep the source span of every element
   --strict             Typst: fail when the formula has no exact Typst form
   --links              Typst: write \\href and \\url as Typst links
@@ -32,18 +33,42 @@ usage: swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
   --size POINTS        nominal size, 1 to 512 (default 20)
   --padding POINTS     space around the formula (default 2)
   --scale N            PNG pixels per point, up to 8 (default 2)
-  --color RRGGBB[AA]   foreground colour (default 000000)
-  --background RRGGBB[AA]  PNG and SVG background (default transparent)
+  --color COLOR        foreground colour, #rgb, #rrggbb or #rrggbbaa
+                       (default #000000)
+  --background COLOR   PNG and SVG background (default transparent)
   -o, --output PATH    write here instead of standard output
   --stylesheet PATH    save the stylesheet that goes with MathML
 
-Exit status: 0 success, 2 usage or source error, 3 unsupported input,
-4 input limit, 70 drawing or output failure.
+check takes the options up to --fleqn; render takes them all.
+
+Exit status: 0 success, 2 usage error or invalid formula, 3 formula the
+engine does not support, 4 input or budget limit, 70 drawing or output failure.
 """
 
 func fail(_ message: String, code: Int32) -> Never {
-    FileHandle.standardError.write(Data((message + "\n").utf8))
+    FileHandle.standardError.write(Data(("swift-math: " + message + "\n").utf8))
     exit(code)
+}
+/// The status for a formula that failed: 3 when the engine does not support
+/// it, 4 when it exceeds a budget, otherwise 2.
+func status(_ diagnostics: [Diagnostic]) -> Int32 {
+    let codes = Set(diagnostics.filter { $0.severity == .error }.map(\.code))
+    if codes.contains(.resourceExhausted) { return 4 }
+    if !codes.isEmpty && codes.isSubset(of: [.unsupportedFeature, .missingGlyph]) { return 3 }
+    return 2
+}
+/// A file error as a short reason, such as "no such file".
+func reason(_ error: Error) -> String {
+    let error = error as NSError
+    if let posix = (error.userInfo[NSUnderlyingErrorKey] as? NSError).flatMap({ $0.domain == NSPOSIXErrorDomain ? $0 : nil }),
+       let text = strerror(Int32(posix.code)) {
+        return String(cString: text).lowercased()
+    }
+    switch error.code {
+    case NSFileNoSuchFileError, NSFileReadNoSuchFileError: return "no such file or directory"
+    case NSFileReadNoPermissionError, NSFileWriteNoPermissionError: return "permission denied"
+    default: return error.localizedDescription
+    }
 }
 func report(_ diagnostics: [Diagnostic]) {
     for d in diagnostics {
@@ -51,29 +76,33 @@ func report(_ diagnostics: [Diagnostic]) {
         FileHandle.standardError.write(Data("\(d.severity.rawValue): \(d.code.rawValue)\(at): \(d.message)\n".utf8))
     }
 }
+/// #rgb, #rrggbb or #rrggbbaa, with or without the #.
 func color(_ text: String, option: String) -> RGBAColor {
-    let hex = text.hasPrefix("#") ? String(text.dropFirst()) : text
-    guard hex.count == 6 || hex.count == 8, let value = UInt64(hex, radix: 16) else { fail("invalid \(option): \(text)", code: 2) }
+    var hex = text.hasPrefix("#") ? String(text.dropFirst()) : text
+    if hex.count == 3 { hex = hex.map { "\($0)\($0)" }.joined() }
+    guard hex.count == 6 || hex.count == 8, hex.allSatisfy(\.isHexDigit), let value = UInt64(hex, radix: 16) else {
+        fail("\(option) needs a colour such as #1f4e79, not \(text)", code: 2)
+    }
     let v = hex.count == 6 ? value << 8 | 0xff : value
     func c(_ shift: UInt64) -> Double { Double((v >> shift) & 0xff) / 255 }
     return RGBAColor(red: c(24), green: c(16), blue: c(8), alpha: c(0))
 }
 func number(_ text: String, option: String) -> Double {
-    guard let value = Double(text), value.isFinite else { fail("invalid \(option): \(text)", code: 2) }
+    guard let value = Double(text), value.isFinite else { fail("\(option) needs a number, not \(text)", code: 2) }
     return value
 }
 
 let args = Array(CommandLine.arguments.dropFirst())
 guard let command = args.first else { fail(usage, code: 2) }
 switch command {
-case "version":
+case "version", "--version":
     guard args.count == 1 else { fail("version takes no arguments", code: 2) }
-    print("swift-math 1.0.0-rc.2 (KaTeX 0.19.1 input)")
+    print("swift-math \(swiftMathVersion) (KaTeX \(katexVersion) input)")
     exit(0)
 case "help", "--help", "-h":
     print(usage); exit(0)
 case "check", "render": break
-default: fail("unknown command: \(command)\n\n\(usage)", code: 2)
+default: fail("unknown command: \(command); run swift-math help", code: 2)
 }
 
 var input: String?, output: String?, format: String?, stylesheet: String?
@@ -103,7 +132,13 @@ while index < args.count {
             fail("duplicate macro \(name)", code: 2)
         }
     case "--no-throw": options.throwOnError = false; renderOptions.insert(arg)
-    case "--error-color": options.errorColor = value()
+    case "--error-color":
+        // KaTeX's errorColor is a CSS colour: #rgb or #rrggbb.
+        let text = value(), hex = text.hasPrefix("#") ? String(text.dropFirst()) : text
+        guard [3, 6].contains(hex.count), hex.allSatisfy(\.isHexDigit) else {
+            fail("--error-color needs #rgb or #rrggbb, not \(text)", code: 2)
+        }
+        options.errorColor = "#" + hex
     case "--provenance": options.provenance = true; renderOptions.insert(arg)
     case "--strict", "--links": renderOptions.insert(arg)
     case "--trust": options.trust = .all; renderOptions.insert(arg)
@@ -135,15 +170,20 @@ while index < args.count {
     case "--color": foreground = color(value(), option: arg)
     case "--background": background = color(value(), option: arg)
     default:
-        if arg.hasPrefix("-") && arg != "-" { fail("unknown option: \(arg)", code: 2) }
+        if arg.hasPrefix("-") && arg != "-" { fail("unknown option: \(arg); run swift-math help", code: 2) }
         guard input == nil else { fail("multiple input files", code: 2) }
         input = arg
     }
     index += 1
 }
 
-if command == "check" && !renderOptions.isEmpty { fail("check takes only an input, --display and --macro", code: 2) }
-do { try options.validate() } catch { fail("\(error)", code: 2) }
+// check parses as render does, so it takes KaTeX's options; the others choose an output.
+let outputOptions: Set<String> = ["--format", "--output", "--stylesheet", "--provenance", "--strict", "--links",
+                                  "--font", "--size", "--padding", "--scale", "--color", "--background"]
+if command == "check", let option = renderOptions.intersection(outputOptions).sorted().first {
+    fail("check does not take \(option), which chooses an output", code: 2)
+}
+do { try options.validate() } catch let failure as RenderFailure { fail(failure.message, code: 2) } catch { fail("\(error)", code: 2) }
 if command == "render" {
     guard let format else { fail("render requires --format mathml, typst, svg, png or pdf", code: 2) }
     guard ["mathml", "typst", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
@@ -167,8 +207,10 @@ if command == "render" {
 let source: String
 do {
     let handle: FileHandle
-    if let input, input != "-" { handle = try FileHandle(forReadingFrom: URL(fileURLWithPath: input)) }
-    else { handle = .standardInput }
+    if let input, input != "-" {
+        do { handle = try FileHandle(forReadingFrom: URL(fileURLWithPath: input)) }
+        catch { fail("cannot read \(input): \(reason(error))", code: 2) }
+    } else { handle = .standardInput }
     var data = Data()
     while let chunk = try handle.read(upToCount: 8192), !chunk.isEmpty {
         guard chunk.count <= 65_536 - data.count else { fail("source byte limit exceeded (64 KiB)", code: 4) }
@@ -176,13 +218,19 @@ do {
     }
     if handle !== FileHandle.standardInput { try handle.close() }
     guard let text = String(data: data, encoding: .utf8) else { fail("input is not valid UTF-8", code: 2) }
-    // A trailing newline from a file or echo is not part of the formula.
-    source = text.hasSuffix("\n") ? String(text.dropLast()) : text
-} catch { fail("cannot read input: \(error)", code: 2) }
+    // A trailing newline from a file or echo is not part of the formula,
+    // nor is the carriage return of a Windows line end.
+    var formula = Substring(text)
+    if formula.hasSuffix("\n") { formula = formula.dropLast() }
+    if formula.hasSuffix("\r") { formula = formula.dropLast() }
+    source = String(formula)
+} catch { fail("cannot read \(input ?? "standard input"): \(reason(error))", code: 2) }
 
-@MainActor func write(_ data: Data) throws {
-    if let output, output != "-" { try data.write(to: URL(fileURLWithPath: output), options: .atomic) }
-    else { try FileHandle.standardOutput.write(contentsOf: data) }
+@MainActor func write(_ data: Data, to path: String? = output) {
+    do {
+        if let path, path != "-" { try data.write(to: URL(fileURLWithPath: path), options: .atomic) }
+        else { try FileHandle.standardOutput.write(contentsOf: data) }
+    } catch { fail("cannot write \(path.map { $0 == "-" ? "standard output" : $0 } ?? "standard output"): \(reason(error))", code: 70) }
 }
 
 if command == "render" && format == "typst" {
@@ -191,16 +239,16 @@ if command == "render" && format == "typst" {
                                                      policy: renderOptions.contains("--strict") ? .strict : .approximate,
                                                      links: renderOptions.contains("--links"))
         report(document.diagnostics)
-        try write(Data((document.markup + "\n").utf8))
+        write(Data((document.markup + "\n").utf8))
         exit(0)
     } catch let failure as TypstMathFailure {
         report(failure.diagnostics)
         switch failure.stage {
         case .request: fail(failure.message, code: 2)
-        case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(2)
-        case .export: fail(failure.message, code: 3)
+        case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(status(failure.diagnostics))
+        case .export: if failure.diagnostics.isEmpty { fail(failure.message, code: 3) }; exit(3)
         }
-    } catch { fail("cannot write output: \(error)", code: 70) }
+    } catch { fail(error.localizedDescription, code: 70) }
 }
 
 let outputFormat: OutputFormat
@@ -217,16 +265,14 @@ do {
     let result = try FormulaRenderer().render(request)
     report(result.diagnostics)
     if command == "check" { exit(0) }
-    if let stylesheet, let css = result.stylesheet {
-        try Data(css.utf8).write(to: URL(fileURLWithPath: stylesheet), options: .atomic)
-    }
-    try write(result.data)
+    if let stylesheet, let css = result.stylesheet { write(Data(css.utf8), to: stylesheet) }
+    write(result.data)
 } catch let failure as RenderFailure {
     report(failure.diagnostics)
     switch failure.stage {
     case .request: fail(failure.message, code: 2)
-    case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(2)
-    case .projection, .layout, .resources, .mathML: fail(failure.message, code: 3)
+    case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(status(failure.diagnostics))
+    case .projection, .layout, .resources, .mathML: if failure.diagnostics.isEmpty { fail(failure.message, code: 3) }; exit(3)
     case .drawing, .output, .cancelled: fail(failure.message, code: 70)
     }
-} catch { fail("cannot write output: \(error)", code: 70) }
+} catch { fail(error.localizedDescription, code: 70) }

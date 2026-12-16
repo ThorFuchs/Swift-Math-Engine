@@ -58,6 +58,8 @@ jobs:
           python3 --version
       - name: No unchecked trap sites
         run: python3 Scripts/CI/crash-sites.py
+      - name: swift-math version is the newest release
+        run: python3 Scripts/CI/version.py
       - name: Language service command table matches KaTeX
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"

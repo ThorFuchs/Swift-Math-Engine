@@ -35,6 +35,32 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(try run(["check", "--font", "katex"], input: "x").status, 2)
     }
 
+    func testVersionFlagParseOptionsLineEndsAndStatuses() throws {
+        let version = try run(["--version"])
+        XCTAssertEqual(version.status, 0)
+        XCTAssertTrue(String(decoding: version.out, as: UTF8.self).contains("(KaTeX 0.19.1 input)"))
+        // check parses as render does, with KaTeX's options.
+        XCTAssertEqual(try run(["check", "--max-expand", "5", "--trust", "--color-is-text-color"], input: "x").status, 0)
+        XCTAssertEqual(try run(["check"], input: "x^2\r\n").status, 0)
+        let undefined = try run(["check"], input: #"\foo"#)
+        XCTAssertEqual(undefined.status, 2)
+        XCTAssertTrue(undefined.err.contains("Undefined control sequence: \\foo"), undefined.err)
+        XCTAssertEqual(try run(["check"], input: #"\text{試}"#).status, 3)
+        XCTAssertEqual(try run(["check"], input: #"\def\a{\a}\a"#).status, 4)
+        let missing = try run(["check", "/nonexistent/formula.tex"])
+        XCTAssertEqual(missing.status, 2)
+        XCTAssertTrue(missing.err.hasPrefix("swift-math: cannot read /nonexistent/formula.tex: "), missing.err)
+        let unwritable = try run(["render", "--format", "svg", "-o", "/nonexistent/dir/x.svg"], input: "x")
+        XCTAssertEqual(unwritable.status, 70)
+        XCTAssertTrue(unwritable.err.hasPrefix("swift-math: cannot write /nonexistent/dir/x.svg: "), unwritable.err)
+        // Colours: #rgb, #rrggbb and #rrggbbaa, with or without the #.
+        for color in ["#abc", "abc", "1f4e79", "#1f4e7980"] {
+            XCTAssertEqual(try run(["render", "--format", "svg", "--color", color], input: "x").status, 0, color)
+        }
+        XCTAssertEqual(try run(["render", "--format", "svg", "--color", "#ggg"], input: "x").status, 2)
+        XCTAssertEqual(try run(["render", "--format", "mathml", "--error-color", "c00"], input: "x").status, 0)
+    }
+
     func testEveryFormatOnEveryBackend() throws {
         for backend in ["katex", "stix", "plex"] {
             let svg = try run(["render", "--format", "svg", "--font", backend, "--display"], input: #"\sum_{k=1}^n \frac{1}{k^2}"#)
