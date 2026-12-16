@@ -184,7 +184,7 @@ enum KaTeXBuiltinMacroStage {
                     if next.spelling == "[" {
                         tokens.append(TeXToken(range: head.token.range, spellingRange: head.token.spellingRange, isSpace: true))
                         spellings.append(" ")
-                    } else if let last = spellings.last, last.count == 1, last.first!.isNumber || last == ".",
+                    } else if let last = spellings.last, last.count == 1, last.first?.isNumber == true || last == ".",
                               next.spelling.first?.isLetter == true {
                         for brace in ["{", "}"] {
                             tokens.append(head.token); spellings.append(brace)

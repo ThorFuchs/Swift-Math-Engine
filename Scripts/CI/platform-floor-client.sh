@@ -53,7 +53,7 @@ import SwiftMathLanguageService
 
 /// The editor support on every platform.
 public func floorClientEditor(_ tex: String) -> Int {
-    let service = MathLanguageService(options: RenderOptions(), mode: .display)
+    let service = MathLanguageService(mode: .display, options: RenderOptions())
     let length = tex.utf16.count
     let problems = service.diagnostics(in: tex).map { ($0.range, $0.severity, $0.message) }
     let suggestions = service.completions(in: tex, at: length)?.suggestions.map { ($0.label, $0.snippet) } ?? []
@@ -67,7 +67,7 @@ import SwiftMathReference
 
 /// The editing logic and the documentation's examples on every platform.
 public func floorClientReference(_ tex: String) -> Int {
-    let editing = FormulaEditing(display: true)
+    let editing = FormulaEditing(mode: .display)
     let underlines = FormulaEditing.underlines(editing.problems(in: tex)).map(\.range)
     let examples = ReferenceCatalogue.katexDocumentation.examples(using: #"\frac"#).map(\.source)
     return underlines.count + examples.count + editing.highlights(in: tex).count
@@ -90,7 +90,7 @@ import SwiftMathNative
 /// The same public drawing API on every platform.
 public func floorClientSVG(_ tex: String) throws -> Data {
     let result = try FormulaRenderer().render(.init(tex: tex, mode: .display, output: .svg(.ibmPlex)))
-    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.font, result.revision)
+    _ = (result.viewport?.baselineY, result.metrics?.ascent, result.font, result.mediaType)
     return result.data
 }
 SOURCE
@@ -106,7 +106,7 @@ public func floorClientPDF(_ tex: String) throws -> RenderedFormula? {
                                   foreground: RGBAColor(red: 0, green: 0, blue: 0))
     do {
         return try FormulaRenderer(fontResources: .packaged).render(request).renderedFormula
-    } catch let failure as RenderFailure {
+    } catch let failure as FormulaFailure {
         _ = (failure.stage, failure.message, failure.diagnostics.map(\.message))
         throw failure
     }
