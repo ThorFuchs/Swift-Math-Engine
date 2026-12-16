@@ -8,7 +8,7 @@ extension CompatibilityParser {
     func authoringSpace() throws -> NodeID? {
         let spelling = text(at: cursor)
         if let reserved = AuthoringContract.space(for: spelling), reserved.isNegative, authoringSelection?.permitsNegative != true {
-            throw failure(.unsupportedFeature, "Negative explicit spacing is outside primary authoring selection")
+            throw failure(.unsupportedFeature, "Negative spacing is not supported here")
         }
         guard let intent = registry.explicitSpace(for: spelling) else { return nil }
         guard !intent.isNegative || authoringSelection?.permitsNegative == true else { throw failure(.unsupportedFeature, "Negative explicit spacing is not activated") }
@@ -36,7 +36,7 @@ extension CompatibilityParser {
             if rule.boundary != boundary { break }
             count += 1
             guard count <= AuthoringContract.maximumRulesPerBoundary else {
-                throw TeXFailure(code: .resourceExhausted, message: "Table rules per boundary exceed the finite budget", range: tokens[index].spellingRange)
+                throw TeXFailure(code: .resourceExhausted, message: "Too many rules on one table boundary", range: tokens[index].spellingRange)
             }
         }
     }
@@ -78,16 +78,16 @@ extension CompatibilityParser {
         while i < end, (65...90).contains(bytes[i]) || (97...122).contains(bytes[i]) { i += 1 }
         let unit = String(decoding: bytes[unitStart..<i], as: UTF8.self)
         spaces()
-        guard i == end else { throw fail(.invalidSyntax, "Row distance must fully match the finite literal grammar") }
+        guard i == end else { throw fail(.invalidSyntax, "Invalid size") }
         guard let admittedUnit = FeatureLengthUnit(rawValue: unit) else { throw fail(.invalidSyntax, "Invalid unit: '\(unit)'") }
         guard digits <= AuthoringContract.maximumNumericDigits, fractionDigits <= AuthoringContract.maximumFractionDigits else {
             throw fail(.resourceExhausted, "Row distance authored digit budget exhausted")
         }
         guard let value = Double(String(decoding: bytes[numberStart..<numberEnd], as: UTF8.self)), value.isFinite,
               value <= AuthoringContract.maximumLengthMagnitude else {
-            throw fail(.resourceExhausted, "Row distance magnitude exceeds the finite budget")
+            throw fail(.resourceExhausted, "Row distance is too large")
         }
-        guard !negative || authoringSelection?.permitsNegative == true else { throw fail(.unsupportedFeature, "Negative row distances are reserved to a separate stretch selection") }
+        guard !negative || authoringSelection?.permitsNegative == true else { throw fail(.unsupportedFeature, "Negative row distances are not supported in this environment") }
         try authoringRecord(isRule: false, at: breakIndex)
         return (.init(value: negative ? -value : value, unit: admittedUnit), close + 1,
             try .init(spans: [request.sources.primary.span(range)], recipeID: "W14.authoring.row-distance.v1"))

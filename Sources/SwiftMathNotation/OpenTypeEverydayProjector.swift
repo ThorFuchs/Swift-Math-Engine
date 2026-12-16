@@ -16,7 +16,7 @@ extension OpenTypeSemanticProjector {
               document.draft.registry == (try W24Contract.sourceRegistry),
               document.draft.sources.primary.profile == W24Contract.sourceProfile else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch,
-                message: "Everyday projection requires the exact W24 source/compiler tuple")
+                message: "Everyday projection requires the source/compiler tuple")
         }
         guard document.draft.sources.definitions.isEmpty else {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature,

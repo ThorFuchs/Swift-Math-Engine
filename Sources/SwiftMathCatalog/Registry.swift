@@ -85,7 +85,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
               (modernSource || (manifest.sourceProfile == .katex019 && manifest.upstreamCommit == EngineContract.katexCommit)) else {
             throw ContractError.invalid("Registry schema/revision/source pin mismatch")
         }
-        guard manifest.schemaVersion == W24Contract.schemaVersion || manifest.w24Practical == nil else { throw ContractError.invalid("W24 selection in historical registry") }
+        guard manifest.schemaVersion == W24Contract.schemaVersion || manifest.w24Practical == nil else { throw ContractError.invalid("Selection in historical registry") }
         let extended = manifest.symbols.contains { $0.compatibilityFace != nil || $0.builtinAlias != nil || $0.coreText != nil }
         guard (manifest.schemaVersion == 1 && manifest.atomContractRevision == nil && !extended)
             || (manifest.schemaVersion == 2 && manifest.atomContractRevision == GreekAtomContract.revision && extended)

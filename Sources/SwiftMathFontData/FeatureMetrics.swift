@@ -90,7 +90,7 @@ extension KaTeXPreparationContext {
     package func validateFeatureSelection(_ selection: FeatureSelection?, registry: RegistryIdentity?) throws {
         guard let selection, selection.tier == .stretch, selection.registry == registry,
               selection.registry == (try W24Contract.sourceRegistry) else {
-            throw ContractError.invalid("W24 preparation requires its exact everyday source registry/tier")
+            throw ContractError.invalid("Preparation requires its exact everyday source registry/tier")
         }
         try KaTeXFeatureMetrics.validateAll()
     }

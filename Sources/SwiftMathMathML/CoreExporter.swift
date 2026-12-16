@@ -79,7 +79,7 @@ package struct CoreExporter: CoreExporting {
         let w25Presentation = livePresentation
         if supportsW24Source {
             guard target == .presentationW23 else {
-                return .unsupported([diagnostic(.resourceMismatch, "W24 Presentation requires the Presentation target")])
+                return .unsupported([diagnostic(.resourceMismatch, "Presentation requires the Presentation target")])
             }
         }
         guard middleSpacing == .legacyRelations || supportsW24Source else {
@@ -717,13 +717,13 @@ package struct CoreExporter: CoreExporting {
                         }
                         if let decoration = node.decorationIntent {
                             if target == .presentationW23, CoreFeatureCarriers.isPresentationSegment(decoration.kind) {
-                                guard featureContext else { throw CoreFailure.unsupported("W23 segment requires the exact feature context") }
+                                guard featureContext else { throw CoreFailure.unsupported("Segment requires the exact feature context") }
                                 tag = "mrow"
                                 attributes += " class=\"swiftmath-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
                                     + "\" data-placement=\"" + (decoration.kind.placement == .above ? "above" : "below") + "\""
                                 elementCount += 3
                                 guard elementCount <= notation.budgets.drawOperations else {
-                                    throw CoreFailure.exhausted("W23 segment paint/nucleus wrapper element budget exhausted")
+                                    throw CoreFailure.exhausted("Segment paint/nucleus wrapper element budget exhausted")
                                 }
                                 content = [.raw("<mrow class=\"swiftmath-segment-nucleus\">"), .node(body, style), .raw("</mrow>"),
                                     .raw("<mspace class=\"swiftmath-segment-caps\" width=\"0em\" aria-hidden=\"true\"></mspace>"),
@@ -763,7 +763,7 @@ package struct CoreExporter: CoreExporting {
                         var tableClasses: [String] = []
                         if gapPlan != nil {
                             guard [.text, .display].contains(style) else {
-                                throw CoreFailure.unsupported("W23 display-gap carrier requires a text/display parent; script parent is not silently rescaled")
+                                throw CoreFailure.unsupported("Display-gap carrier requires a text/display parent; script parent is not silently rescaled")
                             }
                             // Display environments keep their frozen W23 cell model; other
                             // environments keep their column padding (W26 only).
@@ -831,7 +831,7 @@ package struct CoreExporter: CoreExporting {
                                 if let gap {
                                     elementCount += 3
                                     guard elementCount <= notation.budgets.drawOperations else {
-                                        throw CoreFailure.exhausted("W23 display-gap cell wrapper element budget exhausted")
+                                        throw CoreFailure.exhausted("Display-gap cell wrapper element budget exhausted")
                                     }
                                     content.append(.raw("<mpadded depth=\"" + gap.row.depthAdjustment + "\"><mrow><mspace width=\"0em\" height=\"" + gap.strutHeight + "\" depth=\""
                                         + gap.row.strutDepth + "\"></mspace>"))
@@ -889,14 +889,14 @@ package struct CoreExporter: CoreExporting {
                             if target == .presentationW23 {
                                 guard let origin = fraction.thicknessOrigin, !origin.spans.isEmpty,
                                       fraction.provenance != nil else {
-                                    throw CoreFailure.unsupported("W19 fraction conversion requires its original numeric owner/provenance")
+                                    throw CoreFailure.unsupported("Fraction conversion requires its original numeric owner/provenance")
                                 }
                                 do {
                                     let converted = try CoreConvergenceLength.serialize(length, style: effective)
                                     value = converted.token
                                     if converted.rounded {
                                         guard origin.spans.count <= notation.budgets.tokens - roundedLengthSpans.count else {
-                                            throw CoreFailure.exhausted("W19 rational diagnostic origin budget exhausted")
+                                            throw CoreFailure.exhausted("Rational diagnostic origin budget exhausted")
                                         }
                                         roundedLengthSpans += origin.spans
                                     }
@@ -1069,7 +1069,7 @@ package struct CoreExporter: CoreExporting {
                 for node in notation.draft.nodes {
                     for origin in presentationGaps[node.id]?.roundedOrigins ?? [] {
                         guard origin.spans.count <= notation.budgets.tokens - spans.count else {
-                            throw CoreFailure.exhausted("W23 gap rounding origin budget exhausted")
+                            throw CoreFailure.exhausted("Gap rounding origin budget exhausted")
                         }
                         spans += origin.spans
                     }
@@ -1077,13 +1077,13 @@ package struct CoreExporter: CoreExporting {
                 if !spans.isEmpty {
                     notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                         featureID: "presentation-w23-gap-rounding", spans: spans,
-                        message: "W23 authored gap values are rounded half-even to eighteen decimal em places; exact source values and owners remain retained."))
+                        message: "Authored gap values are rounded half-even to eighteen decimal em places; exact source values and owners remain retained."))
                 }
             }
             if !roundedLengthSpans.isEmpty {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-convergence-rational", spans: roundedLengthSpans,
-                    message: "W19 logical rational fraction lengths are rounded half-even to eighteen decimal em places; physical/browser equivalence is unverified."))
+                    message: "Logical rational fraction lengths are rounded half-even to eighteen decimal em places; physical/browser equivalence is unverified."))
             }
             if tableContext, notation.draft.nodes.contains(where: { if case .table = $0.kind { true } else { false } }) {
                 notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,

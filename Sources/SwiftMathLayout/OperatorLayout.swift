@@ -38,7 +38,7 @@ extension Worker {
     func operatorGlyph(_ scalar: UInt32, face: KaTeXFontFace, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
         // Exact admitted tuple, no command spelling, arbitrary fallback or PUA inference.
         guard let recipe = metrics.operatorGlyphRecipe(face: face, scalar: scalar) else {
-            throw unsupported(node, "Missing or ambiguous selected operator/delimiter glyph tuple: \(face.rawValue)/\(scalar)")
+            throw unsupported(node, "No character metrics for \(KaTeXFace.quoted(scalar)) in style '\(face.rawValue)'")
         }
         return try selectedGlyph(recipe, em: em, atom: atom, node: node)
     }

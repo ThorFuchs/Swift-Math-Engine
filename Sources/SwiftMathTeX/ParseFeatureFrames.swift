@@ -103,7 +103,7 @@ final class TeXFeatureFractionFrame: TeXParseFrame {
             arguments.append(.init(role: .thickness, origin: size.origin))
             let rawStyle = try p.featureRawArgument(depth: depth + 1)
             if rawStyle.text.contains("\\") {
-                throw TeXFailure(code: .unsupportedFeature, message: "Style-argument control expansion is outside this finite literal role", range: rawStyle.range)
+                throw TeXFailure(code: .unsupportedFeature, message: "Unsupported command in a style argument", range: rawStyle.range)
             }
             if rawStyle.text.first == "{" {
                 throw TeXFailure(code: .invalidSyntax, message: "genfrac style requires a first textord, not a nested group", range: rawStyle.range)
@@ -112,7 +112,7 @@ final class TeXFeatureFractionFrame: TeXParseFrame {
                 throw TeXFailure(code: .invalidSyntax, message: "genfrac style starts with spacing rather than a textord", range: rawStyle.range)
             }
             if let first = rawStyle.text.unicodeScalars.first, first.value > 127 {
-                throw TeXFailure(code: .unsupportedFeature, message: "Non-ASCII text-mode style atoms are outside this finite literal role", range: rawStyle.range)
+                throw TeXFailure(code: .unsupportedFeature, message: "Unsupported character in a style argument", range: rawStyle.range)
             }
             switch rawStyle.text.unicodeScalars.first?.value {
             case 48: style = .display

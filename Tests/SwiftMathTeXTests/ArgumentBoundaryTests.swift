@@ -124,9 +124,11 @@ private func lookup(_ notation: ValidatedNotationDocument, _ id: NodeID) throws 
     for source in ["x^2^1", "x^", "\\sum_1^2^1"] { #expect(try boundaryErrors(source).first?.code == .invalidSyntax) }
     // Both reference-valid and reference-invalid controls remain the same explicit
     // native admission boundary. No reference expectation is a native assertion.
-    for source in ["\\sum\\limits_{n=1}^{N}a_n", "\\sum\\nolimits^2_1", "x\\limits", "\\displaylimits"] {
+    for source in ["\\sum\\limits_{n=1}^{N}a_n", "\\sum\\nolimits^2_1", "x\\limits"] {
         #expect(try boundaryErrors(source).first?.code == .unsupportedFeature)
     }
+    // KaTeX does not define \displaylimits.
+    #expect(try boundaryErrors("\\displaylimits").first?.code == .invalidSyntax)
 }
 
 @Test func repeatCompilationIsDeterministicWithoutPersistentParserState() throws {

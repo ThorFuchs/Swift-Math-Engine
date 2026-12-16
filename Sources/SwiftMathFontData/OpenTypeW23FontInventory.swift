@@ -55,14 +55,14 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
               data.rawDecoderRevision == OpenTypeMathDecoder.revision,
               data.rawMath.decoderRevision == data.rawDecoderRevision,
               data.rawMath.devicePolicy == "decodedRawUnappliedDesignUnits" else {
-            throw ContractError.invalid("W23 raw inventory requires the exact pinned font/MATH identity")
+            throw ContractError.invalid("Raw inventory requires the exact pinned font/MATH identity")
         }
         guard !selected.isEmpty, selected.count <= 16_384 else {
-            throw OpenTypeDecodeFailure.budget("W23 finite logical inventory")
+            throw OpenTypeDecodeFailure.budget("Finite logical inventory")
         }
         var work = 0
         func charge(_ n: Int) throws {
-            guard n >= 0, n <= 100_000-work else { throw OpenTypeDecodeFailure.budget("W23 raw inventory work") }
+            guard n >= 0, n <= 100_000-work else { throw OpenTypeDecodeFailure.budget("Raw inventory work") }
             work += n
         }
         var records: [Scalar] = [], missing: [UInt32] = [], physical = Set<GlyphID>()
@@ -88,7 +88,7 @@ package struct OpenTypeW23FontInventory: Encodable, Sendable {
             for v in c.variants { physical.insert(v.glyph) }
             for p in c.assembly?.parts ?? [] { physical.insert(p.glyph) }
             guard physical.count <= min(Self.maximumPhysicalGlyphs,Int(pinned.glyphCount)) else {
-                throw OpenTypeDecodeFailure.budget("W23 selected physical glyph closure")
+                throw OpenTypeDecodeFailure.budget("Selected physical glyph closure")
             }
         }
         for scalar in automatic.constructions.keys.sorted() {

@@ -39,6 +39,6 @@ package struct W24SourceSelection: Codable, Hashable, Sendable {
         intrinsicAlphaRecipeID = try c.decode(String.self,forKey:.intrinsicAlphaRecipeID)
         intrinsicAlphabet = try c.decode(String.self,forKey:.intrinsicAlphabet); authorMacros = try c.decode(Bool.self,forKey:.authorMacros)
         let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
-        guard try e.encode(self) == e.encode(Self()) else { throw ContractError.invalid("Changed finite W24 source selection") }
+        guard try e.encode(self) == e.encode(Self()) else { throw ContractError.invalid("Changed source selection") }
     }
 }

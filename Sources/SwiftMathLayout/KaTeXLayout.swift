@@ -63,7 +63,7 @@ package struct KaTeXLayout: MathLayingOut {
         let oldMatch = textSpace == nil && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
             && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
         guard request.notation.draft.registry == (try W24Contract.sourceRegistry), sharedText || oldMatch else {
-            return .unsupported([diagnostic(.resourceMismatch,"W24 layout requires its exact everyday source/profile/producer")])
+            return .unsupported([diagnostic(.resourceMismatch,"Layout requires its exact everyday source/profile/producer")])
         }
         guard (request.profile == metrics.context.layoutProfile || (sharedText && request.profile == .kaTeXSharedText)), request.resources == metrics.closure else {
             return .unsupported([diagnostic(.resourceMismatch, "Layout requires its exact prepared KaTeX profile/closure")])
@@ -863,7 +863,7 @@ struct Worker {
                         box = Box(); box.width = selected.advanceEm * em; box.atom = .ordinary
                     case .ordinary:
                         guard text.unicodeScalars.count == 1, let scalar = text.unicodeScalars.first else {
-                            throw unsupported(node, "Text token needs one selected Unicode scalar")
+                            throw unsupported(node, "Text characters must be single Unicode scalars")
                         }
                         if (request.profile == .kaTeXSharedText),
                            let decomposed = SharedTextUnicodeV12.kaTeXRecipe(for: scalar.value).map({ (base: $0.base, accent: $0.accent) }) {
@@ -900,14 +900,14 @@ struct Worker {
                         guard (33...126).contains(scalar.value) || (sharedText && scalar.value == 0x00a3)
                                 || (sharedText && KaTeXTextSymbols.scalars.contains(scalar.value))
                                 || ((request.profile == .kaTeXSharedText) && SharedTextUnicodeV11.dotlessScalars.contains(scalar.value)) else {
-                            throw unsupported(node, "Text glyph is outside the prepared ASCII slice")
+                            throw unsupported(node, "This text character is not available in the KaTeX fonts")
                         }
                         if let styledSpaces {
                             box = try styledTextGlyph(scalar.value, face: face, em: em, node: node, resources: styledSpaces)
                         } else {
                             box = try glyph(scalar.value, face: face, em: em, atom: .ordinary, node: node)
                         }
-                    case .ligature: throw unsupported(node, "Text ligatures are not selected for this native slice")
+                    case .ligature: throw unsupported(node, "Text ligatures are not supported in this font")
                     }
         return box
     }
@@ -989,7 +989,7 @@ struct Worker {
         guard let raw = KaTeXMetrics.character(metricScalar, face: face),
               let measured = resources.glyph(scalar, for: face.fontID), measured.compatibilityMetricScalar == metricScalar,
               abs((physicalAdvance ?? raw.advance) - measured.advanceEm) <= (physicalAdvance == nil ? 0.0011 : 0.000001) else {
-            throw unsupported(node, "No exact observed styled text glyph for \(face.rawValue)/\(scalar)")
+            throw unsupported(node, "No character metrics for \(KaTeXFace.quoted(scalar)) in style '\(face.rawValue)'")
         }
         // Pinned buildCommon.makeSymbol sets italic correction to zero in text mode.
         // In KaTeX HTML the metric fallback supplies vertical geometry, while
@@ -1023,7 +1023,7 @@ struct Worker {
     private func glyph(_ scalar: UInt32, face requested: KaTeXFace, em: Double, atom: AtomClass, node: NotationNode) throws -> Box {
         let face = KaTeXFallback.face(for: scalar, requested: requested)
         guard let m = KaTeXMetrics.character(scalar, face: face), let prepared = metrics.glyph(scalar, face: face) else {
-            throw unsupported(node, "No exact prepared glyph for \(face.rawValue)/\(scalar)")
+            throw unsupported(node, "No character metrics for \(KaTeXFace.quoted(scalar)) in style '\(face.rawValue)'")
         }
         var box = Box()
         // The browser sets a glyph by its own advance. KaTeX's metric table

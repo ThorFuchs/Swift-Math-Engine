@@ -151,7 +151,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
     /// Only the actual E-selected accent meanings may use horizontal closure.
     package func horizontalConstruction(for scalar: UInt32) throws -> OpenTypeGlyphConstruction {
         guard OpenTypeW25Contract.accentScalars.contains(scalar) else {
-            throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside exact W25 accent selection")
+            throw OpenTypeDecodeFailure.unsupported("Horizontal construction outside accent selection")
         }
         let glyph = try glyph(for:scalar).glyph
         guard let construction = horizontalConstructions[glyph] else {

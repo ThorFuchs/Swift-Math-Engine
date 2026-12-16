@@ -76,8 +76,8 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
     #expect(diagnostic.spans.first?.start == 1)
     #expect(diagnostic.spans.first?.end == 5)
     #expect(try source.utf16Range(source.span(1..<5)) == 1..<3)
-    #expect(try rejection("\\sqrtx").first?.code == .unsupportedFeature)
-    #expect(try rejection("\\sum@x").first?.code == .unsupportedFeature)
+    #expect(try rejection("\\sqrtx").first?.code == .invalidSyntax)
+    #expect(try rejection("\\sum@x").first?.code == .invalidSyntax)
     #expect(try rejection("\\").first?.code == .invalidSyntax)
     #expect(try rejection("x\u{e000}").first?.code == .invalidSyntax)
     #expect(try rejection("%\u{301}x\n").first?.code == .unsupportedFeature) // Accented percent is not a comment token.
@@ -97,7 +97,12 @@ private func tree(_ document: ValidatedNotationDocument) throws -> [String] {
 }
 
 @Test func unsupportedMacrosAndRegistryMismatchNeverCompileOrLeakState() throws {
-    for text in ["\\x", "\\limits", "\\sum\\limits_1", "\\Fraction{1}{2}"] {
+    // Commands that KaTeX does not define either are its "Undefined control sequence".
+    for text in ["\\x", "\\Fraction{1}{2}"] {
+        #expect(try rejection(text).first?.code == .invalidSyntax)
+        #expect(try rejection(text).first?.message.hasPrefix("Undefined control sequence: ") == true)
+    }
+    for text in ["\\limits", "\\sum\\limits_1"] {
         #expect(try rejection(text).first?.code == .unsupportedFeature)
     }
     let compiler = try TeXCompiler(registry: .firstSlice())

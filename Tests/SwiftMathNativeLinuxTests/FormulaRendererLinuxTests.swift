@@ -562,3 +562,14 @@ extension FormulaRendererLinuxTests {
         }
     }
 }
+
+extension FormulaRendererLinuxTests {
+    /// A character without metrics in the KaTeX fonts is named as KaTeX names it.
+    func testMissingCharacterMetricsAreNamedAsInKaTeX() throws {
+        XCTAssertThrowsError(try FormulaRenderer().render(.init(tex: #"\left( x\textit| x\right)"#,
+                                                                 output: .png(.kaTeXFonts, pixelsPerPoint: 1)))) {
+            XCTAssertEqual(($0 as? RenderFailure)?.diagnostics.first?.message,
+                           "No character metrics for '|' (U+007C) in style 'Main-Italic'")
+        }
+    }
+}

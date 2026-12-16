@@ -24,7 +24,7 @@ import SwiftMathMathML
         }
         #expect(errors.first?.code == .unsupportedFeature)
     }
-    for (id, code) in [("g15-f09", Diagnostic.Code.invalidSyntax), ("g15-f01", .unsupportedFeature)] {
+    for (id, code) in [("g15-f09", Diagnostic.Code.invalidSyntax), ("g15-f01", .invalidSyntax)] {
         guard case .rejected(let errors) = try TeXCompiler(registry: candidate).compile(RegistryCoverage.request(id, registry: candidate)) else {
             Issue.record("Wrong candidate exclusion: \(id)"); continue
         }

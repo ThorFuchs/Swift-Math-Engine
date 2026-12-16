@@ -13,7 +13,7 @@ final class TeXGroupFrame: TeXParseFrame {
         guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected math group") }
         let token = p.tokens[p.cursor], spelling = p.text(at: p.cursor)
         if p.textConstructionEnabled, let command = TextStyleCommand(rawValue: spelling) {
-            guard p.alphabet == nil else { throw p.failure(.unsupportedFeature, "Text inside a math-font override is not in this text slice") }
+            guard p.alphabet == nil else { throw p.failure(.unsupportedFeature, "Text is not supported inside a math font command") }
             try m.push(TeXTextFrame(command: command, outerStyle: .init(), depth: depth)); return
         }
         if spelling == "{" { try m.push(TeXScannedGroupFrame(optional: false, depth: depth)); return }
@@ -26,7 +26,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 if p.authoringSelection?.permitsCr == true {
                     throw p.failure(.invalidSyntax, "Misplaced table row break")
                 }
-                throw p.failure(.unsupportedFeature, "Bare cr is reserved to a separate stretch selection")
+                throw p.failure(.unsupportedFeature, "\\cr is not supported here")
             }
         }
         if p.featureContext {
@@ -43,7 +43,7 @@ final class TeXGroupFrame: TeXParseFrame {
         if p.tableContext, spelling == "\\begin" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive)); return }
         if p.featureContext, p.environmentStack.last?.unnumbered == .equationStar, p.environmentStack.last != .tagged,
            spelling == "\\\\" || spelling == "\\cr" {
-            throw p.failure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy")
+            throw p.failure(.unsupportedFeature, "Line breaks are not allowed in this environment")
         }
         if p.tableContext, ["\\end", "&", "\\\\"].contains(spelling) { throw p.failure(.invalidSyntax, "Misplaced environment separator or end") }
         if p.operatorContext {
@@ -123,7 +123,7 @@ final class TeXGroupFrame: TeXParseFrame {
             try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
         }
         if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
-        throw p.failure(.unsupportedFeature, "Input is outside the released registry/implementation: " + spelling)
+        throw p.unknownInput(spelling, mode: "math")
     }
 }
 
@@ -653,7 +653,7 @@ final class TeXStandardCommandFrame: TeXParseFrame {
                 try radicalBody(m); return
             case ("\\sum", .largeOperator, 0, 0):
                 m.finishNode(try p.declaredSum(token: token, spelling: spelling, featureID: command.featureID)); return
-            default: throw TeXFailure(code: .unsupportedFeature, message: "Command recipe/arguments not implemented", range: token.range)
+            default: throw TeXFailure(code: .unsupportedFeature, message: "Unsupported command arguments", range: token.range)
             }
         }
         if phase == 1 {

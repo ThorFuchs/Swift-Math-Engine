@@ -228,9 +228,7 @@ final class TeXTextFrame: TeXParseFrame {
                 let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy {
                     [0x00a3, 0x00e9, 0x00fc, 0x03b1].contains($0.value) || SharedTextUnicodeV12.scalars.contains($0.value)
                 }
-                guard safeASCII || selectedUnicode else {
-                    throw p.failure(.unsupportedFeature, "Text token is outside the bounded text selection")
-                }
+                guard safeASCII || selectedUnicode else { throw p.unknownInput(spelling, mode: "text") }
                 logical = spelling; kind = .ordinary
             }
             let span = try source.span(token.spellingRange.lowerBound..<p.tokens[p.cursor + consumed - 1].spellingRange.upperBound)

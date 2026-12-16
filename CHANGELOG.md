@@ -4,6 +4,11 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Changed
+
+- A command that KaTeX does not define either fails with KaTeX's message, "Undefined control sequence: \foo", and the code `invalidSyntax` instead of `unsupportedFeature`. A command that KaTeX defines but the engine does not support in that place says so ("\frac is not supported in text mode"), and an unsupported character is named with its code point ("Unsupported character in text mode: 試 (U+8A66)").
+- Diagnostics no longer use the engine's internal vocabulary (release codenames such as "W26", "selection", "registry", "slice"); about sixty messages of the parser are reworded, for example "Unsupported array column specification" or "No such environment: foo". A character without metrics in the KaTeX fonts is reported as in KaTeX: "No character metrics for '|' (U+007C) in style 'Main-Italic'".
+
 ### Fixed
 
 - `\cdots` followed by a closing delimiter or punctuation (`)`, `]`, `\}`, `\rangle`, `\right`, `\bigr`, `,`, `;`, `.` and the rest of KaTeX's `spaceAfterDots`) was rejected as unsupported in every output, and so were `\dotsb`, `\dotsm` and `\dotsi`, which go through `\cdots`. Everyday formulas such as `a_1,\cdots,a_n` or `(x_1,\cdots,x_n)` failed. As in KaTeX, these dots are now followed by a thin space.

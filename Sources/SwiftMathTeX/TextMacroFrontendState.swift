@@ -251,14 +251,14 @@ final class TextMacroFrontendState {
             throw TextMacroArgumentError.mismatchedArenaToken(token.id)
         }
         guard RelationBuiltinDefinition.names.contains(where: { $0.utf8.elementsEqual(token.spelling.utf8) }) else {
-            throw ContractError.invalid("Relation binding requires an actual selected relation token")
+            throw ContractError.invalid("Expected a relation")
         }
         try work.charge(.tokens)
         lifecycle.append(.directRelation(node: node, tokenID: token.id, scope: scopeIDs.last))
     }
     func recordLimitControl(node: NodeID, token: TextMacroTokenReference) throws {
         guard let known = arena[token.id], known == token, ["\\limits", "\\nolimits"].contains(token.spelling) else {
-            throw ContractError.invalid("Limit control is not an actual selected token")
+            throw ContractError.invalid("Limit controls must follow an operator")
         }
         try work.charge(.tokens)
         lifecycle.append(.limitControl(node: node, tokenID: token.id, scope: scopeIDs.last))
@@ -316,7 +316,7 @@ final class TextMacroFrontendState {
     }
     func recordStructure(node: NodeID, commandID: UInt32) throws {
         guard let token = arena[commandID], ["\\frac", "\\sqrt"].contains(where: { token.spelling.utf8.elementsEqual($0.utf8) }) else {
-            throw ContractError.invalid("Structure command is not an actual selected token")
+            throw ContractError.invalid("Unexpected command")
         }
         try work.charge(.tokens)
         lifecycle.append(.structure(node: node, commandID: commandID, scope: scopeIDs.last))
@@ -392,7 +392,7 @@ final class TextMacroFrontendState {
             }
             if (builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)))
                 || (textMode && token.spelling == "\\TextOrMath") {
-                guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Selected expansion did not advance") }
+                guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Macro expansion did not advance") }
                 continue
             }
             guard case .authored = namespace.lookup(token.spelling) else { return token }
@@ -500,7 +500,7 @@ final class TextMacroFrontendState {
         else if command.spelling == "\\edef" { global = false }
         else if command.spelling == "\\xdef" { global = true }
         else if isCommand { global = false }
-        else { throw ContractError.invalid("Expected a selected definition primitive") }
+        else { throw ContractError.invalid("Expected \\def, \\gdef, \\edef, \\xdef, \\let or \\futurelet") }
         global = global || forceGlobal
         expanded = command.spelling == "\\edef" || command.spelling == "\\xdef"
         try work.charge(.tokens)
@@ -521,7 +521,7 @@ final class TextMacroFrontendState {
         }
         if expanded {
             guard expandedControls || definition.terminalInsertedBraceID == nil else {
-                throw ContractError.invalid("Expanded definition with terminal hash is not selected")
+                throw ContractError.invalid("A macro body cannot end with #")
             }
             // Selected finite slice: authored macros can expand, while remaining
             // control sequences are refused until their expansion semantics are ported.
@@ -618,7 +618,7 @@ final class TextMacroFrontendState {
         var output: [TextMacroTokenReference] = []
         while let next = stream.peek() {
             if builtinControls && isSelectedBuiltin(next.spelling) && !isAuthored(next.spelling) {
-                guard try expandSelectedOnce(in: &stream) else { throw ContractError.invalid("Selected expansion did not advance") }
+                guard try expandSelectedOnce(in: &stream) else { throw ContractError.invalid("Macro expansion did not advance") }
                 continue
             }
             guard let token = try stream.pop(work: &work) else { throw ContractError.invalid("Missing macro token") }
@@ -647,7 +647,7 @@ final class TextMacroFrontendState {
                     && !KaTeX0191BuiltinMacros.contains(token.spelling)
                 if rejectUnexpandedControls && ((token.spelling.hasPrefix("\\") && !selectedInert)
                     || (selectedControls && KaTeX0191BuiltinMacros.contains(token.spelling))) {
-                    throw ContractError.invalid("Expanded definition contains an unselected control sequence")
+                    throw ContractError.invalid("Macro body uses an unsupported command")
                 }
                 try work.charge(.tokens)
                 if selectedControls { try work.charge(.referenceMaxExpand) }
@@ -717,7 +717,7 @@ final class TextMacroFrontendState {
             }
             if !frames.isEmpty {
                 if KaTeX0191BuiltinMacros.contains(head.spelling) || (head.spelling.hasPrefix("\\") && !KaTeX0191DefinedControls.contains(head.spelling)) {
-                    throw ContractError.invalid("Expandafter target is undefined or an unselected builtin")
+                    throw ContractError.invalid("\\expandafter needs a defined macro")
                 }
             }
             break

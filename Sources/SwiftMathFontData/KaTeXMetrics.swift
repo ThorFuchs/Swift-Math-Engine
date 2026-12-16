@@ -2,6 +2,13 @@ import SwiftMathModel
 
 /// Explicit compatibility faces, not aliases or a fallback catalogue.
 package enum KaTeXFace: String, CaseIterable, Sendable {
+    /// A character for a message, as KaTeX's "No character metrics for 'x'".
+    package static func quoted(_ scalar: UInt32) -> String {
+        let hex = String(scalar, radix: 16, uppercase: true)
+        let code = "U+" + String(repeating: "0", count: max(0, 4 - hex.count)) + hex
+        guard let character = UnicodeScalar(scalar), !character.properties.isWhitespace else { return code }
+        return "'" + String(character) + "' (" + code + ")"
+    }
     case main = "Main-Regular", mathItalic = "Math-Italic"
     case size1 = "Size1-Regular", size2 = "Size2-Regular"
     case size3 = "Size3-Regular", size4 = "Size4-Regular"

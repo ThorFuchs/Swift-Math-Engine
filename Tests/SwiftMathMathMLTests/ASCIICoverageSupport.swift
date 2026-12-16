@@ -125,7 +125,7 @@ enum ASCIICoverage {
             try RegistryCoverage.require(try input.sources.primary.utf16Range(span) == (span.start - unicodeDelta)..<(span.end - unicodeDelta), "ASCII UTF16 range")
         }
         try RegistryCoverage.require(try JSONDecoder().decode(ValidatedNotationDocument.self, from: InspectionEncoding.encode(actual)) == actual, "ASCII roundtrip")
-        for (id, source, code) in [("syntax", "Q^^f", Diagnostic.Code.invalidSyntax), ("unsupported", "\\B05unknown", .unsupportedFeature)] {
+        for (id, source, code) in [("syntax", "Q^^f", Diagnostic.Code.invalidSyntax), ("undefined", "\\B05unknown", .invalidSyntax)] {
             let bad = try request(id: id, source: source, registry: registry, mode: mode)
             guard case .rejected(let errors) = try compiler.compile(bad), errors.first?.code == code else {
                 throw ContractError.invalid("ASCII exclusion class changed")

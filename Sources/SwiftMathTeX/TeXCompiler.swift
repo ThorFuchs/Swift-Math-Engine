@@ -50,7 +50,7 @@ package struct TeXCompiler: CompatibilityCompiling {
             return reject(.resourceMismatch, "Compiler requires the W24 everyday registry or an ordinary registry", 0..<0)
         }
         guard request.sources.definitions.isEmpty else {
-            return reject(.unsupportedFeature, "Author macro-definition sources are not admitted by this slice", 0..<0)
+            return reject(.unsupportedFeature, "Macro definitions are not supported here", 0..<0)
         }
         var parser: CompatibilityParser?
         do {
@@ -182,6 +182,19 @@ final class CompatibilityParser {
     func failure(_ code: Diagnostic.Code, _ message: String) -> TeXFailure {
         .init(code: code, message: message, range: currentRange)
     }
+    /// The failure for a token that neither the parser nor the symbol tables
+    /// know: KaTeX's "Undefined control sequence" for a command that KaTeX
+    /// does not define either, otherwise the command or character by name.
+    func unknownInput(_ spelling: String, mode: String) -> TeXFailure {
+        if spelling.count > 1, spelling.hasPrefix("\\") {
+            guard KaTeX0191DefinedControls.contains(spelling) else {
+                return failure(.invalidSyntax, "Undefined control sequence: " + spelling)
+            }
+            return failure(.unsupportedFeature, spelling + " is not supported in " + mode + " mode")
+        }
+        let codes = spelling.unicodeScalars.map { "U+" + String($0.value, radix: 16, uppercase: true).leftPadded(to: 4) }
+        return failure(.unsupportedFeature, "Unsupported character in " + mode + " mode: " + spelling + " (" + codes.joined(separator: " ") + ")")
+    }
     func span(of id: NodeID) -> SourceSpan { builder.nodes[Int(id.rawValue)].origin.spans[0] }
     func append(_ kind: NotationKind, _ range: Range<Int>, recipe: String? = nil) throws -> NodeID {
         try builder.append(kind, origin: .init(spans: [request.sources.primary.span(range)], recipeID: recipe))
@@ -257,4 +270,8 @@ final class FontRecipeIndexCache: @unchecked Sendable {
         lock.lock(); indexes[registry] = (recipeIDs, index); lock.unlock()
         return index
     }
+}
+
+private extension String {
+    func leftPadded(to width: Int) -> String { String(repeating: "0", count: max(0, width - count)) + self }
 }

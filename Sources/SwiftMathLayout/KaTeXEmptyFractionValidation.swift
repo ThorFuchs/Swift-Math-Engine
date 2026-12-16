@@ -23,7 +23,7 @@ package enum KaTeXEmptyFractionValidation {
               draft.registry == (try W24Contract.sourceRegistry),
               draft.sources.primary.profile == W24Contract.sourceProfile,
               draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer) else {
-            throw ContractError.invalid("Everyday blank validation requires exact W24 profile/producer/source/resource identity")
+            throw ContractError.invalid("Everyday blank validation requires profile/producer/source/resource identity")
         }
         guard case .katexCompatibility = expectedResources.resolution else {
             throw ContractError.invalid("Everyday blank validation requires actual compatibility resources")

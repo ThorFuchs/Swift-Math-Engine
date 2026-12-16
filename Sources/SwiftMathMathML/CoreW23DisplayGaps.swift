@@ -44,11 +44,11 @@ enum CoreW23DisplayGaps {
     private static func rational(_ length: TableLength) throws -> Rational {
         let value = length.value
         guard value.isFinite, abs(value) <= AuthoringContract.maximumLengthMagnitude else {
-            throw Failure(message: "W23 display gap exceeds the finite authored domain")
+            throw Failure(message: "Display gap exceeds the finite authored domain")
         }
         let recovered = (value * 1_000_000).rounded(.toNearestOrEven)
         guard Double(Int64(recovered)) / 1_000_000 == value else {
-            throw Failure(message: "W23 display gap requires its exact six-decimal authored value")
+            throw Failure(message: "Display gap requires its exact six-decimal authored value")
         }
         let raw = Int64(recovered)
         switch length.unit {
@@ -98,7 +98,7 @@ enum CoreW23DisplayGaps {
         for distance in authoring.rowDistances {
             guard distance.row >= 0, distance.row < rows.count,
                   byRow[distance.row] == nil, !distance.origin.spans.isEmpty else {
-                throw Failure(message: "W23 display gap requires a unique retained row and original owner provenance")
+                throw Failure(message: "Display gap requires a unique retained row and original owner provenance")
             }
             byRow[distance.row] = distance
         }
@@ -110,7 +110,7 @@ enum CoreW23DisplayGaps {
             let adjustment = (index + 1 < rows.count ? jot : Rational(0))
                 .adding(gap.n < 0 ? gap : Rational(0))
             guard rowDepth.adding(adjustment).n >= 0 else {
-                throw Failure(message: "W23 negative row gap would require depth below zero; no clamped or dropped-gap output is emitted")
+                throw Failure(message: "MathML cannot show a negative row distance larger than the row depth")
             }
             let (depthToken, a) = try strutDepth.token()
             let (adjustmentToken, b) = try adjustment.token(signed: true)
@@ -152,13 +152,13 @@ enum CoreW26TableRules {
     static func plan(rows: [[NodeID]], intent: TableIntent) throws -> Plan {
         guard let authoring = intent.authoring, !rows.isEmpty,
               !intent.columnAlignments.isEmpty else {
-            throw Failure(message: "W26 table-rule carrier requires nonempty retained rows and columns")
+            throw Failure(message: "Table-rule carrier requires nonempty retained rows and columns")
         }
         func collect(_ rules: [TableRule], maximum: Int) throws -> [Int: Carrier] {
             var result: [Int: [TableRuleStyle]] = [:]
             for rule in rules {
                 guard (0...maximum).contains(rule.boundary), !rule.origin.spans.isEmpty else {
-                    throw Failure(message: "W26 table rule requires its original on-grid boundary and owner provenance")
+                    throw Failure(message: "Table rule requires its original on-grid boundary and owner provenance")
                 }
                 result[rule.boundary, default: []].append(rule.style)
             }
@@ -173,7 +173,7 @@ enum CoreW26TableRules {
         let outer = horizontal[0] != nil || horizontal[rows.count] != nil
             || vertical[0] != nil || vertical[intent.columnAlignments.count] != nil
         guard !outer || !authoring.rowDistances.contains(where: { $0.row == rows.count - 1 && $0.length.value < 0 }) else {
-            throw Failure(message: "W26 negative trailing row distance with an outer rule requires a separately reviewed frame policy")
+            throw Failure(message: "MathML cannot show a negative row distance after the last row of a table with an outer rule")
         }
         return .init(horizontal: horizontal, vertical: vertical,
                      rowCount: rows.count, columnCount: intent.columnAlignments.count)

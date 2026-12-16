@@ -12,13 +12,13 @@ extension CompatibilityParser {
               }) == true else { return nil }
         guard operatorNameBodyDepth == 0 else {
             throw TeXFailure(code: .unsupportedFeature,
-                message: "Finite negated relations are outside the selected operator-name text subset",
+                message: "Negated relations are not supported in \\operatorname",
                 range: token.spellingRange)
         }
         let definition = try RelationBuiltinDefinition(macroName: spelling)
         let range = token.spellingRange
         guard definition.expansionSteps <= request.budgets.expansionSteps - expansionCount else {
-            throw TeXFailure(code: .resourceExhausted, message: "Finite relation expansion budget exhausted", range: range)
+            throw TeXFailure(code: .resourceExhausted, message: "Relation expansion exceeds the work budget", range: range)
         }
         // Every occurrence charges its complete canonical macro closure. Each
         // independent helper definition's bytes are charged once per call/key.
@@ -28,7 +28,7 @@ extension CompatibilityParser {
         for source in definition.definitionSources where !relationDefinitionKeys.contains(source.key) {
             guard source.text.utf8.count <= available else {
                 throw TeXFailure(code: .resourceExhausted,
-                    message: "Finite relation definition byte budget exhausted", range: range)
+                    message: "Relation definitions exceed the work budget", range: range)
             }
             available -= source.text.utf8.count
             fresh.append(source.key)

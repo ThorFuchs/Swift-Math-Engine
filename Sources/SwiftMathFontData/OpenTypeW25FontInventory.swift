@@ -40,9 +40,9 @@ package struct OpenTypeW25FontInventory: Encodable, Sendable {
         var records: [Accent] = [], work = raw.workEntries, seen = Set<GlyphID>()
         let byScalar = Dictionary(uniqueKeysWithValues:raw.scalars.map { ($0.logicalScalar,$0) })
         for scalar in OpenTypeW25Contract.accentScalars.sorted() {
-            guard work < 100_000 else { throw OpenTypeDecodeFailure.budget("W25 physical accent work") }
+            guard work < 100_000 else { throw OpenTypeDecodeFailure.budget("Physical accent work") }
             work += 1
-            guard let entry = byScalar[scalar] else { throw ContractError.invalid("W25 accent outside selected logical inventory") }
+            guard let entry = byScalar[scalar] else { throw ContractError.invalid("Accent outside selected logical inventory") }
             guard let glyph = entry.glyph else {
                 records.append(.init(logicalScalar:scalar,glyph:nil,topAttachment:nil,hasHorizontalConstruction:false))
                 continue
@@ -52,12 +52,12 @@ package struct OpenTypeW25FontInventory: Encodable, Sendable {
                 topAttachment:data.topAccentAttachment(of:glyph),hasHorizontalConstruction:construction != nil))
             if let c = construction, seen.insert(glyph).inserted {
                 let count = 1+c.variants.count+(c.assembly?.parts.count ?? 0)
-                guard count <= 100_000-work else { throw OpenTypeDecodeFailure.budget("W25 horizontal construction work") }
+                guard count <= 100_000-work else { throw OpenTypeDecodeFailure.budget("Horizontal construction work") }
                 work += count; horizontal.append(c)
                 physical.insert(c.key.baseGlyph); physical.formUnion(c.variants.map(\.glyph))
                 physical.formUnion(c.assembly?.parts.map(\.glyph) ?? [])
                 guard physical.count <= OpenTypeW23FontInventory.maximumPhysicalGlyphs else {
-                    throw OpenTypeDecodeFailure.budget("W25 selected physical closure")
+                    throw OpenTypeDecodeFailure.budget("Selected physical closure")
                 }
             }
         }

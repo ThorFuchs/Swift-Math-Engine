@@ -612,7 +612,7 @@ private enum M26Contract {
 
 @Test func m26T1RepeatedRulesArrayDistancesAndNegativeTrailingFramesStayExplicitWithRecovery() throws {
     var run = try M26Contract.run("T1-negative-recovery")
-    let cases = [(#"\begin{align*}\hline a&=b\\[-1pt]\end{align*}"#, "negative trailing row distance")]
+    let cases = [(#"\begin{align*}\hline a&=b\\[-1pt]\end{align*}"#, "negative row distance after the last row")]
     for (index, pair) in cases.enumerated() {
         let stem = "unsupported-\(index)"
         let document = try run.compile(pair.0, stem: stem)

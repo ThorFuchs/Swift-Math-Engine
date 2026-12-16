@@ -72,7 +72,7 @@ extension CompatibilityParser {
             case "r": result.append(.right)
             case "|" where authoringContext:
                 guard rules.last?.boundary != result.count || authoringSelection?.permitsRepeated == true else {
-                    throw failure(.unsupportedFeature, "Repeated preamble rules are reserved to stretch")
+                    throw failure(.unsupportedFeature, "Repeated column rules are not supported in this environment")
                 }
                 guard rules.count < AuthoringContract.maximumRuleRecords else { throw failure(.resourceExhausted, "Table rule budget exhausted") }
                 try authoringRepeatedBoundaryBudget(rules, boundary: result.count, at: cursor)
@@ -81,7 +81,7 @@ extension CompatibilityParser {
                     origin: .init(spans: [try request.sources.primary.span(tokens[cursor].spellingRange)], recipeID: "W14.authoring.vertical-rule.v1")))
             case ":" where authoringContext && authoringSelection?.permitsDashed == true:
                 guard rules.last?.boundary != result.count || authoringSelection?.permitsRepeated == true else {
-                    throw failure(.unsupportedFeature, "Repeated preamble rules are reserved to stretch")
+                    throw failure(.unsupportedFeature, "Repeated column rules are not supported in this environment")
                 }
                 guard rules.count < AuthoringContract.maximumRuleRecords else { throw failure(.resourceExhausted, "Table rule budget exhausted") }
                 try authoringRepeatedBoundaryBudget(rules, boundary: result.count, at: cursor)
@@ -89,9 +89,9 @@ extension CompatibilityParser {
                 rules.append(.init(boundary: result.count, style: .dashed,
                     origin: .init(spans: [try request.sources.primary.span(tokens[cursor].spellingRange)], recipeID: "W14.authoring.vertical-rule.v1")))
             case "|", ":", "@", "*", "{", "\\hline", "\\hdashline":
-                throw failure(.unsupportedFeature, "Array rules, repetition and preamble modifiers are unselected")
+                throw failure(.unsupportedFeature, "Unsupported array column specification")
             case "p" where authoringContext:
-                throw failure(.unsupportedFeature, "Paragraph columns are unselected")
+                throw failure(.unsupportedFeature, "Paragraph columns (p, m, b) are not supported")
             default:
                 throw failure(token.hasPrefix("\\") ? .unsupportedFeature : .invalidSyntax, "Unknown array column alignment")
             }
@@ -149,7 +149,7 @@ extension CompatibilityParser {
             }
             let n = Int(digit - 48), maximum = TableContract.maximumColumns / 2
             guard value <= (maximum - n) / 10 else {
-                throw failure(.resourceExhausted, "Alignedat pair count exceeds the finite column budget")
+                throw failure(.resourceExhausted, "Too many columns for alignedat")
             }
             value = value * 10 + n; digits += 1; cursor += 1
         }
@@ -238,7 +238,7 @@ extension CompatibilityParser {
                 guard atRowBoundary else { throw environmentFailure(.invalidSyntax, "Table rule is inside a mathematical cell", at: i) }
                 guard token == "\\hline" || authoringSelection?.permitsDashed == true,
                       horizontal.last?.boundary != rows.count || authoringSelection?.permitsRepeated == true else {
-                    throw environmentFailure(.unsupportedFeature, "Dashed or repeated rules are reserved to stretch", at: i)
+                    throw environmentFailure(.unsupportedFeature, "Dashed or repeated rules are not supported in this environment", at: i)
                 }
                 guard horizontal.count < AuthoringContract.maximumRuleRecords else {
                     throw environmentFailure(.resourceExhausted, "Table rule budget exhausted", at: i)
@@ -260,7 +260,7 @@ extension CompatibilityParser {
                 braces -= 1
             } else if exposed, token == "&" || token == "\\\\" || (authoringContext && authoringSelection?.permitsCr == true && token == "\\cr") {
                 if singleRow, token == "\\\\" || token == "\\cr" {
-                    throw environmentFailure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy", at: i)
+                    throw environmentFailure(.unsupportedFeature, "Line breaks are not allowed in this environment", at: i)
                 }
                 if token == "&", let maximumColumns, row.count + 1 >= maximumColumns {
                     throw environmentFailure(.invalidSyntax, "Too many tab characters in this display environment", at: i)
@@ -277,7 +277,7 @@ extension CompatibilityParser {
                 var after = i + 1
                 if token == "\\\\" || token == "\\cr" {
                     if token == "\\\\", i + 1 < limit, text(at: i + 1) == "[" {
-                        guard authoringContext else { throw environmentFailure(.unsupportedFeature, "Explicit table row distance is unselected", at: i + 1) }
+                        guard authoringContext else { throw environmentFailure(.unsupportedFeature, "Row distances are not supported in this environment", at: i + 1) }
                         let distance = try authoringDistance(after: i)
                         distances.append(.init(row: rows.count, length: distance.length, origin: distance.origin))
                         after = distance.after
@@ -298,7 +298,7 @@ extension CompatibilityParser {
         let start = currentRange.lowerBound
         let name = try environmentName(at: cursor)
         guard let environment = registry.tableEnvironment(named: name.name) else {
-            throw failure(.unsupportedFeature, "Environment is outside the explicit primary selection: " + name.name)
+            throw failure(.unsupportedFeature, "No such environment: " + name.name)
         }
         if environment == .cd {
             // cd.ts validateAmsEnvironmentContext.
@@ -309,10 +309,10 @@ extension CompatibilityParser {
                 start: start, rootRecipe: "table:CD", depth: depth, displayProvenance: nil, ownsEnvironment: true)
         }
         if environment.isDisplayEnvironment {
-            guard featureContext else { throw failure(.unsupportedFeature, "Display environment requires its separate source selection") }
+            guard featureContext else { throw failure(.unsupportedFeature, "This environment is not supported here") }
             guard request.mode == .display else { throw failure(.invalidSyntax, "This authored environment requires display mode") }
             guard try request.sources.primary.slice(request.sources.primary.span(name.nameRange)) == "{" + environment.rawValue + "}" else {
-                throw failure(.unsupportedFeature, "Nonliteral display environment name is outside the finite provenance contract")
+                throw failure(.unsupportedFeature, "Environment names must be written out in \\begin")
             }
         }
         cursor = name.after
@@ -344,7 +344,7 @@ extension CompatibilityParser {
                 throw failure(.invalidSyntax, "Missing original display end spans")
             }
             guard try request.sources.primary.slice(request.sources.primary.span(endName)) == "{" + environment.rawValue + "}" else {
-                throw failure(.unsupportedFeature, "Nonliteral display end name is outside the finite provenance contract")
+                throw failure(.unsupportedFeature, "Environment names must be written out in \\end")
             }
             provenance = try .init(beginCommand: request.sources.primary.span(tokens[commandIndex].spellingRange),
                 beginName: request.sources.primary.span(name.nameRange), endCommand: request.sources.primary.span(endCommand),
@@ -489,7 +489,7 @@ extension CompatibilityParser {
         guard let owner, let delimiters else { return table }
         func endpoint(_ spelling: String, _ side: DelimiterSide, _ atomClass: AtomClass, _ at: Int) throws -> NodeID {
             guard let definition = registry.delimiterDefinition(for: spelling) else {
-                throw failure(.resourceMismatch, "Table delimiter is missing from selection")
+                throw failure(.resourceMismatch, "Unsupported delimiter for this environment")
             }
             return try builder.append(.atom(text: definition.logicalText.isEmpty ? "." : definition.logicalText,
                 role: .symbol, atomClass: atomClass, variant: .normal),

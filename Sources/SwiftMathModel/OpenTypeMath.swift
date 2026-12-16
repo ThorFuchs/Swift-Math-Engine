@@ -178,7 +178,7 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
               document.draft.atomContractRevision == FeatureContract.revision,
               document.draft.registry == (try W24Contract.sourceRegistry),
               document.draft.sources.primary.profile == W24Contract.sourceProfile else {
-            throw ContractError.invalid("Foreign W24 semantic/source binding")
+            throw ContractError.invalid("Foreign semantic/source binding")
         }
         guard atoms.count <= document.budgets.nodes else { throw ContractError.limitExceeded("OpenType projection nodes") }
         var expected: [NodeID: NotationNode] = [:], expectedDelimiters: [NodeID: NotationNode] = [:]
@@ -202,7 +202,7 @@ package struct OpenTypeSemanticProjection: Codable, Hashable, Sendable {
                 }
             case .largeOperator:
                 guard atom.atomClass == .operator, atom.variant == .normal else {
-                    throw ContractError.invalid("W23 symbolic operator intent mismatch")
+                    throw ContractError.invalid("Symbolic operator intent mismatch")
                 }
             default: throw ContractError.invalid("O1 atom identity/class/variant mismatch")
             }

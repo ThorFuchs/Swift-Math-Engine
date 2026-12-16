@@ -20,12 +20,12 @@ extension CompatibilityParser {
             throw TeXFailure(code: .unsupportedFeature, message: "No selected finite recipe for the pinned font companion", range: range)
         }
         guard expansionCount < request.budgets.expansionSteps else {
-            throw TeXFailure(code: .resourceExhausted, message: "Pinned built-in expansion budget exhausted", range: range)
+            throw TeXFailure(code: .resourceExhausted, message: "Built-in macro expansion exceeds the work budget", range: range)
         }
         if !pinnedDefinitions.contains(definition.macroName) {
             let bytes = definition.replacement.text.utf8.count
             guard bytes <= remainingDefinitionBytes else {
-                throw TeXFailure(code: .resourceExhausted, message: "Pinned built-in definition byte budget exhausted", range: range)
+                throw TeXFailure(code: .resourceExhausted, message: "Built-in macros exceed the work budget", range: range)
             }
             remainingDefinitionBytes -= bytes; pinnedDefinitions.insert(definition.macroName)
         }
@@ -46,7 +46,7 @@ extension CompatibilityParser {
         if let definition = symbol.builtinAlias {
             guard definition.recipe != .dualOutputDotless || (featureContext
                 && featureContext) else {
-                throw TeXFailure(code: .resourceMismatch, message: "Dotless alias requires its exact additive feature selection", range: token.spellingRange)
+                throw TeXFailure(code: .resourceMismatch, message: "Unsupported dotless letter", range: token.spellingRange)
             }
             // Registry admission validated the exact finite definition/target.
             // Lower its declared atom, never reparse arbitrary wrapper text.
@@ -54,12 +54,12 @@ extension CompatibilityParser {
             // definition coordinates belong to the independent pinned source.
             range = token.spellingRange
             guard expansionCount < request.budgets.expansionSteps else {
-                throw TeXFailure(code: .resourceExhausted, message: "Pinned built-in expansion budget exhausted", range: range)
+                throw TeXFailure(code: .resourceExhausted, message: "Built-in macro expansion exceeds the work budget", range: range)
             }
             if !pinnedDefinitions.contains(definition.macroName) {
                 let bytes = definition.replacement.text.utf8.count
                 guard bytes <= remainingDefinitionBytes else {
-                    throw TeXFailure(code: .resourceExhausted, message: "Pinned built-in definition byte budget exhausted", range: range)
+                    throw TeXFailure(code: .resourceExhausted, message: "Built-in macros exceed the work budget", range: range)
                 }
                 remainingDefinitionBytes -= bytes
                 pinnedDefinitions.insert(definition.macroName)
@@ -82,7 +82,7 @@ extension CompatibilityParser {
         if registry.isW24EverydaySource, spelling.utf8.elementsEqual(W24Contract.intrinsicAlphaInput.utf8) {
             guard alphabet == nil || alphabet == .normal else {
                 throw TeXFailure(code: .unsupportedFeature,
-                    message: "Intrinsic mathematical alpha permits only its selected normal alphabet",
+                    message: "This letter cannot take a math font",
                     range: range)
             }
             guard symbol.id == W24Contract.intrinsicAlphaSymbolID,
@@ -116,7 +116,7 @@ extension CompatibilityParser {
             } else { recipe = try fontRecipes[FontRecipeKey(source: source, alphabet: requested)] }
             if requested != nil || symbol.fontRecipeID != nil {
                 guard let recipe else {
-                    throw TeXFailure(code: .unsupportedFeature, message: "No selected finite font recipe for this source atom/alphabet", range: range)
+                    throw TeXFailure(code: .unsupportedFeature, message: "This symbol is not available in this font", range: range)
                 }
                 let atom = try builder.append(.atom(text: recipe.physicalText, role: source.role,
                     atomClass: source.atomClass, variant: source.variant), origin: origin, fontRecipe: recipe)
@@ -135,7 +135,7 @@ extension CompatibilityParser {
     @inline(never)
     func declaredSum(token: TeXToken, spelling: String, featureID: String) throws -> NodeID {
         guard let symbol = symbols[Array(spelling.utf8)], let limits = symbol.limits else {
-            throw failure(.resourceMismatch, "Missing admitted sum declaration")
+            throw failure(.resourceMismatch, "Missing \\sum")
         }
         return try append(.largeOperator(symbolID: symbol.id, text: symbol.text, limits: limits),
                           token.range, recipe: featureID)

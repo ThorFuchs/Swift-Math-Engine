@@ -4,9 +4,9 @@ import SwiftMathModel
 
 extension RegistrySnapshot {
     package static func w24EverydaySourceManifestData() throws -> Data {
-        guard let url = Bundle.module.url(forResource:"e24-everyday-source-v1",withExtension:"json") else { throw ContractError.invalid("Missing W24 selected source") }
+        guard let url = Bundle.module.url(forResource:"e24-everyday-source-v1",withExtension:"json") else { throw ContractError.invalid("Missing selected source") }
         let data = try Data(contentsOf:url)
-        guard Digest.hex(Digest.sha256(data)) == W24Contract.registryDigest else { throw ContractError.invalid("Changed W24 selected source bytes") }
+        guard Digest.hex(Digest.sha256(data)) == W24Contract.registryDigest else { throw ContractError.invalid("Changed selected source bytes") }
         return data
     }
     package static func w24EverydaySource() throws -> Self {
@@ -27,11 +27,11 @@ extension RegistrySnapshot {
         guard identity == (try W24Contract.sourceRegistry),manifest.schemaVersion == W24Contract.schemaVersion,
               manifest.w24Practical == W24SourceSelection(),
               manifest.sourceProfile == W24Contract.sourceProfile,manifest.upstreamCommit == W24Contract.katexCommit else {
-            throw ContractError.invalid("W24 registry/source/declaration mismatch")
+            throw ContractError.invalid("Registry/source/declaration mismatch")
         }
         let canonical = try JSONDecoder().decode(RegistryManifest.self,from:w24EverydaySourceManifestData())
         let e = JSONEncoder();e.outputFormatting = [.sortedKeys]
-        guard try e.encode(manifest) == e.encode(canonical) else { throw ContractError.invalid("W24 registry differs from selected bytes") }
+        guard try e.encode(manifest) == e.encode(canonical) else { throw ContractError.invalid("Registry differs from selected bytes") }
     }
 }
 

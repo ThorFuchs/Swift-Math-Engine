@@ -10,7 +10,7 @@ enum CoreConvergenceLength {
     static func serialize(_ length: FeatureLength, style: MathStyle) throws -> Result {
         let value = length.value
         guard value.isFinite, value > 0, value <= 1_000_000 else {
-            throw Failure(message: "Positive fraction length is outside the finite W19 numeric domain")
+            throw Failure(message: "Positive fraction length is outside the numeric domain")
         }
         let recovered = (value * 1_000_000).rounded(.toNearestOrEven)
         guard recovered > 0, Double(UInt64(recovered)) / 1_000_000 == value else {
@@ -43,7 +43,7 @@ enum CoreConvergenceLength {
         let n = (numerator / a).multipliedReportingOverflow(by: ratio.0 / b)
         let d = (denominator / b).multipliedReportingOverflow(by: ratio.1 / a)
         guard !n.overflow, !d.overflow else {
-            throw Failure(message: "W19 logical rational conversion exceeds its integer work bound")
+            throw Failure(message: "Logical rational conversion exceeds its integer work bound")
         }
         return try decimal(numerator: n.partialValue, denominator: d.partialValue)
     }
@@ -51,9 +51,9 @@ enum CoreConvergenceLength {
     /// Integer long division avoids a binary-float or locale/exponent formatter.
     /// Full-width remainder multiplication is bounded to exactly eighteen steps.
     static func decimal(numerator: UInt64, denominator: UInt64) throws -> Result {
-        guard numerator > 0, denominator > 0 else { throw Failure(message: "W19 rational must be positive") }
+        guard numerator > 0, denominator > 0 else { throw Failure(message: "Rational must be positive") }
         var whole = numerator / denominator, remainder = numerator % denominator
-        guard whole < 1_000_000_000 else { throw Failure(message: "W19 em value exceeds the finite output domain") }
+        guard whole < 1_000_000_000 else { throw Failure(message: "Em value exceeds the finite output domain") }
         var digits: [UInt8] = []
         for _ in 0..<18 {
             let division = denominator.dividingFullWidth(remainder.multipliedFullWidth(by: 10))
@@ -70,12 +70,12 @@ enum CoreConvergenceLength {
                 if index == 0 { whole += 1 }
             }
         }
-        guard whole < 1_000_000_000 else { throw Failure(message: "W19 rounded em value exceeds the finite output domain") }
+        guard whole < 1_000_000_000 else { throw Failure(message: "Rounded em value exceeds the finite output domain") }
         while digits.last == 0 { digits.removeLast() }
-        guard whole != 0 || !digits.isEmpty else { throw Failure(message: "Positive W19 em value would underflow to zero") }
+        guard whole != 0 || !digits.isEmpty else { throw Failure(message: "Positive em value would underflow to zero") }
         let fraction = digits.isEmpty ? "" : "." + String(decoding: digits.map { $0 + 48 }, as: UTF8.self)
         let token = String(whole) + fraction + "em"
-        guard token.utf8.count <= 30 else { throw Failure(message: "W19 numeric token bound exceeded") }
+        guard token.utf8.count <= 30 else { throw Failure(message: "Numeric token bound exceeded") }
         return Result(token: token, rounded: rounded)
     }
 
