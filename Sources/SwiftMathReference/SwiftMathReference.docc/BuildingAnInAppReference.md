@@ -23,7 +23,7 @@ for page in catalogue.pages {
 }
 ```
 
-``ReferenceExample/display`` says whether KaTeX's page shows an example in display style; render it the same way.
+``ReferenceExample/mode`` is the style KaTeX's page shows an example in; render it the same way.
 
 ### Show it in SwiftUI
 
@@ -41,7 +41,7 @@ struct SectionView: View {
     var body: some View {
         List(ReferenceCatalogue.katexDocumentation.examples(page: page, section: section)) { example in
             VStack(alignment: .leading, spacing: 6) {
-                MathView(example.source, mode: example.display ? .display : .inline)
+                MathView(example.source, mode: example.mode)
                 Text(example.source).font(.caption.monospaced()).textSelection(.enabled)
             }
         }

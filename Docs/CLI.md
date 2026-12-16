@@ -10,12 +10,13 @@ swift build -c release --product swift-math   # .build/release/swift-math
 ## Commands
 
 ```text
-swift-math check [FILE|-] [--display] [--macro NAME=BODY]...
+swift-math check [FILE|-] [KaTeX options]
 swift-math render [FILE|-] --format mathml|typst|svg|png|pdf [options]
-swift-math version
+swift-math version | --version
+swift-math help | --help
 ```
 
-Both commands read one formula, without math delimiters such as `$`, from `FILE` or from standard input (`-` or no file). One trailing newline is not part of the formula, so `echo` works. The input is UTF-8 and at most 64 KiB.
+Both commands read one formula, without math delimiters such as `$`, from `FILE` or from standard input (`-` or no file). One trailing line end, `\n` or `\r\n`, is not part of the formula, so `echo` works. The input is UTF-8 and at most 64 KiB.
 
 ### check
 
@@ -26,7 +27,7 @@ $ echo '\frac{a}{b' | swift-math check
 error: invalidSyntax at 8..<9: Unterminated math argument; expected }
 ```
 
-`check` takes only `--display` and `--macro`; it exits with status 2 when the formula has a problem.
+`check` parses the formula as `render` does, so it takes KaTeX's render options (the first table below), such as `--macro`, `--trust` or `--max-expand`, but none of the options that choose an output. Its exit status says what kind of problem the formula has (see below).
 
 ### render
 
@@ -51,7 +52,7 @@ KaTeX's render options, for every format:
 | `--display` | Display style instead of inline. |
 | `--macro NAME=BODY` | A macro, as KaTeX's `macros` option, such as `'\RR=\mathbb{R}'`. May be repeated. |
 | `--no-throw` | Draw a formula that does not parse as its source text in the error colour instead of failing (KaTeX's `throwOnError: false`). |
-| `--error-color RGB` | The error colour, `#rgb` or `#rrggbb`; `#cc0000` by default. |
+| `--error-color COLOR` | The error colour, `#rgb` or `#rrggbb` (the `#` may be left out); `#cc0000` by default. |
 | `--trust` | Let `\href`, `\url` and the `\html…` commands take effect (KaTeX's `trust: true`). |
 | `--color-is-text-color` | `\color` takes an argument, as `\textcolor` does. |
 | `--max-size EMS` | Cap every size written in the source at this many ems. |
@@ -82,8 +83,9 @@ For SVG, PNG and PDF:
 | `--size POINTS` | The nominal size, 1 to 512 points (20 by default). |
 | `--padding POINTS` | Space around the formula (2 by default). |
 | `--scale N` | PNG pixels per point, up to 8 (2 by default). |
-| `--color RRGGBB[AA]` | The foreground colour (black by default). |
-| `--background RRGGBB[AA]` | The background of a PNG or SVG (transparent by default). PDF has none. |
+| `--color COLOR` | The foreground colour, `#rgb`, `#rrggbb` or `#rrggbbaa` (the `#` may be left out); black by default. |
+| `--background COLOR` | The background of a PNG or SVG, in the same forms (transparent by default). PDF has none. |
+| `--no-system-fonts` | Fail, with status 3, on a text character that the font lacks (`\text{試}`), instead of drawing it with an installed font. The output is then the same on every system. |
 
 `-o PATH` (or `--output PATH`) writes to a file instead of standard output.
 
@@ -92,7 +94,9 @@ For SVG, PNG and PDF:
 | Status | Meaning |
 | --- | --- |
 | 0 | Success. |
-| 2 | A usage error, or a source that does not parse, is not supported or exceeds a budget. The diagnostics are on standard error. |
-| 3 | The formula parses but cannot be laid out or exported, such as a formula without an exact Typst form under `--strict`. |
-| 4 | The input is larger than 64 KiB. |
+| 2 | A usage error, an input file that cannot be read, or a formula that is not valid KaTeX, such as `\frac{a` or an undefined command. |
+| 3 | A valid formula that the engine does not support, in the source (such as a character outside its fonts) or in the output (such as a formula without an exact Typst form under `--strict`). |
+| 4 | The input is larger than 64 KiB, or the formula exceeds one of the engine's budgets, such as `--max-expand`. |
 | 70 | Drawing or writing the output failed. |
+
+The diagnostics of a formula are on standard error, one per line, as `error: CODE at START..<END: MESSAGE` with the span in UTF-8 bytes; other errors start with `swift-math:`.

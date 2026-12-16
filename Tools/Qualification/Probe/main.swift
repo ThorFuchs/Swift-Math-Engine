@@ -39,7 +39,7 @@ func inkedPixels(_ image: CGImage) throws -> Int {
 let system = ProcessInfo.processInfo.operatingSystemVersionString
 print("system: \(system)")
 let formula = #"\int_0^1 \frac{x^2}{\sqrt{1+x}}\,dx + \left(\sum_{k=1}^n \binom{n}{k}\right) \text{ for } \mathbb{R}"#
-let engine = FormulaRenderer()
+let engine = FormulaRenderer(textFallback: .disabled)
 let backends: [MathFont] = [.kaTeXFonts, .stixTwo, .ibmPlex]
 
 for backend in backends {

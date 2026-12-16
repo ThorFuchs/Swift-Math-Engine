@@ -14,8 +14,7 @@ let nativeLayoutExcludes: [String] = [
     "C04Support.swift",
     "TableGeometryTests.swift",
     "TableRuleExtentRegressionTests.swift",
-    "W24SourceNativeLayoutTests.swift",
-    "W26SourcePhysicalAccentTests.swift",
+    "SourcePhysicalAccentTests.swift",
 ]
 #endif
 
@@ -78,7 +77,7 @@ let package = Package(
         // A formula editor's logic without UI, and KaTeX's documented examples.
         .target(name: "SwiftMathEditing", dependencies: ["SwiftMathLanguageService"]),
         .testTarget(name: "SwiftMathEditingTests", dependencies: ["SwiftMathEditing"]),
-        .target(name: "SwiftMathReference", resources: [.process("Resources")]),
+        .target(name: "SwiftMathReference", dependencies: ["SwiftMathModel"], resources: [.process("Resources")]),
         .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
@@ -140,7 +139,9 @@ package.targets += [
     .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
     .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),
-    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
+    // Finds installed fonts for text characters that the selected fonts lack.
+    .systemLibrary(name: "CFontconfig", pkgConfig: "fontconfig", providers: [.apt(["libfontconfig-dev"])]),
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFontconfig", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
         "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
         "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine"]),
     .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",

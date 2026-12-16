@@ -8,7 +8,7 @@ A formula editor asks ``FormulaEditing`` the same few questions after every edit
 
 ### Create one editing value per formula style
 
-``FormulaEditing/init(display:options:)`` takes the style the formula is drawn in and the render options it is drawn with, so that the editor reports exactly what will not render. It is a value without state; keep one and replace it when the style or the options change.
+``FormulaEditing/init(mode:options:)`` takes the style the formula is drawn in and the render options it is drawn with, so that the editor reports exactly what will not render. It is a value without state; keep one and replace it when the style or the options change.
 
 ### Underline problems and colour the formula
 
@@ -56,7 +56,7 @@ When the person types after a backslash, ask for completions at the cursor and s
 ```swift
 import SwiftMathEditing
 
-let editing = FormulaEditing(display: true)
+let editing = FormulaEditing(mode: .display)
 var text = #"\frac{a}{\sqr"#
 var cursor = text.utf16.count
 if let completion = editing.completions(in: text, at: cursor), let choice = completion.suggestions.first {

@@ -15,15 +15,15 @@ input of it that compiles renders as exact Typst in every mode; approximate when
 one of them is approximate. An intended change is recorded with --update.
 
 PATH defaults to $TYPST, then `typst` on the PATH. Its version must be the one
-TypstMathEngine.typstVersion names.
+TypstEngine.typstVersion names.
 """
 import collections, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.normpath(os.path.join(HERE, '..', '..', 'Docs', 'Coverage', 'ledger-typst.json'))
-ENGINE = os.path.normpath(os.path.join(HERE, '..', '..', 'Sources', 'SwiftMathTypst', 'TypstMathEngine.swift'))
-GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
+ENGINE = os.path.normpath(os.path.join(HERE, '..', '..', 'Sources', 'SwiftMathTypst', 'TypstEngine.swift'))
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'))
 SHOWN = 15
 BATCH = 500
 

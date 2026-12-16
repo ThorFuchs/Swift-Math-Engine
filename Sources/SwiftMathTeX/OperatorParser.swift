@@ -1,5 +1,5 @@
 // KaTeX-derived dispatch/control rules: pinned op.ts, operatorname.ts, Parser.ts.
-// MIT notice and exact third-party pin: TeXLexer.swift / ThirdParty/KaTeX.
+// MIT notice and exact third-party pin: TeXLexer.swift / ThirdParty/KaTeX-0.19.1.
 import Foundation
 import SwiftMathModel
 import SwiftMathCatalog
@@ -26,11 +26,11 @@ extension CompatibilityParser {
 
     func chargeOperatorWork(steps: Int, definition: OperatorBuiltinDefinition?) throws {
         guard steps <= request.budgets.expansionSteps - expansionCount else {
-            throw failure(.resourceExhausted, "Finite operator expansion/helper budget exhausted")
+            throw failure(.resourceExhausted, "Operator expansion exceeds the work budget")
         }
         if let definition, !pinnedDefinitions.contains(definition.macroName) {
             let bytes = definition.replacement.text.utf8.count
-            guard bytes <= remainingDefinitionBytes else { throw failure(.resourceExhausted, "Finite operator definition byte budget exhausted") }
+            guard bytes <= remainingDefinitionBytes else { throw failure(.resourceExhausted, "Operator definitions exceed the work budget") }
             remainingDefinitionBytes -= bytes; pinnedDefinitions.insert(definition.macroName)
         }
         expansionCount += steps
@@ -46,15 +46,17 @@ extension CompatibilityParser {
             let node = builder.nodes[Int(id.rawValue)]
             guard node.negatedRelationIntent == nil else {
                 throw TeXFailure(code: .unsupportedFeature,
-                    message: "Finite negated relations are outside the selected operator-name text subset",
+                    message: "Negated relations are not supported in \\operatorname",
                     range: span(of: id).start..<span(of: id).end)
             }
             guard case .atom(let physical, _, _, _) = node.kind, node.delimiterIntent == nil else { continue }
             let source = node.fontRecipe?.source.text ?? physical
             let normalized = source.replacingOccurrences(of: "−", with: "-").replacingOccurrences(of: "∗", with: "*")
-            guard let glyph = registry.operatorNameGlyph(sourceText: source, normalizedText: normalized, face: .mainRegular) else {
-                throw TeXFailure(code: .unsupportedFeature, message: "No selected exact operator-name leaf recipe", range: span(of: id).start..<span(of: id).end)
-            }
+            // operatorname.ts turns only leaves with text into upright text;
+            // an operator such as \sum, or a symbol that Main Regular does not
+            // draw as text, keeps its own form, as a fraction does.
+            guard node.operatorIntent == nil,
+                  let glyph = registry.operatorNameGlyph(sourceText: source, normalizedText: normalized, face: .mainRegular) else { continue }
             try builder.replace(.init(id: id, kind: .atom(text: source, role: .text, atomClass: .ordinary, variant: .normal),
                 origin: node.origin, operatorNameAtom: .init(sourceText: source, normalizedText: normalized,
                     owner: owner, glyphRecipeID: glyph.id)))
@@ -69,7 +71,7 @@ extension CompatibilityParser {
             invocation: invocation, definition: nil, operatorDefinition: builtin)], recipeID: "finite-operator:" + definition.id)
         let owner = try builder.reserve(origin: origin)
         if definition.id == "\\plim" {
-            guard registry.operatorDefinition(for: "\\operatorname") != nil else { throw failure(.unsupportedFeature, "Plim inner name is outside selection") }
+            guard registry.operatorDefinition(for: "\\operatorname") != nil else { throw failure(.unsupportedFeature, "\\plim is not supported here") }
             let inner = try builder.reserve(origin: origin)
             let body = try compoundNameBody(definition.logicalText, owner: inner, origin: origin)
             try builder.replace(.init(id: inner, kind: .row(body), origin: origin, fontScope: .roman,
@@ -98,7 +100,7 @@ extension CompatibilityParser {
             for scalar in word.unicodeScalars {
                 let text = String(scalar)
                 guard let glyph = registry.operatorNameGlyph(sourceText: text, normalizedText: text, face: .mainRegular) else {
-                    throw failure(.unsupportedFeature, "Finite compound name glyph is outside selection")
+                    throw failure(.unsupportedFeature, "Unsupported character in an operator name")
                 }
                 ids.append(try builder.append(.atom(text: text, role: .text, atomClass: .ordinary, variant: .normal),
                     origin: origin, operatorNameAtom: .init(sourceText: text, normalizedText: text, owner: owner, glyphRecipeID: glyph.id)))

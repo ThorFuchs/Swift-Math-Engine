@@ -9,7 +9,7 @@ import SwiftMathLayout
 struct C13AuthoringEvidence {
     private var sequence = 0
     mutating func emit<T: Encodable>(_ value: T, test: String, stage: String) throws {
-        guard let path = ProcessInfo.processInfo.environment["RHOE_C13_EVIDENCE_DIR"] else { return }
+        guard let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/authoring" }) else { return }
         let dir = URL(fileURLWithPath: path).appendingPathComponent(test.replacingOccurrences(of: "/", with: "_"))
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         sequence += 1

@@ -1,15 +1,14 @@
 import SwiftMathModel
 
 /// Bounded projection of a live shared-source result. It keeps the original
-/// text spans and math meaning; no font fallback or caller-supplied map.
+/// text spans and math meaning; no caller-supplied map. A text character
+/// that the text faces lack is left to the run preparation, which draws it
+/// with an installed font or fails.
 package struct SharedOpenTypeTextProjector: Sendable {
     package init() {}
-    /// The text scalars the one grammar admits (ParseTextFrame).
-    private static let textScalars = TextOpenTypeUnicodeResourcePolicy.textScalars
-        .union(SharedTextUnicodeV12.scalars).union([0x00e9, 0x00fc, 0x03b1]).union(KaTeXTextSymbols.scalars)
     /// The one grammar's notation with text, on the shared text profile.
     package func project(_ doc: ValidatedNotationDocument, profile: LayoutProfile) throws -> SharedOpenTypeTextProjection {
-        guard doc.draft.registry == (try W24Contract.sourceRegistry) else {
+        guard doc.draft.registry == (try SourceContract.sourceRegistry) else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch, message: "Shared text projection requires its exact live source")
         }
         let nodes = Dictionary(uniqueKeysWithValues: doc.draft.nodes.map { ($0.id, $0) })
@@ -48,14 +47,13 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 // A styled Unicode letter in text is drawn as its math recipe.
                 if let leaf = node.textIntent?.leafContent, node.fontRecipe == nil, node.compatibilityFace == nil {
                     scalars = leaf.logicalText.unicodeScalars.map(\.value)
-                    guard styles[node.id] != nil, scalars.count == 1,
-                          scalars.allSatisfy(Self.textScalars.contains), remaining >= scalars.count else {
-                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared text leaf outside selected resources")
+                    guard styles[node.id] != nil, scalars.count == 1, remaining >= scalars.count else {
+                        throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Text characters must be single Unicode scalars")
                     }
                     remaining -= scalars.count
                 } else {
                     scalars = try OpenTypeLogicalScalars.atom(node, remaining: &remaining)
-                    guard scalars.allSatisfy(OpenTypeW26DotlessContract.logicalScalars.contains) else {
+                    guard scalars.allSatisfy(OpenTypeDotlessContract.logicalScalars.contains) else {
                         throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared math leaf outside the pinned logical map")
                     }
                 }
@@ -76,13 +74,13 @@ package struct SharedOpenTypeTextProjector: Sendable {
                 case .builtInName: scalars = try OpenTypeLogicalScalars.namedOperator(node, remaining: &remaining)
                 default: throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Body operator is not selected")
                 }
-                guard scalars.allSatisfy(OpenTypeW26DotlessContract.logicalScalars.contains) else {
+                guard scalars.allSatisfy(OpenTypeDotlessContract.logicalScalars.contains) else {
                     throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared operator is outside the pinned map")
                 }
                 atoms.append(.init(nodeID: node.id, scalars: scalars, atomClass: .operator, variant: .normal, textStyle: nil))
-            default: throw OpenTypeProjectionFailure(code: .unsupportedFeature, nodeID: node.id, message: "Shared structure is outside the selected slice")
             }
         }
         return .init(notation: doc, profile: profile, atoms: atoms, delimiters: delimiters)
     }
 }
+

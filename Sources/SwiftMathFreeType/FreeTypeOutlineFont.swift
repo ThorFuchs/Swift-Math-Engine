@@ -20,23 +20,25 @@ package final class FreeTypeOutlineFont {
     private var face: FT_Face?
     private var storage: UnsafeMutablePointer<UInt8>?
     private let owner = pthread_self()
-    private let resource: FontResource
+    package let resource: FontResource
     /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
     private let storedBoxes: [GlyphID: FT_BBox]?
 
     package init(bytes: Data, resource: FontResource) throws {
-        guard !bytes.isEmpty, bytes.count <= 64 * 1024 * 1024, resource.faceIndex == 0,
-              resource.variations.isEmpty, resource.features.isEmpty,
+        // Only an installed system font may be one face of a collection.
+        let system = resource.id.rawValue.hasPrefix(SystemTextFallback.fontIDPrefix)
+        guard !bytes.isEmpty, bytes.count <= 64 * 1024 * 1024, resource.faceIndex == 0 || system,
+              resource.faceIndex <= 0xffff, resource.variations.isEmpty, resource.features.isEmpty,
               Digest.hex(Digest.sha256(bytes)) == resource.binarySHA256.hex else {
             throw ContractError.invalid("FreeType font bytes or configuration do not match the admitted resource")
         }
         self.resource = resource
-        storedBoxes = storedGlyphBoxes(bytes)
+        storedBoxes = bytes.starts(with: Array("ttcf".utf8)) ? nil : storedGlyphBoxes(bytes)
         let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
         bytes.copyBytes(to: copy, count: bytes.count)
         storage = copy
         guard FT_Init_FreeType(&library) == 0, let library,
-              FT_New_Memory_Face(library, copy, FT_Long(bytes.count), 0, &face) == 0,
+              FT_New_Memory_Face(library, copy, FT_Long(bytes.count), FT_Long(resource.faceIndex), &face) == 0,
               let face, let name = FT_Get_Postscript_Name(face),
               String(cString: name) == resource.postScriptName,
               face.pointee.num_glyphs == Int(resource.glyphCount),

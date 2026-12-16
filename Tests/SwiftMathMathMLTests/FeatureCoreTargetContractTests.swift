@@ -218,8 +218,8 @@ private struct M05FeatureLedger {
     let lane: String
     var rows: [[String: Any]] = []
     init(_ lane: String) throws {
-        // Evidence goes to RHOE_M05_EVIDENCE_DIR when set, otherwise to a fresh temporary directory.
-        let base = ProcessInfo.processInfo.environment["RHOE_M05_EVIDENCE_DIR"].map { URL(fileURLWithPath: $0).standardizedFileURL }
+        // Evidence goes to SWIFT_MATH_TEST_OUTPUT/feature-core-target when set, otherwise to a fresh temporary directory.
+        let base = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/feature-core-target" }).map { URL(fileURLWithPath: $0).standardizedFileURL }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m05-" + UUID().uuidString)
         self.lane = lane; directory = base.appendingPathComponent(lane)
         try m02Require(!FileManager.default.fileExists(atPath: directory.path), "Preserve every original attempt")
@@ -245,7 +245,7 @@ private enum M05FeatureManual {
         let origin = NotationOrigin(spans: [try source.span(0..<source.text.utf8.count)])
         let leaf = NotationNode(id: .init(rawValue: 1), kind: .atom(text: "x", role: .identifier, atomClass: .ordinary, variant: .italic), origin: origin)
         let root = NotationNode(id: .init(rawValue: 0), kind: .group(leaf.id), origin: .init(spans: origin.spans, recipeID: recipe ?? FeatureContract.decorationRecipeID(kind)), decorationIntent: .init(kind: kind, nucleus: nucleus, wideSourceItems: items))
-        return try .init(sources: .init(primary: source), registry: registry.identity, mode: mode, producer: .manualContractFixture(id: "M05.independent.feature"), root: root.id, nodes: [root, leaf], atomContractRevision: FeatureContract.revision)
+        return .init(sources: .init(primary: source), registry: registry.identity, mode: mode, producer: .manualContractFixture(id: "M05.independent.feature"), root: root.id, nodes: [root, leaf], atomContractRevision: FeatureContract.revision)
     }
     static func fraction(_ command: FeatureFractionCommand, registry: RegistrySnapshot, style: FeatureFractionStyle, thickness: FractionThickness, explicitOrigin: Bool = false, left: String? = nil, right: String? = nil) throws -> NotationDraft {
         let base = try decoration(registry: registry), source = base.sources.primary

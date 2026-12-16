@@ -114,7 +114,7 @@ package enum OpenTypeObservedPreparation {
         }
         let accentRoles = try OpenTypeAccentRoleInventory(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: physicalRoleData)
         let decorationRoles = try OpenTypeDecorationRoleInventory(data: data, rolesData: decorationRoleData)
-        let inventory = try OpenTypeW25FontInventory(data: data, profile: profile)
+        let inventory = try OpenTypeStructuralFontInventory(data: data, profile: profile)
         let physicalGlyphs = Set(inventory.physicalGlyphs + accentRoles.physicalGlyphs + decorationRoles.physicalGlyphs)
             .sorted { $0.rawValue < $1.rawValue }
         let scalars = inventory.scalars

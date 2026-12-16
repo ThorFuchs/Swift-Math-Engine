@@ -1,5 +1,5 @@
 // KaTeX-derived class rules: pinned src/buildHTML.ts and spacingData.ts.
-// MIT attribution is retained in SwiftMathTeX/TeXLexer.swift and ThirdParty/KaTeX.
+// MIT attribution is retained in SwiftMathTeX/TeXLexer.swift and ThirdParty/KaTeX-0.19.1.
 import SwiftMathModel
 
 /// Backend-only spacing facts. A middle remains a semantic relation in Notation,

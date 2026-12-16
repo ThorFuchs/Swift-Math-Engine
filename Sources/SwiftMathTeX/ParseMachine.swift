@@ -199,7 +199,7 @@ final class TeXAtomFrame: TeXParseFrame {
                 primes = []
                 while p.cursor < p.limit, p.text(at: p.cursor) == "'" {
                     guard let prime = try p.symbolAtomGroup(spelling: "\\prime", token: p.tokens[p.cursor]) else {
-                        throw p.failure(.unsupportedFeature, "The prime symbol is outside this registry")
+                        throw p.failure(.unsupportedFeature, "Prime is not supported here")
                     }
                     primes.append(prime) // symbolAtomGroup consumes the token
                 }

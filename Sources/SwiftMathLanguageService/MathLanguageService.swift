@@ -26,9 +26,9 @@ public struct MathLanguageService: Sendable {
     /// A service.
     ///
     /// - Parameters:
-    ///   - options: The render options diagnostics check against.
     ///   - mode: The style diagnostics check in.
-    public init(options: RenderOptions = .init(), mode: MathMode = .display) {
+    ///   - options: The render options diagnostics check against.
+    public init(mode: MathMode = .inline, options: RenderOptions = .init()) {
         self.options = options
         self.mode = mode
     }
@@ -85,7 +85,7 @@ extension MathLanguageService {
     public func diagnostics(in source: String) -> [Problem] {
         let found: [Diagnostic]
         do {
-            let registry = try RegistrySnapshot.w24EverydaySourceShared()
+            let registry = try RegistrySnapshot.everydaySourceShared()
             let compiler = TeXCompiler(registry: registry)
             let document = SourceDocument(key: .init(documentID: "editor", revision: 0), text: source, profile: .katex0191)
             let request = try CompileRequest(sources: .init(primary: document), registry: registry.identity, mode: mode,

@@ -30,7 +30,7 @@ enum OpenTypeTableGeometry {
                      columnGaps: [Double], rowGaps: [Double],
                      strutTop: Double, strutDepth: Double, axis: Double,
                      rowDepthMinimums: [Double]? = nil) throws -> Plan {
-        // Historical W25 v1 entry retains its bounding-envelope centering.
+        // Historical entry retains its bounding-envelope centering.
         try layout(rows:rows,alignments:alignments,columnGaps:columnGaps,rowGaps:rowGaps,
                    strutTop:strutTop,strutDepth:strutDepth,axis:axis,rowDepthMinimums:rowDepthMinimums,
                    sourceFrame:false,trailingRowGap:0,horizontalRuleCounts:nil,ruleGap:0,columnBoundaryGaps:nil)

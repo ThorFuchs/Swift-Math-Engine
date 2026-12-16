@@ -9,7 +9,7 @@ What a formula editor shows besides the text, ready for a text view.
 ```swift
 import SwiftMathEditing
 
-let editing = FormulaEditing(display: true)
+let editing = FormulaEditing(mode: .display)
 let source = #"\frac{a}{\sqr"#
 let underlines = FormulaEditing.underlines(editing.problems(in: source))
 if let completion = editing.completions(in: source, at: 13), let first = completion.suggestions.first {

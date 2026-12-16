@@ -75,7 +75,7 @@ enum C04Support {
     }
     static func record(_ name: String, request: CompileRequest, compilation: CompilationAvailability,
                        result: LayoutResult, thread: UInt64, input: String) throws {
-        guard let path = ProcessInfo.processInfo.environment["RHOE_C04_EVIDENCE_DIR"] else { return }
+        guard let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/authoring-layout" }) else { return }
         let directory = URL(fileURLWithPath: path).appendingPathComponent(name)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         for (name, data) in [("request.json", try InspectionEncoding.encode(request)),

@@ -16,7 +16,7 @@ private struct MacroProbeFile: Decodable {
     let engine = FormulaRenderer()
     var rows: [[String: Any]] = []
     for item in cases {
-        let request = RenderRequest(tex: item.source, output: .presentationMathML,
+        let request = RenderRequest(tex: item.source, output: .presentationMathML(),
                                       documentID: "s2-macro-" + item.id, revision: 1)
         do {
             let result = try engine.render(request)
@@ -27,7 +27,7 @@ private struct MacroProbeFile: Decodable {
                          "mathMLProducer": result.mathMLProducer as Any? ?? NSNull(),
                          "mathMLTarget": result.mathMLTarget?.rawValue as Any? ?? NSNull(),
                          "markup": String(decoding: result.data, as: UTF8.self)])
-        } catch let failure as RenderFailure {
+        } catch let failure as FormulaFailure {
             #expect(item.expectedCurrentHeadless == "rejected", "Unexpected rejection of \(item.id)")
             #expect(failure.stage == .source && !failure.diagnostics.isEmpty)
             let diagnostics: [[String: Any]] = failure.diagnostics.map { diagnostic in
@@ -39,7 +39,7 @@ private struct MacroProbeFile: Decodable {
                  }]
             }
             let recovered = try engine.render(.init(source: "x+1", documentID: "recovery-" + item.id,
-                                                   revision: 1, output: .presentationMathML))
+                                                   revision: 1, output: .presentationMathML()))
             #expect(!recovered.data.isEmpty && recovered.sourceDocument.text == "x+1")
             rows.append(["id": item.id, "source": item.source, "input": item.input, "status": "rejected",
                          "stage": failure.stage.rawValue, "message": failure.message,
@@ -49,7 +49,7 @@ private struct MacroProbeFile: Decodable {
     #expect(rows.count == cases.count)
     let output = try JSONSerialization.data(withJSONObject: ["kind": "RC1.S2.MacroPublicObserved.v1", "rows": rows],
                                              options: [.prettyPrinted, .sortedKeys])
-    if let path = ProcessInfo.processInfo.environment["RHOE_S2_MACRO_ARTIFACT_DIR"] {
+    if let path = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/macro-presentation" }) {
         try output.write(to: URL(fileURLWithPath: path).appendingPathComponent("macro-observed.json"), options: .withoutOverwriting)
     }
 }

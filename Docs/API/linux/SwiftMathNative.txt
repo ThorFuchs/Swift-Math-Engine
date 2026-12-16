@@ -1,9 +1,3 @@
-ContractError.invalid(_:): case invalid(String)
-ContractError.limitExceeded(_:): case limitExceeded(String)
-ContractError: conforms to Swift.Equatable
-ContractError: conforms to Swift.Error
-ContractError: conforms to Swift.Sendable
-ContractError: enum ContractError
 Diagnostic.Code.cancelled: case cancelled
 Diagnostic.Code.fidelityLoss: case fidelityLoss
 Diagnostic.Code.init(rawValue:): init?(rawValue: String)
@@ -79,6 +73,32 @@ EngineBudgets: conforms to Swift.Equatable
 EngineBudgets: conforms to Swift.Hashable
 EngineBudgets: conforms to Swift.Sendable
 EngineBudgets: struct EngineBudgets
+FormulaFailure.Stage.cancelled: case cancelled
+FormulaFailure.Stage.drawing: case drawing
+FormulaFailure.Stage.export: case export
+FormulaFailure.Stage.init(rawValue:): init?(rawValue: String)
+FormulaFailure.Stage.layout: case layout
+FormulaFailure.Stage.output: case output
+FormulaFailure.Stage.request: case request
+FormulaFailure.Stage.resources: case resources
+FormulaFailure.Stage.source: case source
+FormulaFailure.Stage: conforms to Swift.Equatable
+FormulaFailure.Stage: conforms to Swift.Hashable
+FormulaFailure.Stage: conforms to Swift.RawRepresentable
+FormulaFailure.Stage: conforms to Swift.Sendable
+FormulaFailure.Stage: enum Stage
+FormulaFailure.description: var description: String { get }
+FormulaFailure.diagnostics: let diagnostics: [Diagnostic]
+FormulaFailure.errorDescription: var errorDescription: String? { get }
+FormulaFailure.message: let message: String
+FormulaFailure.stage: let stage: FormulaFailure.Stage
+FormulaFailure: conforms to FoundationEssentials.LocalizedError
+FormulaFailure: conforms to Swift.CustomStringConvertible
+FormulaFailure: conforms to Swift.Equatable
+FormulaFailure: conforms to Swift.Error
+FormulaFailure: conforms to Swift.Hashable
+FormulaFailure: conforms to Swift.Sendable
+FormulaFailure: struct FormulaFailure
 FormulaMetrics.advance: let advance: DrawingPoints
 FormulaMetrics.ascent: let ascent: DrawingPoints
 FormulaMetrics.descent: let descent: DrawingPoints
@@ -92,8 +112,9 @@ FormulaMetrics: conforms to Swift.Hashable
 FormulaMetrics: conforms to Swift.Sendable
 FormulaMetrics: struct FormulaMetrics
 FormulaRenderer.fontResources: let fontResources: MathFontResources
-FormulaRenderer.init(fontResources:): init(fontResources: MathFontResources = .packaged)
+FormulaRenderer.init(fontResources:textFallback:): init(fontResources: MathFontResources = .packaged, textFallback: TextFallback = .systemFonts)
 FormulaRenderer.render(_:): func render(_ request: RenderRequest) throws -> RenderResult
+FormulaRenderer.textFallback: let textFallback: TextFallback
 FormulaRenderer.write(_:to:): @discardableResult func write(_ request: RenderRequest, to url: URL) throws -> RenderResult
 FormulaRenderer: conforms to Swift.Sendable
 FormulaRenderer: struct FormulaRenderer
@@ -158,7 +179,7 @@ Measure: conforms to Swift.Sendable
 Measure: struct Measure<Unit> where Unit : MathUnit
 OutputFormat.pdf(_:): case pdf(MathFont)
 OutputFormat.png(_:pixelsPerPoint:): case png(MathFont, pixelsPerPoint: Double)
-OutputFormat.presentationMathML: case presentationMathML
+OutputFormat.presentationMathML(provenance:): case presentationMathML(provenance: Bool = false)
 OutputFormat.svg(_:): case svg(MathFont)
 OutputFormat: conforms to Swift.Sendable
 OutputFormat: enum OutputFormat
@@ -171,42 +192,16 @@ RGBAColor.init(red:green:blue:alpha:): init(red: Double, green: Double, blue: Do
 RGBAColor.red: let red: Double
 RGBAColor: conforms to Swift.Sendable
 RGBAColor: struct RGBAColor
-RenderFailure.Stage.cancelled: case cancelled
-RenderFailure.Stage.drawing: case drawing
-RenderFailure.Stage.init(rawValue:): init?(rawValue: String)
-RenderFailure.Stage.layout: case layout
-RenderFailure.Stage.mathML: case mathML
-RenderFailure.Stage.output: case output
-RenderFailure.Stage.projection: case projection
-RenderFailure.Stage.request: case request
-RenderFailure.Stage.resources: case resources
-RenderFailure.Stage.source: case source
-RenderFailure.Stage: conforms to Swift.Equatable
-RenderFailure.Stage: conforms to Swift.Hashable
-RenderFailure.Stage: conforms to Swift.RawRepresentable
-RenderFailure.Stage: conforms to Swift.Sendable
-RenderFailure.Stage: enum Stage
-RenderFailure.description: var description: String { get }
-RenderFailure.diagnostics: let diagnostics: [Diagnostic]
-RenderFailure.errorDescription: var errorDescription: String? { get }
-RenderFailure.message: let message: String
-RenderFailure.stage: let stage: Stage
-RenderFailure: conforms to FoundationEssentials.LocalizedError
-RenderFailure: conforms to Swift.CustomStringConvertible
-RenderFailure: conforms to Swift.Error
-RenderFailure: conforms to Swift.Sendable
-RenderFailure: struct RenderFailure
 RenderOptions.colorIsTextColor: var colorIsTextColor: Bool
 RenderOptions.errorColor: var errorColor: String
 RenderOptions.fleqn: var fleqn: Bool
 RenderOptions.globalGroup: var globalGroup: Bool
-RenderOptions.init(macros:throwOnError:errorColor:provenance:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
+RenderOptions.init(macros:throwOnError:errorColor:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
 RenderOptions.leqno: var leqno: Bool
 RenderOptions.macros: var macros: [String : String]
 RenderOptions.maxExpand: var maxExpand: Int?
 RenderOptions.maxSize: var maxSize: Double
 RenderOptions.minRuleThickness: var minRuleThickness: Double
-RenderOptions.provenance: var provenance: Bool
 RenderOptions.throwOnError: var throwOnError: Bool
 RenderOptions.trust: var trust: TrustPolicy
 RenderOptions.validate(): func validate() throws
@@ -217,14 +212,14 @@ RenderOptions: struct RenderOptions
 RenderRequest.background: let background: RGBAColor
 RenderRequest.budgets: let budgets: EngineBudgets
 RenderRequest.foreground: let foreground: RGBAColor
-RenderRequest.init(tex:mode:output:pointSize:padding:foreground:background:maxPixels:budgets:options:): init(tex source: String, mode: MathMode = .inline, output: OutputFormat, pointSize: Double = 20, padding: Double = 2, foreground: RGBAColor = .black, background: RGBAColor = .clear, maxPixels: Int = 16_777_216, budgets: EngineBudgets = .init(), options: RenderOptions = .init())
+RenderRequest.init(tex:mode:output:pointSize:padding:foreground:background:maxPixels:budgets:options:): init(tex: String, mode: MathMode = .inline, output: OutputFormat, pointSize: Double = 20, padding: Double = 2, foreground: RGBAColor = .black, background: RGBAColor = .clear, maxPixels: Int = 16_777_216, budgets: EngineBudgets = .init(), options: RenderOptions = .init())
 RenderRequest.maxPixels: let maxPixels: Int
 RenderRequest.mode: let mode: MathMode
 RenderRequest.options: let options: RenderOptions
 RenderRequest.output: let output: OutputFormat
 RenderRequest.padding: let padding: Double
 RenderRequest.pointSize: let pointSize: Double
-RenderRequest.source: let source: String
+RenderRequest.tex: let tex: String
 RenderRequest: conforms to Swift.Sendable
 RenderRequest: struct RenderRequest
 RenderResult.data: var data: Data { get }
@@ -233,7 +228,6 @@ RenderResult.font: let font: MathFont?
 RenderResult.macros: var macros: [String : String] { get }
 RenderResult.mediaType: let mediaType: String
 RenderResult.metrics: let metrics: FormulaMetrics?
-RenderResult.revision: var revision: String { get }
 RenderResult.stylesheet: let stylesheet: String?
 RenderResult.viewport: let viewport: RenderViewport?
 RenderResult: conforms to Swift.Sendable
@@ -248,7 +242,9 @@ RenderViewport: conforms to Swift.Sendable
 RenderViewport: struct RenderViewport
 SourceSpan.end: let end: Int
 SourceSpan.init(from:): init(from decoder: any Decoder) throws
+SourceSpan.range(in:): func range(in text: String) -> Range<String.Index>?
 SourceSpan.start: let start: Int
+SourceSpan.utf16Range(in:): func utf16Range(in text: String) -> Range<Int>?
 SourceSpan: conforms to Swift.Decodable
 SourceSpan: conforms to Swift.Encodable
 SourceSpan: conforms to Swift.Equatable
@@ -265,6 +261,12 @@ TextFace: conforms to Swift.Hashable
 TextFace: conforms to Swift.RawRepresentable
 TextFace: conforms to Swift.Sendable
 TextFace: enum TextFace
+TextFallback.disabled: case disabled
+TextFallback.systemFonts: case systemFonts
+TextFallback: conforms to Swift.Equatable
+TextFallback: conforms to Swift.Hashable
+TextFallback: conforms to Swift.Sendable
+TextFallback: enum TextFallback
 TrustPolicy.all: static let all: TrustPolicy
 TrustPolicy.commands: var commands: Set<String>
 TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)

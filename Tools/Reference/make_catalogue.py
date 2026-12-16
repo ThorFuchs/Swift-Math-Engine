@@ -58,11 +58,11 @@ def main():
             groups = sections[-1]['groups']
             if not groups or groups[-1]['title'] != (subsection or ''):
                 groups.append({'title': subsection or '', 'examples': []})
-            groups[-1]['examples'].append({'source': source, 'display': display(source, modes), 'line': n})
+            groups[-1]['examples'].append({'source': source, 'mode': 'display' if display(source, modes) else 'inline', 'line': n})
         pages.append({'id': ident, 'title': title, 'file': name, 'sections': sections})
     out = os.path.join(ROOT, 'Sources', 'SwiftMathReference', 'Resources', 'catalogue.json')
     with open(out, 'w', encoding='utf-8') as f:
-        json.dump({'katex': '0.19.1', 'pages': pages}, f, ensure_ascii=False, indent=1)
+        json.dump({'katexVersion': '0.19.1', 'pages': pages}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     total = sum(len(g['examples']) for p in pages for s in p['sections'] for g in s['groups'])
     print(f'{total} examples in {sum(len(p["sections"]) for p in pages)} sections')

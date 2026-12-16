@@ -29,22 +29,22 @@ private enum M13Contract {
 
         init(_ label: String, evidenceRoot: URL? = nil, sourcePrefix: String = "M13.",
              countTag: String = "M13_METHOD_COUNTS") throws {
-            registry = try .w24EverydaySource()
+            registry = try .everydaySource()
             compiler = TeXCompiler(registry: registry)
             exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
             self.sourcePrefix = sourcePrefix
             self.countTag = countTag
-            let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["RHOE_M13_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+            let parent = evidenceRoot ?? ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-contract" }).map { URL(fileURLWithPath: $0) }
                 ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w24")
             directory = parent.appendingPathComponent(label + "-" + UUID().uuidString)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
         mutating func compile(_ text: String, mode: MathMode = .display, stem: String) throws -> ValidatedNotationDocument {
-            guard compiler.producerRevision == W24Contract.compilerProducer else {
+            guard compiler.producerRevision == SourceContract.compilerProducer else {
                 throw ContractError.invalid("M13 requires the actual released W24 compiler; candidate source is not an executed call")
             }
             let request = try CompileRequest(sources: .init(primary: .init(
-                key: .init(documentID: sourcePrefix + stem, revision: 1), text: text, profile: W24Contract.sourceProfile)),
+                key: .init(documentID: sourcePrefix + stem, revision: 1), text: text, profile: SourceContract.sourceProfile)),
                 registry: registry.identity, mode: mode)
             try InspectionEncoding.encode(request).write(to: directory.appendingPathComponent(stem + ".REQUEST.json"), options: .withoutOverwriting)
             sourceCalls += 1
@@ -58,11 +58,11 @@ private enum M13Contract {
             guard case .compiled(let document) = result else {
                 throw ContractError.invalid("M13 source did not compile; exact actual outcome retained")
             }
-            #expect(document.schemaVersion == W24Contract.notationSchemaVersion)
+            #expect(document.schemaVersion == SourceContract.notationSchemaVersion)
             #expect(document.draft.registry == registry.identity && document.draft.sources == request.sources)
             return document
         }
-        mutating func export(_ document: ValidatedNotationDocument, using selected: CoreExporter? = nil, target: CoreTarget = .presentationW23,
+        mutating func export(_ document: ValidatedNotationDocument, using selected: CoreExporter? = nil, target: CoreTarget = .presentation,
                              stem: String) throws -> CoreExportOutcome {
             try InspectionEncoding.encode(document).write(to: directory.appendingPathComponent(stem + ".CORE-INPUT.json"), options: .withoutOverwriting)
             let preentry: [String: Any] = ["target": target.rawValue,
@@ -90,7 +90,7 @@ private enum M13Contract {
             let counts: [String: Any] = ["sourceCalls": sourceCalls, "CoreCalls": coreCalls,
                 "browserRuns": 0, "nativeRuns": 0, "frameworkAssertionsAreSeparate": true,
                 "policyRevision": exporter.producerRevision,
-                "registrySHA256": W24Contract.registryDigest, "evidenceDirectory": directory.path]
+                "registrySHA256": SourceContract.registryDigest, "evidenceDirectory": directory.path]
             let data = try JSONSerialization.data(withJSONObject: counts, options: [.sortedKeys])
             try data.write(to: directory.appendingPathComponent("COUNTS.json"), options: .withoutOverwriting)
             print(countTag + "=" + String(decoding: data, as: UTF8.self))
@@ -102,7 +102,7 @@ private enum M13Contract {
     var run = try M13Contract.Run("relations")
     // The released W24 presentation policy is retired; these checks run on the live W26 presentation.
     let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"), encoding: .utf8)
-    #expect(run.exporter.producerRevision == CoreExporter.presentationW26Revision)
+    #expect(run.exporter.producerRevision == CoreExporter.presentationRevision)
     #expect(run.exporter.producerRevision(for: .candidate2025) == nil)
     for (index, spelling) in RelationBuiltinDefinition.names.enumerated() {
         for mode in [MathMode.inline, .display] {
@@ -114,9 +114,9 @@ private enum M13Contract {
             #expect(relation.negatedRelationIntent?.kind == definition.kind)
             let bundle = try M12Contract.exported(run.export(document, stem: stem))
             #expect(bundle.notation == document && bundle.css == exactCSS && bundle.resourceDependencies.isEmpty)
-            #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+            #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
             let xml = try XMLDocument(xmlString: bundle.markup)
-            #expect(try xml.nodes(forXPath: "/*/@data-swiftmath-presentation").first?.stringValue == CoreExporter.presentationW26Revision)
+            #expect(try xml.nodes(forXPath: "/*/@class").first?.stringValue == "swiftmath")
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(relation.id.rawValue)']").first as? XMLElement)
             #expect(token.name == "mo" && token.stringValue == definition.logicalText)
             #expect(token.sm02Attribute(forName: "data-swiftmath-relation-kind")?.stringValue == definition.kind.rawValue)
@@ -178,7 +178,7 @@ private enum M13Contract {
         #expect(bundle.notation == document)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == text)
         if index < 2 {
-            let atom = try #require(document.draft.nodes.first { $0.fontRecipe?.id == W24Contract.intrinsicAlphaRecipeID })
+            let atom = try #require(document.draft.nodes.first { $0.fontRecipe?.id == SourceContract.intrinsicAlphaRecipeID })
             let span = try #require(atom.origin.spans.first)
             #expect(try document.draft.sources.primary.slice(span).utf8.elementsEqual("𝛼".utf8))
             #expect(span.end - span.start == 4)
@@ -219,7 +219,7 @@ private enum M13Contract {
 // source calls only when E executes them; native support is not inferred here.
 private enum M25Contract {
     static func run(_ family: String) throws -> M13Contract.Run {
-        let root = ProcessInfo.processInfo.environment["RHOE_M25_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+        let root = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-decorations" }).map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w25")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M25.", countTag: "M25_METHOD_COUNTS")
     }
@@ -234,7 +234,7 @@ private enum M25Contract {
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
         // The W25 presentation policy is retired; these checks run on the live W26 presentation.
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         #expect(M12Contract.sha(Data(bundle.css.utf8)) == M26Contract.cssSHA256)
         let xml = try XMLDocument(xmlString: bundle.markup)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == document.draft.sources.primary.text)
@@ -448,7 +448,7 @@ private enum M25Contract {
     }
     // Exact display-only negative, then normal recovery on the same compiler.
     let rejectedRequest = try CompileRequest(sources: .init(primary: .init(key: .init(documentID: "M25.T1-inline-negative", revision: 1),
-        text: displaySource, profile: W24Contract.sourceProfile)), registry: run.registry.identity, mode: .inline)
+        text: displaySource, profile: SourceContract.sourceProfile)), registry: run.registry.identity, mode: .inline)
     try InspectionEncoding.encode(rejectedRequest).write(to: run.directory.appendingPathComponent("T1-inline-negative.REQUEST.json"), options: .withoutOverwriting)
     run.sourceCalls += 1
     let rejected = try run.compiler.compile(rejectedRequest)
@@ -464,15 +464,15 @@ private enum M25Contract {
 // W26 tests are authored source controls. Execution requires a fresh E grant;
 // the retained W25 results never count as calls of these new methods.
 private enum M26Contract {
-    static let cssSHA256 = "2d8452bdc2c1155221a8700825df1c5b505252ae7147ee022b2bf107167ea466"
+    static let cssSHA256 = "ca29c48bf0cddc76dd8f4c780651cf284f47917934926efe433497d7fb5c6269"
     static func run(_ family: String) throws -> M13Contract.Run {
-        let root = ProcessInfo.processInfo.environment["RHOE_M26_EVIDENCE_ROOT"].map { URL(fileURLWithPath: $0) }
+        let root = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-tables" }).map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w26")
         return try M13Contract.Run(family, evidenceRoot: root, sourcePrefix: "M26.", countTag: "M26_METHOD_COUNTS")
     }
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         #expect(M12Contract.sha(Data(bundle.css.utf8)) == cssSHA256)
         let fixture = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
         #expect(Data(bundle.css.utf8) == fixture)
@@ -612,10 +612,7 @@ private enum M26Contract {
 
 @Test func m26T1RepeatedRulesArrayDistancesAndNegativeTrailingFramesStayExplicitWithRecovery() throws {
     var run = try M26Contract.run("T1-negative-recovery")
-    let cases = [(#"\begin{array}{c}\hline\hdashline a\\b\end{array}"#, "one rule per boundary"),
-        (#"\begin{array}{|:c}a\\b\end{array}"#, "one rule per boundary"),
-        (#"\begin{array}{c}a\\\hline\hline\hline b\end{array}"#, "one rule per boundary"),
-        (#"\begin{align*}\hline a&=b\\[-1pt]\end{align*}"#, "negative trailing row distance")]
+    let cases = [(#"\begin{align*}\hline a&=b\\[-1pt]\end{align*}"#, "negative row distance after the last row")]
     for (index, pair) in cases.enumerated() {
         let stem = "unsupported-\(index)"
         let document = try run.compile(pair.0, stem: stem)
@@ -632,14 +629,17 @@ private enum M26Contract {
         #expect(try InspectionEncoding.encode(document) == before)
     }
     // Row distances outside the display environments and two solid rules on
-    // one boundary were refused here until WP1; they now export.
-    for (index, source) in [#"\begin{array}{c}a\\[1pt]b\end{array}"#, #"\begin{array}{c||c}a&b\end{array}"#].enumerated() {
+    // one boundary were refused here until WP1; they now export. Other
+    // repeated rules keep their first rule's style, as KaTeX's MathML does.
+    for (index, source) in [#"\begin{array}{c}a\\[1pt]b\end{array}"#, #"\begin{array}{c||c}a&b\end{array}"#,
+                            #"\begin{array}{c}\hline\hdashline a\\b\end{array}"#, #"\begin{array}{|:c}a\\b\end{array}"#,
+                            #"\begin{array}{c}a\\\hline\hline\hline b\end{array}"#].enumerated() {
         let document = try run.compile(source, stem: "supported-\(index)")
         let bundle = try M12Contract.exported(run.export(document, stem: "supported-\(index)"))
         // Only these documents carry the added rules; the pinned W26 bytes stay their prefix.
         let pinned = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
-        #expect(Data(bundle.css.utf8).starts(with: pinned) && bundle.css.utf8.count > pinned.count)
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(Data(bundle.css.utf8).starts(with: pinned) && (index > 1 || bundle.css.utf8.count > pinned.count))
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         _ = try XMLDocument(xmlString: bundle.markup)
     }
     let recovery = try run.compile(#"\begin{array}{c|c}x&1\end{array}"#, stem: "recovery")

@@ -69,10 +69,10 @@ package enum OpenTypeMathFace: String, Codable, Hashable, Sendable, CaseIterable
     package var accentRoles: AccentRoles {
         switch self {
         case .stixTwo:
-            .init(revision: OpenTypeW26AccentContract.physicalRolesRevision,
-                  sha256: OpenTypeW26AccentContract.physicalRolesSHA256, gsubSHA256: OpenTypeW26AccentContract.gsubSHA256,
-                  physicalClosureCount: OpenTypeW26AccentContract.physicalClosureCount,
-                  flattenedAccentBaseHeight: OpenTypeW26AccentContract.flattenedAccentBaseHeight, features: ["dtls", "flac"])
+            .init(revision: OpenTypeAccentContract.physicalRolesRevision,
+                  sha256: OpenTypeAccentContract.physicalRolesSHA256, gsubSHA256: OpenTypeAccentContract.gsubSHA256,
+                  physicalClosureCount: OpenTypeAccentContract.physicalClosureCount,
+                  flattenedAccentBaseHeight: OpenTypeAccentContract.flattenedAccentBaseHeight, features: ["dtls", "flac"])
         case .ibmPlex:
             .init(revision: "E26.IBMPlexMath.accent-roles.v1",
                   sha256: "5f6f79bc0887ed09c5de01cc3b9ccd762774f691e5b841574bcf7c623c6b2b7f",
@@ -90,9 +90,9 @@ package enum OpenTypeMathFace: String, Codable, Hashable, Sendable, CaseIterable
     package var decorationRoles: DecorationRoles {
         switch self {
         case .stixTwo:
-            .init(revision: OpenTypeW26DecorationContract.decorationRolesRevision,
-                  sha256: OpenTypeW26DecorationContract.decorationRolesSHA256,
-                  physicalGlyphCount: OpenTypeW26DecorationContract.decorationPhysicalGlyphCount)
+            .init(revision: OpenTypeDecorationContract.decorationRolesRevision,
+                  sha256: OpenTypeDecorationContract.decorationRolesSHA256,
+                  physicalGlyphCount: OpenTypeDecorationContract.decorationPhysicalGlyphCount)
         case .ibmPlex:
             .init(revision: "E26.IBMPlexMath.decoration-roles.v1",
                   sha256: "2a41e48e9d11f0ca4dd3d20be92f3eacdcf085375c9fff0b58af35ca49f04719",
@@ -116,7 +116,7 @@ extension OpenTypeMathResourceIdentity {
         try Self(revision: face.resourceRevision, font: face.font(), mathSHA256: SHA256Digest(face.mathSHA256),
                  manifestSHA256: SHA256Digest(face.manifestSHA256),
                  decoderRevision: OpenTypeMathContract.decoderRevision, devicePolicy: OpenTypeMathContract.devicePolicy,
-                 semanticMap: OpenTypeW26DotlessContract.logicalMapIdentity)
+                 semanticMap: OpenTypeDotlessContract.logicalMapIdentity)
     }
 
     /// The one resource identity a layout profile is prepared with, for a face.

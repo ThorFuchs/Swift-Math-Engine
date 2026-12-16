@@ -1,7 +1,7 @@
 import SwiftMathModel
 import SwiftMathFontData
 
-/// Finite E25 physical interpretation of original logical decoration kinds.
+/// Finite physical interpretation of original logical decoration kinds.
 /// Ten pinned combining accents plus E's explicit native U+20D7 vector policy;
 /// no line-segment scalar, arbitrary cmap activation or KaTeX SVG substitute.
 enum OpenTypeAccentPolicy {
@@ -20,10 +20,10 @@ enum OpenTypeAccentPolicy {
         case .check, .widecheck: scalar = 0x030C
         case .vec: scalar = 0x20D7
         case .doubleAcute: return 0x030B
-        default: throw OpenTypeDecodeFailure.unsupported("Decoration has no selected E25 accent scalar/physical role")
+        default: throw OpenTypeDecodeFailure.unsupported("Decoration has no accent scalar/physical role")
         }
-        guard OpenTypeW25Contract.accentScalars.contains(scalar) else {
-            throw ContractError.invalid("Accent interpretation differs from actual E25 selection")
+        guard OpenTypeStructuralContract.accentScalars.contains(scalar) else {
+            throw ContractError.invalid("Accent interpretation differs from actual selection")
         }
         return scalar
     }

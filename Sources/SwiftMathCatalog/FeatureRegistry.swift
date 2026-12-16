@@ -13,7 +13,7 @@ package struct FeatureFamilyRegistry: Codable, Hashable, Sendable {
         guard contractRevision == FeatureContract.revision,
               decorations.count == expectedDecorations.count, Set(decorations) == Set(expectedDecorations),
               fractions.count == expectedFractions.count, Set(fractions) == Set(expectedFractions) else {
-            throw ContractError.invalid("Unknown finite W16 feature selection")
+            throw ContractError.invalid("Unknown feature selection")
         }
         let selected = commands.filter { $0.recipe == .decoration || $0.recipe == .generalizedFraction }
         guard Set(selected.map(\.spelling)) == Set(decorations.map(\.command) + fractions.map(\.command)) else {
@@ -31,9 +31,9 @@ package struct FeatureFamilyRegistry: Codable, Hashable, Sendable {
 
 extension RegistrySnapshot {
     package func featureSelection() throws -> FeatureSelection {
-        guard (manifest.schemaVersion == FeatureContract.schemaVersion || isW24EverydaySource),
+        guard (manifest.schemaVersion == FeatureContract.schemaVersion || isEverydaySource),
               manifest.atomContractRevision == FeatureContract.revision, let family = manifest.featureFamily else {
-            throw ContractError.invalid("Registry has no W16 feature selection")
+            throw ContractError.invalid("Registry has no feature selection")
         }
         try family.validate(commands: manifest.commands)
         return .init(registry: identity, tier: family.tier)

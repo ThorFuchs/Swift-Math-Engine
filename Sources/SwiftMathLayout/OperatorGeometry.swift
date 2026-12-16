@@ -1,5 +1,5 @@
 // Compiled finite contours from pinned KaTeX0.19.0 src/svgGeometry.ts (MIT).
-// Copyright2013-2020 Khan Academy and contributors. See ThirdParty/KaTeX/LICENSE.
+// Copyright (c) 2013-2020 Khan Academy and other contributors. See ThirdParty/KaTeX-0.19.1/LICENSE.
 // SHA256 ef252fb6007a382c47bcd01852c168ad96b577d046872e5b4bc0b18f4a75718f
 // No runtime SVG interpreter or arbitrary outline scaling.
 // Floors preserve the valid first contour before the pinned redundant malformed MM suffix.

@@ -35,7 +35,7 @@ import Observation
     func setSource(_ source: String, of example: GalleryExample) {
         edits[example.id] = source == example.source ? nil : source
         if inspected?.id == example.id {
-            inspected = InspectedFormula(id: example.id, source: source, display: example.display, scale: 1)
+            inspected = InspectedFormula(id: example.id, source: source, display: (example.mode == .display), scale: 1)
         }
     }
 

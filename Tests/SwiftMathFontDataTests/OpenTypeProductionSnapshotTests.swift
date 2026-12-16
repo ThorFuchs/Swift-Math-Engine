@@ -19,7 +19,7 @@ private func stixRawSnapshot() throws -> OpenTypeFontData {
         #expect(id.rawValue == glyph)
         #expect(try data.advance(of:id).value == advance)
     }
-    #expect(OpenTypeW24Contract.logicalScalars.allSatisfy { (try? data.glyph(for:$0)) != nil })
+    #expect(OpenTypeEverydayContract.logicalScalars.allSatisfy { (try? data.glyph(for:$0)) != nil })
     #expect(throws:(any Error).self) { _ = try data.glyph(for:0x1d455) }
     #expect(data.decoderRevision == OpenTypeMathContract.decoderRevision)
     #expect(data.rawDecoderRevision == OpenTypeMathDecoder.revision)

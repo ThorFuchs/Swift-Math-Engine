@@ -1,6 +1,6 @@
 // Derived from KaTeX 0.19.0 src/fontMetricsData.js (MIT).
 // Copyright (c) 2013-2020 Khan Academy and other contributors.
-// See ThirdParty/KaTeX/Source/LICENSE; generated numeric tuples remain unchanged.
+// See ThirdParty/KaTeX-0.19.1/LICENSE; generated numeric tuples remain unchanged.
 // Source SHA256: 1e72fc6b451a565e60b1eb7e89f4738eb74f35edfcf3c9c273015700b42ae04d
 import SwiftMathModel
 

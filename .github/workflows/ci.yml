@@ -51,13 +51,18 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output;
+          # Python for the gates; FreeType, HarfBuzz, Cairo and fontconfig for Linux physical output,
+          # with one installed font for the system font fallback's tests;
           # Node.js to rebuild the language service's command table from katex.js.
-          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev nodejs
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev libfontconfig-dev fonts-dejavu-core nodejs
           swift --version
           python3 --version
       - name: No unchecked trap sites
         run: python3 Scripts/CI/crash-sites.py
+      - name: swift-math version is the newest release
+        run: python3 Scripts/CI/version.py
+      - name: Vendored KaTeX files match their pin
+        run: python3 Scripts/CI/katex-pin.py
       - name: Language service command table matches KaTeX
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -93,9 +98,9 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          # Python for the gates; FreeType, HarfBuzz and Cairo for Linux physical output.
+          # Python for the gates; FreeType, HarfBuzz, Cairo and fontconfig for Linux physical output.
           # curl and xz-utils fetch the pinned Typst CLI for the Typst gate.
-          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev curl xz-utils
+          apt-get update && apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev libfontconfig-dev curl xz-utils
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh

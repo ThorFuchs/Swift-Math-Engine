@@ -160,7 +160,7 @@ extension CompatibilityParser {
         if let delimiter = arrow.verticalDelimiter {
             guard let definition = registry.delimiterDefinition(for: delimiter),
                   let big = registry.fixedDelimiterCommand(for: "\\Big") else {
-                throw failure(.resourceMismatch, "Diagram arrow delimiter is missing from selection")
+                throw failure(.resourceMismatch, "Unsupported arrow in CD environment")
             }
             let base = try delimiterAtom(definition, start..<stop, side: .fixed, atomClass: big.atomClass,
                                          size: .fixed(command: "\\Big", size: big.size))

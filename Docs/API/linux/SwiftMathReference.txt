@@ -1,7 +1,161 @@
-ReferenceCatalogue.Example.display: let display: Bool
+Diagnostic.Code.cancelled: case cancelled
+Diagnostic.Code.fidelityLoss: case fidelityLoss
+Diagnostic.Code.init(rawValue:): init?(rawValue: String)
+Diagnostic.Code.invalidNotation: case invalidNotation
+Diagnostic.Code.invalidSyntax: case invalidSyntax
+Diagnostic.Code.malformedFont: case malformedFont
+Diagnostic.Code.missingGlyph: case missingGlyph
+Diagnostic.Code.resourceExhausted: case resourceExhausted
+Diagnostic.Code.resourceMismatch: case resourceMismatch
+Diagnostic.Code.unsupportedFeature: case unsupportedFeature
+Diagnostic.Code: conforms to Swift.Decodable
+Diagnostic.Code: conforms to Swift.Encodable
+Diagnostic.Code: conforms to Swift.Equatable
+Diagnostic.Code: conforms to Swift.Hashable
+Diagnostic.Code: conforms to Swift.RawRepresentable
+Diagnostic.Code: conforms to Swift.Sendable
+Diagnostic.Code: enum Code
+Diagnostic.Component.drawing: case drawing
+Diagnostic.Component.init(rawValue:): init?(rawValue: String)
+Diagnostic.Component.layout: case layout
+Diagnostic.Component.mathML: case mathML
+Diagnostic.Component.notation: case notation
+Diagnostic.Component.resources: case resources
+Diagnostic.Component.source: case source
+Diagnostic.Component.typst: case typst
+Diagnostic.Component: conforms to Swift.Decodable
+Diagnostic.Component: conforms to Swift.Encodable
+Diagnostic.Component: conforms to Swift.Equatable
+Diagnostic.Component: conforms to Swift.Hashable
+Diagnostic.Component: conforms to Swift.RawRepresentable
+Diagnostic.Component: conforms to Swift.Sendable
+Diagnostic.Component: enum Component
+Diagnostic.Severity.error: case error
+Diagnostic.Severity.init(rawValue:): init?(rawValue: String)
+Diagnostic.Severity.note: case note
+Diagnostic.Severity.warning: case warning
+Diagnostic.Severity: conforms to Swift.Decodable
+Diagnostic.Severity: conforms to Swift.Encodable
+Diagnostic.Severity: conforms to Swift.Equatable
+Diagnostic.Severity: conforms to Swift.Hashable
+Diagnostic.Severity: conforms to Swift.RawRepresentable
+Diagnostic.Severity: conforms to Swift.Sendable
+Diagnostic.Severity: enum Severity
+Diagnostic.code: let code: Diagnostic.Code
+Diagnostic.component: let component: Diagnostic.Component
+Diagnostic.featureID: let featureID: String?
+Diagnostic.init(from:): init(from decoder: any Decoder) throws
+Diagnostic.message: let message: String
+Diagnostic.severity: let severity: Diagnostic.Severity
+Diagnostic.spans: let spans: [SourceSpan]
+Diagnostic: conforms to Swift.Decodable
+Diagnostic: conforms to Swift.Encodable
+Diagnostic: conforms to Swift.Equatable
+Diagnostic: conforms to Swift.Hashable
+Diagnostic: conforms to Swift.Sendable
+Diagnostic: struct Diagnostic
+DrawingPointUnit: conforms to MathUnit
+DrawingPointUnit: conforms to Swift.Sendable
+DrawingPointUnit: enum DrawingPointUnit
+DrawingPoints: typealias DrawingPoints = Measure<DrawingPointUnit>
+EngineBudgets.depth: var depth: Int
+EngineBudgets.drawOperations: var drawOperations: Int
+EngineBudgets.expansionSteps: var expansionSteps: Int
+EngineBudgets.init(from:): init(from decoder: any Decoder) throws
+EngineBudgets.init(sourceBytes:tokens:expansionSteps:nodes:depth:drawOperations:): init(sourceBytes: Int = 65_536, tokens: Int = 16_384, expansionSteps: Int = 1_000, nodes: Int = 16_384, depth: Int = 128, drawOperations: Int = 65_536)
+EngineBudgets.nodes: var nodes: Int
+EngineBudgets.sourceBytes: var sourceBytes: Int
+EngineBudgets.tokens: var tokens: Int
+EngineBudgets.validate(): func validate() throws
+EngineBudgets: conforms to Swift.Decodable
+EngineBudgets: conforms to Swift.Encodable
+EngineBudgets: conforms to Swift.Equatable
+EngineBudgets: conforms to Swift.Hashable
+EngineBudgets: conforms to Swift.Sendable
+EngineBudgets: struct EngineBudgets
+FormulaFailure.Stage.cancelled: case cancelled
+FormulaFailure.Stage.drawing: case drawing
+FormulaFailure.Stage.export: case export
+FormulaFailure.Stage.init(rawValue:): init?(rawValue: String)
+FormulaFailure.Stage.layout: case layout
+FormulaFailure.Stage.output: case output
+FormulaFailure.Stage.request: case request
+FormulaFailure.Stage.resources: case resources
+FormulaFailure.Stage.source: case source
+FormulaFailure.Stage: conforms to Swift.Equatable
+FormulaFailure.Stage: conforms to Swift.Hashable
+FormulaFailure.Stage: conforms to Swift.RawRepresentable
+FormulaFailure.Stage: conforms to Swift.Sendable
+FormulaFailure.Stage: enum Stage
+FormulaFailure.description: var description: String { get }
+FormulaFailure.diagnostics: let diagnostics: [Diagnostic]
+FormulaFailure.errorDescription: var errorDescription: String? { get }
+FormulaFailure.message: let message: String
+FormulaFailure.stage: let stage: FormulaFailure.Stage
+FormulaFailure: conforms to FoundationEssentials.LocalizedError
+FormulaFailure: conforms to Swift.CustomStringConvertible
+FormulaFailure: conforms to Swift.Equatable
+FormulaFailure: conforms to Swift.Error
+FormulaFailure: conforms to Swift.Hashable
+FormulaFailure: conforms to Swift.Sendable
+FormulaFailure: struct FormulaFailure
+FormulaMetrics.advance: let advance: DrawingPoints
+FormulaMetrics.ascent: let ascent: DrawingPoints
+FormulaMetrics.descent: let descent: DrawingPoints
+FormulaMetrics.init(from:): init(from decoder: any Decoder) throws
+FormulaMetrics.inkBounds: let inkBounds: MathRect
+FormulaMetrics.mathAxis: let mathAxis: DrawingPoints
+FormulaMetrics: conforms to Swift.Decodable
+FormulaMetrics: conforms to Swift.Encodable
+FormulaMetrics: conforms to Swift.Equatable
+FormulaMetrics: conforms to Swift.Hashable
+FormulaMetrics: conforms to Swift.Sendable
+FormulaMetrics: struct FormulaMetrics
+MathMode.display: case display
+MathMode.init(rawValue:): init?(rawValue: String)
+MathMode.inline: case inline
+MathMode: conforms to Swift.Decodable
+MathMode: conforms to Swift.Encodable
+MathMode: conforms to Swift.Equatable
+MathMode: conforms to Swift.Hashable
+MathMode: conforms to Swift.RawRepresentable
+MathMode: conforms to Swift.Sendable
+MathMode: enum MathMode
+MathPoint.init(from:): init(from decoder: any Decoder) throws
+MathPoint.x: let x: DrawingPoints
+MathPoint.y: let y: DrawingPoints
+MathPoint: conforms to Swift.Decodable
+MathPoint: conforms to Swift.Encodable
+MathPoint: conforms to Swift.Equatable
+MathPoint: conforms to Swift.Hashable
+MathPoint: conforms to Swift.Sendable
+MathPoint: struct MathPoint
+MathRect.height: let height: DrawingPoints
+MathRect.init(from:): init(from decoder: any Decoder) throws
+MathRect.origin: let origin: MathPoint
+MathRect.width: let width: DrawingPoints
+MathRect: conforms to Swift.Decodable
+MathRect: conforms to Swift.Encodable
+MathRect: conforms to Swift.Equatable
+MathRect: conforms to Swift.Hashable
+MathRect: conforms to Swift.Sendable
+MathRect: struct MathRect
+MathUnit: conforms to Swift.Sendable
+MathUnit: protocol MathUnit : Sendable
+Measure.encode(to:): func encode(to encoder: any Encoder) throws
+Measure.init(from:): init(from decoder: any Decoder) throws
+Measure.value: let value: Double
+Measure.zero: static var zero: Measure<Unit> { get }
+Measure: conforms to Swift.Decodable
+Measure: conforms to Swift.Encodable
+Measure: conforms to Swift.Equatable
+Measure: conforms to Swift.Hashable
+Measure: conforms to Swift.Sendable
+Measure: struct Measure<Unit> where Unit : MathUnit
 ReferenceCatalogue.Example.init(from:): init(from decoder: any Decoder) throws
-ReferenceCatalogue.Example.init(source:display:line:): init(source: String, display: Bool, line: Int)
+ReferenceCatalogue.Example.init(source:mode:line:): init(source: String, mode: MathMode, line: Int)
 ReferenceCatalogue.Example.line: let line: Int
+ReferenceCatalogue.Example.mode: let mode: MathMode
 ReferenceCatalogue.Example.source: let source: String
 ReferenceCatalogue.Example: conforms to Swift.Decodable
 ReferenceCatalogue.Example: conforms to Swift.Equatable
@@ -45,9 +199,9 @@ ReferenceCatalogue.exampleCount: var exampleCount: Int { get }
 ReferenceCatalogue.examples(page:section:): func examples(page: String, section index: Int) -> [ReferenceExample]
 ReferenceCatalogue.examples(using:): func examples(using name: String) -> [ReferenceExample]
 ReferenceCatalogue.init(from:): init(from decoder: any Decoder) throws
-ReferenceCatalogue.init(katex:pages:): init(katex: String, pages: [Page])
-ReferenceCatalogue.katex: let katex: String
+ReferenceCatalogue.init(katexVersion:pages:): init(katexVersion: String, pages: [Page])
 ReferenceCatalogue.katexDocumentation: static let katexDocumentation: ReferenceCatalogue
+ReferenceCatalogue.katexVersion: let katexVersion: String
 ReferenceCatalogue.pages: let pages: [Page]
 ReferenceCatalogue.source(_:uses:): static func source(_ source: String, uses name: String) -> Bool
 ReferenceCatalogue: conforms to Swift.Decodable
@@ -55,10 +209,10 @@ ReferenceCatalogue: conforms to Swift.Equatable
 ReferenceCatalogue: conforms to Swift.Hashable
 ReferenceCatalogue: conforms to Swift.Sendable
 ReferenceCatalogue: struct ReferenceCatalogue
-ReferenceExample.display: let display: Bool
 ReferenceExample.group: let group: String
 ReferenceExample.id: let id: String
-ReferenceExample.init(id:source:display:page:section:group:): init(id: String, source: String, display: Bool, page: String, section: String, group: String)
+ReferenceExample.init(id:source:mode:page:section:group:): init(id: String, source: String, mode: MathMode, page: String, section: String, group: String)
+ReferenceExample.mode: let mode: MathMode
 ReferenceExample.page: let page: String
 ReferenceExample.section: let section: String
 ReferenceExample.source: let source: String
@@ -67,3 +221,45 @@ ReferenceExample: conforms to Swift.Hashable
 ReferenceExample: conforms to Swift.Identifiable
 ReferenceExample: conforms to Swift.Sendable
 ReferenceExample: struct ReferenceExample
+RenderOptions.colorIsTextColor: var colorIsTextColor: Bool
+RenderOptions.errorColor: var errorColor: String
+RenderOptions.fleqn: var fleqn: Bool
+RenderOptions.globalGroup: var globalGroup: Bool
+RenderOptions.init(macros:throwOnError:errorColor:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
+RenderOptions.leqno: var leqno: Bool
+RenderOptions.macros: var macros: [String : String]
+RenderOptions.maxExpand: var maxExpand: Int?
+RenderOptions.maxSize: var maxSize: Double
+RenderOptions.minRuleThickness: var minRuleThickness: Double
+RenderOptions.throwOnError: var throwOnError: Bool
+RenderOptions.trust: var trust: TrustPolicy
+RenderOptions.validate(): func validate() throws
+RenderOptions: conforms to Swift.Equatable
+RenderOptions: conforms to Swift.Hashable
+RenderOptions: conforms to Swift.Sendable
+RenderOptions: struct RenderOptions
+SourceSpan.end: let end: Int
+SourceSpan.init(from:): init(from decoder: any Decoder) throws
+SourceSpan.range(in:): func range(in text: String) -> Range<String.Index>?
+SourceSpan.start: let start: Int
+SourceSpan.utf16Range(in:): func utf16Range(in text: String) -> Range<Int>?
+SourceSpan: conforms to Swift.Decodable
+SourceSpan: conforms to Swift.Encodable
+SourceSpan: conforms to Swift.Equatable
+SourceSpan: conforms to Swift.Hashable
+SourceSpan: conforms to Swift.Sendable
+SourceSpan: struct SourceSpan
+TrustPolicy.all: static let all: TrustPolicy
+TrustPolicy.commands: var commands: Set<String>
+TrustPolicy.init(commands:protocols:): init(commands: Set<String>, protocols: Set<String>? = nil)
+TrustPolicy.init(from:): init(from decoder: any Decoder) throws
+TrustPolicy.links: static let links: TrustPolicy
+TrustPolicy.none: static let none: TrustPolicy
+TrustPolicy.protocols: var protocols: Set<String>?
+TrustPolicy.trustableCommands: static let trustableCommands: Set<String>
+TrustPolicy: conforms to Swift.Decodable
+TrustPolicy: conforms to Swift.Encodable
+TrustPolicy: conforms to Swift.Equatable
+TrustPolicy: conforms to Swift.Hashable
+TrustPolicy: conforms to Swift.Sendable
+TrustPolicy: struct TrustPolicy

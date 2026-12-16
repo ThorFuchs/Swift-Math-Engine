@@ -111,8 +111,8 @@ package struct TypographySelection: Codable, Hashable, Sendable {
 package enum ResourceResolution: Codable, Hashable, Sendable {
     /// Exact one-face production OpenType selection. Not compatibility/test resources.
     case openTypeMath(OpenTypeMathResourceIdentity)
-    /// Separately selected exact W24 math face and the four pinned STIX text faces.
-    /// Explicit W26 math and pinned STIX text faces for shared authenticated source.
+    /// Separately selected exact math face and the four pinned STIX text faces.
+    /// Explicit math and pinned STIX text faces for shared authenticated source.
     case openTypeSharedMathText(OpenTypeMathResourceIdentity)
     case typographyAdapter(TypographySelection)
     /// Production compatibility resources, separate from the semantic typography alias catalogue.
@@ -135,8 +135,10 @@ package struct FontClosure: Codable, Hashable, Sendable {
             }
         case .openTypeSharedMathText(let identity):
             let expected = try [identity.font] + identity.face.textFaces.map { try $0.resource() }
+            // System fonts for missing text characters may join the closure.
+            let pinned = fonts.filter { !$0.id.rawValue.hasPrefix(SystemTextFallback.fontIDPrefix) }
             guard identity == (try OpenTypeMathResourceIdentity.packaged(identity.face)),
-                  fonts.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
+                  pinned.sorted(by: { $0.id.rawValue < $1.id.rawValue }) == expected.sorted(by: { $0.id.rawValue < $1.id.rawValue }) else {
                 throw ContractError.invalid("Unselected shared STIX math/text closure")
             }
         case .typographyAdapter: break

@@ -7,7 +7,7 @@ import SwiftMathModel
 package struct OpenTypeAccentRoleInventory: Sendable {
     package let physicalGlyphs: [GlyphID]
     package let gsub: OpenTypeGSUBAccentInventory
-    private let mappings: [OpenTypeW26AccentContract.PhysicalRole: [GlyphID: GlyphID]]
+    private let mappings: [OpenTypeAccentContract.PhysicalRole: [GlyphID: GlyphID]]
 
     private struct Value: Decodable { let value, deviceOffset: Int }
     private struct Physical: Decodable {
@@ -16,7 +16,7 @@ package struct OpenTypeAccentRoleInventory: Sendable {
         let extendedShape: Bool
     }
     private struct Role: Decodable {
-        let role: OpenTypeW26AccentContract.PhysicalRole
+        let role: OpenTypeAccentContract.PhysicalRole
         let tag: String
         let featureIndex, lookupIndex: Int
         let required: Bool
@@ -59,13 +59,13 @@ package struct OpenTypeAccentRoleInventory: Sendable {
               document.physicalClosureCount == contract.physicalClosureCount,
               document.physicalClosure.count == document.physicalClosureCount,
               decoded.gsubSHA256.hex == contract.gsubSHA256,
-              document.baseHeightPolicy.revision == OpenTypeW26AccentContract.baseHeightPolicy,
+              document.baseHeightPolicy.revision == OpenTypeAccentContract.baseHeightPolicy,
               document.baseHeightPolicy.comparison == "strictGreaterThan",
               document.baseHeightPolicy.thresholdFontDesignUnits == contract.flattenedAccentBaseHeight,
               (try data.length(.flattenedAccentBaseHeight)).value == document.baseHeightPolicy.thresholdFontDesignUnits else {
             throw ContractError.invalid("E accent role/GSUB/MATH policy mismatch")
         }
-        var mapping: [OpenTypeW26AccentContract.PhysicalRole: [GlyphID: GlyphID]] = [:]
+        var mapping: [OpenTypeAccentContract.PhysicalRole: [GlyphID: GlyphID]] = [:]
         var expected = Set<GlyphID>()
         for selected in document.roles {
             let tag = selected.role == .aboveAccentDotlessBase ? "dtls":"flac"
@@ -118,7 +118,7 @@ package struct OpenTypeAccentRoleInventory: Sendable {
         physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }; mappings = mapping; gsub = decoded
     }
 
-    package func substitute(for glyph: GlyphID, role: OpenTypeW26AccentContract.PhysicalRole) -> GlyphID? {
+    package func substitute(for glyph: GlyphID, role: OpenTypeAccentContract.PhysicalRole) -> GlyphID? {
         mappings[role]?[glyph]
     }
 }

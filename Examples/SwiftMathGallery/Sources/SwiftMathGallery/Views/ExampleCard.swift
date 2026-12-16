@@ -84,7 +84,7 @@ struct ExampleCard: View {
                     .glassEffectID("reset", in: glass)
                 }
                 Button("Inspect", systemImage: "ruler") {
-                    withAnimation(.smooth) { model.inspect(source, display: example.display, id: example.id) }
+                    withAnimation(.smooth) { model.inspect(source, display: (example.mode == .display), id: example.id) }
                 }
                 .labelStyle(.iconOnly)
                 .help("Measure this formula in the inspector")
@@ -125,7 +125,7 @@ struct ExampleCard: View {
     }
 
     private func key(_ font: GalleryFont) -> FormulaKey {
-        FormulaKey(source: drawnSource, display: example.display, font: font, pointSize: model.pointSize)
+        FormulaKey(source: drawnSource, display: (example.mode == .display), font: font, pointSize: model.pointSize)
     }
 
     private var renderTime: Double? {
@@ -136,17 +136,17 @@ struct ExampleCard: View {
     private var actions: some View {
         Menu {
             Button("Open in Playground", systemImage: "pencil.and.scribble") {
-                model.openInPlayground(source, display: example.display)
+                model.openInPlayground(source, display: (example.mode == .display))
             }
-            Button("Inspect", systemImage: "ruler") { model.inspect(source, display: example.display, id: example.id) }
+            Button("Inspect", systemImage: "ruler") { model.inspect(source, display: (example.mode == .display), id: example.id) }
             Divider()
             Button("Copy TeX", systemImage: "doc.on.doc") { Clipboard.copy(source) }
             Button("Copy MathML", systemImage: "chevron.left.forwardslash.chevron.right") {
-                if let markup = try? Export.mathML(source, display: example.display) { Clipboard.copy(markup) }
+                if let markup = try? Export.mathML(source, display: (example.mode == .display)) { Clipboard.copy(markup) }
             }
             Divider()
             ExportItems(fonts: model.fonts, title: { "Export \($0.title)…" }) { format, font in
-                exporting = ExportRequest(source: source, display: example.display, font: font,
+                exporting = ExportRequest(source: source, display: (example.mode == .display), font: font,
                                           pointSize: model.pointSize, format: format)
             }
         } label: {

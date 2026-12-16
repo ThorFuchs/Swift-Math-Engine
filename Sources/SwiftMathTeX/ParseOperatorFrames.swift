@@ -91,7 +91,7 @@ final class TeXOperatorFrame: TeXParseFrame {
                     expansions = [.init(macroName: spelling, invocation: try p.request.sources.primary.span(token.spellingRange), definition: nil, operatorDefinition: builtin)]
                     p.skipSpaces()
                     if p.cursor < p.limit, p.text(at: p.cursor) == "*" {
-                        guard let star = p.registry.operatorDefinition(for: "\\operatorname*") else { throw p.failure(.unsupportedFeature, "Starred operator name is outside this selection") }
+                        guard let star = p.registry.operatorDefinition(for: "\\operatorname*") else { throw p.failure(.unsupportedFeature, "\\operatorname* is not supported here") }
                         definition = star; p.cursor += 1
                     }
                 }

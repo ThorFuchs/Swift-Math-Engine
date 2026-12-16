@@ -1,6 +1,6 @@
 // Derived from pinned KaTeX src/svgGeometry.ts (MIT), extraVinculum = 0.
 // Copyright (c) 2013-2020 Khan Academy and other contributors.
-// See ThirdParty/KaTeX/Source/LICENSE. SVG shorthand expanded to absolute cubics.
+// See ThirdParty/KaTeX-0.19.1/LICENSE. SVG shorthand expanded to absolute cubics.
 // Source SHA256: ef252fb6007a382c47bcd01852c168ad96b577d046872e5b4bc0b18f4a75718f
 import SwiftMathModel
 

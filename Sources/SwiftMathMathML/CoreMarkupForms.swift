@@ -2,7 +2,7 @@ extension CoreExporter {
     /// The `data-*` attributes the stylesheet selects on. Every other one is
     /// provenance or classification that no browser reads.
     private static func isStyled(_ name: Substring) -> Bool {
-        name == "data-swiftmath-presentation" || name == "data-placement"
+        name == "data-placement"
             || name == "data-swiftmath-authored-style" || name.hasPrefix("data-swiftmath-rule-")
     }
 

@@ -32,13 +32,13 @@ final class RendererOneRouteTests: XCTestCase {
     }
 
     private func markup(_ tex: String, mode: MathMode = .inline) throws -> String {
-        String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .presentationMathML)).data, as: UTF8.self)
+        String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .presentationMathML())).data, as: UTF8.self)
     }
 
     private func rejects(_ tex: String, budgets: EngineBudgets = .init(), file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .presentationMathML, budgets: budgets)), tex,
+        XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .presentationMathML(), budgets: budgets)), tex,
                              file: file, line: line) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .source, tex, file: file, line: line)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .source, tex, file: file, line: line)
         }
     }
 
@@ -144,7 +144,10 @@ final class RendererOneRouteTests: XCTestCase {
             if tex.contains(#"\textbf"#) { XCTAssertTrue(xml.contains("font-weight:bold"), xml) }
             if tex.contains(#"\textit"#) { XCTAssertTrue(xml.contains("font-style:italic"), xml) }
         }
-        for tex in [#"\text{☃}"#, #"\text{😀}"#, #"\text{\unknown}"#] { rejects(tex) }
+        // As in KaTeX, any character is text; the native fonts lack these, so
+        // an installed font draws them.
+        for tex in [#"\text{☃}"#, #"\text{😀}"#] { XCTAssertTrue(try markup(tex).contains("<mtext"), tex) }
+        rejects(#"\text{\unknown}"#)
         rejects(#"\def\f{\f}\text{\f}"#, budgets: .init(expansionSteps: 8))
         XCTAssertNoThrow(try markup(#"\text{ok}"#))
     }
@@ -184,7 +187,7 @@ final class RendererOneRouteTests: XCTestCase {
             for fragment in expected { XCTAssertTrue(xml.contains(fragment), "\(tex): \(xml)") }
         }
         for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] { _ = try pdf(#"\overrightarrow{xy}"#, backend) }
-        for tex in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#, #"\cdots,"#] { rejects(tex) }
+        for tex in [#"\big{}"#, #"\big{ab}"#, #"\big{{(}}"#, #"\big{("#] { rejects(tex) }
         rejects(#"\big{(}"#, budgets: .init(tokens: 1))
     }
 
@@ -199,7 +202,8 @@ final class RendererOneRouteTests: XCTestCase {
                 if tex.contains(#"\text"#) { XCTAssertTrue(xml.contains("terms"), xml) }
             }
         }
-        rejects(#"\cdots,"#)
+        // As in KaTeX, dots before punctuation take a thin space.
+        XCTAssertNoThrow(try markup(#"\cdots,"#))
         XCTAssertNoThrow(try markup("x"))
     }
 

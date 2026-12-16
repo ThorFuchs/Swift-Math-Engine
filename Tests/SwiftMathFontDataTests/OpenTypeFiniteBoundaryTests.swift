@@ -33,11 +33,11 @@ import SwiftMathFontData
         records.append(["glyph":a.rawValue,"corner":"BottomRight","queryDU":0,"queryPt":0,"sizePt":sizeValue,"interval":0,"kind":"present","actualDU":zero.value,"actualPt":0])
     }
     #expect(records.count == 48)
-    if let folder = ProcessInfo.processInfo.environment["RHOE_C17_EVIDENCE_DIR"] {
+    if let folder = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/opentype-boundary" }) {
         let url = URL(fileURLWithPath:folder,isDirectory:true)
         try FileManager.default.createDirectory(at:url,withIntermediateDirectories:true)
         let payload: [String:Any] = ["kind":"Actual production data API calls; no source/native renderer inference",
-            "testedSource":ProcessInfo.processInfo.environment["RHOE_C17_TESTED_SOURCE"] ?? "notSupplied",
+            "testedSource":ProcessInfo.processInfo.environment["SWIFT_MATH_TESTED_SOURCE"] ?? "notSupplied",
             "fontSHA256":identity.font.binarySHA256.hex,"mathSHA256":identity.mathSHA256.hex,
             "decoder":data.decoderRevision,"rawDecoder":data.rawDecoderRevision,"devicePolicy":data.devicePolicy,
             "unitsPerEm":identity.font.unitsPerEm,"lookupPolicy":"Equality selects next interval; absent differs from present zero","queries":records]

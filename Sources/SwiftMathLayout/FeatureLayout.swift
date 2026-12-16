@@ -10,7 +10,7 @@ extension Worker {
             operations -= primitive.operationCost
             let count: Int
             switch primitive {
-            case .glyph: count = 1
+            case .glyph, .systemGlyph: count = 1
             case .rule, .beginPaint, .endPaint, .beginMirror, .endMirror: count = 0
             case .featurePath(let path, _): count = path.elementCount
             case .polygon(let coordinates, _): count = coordinates.count / 2 + 1

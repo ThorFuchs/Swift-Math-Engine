@@ -1,4 +1,5 @@
 import Foundation
+@_exported import SwiftMathModel
 
 /// The examples of KaTeX 0.19.1's two documentation pages, Supported Functions
 /// and the Support Table, filed under their headings.
@@ -9,7 +10,7 @@ import Foundation
 /// the examples that use the command under the cursor.
 public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     /// The KaTeX version whose documentation the examples come from.
-    public let katex: String
+    public let katexVersion: String
     /// The documentation pages, in the order KaTeX's site lists them.
     public let pages: [Page]
 
@@ -17,10 +18,10 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     /// initializer is for previews and tests.
     ///
     /// - Parameters:
-    ///   - katex: The KaTeX version the examples come from.
+    ///   - katexVersion: The KaTeX version the examples come from.
     ///   - pages: The documentation pages, in order.
-    public init(katex: String, pages: [Page]) {
-        self.katex = katex
+    public init(katexVersion: String, pages: [Page]) {
+        self.katexVersion = katexVersion
         self.pages = pages
     }
 
@@ -99,8 +100,8 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     public struct Example: Decodable, Hashable, Sendable {
         /// The TeX source.
         public let source: String
-        /// Whether the page shows it in display style.
-        public let display: Bool
+        /// The style the page shows it in.
+        public let mode: MathMode
         /// Its line in the page's Markdown file.
         public let line: Int
 
@@ -108,11 +109,11 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         ///
         /// - Parameters:
         ///   - source: The TeX source.
-        ///   - display: Whether the page shows it in display style.
+        ///   - mode: The style the page shows it in.
         ///   - line: Its line in the page's Markdown file.
-        public init(source: String, display: Bool, line: Int) {
+        public init(source: String, mode: MathMode, line: Int) {
             self.source = source
-            self.display = display
+            self.mode = mode
             self.line = line
         }
     }
@@ -123,7 +124,7 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         guard let url = Bundle.module.url(forResource: "catalogue", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let catalogue = try? JSONDecoder().decode(ReferenceCatalogue.self, from: data) else {
-            return ReferenceCatalogue(katex: "", pages: [])
+            return ReferenceCatalogue(katexVersion: "", pages: [])
         }
         return catalogue
     }()
@@ -142,7 +143,7 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         for (g, group) in section.groups.enumerated() {
             for (e, example) in group.examples.enumerated() {
                 result.append(ReferenceExample(id: "\(page.id)/\(index)/\(g)/\(e)", source: example.source,
-                                               display: example.display, page: page.id, section: section.title,
+                                               mode: example.mode, page: page.id, section: section.title,
                                                group: group.title))
             }
         }
@@ -199,8 +200,8 @@ public struct ReferenceExample: Identifiable, Hashable, Sendable {
     public let id: String
     /// The TeX source.
     public let source: String
-    /// Whether the documentation shows it in display style.
-    public let display: Bool
+    /// The style the documentation shows it in.
+    public let mode: MathMode
     /// The id of its page.
     public let page: String
     /// The title of its section.
@@ -214,14 +215,14 @@ public struct ReferenceExample: Identifiable, Hashable, Sendable {
     /// - Parameters:
     ///   - id: A stable identity, unique in the catalogue.
     ///   - source: The TeX source.
-    ///   - display: Whether the documentation shows it in display style.
+    ///   - mode: The style the documentation shows it in.
     ///   - page: The id of its page.
     ///   - section: The title of its section.
     ///   - group: The title of its group, or empty.
-    public init(id: String, source: String, display: Bool, page: String, section: String, group: String) {
+    public init(id: String, source: String, mode: MathMode, page: String, section: String, group: String) {
         self.id = id
         self.source = source
-        self.display = display
+        self.mode = mode
         self.page = page
         self.section = section
         self.group = group

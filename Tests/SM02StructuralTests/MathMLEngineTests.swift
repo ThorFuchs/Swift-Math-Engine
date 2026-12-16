@@ -6,7 +6,7 @@ import SwiftMathML
 /// The single public profile: every internal route in a fixed order.
 final class MathMLEngineTests: XCTestCase {
     private func standardRoute(_ tex: String, mode: MathMode) throws -> (StructuralEngine, CompileRequest) {
-        let registry = try RegistrySnapshot.w24EverydaySource()
+        let registry = try RegistrySnapshot.everydaySource()
         let engine = StructuralEngine(registry: registry, middleSpacing: .classlessMiddle)
         let source = SourceDocument(key: .init(documentID: "mathml", revision: 0), text: tex, profile: .katex0191)
         return (engine, try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode))
@@ -24,7 +24,7 @@ final class MathMLEngineTests: XCTestCase {
 
     func testAnInvalidRequestSaysWhyInWords() {
         XCTAssertThrowsError(try MathMLEngine().render("x", budgets: .init(depth: 0))) {
-            XCTAssertEqual(($0 as? MathMLFailure)?.message, "Budgets must be positive")
+            XCTAssertEqual(($0 as? FormulaFailure)?.message, "Budgets must be positive")
         }
     }
 
@@ -39,11 +39,11 @@ final class MathMLEngineTests: XCTestCase {
 
             let (engine, request) = try standardRoute(tex, mode: mode)
             guard case .compiled(let notation) = try engine.compile(request),
-                  case .exported(let bundle) = try engine.export(notation, target: .presentationW23) else {
+                  case .exported(let bundle) = try engine.export(notation, target: .presentation) else {
                 return XCTFail("standard route rejected an ordinary source")
             }
             XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
-            XCTAssertEqual(try MathMLEngine().render(tex, mode: mode, options: .init(provenance: true)).markup, bundle.markup)
+            XCTAssertEqual(try MathMLEngine().render(tex, mode: mode, provenance: true).markup, bundle.markup)
             XCTAssertEqual(document.stylesheet, bundle.css)
         }
     }
@@ -53,9 +53,9 @@ final class MathMLEngineTests: XCTestCase {
     func testDefaultMarkupIsSlimAndProvenanceIsOptIn() throws {
         let slim = try MathMLEngine().render("x^2").markup
         XCTAssertEqual(slim, #"<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" "#
-            + #"data-swiftmath-presentation="W26.M.presentation.v1"><semantics><msup><mi>x</mi><mn>2</mn></msup>"#
+            + #"class="swiftmath"><semantics><msup><mi>x</mi><mn>2</mn></msup>"#
             + #"<annotation encoding="application/x-tex">x^2</annotation></semantics></math>"#)
-        let full = try MathMLEngine().render("x^2", options: .init(provenance: true)).markup
+        let full = try MathMLEngine().render("x^2", provenance: true).markup
         XCTAssertTrue(full.contains(" data-origin=") && full.contains(" data-node="))
         XCTAssertFalse(full.contains("rhoe"))
         // A source that spells an attribute keeps it as text: quotes are escaped.
@@ -84,7 +84,7 @@ final class MathMLEngineTests: XCTestCase {
             XCTAssertTrue(try MathMLEngine().render(tex).markup.contains("<math"), tex)
         }
         XCTAssertThrowsError(try MathMLEngine().render(#"\def\f{\f}\f"#)) { error in
-            XCTAssertFalse((error as? MathMLFailure)?.diagnostics.isEmpty ?? true)
+            XCTAssertFalse((error as? FormulaFailure)?.diagnostics.isEmpty ?? true)
         }
     }
 
@@ -128,13 +128,13 @@ final class MathMLEngineTests: XCTestCase {
         let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
         let (engine, request) = try standardRoute(tex, mode: .display)
         guard case .compiled(let notation) = try engine.compile(request),
-              case .exported(let bundle) = try engine.export(notation, target: .presentationW23) else {
+              case .exported(let bundle) = try engine.export(notation, target: .presentation) else {
             return XCTFail("standard route no longer exports a row distance")
         }
         let document = try MathMLEngine().render(tex, mode: .display)
         XCTAssertEqual(document.markup, CoreExporter.slim(bundle.markup))
         XCTAssertTrue(document.markup.contains(#"class="swiftmath-gap-rows""#))
-        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display, options: .init(provenance: true)).markup.contains(#"data-row-distance-origin"#))
+        XCTAssertTrue(try MathMLEngine().render(tex, mode: .display, provenance: true).markup.contains(#"data-row-distance-origin"#))
         XCTAssertFalse(document.markup.contains(">p</mi>"), "the distance must not be printed as text")
         XCTAssertTrue(document.stylesheet.contains("mtable.swiftmath-gap-rows > mtr > mtd"))
     }
@@ -164,7 +164,7 @@ final class MathMLEngineTests: XCTestCase {
                                  (#"a\negthickspace b"#, -5, "0.277777777778em"), (#"x_{a\!b}"#, -3, "0.195166666667em")] {
             let markup = try MathMLEngine().render(tex).markup
             XCTAssertTrue(markup.contains(#"width="0em" style="margin-inline-start:-\#(width)""#), tex)
-            XCTAssertTrue(try MathMLEngine().render(tex, options: .init(provenance: true)).markup.contains(#"data-tex-mu="\#(mu)""#), tex)
+            XCTAssertTrue(try MathMLEngine().render(tex, provenance: true).markup.contains(#"data-tex-mu="\#(mu)""#), tex)
         }
     }
 
@@ -174,7 +174,9 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertTrue(columns.stylesheet.contains(#"[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }"#))
         let rows = try MathMLEngine().render(#"\begin{matrix}a\\\hline\hline b\end{matrix}"#, mode: .display)
         XCTAssertTrue(rows.markup.contains(#"data-swiftmath-rule-top="double""#))
-        XCTAssertThrowsError(try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display))
+        // Three rules keep the first rule's style, as in KaTeX's own MathML.
+        let triple = try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display)
+        XCTAssertTrue(triple.markup.contains(#"data-swiftmath-rule-left="solid""#))
         // Documents without these carriers keep the earlier stylesheet bytes.
         let plain = try MathMLEngine().render(#"\begin{array}{l|c}a&b\end{array}"#, mode: .display)
         XCTAssertFalse(plain.stylesheet.contains("double"))
@@ -183,7 +185,7 @@ final class MathMLEngineTests: XCTestCase {
 
     func testSourceRejectedByBothGrammarsReportsBoth() {
         XCTAssertThrowsError(try MathMLEngine().render(#"\frac{"#)) { error in
-            guard let failure = error as? MathMLFailure else { return XCTFail("unexpected error \(error)") }
+            guard let failure = error as? FormulaFailure else { return XCTFail("unexpected error \(error)") }
             XCTAssertEqual(failure.stage, .source)
             XCTAssertFalse(failure.diagnostics.isEmpty)
         }
@@ -191,10 +193,40 @@ final class MathMLEngineTests: XCTestCase {
 
     func testFailureReadsAsItsMessage() {
         XCTAssertThrowsError(try MathMLEngine().render(#"\frac{a"#)) { error in
-            guard let failure = error as? MathMLFailure else { return XCTFail("unexpected error \(error)") }
+            guard let failure = error as? FormulaFailure else { return XCTFail("unexpected error \(error)") }
             XCTAssertEqual(failure.errorDescription, failure.message)
             XCTAssertEqual(failure.localizedDescription, failure.message)
             XCTAssertEqual(String(describing: failure), failure.message)
         }
     }
+
+    /// Options and budgets fail with the same type as a rejected source, so
+    /// one catch handles every engine.
+    func testEveryFailureIsAFormulaFailure() throws {
+        XCTAssertThrowsError(try MathMLEngine().render("x", budgets: .init(tokens: 0))) { error in
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
+        }
+        XCTAssertThrowsError(try RenderOptions(errorColor: "red").validate()) { error in
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
+        }
+        XCTAssertThrowsError(try MathMLEngine().render(#"\frac{a}{"#)) { error in
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .source)
+            XCTAssertFalse((error as? FormulaFailure)?.diagnostics.isEmpty ?? true)
+        }
+    }
+
+    /// A diagnostic's UTF-8 span converts to a string range and to UTF-16
+    /// offsets, also after characters outside ASCII and the BMP.
+    func testSourceSpansConvertToStringAndUTF16Ranges() throws {
+        let tex = #"\text{é𝔸}+\nope"#
+        let failure = try XCTUnwrap({ () -> FormulaFailure? in
+            do { _ = try MathMLEngine().render(tex); return nil } catch { return error as? FormulaFailure }
+        }())
+        let span = try XCTUnwrap(failure.diagnostics.first?.spans.first)
+        let range = try XCTUnwrap(span.range(in: tex))
+        XCTAssertEqual(String(tex[range]), #"\nope"#)
+        XCTAssertEqual(span.utf16Range(in: tex), 11..<16)
+        XCTAssertNil(span.range(in: "x"))
+    }
 }
+

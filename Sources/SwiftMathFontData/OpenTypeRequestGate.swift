@@ -38,20 +38,20 @@ package final class OpenTypeRequestGate {
         guard !closed, current == nil else { throw ContractError.invalid("Closed/reentrant OpenType request") }
         let validSource: Bool
         if (profile == .openTypeSharedText) {
-            let registry = try W24Contract.sourceRegistry
+            let registry = try SourceContract.sourceRegistry
             // One grammar (ADR 0001): the compiler's tuple names the expanded source.
-            validSource = request.notation.schemaVersion == W24Contract.notationSchemaVersion
-                && request.notation.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer)
+            validSource = request.notation.schemaVersion == SourceContract.notationSchemaVersion
+                && request.notation.draft.producer == .compatibilityCompiler(revision: SourceContract.compilerProducer)
                 && request.notation.draft.atomContractRevision == FeatureContract.revision
                 && request.notation.draft.registry == registry
-                && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
+                && request.notation.draft.sources.primary.profile == SourceContract.sourceProfile
         } else {
-            let registry = try W24Contract.sourceRegistry
-            validSource = request.notation.schemaVersion == W24Contract.notationSchemaVersion
+            let registry = try SourceContract.sourceRegistry
+            validSource = request.notation.schemaVersion == SourceContract.notationSchemaVersion
                 && request.notation.draft.atomContractRevision == FeatureContract.revision
                 && request.notation.draft.registry == registry
-                && request.notation.draft.sources.primary.profile == W24Contract.sourceProfile
-                && request.notation.draft.producer == .compatibilityCompiler(revision:W24Contract.compilerProducer)
+                && request.notation.draft.sources.primary.profile == SourceContract.sourceProfile
+                && request.notation.draft.producer == .compatibilityCompiler(revision:SourceContract.compilerProducer)
         }
         guard !token.id.isEmpty, token.id.utf8.count <= 1024, !tokens.contains(token), tokens.count < maximumRequests,
               latestGeneration[token.id].map({ token.generation > $0 }) ?? true,

@@ -41,6 +41,8 @@ final class TypstExporter {
     private(set) var level = TypstFidelityLevel.exact
     private(set) var diagnostics: [Diagnostic] = []
     private var noted = Set<String>()
+    /// Matrix cells being exported: Typst ignores line breaks inside them.
+    var matrixCellDepth = 0
     var tag: String?
 
     init(_ document: ValidatedNotationDocument, links: Bool = false) {

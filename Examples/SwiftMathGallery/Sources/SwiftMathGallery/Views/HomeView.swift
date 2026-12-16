@@ -38,7 +38,7 @@ struct HomeView: View {
             VStack(spacing: 8) {
                 Text("SwiftMath")
                     .font(.system(size: 52, weight: .bold, design: .rounded))
-                Text("KaTeX \(model.catalogue.katex.isEmpty ? "0.19.1" : model.catalogue.katex), drawn natively in Swift.")
+                Text("KaTeX \(model.catalogue.katexVersion.isEmpty ? "0.19.1" : model.catalogue.katexVersion), drawn natively in Swift.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

@@ -87,7 +87,7 @@ final class QuartzRendererTests: XCTestCase {
         try QuartzRenderer.draw(list, in: bitmap.context, fonts: fonts,
             viewport: RenderedFormula.Viewport(metrics: list.metrics, scale: 2), coordinates: .topLeftYDown,
             foreground: CGColor(red: 1, green: 0, blue: 0, alpha: 1))
-        if let directory = ProcessInfo.processInfo.environment["RHOE_D_EVIDENCE_DIRECTORY"] {
+        if let directory = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/quartz" }) {
             try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
             try savePNG(bitmap.context, to: URL(fileURLWithPath: directory).appendingPathComponent("clip-cubic.png"))
         }
@@ -201,7 +201,7 @@ final class QuartzRendererTests: XCTestCase {
                 .reduce(0.0) { $0 + abs(Double(a[$1]) - Double(b[$1])) }
             // Font hinting can differ between PDF replay and direct CoreText.
             XCTAssertLessThan(alphaDifference / Double(direct.width * direct.height * 255), 0.03)
-            if let directory = ProcessInfo.processInfo.environment["RHOE_D_EVIDENCE_DIRECTORY"] {
+            if let directory = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/quartz" }) {
                 let root = URL(fileURLWithPath: directory, isDirectory: true)
                 try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
                 try artifact.data.write(to: root.appendingPathComponent(name + ".pdf"))

@@ -5,7 +5,7 @@ import SwiftMathFontData
 /// Both measurements are in the authenticated font's design units. The original
 /// width plan is retained separately from the actual drawn substituted glyph.
 package struct OpenTypePhysicalAccentSelection: Encodable, Sendable {
-    package let role: OpenTypeW26AccentContract.PhysicalRole
+    package let role: OpenTypeAccentContract.PhysicalRole
     package let nodeID, accentOwner: NodeID
     package let sourceOrigin: NotationOrigin
     package let logicalScalar: UInt32
@@ -18,7 +18,7 @@ package struct OpenTypePhysicalAccentSelection: Encodable, Sendable {
     package let resource: OpenTypeMathResourceIdentity
     package private(set) var origin: MathPoint
 
-    init(role: OpenTypeW26AccentContract.PhysicalRole, nodeID: NodeID, accentOwner: NodeID,
+    init(role: OpenTypeAccentContract.PhysicalRole, nodeID: NodeID, accentOwner: NodeID,
          sourceOrigin: NotationOrigin, logicalScalar: UInt32, style: MathStyle, cramped: Bool, original: OpenTypeGlyphMeasurement,
          substitute: OpenTypeGlyphMeasurement, originalConstruction: OpenTypeStretchPlan?,
          pointSize: DrawingPoints, nucleusPointSize: DrawingPoints, baseInkTop: FontDesignUnits?,

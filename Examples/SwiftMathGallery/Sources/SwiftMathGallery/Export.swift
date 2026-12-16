@@ -54,7 +54,7 @@ enum Export {
         case .pdf: .pdf(request.font.mathFont)
         case .svg: .svg(request.font.mathFont)
         case .png: .png(request.font.mathFont, pixelsPerPoint: 3)
-        case .mathML: .presentationMathML
+        case .mathML: .presentationMathML()
         }
         return try FormulaRenderer().render(RenderRequest(tex: request.source, mode: request.display ? .display : .inline,
             output: output, pointSize: request.pointSize, padding: 4)).data
@@ -62,7 +62,7 @@ enum Export {
 
     static func mathML(_ source: String, display: Bool) throws -> String {
         let data = try FormulaRenderer().render(RenderRequest(tex: source, mode: display ? .display : .inline,
-                                                               output: .presentationMathML)).data
+                                                               output: .presentationMathML())).data
         return String(decoding: data, as: UTF8.self)
     }
 }
@@ -85,7 +85,7 @@ private struct ExportSheet: ViewModifier {
             .onChange(of: request?.id) {
                 guard let request else { return }
                 do { document = ExportDocument(data: try Export.data(request)) }
-                catch { failure = (error as? RenderFailure)?.message ?? String(describing: error); self.request = nil }
+                catch { failure = (error as? FormulaFailure)?.message ?? String(describing: error); self.request = nil }
             }
             .fileExporter(isPresented: Binding(get: { document != nil }, set: { if !$0 { document = nil; request = nil } }),
                           document: document, contentType: request?.format.type ?? .pdf,

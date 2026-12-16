@@ -14,11 +14,12 @@ final class TeXTextFrame: TeXParseFrame {
     }
     /// Commands KaTeX reads alike in text and math: each is parsed as math
     /// and kept in the text as an implicit math transition.
-    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox",
+    static let embeddedCommands: Set<String> = ["\\underline", "\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox", "\\reflectbox",
         "\\,", "\\:", "\\;", "\\!", "\\>", "\\quad", "\\qquad", "\\enspace", "\\thinspace", "\\medspace",
         "\\thickspace", "\\negthinspace", "\\negmedspace", "\\negthickspace", "\\enskip"]
     /// KaTeX's enclosures and laps that text allows: their argument stays text.
-    static let textBoxes: Set<String> = ["\\sout", "\\cancel", "\\bcancel", "\\xcancel", "\\llap", "\\rlap", "\\clap"]
+    static let textBoxes: Set<String> = ["\\sout", "\\cancel", "\\bcancel", "\\xcancel", "\\llap", "\\rlap", "\\clap",
+        "\\phantom", "\\hphantom", "\\vphantom", "\\smash"]
     let command: TextStyleCommand
     let outerStyle: TextStyleIntent
     let depth: Int
@@ -26,6 +27,9 @@ final class TeXTextFrame: TeXParseFrame {
     private var commandRange: Range<Int>?
     private var pending: Pending?
     private var children: [NodeID] = []
+    /// The math font around the text: text inside \mathbf{…} is plain text,
+    /// as in KaTeX, and the font returns after it.
+    private var outerAlphabet: MathAlphabet?
 
     /// An old font switch's style, which replaces the outer one; nil applies `command`.
     let replacement: TextStyleIntent?
@@ -33,11 +37,14 @@ final class TeXTextFrame: TeXParseFrame {
     let remainder: Bool
     /// A bare brace group in text: no command, the outer style, its own scope.
     let group: Bool
+    /// One Unicode character in math that no math symbol table knows. KaTeX
+    /// reads it as text (Parser.ts, parseSymbol), so it is a text scope of its own.
+    let character: Bool
 
     init(command: TextStyleCommand, outerStyle: TextStyleIntent, depth: Int,
-         replacement: TextStyleIntent? = nil, remainder: Bool = false, group: Bool = false) {
+         replacement: TextStyleIntent? = nil, remainder: Bool = false, group: Bool = false, character: Bool = false) {
         self.command = command; self.outerStyle = outerStyle; self.depth = depth
-        self.replacement = replacement; self.remainder = remainder; self.group = group
+        self.replacement = replacement; self.remainder = remainder; self.group = group; self.character = character
     }
 
     /// KaTeX's old font switches in text (src/functions/font.ts): each selects
@@ -56,10 +63,15 @@ final class TeXTextFrame: TeXParseFrame {
         let source = p.request.sources.primary
         let style = replacement ?? outerStyle.applying(command)
         if window == nil {
+            outerAlphabet = p.alphabet; p.alphabet = nil
             try p.checkDepth(depth)
             guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Missing text command") }
             let commandToken = p.tokens[p.cursor].spellingRange
-            if group {
+            if character {
+                commandRange = commandToken.lowerBound..<commandToken.lowerBound
+                window = TeXArgumentWindow(outerLimit: p.limit, after: p.cursor + 1, range: p.tokens[p.cursor].range)
+                p.limit = p.cursor + 1
+            } else if group {
                 commandRange = commandToken.lowerBound..<commandToken.lowerBound
                 window = try p.prepareArgumentWindow(optional: false, depth: depth + 1)
             } else if remainder {
@@ -114,9 +126,12 @@ final class TeXTextFrame: TeXParseFrame {
                 guard p.cursor + 1 == p.limit else {
                     throw p.failure(.unsupportedFeature, "Text accent candidate requires one literal ASCII letter")
                 }
-                let baseToken = p.tokens[p.cursor], baseText = p.text(at: p.cursor)
+                // A letter, or the dotless \i and \j (symbols.ts), which keep
+                // their own letters under the accent, as in KaTeX.
+                let baseToken = p.tokens[p.cursor], baseSpelling = p.text(at: p.cursor)
+                let baseText = ["\\i": "\u{0131}", "\\j": "\u{0237}"][baseSpelling] ?? baseSpelling
                 guard baseText.unicodeScalars.count == 1, baseText.unicodeScalars.allSatisfy({
-                    (65...90).contains($0.value) || (97...122).contains($0.value)
+                    (65...90).contains($0.value) || (97...122).contains($0.value) || [0x0131, 0x0237].contains($0.value)
                 }) else { throw p.failure(.unsupportedFeature, "Text accent candidate requires one literal ASCII letter") }
                 let baseSpan = try source.span(baseToken.spellingRange)
                 let leaf = try p.builder.append(.atom(text: baseText, role: .text, atomClass: .ordinary, variant: .normal),
@@ -224,9 +239,10 @@ final class TeXTextFrame: TeXParseFrame {
                 let selectedUnicode = spelling.unicodeScalars.count == 1 && spelling.unicodeScalars.allSatisfy {
                     [0x00a3, 0x00e9, 0x00fc, 0x03b1].contains($0.value) || SharedTextUnicodeV12.scalars.contains($0.value)
                 }
-                guard safeASCII || selectedUnicode else {
-                    throw p.failure(.unsupportedFeature, "Text token is outside the bounded text selection")
-                }
+                // KaTeX takes every character beyond ASCII in text; one
+                // that its fonts lack is drawn from the system's fonts.
+                let unicode = spelling.unicodeScalars.first.map { $0.value >= 0x80 } ?? false
+                guard safeASCII || selectedUnicode || unicode else { throw p.unknownInput(spelling, mode: "text") }
                 logical = spelling; kind = .ordinary
             }
             let span = try source.span(token.spellingRange.lowerBound..<p.tokens[p.cursor + consumed - 1].spellingRange.upperBound)
@@ -242,7 +258,7 @@ final class TeXTextFrame: TeXParseFrame {
             try add(leaf, parser: p)
         }
         guard let window, let commandRange else { throw ContractError.invalid("Missing text owner window") }
-        p.limit = window.outerLimit; p.cursor = window.after
+        p.limit = window.outerLimit; p.cursor = window.after; p.alphabet = outerAlphabet
         let commandSpan = try source.span(commandRange), argumentSpan = try source.span(window.range)
         let origin = try NotationOrigin(spans: [source.span(commandRange.lowerBound..<window.range.upperBound)], recipeID: "text-owner")
         let owner = try p.builder.append(.row(children), origin: origin,
@@ -257,5 +273,6 @@ final class TeXTextFrame: TeXParseFrame {
 
     func unwind(_ m: TeXParseMachine, error: inout any Error) {
         if let window { m.parser.limit = window.outerLimit }
+        m.parser.alphabet = outerAlphabet
     }
 }

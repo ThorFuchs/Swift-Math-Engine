@@ -49,14 +49,14 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
         guard document.revision == contract.revision,
               document.fontSHA256 == data.resource.binarySHA256.hex,
               data.resource == (try face.font()), data.mathSHA256.hex == face.mathSHA256,
-              document.roles.count == OpenTypeW26DecorationContract.decorationScalars.count,
+              document.roles.count == OpenTypeDecorationContract.decorationScalars.count,
               document.physicalGlyphCount == contract.physicalGlyphCount,
               document.physicalGlyphs.count == document.physicalGlyphCount else {
             throw ContractError.invalid("Decoration role font/count/revision mismatch")
         }
         var selected: [DecorationKind: OpenTypeGlyphConstruction] = [:], expected = Set<GlyphID>()
         for role in document.roles {
-            guard selected[role.command] == nil, OpenTypeW26DecorationContract.decorationScalars[role.command] == role.logicalScalar,
+            guard selected[role.command] == nil, OpenTypeDecorationContract.decorationScalars[role.command] == role.logicalScalar,
                   Int(try data.glyph(for:role.logicalScalar).rawValue) == role.glyph else {
                 throw ContractError.invalid("Decoration role differs from exact selected meaning/cmap")
             }
@@ -108,7 +108,7 @@ package struct OpenTypeDecorationRoleInventory: Sendable {
                 throw ContractError.invalid("Decoration actual metrics/physical closure mismatch")
             }
         }
-        guard physical == expected, Set(selected.keys) == Set(OpenTypeW26DecorationContract.decorationScalars.keys) else {
+        guard physical == expected, Set(selected.keys) == Set(OpenTypeDecorationContract.decorationScalars.keys) else {
             throw ContractError.invalid("Incomplete exact decoration role closure")
         }
         physicalGlyphs = physical.sorted { $0.rawValue < $1.rawValue }; constructions = selected

@@ -6,7 +6,7 @@ import SwiftMathReference
     private let catalogue = ReferenceCatalogue.katexDocumentation
 
     @Test func holdsBothDocumentationPages() {
-        #expect(catalogue.katex == "0.19.1")
+        #expect(catalogue.katexVersion == "0.19.1")
         #expect(catalogue.pages.map(\.id) == ["functions", "table"])
         #expect(catalogue.exampleCount > 1_000)
         #expect(catalogue.allExamples.count == catalogue.exampleCount)
@@ -21,6 +21,12 @@ import SwiftMathReference
         #expect(first.first?.section == "Accents")
         #expect(catalogue.examples(page: "functions", section: 999).isEmpty)
         #expect(catalogue.examples(page: "nothing", section: 0).isEmpty)
+    }
+
+    @Test func examplesCarryTheirStyle() {
+        let examples = catalogue.allExamples
+        #expect(examples.contains { $0.mode == .display } && examples.contains { $0.mode == .inline })
+        #expect(examples.filter { $0.source.contains(#"\begin{align"#) }.allSatisfy { $0.mode == .display })
     }
 
     @Test func findsCommandsAsWholeNames() {

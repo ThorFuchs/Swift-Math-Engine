@@ -26,8 +26,8 @@ final class FontStyleRawDataTests: XCTestCase {
         XCTAssertEqual(count, 2038)
         XCTAssertNil(KaTeXMetrics.character(65, face: .frakturBold))
         XCTAssertNil(KaTeXMetrics.character(65, face: .caligraphicBold))
-        XCTAssertEqual(KaTeXPreparationContext.w24EverydaySource.faces.count, 9)
-        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold, context: .w24EverydaySource,
+        XCTAssertEqual(KaTeXPreparationContext.everydaySource.faces.count, 9)
+        XCTAssertTrue(KaTeXMetrics.preparationScalars(face: .mainBold, context: .everydaySource,
                                                       selection: nil, operatorSelection: nil).isEmpty)
     }
 }

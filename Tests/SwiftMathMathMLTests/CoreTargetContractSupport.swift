@@ -281,8 +281,8 @@ struct M02Ledger {
     var rows: [[String: Any]] = []
     init(_ lane: String) throws {
         self.lane = lane
-        // Evidence goes to RHOE_M02_EVIDENCE_DIR when set, otherwise to a fresh temporary directory.
-        let base = ProcessInfo.processInfo.environment["RHOE_M02_EVIDENCE_DIR"].map { URL(fileURLWithPath: $0).standardizedFileURL }
+        // Evidence goes to SWIFT_MATH_TEST_OUTPUT/core-target when set, otherwise to a fresh temporary directory.
+        let base = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/core-target" }).map { URL(fileURLWithPath: $0).standardizedFileURL }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m02-" + UUID().uuidString)
         directory = base.appendingPathComponent(lane)
         try m02Require(!FileManager.default.fileExists(atPath: directory.path), "Never overwrite an attempt")

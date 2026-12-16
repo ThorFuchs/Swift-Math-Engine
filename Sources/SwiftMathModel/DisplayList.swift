@@ -134,7 +134,11 @@ package struct LayoutResult: Codable, Hashable, Sendable {
     package let request: LayoutRequest
     package let displayList: DisplayList
     package init(request: LayoutRequest, displayList: DisplayList) throws {
-        guard request.profile == displayList.profile, request.resources == displayList.resources,
+        // The display list may add installed fonts for missing text characters.
+        let drawn = displayList.resources
+        let pinned = drawn.fonts.filter { !$0.id.rawValue.hasPrefix(SystemTextFallback.fontIDPrefix) }
+        guard request.profile == displayList.profile, request.resources.resolution == drawn.resolution,
+              request.resources.stage == drawn.stage, request.resources.fonts == pinned,
               request.notation.budgets == displayList.budgets,
               Set(displayList.knownNodes) == Set(request.notation.draft.nodes.map(\.id)) else {
             throw ContractError.invalid("Layout result does not match its exact request/resources/notation")

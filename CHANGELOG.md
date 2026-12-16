@@ -4,8 +4,39 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Added
+
+- Text characters that the selected math fonts lack, such as CJK, Cyrillic, Hangul or `€` (`\text{試験}`, `\text{Привет}`, `5€`), are drawn with an installed font, as a browser draws them for KaTeX: Core Text's font cascade on Apple platforms, fontconfig on Linux, matching the text's family, weight and slant. On KaTeX fonts the character takes its height and depth from `M`, as in KaTeX. `FormulaRenderer(textFallback: .disabled)` fails on such characters instead, so that output stays the same on every system; the CLI's `--no-system-fonts` does the same. On Linux, `SwiftMathNative` now also needs `libfontconfig-dev`. Coverage probes and goldens render without the fallback.
+
+### Changed
+
+Breaking changes to the public API, so that the engines read alike (they need 1.0.0-rc.3):
+
+- One failure type: `FormulaFailure` replaces `MathMLFailure`, `TypstMathFailure` and `RenderFailure`. Its `stage` is `request`, `source`, `resources`, `layout`, `export`, `drawing`, `output` or `cancelled` (the native stages `projection` and `mathML` are now `layout` and `export`). `RenderOptions.validate()` and `EngineBudgets.validate()` throw it too, and `ContractError` is no longer public; decoding a negative or non-finite geometry value throws `DecodingError.dataCorrupted`.
+- `TypstMathEngine` and `TypstMathDocument` are `TypstEngine` and `TypstDocument`, like `MathMLEngine` and `MathMLDocument`; `TypstDocument.display: Bool` is `mode: MathMode`.
+- `FormulaEditing.init(display:options:)` is `init(mode:options:)`, and `MathLanguageService.init(options:mode:)` is `init(mode:options:)`; both default to `.inline`, as the engines do (the language service defaulted to display style).
+- `ReferenceExample.display` and `ReferenceCatalogue.Example.display` are `mode: MathMode`, and `ReferenceCatalogue.katex` is `katexVersion`. `SwiftMathReference` now re-exports `SwiftMathModel` for `MathMode`.
+- MathML provenance is an option of the MathML outputs, not of KaTeX's options: `MathMLEngine.render(_:mode:options:budgets:provenance:)` and `OutputFormat.presentationMathML(provenance:)` replace `RenderOptions.provenance`. Write `.presentationMathML()` where you wrote `.presentationMathML`.
+- `RenderRequest.source` is `tex`, as its initializer's label; `RenderResult.revision` is removed.
+- MathML output marks its `<math>` element with `class="swiftmath"`, and the stylesheet selects on it, instead of the `data-swiftmath-presentation="W26.M.presentation.v1"` attribute.
+- New: `SourceSpan.range(in:)` and `utf16Range(in:)` convert a diagnostic's UTF-8 span into a `String` range and into UTF-16 offsets for text views and the Language Server Protocol.
+
+Other changes:
+
+- `swift-math`: `check` takes all of KaTeX's render options (`--trust`, `--max-expand`, `--color-is-text-color` and the rest), since they change how a formula parses. The exit status tells the kind of problem: 2 for a formula that is not valid KaTeX, 3 for a valid formula the engine does not support, 4 for an input or budget limit (`Docs/CLI.md`). `--version` is the same as `version`, and the version comes from one place that CI checks against this changelog (`Scripts/CI/version.py`). Errors outside a formula start with `swift-math:` and name the file and reason ("cannot read f.tex: no such file or directory") instead of a Foundation error. Colours take `#rgb`, `#rrggbb` and `#rrggbbaa`, with or without `#`, in every option. A trailing `\r\n` is not part of the formula.
+- A command that KaTeX does not define either fails with KaTeX's message, "Undefined control sequence: \foo", and the code `invalidSyntax` instead of `unsupportedFeature`. A command that KaTeX defines but the engine does not support in that place says so ("\frac is not supported in text mode"), and an unsupported character is named with its code point ("Unsupported character in text mode: 試 (U+8A66)").
+- Diagnostics no longer use the engine's internal vocabulary (release codenames such as "W26", "selection", "registry", "slice"); about sixty messages of the parser are reworded, for example "Unsupported array column specification" or "No such environment: foo". A character without metrics in the KaTeX fonts is reported as in KaTeX: "No character metrics for '|' (U+007C) in style 'Main-Italic'".
+
 ### Fixed
 
+- `\cdots` followed by a closing delimiter or punctuation (`)`, `]`, `\}`, `\rangle`, `\right`, `\bigr`, `,`, `;`, `.` and the rest of KaTeX's `spaceAfterDots`) was rejected as unsupported in every output, and so were `\dotsb`, `\dotsm` and `\dotsi`, which go through `\cdots`. Everyday formulas such as `a_1,\cdots,a_n` or `(x_1,\cdots,x_n)` failed. As in KaTeX, these dots are now followed by a thin space.
+- Inputs from KaTeX 0.19.1's own tests that were rejected now render as in KaTeX: `\begingroup … \endgroup` (a scope for `\def`, also inside `\text`), `\cr` followed by `[` (the bracket is content, since `\cr` is `\\\relax`), `\newline[…]` and `\\ [` likewise, and row distances such as `\\[1cm]`, `\\[2mm]` or `\\[2mu]` in every TeX unit, not only `pt`, `em` and `ex`. An unknown unit fails with KaTeX's "Invalid unit".
+- `\operatorname` with an operator, a fraction or a symbol that is not a letter in its name (`\operatorname{x\sum\frac a b}`) was rejected; as in KaTeX, those keep their own form inside the name. Repeated rules of mixed style on one table boundary (`\hline\hdashline`, `{|:c}`, three rules) were rejected in MathML; they now keep the first rule's style there, as KaTeX's own MathML does, and draw every rule natively.
+- In `\text`, `\phantom`, `\hphantom`, `\vphantom`, `\smash` and `\reflectbox` were rejected, and so were text accents on `\i` and `\j` (`\text{\'\i}`).
+- Unicode input that KaTeX reads was rejected. As in KaTeX, superscript and subscript characters now become scripts (`x²` is `x^{2}`, `x₁²` is `x_{1}^{2}`), precomposed accented letters become accent commands (`é` is `\acute{e}`, `ǘ` stacks two accents), and any other non-ASCII character, in math or in `\text`, is set as text (`試`, `€`, `\text{Привет}`, Persian digits). MathML and Typst export them, and the native renderers draw characters that their fonts lack with an installed font (see Added).
+- Text inside a math font command was rejected (`\mathbf{\text{…}}`, `\mathsf{\KaTeX}`); as in KaTeX the text stays upright and ignores the outer font. In `\text`, `\underline` was rejected; it now underlines text, braced or not (`\text{\underline x}`). A letter followed by combining accents (`e` followed by U+0301 COMBINING ACUTE ACCENT, `e̋`) becomes the accent command, in math and in text.
+- Two inputs that KaTeX rejects were accepted: a definition as a script (`2^\def\foo{1}2`, now "Got function '\def' with no arguments as superscript") and a size cut by `\relax` (`\kern2\relax em`).
+- Typst: `px` was converted at 96 pixels per inch; as in KaTeX it is now a big point. A one-column `subarray` or `\substack` inside a matrix cell no longer writes line breaks, which Typst ignores in cells.
 - `MathMLEngine` no longer returns the exporter's internal notes (such as "Presentation MathML requires its exact W26 stylesheet …") in `MathMLDocument.diagnostics`. Every rendered formula carried at least one; they described the exporter's internal targets, not the formula. `diagnostics` is now empty for a formula that renders, as `RenderResult.diagnostics` already was. The MathML coverage gate counts an accepted input with diagnostics as a failure.
 - STIX Two and IBM Plex drew no text longer than 1,024 characters, such as a long `\text{…}` or a long formula shown as its source with `throwOnError: false`: the render failed at the `projection` stage with "Invalid shared text run". Longer text is now shaped in runs of 1,024 characters.
 - Failures caused inside the engine carry readable messages, such as "Limit exceeded: PNG dimensions or pixel limit" or "Budgets must be positive", instead of internal values such as `limitExceeded("…")` or `OpenTypeProjectionFailure(code: …)`. This applies to `RenderFailure`, `MathMLFailure`, `TypstMathFailure` and the language service's problems.
@@ -18,6 +49,16 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - `Docs/CLI.md` is a reference for the `swift-math` command, with its exit statuses.
 - Corrections: `MathMLDocument.stylesheet` is empty for a formula shown as its source text; `links: true` (and `--links`) makes Typst links only of `\href` and `\url` that the trust policy trusts.
 - `.spi.yml` lists all seven library products for the Swift Package Index's documentation.
+
+### Coverage
+
+- The coverage corpus has a fourth source, KaTeX 0.19.1's own tests: every input of `test/katex-spec.ts` that must parse or build, and every case of the screenshotter's `ss_data.yaml` (vendored under `ThirdParty/KaTeX-0.19.1/Source/test`). A new negative gate (`Tools/Coverage/rejected.py`) fails when the engine accepts an input that KaTeX's tests expect to fail; none is accepted now.
+
+### Maintenance
+
+- The vendored KaTeX 0.19.1 files live in one folder, `ThirdParty/KaTeX-0.19.1`; its `PIN.json` lists every file with its digest, and `Scripts/CI/katex-pin.py` checks them in CI. The stale archive records of the old pin are gone.
+- Internal types and files no longer carry release codenames (`W24Contract` is `SourceContract`, `OpenTypeW26DotlessContract` is `OpenTypeDotlessContract`, and so on); test files follow. Unused declarations and two dead files are removed, and the build has no compiler warnings.
+- The test suite writes its artefacts below one variable, `SWIFT_MATH_TEST_OUTPUT`, instead of a set of `RHOE_*` variables.
 
 ## 1.0.0-rc.2 (2026-12-14)
 

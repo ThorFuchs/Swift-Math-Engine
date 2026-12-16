@@ -18,12 +18,12 @@ public struct FormulaEditing: Sendable {
     /// options.
     ///
     /// - Parameters:
-    ///   - display: True for a displayed formula, false for one inside text.
-    ///     Some commands, such as `\tag`, are valid only in display style.
+    ///   - mode: Inline for a formula inside text, display for one on its own
+    ///     line. Some commands, such as `\tag`, are valid only in display style.
     ///   - options: The render options the formula is drawn with, such as its
     ///     `macros` and `trust`, so that the editor reports what will render.
-    public init(display: Bool, options: RenderOptions = .init()) {
-        service = MathLanguageService(options: options, mode: display ? .display : .inline)
+    public init(mode: MathMode = .inline, options: RenderOptions = .init()) {
+        service = MathLanguageService(mode: mode, options: options)
     }
 
     // MARK: Problems

@@ -35,7 +35,7 @@ struct TextMacroCommandScanner {
                         if seenDigit { trailingSpace = true }
                     } else if (48...57).contains(byte), !trailingSpace {
                         seenDigit = true
-                        if !allowLargeArity && value > 9 { throw ContractError.invalid("Command arity exceeds selected limit") }
+                        if !allowLargeArity && value > 9 { throw ContractError.invalid("Too many arguments for this command") }
                         let (scaled, overflow1) = value.multipliedReportingOverflow(by: 10)
                         let (next, overflow2) = scaled.addingReportingOverflow(Int(byte - 48))
                         guard !overflow1, !overflow2 else { throw ContractError.limitExceeded("macro arity") }

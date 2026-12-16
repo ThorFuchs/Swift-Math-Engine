@@ -15,13 +15,13 @@ func runProfile() throws {
         let ms = Double(DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1e6 / Double(count)
         print("PROFILE \(name): " + String(format: "%.2f", ms) + " ms")
     }
-    let registry = try RegistrySnapshot.w24EverydaySourceShared()
+    let registry = try RegistrySnapshot.everydaySourceShared()
     time("registry selections") {
         _ = try registry.operatorDelimiterSelection(); _ = try registry.tableSelection()
         _ = try registry.authoringSelection(); _ = try registry.featureSelection()
     }
     time("KaTeX owner") {
-        let owner = try KaTeXFontProvider(context: .w24EverydaySource, operatorSelection: registry.operatorDelimiterSelection(),
+        let owner = try KaTeXFontProvider(context: .everydaySource, operatorSelection: registry.operatorDelimiterSelection(),
             tableSelection: registry.tableSelection(), authoringSelection: registry.authoringSelection(), featureSelection: registry.featureSelection())
         try owner.close()
     }
@@ -34,11 +34,11 @@ func runProfile() throws {
             physicalRoleData: OpenTypeMathResources.accentRolesData(.stixTwo), decorationRoleData: OpenTypeMathResources.decorationRolesData(.stixTwo))
         try owner.close()
     }
-    let engine = FormulaRenderer()
+    let engine = FormulaRenderer(textFallback: .disabled)
     for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
         for (label, source) in [("x", "x"), ("fraction", "\\frac{a}{b}+\\sqrt{x}"), ("text fallback", "\\text{a}x"), ("rejected", "\\notacommand")] {
             time("render \(backend.rawValue) \(label)", 10) {
-                do { _ = try engine.render(RenderRequest(tex: source, output: .pdf(backend))) } catch is RenderFailure {}
+                do { _ = try engine.render(RenderRequest(tex: source, output: .pdf(backend))) } catch is FormulaFailure {}
             }
         }
     }

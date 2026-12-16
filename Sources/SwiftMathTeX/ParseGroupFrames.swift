@@ -13,7 +13,6 @@ final class TeXGroupFrame: TeXParseFrame {
         guard p.cursor < p.limit else { throw p.failure(.invalidSyntax, "Expected math group") }
         let token = p.tokens[p.cursor], spelling = p.text(at: p.cursor)
         if p.textConstructionEnabled, let command = TextStyleCommand(rawValue: spelling) {
-            guard p.alphabet == nil else { throw p.failure(.unsupportedFeature, "Text inside a math-font override is not in this text slice") }
             try m.push(TeXTextFrame(command: command, outerStyle: .init(), depth: depth)); return
         }
         if spelling == "{" { try m.push(TeXScannedGroupFrame(optional: false, depth: depth)); return }
@@ -24,10 +23,9 @@ final class TeXGroupFrame: TeXParseFrame {
             if ["\\hline", "\\hdashline"].contains(spelling) { throw p.failure(.invalidSyntax, "Table rules require an exposed row boundary") }
             if spelling == "\\cr" {
                 if p.authoringSelection?.permitsCr == true {
-                    try p.rejectBareCrBracket(at: p.cursor)
                     throw p.failure(.invalidSyntax, "Misplaced table row break")
                 }
-                throw p.failure(.unsupportedFeature, "Bare cr is reserved to a separate stretch selection")
+                throw p.failure(.unsupportedFeature, "\\cr is not supported here")
             }
         }
         if p.featureContext {
@@ -44,7 +42,7 @@ final class TeXGroupFrame: TeXParseFrame {
         if p.tableContext, spelling == "\\begin" { try m.push(TeXEnvironmentFrame(depth: depth, primitive: primitive)); return }
         if p.featureContext, p.environmentStack.last?.unnumbered == .equationStar, p.environmentStack.last != .tagged,
            spelling == "\\\\" || spelling == "\\cr" {
-            throw p.failure(.unsupportedFeature, "Display-newline strict-warning behavior inside equation* is outside this finite source policy")
+            throw p.failure(.unsupportedFeature, "Line breaks are not allowed in this environment")
         }
         if p.tableContext, ["\\end", "&", "\\\\"].contains(spelling) { throw p.failure(.invalidSyntax, "Misplaced environment separator or end") }
         if p.operatorContext {
@@ -55,7 +53,7 @@ final class TeXGroupFrame: TeXParseFrame {
                 try m.push(TeXOperatorFrame(depth: depth, primitive: primitive)); return
             }
         }
-        if let result = try p.w24RelationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
+        if let result = try p.relationAtom(spelling: spelling, token: token) { m.finishNode(result); return }
         if let result = try p.pinnedFontCompanionGroup(spelling: spelling, token: token) { m.finishNode(result); return }
         if let command = p.registry.fontCommand(for: spelling) ?? Self.oldFontSwitch(spelling, registry: p.registry) {
             try m.push(TeXFontFrame(command: command, token: token, depth: depth, primitive: primitive)); return
@@ -124,7 +122,13 @@ final class TeXGroupFrame: TeXParseFrame {
             try m.push(TeXStandardCommandFrame(command: command, token: token, spelling: spelling, depth: depth, primitive: primitive)); return
         }
         if let result = try p.symbolAtomGroup(spelling: spelling, token: token) { m.finishNode(result); return }
-        throw p.failure(.unsupportedFeature, "Input is outside the released registry/implementation: " + spelling)
+        // KaTeX reads a character beyond ASCII that no math table knows as
+        // text, as if it were in \text (Parser.ts, parseSymbol).
+        if p.textConstructionEnabled, p.alphabet == nil, !spelling.hasPrefix("\\"),
+           let first = spelling.unicodeScalars.first, first.value >= 0x80 {
+            try m.push(TeXTextFrame(command: .text, outerStyle: .init(), depth: depth, character: true)); return
+        }
+        throw p.unknownInput(spelling, mode: "math")
     }
 }
 
@@ -654,7 +658,7 @@ final class TeXStandardCommandFrame: TeXParseFrame {
                 try radicalBody(m); return
             case ("\\sum", .largeOperator, 0, 0):
                 m.finishNode(try p.declaredSum(token: token, spelling: spelling, featureID: command.featureID)); return
-            default: throw TeXFailure(code: .unsupportedFeature, message: "Command recipe/arguments not implemented", range: token.range)
+            default: throw TeXFailure(code: .unsupportedFeature, message: "Unsupported command arguments", range: token.range)
             }
         }
         if phase == 1 {

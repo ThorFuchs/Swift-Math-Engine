@@ -5,7 +5,7 @@ import SwiftMathModel
 import SwiftMathFontData
 import SwiftMathNativeContracts
 
-/// A new combined resource owner around the unchanged W24 math request gate.
+/// A new combined resource owner around the unchanged math request gate.
 /// The initial physical selection is one same-style text-only source run.
 package final class OpenTypeMathTextOwner: NativeFontAccess {
     package let math: OpenTypeFontProvider
@@ -20,7 +20,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
     private var expandedFonts = false
     private var closed = false
 
-    /// Explicit combined owner for the shared macro source and pinned W26 roles.
+    /// Explicit combined owner for the shared macro source and pinned roles.
     package convenience init(sharedMathData: Data, textData: [OpenTypeTextFace: Data], nominalSize: DrawingPoints,
                             physicalRoleData: Data, decorationRoleData: Data,
                             sharedProfile: LayoutProfile = .openTypeSharedText, face: OpenTypeMathFace = .stixTwo) throws {
@@ -65,7 +65,8 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         }
     }
 
-    package func prepareShared(_ projection: SharedOpenTypeTextProjection) throws -> PreparedOpenTypeSharedText {
+    package func prepareShared(_ projection: SharedOpenTypeTextProjection,
+                               fallback: SystemTextFallback? = nil) throws -> PreparedOpenTypeSharedText {
         guard pthread_equal(thread, pthread_self()) != 0, !closed, let request = active,
               let mathRequest = activeMath, let token = activeToken,
               (math.profile == .openTypeSharedText),
@@ -74,7 +75,7 @@ package final class OpenTypeMathTextOwner: NativeFontAccess {
         }
         try math.requestGate.validate(mathRequest, token: token)
         let prepared = try SharedTextRunPreparer.prepare(projection, request: request, mathRequest: mathRequest, token: token,
-            math: math.metrics, mathFace: mathFace, size: size) { face, text in
+            math: math.metrics, mathFace: mathFace, size: size, fallback: fallback) { face, text in
             guard let shaper = shapers[face] else { throw ContractError.invalid("Missing selected shared text face") }
             return try shaper.shapeShared(text)
         }

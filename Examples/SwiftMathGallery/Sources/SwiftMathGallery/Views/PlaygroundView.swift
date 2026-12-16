@@ -19,7 +19,7 @@ struct PlaygroundView: View {
     @State private var showsMathML = false
     @Namespace private var glass
 
-    private var editing: FormulaEditing { FormulaEditing(display: model.playgroundDisplay) }
+    private var editing: FormulaEditing { FormulaEditing(mode: model.playgroundDisplay ? .display : .inline) }
     private var cursor: Int? { FormulaEditing.cursor(of: selection, in: model.playgroundSource) }
 
     var body: some View {

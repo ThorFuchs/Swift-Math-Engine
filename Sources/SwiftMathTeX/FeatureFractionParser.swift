@@ -105,7 +105,7 @@ extension CompatibilityParser {
         if let original, let exact = choices.first(where: { $0.input == original }) { return exact.id }
         if let exact = choices.first(where: { $0.input == logical }) { return exact.id }
         guard let canonical = choices.sorted(by: { $0.id.utf8.lexicographicallyPrecedes($1.id.utf8) }).first else {
-            throw TeXFailure(code: .unsupportedFeature, message: "genfrac delimiter is outside the finite selected inventory",
+            throw TeXFailure(code: .unsupportedFeature, message: "Unsupported delimiter for \\genfrac",
                 range: node.origin.spans[0].start..<node.origin.spans[0].end)
         }
         return canonical.id

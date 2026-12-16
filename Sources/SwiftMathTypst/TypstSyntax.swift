@@ -122,7 +122,7 @@ enum TypstSyntax {
     private static func points(_ unit: FeatureLengthUnit) -> Double? {
         switch unit {
         case .pt: 1
-        case .bp: 72.27 / 72
+        case .bp, .px: 72.27 / 72
         case .mm: 72.27 / 25.4
         case .cm: 72.27 / 2.54
         case .in: 72.27
@@ -132,7 +132,6 @@ enum TypstSyntax {
         case .nd: 685.0 / 642
         case .nc: 1370.0 / 107
         case .sp: 1.0 / 65536
-        case .px: 72.27 / 96
         case .em, .ex, .mu: nil
         }
     }

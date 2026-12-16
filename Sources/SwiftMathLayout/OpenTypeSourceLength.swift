@@ -39,11 +39,4 @@ enum OpenTypeSourceLength {
         // units.ts calculateSize: at most maxSize ems of the current size.
         return settings.capped(result, em: local.value)
     }
-
-    static func points(_ length: TableLength, nominal: DrawingPoints, local: DrawingPoints,
-                       data: OpenTypeFontData, settings: LayoutSettings) throws -> Double {
-        let unit: FeatureLengthUnit
-        switch length.unit { case .pt: unit = .pt; case .em: unit = .em; case .ex: unit = .ex }
-        return try points(FeatureLength(value:length.value,unit:unit),nominal:nominal,local:local,data:data,settings:settings)
-    }
 }

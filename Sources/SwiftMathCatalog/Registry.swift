@@ -54,7 +54,7 @@ package struct SymbolDeclaration: Codable, Hashable, Sendable {
 /// A bounded contract registry, not a complete grammar or a claim of implementation.
 package struct RegistryManifest: Codable, Hashable, Sendable {
     package let schemaVersion: Int
-    package let w24Practical: W24SourceSelection?
+    package let w24Practical: EverydaySourceSelection?
     package let revision: String
     package let sourceProfile: SourceProfile
     package let upstreamCommit: String
@@ -73,9 +73,9 @@ package struct RegistrySnapshot: Hashable, Sendable {
     package let identity: RegistryIdentity
     package let manifest: RegistryManifest
     package init(identity: RegistryIdentity, manifest: RegistryManifest) throws {
-        let modernSource = manifest.schemaVersion == W24Contract.schemaVersion
+        let modernSource = manifest.schemaVersion == SourceContract.schemaVersion
         if modernSource {
-            try Self.validateW24Manifest(identity:identity,manifest:manifest)
+            try Self.validateEverydayManifest(identity:identity,manifest:manifest)
         }
         guard (modernSource || manifest.schemaVersion == EngineContract.schemaVersion || manifest.schemaVersion == GreekAtomContract.schemaVersion
                 || manifest.schemaVersion == SymbolAtomContract.schemaVersion || manifest.schemaVersion == FontStyleContract.schemaVersion
@@ -85,7 +85,7 @@ package struct RegistrySnapshot: Hashable, Sendable {
               (modernSource || (manifest.sourceProfile == .katex019 && manifest.upstreamCommit == EngineContract.katexCommit)) else {
             throw ContractError.invalid("Registry schema/revision/source pin mismatch")
         }
-        guard manifest.schemaVersion == W24Contract.schemaVersion || manifest.w24Practical == nil else { throw ContractError.invalid("W24 selection in historical registry") }
+        guard manifest.schemaVersion == SourceContract.schemaVersion || manifest.w24Practical == nil else { throw ContractError.invalid("Selection in historical registry") }
         let extended = manifest.symbols.contains { $0.compatibilityFace != nil || $0.builtinAlias != nil || $0.coreText != nil }
         guard (manifest.schemaVersion == 1 && manifest.atomContractRevision == nil && !extended)
             || (manifest.schemaVersion == 2 && manifest.atomContractRevision == GreekAtomContract.revision && extended)
@@ -148,9 +148,9 @@ package struct RegistrySnapshot: Hashable, Sendable {
             if let id = symbol.fontRecipeID {
                 guard fontContext, manifest.fontStyle?.recipeIDs.contains(id) == true,
                       let recipe = FontStyleContract.recipe(id: id),
-                      (recipe.requestedAlphabet == nil || (manifest.schemaVersion == W24Contract.schemaVersion
-                        && symbol.input.utf8.elementsEqual(W24Contract.intrinsicAlphaInput.utf8)
-                        && symbol.id == W24Contract.intrinsicAlphaSymbolID && id == W24Contract.intrinsicAlphaRecipeID
+                      (recipe.requestedAlphabet == nil || (manifest.schemaVersion == SourceContract.schemaVersion
+                        && symbol.input.utf8.elementsEqual(SourceContract.intrinsicAlphaInput.utf8)
+                        && symbol.id == SourceContract.intrinsicAlphaSymbolID && id == SourceContract.intrinsicAlphaRecipeID
                         && recipe.requestedAlphabet == .normal)),
                       recipe.source.text.utf8.elementsEqual(symbol.text.utf8), recipe.source.role == symbol.role,
                       recipe.source.atomClass == symbol.atomClass, recipe.source.variant == symbol.variant,

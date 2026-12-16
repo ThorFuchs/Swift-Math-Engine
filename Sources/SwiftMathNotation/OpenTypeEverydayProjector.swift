@@ -1,6 +1,6 @@
 import SwiftMathModel
 
-// Explicit layout selections retain the exact E-selected W24 source tuple.
+// Explicit layout selections retain the exact E-selected source tuple.
 // No private expanded map, alternate document or physical fallback is created.
 extension OpenTypeSemanticProjector {
     func projectEveryday(_ document: ValidatedNotationDocument,
@@ -10,13 +10,13 @@ extension OpenTypeSemanticProjector {
                 message: "Shared OpenType text requires an explicit combined math/text owner")
         }
         let producer = try everydayProducer(for: profile)
-        guard document.schemaVersion == W24Contract.notationSchemaVersion,
-              document.draft.producer == .compatibilityCompiler(revision: W24Contract.compilerProducer),
+        guard document.schemaVersion == SourceContract.notationSchemaVersion,
+              document.draft.producer == .compatibilityCompiler(revision: SourceContract.compilerProducer),
               document.draft.atomContractRevision == FeatureContract.revision,
-              document.draft.registry == (try W24Contract.sourceRegistry),
-              document.draft.sources.primary.profile == W24Contract.sourceProfile else {
+              document.draft.registry == (try SourceContract.sourceRegistry),
+              document.draft.sources.primary.profile == SourceContract.sourceProfile else {
             throw OpenTypeProjectionFailure(code: .resourceMismatch,
-                message: "Everyday projection requires the exact W24 source/compiler tuple")
+                message: "Everyday projection requires the source/compiler tuple")
         }
         guard document.draft.sources.definitions.isEmpty else {
             throw OpenTypeProjectionFailure(code: .unsupportedFeature,
@@ -38,7 +38,7 @@ extension OpenTypeSemanticProjector {
         var remaining = min(document.budgets.tokens, document.budgets.drawOperations)
         for node in document.draft.nodes {
             if let recipe = node.fontRecipe {
-                guard W24Contract.admitsSelectedFontRecipe(recipe) else {
+                guard SourceContract.admitsSelectedFontRecipe(recipe) else {
                     throw OpenTypeProjectionFailure(code: .resourceMismatch, nodeID: node.id,
                         message: "Everyday font recipe differs from the exact selected source")
                 }

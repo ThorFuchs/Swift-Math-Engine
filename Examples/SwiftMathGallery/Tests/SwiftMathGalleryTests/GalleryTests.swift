@@ -12,12 +12,12 @@ import SwiftMathEditing
 
     @Test func keepsTheMostRecentlyShownFormulas() {
         let store = FormulaStore(capacity: 10)
-        for index in 0..<10 { store.store(.failed(FormulaFailure("\(index)")), for: key("\(index)")) }
+        for index in 0..<10 { store.store(.failed(DrawingFailure("\(index)")), for: key("\(index)")) }
         #expect(store.states.count == 10)
         // Showing the first formula again makes it recent; the eleventh
         // evicts the oldest down to 90% of the capacity.
-        store.store(.failed(FormulaFailure("0")), for: key("0"))
-        store.store(.failed(FormulaFailure("10")), for: key("10"))
+        store.store(.failed(DrawingFailure("0")), for: key("0"))
+        store.store(.failed(DrawingFailure("10")), for: key("10"))
         #expect(store.states.count == 9)
         #expect(store.state(key("0")) != nil)
         #expect(store.state(key("10")) != nil)
@@ -97,7 +97,7 @@ import SwiftMathEditing
 /// The SwiftUI side of the playground's editing. The logic itself is the
 /// engine's SwiftMathEditing, tested on every platform.
 @Suite struct PlaygroundEditorTests {
-    private let editing = FormulaEditing(display: true)
+    private let editing = FormulaEditing(mode: .display)
 
     @Test func problemsBecomeEditorDiagnostics() throws {
         let problems = editing.problems(in: #"\frac{a}{"#)
