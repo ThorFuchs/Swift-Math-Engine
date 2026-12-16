@@ -2,7 +2,9 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version. Release candidates of 1.0.0 may still change it.
 
-## Unreleased
+## 1.0.0-rc.3 (2026-12-16)
+
+The third release candidate of 1.0.0, after an audit before 1.0. The engines now share one failure type and read alike (see Changed: this breaks code written for rc.2), Unicode input is read as KaTeX reads it, text characters the math fonts lack are drawn with an installed font, and 388 of the 390 inputs from KaTeX 0.19.1's own tests render as in KaTeX.
 
 ### Added
 
@@ -10,7 +12,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ### Changed
 
-Breaking changes to the public API, so that the engines read alike (they need 1.0.0-rc.3):
+Breaking changes to the public API, so that the engines read alike (they need this release):
 
 - One failure type: `FormulaFailure` replaces `MathMLFailure`, `TypstMathFailure` and `RenderFailure`. Its `stage` is `request`, `source`, `resources`, `layout`, `export`, `drawing`, `output` or `cancelled` (the native stages `projection` and `mathML` are now `layout` and `export`). `RenderOptions.validate()` and `EngineBudgets.validate()` throw it too, and `ContractError` is no longer public; decoding a negative or non-finite geometry value throws `DecodingError.dataCorrupted`.
 - `TypstMathEngine` and `TypstMathDocument` are `TypstEngine` and `TypstDocument`, like `MathMLEngine` and `MathMLDocument`; `TypstDocument.display: Bool` is `mode: MathMode`.
