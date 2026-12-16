@@ -33,11 +33,11 @@ let result = try FormulaRenderer().render(request)
 
 ### Untrusted input
 
-Every limit of a render is in ``EngineBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``RenderFailure`` instead of using more time or memory. Commands that reach outside the formula, such as `\href`, take effect only as ``TrustPolicy`` allows.
+Every limit of a render is in ``EngineBudgets`` and in the request: source size, macro expansions, nesting, drawing operations, point size and pixels. A render that exceeds one fails with ``FormulaFailure`` instead of using more time or memory. Commands that reach outside the formula, such as `\href`, take effect only as ``TrustPolicy`` allows.
 
 ### Errors
 
-A request that is out of range, a source that does not parse or a budget that is exceeded throws ``RenderFailure``; its ``RenderFailure/stage`` says where the render stopped and its ``RenderFailure/diagnostics`` point into the source with ``SourceSpan``. With ``RenderOptions/throwOnError`` set to false, a source that does not parse is drawn as its text in the error colour instead, and the errors are in ``RenderResult/diagnostics``.
+A request that is out of range, a source that does not parse or a budget that is exceeded throws ``FormulaFailure``; its ``FormulaFailure/stage`` says where the render stopped and its ``FormulaFailure/diagnostics`` point into the source with ``SourceSpan``. With ``RenderOptions/throwOnError`` set to false, a source that does not parse is drawn as its text in the error colour instead, and the errors are in ``RenderResult/diagnostics``.
 
 ### Platforms
 
@@ -56,7 +56,7 @@ On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws 
 - ``FormulaRenderer``
 - ``RenderRequest``
 - ``RenderResult``
-- ``RenderFailure``
+- ``FormulaFailure``
 
 ### Output
 
@@ -76,7 +76,6 @@ On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws 
 
 - ``Diagnostic``
 - ``SourceSpan``
-- ``ContractError``
 
 ### Measurements
 

@@ -32,14 +32,14 @@ The markup carries the TeX source as an `application/x-tex` annotation, so a rea
 
 ### Report errors, or show the source
 
-By default a formula that does not parse throws ``MathMLFailure``. Its ``MathMLFailure/diagnostics`` hold KaTeX's message and the source span, in UTF-8 bytes, so a build log can point at the formula:
+By default a formula that does not parse throws ``FormulaFailure``. Its ``FormulaFailure/diagnostics`` hold KaTeX's message and the source span, in UTF-8 bytes, so a build log can point at the formula:
 
 ```swift
 import SwiftMathML
 
 do {
     _ = try MathMLEngine().render(#"\frac{1}{"#)
-} catch let failure as MathMLFailure {
+} catch let failure as FormulaFailure {
     for diagnostic in failure.diagnostics {
         let span = diagnostic.spans.first.map { "\($0.start)..<\($0.end)" } ?? "?"
         print("\(diagnostic.code): \(diagnostic.message) at bytes \(span)")
@@ -70,7 +70,7 @@ With ``RenderOptions/globalGroup`` set to true, `\def` and `\newcommand` at a fo
 
 ### Map output back to the source
 
-``RenderOptions/provenance`` keeps, on every element, the source span it came from (`data-origin`) and a node id (`data-node`). An editor's preview uses them to highlight the TeX of the element under the pointer. Leave it off for published pages: it makes the markup larger.
+Rendering with `provenance: true` keeps, on every element, the source span it came from (`data-origin`) and a node id (`data-node`). An editor's preview uses them to highlight the TeX of the element under the pointer. Leave it off for published pages: it makes the markup larger.
 
 ### Untrusted input
 

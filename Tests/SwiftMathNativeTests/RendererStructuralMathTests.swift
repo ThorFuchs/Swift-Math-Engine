@@ -26,7 +26,7 @@ final class RendererStructuralMathTests: XCTestCase {
     func testMissingSuppliedMathFontIsAResourceFailure() throws {
         let supplied = FormulaRenderer(fontResources: .supplied(.init(math: nil)))
         XCTAssertThrowsError(try supplied.render(.init(tex: "x", output: .pdf(.stixTwo)))) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .resources)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .resources)
         }
     }
 }

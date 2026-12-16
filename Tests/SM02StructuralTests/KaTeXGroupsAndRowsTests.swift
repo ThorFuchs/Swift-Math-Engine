@@ -16,7 +16,7 @@ final class KaTeXGroupsAndRowsTests: XCTestCase {
 
     private func message(_ tex: String) -> String? {
         do { _ = try MathMLEngine().render(tex, mode: .display); return nil } catch {
-            return (error as? MathMLFailure)?.diagnostics.first?.message ?? "\(error)"
+            return (error as? FormulaFailure)?.diagnostics.first?.message ?? "\(error)"
         }
     }
 

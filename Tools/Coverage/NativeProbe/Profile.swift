@@ -38,7 +38,7 @@ func runProfile() throws {
     for backend in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
         for (label, source) in [("x", "x"), ("fraction", "\\frac{a}{b}+\\sqrt{x}"), ("text fallback", "\\text{a}x"), ("rejected", "\\notacommand")] {
             time("render \(backend.rawValue) \(label)", 10) {
-                do { _ = try engine.render(RenderRequest(tex: source, output: .pdf(backend))) } catch is RenderFailure {}
+                do { _ = try engine.render(RenderRequest(tex: source, output: .pdf(backend))) } catch is FormulaFailure {}
             }
         }
     }

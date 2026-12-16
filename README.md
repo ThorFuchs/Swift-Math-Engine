@@ -29,7 +29,7 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `SwiftMathLanguageService` | macOS 15, iOS 18, Linux | `MathLanguageService`: diagnostics, completion, signature help, hover and semantic tokens for editors |
 | `SwiftMathEditing` | macOS 15, iOS 18, Linux | `FormulaEditing`: underlines, colours, accepted suggestions and UTF-16 offsets for a formula editor's text view |
 | `SwiftMathReference` | macOS 15, iOS 18, Linux | `ReferenceCatalogue`: the examples of KaTeX's documentation, for an in-app reference |
-| `SwiftMathTypst` | macOS 15, iOS 18, Linux | `TypstMathEngine`: TeX to native Typst math, with font presets for Typst documents |
+| `SwiftMathTypst` | macOS 15, iOS 18, Linux | `TypstEngine`: TeX to native Typst math, with font presets for Typst documents |
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
@@ -60,7 +60,7 @@ print(document.markup)      // <math ...>
 print(document.stylesheet)  // CSS that the markup expects
 ```
 
-The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation.
+The markup carries only what browsers and the stylesheet read, plus the TeX source as an `application/x-tex` annotation. `render(_:mode:options:budgets:provenance:)` with `provenance: true` also keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source; `FormulaRenderer` takes it as `.presentationMathML(provenance: true)`.
 
 Both engines take KaTeX's render options as `RenderOptions`:
 
@@ -75,7 +75,6 @@ let png = try FormulaRenderer().render(RenderRequest(tex: #"\RR^n"#, output: .pn
 
 - `macros` behave like KaTeX's own builtins: a definition in the source of the same name wins.
 - With `throwOnError: false`, a formula that does not parse renders as its source text in `errorColor`, and the errors are in the result's `diagnostics`.
-- `provenance: true` (MathML) keeps the source span and node id of every element (`data-origin`, `data-node`), for tools that map output back to the source.
 - `trust` decides, as in KaTeX, whether `\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle` and `\htmlData` take effect. By default nothing is trusted and these commands draw their name in `errorColor`. `.links` trusts `\href` and `\url` for http, https, mailto and relative URLs; `.all` is KaTeX's `trust: true`; `TrustPolicy(commands:protocols:)` picks both sets. A trusted link becomes an `href` on its row in MathML; the PNG, SVG, PDF and SwiftUI outputs draw its body without a link. The `\html…` commands draw their body, as in KaTeX's MathML output: their attributes exist only in HTML. `\includegraphics` stays untrusted, since an image cannot be drawn.
 - `colorIsTextColor: true` makes `\color{c}{x}` take an argument, like `\textcolor`, as in KaTeX. A `\color` macro of your own wins.
 - `maxSize` caps, in ems of the current size, every length a user gives (`\rule`, `\kern` and the other spaces, `\raisebox`, row gaps). It applies to the PNG, SVG, PDF and SwiftUI outputs; MathML keeps the lengths as written, since the browser sizes them.
@@ -147,7 +146,7 @@ An app with its own formula editor adds `SwiftMathEditing`, which turns the serv
 ```swift
 import SwiftMathTypst
 
-let document = try TypstMathEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
+let document = try TypstEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
 print(document.markup)    // $ x^(2)\+frac(1, sqrt(x)) $
 print(document.fidelity)  // exact
 ```

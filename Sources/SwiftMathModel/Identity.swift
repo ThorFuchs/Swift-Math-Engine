@@ -6,8 +6,9 @@ package enum EngineContract {
     package static let katexCommit = "6ea2dc97188f0cc282e05a9690418ae7fe5457ba"
 }
 
-/// A value that breaks the engine's rules, such as a budget that is not positive.
-public enum ContractError: Error, Equatable, Sendable {
+/// A value that breaks the engine's internal rules. Public entry points turn
+/// it into a ``FormulaFailure``.
+package enum ContractError: Error, Equatable, Sendable {
     /// The value is invalid; the string says why.
     case invalid(String)
     /// A limit was exceeded; the string names it.
@@ -166,10 +167,11 @@ public struct EngineBudgets: Codable, Hashable, Sendable {
     }
     /// Checks that every limit is positive. The engines call it before a render.
     ///
-    /// - Throws: ``ContractError/invalid(_:)`` when a limit is zero or negative.
+    /// - Throws: ``FormulaFailure`` with the stage ``FormulaFailure/Stage/request``
+    ///   when a limit is zero or negative.
     public func validate() throws {
         guard [sourceBytes, tokens, expansionSteps, nodes, depth, drawOperations].allSatisfy({ $0 > 0 }) else {
-            throw ContractError.invalid("Budgets must be positive")
+            throw FormulaFailure(.request, "Budgets must be positive")
         }
     }
 }

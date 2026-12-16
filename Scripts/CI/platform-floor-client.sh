@@ -78,8 +78,8 @@ import SwiftMathTypst
 
 /// The Typst export and its font presets on every platform.
 public func floorClientTypst(_ tex: String) throws -> String {
-    let document = try TypstMathEngine().render(tex, mode: .display, policy: .approximate)
-    _ = (document.fidelity, document.tag, document.diagnostics.map(\.message), TypstMathEngine.typstVersion)
+    let document = try TypstEngine().render(tex, mode: .display, policy: .approximate)
+    _ = (document.fidelity, document.tag, document.diagnostics.map(\.message), TypstEngine.typstVersion)
     return TypstFontPreset.ibmPlex.preamble + "\n" + document.markup
 }
 SOURCE

@@ -30,7 +30,7 @@ final class RenderOptionsTests: XCTestCase {
     func testInvalidOptionsAreRequestFailures() {
         for options in [RenderOptions(macros: ["RR": "x"]), RenderOptions(errorColor: "red"), RenderOptions(errorColor: "#12345")] {
             XCTAssertThrowsError(try markup("x", options)) { error in
-                XCTAssertEqual((error as? MathMLFailure)?.stage, .request)
+                XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
             }
         }
     }
@@ -102,7 +102,7 @@ final class RenderOptionsTests: XCTestCase {
         XCTAssertNoThrow(try markup(chain, .init()))
         XCTAssertNoThrow(try markup(chain, .init(maxExpand: 7)))
         XCTAssertThrowsError(try markup(chain, .init(maxExpand: 6))) { error in
-            XCTAssertTrue((error as? MathMLFailure)?.diagnostics.first?.message.contains("maxExpand") == true, "\(error)")
+            XCTAssertTrue((error as? FormulaFailure)?.diagnostics.first?.message.contains("maxExpand") == true, "\(error)")
         }
         XCTAssertThrowsError(try markup(#"\RR"#, .init(macros: [#"\RR"#: "x"], maxExpand: 0)))
         XCTAssertNoThrow(try markup("x+y", .init(maxExpand: 0)))
@@ -116,7 +116,7 @@ final class RenderOptionsTests: XCTestCase {
         XCTAssertNoThrow(try markup(deep, .init(macros: [#"\RR"#: "x"], maxExpand: 2_000)))
         XCTAssertThrowsError(try markup(#"\def\a{\a}\a"#, .init(maxExpand: nil)))
         XCTAssertThrowsError(try markup("x", .init(maxExpand: -1))) { error in
-            XCTAssertEqual((error as? MathMLFailure)?.stage, .request)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
         }
     }
 

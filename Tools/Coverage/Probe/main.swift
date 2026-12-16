@@ -46,7 +46,7 @@ func probe(_ inputs: [(String, String)]) -> [Result] {
             }
             let digest = Digest.hex(Digest.sha256(Data((document.markup + "\n\u{0}\n" + document.stylesheet).utf8)))
             results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms(), digest: digest, markup: ProcessInfo.processInfo.environment["SM_DUMP"] == nil ? nil : document.markup + "\n--css--\n" + document.stylesheet))
-        } catch let failure as MathMLFailure {
+        } catch let failure as FormulaFailure {
             results.set(i, Result(source: source, mode: mode, ok: false, stage: failure.stage.rawValue,
                                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms()))
         } catch {

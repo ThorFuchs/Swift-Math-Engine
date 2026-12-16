@@ -26,9 +26,9 @@ public struct MathLanguageService: Sendable {
     /// A service.
     ///
     /// - Parameters:
-    ///   - options: The render options diagnostics check against.
     ///   - mode: The style diagnostics check in.
-    public init(options: RenderOptions = .init(), mode: MathMode = .display) {
+    ///   - options: The render options diagnostics check against.
+    public init(mode: MathMode = .inline, options: RenderOptions = .init()) {
         self.options = options
         self.mode = mode
     }

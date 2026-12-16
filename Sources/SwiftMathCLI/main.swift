@@ -106,7 +106,7 @@ default: fail("unknown command: \(command); run swift-math help", code: 2)
 }
 
 var input: String?, output: String?, format: String?, stylesheet: String?
-var display = false, font = MathFont.stixTwo, size = 20.0, padding = 2.0, scale = 2.0
+var display = false, provenance = false, font = MathFont.stixTwo, size = 20.0, padding = 2.0, scale = 2.0
 var foreground = RGBAColor.black, background = RGBAColor.clear
 var renderOptions = Set<String>()
 var options = RenderOptions()
@@ -139,7 +139,7 @@ while index < args.count {
             fail("--error-color needs #rgb or #rrggbb, not \(text)", code: 2)
         }
         options.errorColor = "#" + hex
-    case "--provenance": options.provenance = true; renderOptions.insert(arg)
+    case "--provenance": provenance = true; renderOptions.insert(arg)
     case "--strict", "--links": renderOptions.insert(arg)
     case "--trust": options.trust = .all; renderOptions.insert(arg)
     case "--color-is-text-color": options.colorIsTextColor = true; renderOptions.insert(arg)
@@ -183,12 +183,12 @@ let outputOptions: Set<String> = ["--format", "--output", "--stylesheet", "--pro
 if command == "check", let option = renderOptions.intersection(outputOptions).sorted().first {
     fail("check does not take \(option), which chooses an output", code: 2)
 }
-do { try options.validate() } catch let failure as RenderFailure { fail(failure.message, code: 2) } catch { fail("\(error)", code: 2) }
+do { try options.validate() } catch let failure as FormulaFailure { fail(failure.message, code: 2) } catch { fail("\(error)", code: 2) }
 if command == "render" {
     guard let format else { fail("render requires --format mathml, typst, svg, png or pdf", code: 2) }
     guard ["mathml", "typst", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
     if format != "mathml" && stylesheet != nil { fail("--stylesheet is only available for MathML", code: 2) }
-    if format != "mathml" && options.provenance { fail("--provenance is only available for MathML", code: 2) }
+    if format != "mathml" && provenance { fail("--provenance is only available for MathML", code: 2) }
     if format != "typst" && !renderOptions.isDisjoint(with: ["--strict", "--links"]) {
         fail("--strict and --links are only available for Typst", code: 2)
     }
@@ -233,21 +233,29 @@ do {
     } catch { fail("cannot write \(path.map { $0 == "-" ? "standard output" : $0 } ?? "standard output"): \(reason(error))", code: 70) }
 }
 
+/// Reports a failed render and exits with its status: 2 for a request or
+/// source the command cannot use, 3 for a formula the engine cannot render,
+/// 70 for a failure while drawing or writing.
+func exit(failing failure: FormulaFailure) -> Never {
+    report(failure.diagnostics)
+    switch failure.stage {
+    case .request: fail(failure.message, code: 2)
+    case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(status(failure.diagnostics))
+    case .layout, .resources, .export: if failure.diagnostics.isEmpty { fail(failure.message, code: 3) }; exit(3)
+    case .drawing, .output, .cancelled: fail(failure.message, code: 70)
+    }
+}
+
 if command == "render" && format == "typst" {
     do {
-        let document = try TypstMathEngine().render(source, mode: display ? .display : .inline, options: options,
+        let document = try TypstEngine().render(source, mode: display ? .display : .inline, options: options,
                                                      policy: renderOptions.contains("--strict") ? .strict : .approximate,
                                                      links: renderOptions.contains("--links"))
         report(document.diagnostics)
         write(Data((document.markup + "\n").utf8))
         exit(0)
-    } catch let failure as TypstMathFailure {
-        report(failure.diagnostics)
-        switch failure.stage {
-        case .request: fail(failure.message, code: 2)
-        case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(status(failure.diagnostics))
-        case .export: if failure.diagnostics.isEmpty { fail(failure.message, code: 3) }; exit(3)
-        }
+    } catch let failure as FormulaFailure {
+        exit(failing: failure)
     } catch { fail(error.localizedDescription, code: 70) }
 }
 
@@ -256,7 +264,7 @@ switch command == "check" ? "mathml" : format ?? "mathml" {
 case "svg": outputFormat = .svg(font)
 case "png": outputFormat = .png(font, pixelsPerPoint: scale)
 case "pdf": outputFormat = .pdf(font)
-default: outputFormat = .presentationMathML
+default: outputFormat = .presentationMathML(provenance: provenance)
 }
 let request = RenderRequest(tex: source, mode: display ? .display : .inline, output: outputFormat,
                             pointSize: size, padding: padding, foreground: foreground, background: background,
@@ -267,12 +275,6 @@ do {
     if command == "check" { exit(0) }
     if let stylesheet, let css = result.stylesheet { write(Data(css.utf8), to: stylesheet) }
     write(result.data)
-} catch let failure as RenderFailure {
-    report(failure.diagnostics)
-    switch failure.stage {
-    case .request: fail(failure.message, code: 2)
-    case .source: if failure.diagnostics.isEmpty { fail(failure.message, code: 2) }; exit(status(failure.diagnostics))
-    case .projection, .layout, .resources, .mathML: if failure.diagnostics.isEmpty { fail(failure.message, code: 3) }; exit(3)
-    case .drawing, .output, .cancelled: fail(failure.message, code: 70)
-    }
+} catch let failure as FormulaFailure {
+    exit(failing: failure)
 } catch { fail(error.localizedDescription, code: 70) }

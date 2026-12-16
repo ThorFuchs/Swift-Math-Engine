@@ -1,9 +1,3 @@
-ContractError.invalid(_:): case invalid(String)
-ContractError.limitExceeded(_:): case limitExceeded(String)
-ContractError: conforms to Swift.Equatable
-ContractError: conforms to Swift.Error
-ContractError: conforms to Swift.Sendable
-ContractError: enum ContractError
 Diagnostic.Code.cancelled: case cancelled
 Diagnostic.Code.fidelityLoss: case fidelityLoss
 Diagnostic.Code.init(rawValue:): init?(rawValue: String)
@@ -79,6 +73,32 @@ EngineBudgets: conforms to Swift.Equatable
 EngineBudgets: conforms to Swift.Hashable
 EngineBudgets: conforms to Swift.Sendable
 EngineBudgets: struct EngineBudgets
+FormulaFailure.Stage.cancelled: case cancelled
+FormulaFailure.Stage.drawing: case drawing
+FormulaFailure.Stage.export: case export
+FormulaFailure.Stage.init(rawValue:): init?(rawValue: String)
+FormulaFailure.Stage.layout: case layout
+FormulaFailure.Stage.output: case output
+FormulaFailure.Stage.request: case request
+FormulaFailure.Stage.resources: case resources
+FormulaFailure.Stage.source: case source
+FormulaFailure.Stage: conforms to Swift.Equatable
+FormulaFailure.Stage: conforms to Swift.Hashable
+FormulaFailure.Stage: conforms to Swift.RawRepresentable
+FormulaFailure.Stage: conforms to Swift.Sendable
+FormulaFailure.Stage: enum Stage
+FormulaFailure.description: var description: String { get }
+FormulaFailure.diagnostics: let diagnostics: [Diagnostic]
+FormulaFailure.errorDescription: var errorDescription: String? { get }
+FormulaFailure.message: let message: String
+FormulaFailure.stage: let stage: FormulaFailure.Stage
+FormulaFailure: conforms to FoundationEssentials.LocalizedError
+FormulaFailure: conforms to Swift.CustomStringConvertible
+FormulaFailure: conforms to Swift.Equatable
+FormulaFailure: conforms to Swift.Error
+FormulaFailure: conforms to Swift.Hashable
+FormulaFailure: conforms to Swift.Sendable
+FormulaFailure: struct FormulaFailure
 FormulaMetrics.advance: let advance: DrawingPoints
 FormulaMetrics.ascent: let ascent: DrawingPoints
 FormulaMetrics.descent: let descent: DrawingPoints
@@ -136,13 +156,12 @@ RenderOptions.colorIsTextColor: var colorIsTextColor: Bool
 RenderOptions.errorColor: var errorColor: String
 RenderOptions.fleqn: var fleqn: Bool
 RenderOptions.globalGroup: var globalGroup: Bool
-RenderOptions.init(macros:throwOnError:errorColor:provenance:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
+RenderOptions.init(macros:throwOnError:errorColor:trust:colorIsTextColor:maxSize:minRuleThickness:leqno:fleqn:maxExpand:globalGroup:): init(macros: [String : String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000", trust: TrustPolicy = .none, colorIsTextColor: Bool = false, maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false, maxExpand: Int? = 1_000, globalGroup: Bool = false)
 RenderOptions.leqno: var leqno: Bool
 RenderOptions.macros: var macros: [String : String]
 RenderOptions.maxExpand: var maxExpand: Int?
 RenderOptions.maxSize: var maxSize: Double
 RenderOptions.minRuleThickness: var minRuleThickness: Double
-RenderOptions.provenance: var provenance: Bool
 RenderOptions.throwOnError: var throwOnError: Bool
 RenderOptions.trust: var trust: TrustPolicy
 RenderOptions.validate(): func validate() throws
@@ -152,7 +171,9 @@ RenderOptions: conforms to Swift.Sendable
 RenderOptions: struct RenderOptions
 SourceSpan.end: let end: Int
 SourceSpan.init(from:): init(from decoder: any Decoder) throws
+SourceSpan.range(in:): func range(in text: String) -> Range<String.Index>?
 SourceSpan.start: let start: Int
+SourceSpan.utf16Range(in:): func utf16Range(in text: String) -> Range<Int>?
 SourceSpan: conforms to Swift.Decodable
 SourceSpan: conforms to Swift.Encodable
 SourceSpan: conforms to Swift.Equatable
@@ -173,6 +194,30 @@ TrustPolicy: conforms to Swift.Equatable
 TrustPolicy: conforms to Swift.Hashable
 TrustPolicy: conforms to Swift.Sendable
 TrustPolicy: struct TrustPolicy
+TypstDocument.Fidelity.approximate: case approximate
+TypstDocument.Fidelity.exact: case exact
+TypstDocument.Fidelity.init(rawValue:): init?(rawValue: String)
+TypstDocument.Fidelity: conforms to Swift.Equatable
+TypstDocument.Fidelity: conforms to Swift.Hashable
+TypstDocument.Fidelity: conforms to Swift.RawRepresentable
+TypstDocument.Fidelity: conforms to Swift.Sendable
+TypstDocument.Fidelity: enum Fidelity
+TypstDocument.body: let body: String
+TypstDocument.diagnostics: let diagnostics: [Diagnostic]
+TypstDocument.fidelity: let fidelity: Fidelity
+TypstDocument.macros: let macros: [String : String]
+TypstDocument.markup: var markup: String { get }
+TypstDocument.mode: let mode: MathMode
+TypstDocument.tag: let tag: String?
+TypstDocument: conforms to Swift.Equatable
+TypstDocument: conforms to Swift.Hashable
+TypstDocument: conforms to Swift.Sendable
+TypstDocument: struct TypstDocument
+TypstEngine.init(): init()
+TypstEngine.render(_:mode:options:budgets:policy:links:): func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(), budgets: EngineBudgets = .init(), policy: TypstExportPolicy = .approximate, links: Bool = false) throws -> TypstDocument
+TypstEngine.typstVersion: static let typstVersion: String
+TypstEngine: conforms to Swift.Sendable
+TypstEngine: struct TypstEngine
 TypstExportPolicy.approximate: case approximate
 TypstExportPolicy.strict: case strict
 TypstExportPolicy: conforms to Swift.Equatable
@@ -192,46 +237,3 @@ TypstFontPreset: conforms to Swift.Hashable
 TypstFontPreset: conforms to Swift.RawRepresentable
 TypstFontPreset: conforms to Swift.Sendable
 TypstFontPreset: enum TypstFontPreset
-TypstMathDocument.Fidelity.approximate: case approximate
-TypstMathDocument.Fidelity.exact: case exact
-TypstMathDocument.Fidelity.init(rawValue:): init?(rawValue: String)
-TypstMathDocument.Fidelity: conforms to Swift.Equatable
-TypstMathDocument.Fidelity: conforms to Swift.Hashable
-TypstMathDocument.Fidelity: conforms to Swift.RawRepresentable
-TypstMathDocument.Fidelity: conforms to Swift.Sendable
-TypstMathDocument.Fidelity: enum Fidelity
-TypstMathDocument.body: let body: String
-TypstMathDocument.diagnostics: let diagnostics: [Diagnostic]
-TypstMathDocument.display: let display: Bool
-TypstMathDocument.fidelity: let fidelity: Fidelity
-TypstMathDocument.macros: let macros: [String : String]
-TypstMathDocument.markup: var markup: String { get }
-TypstMathDocument.tag: let tag: String?
-TypstMathDocument: conforms to Swift.Equatable
-TypstMathDocument: conforms to Swift.Hashable
-TypstMathDocument: conforms to Swift.Sendable
-TypstMathDocument: struct TypstMathDocument
-TypstMathEngine.init(): init()
-TypstMathEngine.render(_:mode:options:budgets:policy:links:): func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(), budgets: EngineBudgets = .init(), policy: TypstExportPolicy = .approximate, links: Bool = false) throws -> TypstMathDocument
-TypstMathEngine.typstVersion: static let typstVersion: String
-TypstMathEngine: conforms to Swift.Sendable
-TypstMathEngine: struct TypstMathEngine
-TypstMathFailure.Stage.export: case export
-TypstMathFailure.Stage.init(rawValue:): init?(rawValue: String)
-TypstMathFailure.Stage.request: case request
-TypstMathFailure.Stage.source: case source
-TypstMathFailure.Stage: conforms to Swift.Equatable
-TypstMathFailure.Stage: conforms to Swift.Hashable
-TypstMathFailure.Stage: conforms to Swift.RawRepresentable
-TypstMathFailure.Stage: conforms to Swift.Sendable
-TypstMathFailure.Stage: enum Stage
-TypstMathFailure.description: var description: String { get }
-TypstMathFailure.diagnostics: let diagnostics: [Diagnostic]
-TypstMathFailure.errorDescription: var errorDescription: String? { get }
-TypstMathFailure.message: let message: String
-TypstMathFailure.stage: let stage: Stage
-TypstMathFailure: conforms to FoundationEssentials.LocalizedError
-TypstMathFailure: conforms to Swift.CustomStringConvertible
-TypstMathFailure: conforms to Swift.Error
-TypstMathFailure: conforms to Swift.Sendable
-TypstMathFailure: struct TypstMathFailure

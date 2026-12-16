@@ -13,8 +13,8 @@ Before 1.0 the API was reviewed once and renamed where a name described how the 
 | `HeadlessEngine` | ``FormulaRenderer`` |
 | `HeadlessRequest` | ``RenderRequest`` |
 | `HeadlessResult` | ``RenderResult`` |
-| `HeadlessFailure` | ``RenderFailure`` |
-| `HeadlessStage` | `RenderFailure.Stage` |
+| `HeadlessFailure` | ``FormulaFailure`` |
+| `HeadlessStage` | `FormulaFailure.Stage` |
 | `HeadlessOutput` | ``OutputFormat`` |
 | `HeadlessBackend` | ``MathFont`` |
 | `HeadlessColor` | ``RGBAColor`` |
@@ -36,7 +36,7 @@ Before 1.0 the API was reviewed once and renamed where a name described how the 
 
 ### Removed from the public API
 
-- `compilerProducer`, `rendererRevision` and `mathMLProducer` of a result: use ``RenderResult/revision`` as a cache key.
+- `compilerProducer`, `rendererRevision` and `mathMLProducer` of a result: a cache keyed by the request and the engine's version stays valid until you update the package.
 - `documentID` and `revision` of a request, and `SourceKey` with `SourceSpan.source`: a ``SourceSpan`` is its UTF-8 `start` and `end`.
 - The initializers of ``FormulaMetrics``, ``MathRect``, ``MathPoint`` and ``Measure``: these values come from the engine.
 

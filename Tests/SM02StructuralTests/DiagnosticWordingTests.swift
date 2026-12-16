@@ -6,7 +6,7 @@ import SwiftMathML
 final class DiagnosticWordingTests: XCTestCase {
     private func diagnostic(_ tex: String) -> Diagnostic? {
         do { _ = try MathMLEngine().render(tex); return nil } catch {
-            return (error as? MathMLFailure)?.diagnostics.first
+            return (error as? FormulaFailure)?.diagnostics.first
         }
     }
 

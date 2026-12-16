@@ -62,7 +62,7 @@ private enum M13Contract {
             #expect(document.draft.registry == registry.identity && document.draft.sources == request.sources)
             return document
         }
-        mutating func export(_ document: ValidatedNotationDocument, using selected: CoreExporter? = nil, target: CoreTarget = .presentationW23,
+        mutating func export(_ document: ValidatedNotationDocument, using selected: CoreExporter? = nil, target: CoreTarget = .presentation,
                              stem: String) throws -> CoreExportOutcome {
             try InspectionEncoding.encode(document).write(to: directory.appendingPathComponent(stem + ".CORE-INPUT.json"), options: .withoutOverwriting)
             let preentry: [String: Any] = ["target": target.rawValue,
@@ -102,7 +102,7 @@ private enum M13Contract {
     var run = try M13Contract.Run("relations")
     // The released W24 presentation policy is retired; these checks run on the live W26 presentation.
     let exactCSS = try String(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"), encoding: .utf8)
-    #expect(run.exporter.producerRevision == CoreExporter.presentationW26Revision)
+    #expect(run.exporter.producerRevision == CoreExporter.presentationRevision)
     #expect(run.exporter.producerRevision(for: .candidate2025) == nil)
     for (index, spelling) in RelationBuiltinDefinition.names.enumerated() {
         for mode in [MathMode.inline, .display] {
@@ -114,9 +114,9 @@ private enum M13Contract {
             #expect(relation.negatedRelationIntent?.kind == definition.kind)
             let bundle = try M12Contract.exported(run.export(document, stem: stem))
             #expect(bundle.notation == document && bundle.css == exactCSS && bundle.resourceDependencies.isEmpty)
-            #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+            #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
             let xml = try XMLDocument(xmlString: bundle.markup)
-            #expect(try xml.nodes(forXPath: "/*/@data-swiftmath-presentation").first?.stringValue == CoreExporter.presentationW26Revision)
+            #expect(try xml.nodes(forXPath: "/*/@class").first?.stringValue == "swiftmath")
             let token = try #require(xml.nodes(forXPath: "//*[@data-node='\(relation.id.rawValue)']").first as? XMLElement)
             #expect(token.name == "mo" && token.stringValue == definition.logicalText)
             #expect(token.sm02Attribute(forName: "data-swiftmath-relation-kind")?.stringValue == definition.kind.rawValue)
@@ -234,7 +234,7 @@ private enum M25Contract {
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
         // The W25 presentation policy is retired; these checks run on the live W26 presentation.
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         #expect(M12Contract.sha(Data(bundle.css.utf8)) == M26Contract.cssSHA256)
         let xml = try XMLDocument(xmlString: bundle.markup)
         #expect(try xml.nodes(forXPath: "//*[local-name()='annotation']").first?.stringValue == document.draft.sources.primary.text)
@@ -464,7 +464,7 @@ private enum M25Contract {
 // W26 tests are authored source controls. Execution requires a fresh E grant;
 // the retained W25 results never count as calls of these new methods.
 private enum M26Contract {
-    static let cssSHA256 = "2d8452bdc2c1155221a8700825df1c5b505252ae7147ee022b2bf107167ea466"
+    static let cssSHA256 = "ca29c48bf0cddc76dd8f4c780651cf284f47917934926efe433497d7fb5c6269"
     static func run(_ family: String) throws -> M13Contract.Run {
         let root = ProcessInfo.processInfo.environment["SWIFT_MATH_TEST_OUTPUT"].map({ $0 + "/mathml-tables" }).map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("swiftmath-m12-w26")
@@ -472,7 +472,7 @@ private enum M26Contract {
     }
     static func check(_ bundle: CoreExportBundle, document: ValidatedNotationDocument) throws -> XMLDocument {
         #expect(bundle.notation == document && bundle.resourceDependencies.isEmpty)
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         #expect(M12Contract.sha(Data(bundle.css.utf8)) == cssSHA256)
         let fixture = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
         #expect(Data(bundle.css.utf8) == fixture)
@@ -639,7 +639,7 @@ private enum M26Contract {
         // Only these documents carry the added rules; the pinned W26 bytes stay their prefix.
         let pinned = try Data(contentsOf: M12Contract.root.appendingPathComponent("Tests/Fixtures/MathML/presentation.css"))
         #expect(Data(bundle.css.utf8).starts(with: pinned) && (index > 1 || bundle.css.utf8.count > pinned.count))
-        #expect(bundle.stylesheetRevision == CoreExporter.presentationW26Revision)
+        #expect(bundle.stylesheetRevision == CoreExporter.presentationRevision)
         _ = try XMLDocument(xmlString: bundle.markup)
     }
     let recovery = try run.compile(#"\begin{array}{c|c}x&1\end{array}"#, stem: "recovery")

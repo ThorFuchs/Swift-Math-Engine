@@ -400,13 +400,13 @@ final class FormulaRendererLinuxTests: XCTestCase {
 
     func testMathMLAndFailures() throws {
         let engine = FormulaRenderer()
-        let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML))
+        let mathML = try engine.render(.init(tex: #"x^2"#, output: .presentationMathML()))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<math"))
         XCTAssertThrowsError(try engine.render(.init(tex: #"\frac{a"#, output: .svg(.stixTwo)))) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .source)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .source)
         }
         XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .pdf(.stixTwo), background: .black))) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .request)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
         }
     }
 
@@ -419,7 +419,7 @@ final class FormulaRendererLinuxTests: XCTestCase {
 
     func testFailureReadsAsItsMessage() {
         XCTAssertThrowsError(try FormulaRenderer().render(.init(tex: #"\frac{a"#, output: .svg(.stixTwo)))) { error in
-            guard let failure = error as? RenderFailure else { return XCTFail("unexpected error \(error)") }
+            guard let failure = error as? FormulaFailure else { return XCTFail("unexpected error \(error)") }
             XCTAssertEqual(failure.errorDescription, failure.message)
             XCTAssertEqual(failure.localizedDescription, failure.message)
             XCTAssertEqual(String(describing: failure), failure.message)
@@ -441,9 +441,9 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
             XCTAssertFalse(fallback.diagnostics.isEmpty)
             XCTAssertTrue(String(decoding: fallback.data, as: UTF8.self).contains("rgb(80.0%,0%,0%)"), "\(backend)")
         }
-        let mathML = try engine.render(.init(tex: "a<", output: .presentationMathML, options: .init(throwOnError: false)))
+        let mathML = try engine.render(.init(tex: "a<", output: .presentationMathML(), options: .init(throwOnError: false)))
         XCTAssertTrue(mathML.diagnostics.isEmpty)
-        let failed = try engine.render(.init(tex: #"\sqrt{"#, output: .presentationMathML, options: .init(throwOnError: false)))
+        let failed = try engine.render(.init(tex: #"\sqrt{"#, output: .presentationMathML(), options: .init(throwOnError: false)))
         XCTAssertTrue(String(decoding: failed.data, as: UTF8.self).contains(##"<mtext mathcolor="#cc0000">\sqrt{</mtext>"##))
     }
 
@@ -454,7 +454,7 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
             let plain = try engine.render(.init(tex: "x+y^2", output: .svg(backend)))
             XCTAssertEqual(link.data, plain.data, "\(backend)")
         }
-        let mathML = try engine.render(.init(tex: #"\url{https://a.b}"#, output: .presentationMathML, options: .init(trust: .links)))
+        let mathML = try engine.render(.init(tex: #"\url{https://a.b}"#, output: .presentationMathML(), options: .init(trust: .links)))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains(#"href="https://a.b""#))
     }
 
@@ -493,7 +493,7 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
         XCTAssertThrowsError(try engine.render(.init(tex: chain, output: .svg(.stixTwo), options: .init(maxExpand: 2))))
         let drawn = try engine.render(.init(tex: #"\def\k{k}\k"#, output: .svg(.kaTeXFonts), options: .init(globalGroup: true)))
         XCTAssertEqual(drawn.macros, [#"\k"#: "k"])
-        let mathML = try engine.render(.init(tex: #"\gdef\k{k}"#, output: .presentationMathML))
+        let mathML = try engine.render(.init(tex: #"\gdef\k{k}"#, output: .presentationMathML()))
         XCTAssertEqual(mathML.macros, [#"\k"#: "k"])
     }
 
@@ -522,7 +522,7 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
         XCTAssertEqual(try extent(#"\def\arraystretch{2}"# + cases), try extent(cases), accuracy: 0.001)
         for value in ["0", "x", "-1"] {
             XCTAssertThrowsError(try extent(#"\def\arraystretch{"# + value + "}" + array)) { error in
-                XCTAssertEqual((error as? RenderFailure)?.diagnostics.first?.message, "Invalid \\arraystretch: " + value)
+                XCTAssertEqual((error as? FormulaFailure)?.diagnostics.first?.message, "Invalid \\arraystretch: " + value)
             }
         }
     }
@@ -552,13 +552,13 @@ extension FormulaRendererLinuxTests {
             do {
                 _ = try engine.render(.init(tex: #"\frac{a+b}{c}"#, output: output, budgets: .init(drawOperations: 2)))
                 XCTFail("\(output) rendered beyond its budget")
-            } catch let failure as RenderFailure {
+            } catch let failure as FormulaFailure {
                 XCTAssertFalse(failure.message.contains("Failure("), failure.message)
                 XCTAssertFalse(failure.message.contains("limitExceeded("), failure.message)
             }
         }
         XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .png(.ibmPlex, pixelsPerPoint: 2), maxPixels: 10))) {
-            XCTAssertEqual(($0 as? RenderFailure)?.message, "Limit exceeded: PNG dimensions or pixel limit")
+            XCTAssertEqual(($0 as? FormulaFailure)?.message, "Limit exceeded: PNG dimensions or pixel limit")
         }
     }
 }
@@ -568,7 +568,7 @@ extension FormulaRendererLinuxTests {
     func testMissingCharacterMetricsAreNamedAsInKaTeX() throws {
         XCTAssertThrowsError(try FormulaRenderer().render(.init(tex: #"\left( x\textit| x\right)"#,
                                                                  output: .png(.kaTeXFonts, pixelsPerPoint: 1)))) {
-            XCTAssertEqual(($0 as? RenderFailure)?.diagnostics.first?.message,
+            XCTAssertEqual(($0 as? FormulaFailure)?.diagnostics.first?.message,
                            "No character metrics for '|' (U+007C) in style 'Main-Italic'")
         }
     }

@@ -13,8 +13,8 @@ package struct SourceKey: Codable, Hashable, Sendable {
 /// A range of a formula's source, as UTF-8 byte offsets.
 ///
 /// The range is half-open: `start` is the first byte, `end` the byte after
-/// the last. Both fall on Unicode scalar boundaries. To get a Swift string
-/// range, index the source's `utf8` view.
+/// the last. Both fall on Unicode scalar boundaries. ``range(in:)`` and
+/// ``utf16Range(in:)`` convert them for Swift strings and text views.
 public struct SourceSpan: Codable, Hashable, Sendable {
     package let source: SourceKey
     /// The offset of the first byte.
@@ -23,6 +23,34 @@ public struct SourceSpan: Codable, Hashable, Sendable {
     public let end: Int
     package init(source: SourceKey, start: Int, end: Int) {
         self.source = source; self.start = start; self.end = end
+    }
+
+    /// The span as a range of the formula's text, for highlighting or
+    /// replacing what it covers.
+    ///
+    /// - Parameter text: The TeX source the span was reported for.
+    /// - Returns: The range, or nil when the span does not fall on character
+    ///   boundaries of `text`, for example because it belongs to another source.
+    public func range(in text: String) -> Range<String.Index>? {
+        let utf8 = text.utf8
+        guard start >= 0, start <= end, end <= utf8.count,
+              let lower = utf8.index(utf8.startIndex, offsetBy: start, limitedBy: utf8.endIndex)
+                .flatMap({ $0.samePosition(in: text.unicodeScalars) }),
+              let upper = utf8.index(utf8.startIndex, offsetBy: end, limitedBy: utf8.endIndex)
+                .flatMap({ $0.samePosition(in: text.unicodeScalars) }) else { return nil }
+        return lower..<upper
+    }
+
+    /// The span as UTF-16 offsets, the unit of `NSString`, `NSRange`,
+    /// AppKit and UIKit text views and the Language Server Protocol.
+    ///
+    /// - Parameter text: The TeX source the span was reported for.
+    /// - Returns: The UTF-16 offsets, or nil when the span does not fall on
+    ///   character boundaries of `text`.
+    public func utf16Range(in text: String) -> Range<Int>? {
+        guard let range = range(in: text) else { return nil }
+        return text.utf16.distance(from: text.startIndex, to: range.lowerBound)
+            ..< text.utf16.distance(from: text.startIndex, to: range.upperBound)
     }
 }
 

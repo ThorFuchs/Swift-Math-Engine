@@ -6,6 +6,19 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ### Changed
 
+Breaking changes to the public API, so that the engines read alike (they need 1.0.0-rc.3):
+
+- One failure type: `FormulaFailure` replaces `MathMLFailure`, `TypstMathFailure` and `RenderFailure`. Its `stage` is `request`, `source`, `resources`, `layout`, `export`, `drawing`, `output` or `cancelled` (the native stages `projection` and `mathML` are now `layout` and `export`). `RenderOptions.validate()` and `EngineBudgets.validate()` throw it too, and `ContractError` is no longer public; decoding a negative or non-finite geometry value throws `DecodingError.dataCorrupted`.
+- `TypstMathEngine` and `TypstMathDocument` are `TypstEngine` and `TypstDocument`, like `MathMLEngine` and `MathMLDocument`; `TypstDocument.display: Bool` is `mode: MathMode`.
+- `FormulaEditing.init(display:options:)` is `init(mode:options:)`, and `MathLanguageService.init(options:mode:)` is `init(mode:options:)`; both default to `.inline`, as the engines do (the language service defaulted to display style).
+- `ReferenceExample.display` and `ReferenceCatalogue.Example.display` are `mode: MathMode`, and `ReferenceCatalogue.katex` is `katexVersion`. `SwiftMathReference` now re-exports `SwiftMathModel` for `MathMode`.
+- MathML provenance is an option of the MathML outputs, not of KaTeX's options: `MathMLEngine.render(_:mode:options:budgets:provenance:)` and `OutputFormat.presentationMathML(provenance:)` replace `RenderOptions.provenance`. Write `.presentationMathML()` where you wrote `.presentationMathML`.
+- `RenderRequest.source` is `tex`, as its initializer's label; `RenderResult.revision` is removed.
+- MathML output marks its `<math>` element with `class="swiftmath"`, and the stylesheet selects on it, instead of the `data-swiftmath-presentation="W26.M.presentation.v1"` attribute.
+- New: `SourceSpan.range(in:)` and `utf16Range(in:)` convert a diagnostic's UTF-8 span into a `String` range and into UTF-16 offsets for text views and the Language Server Protocol.
+
+Other changes:
+
 - `swift-math`: `check` takes all of KaTeX's render options (`--trust`, `--max-expand`, `--color-is-text-color` and the rest), since they change how a formula parses. The exit status tells the kind of problem: 2 for a formula that is not valid KaTeX, 3 for a valid formula the engine does not support, 4 for an input or budget limit (`Docs/CLI.md`). `--version` is the same as `version`, and the version comes from one place that CI checks against this changelog (`Scripts/CI/version.py`). Errors outside a formula start with `swift-math:` and name the file and reason ("cannot read f.tex: no such file or directory") instead of a Foundation error. Colours take `#rgb`, `#rrggbb` and `#rrggbbaa`, with or without `#`, in every option. A trailing `\r\n` is not part of the formula.
 - A command that KaTeX does not define either fails with KaTeX's message, "Undefined control sequence: \foo", and the code `invalidSyntax` instead of `unsupportedFeature`. A command that KaTeX defines but the engine does not support in that place says so ("\frac is not supported in text mode"), and an unsupported character is named with its code point ("Unsupported character in text mode: 試 (U+8A66)").
 - Diagnostics no longer use the engine's internal vocabulary (release codenames such as "W26", "selection", "registry", "slice"); about sixty messages of the parser are reworded, for example "Unsupported array column specification" or "No such environment: foo". A character without metrics in the KaTeX fonts is reported as in KaTeX: "No character metrics for '|' (U+007C) in style 'Main-Italic'".

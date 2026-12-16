@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Typst export gate. Exports every input of Tools/Coverage/corpus.jsonl through the
-# public TypstMathEngine, compiles every output with the pinned Typst CLI and only its
+# public TypstEngine, compiles every output with the pinned Typst CLI and only its
 # embedded fonts, and compares the result with Docs/Coverage/ledger-typst.json and the
 # golden corpus Docs/Coverage/golden/typst.txt (typst.py, golden.py, ADR 0002).
 #
@@ -8,7 +8,7 @@
 #   --update  rewrite the ledger and the golden corpus from this run instead of checking them
 # Needs a Swift toolchain, Python 3 and curl. TYPST names a Typst CLI to use instead of
 # the pinned download, which exists for x86_64 Linux only; its version must still be
-# TypstMathEngine.typstVersion.
+# TypstEngine.typstVersion.
 set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo"

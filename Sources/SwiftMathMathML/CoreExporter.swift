@@ -27,24 +27,20 @@ package struct CoreExporter: CoreExporting {
             && registry.manifest.atomContractRevision == FeatureContract.revision
             && registry.manifest.featureFamily?.tier == .stretch
     }
-    /// Target selection is a policy dispatch, never a label copied onto old output.
-    /// The property below retains the historical default producer behavior.
-    package static let presentationRevision = "W23.M12.presentation.v3"
-    package static let presentationW24Revision = "W24.M13.presentation.v3"
-    package static let presentationW25Revision = "W25.M.presentation.v1"
-    package static let presentationW26Revision = "W26.M.presentation.v1"
+    /// The revision of the presentation markup and its stylesheet.
+    package static let presentationRevision = "W26.M.presentation.v1"
 
     /// The one live presentation: the source registry with classless middle spacing.
     private var livePresentation: Bool { supportsEverydaySource && middleSpacing == .classlessMiddle }
 
     package func producerRevision(for target: CoreTarget) -> String? {
         switch target {
-        case .presentationW23: return livePresentation ? Self.presentationW26Revision : nil
+        case .presentation: return livePresentation ? Self.presentationRevision : nil
         case .candidate2025: return supportsEverydaySource ? nil : producerRevision
         }
     }
     package var producerRevision: String {
-        supportsEverydaySource ? Self.presentationW26Revision : Self.revision
+        supportsEverydaySource ? Self.presentationRevision : Self.revision
     }
 
     package init(registry: RegistrySnapshot, middleSpacing: CoreMiddleSpacing = .legacyRelations) {
@@ -76,7 +72,7 @@ package struct CoreExporter: CoreExporting {
         // The one grammar: text and macro expansion are part of every source.
         let styledText = livePresentation
         if supportsEverydaySource {
-            guard target == .presentationW23 else {
+            guard target == .presentation else {
                 return .unsupported([diagnostic(.resourceMismatch, "Presentation requires the Presentation target")])
             }
         }
@@ -134,7 +130,7 @@ package struct CoreExporter: CoreExporting {
                 }
                 if case .table(let rows, let intent) = node.kind, let a = intent.authoring, !a.isEmpty {
                     let origins = a.rowDistances.map(\.origin) + a.horizontalRules.map(\.origin) + a.verticalRules.map(\.origin)
-                    if target == .presentationW23 {
+                    if target == .presentation {
                         do {
                             if livePresentation {
                                 if !a.horizontalRules.isEmpty || !a.verticalRules.isEmpty {
@@ -306,8 +302,8 @@ package struct CoreExporter: CoreExporting {
             var writer = XMLWriter(maximum: Self.maximumMarkupBytes)
             let source = notation.draft.sources.primary
             let display = notation.draft.mode == .display
-            let presentationAttributes = target == .presentationW23
-                ? " data-swiftmath-presentation=\"" + outputProducer + "\" data-mathml-target=\""
+            let presentationAttributes = target == .presentation
+                ? " class=\"swiftmath\" data-mathml-target=\""
                     + target.rawValue + "\" data-mathml-classification=\"PresentationMathML\"" : ""
             try writer.append("<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"" + (display ? "block" : "inline")
                 + "\" data-source-profile=\"" + XMLWriter.escape(source.profile.rawValue)
@@ -345,7 +341,7 @@ package struct CoreExporter: CoreExporting {
                         if let explicit = node.mathStyle {
                             let level = explicit == .script ? "1" : (explicit == .scriptScript ? "2" : "0")
                             attributes += " displaystyle=\"" + (explicit == .display ? "true" : "false") + "\" scriptlevel=\"" + level + "\""
-                            if target == .presentationW23 {
+                            if target == .presentation {
                                 // Authored TeX style replaces the complete style,
                                 // including its cramped flag. Generated wrappers
                                 // have no node.mathStyle and must keep inheritance.
@@ -714,7 +710,7 @@ package struct CoreExporter: CoreExporting {
                             break
                         }
                         if let decoration = node.decorationIntent {
-                            if target == .presentationW23, CoreFeatureCarriers.isPresentationSegment(decoration.kind) {
+                            if target == .presentation, CoreFeatureCarriers.isPresentationSegment(decoration.kind) {
                                 guard featureContext else { throw CoreFailure.unsupported("Segment requires the exact feature context") }
                                 tag = "mrow"
                                 attributes += " class=\"swiftmath-segment\" data-decoration-kind=\"" + decoration.kind.rawValue
@@ -884,7 +880,7 @@ package struct CoreExporter: CoreExporting {
                         else if supportsEverydaySource, let fraction = node.generalizedFractionIntent,
                                 case .explicit(let length) = fraction.thickness {
                             let value: String
-                            if target == .presentationW23 {
+                            if target == .presentation {
                                 guard let origin = fraction.thicknessOrigin, !origin.spans.isEmpty,
                                       fraction.provenance != nil else {
                                     throw CoreFailure.unsupported("Fraction conversion requires its original numeric owner/provenance")
@@ -1053,8 +1049,8 @@ package struct CoreExporter: CoreExporting {
                     events.append(contentsOf: content.reversed())
                 }
             }
-            let structuralNote = target == .presentationW23
-                ? "Presentation MathML requires its exact W26 stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
+            let structuralNote = target == .presentation
+                ? "Presentation MathML requires its stylesheet; single solid/dashed table rules and original authoring records are logical CSS carriers. Repeated rules and undeclared row-distance/frame policies remain unsupported; native geometry and browser/KaTeX pixel equivalence are unverified."
                 : tableContext
                 ? "Direct structural Core export with finite generated table-cell alignment when present; no external stylesheet or exact-font closure is certified."
                 : "Direct structural Core export; no CSS recipe or exact-font closure is required or certified. Browser metrics and KaTeX pixel equivalence are unverified."
@@ -1062,7 +1058,7 @@ package struct CoreExporter: CoreExporting {
                     .init(code: .fidelityLoss, severity: .note, component: .mathML, sourceProfile: source.profile,
                         message: structuralNote)
                 ]
-            if target == .presentationW23 {
+            if target == .presentation {
                 var spans: [SourceSpan] = []
                 for node in notation.draft.nodes {
                     for origin in presentationGaps[node.id]?.roundedOrigins ?? [] {
@@ -1118,7 +1114,7 @@ package struct CoreExporter: CoreExporting {
                 }
                 notes.append(.init(code: .fidelityLoss, severity: .warning, component: .mathML, sourceProfile: source.profile,
                     featureID: "core-features", spans: featureSpans,
-                    message: (target == .presentationW23 ? outputProducer
+                    message: (target == .presentation ? outputProducer
                         : supportsEverydaySource ? Self.featureDisplayTargetRevision : Self.featureTargetRevision)
                         + " exports logical decorations, labels and fraction styles/fences; target fonts, stretch shape, skew/attachment, native/physical geometry, accessibility and browser rendering remain unverified."))
                 if supportsEverydaySource, featureNodes.contains(where: { $0.generalizedFractionIntent?.isContinued == true }) {
@@ -1127,9 +1123,9 @@ package struct CoreExporter: CoreExporting {
                         message: "cfrac remains a distinct display fraction; its pinned numerator strut is not encoded as native geometry in logical Core."))
                 }
             }
-            let css = target == .presentationW23
-                ? CoreFeatureCarriers.presentationW26CSS + (usesGapRows ? CoreFeatureCarriers.presentationW26GapRowsCSS : "")
-                    + (usesDoubleRules ? CoreFeatureCarriers.presentationW26DoubleRulesCSS : "") : ""
+            let css = target == .presentation
+                ? CoreFeatureCarriers.stylesheet + (usesGapRows ? CoreFeatureCarriers.gapRowsCSS : "")
+                    + (usesDoubleRules ? CoreFeatureCarriers.doubleRulesCSS : "") : ""
             return .exported(.init(notation: notation, coreSnapshot: target, markup: writer.text, css: css,
                 stylesheetRevision: outputProducer, resourceDependencies: [], diagnostics: notes))
         } catch CoreFailure.unsupported(let message) {

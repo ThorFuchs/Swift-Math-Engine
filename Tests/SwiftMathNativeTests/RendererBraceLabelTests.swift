@@ -11,7 +11,7 @@ final class RendererBraceLabelTests: XCTestCase {
             let pdf = try engine.render(.init(source: source, mode: .display, output: .pdf(.kaTeXFonts)))
             let provider = try XCTUnwrap(CGDataProvider(data: pdf.data as CFData))
             XCTAssertEqual(try XCTUnwrap(CGPDFDocument(provider)).numberOfPages, 1)
-            let math = try engine.render(.init(source: source, mode: .display, output: .presentationMathML))
+            let math = try engine.render(.init(source: source, mode: .display, output: .presentationMathML()))
             let markup = String(decoding: math.data, as: UTF8.self)
             XCTAssertTrue(markup.contains("<mover") || markup.contains("<munder"), source)
             XCTAssertEqual(math.sourceDocument.text, source)

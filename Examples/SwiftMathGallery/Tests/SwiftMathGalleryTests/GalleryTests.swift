@@ -97,7 +97,7 @@ import SwiftMathEditing
 /// The SwiftUI side of the playground's editing. The logic itself is the
 /// engine's SwiftMathEditing, tested on every platform.
 @Suite struct PlaygroundEditorTests {
-    private let editing = FormulaEditing(display: true)
+    private let editing = FormulaEditing(mode: .display)
 
     @Test func problemsBecomeEditorDiagnostics() throws {
         let problems = editing.problems(in: #"\frac{a}{"#)

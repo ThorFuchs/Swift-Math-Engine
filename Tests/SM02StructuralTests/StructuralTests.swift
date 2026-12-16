@@ -32,7 +32,7 @@ final class StructuralTests: XCTestCase {
         let macroSource = SourceDocument(key: .init(documentID: "macro", revision: 1), text: #"\def\f#1{#1+#1}\f{x}"#, profile: SourceContract.sourceProfile)
         let macroCompile = try CompileRequest(sources: .init(primary: macroSource), registry: registry.identity, mode: .inline)
         guard case .compiled(let macro) = try macroEngine.compile(macroCompile) else { return XCTFail("macro rejected") }
-        guard case .exported(let presentation) = try macroEngine.export(macro, target: .presentationW23) else { return XCTFail("presentation rejected") }
+        guard case .exported(let presentation) = try macroEngine.export(macro, target: .presentation) else { return XCTFail("presentation rejected") }
         XCTAssertEqual(presentation.markup.components(separatedBy: ">x</mi>").count - 1, 2)
     }
 }

@@ -59,7 +59,7 @@ func render(_ engine: FormulaRenderer, _ source: String, _ mode: String, _ backe
         let digest = result.nativeLayout.map { Digest.hex(Digest.sha256(Data($0.displayList.drawingFingerprint.utf8))) }
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: true, stage: nil, message: nil,
                       milliseconds: ms(), digest: digest, route: result.compilerProducer)
-    } catch let failure as RenderFailure {
+    } catch let failure as FormulaFailure {
         return Result(source: source, mode: mode, backend: backend.rawValue, ok: false, stage: failure.stage.rawValue,
                       message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | "), milliseconds: ms())
     } catch {

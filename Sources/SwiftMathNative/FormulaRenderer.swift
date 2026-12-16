@@ -33,14 +33,14 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
         let original = error
         do { try close() } catch {
             let detail = "Resource cleanup failed: \(error)"
-            if let failure = original as? RenderFailure {
-                throw RenderFailure(failure.stage, "\(failure.message); \(detail)", diagnostics: failure.diagnostics)
+            if let failure = original as? FormulaFailure {
+                throw FormulaFailure(failure.stage, "\(failure.message); \(detail)", diagnostics: failure.diagnostics)
             }
-            throw RenderFailure(.resources, "Operation failed: \(original); \(detail)")
+            throw FormulaFailure(.resources, "Operation failed: \(original); \(detail)")
         }
         throw original
     }
-    do { try close() } catch { throw RenderFailure(.resources, "Resource cleanup failed: \(error)") }
+    do { try close() } catch { throw FormulaFailure(.resources, "Resource cleanup failed: \(error)") }
     return value
 }
 
@@ -82,19 +82,19 @@ public struct FormulaRenderer: Sendable {
               request.padding.isFinite, (0...1024).contains(request.padding),
               request.foreground.isValid, request.background.isValid,
               (1...67_108_864).contains(request.maxPixels) else {
-            throw RenderFailure(.request, "Invalid document identity, size, color, padding or pixel limit")
+            throw FormulaFailure(.request, "Invalid document identity, size, color, padding or pixel limit")
         }
         if case .pdf = request.output, request.background.alpha != 0 {
-            throw RenderFailure(.request, "PDF background color is not supported by this selection")
+            throw FormulaFailure(.request, "PDF background color is not supported by this selection")
         }
         if case .png(_, let scale) = request.output, !scale.isFinite || scale <= 0 || scale > 8 {
-            throw RenderFailure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
+            throw FormulaFailure(.request, "PNG pixels-per-point must be finite and in (0, 8]")
         }
         try stage(.request) { try request.budgets.validate() }
         let registry = try stage(.resources) { try RegistrySnapshot.everydaySourceShared() }
         let profile: SourceProfile = .katex0191
         let source = SourceDocument(key: .init(documentID: request.documentID, revision: request.revision),
-                                    text: request.source, profile: profile)
+                                    text: request.tex, profile: profile)
         let compileRequest = try stage(.source) {
             try CompileRequest(sources: .init(primary: source), registry: registry.identity,
                                mode: request.mode == .inline ? .inline : .display, budgets: request.budgets,
@@ -107,21 +107,21 @@ public struct FormulaRenderer: Sendable {
         switch availability {
         case .completed(.compiled(let value)): document = value
         case .completed(.rejected(let diagnostics)), .unavailable(let diagnostics):
-            throw RenderFailure(.source, "Source compilation failed", diagnostics: diagnostics)
-        case .completed(.notRun): throw RenderFailure(.source, "Compiler did not run")
+            throw FormulaFailure(.source, "Source compilation failed", diagnostics: diagnostics)
+        case .completed(.notRun): throw FormulaFailure(.source, "Compiler did not run")
         }
         try cancelled()
         if case .presentationMathML = request.output {
             let exporter = CoreExporter(registry: registry, middleSpacing: .classlessMiddle)
-            let outcome = try stage(.mathML) { try MathEngine(exporter: exporter).export(document, target: .presentationW23) }
+            let outcome = try stage(.export) { try MathEngine(exporter: exporter).export(document, target: .presentation) }
             testHooks?.beforePublication?()
             try cancelled()
-            return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision, provenance: request.options.provenance)
+            return try mathMLResult(outcome, profile: profile, registry: registry.identity, producer: compiler.producerRevision, provenance: request.output.keepsProvenance)
         }
         switch backend(request.output) {
         case .kaTeXFonts: return try mathKaTeX(document, request, registry, compiler.producerRevision)
         case .stixTwo, .ibmPlex: return try mathOpenType(document, request, registry, compiler.producerRevision)
-        case nil: throw RenderFailure(.request, "No font was selected for a drawn output")
+        case nil: throw FormulaFailure(.request, "No font was selected for a drawn output")
         }
     }
 
@@ -134,10 +134,10 @@ public struct FormulaRenderer: Sendable {
     ///   - request: The formula, its output and how to draw it.
     ///   - url: A file URL to write the output to.
     /// - Returns: The result whose ``RenderResult/data`` was written.
-    /// - Throws: ``RenderFailure`` as ``render(_:)`` does, or with the stage
-    ///   ``RenderFailure/Stage/output`` when the file cannot be written.
+    /// - Throws: ``FormulaFailure`` as ``render(_:)`` does, or with the stage
+    ///   ``FormulaFailure/Stage/output`` when the file cannot be written.
     @discardableResult public func write(_ request: RenderRequest, to url: URL) throws -> RenderResult {
-        guard url.isFileURL else { throw RenderFailure(.output, "A file URL is required") }
+        guard url.isFileURL else { throw FormulaFailure(.output, "A file URL is required") }
         let result = try render(request)
         try cancelled()
         try stage(.output) { try result.data.write(to: url, options: .atomic) }
@@ -174,7 +174,7 @@ public struct FormulaRenderer: Sendable {
     private func sharedOpenTypeMath(_ document: ValidatedNotationDocument, _ request: RenderRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> RenderResult {
         let selected: LayoutProfile = .openTypeSharedText
-        let projection = try stage(.projection) { try OpenTypeSemanticProjector().project(document, profile: selected) }
+        let projection = try stage(.layout) { try OpenTypeSemanticProjector().project(document, profile: selected) }
         let face = try requireMathFace(request.output)
         let data = try openTypeMathData(face: face)
         let owner = try stage(.resources) {
@@ -198,7 +198,7 @@ public struct FormulaRenderer: Sendable {
 
     private func sharedOpenTypeText(_ notation: ValidatedNotationDocument, profile: LayoutProfile, _ request: RenderRequest,
                                     _ registry: RegistrySnapshot, _ producer: String) throws -> RenderResult {
-        let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(notation, profile: profile) }
+        let projection = try stage(.layout) { try SharedOpenTypeTextProjector().project(notation, profile: profile) }
         let mathFace = try requireMathFace(request.output)
         let math = try openTypeMathData(face: mathFace)
         var faces: [OpenTypeTextFace: Data] = [:]
@@ -211,7 +211,7 @@ public struct FormulaRenderer: Sendable {
         return try withHeadlessResource({
             let token = RequestToken(id: request.documentID, generation: request.revision)
             return try owner.performShared(token: token, notation: notation, profile: profile) { current, _ in
-                let prepared = try stage(.projection) { try current.prepareShared(projection) }
+                let prepared = try stage(.layout) { try current.prepareShared(projection) }
                 let layout = try stage(.layout) { try OpenTypeSharedTextLayout(metrics: current.math.metrics, requestGate: current.math.requestGate) }
                 let result = try stage(.layout) { try layout.layout(prepared, projection: projection) }
                 try cancelled()
@@ -228,7 +228,7 @@ public struct FormulaRenderer: Sendable {
             case .packaged: return try OpenTypeMathResources.mathData(.stixTwo)
             case .supplied(let supplied):
                 try OpenTypeMathResources.checkLayoutResources(.stixTwo)
-                guard let data = supplied.math else { throw RenderFailure(.resources, "Missing supplied STIX math font") }
+                guard let data = supplied.math else { throw FormulaFailure(.resources, "Missing supplied STIX math font") }
                 return data
             }
         }
@@ -244,7 +244,7 @@ public struct FormulaRenderer: Sendable {
                 case .bold: role = .bold; case .boldItalic: role = .boldItalic
                 // Supplied resources replace the STIX faces only; Plex Sans and Mono stay packaged.
                 default: return try OpenTypeMathResources.stixTextData(face) }
-                guard let data = supplied.textFaces[role] else { throw RenderFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
+                guard let data = supplied.textFaces[role] else { throw FormulaFailure(.resources, "Missing supplied STIX text face: \(role.rawValue)") }
                 return data
             }
         }
@@ -266,17 +266,17 @@ public struct FormulaRenderer: Sendable {
         switch backend(output) { case .stixTwo: .stixTwo; case .ibmPlex: .ibmPlex; case .kaTeXFonts, nil: nil }
     }
     private func requireMathFace(_ output: OutputFormat) throws -> OpenTypeMathFace {
-        guard let face = mathFace(output) else { throw RenderFailure(.request, "No OpenType font was selected") }
+        guard let face = mathFace(output) else { throw FormulaFailure(.request, "No OpenType font was selected") }
         return face
     }
     private func requirePrepared(_ value: ResourcePreparationOutcome) throws {
         switch value { case .prepared: return
-        case .unavailable(let d), .unsupported(let d), .failed(let d): throw RenderFailure(.resources, "Font preparation failed", diagnostics: d) }
+        case .unavailable(let d), .unsupported(let d), .failed(let d): throw FormulaFailure(.resources, "Font preparation failed", diagnostics: d) }
     }
     private func requireLayout(_ value: NativeOutcome) throws -> LayoutResult {
         switch value { case .laidOut(let v): v
-        case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw RenderFailure(.layout, "Layout did not complete", diagnostics: d)
-        case .notImplemented: throw RenderFailure(.layout, "Layout is not implemented for this input") }
+        case .unavailable(let d), .unsupported(let d), .rejected(let d), .failed(let d): throw FormulaFailure(.layout, "Layout did not complete", diagnostics: d)
+        case .notImplemented: throw FormulaFailure(.layout, "Layout is not implemented for this input") }
     }
     private func mathMLResult(_ outcome: CoreExportOutcome, profile: SourceProfile, registry: RegistryIdentity, producer: String, provenance: Bool) throws -> RenderResult {
         switch outcome {
@@ -286,7 +286,7 @@ public struct FormulaRenderer: Sendable {
                 font: nil, layoutProfile: nil, layoutProducer: nil, rendererRevision: nil,
                 fontResources: bundle.resourceDependencies, metrics: nil, viewport: nil, mathMLTarget: bundle.coreSnapshot,
                 mathMLProducer: bundle.stylesheetRevision, nativeLayout: nil, renderedFormula: nil)
-        case .unavailable(let d), .unsupported(let d), .failed(let d): throw RenderFailure(.mathML, "MathML export did not complete", diagnostics: d)
+        case .unavailable(let d), .unsupported(let d), .failed(let d): throw FormulaFailure(.export, "MathML export did not complete", diagnostics: d)
         }
     }
     private func nativeResult(_ layout: LayoutResult, fonts: any NativeFontAccess, request: RenderRequest,
@@ -294,8 +294,8 @@ public struct FormulaRenderer: Sendable {
         let list = layout.displayList
         let drawingFonts = testHooks?.wrapDrawingFonts?(fonts) ?? fonts
         let viewport = try stage(.drawing) { try RenderedFormula.Viewport(metrics: list.metrics, padding: request.padding) }
-        guard viewport.size.width > 0, viewport.size.height > 0 else { throw RenderFailure(.output, "Empty output frame; use positive padding") }
-        guard viewport.size.width <= 65_536, viewport.size.height <= 65_536 else { throw RenderFailure(.output, "Output dimensions exceed the point-size limit") }
+        guard viewport.size.width > 0, viewport.size.height > 0 else { throw FormulaFailure(.output, "Empty output frame; use positive padding") }
+        guard viewport.size.width <= 65_536, viewport.size.height <= 65_536 else { throw FormulaFailure(.output, "Output dimensions exceed the point-size limit") }
         let foreground = cgColor(request.foreground)
         let bytes: Data; let media: String; let pixels: (Int, Int)?; let pdf: RenderedFormula?
         switch request.output {
@@ -317,29 +317,29 @@ public struct FormulaRenderer: Sendable {
             guard pixelWidth.isFinite, pixelHeight.isFinite, pixelWidth >= 1, pixelHeight >= 1,
                   pixelWidth <= 16_384, pixelHeight <= 16_384,
                   pixelWidth * pixelHeight <= Double(request.maxPixels) else {
-                throw RenderFailure(.output, "PNG dimensions exceed the requested or hard pixel bound")
+                throw FormulaFailure(.output, "PNG dimensions exceed the requested or hard pixel bound")
             }
             let w = Int(pixelWidth), h = Int(pixelHeight)
             bytes = try stage(.drawing) {
                 guard let space = CGColorSpace(name: CGColorSpace.sRGB),
                       let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
                                               space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
-                    throw RenderFailure(.drawing, "Unable to create bounded PNG bitmap")
+                    throw FormulaFailure(.drawing, "Unable to create bounded PNG bitmap")
                 }
                 context.setFillColor(cgColor(request.background)); context.fill(CGRect(x: 0, y: 0, width: w, height: h))
                 context.scaleBy(x: scale, y: scale)
                 _ = try QuartzRenderer.draw(list, in: context, fonts: drawingFonts, viewport: viewport, coordinates: .bottomLeftYUp, foreground: foreground)
-                guard let image = context.makeImage() else { throw RenderFailure(.drawing, "Unable to create bitmap image") }
+                guard let image = context.makeImage() else { throw FormulaFailure(.drawing, "Unable to create bitmap image") }
                 let output = NSMutableData()
                 guard let destination = CGImageDestinationCreateWithData(output, UTType.png.identifier as CFString, 1, nil) else {
-                    throw RenderFailure(.output, "Unable to create PNG encoder")
+                    throw FormulaFailure(.output, "Unable to create PNG encoder")
                 }
                 CGImageDestinationAddImage(destination, image, nil)
-                guard CGImageDestinationFinalize(destination) else { throw RenderFailure(.output, "PNG encoding failed") }
+                guard CGImageDestinationFinalize(destination) else { throw FormulaFailure(.output, "PNG encoding failed") }
                 return output as Data
             }
             media = "image/png"; pixels = (w, h); pdf = nil
-        case .presentationMathML: throw RenderFailure(.output, "MathML has no native drawing stage")
+        case .presentationMathML: throw FormulaFailure(.output, "MathML has no native drawing stage")
         }
         testHooks?.beforePublication?()
         try cancelled()
@@ -357,10 +357,10 @@ public struct FormulaRenderer: Sendable {
         do { try owner.close(); testHooks?.ownerClosed?(true) }
         catch { testHooks?.ownerClosed?(false); throw error }
     }
-    private func cancelled() throws { if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) { throw RenderFailure(.cancelled, "Request cancelled") } }
-    private func stage<T>(_ stage: RenderFailure.Stage, _ body: () throws -> T) throws -> T {
-        do { return try body() } catch let failure as RenderFailure { throw failure }
-        catch { throw RenderFailure(stage, ContractError.message(for: error)) }
+    private func cancelled() throws { if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) { throw FormulaFailure(.cancelled, "Request cancelled") } }
+    private func stage<T>(_ stage: FormulaFailure.Stage, _ body: () throws -> T) throws -> T {
+        do { return try body() } catch let failure as FormulaFailure { throw failure }
+        catch { throw FormulaFailure(stage, ContractError.message(for: error)) }
     }
 }
 #endif

@@ -4,7 +4,7 @@ Turn a document with KaTeX formulas into Typst source: fonts, inline and display
 
 ## Overview
 
-A converter from Markdown or another markup to Typst writes the text as Typst markup and each formula as the math that ``TypstMathEngine`` returns. Typst then typesets the formulas with the document's own fonts, as part of the text.
+A converter from Markdown or another markup to Typst writes the text as Typst markup and each formula as the math that ``TypstEngine`` returns. Typst then typesets the formulas with the document's own fonts, as part of the text.
 
 ### Choose the fonts
 
@@ -13,7 +13,7 @@ A converter from Markdown or another markup to Typst writes the text as Typst ma
 ```swift
 import SwiftMathTypst
 
-let engine = TypstMathEngine()
+let engine = TypstEngine()
 var typst = TypstFontPreset.computerModern.preamble + "\n\n"
 typst += "= Energy\n\n"
 let inline = try engine.render(#"E = mc^2"#, mode: .inline)
@@ -22,16 +22,16 @@ typst += "Einstein's relation \(inline.markup) holds for a body at rest.\n"
 
 ### Inline and display formulas
 
-Render a formula inside a paragraph with ``MathMode/inline`` and a formula on its own line with ``MathMode/display``. ``TypstMathDocument/markup`` is the complete equation: `$x$` inline, `$ x $` in display, the form Typst reads as a block. ``TypstMathDocument/body`` is the math without `$`, for a writer that builds the equation itself.
+Render a formula inside a paragraph with ``MathMode/inline`` and a formula on its own line with ``MathMode/display``. ``TypstDocument/markup`` is the complete equation: `$x$` inline, `$ x $` in display, the form Typst reads as a block. ``TypstDocument/body`` is the math without `$`, for a writer that builds the equation itself.
 
 ### Equation numbers
 
-Typst numbers whole equations, so `\tag` is not part of the math. A formula's single tag comes back as ``TypstMathDocument/tag``, such as `(3)`, and a document gives it to the equation as its numbering:
+Typst numbers whole equations, so `\tag` is not part of the math. A formula's single tag comes back as ``TypstDocument/tag``, such as `(3)`, and a document gives it to the equation as its numbering:
 
 ```swift
 import SwiftMathTypst
 
-let tagged = try TypstMathEngine().render(#"E = mc^2 \tag{3}"#, mode: .display)
+let tagged = try TypstEngine().render(#"E = mc^2 \tag{3}"#, mode: .display)
 let equation: String
 if let tag = tagged.tag {
     equation = "#math.equation(block: true, numbering: _ => \"\(tag)\", \(tagged.markup))"
@@ -44,9 +44,9 @@ Typst compiles this to the equation with `(3)` at the right margin. A document n
 
 ### Approximations and a fallback
 
-A few constructs have no exact Typst form, such as commutative diagrams, `\vphantom` and under-accents. By default they are exported as close as Typst allows; ``TypstMathDocument/fidelity`` is then ``TypstMathDocument/Fidelity/approximate``, and ``TypstMathDocument/diagnostics`` holds one warning per approximation, with its source span in UTF-8 bytes.
+A few constructs have no exact Typst form, such as commutative diagrams, `\vphantom` and under-accents. By default they are exported as close as Typst allows; ``TypstDocument/fidelity`` is then ``TypstDocument/Fidelity/approximate``, and ``TypstDocument/diagnostics`` holds one warning per approximation, with its source span in UTF-8 bytes.
 
-A document that must look exactly like KaTeX uses ``TypstExportPolicy/strict``, which fails such a formula with the stage ``TypstMathFailure/Stage/export``, and falls back to an image. On a platform with `SwiftMathNative`, draw the formula as SVG and include the file:
+A document that must look exactly like KaTeX uses ``TypstExportPolicy/strict``, which fails such a formula with the stage ``FormulaFailure/Stage/export``, and falls back to an image. On a platform with `SwiftMathNative`, draw the formula as SVG and include the file:
 
 ```swift
 import SwiftMathTypst
@@ -54,8 +54,8 @@ import SwiftMathNative
 
 func typst(for tex: String, number: Int) throws -> String {
     do {
-        return try TypstMathEngine().render(tex, mode: .display, policy: .strict).markup
-    } catch let failure as TypstMathFailure where failure.stage == .export {
+        return try TypstEngine().render(tex, mode: .display, policy: .strict).markup
+    } catch let failure as FormulaFailure where failure.stage == .export {
         let svg = try FormulaRenderer().render(RenderRequest(tex: tex, mode: .display, output: .svg(.kaTeXFonts)))
         let file = "formula-\(number).svg"
         try svg.data.write(to: URL(fileURLWithPath: file))
@@ -70,4 +70,4 @@ The output is Typst source, so it never carries code from the formula: `#` appea
 
 ### Typst version
 
-The output is written for Typst ``TypstMathEngine/typstVersion``. CI compiles every accepted input of KaTeX's coverage corpus with that version and checks the result against a ledger and a golden corpus, so a change of output shows up in review.
+The output is written for Typst ``TypstEngine/typstVersion``. CI compiles every accepted input of KaTeX's coverage corpus with that version and checks the result against a ledger and a golden corpus, so a change of output shows up in review.

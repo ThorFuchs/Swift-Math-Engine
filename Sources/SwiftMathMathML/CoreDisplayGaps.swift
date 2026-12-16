@@ -75,8 +75,8 @@ enum CoreDisplayGaps {
               let authoring = intent.authoring,
               permitsRules || (authoring.horizontalRules.isEmpty && authoring.verticalRules.isEmpty) else {
             throw Failure(message: permitsRules
-                ? "W26 row-distance carrier requires a text/display parent"
-                : "W23 display-gap carrier requires a text/display parent and the four declared rule-free display environments")
+                ? "A row distance needs a text or display parent"
+                : "A display row distance needs a text or display parent and an environment without rules")
         }
         // The policy carries row distances in every table environment, with
         // KaTeX's row model (src/environments/array.ts): rows are at least

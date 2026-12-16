@@ -20,9 +20,6 @@ public struct RenderOptions: Sendable, Hashable {
     /// A `#rgb` or `#rrggbb` colour for a failed formula and for commands
     /// that need `trust`.
     public var errorColor: String
-    /// MathML only: keep the source span and node id of every element
-    /// (`data-origin`, `data-node`) and the classification attributes.
-    public var provenance: Bool
     /// Which of `\href`, `\url` and the `\html…` commands take effect;
     /// none by default, as in KaTeX. A trusted link becomes an `href` in
     /// MathML; the native outputs draw its body.
@@ -60,7 +57,6 @@ public struct RenderOptions: Sendable, Hashable {
     ///   - throwOnError: False draws a formula that does not compile as its
     ///     source text in `errorColor` instead of throwing.
     ///   - errorColor: A `#rgb` or `#rrggbb` colour for errors.
-    ///   - provenance: MathML only: keep each element's source span and node id.
     ///   - trust: Which of `\href`, `\url` and the `\html…` commands take effect.
     ///   - colorIsTextColor: `\color` takes an argument, as `\textcolor` does.
     ///   - maxSize: The largest size written in the source, in ems.
@@ -71,11 +67,11 @@ public struct RenderOptions: Sendable, Hashable {
     ///     no limit beyond the budgets.
     ///   - globalGroup: Definitions outside any group are global.
     public init(macros: [String: String] = [:], throwOnError: Bool = true, errorColor: String = "#cc0000",
-                provenance: Bool = false, trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
+                trust: TrustPolicy = .none, colorIsTextColor: Bool = false,
                 maxSize: Double = .infinity, minRuleThickness: Double = 0, leqno: Bool = false, fleqn: Bool = false,
                 maxExpand: Int? = 1_000, globalGroup: Bool = false) {
         self.macros = macros; self.throwOnError = throwOnError; self.errorColor = errorColor
-        self.provenance = provenance; self.trust = trust; self.colorIsTextColor = colorIsTextColor
+        self.trust = trust; self.colorIsTextColor = colorIsTextColor
         self.maxSize = maxSize; self.minRuleThickness = minRuleThickness; self.leqno = leqno; self.fleqn = fleqn
         self.maxExpand = maxExpand; self.globalGroup = globalGroup
     }
@@ -104,23 +100,23 @@ public struct RenderOptions: Sendable, Hashable {
     /// control sequence or character, or a colour that is not hexadecimal.
     /// The engines call it before a render.
     ///
-    /// - Throws: ``ContractError/invalid(_:)`` naming the first option that
-    ///   is out of range.
+    /// - Throws: ``FormulaFailure`` with the stage ``FormulaFailure/Stage/request``
+    ///   naming the first option that is out of range.
     public func validate() throws {
         for name in macros.keys {
             let isControl = name.hasPrefix("\\") && name.count > 1
                 && (name.dropFirst().allSatisfy { $0.isASCII && $0.isLetter || $0 == "@" } || name.count == 2)
             guard isControl || name.count == 1 else {
-                throw ContractError.invalid("Macro name is not a control sequence: " + name)
+                throw FormulaFailure(.request, "Macro name is not a control sequence: " + name)
             }
         }
-        guard (maxExpand ?? 0) >= 0 else { throw ContractError.invalid("maxExpand must not be negative") }
-        guard Self.hexColor(errorColor) != nil else { throw ContractError.invalid("errorColor is not #rgb or #rrggbb") }
+        guard (maxExpand ?? 0) >= 0 else { throw FormulaFailure(.request, "maxExpand must not be negative") }
+        guard Self.hexColor(errorColor) != nil else { throw FormulaFailure(.request, "errorColor is not #rgb or #rrggbb") }
         guard !maxSize.isNaN, !minRuleThickness.isNaN, minRuleThickness.isFinite else {
-            throw ContractError.invalid("maxSize and minRuleThickness must be numbers")
+            throw FormulaFailure(.request, "maxSize and minRuleThickness must be numbers")
         }
         for command in trust.commands where !TrustPolicy.trustableCommands.contains(command) {
-            throw ContractError.invalid("Not a command that needs trust: " + command)
+            throw FormulaFailure(.request, "Not a command that needs trust: " + command)
         }
     }
 

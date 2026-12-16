@@ -62,7 +62,7 @@ The KaTeX language server, [Swift-Math-LSP](https://github.com/ThorFuchs/Swift-M
 - ``Diagnostic``
 - ``SourceSpan``
 - ``EngineBudgets``
-- ``ContractError``
+- ``FormulaFailure``
 - ``FormulaMetrics``
 - ``MathRect``
 - ``MathPoint``

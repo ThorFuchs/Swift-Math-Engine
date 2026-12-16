@@ -47,7 +47,7 @@ package struct TeXCompiler: CompatibilityCompiling {
         // Only the everyday registry and the original ordinary
         // registries without an atom contract can still be loaded.
         guard registry.isEverydaySource || registry.manifest.atomContractRevision == nil else {
-            return reject(.resourceMismatch, "Compiler requires the W24 everyday registry or an ordinary registry", 0..<0)
+            return reject(.resourceMismatch, "Compiler requires the everyday registry or an ordinary registry", 0..<0)
         }
         guard request.sources.definitions.isEmpty else {
             return reject(.unsupportedFeature, "Macro definitions are not supported here", 0..<0)

@@ -60,7 +60,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     let engine = FormulaRenderer()
     let pdf = try engine.render(.init(tex: source, output: .pdf(.stixTwo), documentID: "s2-unicode-composition", revision: 1))
     let png = try engine.render(.init(tex: source, output: .png(.stixTwo, pixelsPerPoint: 2), documentID: "s2-unicode-composition", revision: 1))
-    let mathML = try engine.render(.init(tex: source, output: .presentationMathML, documentID: "s2-unicode-composition", revision: 1))
+    let mathML = try engine.render(.init(tex: source, output: .presentationMathML(), documentID: "s2-unicode-composition", revision: 1))
     #expect(pdf.sourceDocument.text.utf8.elementsEqual(source.utf8))
     #expect(CGDataProvider(data: pdf.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
@@ -76,7 +76,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     do {
         _ = try engine.render(.init(tex: #"\text{}"#, output: .pdf(.stixTwo), padding: 0))
         Issue.record("A zero-size output frame unexpectedly succeeded")
-    } catch let failure as RenderFailure { #expect(failure.stage == .output) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .output) }
     // The one grammar reads a barless fraction inside text as well.
     #expect(CGDataProvider(data: try engine.render(.init(tex: #"\text{é $\binom{x}{y}$}"#, output: .pdf(.stixTwo))).data as CFData)
         .flatMap(CGPDFDocument.init)?.numberOfPages == 1)
@@ -113,7 +113,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     let image = try #require(CGImageSourceCreateWithData(png.data as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) })
     #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
     #expect(pdf.metrics == png.metrics)
-    let mathML = try engine.render(.init(tex: source, output: .presentationMathML))
+    let mathML = try engine.render(.init(tex: source, output: .presentationMathML()))
     let xml = String(decoding: mathML.data, as: UTF8.self)
     for scalar in ["é", "ü", "£", "x"] { #expect(xml.contains(scalar)) }
     #expect(mathML.compilerProducer == pdf.compilerProducer)
@@ -140,9 +140,9 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     let alpha = try engine.render(.init(tex: #"\text{α}"#, output: .pdf(.stixTwo)))
     #expect(CGDataProvider(data: alpha.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     do {
-        _ = try engine.render(.init(tex: #"\text{Ж}"#, output: .presentationMathML))
+        _ = try engine.render(.init(tex: #"\text{Ж}"#, output: .presentationMathML()))
         Issue.record("Unselected Unicode unexpectedly compiled")
-    } catch let failure as RenderFailure { #expect(failure.stage == .source) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .source) }
 }
 
 @Test func headlessRealDrawingFailureClosesAndDoesNotPublish() throws {
@@ -162,7 +162,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
                 do {
                     _ = try engine.write(.init(source: "x", output: output), to: destination)
                     Issue.record("Injected drawing failure succeeded")
-                } catch let failure as RenderFailure {
+                } catch let failure as FormulaFailure {
                     #expect(failure.stage == .drawing)
                     #expect(failure.message.contains("injected"))
                 }
@@ -189,7 +189,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
     do {
         _ = try engine.write(request, to: parentFile.appendingPathComponent("child"))
         Issue.record("Writing through a regular file succeeded")
-    } catch let failure as RenderFailure { #expect(failure.stage == .output) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .output) }
     #expect(try Data(contentsOf: parentFile) == original)
     let recovered = try engine.write(request, to: directory.appendingPathComponent("recovered.pdf"))
     #expect(!recovered.data.isEmpty)
@@ -207,7 +207,7 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
             #expect(CGDataProvider(data: second.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
         }
     }
-    #expect(!(try engine.render(.init(tex: #"\text{x}"#, mode: .display, output: .presentationMathML))).data.isEmpty)
+    #expect(!(try engine.render(.init(tex: #"\text{x}"#, mode: .display, output: .presentationMathML()))).data.isEmpty)
 }
 
 @Test func headlessDrawBudgetPropagatesAndRecovers() throws {
@@ -216,8 +216,8 @@ private final class ConcurrentPublicationGate: @unchecked Sendable {
         do {
             _ = try engine.render(.init(source: #"\frac{12}{3}"#, output: .pdf(backend), budgets: .init(drawOperations: 1)))
             Issue.record("Draw budget was bypassed")
-        } catch let failure as RenderFailure {
-            #expect([RenderFailure.Stage.source, .projection, .layout].contains(failure.stage))
+        } catch let failure as FormulaFailure {
+            #expect([FormulaFailure.Stage.source, .layout].contains(failure.stage))
         }
         #expect(!(try engine.render(.init(source: "x", output: .pdf(backend))).data.isEmpty))
     }
@@ -247,7 +247,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
                     switch outcome {
                     case .success: Issue.record("Concurrent invalid request unexpectedly succeeded")
                     case .failure(let error):
-                        let failure = error as? RenderFailure
+                        let failure = error as? FormulaFailure
                         #expect(failure?.stage == .source && failure?.diagnostics.isEmpty == false)
                     }
                     return nil
@@ -286,13 +286,13 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         let destination = directory.appendingPathComponent("result")
         let original = Data("original".utf8)
         try original.write(to: destination)
-        let output: OutputFormat = mathML ? .presentationMathML : .pdf(.kaTeXFonts)
+        let output: OutputFormat = mathML ? .presentationMathML() : .pdf(.kaTeXFonts)
         let task = Task.detached { try engine.write(.init(source: "x", output: output), to: destination) }
         var iterator = ready.makeAsyncIterator()
         _ = await iterator.next()
         task.cancel(); release.signal(); signal.finish()
         do { _ = try await task.value; Issue.record("Cancelled request succeeded") }
-        catch let failure as RenderFailure { #expect(failure.stage == .cancelled) }
+        catch let failure as FormulaFailure { #expect(failure.stage == .cancelled) }
         #expect(try Data(contentsOf: destination) == original)
         #expect(fault.observation.1 == (mathML ? [] : [true]))
         // The synchronization hook is one-shot in this test; recovery uses the same unmodified configuration.
@@ -307,13 +307,13 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     var closes = 0
     do {
         let _: Int = try withHeadlessResource({
-            throw RenderFailure(.layout, "original layout failure")
+            throw FormulaFailure(.layout, "original layout failure")
         }, close: {
             closes += 1
             throw CleanupProblem.failed
         })
         Issue.record("Expected both failures to be reported")
-    } catch let failure as RenderFailure {
+    } catch let failure as FormulaFailure {
         #expect(failure.stage == .layout)
         #expect(failure.message.contains("original layout failure"))
         #expect(failure.message.contains("Resource cleanup failed"))
@@ -326,7 +326,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
             throw CleanupProblem.failed
         })
         Issue.record("Expected a cleanup failure")
-    } catch let failure as RenderFailure {
+    } catch let failure as FormulaFailure {
         #expect(failure.stage == .resources)
     }
     #expect(closes == 1)
@@ -352,9 +352,9 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         #expect(image.width > 0 && image.height > 0)
         #expect(png.metrics == pdf.metrics)
     }
-    let mathML = try engine.render(.init(source: text, output: .presentationMathML))
+    let mathML = try engine.render(.init(source: text, output: .presentationMathML()))
     #expect(mathML.mediaType == "application/mathml+xml")
-    #expect(mathML.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:w23:v1")
+    #expect(mathML.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:v1")
     #expect(String(decoding: mathML.data, as: UTF8.self).contains("<mfrac"))
     #expect(mathML.metrics == nil && mathML.viewport == nil)
 }
@@ -367,10 +367,10 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         #expect(!result.fontResources.isEmpty)
         #expect(CGDataProvider(data: result.data as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
     }
-    let result = try engine.render(.init(tex: source, output: .presentationMathML))
+    let result = try engine.render(.init(tex: source, output: .presentationMathML()))
     let xml = String(decoding: result.data, as: UTF8.self)
     #expect(xml.contains("<mover") && xml.contains("<mtext"))
-    #expect(result.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:w23:v1")
+    #expect(result.mathMLTarget?.rawValue == "urn:swiftmath:mathml-presentation:v1")
 }
 
 @Test func headlessRejectsInvalidRequestsAndPreservesDestinationOnFailure() throws {
@@ -378,17 +378,17 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     do {
         _ = try engine.render(.init(source: "x", output: .png(.kaTeXFonts, pixelsPerPoint: 0)))
         Issue.record("Invalid raster scale succeeded")
-    } catch let failure as RenderFailure { #expect(failure.stage == .request) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .request) }
     do {
         _ = try engine.render(.init(source: #"\frac{"#, output: .pdf(.kaTeXFonts)))
         Issue.record("Malformed source succeeded")
-    } catch let failure as RenderFailure { #expect(failure.stage == .source && !failure.diagnostics.isEmpty) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .source && !failure.diagnostics.isEmpty) }
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: directory) }
     let file = directory.appendingPathComponent("result.pdf")
     try Data("original".utf8).write(to: file)
-    #expect(throws: RenderFailure.self) { try engine.write(.init(source: #"\frac{"#, output: .pdf(.kaTeXFonts)), to: file) }
+    #expect(throws: FormulaFailure.self) { try engine.write(.init(source: #"\frac{"#, output: .pdf(.kaTeXFonts)), to: file) }
     #expect(try Data(contentsOf: file) == Data("original".utf8))
     _ = try engine.write(.init(source: "x", output: .pdf(.kaTeXFonts)), to: file)
     #expect(CGDataProvider(data: try Data(contentsOf: file) as CFData).flatMap(CGPDFDocument.init)?.numberOfPages == 1)
@@ -405,13 +405,13 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     do {
         _ = try engine.render(.init(source: "x", output: .png(.kaTeXFonts, pixelsPerPoint: 8), maxPixels: 1))
         Issue.record("Pixel bound was bypassed")
-    } catch let failure as RenderFailure { #expect(failure.stage == .output) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .output) }
     do {
-        _ = try engine.render(.init(source: #"\frac{x}{y}"#, output: .presentationMathML,
+        _ = try engine.render(.init(source: #"\frac{x}{y}"#, output: .presentationMathML(),
                                     budgets: .init(tokens: 1)))
         Issue.record("Source token budget was bypassed")
-    } catch let failure as RenderFailure { #expect(failure.stage == .source) }
-    let recovery = try engine.render(.init(source: "x", output: .presentationMathML))
+    } catch let failure as FormulaFailure { #expect(failure.stage == .source) }
+    let recovery = try engine.render(.init(source: "x", output: .presentationMathML()))
     #expect(!recovery.data.isEmpty)
 }
 
@@ -426,7 +426,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
         #expect(png.metrics == result.metrics && png.sourceDocument.text == source)
     }
-    let mathML = try FormulaRenderer().render(.init(tex: source, output: .presentationMathML))
+    let mathML = try FormulaRenderer().render(.init(tex: source, output: .presentationMathML()))
     let xml = String(decoding: mathML.data, as: UTF8.self)
     #expect(xml.contains("<mfrac") && xml.contains("<mover") && xml.contains("<mtext"))
 }
@@ -441,7 +441,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         do {
             _ = try FormulaRenderer().render(.init(tex: #"\text{}"#, output: .pdf(backend), padding: 0))
             Issue.record("Zero-sized frame should fail explicitly")
-        } catch let failure as RenderFailure { #expect(failure.stage == .output) }
+        } catch let failure as FormulaFailure { #expect(failure.stage == .output) }
     }
 }
 
@@ -456,7 +456,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     let release = try #require(next)
     task.cancel(); release.resume(); signal.finish()
     do { _ = try await task.value; Issue.record("Cancelled request succeeded") }
-    catch let failure as RenderFailure { #expect(failure.stage == .cancelled) }
+    catch let failure as FormulaFailure { #expect(failure.stage == .cancelled) }
 }
 
 @Test func headlessPNGHonorsTransparentAndOpaqueBackgrounds() throws {
@@ -481,7 +481,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     do {
         _ = try engine.render(.init(source: "x", output: .pdf(.kaTeXFonts), background: .init(red: 1, green: 1, blue: 1)))
         Issue.record("Unsupported PDF background was silently ignored")
-    } catch let failure as RenderFailure { #expect(failure.stage == .request) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .request) }
 }
 
 @Test func headlessMissingOrChangedSuppliedResourcesNeverFallBack() throws {
@@ -490,8 +490,8 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         do {
             _ = try engine.render(.init(source: "x", output: .pdf(.stixTwo)))
             Issue.record("Missing or changed supplied font was silently replaced")
-        } catch let failure as RenderFailure { #expect(failure.stage == .resources) }
-        let independent = try engine.render(.init(source: "x", output: .presentationMathML))
+        } catch let failure as FormulaFailure { #expect(failure.stage == .resources) }
+        let independent = try engine.render(.init(source: "x", output: .presentationMathML()))
         #expect(!independent.data.isEmpty)
     }
 }
@@ -505,7 +505,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     do {
         _ = try engine.render(.init(tex: #"\text{a}"#, output: .pdf(.stixTwo)))
         Issue.record("Missing supplied text faces were silently replaced")
-    } catch let failure as RenderFailure { #expect(failure.stage == .resources) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .resources) }
 }
 
 @Test func headlessRecordsExactMixedSliceEvidenceWhenRequested() throws {
@@ -516,7 +516,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
     let requests: [(String, OutputFormat)] = [
         ("katex.pdf", .pdf(.kaTeXFonts)), ("opentype.pdf", .pdf(.stixTwo)),
         ("katex.png", .png(.kaTeXFonts, pixelsPerPoint: 2)), ("opentype.png", .png(.stixTwo, pixelsPerPoint: 2)),
-        ("formula.mathml", .presentationMathML)
+        ("formula.mathml", .presentationMathML())
     ]
     for (name, output) in requests {
         let result = try engine.render(.init(tex: source, output: output, documentID: "s1-mixed", revision: 1))
@@ -568,28 +568,28 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
             #expect(image.width == png.viewport?.pixelWidth && image.height == png.viewport?.pixelHeight)
             #expect(pdf.metrics == png.metrics && pdf.fontResources == png.fontResources)
         }
-        let mathML = try engine.render(.init(tex: source, output: .presentationMathML, documentID: "headless-macro-" + name, revision: 1))
+        let mathML = try engine.render(.init(tex: source, output: .presentationMathML(), documentID: "headless-macro-" + name, revision: 1))
         #expect(String(decoding: mathML.data, as: UTF8.self).contains(element), "\(name)")
-        #expect(mathML.mathMLTarget == .presentationW23)
+        #expect(mathML.mathMLTarget == .presentation)
     }
     do {
-        _ = try engine.render(.init(tex: #"\sqrt[3]"#, output: .presentationMathML))
+        _ = try engine.render(.init(tex: #"\sqrt[3]"#, output: .presentationMathML()))
         Issue.record("Incomplete macro root unexpectedly compiled")
-    } catch let failure as RenderFailure { #expect(failure.stage == .source) }
-    let recovered = try engine.render(.init(tex: "x+1", output: .presentationMathML))
+    } catch let failure as FormulaFailure { #expect(failure.stage == .source) }
+    let recovered = try engine.render(.init(tex: "x+1", output: .presentationMathML()))
     #expect(!recovered.data.isEmpty)
     do {
         let missing = FormulaRenderer(fontResources: .supplied(.init(math: nil)))
         _ = try missing.render(.init(tex: inputs[0].1, output: .pdf(.stixTwo)))
         Issue.record("Missing STIX font unexpectedly succeeded")
-    } catch let failure as RenderFailure { #expect(failure.stage == .resources) }
+    } catch let failure as FormulaFailure { #expect(failure.stage == .resources) }
 }
 
 @Test func renderFailureReadsAsItsMessage() throws {
     do {
         _ = try FormulaRenderer().render(RenderRequest(tex: #"\frac{a"#, output: .svg(.stixTwo)))
         Issue.record("an unclosed brace rendered")
-    } catch let failure as RenderFailure {
+    } catch let failure as FormulaFailure {
         #expect(failure.stage == .source)
         #expect(failure.errorDescription == failure.message)
         #expect(failure.localizedDescription == failure.message)
@@ -615,7 +615,7 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
 @Test func failuresAtALimitHaveReadableMessages() throws {
     let engine = FormulaRenderer()
     for output in [OutputFormat.svg(.stixTwo), .png(.ibmPlex, pixelsPerPoint: 2), .pdf(.kaTeXFonts)] {
-        let failure = try #require(throws: RenderFailure.self) {
+        let failure = try #require(throws: FormulaFailure.self) {
             try engine.render(.init(tex: #"\frac{a+b}{c}"#, output: output, budgets: .init(drawOperations: 2)))
         }
         #expect(!failure.message.contains("Failure("), "\(failure.message)")

@@ -3,7 +3,7 @@ import Testing
 import SwiftMathEditing
 
 @Suite struct FormulaEditingTests {
-    private let editing = FormulaEditing(display: true)
+    private let editing = FormulaEditing(mode: .display)
 
     // MARK: Problems
 

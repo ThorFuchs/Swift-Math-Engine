@@ -9,8 +9,8 @@ final class RendererLatestProfileTests: XCTestCase {
     func testStandardSourceTakesTheStandardRoute() throws {
         let engine = FormulaRenderer()
         let tex = #"x^2+\frac{1}{\sqrt{x}}"#
-        let latest = try engine.render(RenderRequest(tex: tex, mode: .display, output: .presentationMathML))
-        let standard = try engine.render(RenderRequest(source: tex, mode: .display, output: .presentationMathML))
+        let latest = try engine.render(RenderRequest(tex: tex, mode: .display, output: .presentationMathML()))
+        let standard = try engine.render(RenderRequest(source: tex, mode: .display, output: .presentationMathML()))
         XCTAssertEqual(latest.mediaType, "application/mathml+xml")
         XCTAssertEqual(latest.data, standard.data)
         XCTAssertEqual(latest.compilerProducer, standard.compilerProducer)
@@ -25,8 +25,8 @@ final class RendererLatestProfileTests: XCTestCase {
         let engine = FormulaRenderer()
         let tex = #"\def\f{\neq}x\f y"#
         // Macro expansion runs before the one grammar, so the math route accepts it.
-        let math = try engine.render(RenderRequest(source: tex, output: .presentationMathML))
-        let latest = try engine.render(RenderRequest(tex: tex, output: .presentationMathML))
+        let math = try engine.render(RenderRequest(source: tex, output: .presentationMathML()))
+        let latest = try engine.render(RenderRequest(tex: tex, output: .presentationMathML()))
         XCTAssertEqual(latest.data, math.data)
         XCTAssertEqual(latest.compilerProducer, math.compilerProducer)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains("≠"))
@@ -40,9 +40,9 @@ final class RendererLatestProfileTests: XCTestCase {
         let engine = FormulaRenderer()
         let tex = #"\text{\'{a}}"#
         // Text is part of the one grammar, so the math route accepts it.
-        XCTAssertTrue(String(decoding: try engine.render(RenderRequest(source: tex, output: .presentationMathML)).data,
+        XCTAssertTrue(String(decoding: try engine.render(RenderRequest(source: tex, output: .presentationMathML())).data,
                              as: UTF8.self).contains("<mover"))
-        let mathML = try engine.render(RenderRequest(tex: tex, output: .presentationMathML))
+        let mathML = try engine.render(RenderRequest(tex: tex, output: .presentationMathML()))
         XCTAssertTrue(String(decoding: mathML.data, as: UTF8.self).contains("<mover"))
         for backend in [MathFont.kaTeXFonts, .stixTwo] {
             let pdf = try engine.render(RenderRequest(tex: tex, output: .pdf(backend)))
@@ -55,8 +55,8 @@ final class RendererLatestProfileTests: XCTestCase {
     func testRowDistanceStaysOnTheStandardRoute() throws {
         let engine = FormulaRenderer()
         let tex = #"\begin{array}{lc}a&b\\[2pt]c&d\end{array}"#
-        let math = try engine.render(RenderRequest(source: tex, mode: .display, output: .presentationMathML))
-        let latest = try engine.render(RenderRequest(tex: tex, mode: .display, output: .presentationMathML))
+        let math = try engine.render(RenderRequest(source: tex, mode: .display, output: .presentationMathML()))
+        let latest = try engine.render(RenderRequest(tex: tex, mode: .display, output: .presentationMathML()))
         XCTAssertEqual(latest.data, math.data)
         XCTAssertTrue(String(decoding: latest.data, as: UTF8.self).contains(#"class="swiftmath-gap-rows""#))
     }
@@ -83,8 +83,8 @@ final class RendererLatestProfileTests: XCTestCase {
     }
 
     func testSourceRejectedByBothRoutesReportsBoth() {
-        XCTAssertThrowsError(try FormulaRenderer().render(RenderRequest(tex: #"\frac{"#, output: .presentationMathML))) { error in
-            guard let failure = error as? RenderFailure else { return XCTFail("unexpected error \(error)") }
+        XCTAssertThrowsError(try FormulaRenderer().render(RenderRequest(tex: #"\frac{"#, output: .presentationMathML()))) { error in
+            guard let failure = error as? FormulaFailure else { return XCTFail("unexpected error \(error)") }
             XCTAssertEqual(failure.stage, .source)
             XCTAssertFalse(failure.diagnostics.isEmpty)
         }
@@ -92,7 +92,7 @@ final class RendererLatestProfileTests: XCTestCase {
 
     func testRequestFailuresDoNotFallBack() {
         XCTAssertThrowsError(try FormulaRenderer().render(RenderRequest(tex: "x", output: .pdf(.stixTwo), pointSize: 0))) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .request)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .request)
         }
     }
 }

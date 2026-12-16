@@ -12,7 +12,7 @@ package enum FontDesignUnit: MathUnit {}
 public struct Measure<Unit: MathUnit>: Codable, Hashable, Sendable {
     /// The length as a number of units.
     public let value: Double
-    /// A length; throws ``ContractError/invalid(_:)`` for an infinite or NaN value.
+    /// A length; throws for an infinite or NaN value.
     package init(_ value: Double) throws {
         guard value.isFinite else { throw ContractError.invalid("Nonfinite dimension") }
         self.value = value
@@ -21,8 +21,12 @@ public struct Measure<Unit: MathUnit>: Codable, Hashable, Sendable {
     /// A length of zero.
     public static var zero: Self { Self(zero: ()) }
     /// Decodes a length from a number.
+    ///
+    /// - Parameter decoder: The decoder to read from.
+    /// - Throws: `DecodingError.dataCorrupted` for an infinite or NaN value.
     public init(from decoder: any Decoder) throws {
-        try self.init(decoder.singleValueContainer().decode(Double.self))
+        let value = try decoder.singleValueContainer().decode(Double.self)
+        self = try decoding(decoder) { try Self(value) }
     }
     /// Encodes the length as a number.
     public func encode(to encoder: any Encoder) throws {
@@ -53,18 +57,21 @@ public struct MathRect: Codable, Hashable, Sendable {
     public let width: DrawingPoints
     /// The height; not negative.
     public let height: DrawingPoints
-    /// A rectangle; throws ``ContractError/invalid(_:)`` for a negative width or height.
+    /// A rectangle; throws for a negative width or height.
     package init(origin: MathPoint, width: DrawingPoints, height: DrawingPoints) throws {
         guard width.value >= 0, height.value >= 0 else { throw ContractError.invalid("Negative rectangle extent") }
         self.origin = origin; self.width = width; self.height = height
     }
     private enum CodingKeys: String, CodingKey { case origin, width, height }
-    /// Decodes a rectangle; throws ``ContractError/invalid(_:)`` for a negative width or height.
+    /// Decodes a rectangle.
+    ///
+    /// - Parameter decoder: The decoder to read from.
+    /// - Throws: `DecodingError.dataCorrupted` for a negative width or height.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        try self.init(origin: c.decode(MathPoint.self, forKey: .origin),
-                      width: c.decode(DrawingPoints.self, forKey: .width),
-                      height: c.decode(DrawingPoints.self, forKey: .height))
+        let origin = try c.decode(MathPoint.self, forKey: .origin)
+        let width = try c.decode(DrawingPoints.self, forKey: .width), height = try c.decode(DrawingPoints.self, forKey: .height)
+        self = try decoding(decoder) { try Self(origin: origin, width: width, height: height) }
     }
 }
 
@@ -82,7 +89,7 @@ public struct FormulaMetrics: Codable, Hashable, Sendable {
     /// The box that the drawn ink covers. It can reach beyond the advance,
     /// ascent and descent, for example for a slanted letter or a large operator.
     public let inkBounds: MathRect
-    /// Metrics from their parts; throws ``ContractError/invalid(_:)`` for a
+    /// Metrics from their parts; throws for a
     /// negative advance, ascent or descent.
     package init(advance: DrawingPoints, ascent: DrawingPoints, descent: DrawingPoints,
                 mathAxis: DrawingPoints, inkBounds: MathRect) throws {
@@ -94,13 +101,27 @@ public struct FormulaMetrics: Codable, Hashable, Sendable {
     }
     private enum CodingKeys: String, CodingKey { case advance, ascent, descent, mathAxis, inkBounds }
     /// Decodes metrics and checks them as the memberwise initializer does.
+    ///
+    /// - Parameter decoder: The decoder to read from.
+    /// - Throws: `DecodingError.dataCorrupted` for a negative advance, ascent or descent.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        try self.init(advance: c.decode(DrawingPoints.self, forKey: .advance),
-                      ascent: c.decode(DrawingPoints.self, forKey: .ascent),
-                      descent: c.decode(DrawingPoints.self, forKey: .descent),
-                      mathAxis: c.decode(DrawingPoints.self, forKey: .mathAxis),
-                      inkBounds: c.decode(MathRect.self, forKey: .inkBounds))
+        let advance = try c.decode(DrawingPoints.self, forKey: .advance)
+        let ascent = try c.decode(DrawingPoints.self, forKey: .ascent)
+        let descent = try c.decode(DrawingPoints.self, forKey: .descent)
+        let mathAxis = try c.decode(DrawingPoints.self, forKey: .mathAxis)
+        let inkBounds = try c.decode(MathRect.self, forKey: .inkBounds)
+        self = try decoding(decoder) {
+            try Self(advance: advance, ascent: ascent, descent: descent, mathAxis: mathAxis, inkBounds: inkBounds)
+        }
+    }
+}
+
+/// Runs a checking initializer while decoding and reports a broken rule as
+/// `DecodingError.dataCorrupted`.
+private func decoding<Value>(_ decoder: any Decoder, _ body: () throws -> Value) throws -> Value {
+    do { return try body() } catch let error as ContractError {
+        throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: error.message))
     }
 }
 

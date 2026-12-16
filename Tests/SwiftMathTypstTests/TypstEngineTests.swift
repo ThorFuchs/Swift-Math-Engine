@@ -18,7 +18,7 @@ let mappingCases: [MappingCase] = {
     return (try? JSONDecoder().decode([MappingCase].self, from: data)) ?? []
 }()
 
-let engine = TypstMathEngine()
+let engine = TypstEngine()
 
 @Suite struct TypstMappingTests {
     @Test func fixtureIsLoaded() { #expect(mappingCases.count > 40) }
@@ -39,7 +39,7 @@ let engine = TypstMathEngine()
     }
 
     @Test func versionMatchesTheEmbeddedTypst() {
-        #expect(TypstMathEngine.typstVersion == "0.15.1")
+        #expect(TypstEngine.typstVersion == "0.15.1")
     }
 
     @Test func approximationsCarryDiagnosticsWithSpans() throws {
@@ -53,7 +53,7 @@ let engine = TypstMathEngine()
     }
 
     @Test func strictPolicyRejectsApproximations() throws {
-        #expect(throws: TypstMathFailure.self) { try engine.render(#"\smash{b}"#, policy: .strict) }
+        #expect(throws: FormulaFailure.self) { try engine.render(#"\smash{b}"#, policy: .strict) }
         #expect(try engine.render(#"\frac ab"#, policy: .strict).fidelity == .exact)
     }
 
@@ -61,7 +61,7 @@ let engine = TypstMathEngine()
         do {
             _ = try engine.render(#"\smash{b}"#, policy: .strict)
             Issue.record("strict policy accepted an approximation")
-        } catch let failure as TypstMathFailure {
+        } catch let failure as FormulaFailure {
             #expect(failure.stage == .export)
             #expect(failure.errorDescription == failure.message)
             #expect(failure.description == failure.message)
@@ -73,13 +73,13 @@ let engine = TypstMathEngine()
     }
 
     @Test func rejectedSourceFollowsThrowOnError() throws {
-        #expect(throws: TypstMathFailure.self) { try engine.render(#"\frac{a"#) }
+        #expect(throws: FormulaFailure.self) { try engine.render(#"\frac{a"#) }
         var options = RenderOptions()
         options.throwOnError = false
         let document = try engine.render(#"\frac{a"#, options: options)
         #expect(document.body == ##"text(fill: #rgb("#cc0000"), "\\frac{a")"##)
         #expect(document.fidelity == .approximate)
-        #expect(throws: TypstMathFailure.self) { try engine.render(#"\frac{a"#, options: options, policy: .strict) }
+        #expect(throws: FormulaFailure.self) { try engine.render(#"\frac{a"#, options: options, policy: .strict) }
     }
 
     @Test func linksAreContentUnlessAsked() throws {
@@ -177,4 +177,11 @@ let engine = TypstMathEngine()
         #expect(TypstFontPreset.stix.families.text == "STIX Two Text")
         #expect(TypstFontPreset.computerModern.isBuiltIntoTypst)
     }
+}
+
+@Test func documentKeepsTheModeItWasRenderedIn() throws {
+    let display = try TypstEngine().render("x", mode: .display)
+    let inline = try TypstEngine().render("x")
+    #expect(display.mode == .display && display.markup == "$ x $")
+    #expect(inline.mode == .inline && inline.markup == "$x$")
 }

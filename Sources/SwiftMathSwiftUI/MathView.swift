@@ -21,7 +21,7 @@ import SwiftMathNative
     private let dark: RenderedFormula?
     private let paints: Bool
     private let label: String
-    private let failure: RenderFailure?
+    private let failure: FormulaFailure?
 
     /// A view that draws `tex` once, when it is created.
     ///
@@ -41,7 +41,7 @@ import SwiftMathNative
                                     foreground: foreground, options: options))
         }
         // Each stored constant is assigned once, after the throwing work.
-        let drawn: (light: RenderedFormula?, dark: RenderedFormula?, paints: Bool, failure: RenderFailure?)
+        let drawn: (light: RenderedFormula?, dark: RenderedFormula?, paints: Bool, failure: FormulaFailure?)
         do {
             let black = try artifact(.black)
             let ownColors = black.nativeLayout?.displayList.operations.contains {
@@ -50,13 +50,13 @@ import SwiftMathNative
             let white = try ownColors ? artifact(.init(red: 1, green: 1, blue: 1)).renderedFormula : black.renderedFormula
             drawn = (black.renderedFormula, white, ownColors, nil)
         } catch {
-            drawn = (nil, nil, false, error as? RenderFailure ?? RenderFailure(.drawing, ContractError.message(for: error)))
+            drawn = (nil, nil, false, error as? FormulaFailure ?? FormulaFailure(.drawing, ContractError.message(for: error)))
         }
         light = drawn.light; dark = drawn.dark; paints = drawn.paints; failure = drawn.failure
     }
 
     /// Why the formula could not be drawn, if it could not.
-    public var renderingFailure: RenderFailure? { failure }
+    public var renderingFailure: FormulaFailure? { failure }
 
     /// The formula, or its source text when it could not be drawn.
     public var body: some View {

@@ -19,7 +19,7 @@ To draw formulas as SVG, PDF or PNG, use `SwiftMathNative`; to show them in Swif
 
 ### Options and errors
 
-``RenderOptions`` holds KaTeX's render options: macros, `throwOnError` and `errorColor`, `trust`, `maxSize`, `maxExpand` and the others. By default a formula that does not parse throws ``MathMLFailure``. With `throwOnError` set to false it renders as its source text in the error colour, and its errors are in ``MathMLDocument/diagnostics``.
+``RenderOptions`` holds KaTeX's render options: macros, `throwOnError` and `errorColor`, `trust`, `maxSize`, `maxExpand` and the others. By default a formula that does not parse throws ``FormulaFailure``. With `throwOnError` set to false it renders as its source text in the error colour, and its errors are in ``MathMLDocument/diagnostics``.
 
 There is no `strict` option. KaTeX's non-strict constructs that SwiftMath implements, such as a trailing `%` comment, are accepted without a warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in math mode (an `é` outside `\text`) are rejected as unsupported, where KaTeX's default accepts them with a warning.
 
@@ -40,7 +40,7 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 
 - ``MathMLEngine``
 - ``MathMLDocument``
-- ``MathMLFailure``
+- ``FormulaFailure``
 - ``MathMode``
 
 ### Options
@@ -53,7 +53,6 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 
 - ``Diagnostic``
 - ``SourceSpan``
-- ``ContractError``
 
 ### Measurements
 

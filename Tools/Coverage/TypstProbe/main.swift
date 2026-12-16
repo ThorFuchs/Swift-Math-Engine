@@ -1,4 +1,4 @@
-// Renders every corpus input through the public TypstMathEngine and writes one
+// Renders every corpus input through the public TypstEngine and writes one
 // result line per (source, mode), for the Typst gate (typst.py). An accepted
 // input carries its Typst body, its fidelity, the features it approximates and
 // the SHA-256 of the body for the golden corpus (golden.py --target typst).
@@ -32,7 +32,7 @@ final class Results: @unchecked Sendable {
     var all: [Result] { storage.map { $0! } }
 }
 
-let engine = TypstMathEngine(), results = Results(count: inputs.count)
+let engine = TypstEngine(), results = Results(count: inputs.count)
 let snapshot = inputs
 DispatchQueue.concurrentPerform(iterations: snapshot.count) { i in
     let (source, mode) = snapshot[i]
@@ -42,7 +42,7 @@ DispatchQueue.concurrentPerform(iterations: snapshot.count) { i in
         results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil,
                               digest: Digest.hex(Digest.sha256(Data((document.body + "\n\u{0}\n" + (document.tag ?? "")).utf8))),
                               body: document.body, fidelity: document.fidelity.rawValue, approximations: features, tag: document.tag))
-    } catch let failure as TypstMathFailure {
+    } catch let failure as FormulaFailure {
         results.set(i, Result(source: source, mode: mode, ok: false, stage: failure.stage.rawValue,
                               message: ([failure.message] + failure.diagnostics.map(\.message)).joined(separator: " | ")))
     } catch {

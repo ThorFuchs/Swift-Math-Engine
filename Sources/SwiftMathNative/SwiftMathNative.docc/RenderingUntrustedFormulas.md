@@ -4,7 +4,7 @@ Bound the time, memory and output size of every render, and decide which command
 
 ## Overview
 
-A server that draws formulas from comments, a chat app or a document importer renders input that nobody checked. Such input can be huge, nest deeply, expand a macro forever or ask for an image of millions of pixels. Every one of these limits is part of the request, so a render either finishes within them or stops with ``RenderFailure``; it does not run on without bound.
+A server that draws formulas from comments, a chat app or a document importer renders input that nobody checked. Such input can be huge, nest deeply, expand a macro forever or ask for an image of millions of pixels. Every one of these limits is part of the request, so a render either finishes within them or stops with ``FormulaFailure``; it does not run on without bound.
 
 ### Keep the default budgets
 
@@ -35,7 +35,7 @@ The request bounds what is drawn:
 
 ### Turn failures into a fallback
 
-``RenderFailure/stage`` says where a render stopped. A host shows the formula's source when the source is at fault and reports the rest:
+``FormulaFailure/stage`` says where a render stopped. A host shows the formula's source when the source is at fault and reports the rest:
 
 ```swift
 import SwiftMathNative
@@ -44,7 +44,7 @@ func image(of tex: String) -> Data? {
     let request = RenderRequest(tex: tex, output: .png(.kaTeXFonts, pixelsPerPoint: 2), maxPixels: 4_000_000)
     do {
         return try FormulaRenderer().render(request).data
-    } catch let failure as RenderFailure where failure.stage == .source {
+    } catch let failure as FormulaFailure where failure.stage == .source {
         // The formula does not parse, or exceeds a budget: show its source instead.
         return nil
     } catch {
@@ -58,4 +58,4 @@ With ``RenderOptions/throwOnError`` set to false, a formula that does not parse 
 
 ### Threads
 
-A render runs synchronously on the calling thread, and ``FormulaRenderer`` is `Sendable`. The fonts a render opens stay with its thread and are reused by later renders there, so a server keeps a few worker threads rather than starting a thread per formula. ``RenderResult/revision`` changes whenever the output of equal requests could change, so `source`, the request's settings and the revision together make a cache key.
+A render runs synchronously on the calling thread, and ``FormulaRenderer`` is `Sendable`. The fonts a render opens stay with its thread and are reused by later renders there, so a server keeps a few worker threads rather than starting a thread per formula. Equal requests give equal output within one version of the package, so ``RenderRequest/tex``, the request's settings and the package version together make a cache key.

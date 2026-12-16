@@ -32,13 +32,13 @@ final class RendererOneRouteTests: XCTestCase {
     }
 
     private func markup(_ tex: String, mode: MathMode = .inline) throws -> String {
-        String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .presentationMathML)).data, as: UTF8.self)
+        String(decoding: try engine.render(.init(tex: tex, mode: mode, output: .presentationMathML())).data, as: UTF8.self)
     }
 
     private func rejects(_ tex: String, budgets: EngineBudgets = .init(), file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .presentationMathML, budgets: budgets)), tex,
+        XCTAssertThrowsError(try engine.render(.init(tex: tex, output: .presentationMathML(), budgets: budgets)), tex,
                              file: file, line: line) { error in
-            XCTAssertEqual((error as? RenderFailure)?.stage, .source, tex, file: file, line: line)
+            XCTAssertEqual((error as? FormulaFailure)?.stage, .source, tex, file: file, line: line)
         }
     }
 

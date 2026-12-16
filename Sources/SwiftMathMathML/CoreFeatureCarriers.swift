@@ -40,23 +40,15 @@ enum CoreFeatureCarriers {
     }
 }
 
-// Additive custom CSS presentation policy; old text(for:) remains unchanged.
+// The presentation stylesheet. Every selector starts at `math.swiftmath`,
+// the class the exporter puts on each `<math>` element.
 extension CoreFeatureCarriers {
-    // Exact selector-only derivation of the separately released 2374-byte
-    // policy. The immutable v3 literal below remains byte-for-byte unchanged.
-    static let presentationW24CSS = presentationCSS.replacingOccurrences(
-        of: CoreExporter.presentationRevision, with: CoreExporter.presentationW24Revision)
-    // Geometry declarations are identical; the explicit new recipe has its own
-    // selector/stylesheet identity and does not change either frozen v3 string.
-    static let presentationW25CSS = presentationW24CSS.replacingOccurrences(
-        of: CoreExporter.presentationW24Revision, with: CoreExporter.presentationW25Revision)
-
     // Closed generated selectors: authored strings never become CSS. Rule
     // thickness is an explicit logical recipe, not a measured native metric.
     // Appended only to documents that carry row distances outside the display
     // environments, so every earlier stylesheet stays byte-identical.
-    static let presentationW26GapRowsCSS = """
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] mtable.swiftmath-gap-rows > mtr > mtd {
+    static let gapRowsCSS = """
+    math.swiftmath mtable.swiftmath-gap-rows > mtr > mtd {
       padding-top: 0;
       padding-bottom: 0;
       vertical-align: baseline;
@@ -65,27 +57,26 @@ extension CoreFeatureCarriers {
     """
     // Appended only to documents with a double rule. A CSS double border
     // approximates KaTeX's two 0.04em rules 0.2em apart (\\doublerulesep).
-    static let presentationW26DoubleRulesCSS = """
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="double"] { border-top: 0.24em double currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="double"] { border-bottom: 0.24em double currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="double"] { border-right: 0.24em double currentColor; }
+    static let doubleRulesCSS = """
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="double"] { border-top: 0.24em double currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="double"] { border-bottom: 0.24em double currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="double"] { border-right: 0.24em double currentColor; }
 
     """
-    static let presentationW26CSS = presentationW25CSS.replacingOccurrences(
-        of: CoreExporter.presentationW25Revision, with: CoreExporter.presentationW26Revision) + """
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] mtable.swiftmath-rule-table {
+    static let stylesheet = presentationCSS + """
+    math.swiftmath mtable.swiftmath-rule-table {
       border-collapse: separate;
       border-spacing: 0;
     }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="solid"] { border-top: 0.04em solid currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="dashed"] { border-top: 0.04em dashed currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="solid"] { border-bottom: 0.04em solid currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="dashed"] { border-bottom: 0.04em dashed currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="solid"] { border-left: 0.04em solid currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="dashed"] { border-left: 0.04em dashed currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="solid"] { border-right: 0.04em solid currentColor; }
-    math[data-swiftmath-presentation="W26.M.presentation.v1"] .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="dashed"] { border-right: 0.04em dashed currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="solid"] { border-top: 0.04em solid currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-top="dashed"] { border-top: 0.04em dashed currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="solid"] { border-bottom: 0.04em solid currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-bottom="dashed"] { border-bottom: 0.04em dashed currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="solid"] { border-left: 0.04em solid currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-left="dashed"] { border-left: 0.04em dashed currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="solid"] { border-right: 0.04em solid currentColor; }
+    math.swiftmath .swiftmath-rule-table > mtr > mtd[data-swiftmath-rule-right="dashed"] { border-right: 0.04em dashed currentColor; }
     """ + "\n"
 
     static func isPresentationSegment(_ kind: DecorationKind) -> Bool {
@@ -94,7 +85,7 @@ extension CoreFeatureCarriers {
     // The above-accent base is cramped in the pinned builder. Generic mrow
     // does not get mover[accent=true]'s compact shift; under accents inherit.
     static let presentationCSS = """
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment {
+    math.swiftmath .swiftmath-segment {
       display: inline-block;
       position: relative;
       box-sizing: content-box;
@@ -102,13 +93,13 @@ extension CoreFeatureCarriers {
       text-align: center;
       vertical-align: baseline;
     }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] { padding-top: 0.522em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] { padding-bottom: 0.522em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-nucleus { display: math; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-nucleus { math-shift: compact; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] [data-swiftmath-authored-style] { math-shift: normal; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-caps,
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-shaft {
+    math.swiftmath .swiftmath-segment[data-placement="above"] { padding-top: 0.522em; }
+    math.swiftmath .swiftmath-segment[data-placement="below"] { padding-bottom: 0.522em; }
+    math.swiftmath .swiftmath-segment > .swiftmath-segment-nucleus { display: math; }
+    math.swiftmath .swiftmath-segment[data-placement="above"] > .swiftmath-segment-nucleus { math-shift: compact; }
+    math.swiftmath [data-swiftmath-authored-style] { math-shift: normal; }
+    math.swiftmath .swiftmath-segment > .swiftmath-segment-caps,
+    math.swiftmath .swiftmath-segment > .swiftmath-segment-shaft {
       display: block;
       position: absolute;
       box-sizing: border-box;
@@ -117,24 +108,24 @@ extension CoreFeatureCarriers {
       padding: 0;
       margin: 0;
     }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-caps {
+    math.swiftmath .swiftmath-segment > .swiftmath-segment-caps {
       height: 0.334em;
       border-left: 0.04em solid currentColor;
       border-right: 0.04em solid currentColor;
     }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment > .swiftmath-segment-shaft {
+    math.swiftmath .swiftmath-segment > .swiftmath-segment-shaft {
       height: 0;
       border-top: 0.04em solid currentColor;
     }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-caps { top: 0.094em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="above"] > .swiftmath-segment-shaft { top: 0.241em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] > .swiftmath-segment-caps { bottom: 0.094em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] .swiftmath-segment[data-placement="below"] > .swiftmath-segment-shaft { bottom: 0.241em; }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] mtable.swiftmath-gap-table {
+    math.swiftmath .swiftmath-segment[data-placement="above"] > .swiftmath-segment-caps { top: 0.094em; }
+    math.swiftmath .swiftmath-segment[data-placement="above"] > .swiftmath-segment-shaft { top: 0.241em; }
+    math.swiftmath .swiftmath-segment[data-placement="below"] > .swiftmath-segment-caps { bottom: 0.094em; }
+    math.swiftmath .swiftmath-segment[data-placement="below"] > .swiftmath-segment-shaft { bottom: 0.241em; }
+    math.swiftmath mtable.swiftmath-gap-table {
       border-collapse: separate;
       border-spacing: 0;
     }
-    math[data-swiftmath-presentation="W23.M12.presentation.v3"] mtable.swiftmath-gap-table > mtr > mtd {
+    math.swiftmath mtable.swiftmath-gap-table > mtr > mtd {
       padding: 0;
       vertical-align: baseline;
     }

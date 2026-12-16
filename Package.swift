@@ -77,7 +77,7 @@ let package = Package(
         // A formula editor's logic without UI, and KaTeX's documented examples.
         .target(name: "SwiftMathEditing", dependencies: ["SwiftMathLanguageService"]),
         .testTarget(name: "SwiftMathEditingTests", dependencies: ["SwiftMathEditing"]),
-        .target(name: "SwiftMathReference", resources: [.process("Resources")]),
+        .target(name: "SwiftMathReference", dependencies: ["SwiftMathModel"], resources: [.process("Resources")]),
         .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),

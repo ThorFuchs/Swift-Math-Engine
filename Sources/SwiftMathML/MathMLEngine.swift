@@ -8,7 +8,7 @@ import SwiftMathMathML
 /// expects; `diagnostics` are the errors of a formula shown as its source.
 ///
 /// By default the markup carries only what browsers and `stylesheet` read.
-/// Rendering with `RenderOptions(provenance: true)` keeps the source span and node id of
+/// Rendering with `provenance: true` keeps the source span and node id of
 /// every element (`data-origin`, `data-node`) and the engine's classification
 /// attributes, for tools that map output back to the TeX source.
 public struct MathMLDocument: Hashable, Sendable {
@@ -26,35 +26,6 @@ public struct MathMLDocument: Hashable, Sendable {
     /// outside a group), as KaTeX leaves them in its macros object. Pass
     /// them as the next formula's `macros` to share definitions.
     public let macros: [String: String]
-}
-
-/// A formula that the engine could not turn into MathML.
-public struct MathMLFailure: Error, Sendable {
-    /// The stage of a render that failed.
-    public enum Stage: String, Sendable {
-        /// The options or budgets are invalid.
-        case request
-        /// The TeX source was rejected.
-        case source
-        /// The formula could not be expressed in MathML.
-        case export
-    }
-    /// The stage that failed.
-    public let stage: Stage
-    /// A short description of the failure.
-    public let message: String
-    /// The errors behind the failure, with their source positions.
-    public let diagnostics: [Diagnostic]
-    init(_ stage: Stage, _ message: String, diagnostics: [Diagnostic] = []) {
-        self.stage = stage; self.message = message; self.diagnostics = diagnostics
-    }
-}
-
-extension MathMLFailure: LocalizedError, CustomStringConvertible {
-    /// The failure's ``message``, for `localizedDescription` and error reports.
-    public var errorDescription: String? { message }
-    /// The failure's ``message``.
-    public var description: String { message }
 }
 
 /// Converts TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
@@ -91,18 +62,20 @@ public struct MathMLEngine: Sendable {
     ///   - mode: Inline or display style.
     ///   - options: KaTeX's render options.
     ///   - budgets: Limits on the work of this render.
+    ///   - provenance: Keep the source span and node id of every element
+    ///     (`data-origin`, `data-node`) and the classification attributes.
     /// - Returns: The markup, its stylesheet and any notes.
-    /// - Throws: ``MathMLFailure`` when the options are invalid, or when the
+    /// - Throws: ``FormulaFailure`` when the options are invalid, or when the
     ///   source is rejected and `options.throwOnError` is true.
     public func render(_ tex: String, mode: MathMode = .inline, options: RenderOptions = .init(),
-                       budgets: EngineBudgets = .init()) throws -> MathMLDocument {
+                       budgets: EngineBudgets = .init(), provenance: Bool = false) throws -> MathMLDocument {
         let pipeline: Pipeline
         do {
             try budgets.validate()
             try options.validate()
             pipeline = try Self.pipeline.get()
         } catch {
-            throw MathMLFailure(.request, ContractError.message(for: error))
+            throw FormulaFailure(.request, ContractError.message(for: error))
         }
         let (registry, compiler, exporter) = (pipeline.registry, pipeline.compiler, pipeline.exporter)
         func request(_ text: String) throws -> CompileRequest {
@@ -111,7 +84,7 @@ public struct MathMLEngine: Sendable {
                 return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode,
                                           budgets: budgets, options: options)
             } catch {
-                throw MathMLFailure(.request, ContractError.message(for: error))
+                throw FormulaFailure(.request, ContractError.message(for: error))
             }
         }
 
@@ -119,14 +92,14 @@ public struct MathMLEngine: Sendable {
         switch try sourceStage({ try compiler.compile(request(tex)) }) {
         case .compiled(let compiled): notation = compiled
         case .rejected(let diagnostics):
-            guard !options.throwOnError else { throw MathMLFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
+            guard !options.throwOnError else { throw FormulaFailure(.source, "Source compilation failed", diagnostics: diagnostics) }
             let markup = CoreExporter.errorMarkup(source: tex, color: RenderOptions.hexColor(options.errorColor) ?? "#cc0000",
                                                   display: mode == .display)
             return MathMLDocument(markup: markup, stylesheet: "", diagnostics: diagnostics, macros: options.macros)
-        case .notRun: throw MathMLFailure(.source, "Source compilation failed")
+        case .notRun: throw FormulaFailure(.source, "Source compilation failed")
         }
-        return try document(from: exportStage { try exporter.export(notation, target: .presentationW23) },
-                            provenance: options.provenance,
+        return try document(from: exportStage { try exporter.export(notation, target: .presentation) },
+                            provenance: provenance,
                             macros: options.macros(adding: TeXExpansionStage.globalDefinitions(tex, options: options, budgets: budgets)))
     }
 
@@ -139,15 +112,15 @@ public struct MathMLEngine: Sendable {
             return MathMLDocument(markup: provenance ? bundle.markup : CoreExporter.slim(bundle.markup),
                                   stylesheet: bundle.css, diagnostics: diagnostics, macros: macros)
         case .unavailable(let d), .unsupported(let d), .failed(let d):
-            throw MathMLFailure(.export, "MathML export did not complete", diagnostics: d)
+            throw FormulaFailure(.export, "MathML export did not complete", diagnostics: d)
         }
     }
 
     private func sourceStage<T>(_ body: () throws -> T) throws -> T {
-        do { return try body() } catch { throw MathMLFailure(.source, ContractError.message(for: error)) }
+        do { return try body() } catch { throw FormulaFailure(.source, ContractError.message(for: error)) }
     }
 
     private func exportStage<T>(_ body: () throws -> T) throws -> T {
-        do { return try body() } catch { throw MathMLFailure(.export, ContractError.message(for: error)) }
+        do { return try body() } catch { throw FormulaFailure(.export, ContractError.message(for: error)) }
     }
 }

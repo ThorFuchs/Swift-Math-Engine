@@ -33,7 +33,15 @@ public enum OutputFormat: Sendable {
     /// pixels and must be greater than 0 and at most 8.
     case png(MathFont, pixelsPerPoint: Double)
     /// Presentation MathML with its stylesheet, as `MathMLEngine` produces it.
-    case presentationMathML
+    /// `provenance` keeps the source span and node id of every element
+    /// (`data-origin`, `data-node`) and the engine's classification
+    /// attributes, for tools that map output back to the TeX source.
+    case presentationMathML(provenance: Bool = false)
+
+    /// Whether MathML output keeps its provenance attributes.
+    var keepsProvenance: Bool {
+        if case .presentationMathML(let provenance) = self { provenance } else { false }
+    }
 }
 
 /// An sRGB color. Every component is in `0...1`; a render with another value
@@ -108,7 +116,7 @@ public enum MathFontResources: Sendable {
 /// and how to draw it.
 public struct RenderRequest: Sendable {
     /// The TeX source of the formula, without math delimiters.
-    public let source: String
+    public let tex: String
     // The engine's name and revision for the source; tests set them, callers
     // never need to.
     package let documentID: String
@@ -137,7 +145,7 @@ public struct RenderRequest: Sendable {
                 output: OutputFormat, pointSize: Double = 20, padding: Double = 2,
                 foreground: RGBAColor = .black, background: RGBAColor = .clear,
                 maxPixels: Int = 16_777_216, budgets: EngineBudgets = .init(), options: RenderOptions = .init()) {
-        self.source = source; self.documentID = documentID; self.revision = revision
+        self.tex = source; self.documentID = documentID; self.revision = revision
         self.mode = mode; self.output = output; self.pointSize = pointSize
         self.padding = padding; self.foreground = foreground; self.background = background
         self.maxPixels = maxPixels; self.budgets = budgets; self.options = options
@@ -153,7 +161,7 @@ public struct RenderRequest: Sendable {
     /// The renderer checks the ranges when it renders, not here.
     ///
     /// - Parameters:
-    ///   - source: The TeX source of the formula, without math delimiters such as `$`.
+    ///   - tex: The TeX source of the formula, without math delimiters such as `$`.
     ///   - mode: Inline or display style.
     ///   - output: The format of the result and the fonts it is drawn with.
     ///   - pointSize: The font size in points, from 1 to 512.
@@ -163,12 +171,12 @@ public struct RenderRequest: Sendable {
     ///   - maxPixels: The most pixels a PNG may have, from 1 to 67,108,864.
     ///   - budgets: The limits of this render.
     ///   - options: KaTeX's render options, such as `macros`, `throwOnError` and `trust`.
-    public init(tex source: String, mode: MathMode = .inline, output: OutputFormat,
+    public init(tex: String, mode: MathMode = .inline, output: OutputFormat,
                 pointSize: Double = 20, padding: Double = 2,
                 foreground: RGBAColor = .black, background: RGBAColor = .clear,
                 maxPixels: Int = 16_777_216, budgets: EngineBudgets = .init(),
                 options: RenderOptions = .init()) {
-        self.init(source: source, mode: mode, output: output, pointSize: pointSize, padding: padding,
+        self.init(source: tex, mode: mode, output: output, pointSize: pointSize, padding: padding,
                   foreground: foreground, background: background, maxPixels: maxPixels, budgets: budgets,
                   options: options)
     }
@@ -190,50 +198,6 @@ public struct RenderRequest: Sendable {
               pointSize: pointSize, padding: padding, foreground: foreground, background: background,
               maxPixels: maxPixels, budgets: budgets, options: options)
     }
-}
-
-extension RenderFailure {
-    /// The stage of a render that failed.
-    public enum Stage: String, Sendable {
-        /// The request's values are out of range.
-        case request
-        /// The TeX source was rejected.
-        case source
-        /// The formula could not be prepared for layout.
-        case projection
-        /// A font could not be opened or checked.
-        case resources
-        /// The formula could not be laid out.
-        case layout
-        /// The laid-out formula could not be drawn.
-        case drawing
-        /// MathML export failed.
-        case mathML
-        /// The result could not be encoded or written.
-        case output
-        /// The task running the render was cancelled.
-        case cancelled
-    }
-}
-
-/// Why a render failed.
-public struct RenderFailure: Error, Sendable {
-    /// The stage that failed.
-    public let stage: Stage
-    /// A short description of the failure.
-    public let message: String
-    /// The errors behind the failure, with their source positions.
-    public let diagnostics: [Diagnostic]
-    package init(_ stage: Stage, _ message: String, diagnostics: [Diagnostic] = []) {
-        self.stage = stage; self.message = message; self.diagnostics = diagnostics
-    }
-}
-
-extension RenderFailure: LocalizedError, CustomStringConvertible {
-    /// The failure's ``message``, for `localizedDescription` and error reports.
-    public var errorDescription: String? { message }
-    /// The failure's ``message``.
-    public var description: String { message }
 }
 
 /// The frame of a drawn formula, in points.
@@ -294,13 +258,5 @@ public struct RenderResult: Sendable {
     /// with `RenderedFormulaView`. Nil for other outputs and on Linux.
     public let renderedFormula: RenderedFormula?
     #endif
-
-    /// The revisions of the engine parts that produced the result. Two results
-    /// of equal requests with equal revisions have equal output, so the value
-    /// fits a cache key. Its format is not specified and may change in any
-    /// release.
-    public var revision: String {
-        [compilerProducer, rendererRevision ?? "-", mathMLProducer ?? "-"].joined(separator: " ")
-    }
 }
 

@@ -58,7 +58,7 @@ struct FormulaFailure: Hashable, Sendable {
     let message: String
     let spans: [Range<Int>]
     init(_ message: String, spans: [Range<Int>] = []) { self.message = message; self.spans = spans }
-    init(_ failure: RenderFailure) {
+    init(_ failure: FormulaFailure) {
         let detail = failure.diagnostics.first?.message
         message = detail.map { failure.message + ": " + $0 } ?? failure.message
         spans = failure.diagnostics.flatMap(\.spans).map { $0.start..<max($0.start, $0.end) }
@@ -154,7 +154,7 @@ enum FormulaState: Sendable {
             let elapsed = ContinuousClock.now - start
             let ms = Double(elapsed.components.seconds) * 1000 + Double(elapsed.components.attoseconds) / 1e15
             return .rendered(.init(light: artifact, dark: dark, metrics: light.metrics, milliseconds: ms))
-        } catch let failure as RenderFailure {
+        } catch let failure as FormulaFailure {
             return .failed(FormulaFailure(failure))
         } catch {
             return .failed(FormulaFailure(String(describing: error)))

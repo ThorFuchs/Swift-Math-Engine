@@ -17,7 +17,7 @@ final class MacroPresentationTests: XCTestCase {
             guard case .compiled(let document) = try TeXCompiler(registry: registry).compile(compile) else {
                 XCTFail("Source rejected \(text)"); continue
             }
-            guard case .exported(let output) = try exporter.export(document, target: .presentationW23) else {
+            guard case .exported(let output) = try exporter.export(document, target: .presentation) else {
                 XCTFail("Presentation rejected \(text)"); continue
             }
             XCTAssertTrue(output.markup.contains("<math"), text)
