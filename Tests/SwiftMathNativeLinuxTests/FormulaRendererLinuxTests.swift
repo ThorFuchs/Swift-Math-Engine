@@ -532,3 +532,22 @@ extension FormulaRendererLinuxTests {
         }
     }
 }
+
+extension FormulaRendererLinuxTests {
+    /// A render that stops at a limit says so in words, not as an internal value.
+    func testFailuresAtALimitHaveReadableMessages() throws {
+        let engine = FormulaRenderer()
+        for output in [OutputFormat.svg(.stixTwo), .png(.ibmPlex, pixelsPerPoint: 2), .pdf(.kaTeXFonts)] {
+            do {
+                _ = try engine.render(.init(tex: #"\frac{a+b}{c}"#, output: output, budgets: .init(drawOperations: 2)))
+                XCTFail("\(output) rendered beyond its budget")
+            } catch let failure as RenderFailure {
+                XCTAssertFalse(failure.message.contains("Failure("), failure.message)
+                XCTAssertFalse(failure.message.contains("limitExceeded("), failure.message)
+            }
+        }
+        XCTAssertThrowsError(try engine.render(.init(tex: "x", output: .png(.ibmPlex, pixelsPerPoint: 2), maxPixels: 10))) {
+            XCTAssertEqual(($0 as? RenderFailure)?.message, "Limit exceeded: PNG dimensions or pixel limit")
+        }
+    }
+}

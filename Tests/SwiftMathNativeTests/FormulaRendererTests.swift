@@ -610,3 +610,15 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         #expect(fallback.diagnostics.first?.code == .resourceExhausted, "\(font)")
     }
 }
+
+/// A render that stops at a limit says so in words, not as an internal value.
+@Test func failuresAtALimitHaveReadableMessages() throws {
+    let engine = FormulaRenderer()
+    for output in [OutputFormat.svg(.stixTwo), .png(.ibmPlex, pixelsPerPoint: 2), .pdf(.kaTeXFonts)] {
+        let failure = try #require(throws: RenderFailure.self) {
+            try engine.render(.init(tex: #"\frac{a+b}{c}"#, output: output, budgets: .init(drawOperations: 2)))
+        }
+        #expect(!failure.message.contains("Failure("), "\(failure.message)")
+        #expect(!failure.message.contains("limitExceeded("), "\(failure.message)")
+    }
+}

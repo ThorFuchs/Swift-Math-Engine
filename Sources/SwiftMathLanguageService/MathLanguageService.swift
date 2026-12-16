@@ -97,7 +97,7 @@ extension MathLanguageService {
             }
         } catch {
             let length = source.utf16.count
-            return [Problem(range: 0..<length, severity: .error, message: String(describing: error), code: nil)]
+            return [Problem(range: 0..<length, severity: .error, message: ContractError.message(for: error), code: nil)]
         }
         return found.map { problem($0, in: source) }.sorted { $0.range.lowerBound < $1.range.lowerBound }
     }

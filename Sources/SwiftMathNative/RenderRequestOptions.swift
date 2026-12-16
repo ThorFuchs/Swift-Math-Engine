@@ -16,7 +16,7 @@ extension FormulaRenderer {
     ///   source is rejected and `throwOnError` is true, a budget is exceeded,
     ///   or a font cannot be opened. Its ``RenderFailure/stage`` says which.
     public func render(_ request: RenderRequest) throws -> RenderResult {
-        do { try request.options.validate() } catch { throw RenderFailure(.request, String(describing: error)) }
+        do { try request.options.validate() } catch { throw RenderFailure(.request, ContractError.message(for: error)) }
         do {
             var result = try renderSource(request)
             result.macros = request.options.macros(adding:

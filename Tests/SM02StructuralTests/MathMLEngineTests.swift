@@ -22,6 +22,12 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertEqual(failed.diagnostics.map(\.code), [.invalidSyntax])
     }
 
+    func testAnInvalidRequestSaysWhyInWords() {
+        XCTAssertThrowsError(try MathMLEngine().render("x", budgets: .init(depth: 0))) {
+            XCTAssertEqual(($0 as? MathMLFailure)?.message, "Budgets must be positive")
+        }
+    }
+
     func testStandardSourceMatchesTheStandardRoute() throws {
         let tex = #"x^2+\frac{1}{\sqrt{x}}"#
         for mode in [MathMode.inline, .display] {

@@ -102,7 +102,7 @@ public struct MathMLEngine: Sendable {
             try options.validate()
             pipeline = try Self.pipeline.get()
         } catch {
-            throw MathMLFailure(.request, String(describing: error))
+            throw MathMLFailure(.request, ContractError.message(for: error))
         }
         let (registry, compiler, exporter) = (pipeline.registry, pipeline.compiler, pipeline.exporter)
         func request(_ text: String) throws -> CompileRequest {
@@ -111,7 +111,7 @@ public struct MathMLEngine: Sendable {
                 return try CompileRequest(sources: .init(primary: source), registry: registry.identity, mode: mode,
                                           budgets: budgets, options: options)
             } catch {
-                throw MathMLFailure(.request, String(describing: error))
+                throw MathMLFailure(.request, ContractError.message(for: error))
             }
         }
 
@@ -144,10 +144,10 @@ public struct MathMLEngine: Sendable {
     }
 
     private func sourceStage<T>(_ body: () throws -> T) throws -> T {
-        do { return try body() } catch { throw MathMLFailure(.source, String(describing: error)) }
+        do { return try body() } catch { throw MathMLFailure(.source, ContractError.message(for: error)) }
     }
 
     private func exportStage<T>(_ body: () throws -> T) throws -> T {
-        do { return try body() } catch { throw MathMLFailure(.export, String(describing: error)) }
+        do { return try body() } catch { throw MathMLFailure(.export, ContractError.message(for: error)) }
     }
 }

@@ -14,6 +14,29 @@ public enum ContractError: Error, Equatable, Sendable {
     case limitExceeded(String)
 }
 
+extension ContractError {
+    /// The error as a failure's message: the reason, or the limit that was exceeded.
+    package var message: String {
+        switch self {
+        case .invalid(let reason): reason
+        case .limitExceeded(let limit): "Limit exceeded: " + limit
+        }
+    }
+
+    /// A failure's message for an error from inside the engine: a contract
+    /// error's ``message``, the `message` of an internal failure, or the text
+    /// of an error case such as `unsupported("…")`; otherwise its description.
+    package static func message(for error: any Error) -> String {
+        if let contract = error as? ContractError { return contract.message }
+        let mirror = Mirror(reflecting: error)
+        if let message = mirror.children.first(where: { $0.label == "message" })?.value as? String { return message }
+        if mirror.displayStyle == .enum, mirror.children.count == 1, let text = mirror.children.first?.value as? String {
+            return text
+        }
+        return String(describing: error)
+    }
+}
+
 /// A checked digest supplied by an asset/registry admission step, not a hash of a Swift object.
 package struct SHA256Digest: Hashable, Sendable, Codable {
     package let hex: String

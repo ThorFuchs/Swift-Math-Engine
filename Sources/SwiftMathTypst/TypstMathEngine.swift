@@ -130,7 +130,7 @@ public struct TypstMathEngine: Sendable {
             try options.validate()
             pipeline = try Self.pipeline.get()
         } catch {
-            throw TypstMathFailure(.request, String(describing: error))
+            throw TypstMathFailure(.request, ContractError.message(for: error))
         }
         let request: CompileRequest
         do {
@@ -138,11 +138,11 @@ public struct TypstMathEngine: Sendable {
             request = try CompileRequest(sources: .init(primary: source), registry: pipeline.registry.identity, mode: mode,
                                          budgets: budgets, options: options)
         } catch {
-            throw TypstMathFailure(.request, String(describing: error))
+            throw TypstMathFailure(.request, ContractError.message(for: error))
         }
         let outcome: CompileOutcome
         do { outcome = try pipeline.compiler.compile(request) } catch {
-            throw TypstMathFailure(.source, String(describing: error))
+            throw TypstMathFailure(.source, ContractError.message(for: error))
         }
         let display = mode == .display
         switch outcome {

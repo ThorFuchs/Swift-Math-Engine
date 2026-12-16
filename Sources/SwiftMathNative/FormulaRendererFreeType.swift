@@ -154,7 +154,7 @@ public struct FormulaRenderer: Sendable {
     private func stage<T>(_ stage: RenderFailure.Stage, _ body: () throws -> T) throws -> T { try Self.stage(stage, body) }
     private static func stage<T>(_ stage: RenderFailure.Stage, _ body: () throws -> T) throws -> T {
         do { return try body() } catch let failure as RenderFailure { throw failure }
-        catch { throw RenderFailure(stage, String(describing: error)) }
+        catch { throw RenderFailure(stage, ContractError.message(for: error)) }
     }
 }
 #endif

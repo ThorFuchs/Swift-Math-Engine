@@ -360,7 +360,7 @@ public struct FormulaRenderer: Sendable {
     private func cancelled() throws { if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) { throw RenderFailure(.cancelled, "Request cancelled") } }
     private func stage<T>(_ stage: RenderFailure.Stage, _ body: () throws -> T) throws -> T {
         do { return try body() } catch let failure as RenderFailure { throw failure }
-        catch { throw RenderFailure(stage, String(describing: error)) }
+        catch { throw RenderFailure(stage, ContractError.message(for: error)) }
     }
 }
 #endif
