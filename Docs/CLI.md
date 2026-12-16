@@ -41,7 +41,7 @@ echo 'E = mc^2' | swift-math render --format mathml --stylesheet math.css > form
 
 ### version
 
-Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.0.0-rc.2 (KaTeX 0.19.1 input)`.
+Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.0.0-rc.3 (KaTeX 0.19.1 input)`.
 
 ## Options
 
