@@ -44,7 +44,7 @@ COVERED = font_coverage()
 def outside_fonts(source):
     """Whether the source has a character the KaTeX fonts have no glyph for."""
     return any(ord(ch) > 0x7E and ord(ch) not in COVERED for ch in source)
-GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'))
 
 def samples():
     """One covered example per key, with the modes the corpus gives it."""

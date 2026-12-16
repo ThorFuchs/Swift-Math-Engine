@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate Tools/Coverage/corpus.jsonl from the census, the documentation, the fixtures
-and the hand probes.
+"""Regenerate Tools/Coverage/corpus.jsonl from the census, the documentation, the fixtures,
+KaTeX's own tests and the hand probes, and Tools/Coverage/rejected.jsonl from the inputs
+KaTeX's tests expect it to reject.
 
-Needs node. Every input is checked against the pinned KaTeX 0.19.1 distribution, and
+Needs node and PyYAML. Every input is checked against the pinned KaTeX 0.19.1 distribution, and
 only inputs that KaTeX accepts are kept, each with the modes in which it is accepted.
-Run this only when the census, the fixtures, the hand probes or the probe rules change;
+Run this only when the census, the fixtures, KaTeX's tests, the hand probes or the probe rules change;
 the gate itself (run.sh) uses the committed corpus and needs no node.
 
 Usage: python3 Tools/Coverage/build_corpus.py
@@ -14,6 +15,7 @@ import collections, glob, gzip, hashlib, html, json, os, re, subprocess, sys, te
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 KATEX = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Distribution', 'katex.js')
+KATEX_TESTS = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Source', 'test')
 
 def documented_forms():
     for line in gzip.open(os.path.join(HERE, 'Census', 'DOCUMENTED_FORMS.jsonl.gz'), 'rt'):
@@ -59,13 +61,42 @@ def page_examples():
 
 def fixtures():
     seen = set()
-    for f in sorted(glob.glob(os.path.join(ROOT, 'Sources', 'SwiftMathFixtureKit', 'Resources', 'fixtures*.json'))):
-        for fx in json.load(open(f)).get('fixtures', []):
+    catalogues = sorted(glob.glob(os.path.join(ROOT, 'Sources', 'SwiftMathFixtureKit', 'Resources', 'fixtures*.json')))
+    for f in catalogues + [os.path.join(HERE, 'retired_fixtures.json')]:
+        catalogue = json.load(open(f))
+        for fx in [fx for group in catalogue.get('groups', []) for fx in group['fixtures']] + catalogue.get('fixtures', []):
             display = bool(fx.get('displayMode'))
             if (fx['source'], display) in seen:
                 continue
             seen.add((fx['source'], display))
             yield dict(group='fixture', key=fx['id'], label=fx['id'], source=fx['source'], modes=['display' if display else 'inline'])
+
+def katex_tests():
+    """KaTeX 0.19.1's own test inputs: every template literal of test/katex-spec.ts
+    that a test parses or builds with the default settings, and every case of the
+    screenshot tests (test/screenshotter/ss_data.yaml) that needs no settings.
+    Returns the cases to cover and the inputs the spec expects KaTeX to reject."""
+    import yaml  # only the corpus build needs it
+    spec = open(os.path.join(KATEX_TESTS, 'katex-spec.ts'), encoding='utf-8').read()
+    cases, rejected, seen = [], [], set()
+    pattern = re.compile(r'expect`((?:[^`\\]|\\.)*)`\.(not\.)?(toParse|toBuild)\(\)')
+    for m in pattern.finditer(spec):
+        source = m.group(1)  # the tests read these literals raw
+        if '${' in source or source in seen:
+            continue
+        seen.add(source)
+        line = spec.count('\n', 0, m.start()) + 1
+        case = dict(group='katex-test', key=f'test/katex-spec.ts:{line}', label=f'katex-spec.ts:{line}', source=source)
+        (rejected if m.group(2) else cases).append(case)
+    screenshots = yaml.safe_load(open(os.path.join(KATEX_TESTS, 'screenshotter', 'ss_data.yaml'), encoding='utf-8'))
+    for name, value in screenshots.items():
+        value = dict(tex=value) if isinstance(value, str) else value
+        if set(value) - {'tex', 'display', 'pre', 'post', 'styles', 'nosnap'} or value['tex'] in seen:
+            continue  # macros or settings the corpus cannot carry
+        seen.add(value['tex'])
+        cases.append(dict(group='katex-test', key=f'test/screenshotter/ss_data.yaml:{name}', label=f'screenshot {name}',
+                          source=value['tex'], modes=['display' if value.get('display') else 'inline']))
+    return cases, rejected
 
 def generated_probes(ns, s, cond):
     shape = (cond or {}).get('argumentShape') or {}
@@ -149,8 +180,10 @@ def main():
     for c in page_examples():
         if c['source'] not in known:
             known.add(c['source']); docs.append(c)
-    cases += docs + list(fixtures())
+    tests, rejected = katex_tests()
+    cases += docs + list(fixtures()) + tests
     katex_accepts(cases)
+    katex_accepts(rejected)
     for c in cases:
         if c['group'] == 'surface' and not c['generated'] and len(c['modes']) == 0:
             sys.exit(f'hand probe rejected by KaTeX: {c["label"]}: {c["source"]}')
@@ -161,6 +194,14 @@ def main():
         for c in kept:
             f.write(json.dumps(dict(group=c['group'], key=c['key'], label=c['label'], source=c['source'], modes=c['modes']),
                                ensure_ascii=False) + '\n')
+    # Inputs a KaTeX test expects to fail, in the modes in which KaTeX rejects them:
+    # the engine must reject them too (rejected.py).
+    with open(os.path.join(HERE, 'rejected.jsonl'), 'w') as f:
+        for c in rejected:
+            modes = [m for m in ('inline', 'display') if m not in c['modes']]
+            if modes:
+                f.write(json.dumps(dict(group=c['group'], key=c['key'], label=c['label'], source=c['source'], modes=modes),
+                                   ensure_ascii=False) + '\n')
     counts = collections.Counter(c['group'] for c in kept)
     print(f'{len(kept)} cases {dict(counts)}; {len(covered)} of {len(surfaces)} surfaces probed')
     if unprobed:

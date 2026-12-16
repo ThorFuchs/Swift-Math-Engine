@@ -133,6 +133,13 @@ extension TypstExporter {
         guard case .table(let allRows, let intent) = node.kind else { return "" }
         let environment = intent.environment
         let rows = intent.body(allRows)
+        // One column of script-size rows stacks with Typst line breaks, unless
+        // it sits in a matrix cell, which ignores them; every other table is a
+        // matrix whose cells are matrix cells.
+        let small = environment == .subarray || (environment == .smallmatrix && (style == .script || style == .scriptScript))
+        let breaks = !cases && small && intent.columnAlignments.count <= 1 && (rows.count <= 1 || matrixCellDepth == 0)
+        if !breaks { matrixCellDepth += 1 }
+        defer { if !breaks { matrixCellDepth -= 1 } }
         if let labels = intent.labels(allRows) { recordLabels(id, labels) }
         let cellStyle = intent.cellStyle
         func cell(_ id: NodeID) -> String { emit(id, cellStyle).text }
@@ -189,11 +196,9 @@ extension TypstExporter {
         }
 
         let alignments = intent.columnAlignments
-        if environment == .subarray || (environment == .smallmatrix && (style == .script || style == .scriptScript)) {
-            if alignments.count <= 1 {
-                let left = alignments.first == .left
-                return rows.map { row in (left ? "& " : "") + Self.nonEmpty(row.first.map(cell) ?? "") }.joined(separator: " \\ ")
-            }
+        if breaks {
+            let left = alignments.first == .left
+            return rows.map { row in (left ? "& " : "") + Self.nonEmpty(row.first.map(cell) ?? "") }.joined(separator: " \\ ")
         }
         if [.aligned, .alignedat, .split, .alignStar, .alignatStar, .align, .alignat, .gathered, .gatherStar, .gather].contains(environment) {
             approximate(id, "table.nestedAlignment", "An alignment inside other math is drawn as a matrix in text style.")

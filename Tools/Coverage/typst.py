@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.normpath(os.path.join(HERE, '..', '..', 'Docs', 'Coverage', 'ledger-typst.json'))
 ENGINE = os.path.normpath(os.path.join(HERE, '..', '..', 'Sources', 'SwiftMathTypst', 'TypstMathEngine.swift'))
-GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'))
 SHOWN = 15
 BATCH = 500
 

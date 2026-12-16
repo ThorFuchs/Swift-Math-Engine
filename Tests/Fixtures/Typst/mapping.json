@@ -43,5 +43,6 @@
 {"tex": "\\rule{1em}{0.4pt} \\raisebox{0.5em}{a} \\reflectbox{b}", "mode": "inline", "typst": "#context box(width: 1em, height: 0.4pt, baseline: 0pt, fill: text.fill)#box(baseline: -0.5em, $\"a\"$)#scale(x: -100%, reflow: true, $\"b\"$)", "fidelity": "exact", "tag": null},
 {"tex": "\\# \\$ \\% \\& \\_ \\{ \\} \\backslash < > / * \" ' ^ ~", "mode": "inline", "typst": "\\#\\$\\%\\&\\_\\{\\}class(\"normal\", \\\\)\\<\\>\\/\\∗\\\"^(\\′#h(0.25em))", "fidelity": "exact", "tag": null},
 {"tex": "\\mathchoice{D}{T}{S}{SS} x_{\\mathchoice{D}{T}{S}{SS}}", "mode": "inline", "typst": "T x_(S)", "fidelity": "exact", "tag": null},
-{"tex": "{a \\atop b} {n \\choose k} \\genfrac(]{0pt}{1}{a}{b} \\cfrac{1}{1+x}", "mode": "inline", "typst": "mat(delim: #none, row-gap: #0.3em, a; b)binom(n, k)lr(\\(mat(delim: #none, row-gap: #0.3em, a; b)\\])display(frac(display(1), display(1\\+x)))", "fidelity": "approximate", "tag": null}
+{"tex": "{a \\atop b} {n \\choose k} \\genfrac(]{0pt}{1}{a}{b} \\cfrac{1}{1+x}", "mode": "inline", "typst": "mat(delim: #none, row-gap: #0.3em, a; b)binom(n, k)lr(\\(mat(delim: #none, row-gap: #0.3em, a; b)\\])display(frac(display(1), display(1\\+x)))", "fidelity": "approximate", "tag": null},
+{"tex": "x \\\\ \\begin{subarray}{c}a \\\\ b\\end{subarray}", "mode": "inline", "typst": "mat(delim: #none, align: #left, column-gap: #1em, inline(x); inline(mat(delim: #none, script(a, cramped: #false); script(b, cramped: #false))))", "fidelity": "approximate", "tag": null}
 ]

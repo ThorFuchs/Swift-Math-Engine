@@ -1,0 +1,475 @@
+{
+ "note": "Fixtures of catalogues that were removed from SwiftMathFixtureKit. They stay in the coverage corpus as regression inputs.",
+ "fixtures": [
+  {
+   "id": "table-braces-distance",
+   "source": "\\begin{Bmatrix}a&b\\\\[2pt]c&d\\end{Bmatrix}",
+   "displayMode": true
+  },
+  {
+   "id": "table-display-array-distance",
+   "source": "\\begin{darray}{lc}a&b\\\\[2pt]c&d\\end{darray}",
+   "displayMode": true
+  },
+  {
+   "id": "table-display-right-cases-distance",
+   "source": "\\begin{drcases}a&b\\\\[2pt]c&d\\end{drcases}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-right-distance",
+   "source": "\\begin{matrix*}[r]a&b\\\\[2pt]c&d\\end{matrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-parentheses-right-distance",
+   "source": "\\begin{pmatrix*}[r]a&b\\\\[2pt]c&d\\end{pmatrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-brackets-right-distance",
+   "source": "\\begin{bmatrix*}[r]a&b\\\\[2pt]c&d\\end{bmatrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-braces-right-distance",
+   "source": "\\begin{Bmatrix*}[r]a&b\\\\[2pt]c&d\\end{Bmatrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-bars-right-distance",
+   "source": "\\begin{vmatrix*}[r]a&b\\\\[2pt]c&d\\end{vmatrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-double-bars-right-distance",
+   "source": "\\begin{Vmatrix*}[r]a&b\\\\[2pt]c&d\\end{Vmatrix*}",
+   "displayMode": true
+  },
+  {
+   "id": "table-script-column-distance",
+   "source": "\\begin{subarray}{c}a+b\\\\[2pt]c+d\\end{subarray}",
+   "displayMode": true
+  },
+  {
+   "id": "space-medium",
+   "source": "a\\: b",
+   "displayMode": true
+  },
+  {
+   "id": "space-quad",
+   "source": "a\\quad b",
+   "displayMode": true
+  },
+  {
+   "id": "space-script-quad",
+   "source": "x^{a\\quad b}",
+   "displayMode": true
+  },
+  {
+   "id": "space-script-enspace",
+   "source": "x^{a\\enspace b}",
+   "displayMode": true
+  },
+  {
+   "id": "space-repeated-qquad",
+   "source": "a\\qquad \\qquad b",
+   "displayMode": true
+  },
+  {
+   "id": "space-binary-thick",
+   "source": "a+\\; b",
+   "displayMode": true
+  },
+  {
+   "id": "substack-two-rows",
+   "source": "\\substack{a\\\\b}",
+   "displayMode": true
+  },
+  {
+   "id": "substack-nested",
+   "source": "\\substack{\\substack{a\\\\b}\\\\c}",
+   "displayMode": true
+  },
+  {
+   "id": "substack-sum-limit",
+   "source": "\\sum_{\\substack{i=1\\\\j=1}}a_{ij}",
+   "displayMode": true
+  },
+  {
+   "id": "table-half-ex-distance",
+   "source": "\\begin{array}{lc}a&b\\\\[.5ex]c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-solid-vertical",
+   "source": "\\begin{array}{|l|c|}a&b\\\\c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-top-rule",
+   "source": "\\begin{array}{lc}\\hline a&b\\\\c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-dashed-row",
+   "source": "\\begin{array}{lc}a&b\\\\\\hdashline c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-mixed-columns",
+   "source": "\\begin{array}{|l:c|}a&b\\\\c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-double-rule",
+   "source": "\\begin{matrix}a&b\\\\\\hline\\hline c&d\\end{matrix}",
+   "displayMode": true
+  },
+  {
+   "id": "table-double-column",
+   "source": "\\begin{array}{l||c}a&b\\\\c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "space-negative-medium",
+   "source": "a\\negmedspace b",
+   "displayMode": true
+  },
+  {
+   "id": "table-negative-distance",
+   "source": "\\begin{array}{lc}a&b\\\\[-2pt]c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-cr-separator",
+   "source": "\\begin{array}{lc}a&b\\cr c&d\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-deep-fraction-distance",
+   "source": "\\begin{array}{lc}\\frac{\\frac{a}{b}}{\\frac{c}{d}}&e\\\\[2pt]f&g\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "table-fraction-distance",
+   "source": "\\begin{array}{lc}\\frac{a}{b}&c\\\\[2pt]d&e\\end{array}",
+   "displayMode": true
+  },
+  {
+   "id": "matrix-nested-ruled-array",
+   "source": "\\begin{pmatrix}\\begin{array}{l|c}a&b\\\\\\hline c&d\\end{array}&e\\\\f&g\\end{pmatrix}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-acute",
+   "source": "\\acute{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-grave",
+   "source": "\\grave{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-ddot",
+   "source": "\\ddot{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-tilde",
+   "source": "\\tilde{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-bar",
+   "source": "\\bar{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-breve",
+   "source": "\\breve{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-check",
+   "source": "\\check{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-vec",
+   "source": "\\vec{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-dot",
+   "source": "\\dot{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-mathring",
+   "source": "\\mathring{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-widehat",
+   "source": "\\widehat{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-widecheck",
+   "source": "\\widecheck{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-widetilde",
+   "source": "\\widetilde{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-wide-long",
+   "source": "\\widetilde{a+b+c+d+e+f+g+h}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-wide-tall",
+   "source": "\\widehat{\\frac{a}{b}}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-wide-nested",
+   "source": "\\widehat{\\widetilde{x+y}}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overline",
+   "source": "\\overline{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-underline",
+   "source": "\\underline{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overbrace",
+   "source": "\\overbrace{a+b}^{n}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-underbrace",
+   "source": "\\underbrace{a+b}_{n}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-brace-label-wide",
+   "source": "\\overbrace{x+y}^{a+b+c+d+e}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-brace-side-script",
+   "source": "\\overbrace{a+b}_i",
+   "displayMode": true
+  },
+  {
+   "id": "w16-brace-nested",
+   "source": "\\overbrace{\\underbrace{a+b}_{k}+c}^{n}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-dbinom",
+   "source": "\\dbinom{n}{k}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-tbinom",
+   "source": "\\tbinom{n}{k}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-regression-frac",
+   "source": "\\frac{a}{b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-fraction-forced-display",
+   "source": "x^{\\dfrac{a}{b}}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-fraction-forced-text",
+   "source": "\\displaystyle\\tfrac{a}{b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-binom-forced-display",
+   "source": "x^{\\dbinom{n}{k}}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-binom-forced-text",
+   "source": "\\displaystyle\\tbinom{n}{k}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overrightarrow",
+   "source": "\\overrightarrow{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overleftarrow",
+   "source": "\\overleftarrow{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overlinesegment",
+   "source": "\\overlinesegment{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-utilde",
+   "source": "\\utilde{x+y+z}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-overbracket",
+   "source": "\\overbracket{a+b}^{n}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-underbracket",
+   "source": "\\underbracket{a+b}_{n}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-cfrac",
+   "source": "\\cfrac{a}{b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-genfrac",
+   "source": "\\genfrac{(}{)}{0pt}{0}{n}{k}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-over",
+   "source": "{a \\over b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-choose",
+   "source": "{a \\choose b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-atop",
+   "source": "{a \\atop b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-brace",
+   "source": "{a \\brace b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-brack",
+   "source": "{a \\brack b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-surface-above",
+   "source": "{a \\above 0.4pt b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-genfrac-default",
+   "source": "\\genfrac{}{}{}{}{a}{b}",
+   "displayMode": true
+  },
+  {
+   "id": "w16-genfrac-zero-unit",
+   "source": "\\genfrac{(}{)}{0em}{}{a}{b}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-55038328ce810a71",
+   "source": "\\overrightarrow{x}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-7ae0e597b0d7edb7",
+   "source": "\\overlinesegment{\\frac{x_i}{y^2}}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-e4d8cd289c4addeb",
+   "source": "\\cfrac{1}{1+\\cfrac{1}{x}}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-9cae2092de902872",
+   "source": "\\begin{gather*}\\frac{x}{y}\\end{gather*}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-fbd834398ab4f21b",
+   "source": "\\scriptstyle x_i^A",
+   "displayMode": false
+  },
+  {
+   "id": "a18-e18-c40254ec96fbe9b3",
+   "source": "\\frac{}{}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-24f34f454b45877c",
+   "source": "\\frac{\\frac{a}{b}}{\\frac{c}{d}}",
+   "displayMode": true
+  },
+  {
+   "id": "a18-e18-56f5b526b4124e5a",
+   "source": "\\sqrt{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f01",
+   "source": "\\alpha+\\Gamma+\\vartheta",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f02",
+   "source": "\\langle a+b\\rangle+(x_i)+[y^2]+|z|",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f03",
+   "source": "\\sqrt[3]{\\frac{a}{b}}",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f04",
+   "source": "\\sum_{i=1}^{n}a_i+\\prod_{j=1}^{m}b_j",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f05",
+   "source": "\\int_0^1 x\\,dx",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f06",
+   "source": "\\overlinesegment{x}",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f07",
+   "source": "\\begin{split}a&=b\\\\[1pt]a&=b\\end{split}",
+   "displayMode": true
+  },
+  {
+   "id": "w23-canonical-a22-f08",
+   "source": "\\newcommand{\\rhoeWNext}[1]{#1^2}\\rhoeWNext{x}+\\text{future text}",
+   "displayMode": true
+  }
+ ]
+}

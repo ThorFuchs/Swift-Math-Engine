@@ -20,7 +20,7 @@ TARGETS = {'mathml': ('ledger.json', None),
            'native-katex-fonts': ('ledger-native-katex-fonts.json', 'kaTeXFonts'),
            'native-opentype': ('ledger-native-opentype.json', 'stixTwo'),
            'native-ibm-plex': ('ledger-native-ibm-plex.json', 'ibmPlex')}
-GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'))
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'))
 
 def evaluate(results_path, backend):
     ok, failures = {}, collections.Counter()
@@ -81,7 +81,7 @@ def main():
     old = json.load(open(ledger))
     changes = collections.defaultdict(list)
     for g, name in GROUPS:
-        before = {r['key']: r for r in old[name]}
+        before = {r['key']: r for r in old.get(name, [])}
         for key, e in entries[g].items():
             was = before.pop(key, None)
             if was is None:
