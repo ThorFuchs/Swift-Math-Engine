@@ -1,6 +1,7 @@
 // Renders every corpus input through the public MathMLEngine and writes one
 // result line per (source, mode). An accepted input carries the SHA-256 of its
-// markup and stylesheet, for the golden corpus (golden.py).
+// markup and stylesheet, for the golden corpus (golden.py). An input that
+// renders but reports diagnostics counts as failed (stage "diagnostics").
 // Usage: CoverageProbe <corpus.jsonl> <results.jsonl>
 import Foundation
 import SwiftMathDigest
@@ -37,6 +38,12 @@ func probe(_ inputs: [(String, String)]) -> [Result] {
         func ms() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000) }
         do {
             let document = try engine.render(source, mode: mode == "display" ? .display : .inline)
+            // A formula that renders has nothing to report; any diagnostic on
+            // an accepted input reaches users, so it counts as a failure.
+            guard document.diagnostics.isEmpty else {
+                return results.set(i, Result(source: source, mode: mode, ok: false, stage: "diagnostics",
+                                             message: document.diagnostics.map(\.message).joined(separator: " | "), milliseconds: ms()))
+            }
             let digest = Digest.hex(Digest.sha256(Data((document.markup + "\n\u{0}\n" + document.stylesheet).utf8)))
             results.set(i, Result(source: source, mode: mode, ok: true, stage: nil, message: nil, milliseconds: ms(), digest: digest, markup: ProcessInfo.processInfo.environment["SM_DUMP"] == nil ? nil : document.markup + "\n--css--\n" + document.stylesheet))
         } catch let failure as MathMLFailure {

@@ -596,3 +596,17 @@ private func onOwnThread<T: Sendable>(_ body: @escaping @Sendable () -> T) async
         #expect(String(describing: failure) == failure.message)
     }
 }
+
+/// Text longer than one shaped run (1,024 characters) draws in every font,
+/// and so does a formula drawn as its long source (1,261 characters) after
+/// exceeding the depth budget.
+@Test func longTextAndTheErrorFallbackDrawInEveryFont() throws {
+    let engine = FormulaRenderer()
+    let long = #"\text{"# + String(repeating: "a", count: 1_100) + "}"
+    let deep = String(repeating: #"\sqrt{"#, count: 180) + "x" + String(repeating: "}", count: 180)
+    for font in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+        #expect(throws: Never.self, "\(font)") { try engine.render(.init(tex: long, output: .svg(font))) }
+        let fallback = try engine.render(.init(tex: deep, output: .svg(font), options: .init(throwOnError: false)))
+        #expect(fallback.diagnostics.first?.code == .resourceExhausted, "\(font)")
+    }
+}

@@ -516,3 +516,19 @@ final class RendererRenderOptionsLinuxTests: XCTestCase {
         }
     }
 }
+
+extension FormulaRendererLinuxTests {
+    /// Text longer than one shaped run (1,024 characters) draws in every font,
+    /// and so does a formula drawn as its long source (1,261 characters) after
+    /// exceeding the depth budget.
+    func testLongTextAndTheErrorFallbackDrawInEveryFont() throws {
+        let engine = FormulaRenderer()
+        let long = #"\text{"# + String(repeating: "a", count: 1_100) + "}"
+        let deep = String(repeating: #"\sqrt{"#, count: 180) + "x" + String(repeating: "}", count: 180)
+        for font in [MathFont.kaTeXFonts, .stixTwo, .ibmPlex] {
+            XCTAssertNoThrow(try engine.render(.init(tex: long, output: .svg(font))), "\(font)")
+            let fallback = try engine.render(.init(tex: deep, output: .svg(font), options: .init(throwOnError: false)))
+            XCTAssertEqual(fallback.diagnostics.first?.code, .resourceExhausted, "\(font)")
+        }
+    }
+}

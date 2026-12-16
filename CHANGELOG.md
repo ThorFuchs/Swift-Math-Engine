@@ -4,6 +4,11 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Fixed
+
+- `MathMLEngine` no longer returns the exporter's internal notes (such as "Presentation MathML requires its exact W26 stylesheet …") in `MathMLDocument.diagnostics`. Every rendered formula carried at least one; they described the exporter's internal targets, not the formula. `diagnostics` is now empty for a formula that renders, as `RenderResult.diagnostics` already was. The MathML coverage gate counts an accepted input with diagnostics as a failure.
+- STIX Two and IBM Plex drew no text longer than 1,024 characters, such as a long `\text{…}` or a long formula shown as its source with `throwOnError: false`: the render failed at the `projection` stage with "Invalid shared text run". Longer text is now shaped in runs of 1,024 characters.
+
 ### Documentation
 
 - Guides for every product: publishing MathML on the web, placing formulas in text, rendering untrusted formulas, formulas in SwiftUI layouts, formulas of a document in an editor or language server, building a formula editor, building an in-app reference and writing a Typst document. `SwiftMathSwiftUI` has its own migration guide from 0.1.

@@ -5,7 +5,7 @@ import SwiftMathTeX
 import SwiftMathMathML
 
 /// Presentation MathML for one formula. `stylesheet` is the CSS the markup
-/// expects; `diagnostics` are non-fatal notes from the export.
+/// expects; `diagnostics` are the errors of a formula shown as its source.
 ///
 /// By default the markup carries only what browsers and `stylesheet` read.
 /// Rendering with `RenderOptions(provenance: true)` keeps the source span and node id of
@@ -18,8 +18,8 @@ public struct MathMLDocument: Hashable, Sendable {
     /// release, so a page needs to include it only once. It is empty for a
     /// formula that is shown as its source text because it did not parse.
     public let stylesheet: String
-    /// Non-fatal notes; with `throwOnError` false, the errors of a formula
-    /// that was rendered as its source text.
+    /// With `throwOnError` false, the errors of a formula that was rendered
+    /// as its source text; empty for a formula that rendered.
     public let diagnostics: [Diagnostic]
     /// The render options' macros with the formula's global definitions
     /// (`\gdef`, `\global\def`, and with `globalGroup` every definition
@@ -133,8 +133,11 @@ public struct MathMLEngine: Sendable {
     private func document(from outcome: CoreExportOutcome, provenance: Bool, macros: [String: String]) throws -> MathMLDocument {
         switch outcome {
         case .exported(let bundle):
+            // The exporter's fidelity notes describe its internal targets, not
+            // the formula, so they stay internal, as in FormulaRenderer.
+            let diagnostics = bundle.diagnostics.filter { !($0.component == .mathML && $0.code == .fidelityLoss) }
             return MathMLDocument(markup: provenance ? bundle.markup : CoreExporter.slim(bundle.markup),
-                                  stylesheet: bundle.css, diagnostics: bundle.diagnostics, macros: macros)
+                                  stylesheet: bundle.css, diagnostics: diagnostics, macros: macros)
         case .unavailable(let d), .unsupported(let d), .failed(let d):
             throw MathMLFailure(.export, "MathML export did not complete", diagnostics: d)
         }
