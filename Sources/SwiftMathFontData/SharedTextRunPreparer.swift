@@ -91,7 +91,10 @@ package enum SharedTextRunPreparer {
                     guard let leaf = nodes[first], let content = leaf.textIntent?.leafContent,
                           content.kind == .ordinary || content.kind == .space, atoms[first]?.textStyle != nil else { offset += 1; continue }
                     var group: [(NodeID, [SourceSpan], String)] = [(first, content.spans, content.logicalText)]; offset += 1
-                    while offset < children.count, let next = nodes[children[offset]],
+                    // A run holds at most 1,024 characters; longer text, such as a
+                    // long \text{…} or a formula drawn as its source after an
+                    // error, continues in the next run.
+                    while offset < children.count, group.count < 1024, let next = nodes[children[offset]],
                           let nextContent = next.textIntent?.leafContent,
                           nextContent.kind == .ordinary || nextContent.kind == .space, atoms[next.id]?.textStyle == atoms[first]?.textStyle {
                         group.append((next.id, nextContent.spans, nextContent.logicalText)); offset += 1

@@ -9,9 +9,10 @@ Convert TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
 ```swift
 import SwiftMathML
 
+var html = "<p>The function</p>\n"
 let document = try MathMLEngine().render(#"x^2 + \frac{1}{\sqrt{x}}"#, mode: .display)
-html += document.markup          // <math …>…</math>
-css = document.stylesheet        // the same for every formula of a release
+html += document.markup               // <math …>…</math>
+let css = document.stylesheet         // the same for every formula of a release
 ```
 
 To draw formulas as SVG, PDF or PNG, use `SwiftMathNative`; to show them in SwiftUI, use `SwiftMathSwiftUI`.
@@ -32,6 +33,7 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 
 ### Essentials
 
+- <doc:PublishingMathMLOnTheWeb>
 - <doc:MigratingFrom0.1>
 
 ### Rendering
@@ -56,7 +58,6 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 ### Measurements
 
 Shared with `SwiftMathNative`, whose drawn results carry metrics.
-
 
 - ``FormulaMetrics``
 - ``MathRect``

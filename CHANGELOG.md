@@ -4,6 +4,21 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Fixed
+
+- `MathMLEngine` no longer returns the exporter's internal notes (such as "Presentation MathML requires its exact W26 stylesheet …") in `MathMLDocument.diagnostics`. Every rendered formula carried at least one; they described the exporter's internal targets, not the formula. `diagnostics` is now empty for a formula that renders, as `RenderResult.diagnostics` already was. The MathML coverage gate counts an accepted input with diagnostics as a failure.
+- STIX Two and IBM Plex drew no text longer than 1,024 characters, such as a long `\text{…}` or a long formula shown as its source with `throwOnError: false`: the render failed at the `projection` stage with "Invalid shared text run". Longer text is now shaped in runs of 1,024 characters.
+- Failures caused inside the engine carry readable messages, such as "Limit exceeded: PNG dimensions or pixel limit" or "Budgets must be positive", instead of internal values such as `limitExceeded("…")` or `OpenTypeProjectionFailure(code: …)`. This applies to `RenderFailure`, `MathMLFailure`, `TypstMathFailure` and the language service's problems.
+
+### Documentation
+
+- Guides for every product: publishing MathML on the web, placing formulas in text, rendering untrusted formulas, formulas in SwiftUI layouts, formulas of a document in an editor or language server, building a formula editor, building an in-app reference and writing a Typst document. `SwiftMathSwiftUI` has its own migration guide from 0.1.
+- Every public function, initializer and subscript documents its parameters, result and errors; `Tools/API/api.py` now fails when one does not.
+- `Scripts/CI/doc-examples.py` compiles every Swift example of the README, the DocC catalogs and the documentation comments against the public API; CI runs it on Linux and macOS. Five examples that did not compile are fixed.
+- `Docs/CLI.md` is a reference for the `swift-math` command, with its exit statuses.
+- Corrections: `MathMLDocument.stylesheet` is empty for a formula shown as its source text; `links: true` (and `--links`) makes Typst links only of `\href` and `\url` that the trust policy trusts.
+- `.spi.yml` lists all seven library products for the Swift Package Index's documentation.
+
 ## 1.0.0-rc.2 (2026-12-14)
 
 The second release candidate of 1.0.0. It adds four products for editors and documents, and makes the engines' failures readable as text. The API of rc.1 is unchanged, except that `Diagnostic.Component` has a new case, `typst`: a `switch` over it without `default` needs that case.

@@ -50,7 +50,7 @@ import SwiftMathNative
             let white = try ownColors ? artifact(.init(red: 1, green: 1, blue: 1)).renderedFormula : black.renderedFormula
             drawn = (black.renderedFormula, white, ownColors, nil)
         } catch {
-            drawn = (nil, nil, false, error as? RenderFailure ?? RenderFailure(.drawing, String(describing: error)))
+            drawn = (nil, nil, false, error as? RenderFailure ?? RenderFailure(.drawing, ContractError.message(for: error)))
         }
         light = drawn.light; dark = drawn.dark; paints = drawn.paints; failure = drawn.failure
     }

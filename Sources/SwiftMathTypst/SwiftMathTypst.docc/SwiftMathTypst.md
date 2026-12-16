@@ -27,7 +27,7 @@ Typst numbers whole equations, so `\tag` is not part of the body. A single tag i
 
 ### Safety
 
-The output is embedded in documents as Typst source, so it never carries code from the formula: `#` appears only in the exporter's fixed templates, and the formula's text only as escaped characters and strings. Links from `\href` and `\url` become Typst links only when the caller asks for them.
+The output is embedded in documents as Typst source, so it never carries code from the formula: `#` appears only in the exporter's fixed templates, and the formula's text only as escaped characters and strings. Links from `\href` and `\url` become Typst links only when the caller asks for them with `links: true` and the render options' ``TrustPolicy`` trusts them.
 
 ### Fonts
 
@@ -37,6 +37,7 @@ The output is embedded in documents as Typst source, so it never carries code fr
 
 ### Essentials
 
+- <doc:WritingATypstDocument>
 - ``TypstMathEngine``
 - ``TypstMathDocument``
 - ``TypstMathFailure``

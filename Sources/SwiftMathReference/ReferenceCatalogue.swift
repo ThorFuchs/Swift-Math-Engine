@@ -13,7 +13,12 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     /// The documentation pages, in the order KaTeX's site lists them.
     public let pages: [Page]
 
-    /// A catalogue of these pages.
+    /// A catalogue of these pages. Apps use ``katexDocumentation``; this
+    /// initializer is for previews and tests.
+    ///
+    /// - Parameters:
+    ///   - katex: The KaTeX version the examples come from.
+    ///   - pages: The documentation pages, in order.
     public init(katex: String, pages: [Page]) {
         self.katex = katex
         self.pages = pages
@@ -31,6 +36,12 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         public let sections: [Section]
 
         /// A page with these sections.
+        ///
+        /// - Parameters:
+        ///   - id: A short, stable name, such as `functions`.
+        ///   - title: The page's title.
+        ///   - file: The page's Markdown file in KaTeX's repository.
+        ///   - sections: The page's sections, in order.
         public init(id: String, title: String, file: String, sections: [Section]) {
             self.id = id
             self.title = title
@@ -53,6 +64,10 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         public let groups: [Group]
 
         /// A section with these groups.
+        ///
+        /// - Parameters:
+        ///   - title: The section's heading.
+        ///   - groups: The section's groups, in order.
         public init(title: String, groups: [Group]) {
             self.title = title
             self.groups = groups
@@ -70,6 +85,10 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         public let examples: [Example]
 
         /// A group with these examples.
+        ///
+        /// - Parameters:
+        ///   - title: The group's heading, or empty.
+        ///   - examples: The group's examples, in order.
         public init(title: String, examples: [Example]) {
             self.title = title
             self.examples = examples
@@ -86,6 +105,11 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         public let line: Int
 
         /// An example with this source.
+        ///
+        /// - Parameters:
+        ///   - source: The TeX source.
+        ///   - display: Whether the page shows it in display style.
+        ///   - line: Its line in the page's Markdown file.
         public init(source: String, display: Bool, line: Int) {
             self.source = source
             self.display = display
@@ -104,8 +128,13 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         return catalogue
     }()
 
-    /// The examples of one section of a page, with their identities; none
-    /// when there is no such page or section.
+    /// The examples of one section of a page, with their identities.
+    ///
+    /// - Parameters:
+    ///   - page: The page's ``Page/id``, such as `functions`.
+    ///   - index: The section's index in the page's ``Page/sections``.
+    /// - Returns: The section's examples in order, or none when there is no
+    ///   such page or section.
     public func examples(page: String, section index: Int) -> [ReferenceExample] {
         guard let page = pages.first(where: { $0.id == page }), page.sections.indices.contains(index) else { return [] }
         let section = page.sections[index]
@@ -134,6 +163,9 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     /// A command matches only as a whole name: `\to` does not match
     /// `\top`. A name without a backslash matches the environment of that
     /// name, as in `\begin{cases}`. Symbols such as `\{` match as written.
+    ///
+    /// - Parameter name: A command with its backslash, or an environment's name.
+    /// - Returns: The matching examples, or none for an empty name.
     public func examples(using name: String) -> [ReferenceExample] {
         guard !name.isEmpty else { return [] }
         return allExamples.filter { Self.source($0.source, uses: name) }
@@ -141,6 +173,11 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
 
     /// Whether a TeX source uses a command or an environment, with the
     /// matching rules of ``examples(using:)``.
+    ///
+    /// - Parameters:
+    ///   - source: A TeX source.
+    ///   - name: A command with its backslash, or an environment's name.
+    /// - Returns: True when the source uses it.
     public static func source(_ source: String, uses name: String) -> Bool {
         guard name.hasPrefix("\\") else { return source.contains("\\begin{\(name)}") }
         let letters = name.dropFirst().allSatisfy(\.isLetter) && name.count > 1
@@ -171,7 +208,16 @@ public struct ReferenceExample: Identifiable, Hashable, Sendable {
     /// The title of its group, or empty.
     public let group: String
 
-    /// An example with this identity and source.
+    /// An example with this identity and source. The catalogue makes these;
+    /// this initializer is for previews and tests.
+    ///
+    /// - Parameters:
+    ///   - id: A stable identity, unique in the catalogue.
+    ///   - source: The TeX source.
+    ///   - display: Whether the documentation shows it in display style.
+    ///   - page: The id of its page.
+    ///   - section: The title of its section.
+    ///   - group: The title of its group, or empty.
     public init(id: String, source: String, display: Bool, page: String, section: String, group: String) {
         self.id = id
         self.source = source

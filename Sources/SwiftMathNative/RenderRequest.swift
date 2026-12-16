@@ -48,6 +48,12 @@ public struct RGBAColor: Sendable {
     /// The opacity, from 0 (clear) to 1 (opaque).
     public let alpha: Double
     /// A color from its components, each in `0...1`.
+    ///
+    /// - Parameters:
+    ///   - red: The red component.
+    ///   - green: The green component.
+    ///   - blue: The blue component.
+    ///   - alpha: The opacity, from 0 (clear) to 1 (opaque).
     public init(red: Double, green: Double, blue: Double, alpha: Double = 1) {
         self.red = red; self.green = green; self.blue = blue; self.alpha = alpha
     }
@@ -81,6 +87,11 @@ public struct MathFontData: Sendable {
     /// The bytes of the STIX Two Text faces, by face.
     public let textFaces: [TextFace: Data]
     /// Font data from the math face and any text faces.
+    ///
+    /// - Parameters:
+    ///   - math: The bytes of `STIXTwoMath-Regular.otf`, or `nil` to supply
+    ///     no math face.
+    ///   - textFaces: The bytes of the STIX Two Text faces you supply, by face.
     public init(math: Data?, textFaces: [TextFace: Data] = [:]) {
         self.math = math; self.textFaces = textFaces
     }
@@ -134,6 +145,24 @@ public struct RenderRequest: Sendable {
 
     /// A request for one formula. Only `tex` and `output` are required; the
     /// other values are KaTeX's defaults or drawing defaults.
+    ///
+    /// ```swift
+    /// let request = RenderRequest(tex: #"\sqrt{2}"#, mode: .display, output: .png(.ibmPlex, pixelsPerPoint: 3))
+    /// ```
+    ///
+    /// The renderer checks the ranges when it renders, not here.
+    ///
+    /// - Parameters:
+    ///   - source: The TeX source of the formula, without math delimiters such as `$`.
+    ///   - mode: Inline or display style.
+    ///   - output: The format of the result and the fonts it is drawn with.
+    ///   - pointSize: The font size in points, from 1 to 512.
+    ///   - padding: Space around the formula in points, from 0 to 1,024.
+    ///   - foreground: The color of glyphs and rules.
+    ///   - background: The color behind the formula; a PDF needs a clear one.
+    ///   - maxPixels: The most pixels a PNG may have, from 1 to 67,108,864.
+    ///   - budgets: The limits of this render.
+    ///   - options: KaTeX's render options, such as `macros`, `throwOnError` and `trust`.
     public init(tex source: String, mode: MathMode = .inline, output: OutputFormat,
                 pointSize: Double = 20, padding: Double = 2,
                 foreground: RGBAColor = .black, background: RGBAColor = .clear,

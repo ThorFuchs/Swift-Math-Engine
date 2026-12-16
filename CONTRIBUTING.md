@@ -33,6 +33,7 @@ Run the checks CI runs. Each one fails with a list of what changed:
 | KaTeX parity | `python3 Tools/Parity/parity.py` | macOS |
 | Public API and its documentation comments | `python3 Tools/API/api.py` | Linux, macOS |
 | DocC documentation | `bash Scripts/CI/docs.sh` | Linux, macOS |
+| Swift examples of the documentation compile | `python3 Scripts/CI/doc-examples.py` | Linux, macOS |
 | No unchecked trap sites | `python3 Scripts/CI/crash-sites.py` | Linux |
 | Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
 
@@ -49,7 +50,7 @@ When a change is meant to alter what a gate records, update the record in the sa
 - **One grammar.** TeX goes through one parser, and features are added there, not in a parallel path ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)).
 - **KaTeX is the reference.** Port KaTeX's behaviour and constants, and cite the KaTeX source you followed in a comment. Code ported from KaTeX keeps its MIT notice (see [NOTICE](NOTICE)).
 - **Tests.** Every bug fix gets a test that failed before it. Test inputs go to `Tests/Fixtures`. Tests must not write into the checkout.
-- **Documentation.** Every public declaration has a documentation comment, and DocC builds without warnings. The product overviews are in `Sources/<Module>/<Module>.docc`.
+- **Documentation.** Every public declaration has a documentation comment; a function, initializer or subscript also documents its parameters (`- Parameters:`), its result (`- Returns:`) and what it throws (`- Throws:`), which `Tools/API/api.py` checks. DocC builds without warnings. The product overviews and guides are in `Sources/<Module>/<Module>.docc`; a new guide goes in the overview's *Topics*. Every ```` ```swift ```` block in the README, the catalogs and documentation comments must compile, as the inside of a function, with its own `import` lines in the README; mark a block that cannot, such as a manifest fragment, with `<!-- doc-examples: skip -->` on the line before. Write in English, in short declarative sentences, and say what something does rather than how it is built.
 - **Changelog.** Note user-visible changes under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
 - **Fonts and data.** Bundled fonts are unmodified, pinned and hash-checked. Changing them needs a discussion first.
 

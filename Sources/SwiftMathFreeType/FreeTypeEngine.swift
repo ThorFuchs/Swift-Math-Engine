@@ -263,6 +263,6 @@ package final class FreeTypeEngine {
     }
     private func stage<T>(_ stage: Stage, _ body: () throws -> T) throws -> T {
         do { return try body() } catch let failure as Failure { throw failure }
-        catch { throw Failure(stage, String(describing: error)) }
+        catch { throw Failure(stage, ContractError.message(for: error)) }
     }
 }

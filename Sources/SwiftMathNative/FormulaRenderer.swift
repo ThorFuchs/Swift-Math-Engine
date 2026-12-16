@@ -50,7 +50,7 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
 /// let request = RenderRequest(tex: #"\int_0^1 x^2\,dx"#, mode: .display,
 ///                               output: .png(.kaTeXFonts, pixelsPerPoint: 2))
 /// let result = try FormulaRenderer().render(request)
-/// try result.data.write(to: url)
+/// try result.data.write(to: URL(fileURLWithPath: "integral.png"))
 /// ```
 ///
 /// A render runs synchronously on the calling thread. The fonts it opens stay
@@ -360,7 +360,7 @@ public struct FormulaRenderer: Sendable {
     private func cancelled() throws { if withUnsafeCurrentTask(body: { $0?.isCancelled ?? false }) { throw RenderFailure(.cancelled, "Request cancelled") } }
     private func stage<T>(_ stage: RenderFailure.Stage, _ body: () throws -> T) throws -> T {
         do { return try body() } catch let failure as RenderFailure { throw failure }
-        catch { throw RenderFailure(stage, String(describing: error)) }
+        catch { throw RenderFailure(stage, ContractError.message(for: error)) }
     }
 }
 #endif

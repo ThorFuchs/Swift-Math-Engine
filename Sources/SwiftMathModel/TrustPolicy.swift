@@ -17,8 +17,17 @@ public struct TrustPolicy: Sendable, Hashable, Codable {
     /// `_relative` for a URL without one. Nil allows every valid protocol.
     public var protocols: Set<String>?
 
-    /// A policy that trusts `commands`, each one of ``trustableCommands``, and
-    /// for links the `protocols`; nil allows every valid protocol.
+    /// A policy that trusts some commands and, for links, some protocols.
+    ///
+    /// ```swift
+    /// let policy = TrustPolicy(commands: [#"\href"#], protocols: ["https"])
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - commands: The trusted commands, each one of ``trustableCommands``.
+    ///   - protocols: For `\href` and `\url`: the allowed protocols in lower
+    ///     case, with `_relative` for a URL without one; `nil` allows every
+    ///     valid protocol.
     public init(commands: Set<String>, protocols: Set<String>? = nil) {
         self.commands = commands; self.protocols = protocols
     }
