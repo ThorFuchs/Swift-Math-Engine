@@ -7,6 +7,7 @@
 /// the SIL Open Font License.
 ///
 /// ```swift
+/// let body = try TypstMathEngine().render(#"e^{i\pi} = -1"#, mode: .display).markup
 /// let source = TypstFontPreset.ibmPlex.preamble + "\n" + body
 /// ```
 public enum TypstFontPreset: String, CaseIterable, Hashable, Sendable {

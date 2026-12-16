@@ -80,6 +80,8 @@ jobs:
           if-no-files-found: ignore
       - name: DocC documentation
         run: bash Scripts/CI/docs.sh
+      - name: Swift examples of the documentation compile
+        run: python3 Scripts/CI/doc-examples.py
   coverage:
     name: KaTeX coverage gate (Linux)
     runs-on: ubuntu-24.04
@@ -174,6 +176,8 @@ jobs:
           if-no-files-found: ignore
       - name: DocC documentation
         run: bash Scripts/CI/docs.sh
+      - name: Swift examples of the documentation compile (with SwiftUI and AppKit)
+        run: python3 Scripts/CI/doc-examples.py
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
     needs: changes

@@ -79,6 +79,7 @@ extension TypstMathFailure: LocalizedError, CustomStringConvertible {
 /// Converts TeX to native Typst math, as KaTeX 0.19.1 reads it, on every platform.
 ///
 /// ```swift
+/// var source = "The quotient\n"
 /// let document = try TypstMathEngine().render(#"\frac{a}{b}"#, mode: .display)
 /// source += document.markup    // $ frac(a, b) $
 /// ```
@@ -113,8 +114,9 @@ public struct TypstMathEngine: Sendable {
     ///   - options: KaTeX's render options.
     ///   - budgets: Limits on the work of this render.
     ///   - policy: Whether approximations are exported or fail the render.
-    ///   - links: Whether `\href` and `\url` become Typst links. Off by
-    ///     default: the content is exported and the target dropped.
+    ///   - links: Whether `\href` and `\url` become Typst links, when
+    ///     `options.trust` trusts them. Off by default: the content is
+    ///     exported and the target dropped.
     /// - Returns: The Typst math, its fidelity and any notes.
     /// - Throws: ``TypstMathFailure`` when the options are invalid, when the
     ///   source is rejected and `options.throwOnError` is true, or when the

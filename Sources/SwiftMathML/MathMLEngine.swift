@@ -15,7 +15,8 @@ public struct MathMLDocument: Hashable, Sendable {
     /// The `<math>` element, ready to embed in HTML.
     public let markup: String
     /// The CSS the markup needs. It is the same for every formula of a
-    /// release, so a page needs to include it only once.
+    /// release, so a page needs to include it only once. It is empty for a
+    /// formula that is shown as its source text because it did not parse.
     public let stylesheet: String
     /// Non-fatal notes; with `throwOnError` false, the errors of a formula
     /// that was rendered as its source text.
@@ -59,6 +60,7 @@ extension MathMLFailure: LocalizedError, CustomStringConvertible {
 /// Converts TeX to Presentation MathML, as KaTeX 0.19.1 does, on every platform.
 ///
 /// ```swift
+/// var html = "<p>The quotient</p>\n"
 /// let document = try MathMLEngine().render(#"\frac{a}{b}"#, mode: .display)
 /// html += document.markup
 /// ```

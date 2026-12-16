@@ -50,7 +50,7 @@ func withHeadlessResource<Value>(_ work: () throws -> Value, close: () throws ->
 /// let request = RenderRequest(tex: #"\int_0^1 x^2\,dx"#, mode: .display,
 ///                               output: .png(.kaTeXFonts, pixelsPerPoint: 2))
 /// let result = try FormulaRenderer().render(request)
-/// try result.data.write(to: url)
+/// try result.data.write(to: URL(fileURLWithPath: "integral.png"))
 /// ```
 ///
 /// A render runs synchronously on the calling thread. The fonts it opens stay

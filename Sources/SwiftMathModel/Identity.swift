@@ -128,12 +128,22 @@ public struct EngineBudgets: Codable, Hashable, Sendable {
     /// The most glyphs, rules and paths in a native drawing.
     public var drawOperations: Int
     /// Budgets with the given limits; the defaults suit formulas from untrusted sources.
+    ///
+    /// - Parameters:
+    ///   - sourceBytes: The longest source, in UTF-8 bytes.
+    ///   - tokens: The most tokens the lexer produces.
+    ///   - expansionSteps: The most macro expansions.
+    ///   - nodes: The most nodes in the formula tree.
+    ///   - depth: The deepest nesting of groups and structures.
+    ///   - drawOperations: The most glyphs, rules and paths in a native drawing.
     public init(sourceBytes: Int = 65_536, tokens: Int = 16_384, expansionSteps: Int = 1_000,
                 nodes: Int = 16_384, depth: Int = 128, drawOperations: Int = 65_536) {
         self.sourceBytes = sourceBytes; self.tokens = tokens; self.expansionSteps = expansionSteps
         self.nodes = nodes; self.depth = depth; self.drawOperations = drawOperations
     }
-    /// Throws ``ContractError/invalid(_:)`` unless every limit is positive.
+    /// Checks that every limit is positive. The engines call it before a render.
+    ///
+    /// - Throws: ``ContractError/invalid(_:)`` when a limit is zero or negative.
     public func validate() throws {
         guard [sourceBytes, tokens, expansionSteps, nodes, depth, drawOperations].allSatisfy({ $0 > 0 }) else {
             throw ContractError.invalid("Budgets must be positive")

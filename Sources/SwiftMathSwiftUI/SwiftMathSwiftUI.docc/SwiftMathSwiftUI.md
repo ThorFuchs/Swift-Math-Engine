@@ -37,9 +37,14 @@ if let formula = result.renderedFormula {
 
 ``RenderedFormula/viewport`` gives the frame and the baseline, for placing the formula in your own layout.
 
-This module re-exports `SwiftMathNative`. It is available on macOS and iOS. Code written for 0.1 needs two changes: `MathView(_:backend:)` takes `font:`, with `.stixTwo` for `.openType`, and `MathDisplayListView(artifact:accessibilityDescription:)` is `RenderedFormulaView(_:accessibilityLabel:tintsWithPrimary:)`.
+This module re-exports `SwiftMathNative`. It is available on macOS and iOS. Code written for 0.1 needs a few renames: see <doc:MigratingFrom0.1>.
 
 ## Topics
+
+### Essentials
+
+- <doc:FormulasInSwiftUILayouts>
+- <doc:MigratingFrom0.1>
 
 ### Views
 
