@@ -52,9 +52,11 @@ extension CompatibilityParser {
             guard case .atom(let physical, _, _, _) = node.kind, node.delimiterIntent == nil else { continue }
             let source = node.fontRecipe?.source.text ?? physical
             let normalized = source.replacingOccurrences(of: "−", with: "-").replacingOccurrences(of: "∗", with: "*")
-            guard let glyph = registry.operatorNameGlyph(sourceText: source, normalizedText: normalized, face: .mainRegular) else {
-                throw TeXFailure(code: .unsupportedFeature, message: "No selected exact operator-name leaf recipe", range: span(of: id).start..<span(of: id).end)
-            }
+            // operatorname.ts turns only leaves with text into upright text;
+            // an operator such as \sum, or a symbol that Main Regular does not
+            // draw as text, keeps its own form, as a fraction does.
+            guard node.operatorIntent == nil,
+                  let glyph = registry.operatorNameGlyph(sourceText: source, normalizedText: normalized, face: .mainRegular) else { continue }
             try builder.replace(.init(id: id, kind: .atom(text: source, role: .text, atomClass: .ordinary, variant: .normal),
                 origin: node.origin, operatorNameAtom: .init(sourceText: source, normalizedText: normalized,
                     owner: owner, glyphRecipeID: glyph.id)))

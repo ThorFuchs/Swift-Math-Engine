@@ -17,10 +17,10 @@ package enum SharedTextRunPreparer {
         }
     }
 
-    /// One ASCII letter with a combining mark; authored i and j become the
-    /// dotless letters before an above or below mark.
+    /// One ASCII or dotless letter with a combining mark; authored i and j
+    /// become the dotless letters before an above or below mark.
     package static func accentString(base: UInt32, command: TextAccentCommand) throws -> String {
-        guard ((65...90).contains(base) || (97...122).contains(base)),
+        guard ((65...90).contains(base) || (97...122).contains(base) || base == 0x0131 || base == 0x0237),
               let scalar = command.combiningScalar, let mark = UnicodeScalar(scalar),
               let letter = UnicodeScalar(base == 105 ? 0x0131 : base == 106 ? 0x0237 : base) else {
             throw ContractError.invalid("Unselected expanded accent")

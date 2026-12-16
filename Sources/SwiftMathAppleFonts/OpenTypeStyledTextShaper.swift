@@ -58,7 +58,7 @@ package final class OpenTypeStyledTextShaper {
     /// Expanded selection maps authored i/j to the pinned dotless text glyph
     /// before positioning an above/below combining mark.
     package func shapeExpandedAccent(base: UInt32, command: TextAccentCommand) throws -> Run {
-        guard ((65...90).contains(base) || (97...122).contains(base)),
+        guard ((65...90).contains(base) || (97...122).contains(base) || base == 0x0131 || base == 0x0237),
               let scalar = command.combiningScalar, let mark = UnicodeScalar(scalar),
               let letter = UnicodeScalar(base == 105 ? 0x0131 : base == 106 ? 0x0237 : base) else {
             throw ContractError.invalid("Unselected expanded accent")

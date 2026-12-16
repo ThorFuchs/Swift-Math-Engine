@@ -4,7 +4,9 @@ import SwiftMathML
 
 /// Inputs from KaTeX 0.19.1's own tests (katex-spec.ts, ss_data.yaml) that the
 /// engine rejected or accepted against KaTeX: \begingroup scopes, \def in a
-/// script, \cr followed by a bracket, and row distances in every TeX unit.
+/// script, \cr followed by a bracket, row distances in every TeX unit,
+/// operators and fractions in \operatorname, mixed table rules, boxes and
+/// accents in text.
 final class KaTeXGroupsAndRowsTests: XCTestCase {
     private func markup(_ tex: String, mode: MathMode = .display) throws -> String {
         let markup = try MathMLEngine().render(tex, mode: mode).markup
@@ -64,5 +66,31 @@ final class KaTeXGroupsAndRowsTests: XCTestCase {
         // The number of a size does not run on into a unit after \relax.
         XCTAssertNotNil(message(#"\kern2\relax em"#))
         XCTAssertNoThrow(try markup(#"\kern2em"#))
+    }
+
+    func testOperatorNameKeepsOperatorsAndUnknownLeaves() throws {
+        for tex in [#"\operatorname{x*Π∑\Pi\sum\frac a b}"#, #"\operatorname*{x*Π∑\Pi\sum\frac a b}\limits_y x"#] {
+            let output = try markup(tex)
+            XCTAssertTrue(output.contains("<mfrac>"), tex)
+            XCTAssertTrue(output.contains(#"<mo largeop="true""#), tex)
+        }
+    }
+
+    func testRepeatedRulesOfMixedStyleAreAccepted() throws {
+        // KaTeX's MathML keeps the first rule's style at a boundary.
+        XCTAssertNoThrow(try markup(#"\begin{array}{|rl:c||}a&b&c\\ \hline \hdashline d&e&f\end{array}"#))
+        XCTAssertNoThrow(try markup(#"\begin{array}{c::c|||c}a&b&c\\ \hline\hline\hline d&e&f\end{array}"#))
+    }
+
+    func testPhantomsAndReflectionInsideText() throws {
+        XCTAssertTrue(try markup(#"\text{a \phantom{123}} b"#).contains("<mphantom>"))
+        for tex in [#"\text{\reflectbox{abc}}"#, #"\text{a\hphantom{12}b\smash{y}}"#, #"\text{\vphantom{y}x}"#] {
+            XCTAssertNoThrow(try markup(tex), tex)
+        }
+    }
+
+    func testTextAccentsOnDotlessLetters() throws {
+        XCTAssertTrue(try markup(#"\text{\'\i}"#).contains("ı"))
+        XCTAssertTrue(try markup(#"\text{\^{\j}}"#).contains("ȷ"))
     }
 }

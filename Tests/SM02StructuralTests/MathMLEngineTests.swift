@@ -174,7 +174,9 @@ final class MathMLEngineTests: XCTestCase {
         XCTAssertTrue(columns.stylesheet.contains(#"[data-swiftmath-rule-left="double"] { border-left: 0.24em double currentColor; }"#))
         let rows = try MathMLEngine().render(#"\begin{matrix}a\\\hline\hline b\end{matrix}"#, mode: .display)
         XCTAssertTrue(rows.markup.contains(#"data-swiftmath-rule-top="double""#))
-        XCTAssertThrowsError(try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display))
+        // Three rules keep the first rule's style, as in KaTeX's own MathML.
+        let triple = try MathMLEngine().render(#"\begin{array}{l|||c}a&b\end{array}"#, mode: .display)
+        XCTAssertTrue(triple.markup.contains(#"data-swiftmath-rule-left="solid""#))
         // Documents without these carriers keep the earlier stylesheet bytes.
         let plain = try MathMLEngine().render(#"\begin{array}{l|c}a&b\end{array}"#, mode: .display)
         XCTAssertFalse(plain.stylesheet.contains("double"))

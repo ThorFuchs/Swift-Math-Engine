@@ -162,10 +162,10 @@ enum CoreW26TableRules {
                 }
                 result[rule.boundary, default: []].append(rule.style)
             }
-            return try result.mapValues { styles in
-                if styles.count == 1 { return styles[0].rawValue }
-                if styles == [.solid, .solid] { return "double" }
-                throw Failure(message: "W26 table-rule policy supports one rule per boundary, or two solid rules as a double rule; other repeated rules are retained as unsupported")
+            // Two solid rules draw as a double rule. Any other repetition keeps
+            // the style of its first rule, as KaTeX's own MathML (array.ts) does.
+            return result.mapValues { styles in
+                styles == [.solid, .solid] ? "double" : styles[0].rawValue
             }
         }
         let horizontal = try collect(authoring.horizontalRules, maximum: rows.count)

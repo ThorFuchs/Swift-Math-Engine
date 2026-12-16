@@ -14,11 +14,12 @@ final class TeXTextFrame: TeXParseFrame {
     }
     /// Commands KaTeX reads alike in text and math: each is parsed as math
     /// and kept in the text as an implicit math transition.
-    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox",
+    static let embeddedCommands: Set<String> = ["\\kern", "\\hskip", "\\raisebox", "\\rule", "\\hbox", "\\reflectbox",
         "\\,", "\\:", "\\;", "\\!", "\\>", "\\quad", "\\qquad", "\\enspace", "\\thinspace", "\\medspace",
         "\\thickspace", "\\negthinspace", "\\negmedspace", "\\negthickspace", "\\enskip"]
     /// KaTeX's enclosures and laps that text allows: their argument stays text.
-    static let textBoxes: Set<String> = ["\\sout", "\\cancel", "\\bcancel", "\\xcancel", "\\llap", "\\rlap", "\\clap"]
+    static let textBoxes: Set<String> = ["\\sout", "\\cancel", "\\bcancel", "\\xcancel", "\\llap", "\\rlap", "\\clap",
+        "\\phantom", "\\hphantom", "\\vphantom", "\\smash"]
     let command: TextStyleCommand
     let outerStyle: TextStyleIntent
     let depth: Int
@@ -114,9 +115,12 @@ final class TeXTextFrame: TeXParseFrame {
                 guard p.cursor + 1 == p.limit else {
                     throw p.failure(.unsupportedFeature, "Text accent candidate requires one literal ASCII letter")
                 }
-                let baseToken = p.tokens[p.cursor], baseText = p.text(at: p.cursor)
+                // A letter, or the dotless \i and \j (symbols.ts), which keep
+                // their own letters under the accent, as in KaTeX.
+                let baseToken = p.tokens[p.cursor], baseSpelling = p.text(at: p.cursor)
+                let baseText = ["\\i": "\u{0131}", "\\j": "\u{0237}"][baseSpelling] ?? baseSpelling
                 guard baseText.unicodeScalars.count == 1, baseText.unicodeScalars.allSatisfy({
-                    (65...90).contains($0.value) || (97...122).contains($0.value)
+                    (65...90).contains($0.value) || (97...122).contains($0.value) || [0x0131, 0x0237].contains($0.value)
                 }) else { throw p.failure(.unsupportedFeature, "Text accent candidate requires one literal ASCII letter") }
                 let baseSpan = try source.span(baseToken.spellingRange)
                 let leaf = try p.builder.append(.atom(text: baseText, role: .text, atomClass: .ordinary, variant: .normal),
