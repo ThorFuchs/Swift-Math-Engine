@@ -1,6 +1,10 @@
 # Changelog
 
-This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version. Release candidates of 1.0.0 may still change it.
+This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
+
+## 1.0.0 (2026-12-17)
+
+The first stable release. It is 1.0.0-rc.3 without changes: its public API, recorded in `Docs/API/`, is now stable, and from here on a change that breaks it needs a new major version. CHANGELOG.md lists the changes since 0.1.0 under its three release candidates: one failure type and homogeneous API (rc.3), Typst export and the editor products (rc.2), and the first complete API (rc.1).
 
 ## 1.0.0-rc.3 (2026-12-16)
 

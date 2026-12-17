@@ -8,7 +8,7 @@ Include the input that triggers the problem (the TeX source, the render options 
 
 ## Supported versions
 
-Fixes go into the latest release. Until 1.0.0 that is the latest release candidate; after 1.0.0, the latest minor release of the current major version.
+Fixes go into the latest minor release of the current major version, 1.x.
 
 ## What counts as a vulnerability
 
