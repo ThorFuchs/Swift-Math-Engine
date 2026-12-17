@@ -112,7 +112,8 @@ package enum OpenTypeObservedPreparation {
         guard let physicalRoleData, let decorationRoleData else {
             throw ContractError.invalid("Unadmitted OpenType resource/batch")
         }
-        let accentRoles = try OpenTypeAccentRoleInventory(data: data, gsubTable: OpenTypeSFNT(bytes: Array(bytes)).table("GSUB"), rolesData: physicalRoleData)
+        let gsub = try OpenTypeSFNT(bytes: Array(bytes)).table("GSUB")
+        let accentRoles = try OpenTypeAccentRoleInventory(data: data, gsubTable: gsub, rolesData: physicalRoleData)
         let decorationRoles = try OpenTypeDecorationRoleInventory(data: data, rolesData: decorationRoleData)
         let inventory = try OpenTypeStructuralFontInventory(data: data, profile: profile)
         let physicalGlyphs = Set(inventory.physicalGlyphs + accentRoles.physicalGlyphs + decorationRoles.physicalGlyphs)
@@ -121,11 +122,23 @@ package enum OpenTypeObservedPreparation {
         // The accents of the living grammar beyond the frozen envelope, from the font's own cmap.
         var latestGlyphs: [UInt32: GlyphID] = [:]
         for scalar in OpenTypeLatestAccents.scalars { if let glyph = try? data.glyph(for: scalar) { latestGlyphs[scalar] = glyph } }
-        let measured = Set(physicalGlyphs + latestGlyphs.values).sorted { $0.rawValue < $1.rawValue }
+        // The script-style variants of the primes, from the font's own GSUB.
+        var primeGlyphs = Set<GlyphID>()
+        for scalar in OpenTypeScriptPrimes.scalars { if let glyph = try? data.glyph(for: scalar) { primeGlyphs.insert(glyph) } }
+        let primeAlternates = try OpenTypeScriptStyleVariants.alternates(of: primeGlyphs, gsub: gsub,
+                                                                         glyphCount: Int(data.resource.glyphCount))
+        let measured = Set(physicalGlyphs + latestGlyphs.values + primeAlternates.values.flatMap { $0 })
+            .sorted { $0.rawValue < $1.rawValue }
         let physical = Dictionary(uniqueKeysWithValues: try measure(measured).map { ($0.glyph, $0) })
         let latestAccents = try latestGlyphs.mapValues { glyph -> OpenTypeGlyphMeasurement in
             guard let measurement = physical[glyph] else { throw ContractError.invalid("Missing latest accent observation") }
             return measurement
+        }
+        let scriptPrimes = try primeAlternates.mapValues { alternates in
+            try alternates.map { glyph -> OpenTypeGlyphMeasurement in
+                guard let measurement = physical[glyph] else { throw ContractError.invalid("Missing script prime observation") }
+                return measurement
+            }
         }
         var glyphs: [UInt32: OpenTypeGlyphMeasurement] = [:]
         for record in scalars {
@@ -137,6 +150,6 @@ package enum OpenTypeObservedPreparation {
         let closure = try FontClosure(resolution: .openTypeMath(identity), fonts: [identity.font], stage: .observed)
         return try .init(identity: identity, closure: closure, data: data, ownerIdentity: ownerIdentity, glyphs: glyphs,
                          profile: profile, physicalGlyphs: physical, accentRoles: accentRoles, decorationRoles: decorationRoles,
-                         latestAccents: latestAccents)
+                         latestAccents: latestAccents, scriptPrimes: scriptPrimes)
     }
 }

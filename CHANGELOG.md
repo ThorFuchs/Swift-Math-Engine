@@ -2,6 +2,14 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## 1.0.1 (2026-12-17)
+
+A patch release: primes in STIX Two and IBM Plex.
+
+### Fixed
+
+- STIX Two and IBM Plex drew primes in a superscript tiny and far too high: `f'(x)`, `a''`, `a^{\prime}` and `x^{y'}`. An OpenType math font draws its prime (U+2032) already raised and small, ready to sit beside the nucleus; the engine raised and shrank it a second time. In script and scriptscript style, primes (U+2032 to U+2034, U+2057) now take the font's script-style variant from its `ssty` feature, as TeX engines with OpenType math fonts do: STIX Two's `minute.ssty` and `minute.ssty2`, IBM Plex Math's `uni2032.ssty1`. The KaTeX fonts, MathML and Typst are unchanged; the native goldens of STIX Two and IBM Plex change for the inputs with primes.
+
 ## 1.0.0 (2026-12-17)
 
 The first stable release. It is 1.0.0-rc.3 without changes: its public API, recorded in `Docs/API/`, is now stable, and from here on a change that breaks it needs a new major version. CHANGELOG.md lists the changes since 0.1.0 under its three release candidates: one failure type and homogeneous API (rc.3), Typst export and the editor products (rc.2), and the first complete API (rc.1).
