@@ -5,7 +5,7 @@ import SwiftMathOpenTypeResources
 @testable import SwiftMathFontData
 
 final class OpenTypeScriptStyleVariantTests: XCTestCase {
-    private func alternates(_ face: OpenTypeMathFace) throws -> (prime: GlyphID, alternates: [GlyphID]?) {
+    private func alternates(_ face: OpenTypeMathFace) throws -> (prime: SwiftMathModel.GlyphID, alternates: [SwiftMathModel.GlyphID]?) {
         let bytes = Array(try OpenTypeMathResources.mathData(face))
         let identity = try OpenTypeMathResourceIdentity.packaged(face)
         let data = try OpenTypeFontData(bytes: bytes, resource: identity.font, mathSHA256: identity.mathSHA256)
