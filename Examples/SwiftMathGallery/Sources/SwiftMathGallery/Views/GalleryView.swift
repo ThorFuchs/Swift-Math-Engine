@@ -1,12 +1,19 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 /// The whole gallery: KaTeX's documentation in the sidebar, its examples drawn
 /// live by SwiftMath in the detail, a playground for your own formulas, and an
 /// inspector that measures whatever you pick.
 public struct GalleryView: View {
-    @State private var model = GalleryModel()
+    @State private var model: GalleryModel
 
-    public init() {}
+    /// The gallery, on the scene that the `GalleryScene` launch argument names,
+    /// or on its home page.
+    public init() {
+        _model = State(initialValue: GalleryModel(scene: GalleryScene.launch))
+    }
 
     public var body: some View {
         NavigationSplitView {
@@ -24,6 +31,14 @@ public struct GalleryView: View {
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search commands")
         .toolbar { GalleryToolbar(model: model) }
         .focusedSceneValue(\.galleryModel, model)
+        #if os(iOS)
+        .task {
+            // Screenshots of an iPad show the sidebar beside the detail, as on a Mac.
+            guard GalleryScene.launch != nil, UIDevice.current.userInterfaceIdiom == .pad,
+                  let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+        }
+        #endif
     }
 }
 
