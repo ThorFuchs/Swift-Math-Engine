@@ -23,7 +23,8 @@ struct HomeView: View {
         .background { AuroraBackground().ignoresSafeArea() }
         .navigationTitle("Home")
         .task(id: reduceMotion) {
-            guard !reduceMotion else { return }
+            // A screenshot shows the first formula, not one halfway to the next.
+            guard !reduceMotion, GalleryScene.launch == nil else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(6))
                 guard !Task.isCancelled else { return }

@@ -6,7 +6,8 @@
 #
 #   bash Examples/SwiftMathGallery/Scripts/screenshots.sh
 #
-# DEVICE_TYPE picks the simulated device (default: the newest 13-inch iPad Pro).
+# DEVICE_TYPE picks the simulated device by identifier (default: the newest
+# 13-inch iPad Pro). The simulator takes about 3 GB of free disk space.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -15,7 +16,7 @@ work="$(mktemp -d)"
 scenes=(home examples compare playground inspector)
 bundle=org.swiftmath.gallery
 
-device_type="${DEVICE_TYPE:-$(xcrun simctl list devicetypes | sed -n 's/^\(iPad Pro 13-inch[^(]*\) (\(.*\))$/\2/p' | tail -1)}"
+device_type="${DEVICE_TYPE:-$(xcrun simctl list devicetypes | grep -o 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-Pro-13-inch[^)]*' | sort -V | tail -1)}"
 [[ -n "$device_type" ]] || { echo "No 13-inch iPad Pro simulator; set DEVICE_TYPE." >&2; exit 1; }
 runtime="$(xcrun simctl list runtimes | sed -n 's/^iOS 27.* - \(com\.apple\.CoreSimulator\.SimRuntime\.iOS-27[^ ]*\)$/\1/p' | tail -1)"
 [[ -n "$runtime" ]] || { echo "No iOS 27 simulator runtime." >&2; exit 1; }
@@ -37,11 +38,14 @@ xcrun simctl install "$udid" "$app"
 
 mkdir -p "$out"
 for appearance in light dark; do
+    # The system appearance colours the status bar; the app takes its own
+    # from -GalleryAppearance, which holds whatever the simulator does.
     xcrun simctl ui "$udid" appearance "$appearance"
     for scene in "${scenes[@]}"; do
         xcrun simctl terminate "$udid" "$bundle" >/dev/null 2>&1 || true
-        xcrun simctl launch "$udid" "$bundle" -GalleryScene "$scene" >/dev/null
-        # Rotation, the first renders and the glass settle within a few seconds.
+        xcrun simctl launch "$udid" "$bundle" -GalleryScene "$scene" -GalleryAppearance "$appearance" \
+            -AppleLanguages "(en)" -AppleLocale en_US >/dev/null
+        # The first renders and the glass settle within a few seconds.
         sleep "${SETTLE:-8}"
         xcrun simctl io "$udid" screenshot --type=png "$out/$scene-$appearance.png" >/dev/null
         echo "  $scene-$appearance.png"

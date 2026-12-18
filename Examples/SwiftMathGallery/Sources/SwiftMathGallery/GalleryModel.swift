@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 /// The gallery's state: what is selected, how formulas are drawn, and the
 /// sources the reader has edited. Edits live only in the running app.
@@ -131,13 +132,25 @@ struct InspectedFormula: Hashable, Sendable {
 
 /// A view of the gallery that a screenshot shows. Launch the app with
 /// `-GalleryScene playground` (or `home`, `examples`, `compare`, `inspector`)
-/// to open it on that scene; `Examples/SwiftMathGallery/Scripts/screenshots.sh`
-/// does this for the README's screenshots.
+/// to open it on that scene, and `-GalleryAppearance dark` (or `light`) for
+/// that appearance; `Examples/SwiftMathGallery/Scripts/screenshots.sh` does
+/// this for the README's screenshots. In a scene, the home page's formulas
+/// hold still.
 public enum GalleryScene: String, CaseIterable, Sendable {
     case home, examples, compare, playground, inspector
 
     /// The scene named by the `GalleryScene` launch argument or user default.
     public static var launch: GalleryScene? {
         UserDefaults.standard.string(forKey: "GalleryScene").flatMap(GalleryScene.init(rawValue:))
+    }
+
+    /// The appearance named by the `GalleryAppearance` launch argument, or
+    /// `nil` to follow the system.
+    static var appearance: ColorScheme? {
+        switch UserDefaults.standard.string(forKey: "GalleryAppearance") {
+        case "dark": .dark
+        case "light": .light
+        default: nil
+        }
     }
 }

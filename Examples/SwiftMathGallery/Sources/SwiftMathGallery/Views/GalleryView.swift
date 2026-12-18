@@ -1,7 +1,4 @@
 import SwiftUI
-#if os(iOS)
-import UIKit
-#endif
 
 /// The whole gallery: KaTeX's documentation in the sidebar, its examples drawn
 /// live by SwiftMath in the detail, a playground for your own formulas, and an
@@ -31,14 +28,7 @@ public struct GalleryView: View {
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search commands")
         .toolbar { GalleryToolbar(model: model) }
         .focusedSceneValue(\.galleryModel, model)
-        #if os(iOS)
-        .task {
-            // Screenshots of an iPad show the sidebar beside the detail, as on a Mac.
-            guard GalleryScene.launch != nil, UIDevice.current.userInterfaceIdiom == .pad,
-                  let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
-            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
-        }
-        #endif
+        .preferredColorScheme(GalleryScene.appearance)
     }
 }
 
