@@ -84,6 +84,20 @@ import SwiftMathEditing
         #expect(model.showsInspector)
     }
 
+    @Test func everyScreenshotSceneShowsWhatItNames() throws {
+        for scene in GalleryScene.allCases {
+            let model = GalleryModel(scene: scene)
+            #expect(model.selection != nil, "\(scene)")
+            #expect(model.compare == (scene == .compare || scene == .playground), "\(scene)")
+            #expect(model.showsInspector == (scene == .inspector), "\(scene)")
+        }
+        // The named sections exist in KaTeX's documentation.
+        let titles = GalleryModel().catalogue.pages.flatMap { $0.sections.map(\.title) }
+        for title in ["Environments", "Operators", "Delimiters"] { #expect(titles.contains(title)) }
+        #expect(GalleryModel(scene: .playground).selection == .playground)
+        #expect(GalleryModel(scene: .inspector).inspected != nil)
+    }
+
     @Test func editsAreKeptUntilReset() throws {
         let model = GalleryModel()
         let example = try #require(model.catalogue.allExamples.first)

@@ -40,10 +40,18 @@ scrolling stays fluid and memory stays bounded. Each
 render runs whole on one background task, because SwiftMath's native font owners
 belong to the thread of one synchronous render.
 
+## Download
+
+Each [release of the engine](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest)
+carries `SwiftMath-Gallery-<version>.dmg`: the gallery for the Mac, signed with a
+Developer ID and notarized. Open it and drag SwiftMath Gallery to Applications.
+It needs macOS 27. [Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) says how
+the image is made.
+
 ## Running it
 
-The gallery needs macOS 27 or iOS 27 and Xcode 27; the engine itself still runs on
-macOS 15 and iOS 18. On a Mac, from the repository root:
+To build it yourself you need Xcode 27; the gallery runs on macOS 27 and iOS 27,
+the engine itself on macOS 15 and iOS 18. On a Mac, from the repository root:
 
 ```bash
 swift run --package-path Examples/SwiftMathGallery swift-math-gallery
@@ -57,6 +65,16 @@ The gallery depends on this repository by path, so it always draws with the
 engine of the checkout it lives in. The repository's folder must keep its name,
 `Swift-Math-Engine`, because the package refers to it by that name.
 
+## Screenshots
+
+Launched with `-GalleryScene home`, `examples`, `compare`, `playground` or
+`inspector`, the gallery opens on that scene, as the README's screenshots show
+it (in an iPad simulator). From the repository root, on a Mac with Xcode 27:
+
+```bash
+bash Examples/SwiftMathGallery/Scripts/screenshots.sh   # Docs/Images/gallery/<scene>-<light|dark>.png
+```
+
 ## Layout
 
 | Path | What it is |
@@ -65,7 +83,9 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 | `Sources/SwiftMathGallery` | Background render store, views, export, and the editor's SwiftUI side. |
 | `Tests/SwiftMathGalleryTests` | The store, the model and the editor's SwiftUI side. |
 | `Sources/SwiftMathGalleryMac` | The `swift run` entry point. |
-| `App/` | The multiplatform Xcode app: one `@main` file around `GalleryView`. |
+| `App/` | The multiplatform Xcode app: one `@main` file around `GalleryView`, and its icon (`AppIcon.icon`, made with Icon Composer from IBM Plex Math's integral sign). |
+| `Scripts/screenshots.sh` | The README's screenshots, taken in an iPad simulator in light and dark appearance. |
+| `Scripts/make-dmg.sh` | The Mac app as a disk image, signed and notarized when signing credentials are set. |
 
 The editing logic without SwiftUI (underlines, colours, accepting suggestions,
 UTF-16 offsets) is the engine's `SwiftMathEditing` product, and the catalogue of

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 
 /// The gallery's state: what is selected, how formulas are drawn, and the
 /// sources the reader has edited. Edits live only in the running app.
@@ -28,6 +29,54 @@ import Observation
     init() {
         catalogue = Catalogue.load()
         everyExample = catalogue.allExamples
+    }
+
+    /// The gallery opened on a scene.
+    ///
+    /// - Parameter scene: The scene to show, or `nil` for the home page.
+    convenience init(scene: GalleryScene?) {
+        self.init()
+        if let scene { show(scene) }
+    }
+
+    /// Shows one of the scenes that the README's screenshots picture.
+    ///
+    /// - Parameter scene: The scene to show.
+    func show(_ scene: GalleryScene) {
+        compare = false
+        showsInspector = false
+        switch scene {
+        case .home:
+            selection = .home
+        case .examples:
+            selection = section(titled: "Environments")
+        case .compare:
+            compare = true
+            selection = section(titled: "Operators")
+        case .playground:
+            let schrödinger = Showcase.all.first { $0.title == "The Schrödinger equation" } ?? Showcase.all[0]
+            openInPlayground(schrödinger.source, display: true)
+            compare = true
+        case .inspector:
+            selection = section(titled: "Delimiters")
+            if let example = selection.flatMap(examples(in:))?.first {
+                inspect(example.source, display: example.mode == .display, id: example.id)
+            }
+        }
+    }
+
+    private func section(titled title: String) -> SidebarItem? {
+        for page in catalogue.pages {
+            if let index = page.sections.firstIndex(where: { $0.title == title }) {
+                return .section(page: page.id, index: index)
+            }
+        }
+        return catalogue.pages.first.map { .section(page: $0.id, index: 0) }
+    }
+
+    private func examples(in item: SidebarItem) -> [GalleryExample]? {
+        guard case .section(let page, let index) = item else { return nil }
+        return catalogue.examples(page: page, section: index)
     }
 
     func source(of example: GalleryExample) -> String { edits[example.id] ?? example.source }
@@ -79,4 +128,29 @@ struct InspectedFormula: Hashable, Sendable {
     let display: Bool
     /// The size relative to the gallery's point size.
     let scale: Double
+}
+
+/// A view of the gallery that a screenshot shows. Launch the app with
+/// `-GalleryScene playground` (or `home`, `examples`, `compare`, `inspector`)
+/// to open it on that scene, and `-GalleryAppearance dark` (or `light`) for
+/// that appearance; `Examples/SwiftMathGallery/Scripts/screenshots.sh` does
+/// this for the README's screenshots. In a scene, the home page's formulas
+/// hold still.
+public enum GalleryScene: String, CaseIterable, Sendable {
+    case home, examples, compare, playground, inspector
+
+    /// The scene named by the `GalleryScene` launch argument or user default.
+    public static var launch: GalleryScene? {
+        UserDefaults.standard.string(forKey: "GalleryScene").flatMap(GalleryScene.init(rawValue:))
+    }
+
+    /// The appearance named by the `GalleryAppearance` launch argument, or
+    /// `nil` to follow the system.
+    static var appearance: ColorScheme? {
+        switch UserDefaults.standard.string(forKey: "GalleryAppearance") {
+        case "dark": .dark
+        case "light": .light
+        default: nil
+        }
+    }
 }

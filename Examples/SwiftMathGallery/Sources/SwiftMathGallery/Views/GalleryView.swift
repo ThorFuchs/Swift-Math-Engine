@@ -4,9 +4,13 @@ import SwiftUI
 /// live by SwiftMath in the detail, a playground for your own formulas, and an
 /// inspector that measures whatever you pick.
 public struct GalleryView: View {
-    @State private var model = GalleryModel()
+    @State private var model: GalleryModel
 
-    public init() {}
+    /// The gallery, on the scene that the `GalleryScene` launch argument names,
+    /// or on its home page.
+    public init() {
+        _model = State(initialValue: GalleryModel(scene: GalleryScene.launch))
+    }
 
     public var body: some View {
         NavigationSplitView {
@@ -24,6 +28,7 @@ public struct GalleryView: View {
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search commands")
         .toolbar { GalleryToolbar(model: model) }
         .focusedSceneValue(\.galleryModel, model)
+        .preferredColorScheme(GalleryScene.appearance)
     }
 }
 

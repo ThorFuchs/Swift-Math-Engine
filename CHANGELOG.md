@@ -2,6 +2,17 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+### Repository
+
+These changes are outside the package's products; its API and output are unchanged.
+
+- The README opens with formula images drawn by `swift-math` itself (light and dark), the three fonts side by side and screenshots of the Gallery, and a quick start. `Scripts/Docs/showcase.sh` redraws the images.
+- `Examples/QuickStart`: the smallest program that renders one formula as MathML, Typst, SVG, PNG and PDF, on macOS and Linux. Linux CI runs it.
+- SwiftMath Gallery: an app icon (IBM Plex Math's integral sign), the hardened runtime, and `-GalleryScene` launch arguments that open it on the scenes of its screenshots (`Scripts/screenshots.sh`, in an iPad simulator).
+- Each GitHub release carries the Gallery for the Mac as a signed, notarized disk image, built by the new Gallery DMG workflow (`Docs/GALLERY-RELEASE.md`).
+
 ## 1.0.1 (2026-12-17)
 
 A patch release: primes in STIX Two and IBM Plex.

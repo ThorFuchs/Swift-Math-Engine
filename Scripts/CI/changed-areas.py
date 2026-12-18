@@ -43,7 +43,7 @@ LINUX_GATES = [
 # Never needed on macOS: documentation, repository housekeeping, the Linux checks.
 HOUSEKEEPING = [
     '*.md', 'LICENSE', 'NOTICE', '.gitignore', '.spi.yml',
-    'Scripts/CI/crash-sites.py', 'Scripts/CI/changed-areas.py',
+    'Scripts/CI/crash-sites.py', 'Scripts/CI/changed-areas.py', 'Scripts/Docs/*',
 ]
 
 
