@@ -36,6 +36,8 @@ Run the checks CI runs. Each one fails with a list of what changed:
 | Swift examples of the documentation compile | `python3 Scripts/CI/doc-examples.py` | Linux, macOS |
 | No unchecked trap sites | `python3 Scripts/CI/crash-sites.py` | Linux |
 | Client at the platform floors | `bash Scripts/CI/platform-floor-client.sh` | Linux, macOS |
+| Quick-start example runs | `cd Examples/QuickStart && swift run QuickStart` | Linux |
+| SwiftMath Gallery builds and its tests pass | `swift test --package-path Examples/SwiftMathGallery` | macOS 27 |
 
 CI runs on pull requests and on `main`, not on a branch push alone; start the workflow by hand for a branch without a pull request. The Linux checks always run. The macOS checks run only when a change touches what they check, as decided by `Scripts/CI/changed-areas.py` (`python3 Scripts/CI/changed-areas.py --diff origin/main HEAD` shows the decision). A new module that the native renderer, the SwiftUI views or the gallery uses needs nothing there, since unknown paths run everything; a new module they do not use belongs in its lists.
 
@@ -50,6 +52,7 @@ When a change is meant to alter what a gate records, update the record in the sa
 - **One grammar.** TeX goes through one parser, and features are added there, not in a parallel path ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)).
 - **KaTeX is the reference.** Port KaTeX's behaviour and constants, and cite the KaTeX source you followed in a comment. Code ported from KaTeX keeps its MIT notice (see [NOTICE](NOTICE)).
 - **Tests.** Every bug fix gets a test that failed before it. Test inputs go to `Tests/Fixtures`. Tests must not write into the checkout.
+- **README images.** After a change that alters how the README's formulas are drawn, redraw them with `bash Scripts/Docs/showcase.sh`, and the Gallery's screenshots with `bash Examples/SwiftMathGallery/Scripts/screenshots.sh` when its look changes ([how](Docs/GALLERY-RELEASE.md)).
 - **Documentation.** Every public declaration has a documentation comment; a function, initializer or subscript also documents its parameters (`- Parameters:`), its result (`- Returns:`) and what it throws (`- Throws:`), which `Tools/API/api.py` checks. DocC builds without warnings. The product overviews and guides are in `Sources/<Module>/<Module>.docc`; a new guide goes in the overview's *Topics*. Every ```` ```swift ```` block in the README, the catalogs and documentation comments must compile, as the inside of a function, with its own `import` lines in the README; mark a block that cannot, such as a manifest fragment, with `<!-- doc-examples: skip -->` on the line before. Write in English, in short declarative sentences, and say what something does rather than how it is built.
 - **Changelog.** Note user-visible changes under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
 - **Fonts and data.** Bundled fonts are unmodified, pinned and hash-checked. Changing them needs a discussion first.
