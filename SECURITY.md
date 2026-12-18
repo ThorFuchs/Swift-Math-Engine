@@ -17,7 +17,7 @@ The engine is meant to render TeX from untrusted sources, such as user-written f
 - A crash, hang, or unbounded memory or time use caused by an input within the default `EngineBudgets` and `maxExpand`. The budgets bound source size, tokens, macro expansions, nodes, nesting depth and draw operations; an input that escapes them is a bug.
 - MathML output that lets the input inject markup, attributes or styles into the embedding page beyond what the formula describes.
 - A command gated by `TrustPolicy` (`\href`, `\url`, `\htmlClass`, `\htmlId`, `\htmlStyle`, `\htmlData`) taking effect, or a URL with a protocol outside the policy getting through, when the policy does not allow it.
-- Reading files, fonts or network resources other than the fonts bundled with the package.
+- Reading files, fonts or network resources other than the fonts bundled with the package and, for text characters those fonts lack, the fonts installed on the system (`TextFallback`; off with `textFallback: .disabled`).
 
 These are not vulnerabilities in themselves:
 

@@ -21,7 +21,7 @@ To draw formulas as SVG, PDF or PNG, use `SwiftMathNative`; to show them in Swif
 
 ``RenderOptions`` holds KaTeX's render options: macros, `throwOnError` and `errorColor`, `trust`, `maxSize`, `maxExpand` and the others. By default a formula that does not parse throws ``FormulaFailure``. With `throwOnError` set to false it renders as its source text in the error colour, and its errors are in ``MathMLDocument/diagnostics``.
 
-There is no `strict` option. KaTeX's non-strict constructs that SwiftMath implements, such as a trailing `%` comment, are accepted without a warning, as with KaTeX's `strict: "ignore"`. Accented Unicode letters in math mode (an `é` outside `\text`) are rejected as unsupported, where KaTeX's default accepts them with a warning.
+There is no `strict` option. KaTeX's non-strict constructs that SwiftMath implements, such as a trailing `%` comment, are accepted without a warning, as with KaTeX's `strict: "ignore"`. Unicode input is read as KaTeX reads it, without its warnings: `x²` is `x^{2}`, and an accented letter such as `é` outside `\text` is `\acute{e}`.
 
 ``EngineBudgets`` bounds the work of one render, so that formulas from untrusted sources cannot exhaust time or memory. The defaults suit such input.
 

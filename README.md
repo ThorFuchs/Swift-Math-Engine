@@ -1,6 +1,13 @@
 # Swift Math Engine
 
-**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG and SwiftUI.**
+[![Release](https://img.shields.io/github/v/release/ThorFuchs/Swift-Math-Engine)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest)
+[![CI](https://github.com/ThorFuchs/Swift-Math-Engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-Math-Engine/actions/workflows/ci.yml)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](Docs/PLATFORMS.md)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%2015%20%7C%20iOS%2018%20%7C%20Linux-blue.svg)](Docs/PLATFORMS.md)
+[![KaTeX 0.19.1](https://img.shields.io/badge/KaTeX-0.19.1-329894.svg)](Docs/COVERAGE-PLAN.md)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG, SwiftUI and Typst.**
 
 Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
 
@@ -10,7 +17,7 @@ Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, envi
 
 `1.0.0` is the first stable release. Its public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
-The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
+The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
 The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
 
@@ -81,7 +88,7 @@ let png = try FormulaRenderer().render(RenderRequest(tex: #"\RR^n"#, output: .pn
 - `minRuleThickness`, in ems, is the thinnest a fraction bar, radical vinculum, overline, underline, box frame or array rule is drawn, in every output.
 - `maxExpand` is the most macro expansions in one formula (default 1000), KaTeX's guard against a macro that expands forever, such as `\def\a{\a}\a`. `nil` lifts KaTeX's limit; the budgets' `expansionSteps` still stops a runaway formula. A `maxExpand` above that budget raises the budget with it.
 - `globalGroup: true` makes the formula's outermost level KaTeX's global group: `\def` and `\newcommand` outside any group then define for later formulas too, as `\gdef` always does. Every result carries `macros`: your macros with the formula's global definitions, as KaTeX leaves them in its `macros` object. Pass them to the next formula to share definitions across a document. A definition that a macro string cannot express (delimited parameters, or a parameter its body never uses) is not carried.
-- SwiftMath has no `strict` option. It accepts KaTeX's non-strict constructs that it implements, such as a `%` comment at the end of a formula, without a warning, as KaTeX does with `strict: "ignore"`. Accented Unicode letters in math mode (`é` outside `\text`) are rejected as unsupported, where KaTeX's default accepts them with a warning; in `\text` they work.
+- SwiftMath has no `strict` option. It accepts KaTeX's non-strict constructs that it implements, such as a `%` comment at the end of a formula, without a warning, as KaTeX does with `strict: "ignore"`. Unicode input is read as KaTeX reads it, without its warnings: `x²` is `x^{2}`, an accented letter such as `é` is `\acute{e}` in math, and other characters are set as text.
 - `leqno: true` puts equation tags on the left. `fleqn: true` sets tagged display equations flush left in the native outputs; KaTeX applies it only through CSS, so MathML leaves it to the stylesheet.
 
 The command-line tool has the same options: `--macro`, `--no-throw`, `--error-color`, `--provenance`, `--trust` (KaTeX's `trust: true`), `--color-is-text-color`, `--max-size EMS`, `--min-rule-thickness EMS`, `--max-expand N`, `--leqno` and `--fleqn` ([reference](Docs/CLI.md)).
@@ -184,5 +191,8 @@ The engine is part of an independent Swift document and publishing ecosystem. Th
 - [Swift-KaTeX](https://github.com/ThorFuchs/Swift-KaTeX) — mathematical formula rendering.
 - [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) — diagram rendering.
 - [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) — exact data interchange.
+- [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) — syntax highlighting and the code editor of the gallery's playground.
+- [Swift-LSP](https://github.com/ThorFuchs/Swift-LSP) — Language Server Protocol client and server for Swift editors.
+- [Swift-Math-LSP](https://github.com/ThorFuchs/Swift-Math-LSP) — a KaTeX language server built on this engine.
 
 Maintained by [Thorsten Fuchs](https://github.com/ThorFuchs).
