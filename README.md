@@ -11,17 +11,58 @@
 
 Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
 
-[Platforms](Docs/PLATFORMS.md) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licence](LICENSE)
+[Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Development status
+## What it draws
 
-`1.0.0` is the first stable release. Its public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+<table>
+<tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/gauss-dark.png"><img src="Docs/Images/showcase/gauss-light.png" width="184" alt="The Gaussian integral"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fourier-dark.png"><img src="Docs/Images/showcase/fourier-light.png" width="263" alt="The Fourier transform"></picture></td>
+</tr>
+<tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/matrix-dark.png"><img src="Docs/Images/showcase/matrix-light.png" width="294" alt="An m by n matrix"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/cases-dark.png"><img src="Docs/Images/showcase/cases-light.png" width="229" alt="The absolute value as cases"></picture></td>
+</tr>
+<tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/diagram-dark.png"><img src="Docs/Images/showcase/diagram-light.png" width="144" alt="A commutative diagram"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fraction-dark.png"><img src="Docs/Images/showcase/fraction-light.png" width="240" alt="The golden ratio as a continued fraction"></picture></td>
+</tr>
+<tr>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
+</tr>
+</table>
 
-The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
+Every formula above is drawn by this package's `swift-math` from KaTeX input, on Linux, with the KaTeX fonts ([`Scripts/Docs/showcase.sh`](Scripts/Docs/showcase.sh) makes them).
 
-The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
+- **All of KaTeX 0.19.1:** its 2,934 command forms, every example of its documentation and its environments (`aligned`, `pmatrix`, `cases`, `CD`, `array`, …), macros, `\def`, colours, boxes and Unicode input.
+- **Six outputs from one parse:** Presentation MathML with its CSS, SVG, PDF, PNG, a SwiftUI view, and native Typst math.
+- **Three fonts:** the KaTeX fonts, STIX Two and IBM Plex, packaged and pinned by hash. The same layout on macOS, iOS and Linux, checked in CI against the same golden drawings.
+- **Safe for untrusted input:** time, memory and macro-expansion budgets on every render; links and HTML commands only when trusted, as in KaTeX.
+- **Editor support:** diagnostics with KaTeX's messages, completion, signature help, hover and semantic tokens, from the same parser that renders.
 
-## Installation
+### Three fonts
+
+The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
+
+| Font | Drawn by SwiftMath |
+| --- | --- |
+| KaTeX fonts (`.kaTeXFonts`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-katex-dark.png"><img src="Docs/Images/showcase/fonts-katex-light.png" width="602" alt="The zeta function and a derivative in the KaTeX fonts"></picture> |
+| STIX Two (`.stixTwo`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-stix-dark.png"><img src="Docs/Images/showcase/fonts-stix-light.png" width="579" alt="The same formula in STIX Two"></picture> |
+| IBM Plex (`.ibmPlex`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-plex-dark.png"><img src="Docs/Images/showcase/fonts-plex-light.png" width="584" alt="The same formula in IBM Plex"></picture> |
+
+### The Gallery app
+
+[SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
+
+<!-- gallery-screenshots -->
+
+**Download it for the Mac:** each [release](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest) carries `SwiftMath-Gallery-<version>.dmg`, signed and notarized; it needs macOS 27. To build it yourself, open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone, or run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` on a Mac.
+
+## Quick start
+
+Add the package to your `Package.swift`:
 
 <!-- doc-examples: skip -->
 ```swift
@@ -40,6 +81,8 @@ The engine concerns mathematical notation and its presentation, not symbolic alg
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
+
+[`Examples/QuickStart`](Examples/QuickStart/README.md) is a complete program that renders one formula in every format; `cd Examples/QuickStart && swift run QuickStart` runs it on macOS or Linux.
 
 ## Documentation
 
@@ -126,10 +169,6 @@ Both OpenType fonts draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex M
 
 Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and draw the same layouts: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev`, `libfontconfig-dev` and `pkg-config` (Debian and Ubuntu names). Text characters that the math fonts lack, such as `\text{試}`, are drawn with an installed font, found with Core Text or fontconfig (see `TextFallback`).
 
-### Gallery
-
-[Examples/SwiftMathGallery](Examples/SwiftMathGallery/README.md) is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass, that draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, and has a playground for your own formulas and an inspector for their measurements. On a Mac, `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` opens it; `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` runs it on iPad, iPhone and Mac.
-
 ### Editor support
 
 `SwiftMathLanguageService` helps people write formulas in an editor. Its diagnostics come from the parser that renders, so an editor marks exactly what will not render, with KaTeX's message. Completion, signature help and hover come from KaTeX 0.19.1's own tables: every command with its arguments, the character of each symbol, and the example and section of KaTeX's documentation. Tokens for semantic highlighting and pairs of braces, `\left`/`\right` and `\begin`/`\end` hold up while a formula is half typed. Offsets count UTF-16 code units, as text views and the Language Server Protocol do.
@@ -164,6 +203,14 @@ print(document.fidelity)  // exact
 
 There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. Input the engine does not implement fails with an `unsupportedFeature` diagnostic instead of being drawn differently from KaTeX.
 
+## Status and compatibility
+
+The current release is `1.0.1`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+
+The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
+
+The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
+
 ## Development and verification
 
 The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these deployment floors:
@@ -176,7 +223,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 
-Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`.
+Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`. [Releasing the Gallery](Docs/GALLERY-RELEASE.md) describes how the Gallery's disk image, its screenshots and the formula images of this README are made.
 
 ## Licence
 
