@@ -56,7 +56,19 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 [SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
 
-<!-- gallery-screenshots -->
+<table>
+<tr>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/home-dark.png"><img src="Docs/Images/gallery/home-light.png" width="250" alt="The home page: a famous formula on Liquid Glass"></picture><br><sub>Home</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/compare-dark.png"><img src="Docs/Images/gallery/compare-light.png" width="250" alt="KaTeX fonts, STIX Two and IBM Plex side by side"></picture><br><sub>Compare fonts</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/playground-dark.png"><img src="Docs/Images/gallery/playground-light.png" width="250" alt="The Schrödinger equation in the playground, in every font"></picture><br><sub>Playground</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/examples-dark.png"><img src="Docs/Images/gallery/examples-light.png" width="250" alt="The Environments section of KaTeX’s documentation"></picture><br><sub>Examples</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/inspector-dark.png"><img src="Docs/Images/gallery/inspector-light.png" width="250" alt="A delimiter’s metrics in each font"></picture><br><sub>Inspector</sub></td>
+</tr>
+</table>
+
+<sub>Screenshots from an iPad simulator, taken by <a href="Examples/SwiftMathGallery/Scripts/screenshots.sh"><code>Scripts/screenshots.sh</code></a>.</sub>
 
 **Download it for the Mac:** each [release](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest) carries `SwiftMath-Gallery-<version>.dmg`, signed and notarized; it needs macOS 27. To build it yourself, open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone, or run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` on a Mac.
 

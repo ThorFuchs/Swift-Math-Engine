@@ -33,6 +33,12 @@ app="$(find "$work/build/Build/Products" -maxdepth 2 -name '*.app' -path '*iphon
 
 xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b >/dev/null
+# An English region for the status bar's date too; it takes effect on the next boot.
+xcrun simctl spawn "$udid" defaults write -g AppleLocale en_US
+xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array en
+xcrun simctl shutdown "$udid"
+xcrun simctl boot "$udid"
+xcrun simctl bootstatus "$udid" -b >/dev/null
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 >/dev/null
 xcrun simctl install "$udid" "$app"
 
