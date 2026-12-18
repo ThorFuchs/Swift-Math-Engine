@@ -1020,6 +1020,8 @@ private struct OpenTypeWorker {
                     sourceOrigin:node.origin,logicalScalar:scalar,style:style.math,cramped:style.cramped,original:original,substitute:substitute,
                     originalConstruction:nil,pointSize:size,nucleusPointSize:size,baseInkTop:nil,resource:metrics.identity,
                     origin:.init(x:DrawingPoints(box.width),y:.zero)))
+            } else if let variant = metrics.scriptPrime(for:original,style:style.math) {
+                glyph = variant
             } else { glyph = original }
             func p(_ v: FontDesignUnits) throws -> Double { try metrics.data.points(v,at:size).value }
             let x = try p(glyph.inkX), y = try p(glyph.inkY), w = try p(glyph.inkWidth), h = try p(glyph.inkHeight)

@@ -20,6 +20,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
     package let physicalAccentRoles: OpenTypeAccentRoleInventory?
     package let decorationRoles: OpenTypeDecorationRoleInventory?
     private let physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement]
+    /// The script-style (`ssty`) alternates of the primes' glyphs, measured.
+    private let scriptPrimes: [GlyphID: [OpenTypeGlyphMeasurement]]
     private let commonConstructions: [GlyphID: OpenTypeGlyphConstruction]
     private let horizontalConstructions: [GlyphID: OpenTypeGlyphConstruction]
 
@@ -27,7 +29,8 @@ package struct PreparedOpenTypeMetrics: Sendable {
                  glyphs: [UInt32: OpenTypeGlyphMeasurement], profile: LayoutProfile,
                  physicalGlyphs: [GlyphID: OpenTypeGlyphMeasurement] = [:], accentRoles: OpenTypeAccentRoleInventory? = nil,
                  decorationRoles: OpenTypeDecorationRoleInventory? = nil,
-                 latestAccents: [UInt32: OpenTypeGlyphMeasurement] = [:]) throws {
+                 latestAccents: [UInt32: OpenTypeGlyphMeasurement] = [:],
+                 scriptPrimes: [GlyphID: [OpenTypeGlyphMeasurement]] = [:]) throws {
         metricsRevision = try OpenTypeMathContract.metricsRevision(for:profile)
         layoutPolicy = try OpenTypeMathContract.layoutPolicy(for:profile)
         self.profile = profile
@@ -67,7 +70,13 @@ package struct PreparedOpenTypeMetrics: Sendable {
                 }
             }
             let latest = latestAccents.values.map(\.glyph)
-            guard Set(physicalGlyphs.keys) == Set(expectedPhysical+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? [])+latest) else {
+            let primes = scriptPrimes.values.flatMap { $0.map(\.glyph) }
+            for (base, alternates) in scriptPrimes {
+                guard !alternates.isEmpty, OpenTypeScriptPrimes.scalars.contains(where: { (try? data.glyph(for: $0)) == base }) else {
+                    throw ContractError.invalid("Script prime outside its finite set")
+                }
+            }
+            guard Set(physicalGlyphs.keys) == Set(expectedPhysical+(accentRoles?.physicalGlyphs ?? [])+(decorationRoles?.physicalGlyphs ?? [])+latest+primes) else {
                 throw ContractError.invalid("Physical closure mismatch")
             }
             for (id, measurement) in physicalGlyphs {
@@ -88,6 +97,7 @@ package struct PreparedOpenTypeMetrics: Sendable {
         scriptScriptPercentage = try data.percentage(.scriptScript)
         self.identity = identity; self.closure = closure; self.data = data; self.glyphs = glyphs; self.ownerIdentity = ownerIdentity
         self.latestAccents = latestAccents
+        self.scriptPrimes = scriptPrimes
         self.physicalGlyphs = physicalGlyphs
         physicalAccentRoles = accentRoles
         self.decorationRoles = decorationRoles
@@ -115,6 +125,13 @@ package struct PreparedOpenTypeMetrics: Sendable {
             throw OpenTypeDecodeFailure.missing("Selected logical scalar absent from the pinned font")
         }
         return glyph
+    }
+
+    /// The glyph that draws `glyph`, a prime's, in `style`: its script-style
+    /// variant in script and scriptscript style where the font has one.
+    package func scriptPrime(for glyph: OpenTypeGlyphMeasurement, style: MathStyle) -> OpenTypeGlyphMeasurement? {
+        guard style == .script || style == .scriptScript, let alternates = scriptPrimes[glyph.glyph] else { return nil }
+        return style == .scriptScript && alternates.count > 1 ? alternates[1] : alternates[0]
     }
 
     package var preparedPhysicalGlyphs: [GlyphID] {
