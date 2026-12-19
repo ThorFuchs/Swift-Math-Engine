@@ -2,7 +2,7 @@
 
 These lists record the public API, one file per module and platform:
 
-- `linux/`: `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst` and `SwiftMathModel`, which they re-export.
+- `linux/`: `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML` and `SwiftMathModel`, which they re-export.
 - `macos/`: the same modules, plus `SwiftMathSwiftUI` and `SwiftMathQuartz`, which `SwiftMathNative` and `SwiftMathSwiftUI` re-export.
 
 Each line is a public declaration (`Path: declaration`) or a protocol conformance (`Path: conforms to Protocol`). `Tools/API/api.py` builds the lists from the compiler's symbol graphs. CI compares them with these files on Linux and on macOS, and any difference fails. It also fails when a public declaration has no documentation comment, and when the comment of a function, initializer or subscript leaves out `- Parameters:`, `- Returns:` or `- Throws:` where they apply. Witnesses of `Codable` and `Hashable` are exempt: their protocols document them.

@@ -29,7 +29,8 @@ TARGETS = {'mathml': ('mathml.txt', None),
            'native-katex-fonts': ('native-katex-fonts.txt', 'kaTeXFonts'),
            'native-opentype': ('native-opentype.txt', 'stixTwo'),
            'native-ibm-plex': ('native-ibm-plex.txt', 'ibmPlex'),
-           'typst': ('typst.txt', 'typst')}
+           'typst': ('typst.txt', 'typst'),
+           'omml': ('omml.txt', 'omml')}
 SHOWN = 15
 
 def key(source, mode):

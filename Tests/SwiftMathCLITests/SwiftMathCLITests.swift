@@ -102,4 +102,18 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(try run(["render", "--format", "typst", "--font", "plex"], input: "x").status, 2)
         XCTAssertEqual(try run(["render", "--format", "mathml", "--strict"], input: "x").status, 2)
     }
+
+    func testOMML() throws {
+        let display = try run(["render", "--format", "omml", "--display"], input: #"\frac{a}{b}"#)
+        XCTAssertEqual(display.status, 0, display.err)
+        XCTAssertEqual(String(decoding: display.out, as: UTF8.self),
+                       #"<m:oMathPara><m:oMath><m:f><m:num><m:r><m:rPr><m:sty m:val="i"/></m:rPr><m:t>a</m:t></m:r></m:num>"#
+                       + #"<m:den><m:r><m:rPr><m:sty m:val="i"/></m:rPr><m:t>b</m:t></m:r></m:den></m:f></m:oMath></m:oMathPara>"# + "\n")
+        let approximate = try run(["render", "--format", "omml"], input: #"a\!b"#)
+        XCTAssertEqual(approximate.status, 0, approximate.err)
+        XCTAssertTrue(approximate.err.contains("fidelityLoss"), approximate.err)
+        XCTAssertEqual(try run(["render", "--format", "omml", "--strict"], input: #"a\!b"#).status, 3)
+        XCTAssertEqual(try run(["render", "--format", "omml", "--links"], input: "x").status, 2)
+        XCTAssertEqual(try run(["render", "--format", "omml", "--font", "plex"], input: "x").status, 2)
+    }
 }
