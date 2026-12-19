@@ -1,6 +1,6 @@
 # The `swift-math` command
 
-`swift-math` checks KaTeX formulas and renders them as MathML, Typst, SVG, PNG or PDF from the command line. It is the package's executable product and builds on macOS and Linux.
+`swift-math` checks KaTeX formulas and renders them as MathML, Typst, OMML, SVG, PNG or PDF from the command line. It is the package's executable product and builds on macOS and Linux.
 
 ```bash
 swift run swift-math version
@@ -11,7 +11,7 @@ swift build -c release --product swift-math   # .build/release/swift-math
 
 ```text
 swift-math check [FILE|-] [KaTeX options]
-swift-math render [FILE|-] --format mathml|typst|svg|png|pdf [options]
+swift-math render [FILE|-] --format mathml|typst|omml|svg|png|pdf [options]
 swift-math version | --version
 swift-math help | --help
 ```
@@ -37,6 +37,7 @@ Renders the formula in the format given by `--format` and writes it to standard 
 echo '\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}' | swift-math render --format png --display -o gauss.png
 echo 'x^2 + \frac{1}{\sqrt{x}}' | swift-math render --format typst --display     # $ x^(2)\+frac(1, sqrt(x)) $
 echo 'E = mc^2' | swift-math render --format mathml --stylesheet math.css > formula.mathml
+echo '\frac{a}{b}' | swift-math render --format omml --display                    # <m:oMathPara><m:oMath><m:f>…
 ```
 
 ### version
@@ -75,6 +76,12 @@ For Typst:
 | `--strict` | Fail, with status 3, when the formula has no exact Typst form, instead of approximating. |
 | `--links` | Write `\href` and `\url` as Typst links. They must also be trusted, with `--trust`. |
 
+For OMML, which writes the `m:oMath` element inline and `m:oMathPara` with `--display`, without namespace declarations:
+
+| Option | Meaning |
+| --- | --- |
+| `--strict` | Fail, with status 3, when the formula has no exact OMML form, instead of approximating. |
+
 For SVG, PNG and PDF:
 
 | Option | Meaning |
@@ -95,7 +102,7 @@ For SVG, PNG and PDF:
 | --- | --- |
 | 0 | Success. |
 | 2 | A usage error, an input file that cannot be read, or a formula that is not valid KaTeX, such as `\frac{a` or an undefined command. |
-| 3 | A valid formula that the engine does not support, in the source (such as a character outside its fonts) or in the output (such as a formula without an exact Typst form under `--strict`). |
+| 3 | A valid formula that the engine does not support, in the source (such as a character outside its fonts) or in the output (such as a formula without an exact Typst or OMML form under `--strict`). |
 | 4 | The input is larger than 64 KiB, or the formula exceeds one of the engine's budgets, such as `--max-expand`. |
 | 70 | Drawing or writing the output failed. |
 

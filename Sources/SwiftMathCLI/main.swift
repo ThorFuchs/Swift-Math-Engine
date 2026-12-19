@@ -1,14 +1,15 @@
 import Foundation
 import SwiftMathNative
 import SwiftMathTypst
+import SwiftMathOMML
 
-// swift-math: check KaTeX input, or render it as MathML, Typst, SVG, PNG or PDF.
+// swift-math: check KaTeX input, or render it as MathML, Typst, OMML, SVG, PNG or PDF.
 // The same FormulaRenderer draws with Core Text on Apple platforms and with
 // FreeType, HarfBuzz and Cairo on Linux.
 
 let usage = """
 usage: swift-math check [FILE|-] [KaTeX options]
-       swift-math render [FILE|-] --format mathml|typst|svg|png|pdf [options]
+       swift-math render [FILE|-] --format mathml|typst|omml|svg|png|pdf [options]
        swift-math version | --version
        swift-math help | --help
 
@@ -19,7 +20,7 @@ usage: swift-math check [FILE|-] [KaTeX options]
                        text in the error colour instead of failing
   --error-color COLOR  error colour, #rgb or #rrggbb (default #cc0000)
   --provenance         MathML: keep the source span of every element
-  --strict             Typst: fail when the formula has no exact Typst form
+  --strict             Typst, OMML: fail when the formula has no exact form
   --links              Typst: write \\href and \\url as Typst links
   --trust              let \\href, \\url and the \\html commands take effect
   --color-is-text-color  \\color takes an argument, as \\textcolor does
@@ -188,16 +189,17 @@ if command == "check", let option = renderOptions.intersection(outputOptions).so
 }
 do { try options.validate() } catch let failure as FormulaFailure { fail(failure.message, code: 2) } catch { fail("\(error)", code: 2) }
 if command == "render" {
-    guard let format else { fail("render requires --format mathml, typst, svg, png or pdf", code: 2) }
-    guard ["mathml", "typst", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
+    guard let format else { fail("render requires --format mathml, typst, omml, svg, png or pdf", code: 2) }
+    guard ["mathml", "typst", "omml", "svg", "png", "pdf"].contains(format) else { fail("unknown output format: \(format)", code: 2) }
     if format != "mathml" && stylesheet != nil { fail("--stylesheet is only available for MathML", code: 2) }
     if format != "mathml" && provenance { fail("--provenance is only available for MathML", code: 2) }
-    if format != "typst" && !renderOptions.isDisjoint(with: ["--strict", "--links"]) {
-        fail("--strict and --links are only available for Typst", code: 2)
+    if format != "typst" && format != "omml" && renderOptions.contains("--strict") {
+        fail("--strict is only available for Typst and OMML", code: 2)
     }
-    if (format == "mathml" || format == "typst")
+    if format != "typst" && renderOptions.contains("--links") { fail("--links is only available for Typst", code: 2) }
+    if ["mathml", "typst", "omml"].contains(format)
         && !renderOptions.isDisjoint(with: ["--font", "--size", "--padding", "--scale", "--color", "--background", "--no-system-fonts"]) {
-        fail("drawing options do not apply to \(format == "typst" ? "Typst" : "MathML")", code: 2)
+        fail("drawing options do not apply to \(["typst": "Typst", "omml": "OMML"][format] ?? "MathML")", code: 2)
     }
     if format != "png" && renderOptions.contains("--scale") { fail("--scale is only available for PNG", code: 2) }
     if format == "pdf" && renderOptions.contains("--background") { fail("PDF output has no background", code: 2) }
@@ -256,6 +258,18 @@ if command == "render" && format == "typst" {
                                                      links: renderOptions.contains("--links"))
         report(document.diagnostics)
         write(Data((document.markup + "\n").utf8))
+        exit(0)
+    } catch let failure as FormulaFailure {
+        exit(failing: failure)
+    } catch { fail(error.localizedDescription, code: 70) }
+}
+
+if command == "render" && format == "omml" {
+    do {
+        let document = try OMMLEngine().render(source, mode: display ? .display : .inline, options: options,
+                                               policy: renderOptions.contains("--strict") ? .strict : .approximate)
+        report(document.diagnostics)
+        write(Data((document.element + "\n").utf8))
         exit(0)
     } catch let failure as FormulaFailure {
         exit(failing: failure)

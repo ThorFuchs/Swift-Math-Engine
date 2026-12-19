@@ -1,4 +1,4 @@
 version: 1
 builder:
   configs:
-    - documentation_targets: [SwiftMathML, SwiftMathNative, SwiftMathSwiftUI, SwiftMathLanguageService, SwiftMathEditing, SwiftMathReference, SwiftMathTypst]
+    - documentation_targets: [SwiftMathML, SwiftMathNative, SwiftMathSwiftUI, SwiftMathLanguageService, SwiftMathEditing, SwiftMathReference, SwiftMathTypst, SwiftMathOMML]

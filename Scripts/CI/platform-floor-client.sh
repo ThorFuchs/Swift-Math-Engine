@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst"'
+portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst", "SwiftMathOMML"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -81,6 +81,16 @@ public func floorClientTypst(_ tex: String) throws -> String {
     let document = try TypstEngine().render(tex, mode: .display, policy: .approximate)
     _ = (document.fidelity, document.tag, document.diagnostics.map(\.message), TypstEngine.typstVersion)
     return TypstFontPreset.ibmPlex.preamble + "\n" + document.markup
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientOMML.swift" <<'SOURCE'
+import SwiftMathOMML
+
+/// The OMML export for Word documents on every platform.
+public func floorClientOMML(_ tex: String) throws -> String {
+    let document = try OMMLEngine().render(tex, mode: .display, policy: .approximate, links: true)
+    _ = (document.fidelity, document.tag, document.linkTarget, document.diagnostics.map(\.message), OMMLDocument.namespaces)
+    return document.oMathPara ?? document.oMath
 }
 SOURCE
 cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'
