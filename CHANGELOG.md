@@ -8,6 +8,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 - `SwiftMathOMML`: Office Math (OMML) for Word documents, on macOS, iOS and Linux. `OMMLEngine.render(_:mode:options:budgets:policy:links:)` returns an `OMMLDocument` with the `m:oMath` element, an `m:oMathPara` for display formulas, the equation tag, the link target, the fidelity and diagnostics with source spans; `OMMLExportPolicy.strict` fails instead of approximating ([ADR 0003](Docs/ADR-0003-OMML-OUTPUT.md)). The new `Diagnostic.Component.omml` marks its diagnostics.
 - `swift-math render --format omml [--strict]`.
+- OMML: pre-scripts written as `{}_a^b X` are an `m:sPre` on `X`, so Word shows no placeholder box for the empty base.
 
 ### Coverage
 
