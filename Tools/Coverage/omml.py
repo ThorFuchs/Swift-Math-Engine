@@ -33,7 +33,7 @@ DOCUMENT = '<w:document xmlns:w="' + W + '" xmlns:m="' + M + '"><w:body>\n'
 
 # The exporter's vocabulary: every element and attribute it writes.
 ELEMENTS = {M: set('''oMathPara oMathParaPr jc oMath r rPr nor sty t ctrlPr f fPr type num den rad radPr degHide deg e
-    sSub sSubPr sSup sSupPr sSubSup sSubSupPr sub sup sPre limLow limLowPr limUpp limUppPr lim nary naryPr chr limLoc grow
+    sSub sSubPr sSup sSupPr sSubSup sSubSupPr sub sup sPre sPrePr limLow limLowPr limUpp limUppPr lim nary naryPr chr limLoc grow
     subHide supHide func funcPr fName d dPr begChr sepChr endChr eqArr eqArrPr m mPr plcHide mcs mc mcPr count mcJc mr
     acc accPr bar barPr pos groupChr groupChrPr vertJc phant phantPr show zeroWid zeroAsc zeroDesc borderBox borderBoxPr
     hideTop hideBot hideLeft hideRight strikeBLTR strikeTLBR strikeH box boxPr opEmu'''.split()),

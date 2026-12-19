@@ -159,6 +159,13 @@ func parse(_ element: String) -> (elements: [String], attributes: [String])? {
         #expect(document.oMath.hasSuffix("</m:nary><m:r><m:t>=1</m:t></m:r></m:oMath>"))
     }
 
+    @Test func preScriptsAttachToTheFollowingCharacter() throws {
+        #expect(try engine.render(#"{}^{14}_{6}C"#).oMath.hasPrefix("<m:oMath><m:sPre><m:sub>"))
+        // Scripts on an empty base from a macro, or with nothing after them, stay scripts.
+        #expect(!(try engine.render(#"\rq x"#).oMath.contains("m:sPre")))
+        #expect(try engine.render(#"a{}^2"#).oMath.contains("<m:sSup><m:e/>"))
+    }
+
     @Test func literalAmpersandsDoNotAlign() throws {
         let document = try engine.render(#"\begin{aligned} \text{R\&D} &= x \end{aligned}"#, mode: .display)
         #expect(document.oMath.contains("R＆D"))

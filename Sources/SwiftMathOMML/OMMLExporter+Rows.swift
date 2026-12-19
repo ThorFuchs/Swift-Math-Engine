@@ -89,6 +89,11 @@ extension OMMLExporter {
                 index += 2
                 continue
             }
+            if index + 1 < items.count, let prescript = preScript(id, node, before: items[index + 1], style, p) {
+                out += prescript
+                index += 2
+                continue
+            }
             if let kind = operandTaker(id, style) {
                 let end = operandEnd(items, after: index)
                 let operand = emitRow(Array(items[(index + 1)..<end]), style, p)
@@ -103,6 +108,35 @@ extension OMMLExporter {
             index += 1
         }
         return out
+    }
+
+    /// Scripts on an empty base before an item, as `{}_a^b X`, are that item's
+    /// pre-scripts: an `m:sPre`, since Word shows an empty base as a placeholder box.
+    func preScript(_ id: NodeID, _ node: NotationNode, before next: NodeID, _ style: MathStyle,
+                   _ p: OMMLRunProperties) -> [OMMLItem]? {
+        guard case .scripts(let base, let lower, let upper, _) = node.kind, node.arrow == nil, node.stacked == nil,
+              node.color == nil, node.link == nil, node.atomClassOverride == nil,
+              let baseNode = nodes[base], isEmptyGroup(baseNode),
+              // Written as `{}` in the source, not the result of a macro such as \rq.
+              sourceText(id)?.trimmingCharacters(in: .whitespaces).hasPrefix("{}") == true,
+              let nextNode = nodes[next], !spaceNodeOnly(next), texClass(next) == .ordinary,
+              case .atom = nextNode.kind else { return nil }
+        let scriptStyle = Self.scriptStyle(style)
+        let sub = lower.map { emit($0, scriptStyle, p) } ?? []
+        let sup = upper.map { emit($0, scriptStyle, p) } ?? []
+        let control = OMMLXML.controlProperties(p)
+        return [.object("<m:sPre>" + (control.isEmpty ? "" : "<m:sPrePr>" + control + "</m:sPrePr>")
+                        + Self.argument("sub", sub, p) + Self.argument("sup", sup, p)
+                        + Self.argument("e", emit(next, style, p), p) + "</m:sPre>")]
+    }
+
+    /// A group or row without content, such as the `{}` of `{}_a X`.
+    func isEmptyGroup(_ node: NotationNode) -> Bool {
+        switch node.kind {
+        case .row(let children): return children.isEmpty
+        case .group(let child): return nodes[child].map(isEmptyGroup) ?? true
+        default: return false
+        }
     }
 
     enum OperandTaker { case nary, function }
