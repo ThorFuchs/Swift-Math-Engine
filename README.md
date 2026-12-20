@@ -1,4 +1,12 @@
-# Swift Math Engine
+<!-- swift-banner:start -->
+<h1 align="center" id="swift-math-engine">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/Identity/compact/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="Docs/Identity/compact/light.svg">
+    <img alt="Swift Math Engine" src="Docs/Identity/compact/light.png" width="100%">
+  </picture>
+</h1>
+<!-- swift-banner:end -->
 
 [![Release](https://img.shields.io/github/v/release/ThorFuchs/Swift-Math-Engine)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest)
 [![CI](https://github.com/ThorFuchs/Swift-Math-Engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-Math-Engine/actions/workflows/ci.yml)
