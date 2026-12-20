@@ -19,7 +19,7 @@ work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
 
-portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst", "SwiftMathOMML"'
+portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst", "SwiftMathOMML", "SwiftMathODF"'
 native_products='"SwiftMathSwiftUI"'
 
 cat > "$work/Package.swift" <<MANIFEST
@@ -91,6 +91,17 @@ public func floorClientOMML(_ tex: String) throws -> String {
     let document = try OMMLEngine().render(tex, mode: .display, policy: .approximate, links: true)
     _ = (document.fidelity, document.tag, document.linkTarget, document.diagnostics.map(\.message), OMMLDocument.namespaces)
     return document.oMathPara ?? document.oMath
+}
+SOURCE
+cat > "$work/Sources/FloorClient/FloorClientODF.swift" <<'SOURCE'
+import SwiftMathODF
+
+/// The OpenDocument formula export for ODF documents on every platform.
+public func floorClientODF(_ tex: String) throws -> String {
+    let document = try ODFEngine().render(tex, mode: .display, policy: .approximate, links: true)
+    _ = (document.fidelity, document.tag, document.linkTarget, document.mathML, document.starMath,
+         document.diagnostics.map(\.message), ODFDocument.mediaType, ODFDocument.namespace)
+    return document.contentXML
 }
 SOURCE
 cat > "$work/Sources/FloorClient/FloorClientDrawing.swift" <<'SOURCE'

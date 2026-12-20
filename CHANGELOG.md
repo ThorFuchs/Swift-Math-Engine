@@ -9,10 +9,13 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - `SwiftMathOMML`: Office Math (OMML) for Word documents, on macOS, iOS and Linux. `OMMLEngine.render(_:mode:options:budgets:policy:links:)` returns an `OMMLDocument` with the `m:oMath` element, an `m:oMathPara` for display formulas, the equation tag, the link target, the fidelity and diagnostics with source spans; `OMMLExportPolicy.strict` fails instead of approximating ([ADR 0003](Docs/ADR-0003-OMML-OUTPUT.md)). The new `Diagnostic.Component.omml` marks its diagnostics.
 - `swift-math render --format omml [--strict]`.
 - OMML: pre-scripts written as `{}_a^b X` are an `m:sPre` on `X`, so Word shows no placeholder box for the empty base.
+- `SwiftMathODF`: formulas for OpenDocument files (ODF 1.4), on macOS, iOS and Linux. `ODFEngine.render(_:mode:options:budgets:policy:links:)` returns an `ODFDocument` with one MathML `math` element that holds MathML 3, a StarMath 5.0 annotation for LibreOffice and the TeX source, the `content.xml` of a formula object, the equation tag, the link target, the fidelity and diagnostics with source spans; `ODFExportPolicy.strict` fails instead of approximating ([ADR 0004](Docs/ADR-0004-ODF-OUTPUT.md)). The new `Diagnostic.Component.odf` marks its diagnostics.
+- `swift-math render --format odf [--strict]`.
 
 ### Coverage
 
 - `Tools/Coverage/omml.sh` validates the OMML of every accepted corpus input against the ECMA-376 schemas and Word's rules, with a ledger and a golden corpus: 41,406 valid, 87.4 % exact.
+- `Tools/Coverage/odf.sh` validates the ODF formula of every accepted corpus input against the MathML 3 schema, embeds the fixtures in a document checked against the ODF 1.4 schema, and has LibreOffice read every StarMath annotation, with a ledger and a golden corpus: 41,406 valid, LibreOffice reads all of them into the same characters, 85.5 % exact.
 
 ### Repository
 

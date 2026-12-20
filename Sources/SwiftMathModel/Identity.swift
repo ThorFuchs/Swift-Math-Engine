@@ -226,6 +226,8 @@ public struct Diagnostic: Codable, Hashable, Sendable {
         case typst
         /// Office Math (OMML) export.
         case omml
+        /// OpenDocument formula (MathML and StarMath) export.
+        case odf
     }
     /// What kind of problem this is.
     public let code: Code
