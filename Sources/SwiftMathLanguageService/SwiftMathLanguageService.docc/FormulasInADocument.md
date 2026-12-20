@@ -30,7 +30,7 @@ for problem in service.diagnostics(in: formula.source) {
 }
 ```
 
-Use one service per formula style, with the document's render options, so that diagnostics know the document's macros and trust policy.
+Use one service per formula style, with the document's render options, so that diagnostics, completion and hover know the document's macros and trust policy.
 
 ### Diagnostics
 
