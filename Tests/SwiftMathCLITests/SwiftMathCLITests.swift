@@ -116,4 +116,19 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(try run(["render", "--format", "omml", "--links"], input: "x").status, 2)
         XCTAssertEqual(try run(["render", "--format", "omml", "--font", "plex"], input: "x").status, 2)
     }
+
+    func testODF() throws {
+        let display = try run(["render", "--format", "odf", "--display"], input: #"\frac{a}{b}"#)
+        XCTAssertEqual(display.status, 0, display.err)
+        XCTAssertEqual(String(decoding: display.out, as: UTF8.self),
+                       #"<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac>"#
+                       + #"<annotation encoding="StarMath 5.0">{{a} over {b}}</annotation>"#
+                       + #"<annotation encoding="application/x-tex">\frac{a}{b}</annotation></semantics></math>"# + "\n")
+        let approximate = try run(["render", "--format", "odf"], input: #"a\!b"#)
+        XCTAssertEqual(approximate.status, 0, approximate.err)
+        XCTAssertTrue(approximate.err.contains("fidelityLoss"), approximate.err)
+        XCTAssertEqual(try run(["render", "--format", "odf", "--strict"], input: #"a\!b"#).status, 3)
+        XCTAssertEqual(try run(["render", "--format", "odf", "--links"], input: "x").status, 2)
+        XCTAssertEqual(try run(["render", "--format", "odf", "--font", "plex"], input: "x").status, 2)
+    }
 }

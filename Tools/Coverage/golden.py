@@ -4,10 +4,11 @@
 Usage: python3 Tools/Coverage/golden.py <results.jsonl> [--target TARGET] [--update]
 
 TARGET is mathml (the default), native-katex-fonts, native-opentype or native-ibm-plex,
-as in ledger.py, or typst for the Typst export (TypstCoverageProbe). The golden corpus is the regression oracle of ADR 0001: for every
+as in ledger.py, or typst for the Typst export (TypstCoverageProbe), omml and odf for the
+Office Math and OpenDocument exports (OMMLCoverageProbe, ODFCoverageProbe). The golden corpus is the regression oracle of ADR 0001: for every
 corpus input that the target accepts it records a hash of the output, the MathML markup
 and stylesheet for mathml, the drawing of the native display list for the native targets,
-the Typst body and tag for typst.
+the Typst body and tag for typst, omml and odf.
 An input that the target rejects has no row.
 
 Each target has one file in Docs/Coverage/golden, one line per accepted input, sorted:
@@ -30,7 +31,8 @@ TARGETS = {'mathml': ('mathml.txt', None),
            'native-opentype': ('native-opentype.txt', 'stixTwo'),
            'native-ibm-plex': ('native-ibm-plex.txt', 'ibmPlex'),
            'typst': ('typst.txt', 'typst'),
-           'omml': ('omml.txt', 'omml')}
+           'omml': ('omml.txt', 'omml'),
+           'odf': ('odf.txt', 'odf')}
 SHOWN = 15
 
 def key(source, mode):

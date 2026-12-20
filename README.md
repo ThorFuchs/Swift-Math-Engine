@@ -7,7 +7,7 @@
 [![KaTeX 0.19.1](https://img.shields.io/badge/KaTeX-0.19.1-329894.svg)](Docs/COVERAGE-PLAN.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG, SwiftUI, Typst and Word (OMML).**
+**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG, SwiftUI, Typst, Word (OMML) and OpenDocument (ODF).**
 
 Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
 
@@ -37,7 +37,7 @@ Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, envi
 Every formula above is drawn by this package's `swift-math` from KaTeX input, on Linux, with the KaTeX fonts ([`Scripts/Docs/showcase.sh`](Scripts/Docs/showcase.sh) makes them).
 
 - **All of KaTeX 0.19.1:** its 2,934 command forms, every example of its documentation and its environments (`aligned`, `pmatrix`, `cases`, `CD`, `array`, …), macros, `\def`, colours, boxes and Unicode input.
-- **Seven outputs from one parse:** Presentation MathML with its CSS, SVG, PDF, PNG, a SwiftUI view, native Typst math, and Office Math (OMML) for Word documents.
+- **Eight outputs from one parse:** Presentation MathML with its CSS, SVG, PDF, PNG, a SwiftUI view, native Typst math, Office Math (OMML) for Word documents, and formulas for OpenDocument files that LibreOffice edits.
 - **Three fonts:** the KaTeX fonts, STIX Two and IBM Plex, packaged and pinned by hash. The same layout on macOS, iOS and Linux, checked in CI against the same golden drawings.
 - **Safe for untrusted input:** time, memory and macro-expansion budgets on every render; links and HTML commands only when trusted, as in KaTeX.
 - **Editor support:** diagnostics with KaTeX's messages, completion, signature help, hover and semantic tokens, from the same parser that renders.
@@ -91,6 +91,7 @@ Add the package to your `Package.swift`:
 | `SwiftMathReference` | macOS 15, iOS 18, Linux | `ReferenceCatalogue`: the examples of KaTeX's documentation, for an in-app reference |
 | `SwiftMathTypst` | macOS 15, iOS 18, Linux | `TypstEngine`: TeX to native Typst math, with font presets for Typst documents |
 | `SwiftMathOMML` | macOS 15, iOS 18, Linux | `OMMLEngine`: TeX to Office Math (OMML), editable equations in Word documents |
+| `SwiftMathODF` | macOS 15, iOS 18, Linux | `ODFEngine`: TeX to ODF 1.4 formulas (MathML with StarMath), editable in LibreOffice |
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
@@ -111,6 +112,7 @@ Each product has DocC documentation: an overview, guides for its common tasks, a
 | `SwiftMathReference` | Building an in-app reference |
 | `SwiftMathTypst` | Writing a Typst document |
 | `SwiftMathOMML` | Writing a Word document |
+| `SwiftMathODF` | Writing an OpenDocument file |
 
 The guides are in `Sources/<Product>/<Product>.docc`. Every Swift example in them, in this README and in the documentation comments compiles in CI against the public API (`python3 Scripts/CI/doc-examples.py`). The [command-line reference](Docs/CLI.md) covers `swift-math`, and the [changelog](CHANGELOG.md) lists every change, with the breaking changes before 1.0 first.
 
@@ -227,6 +229,20 @@ print(document.fidelity)  // exact
 
 The element uses the prefixes `m` and `w`, which the document declares once (`OMMLDocument.namespaces`). `policy: .strict` fails instead of approximating, and the equation tag comes back for the document to place. On the command line: `swift-math render --format omml [--strict]`.
 
+### OpenDocument (ODF)
+
+`SwiftMathODF` turns a formula into a formula object for an OpenDocument file (ODF 1.4), which LibreOffice opens as an editable formula. ODF stores formulas as MathML, but LibreOffice imports MathML only in part, so the `math` element holds the formula three times: as MathML 3 without CSS for every reader, as a StarMath annotation, which LibreOffice reads instead, and as the TeX source. CI validates the MathML of every accepted input of the coverage corpus against the MathML 3 schema, has LibreOffice read every StarMath annotation, and checks an embedding document against the ODF 1.4 schema; 85 % have the same structure as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0004](Docs/ADR-0004-ODF-OUTPUT.md)).
+
+```swift
+import SwiftMathODF
+
+let document = try ODFEngine().render(#"\frac{a}{b}"#, mode: .display)
+print(document.starMath)    // {{a} over {b}}
+print(document.contentXML)  // Object 1/content.xml of a formula object
+```
+
+The writer packages `contentXML` as a formula object (`ODFDocument.mediaType`) or puts `math` into a `draw:object` of a flat document. `policy: .strict` fails instead of approximating, and the equation tag comes back for the document to place. On the command line: `swift-math render --format odf [--strict]`.
+
 ### Source profile
 
 There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([ADR 0001](Docs/ADR-0001-ONE-GRAMMAR.md)). Macros, `\def` and KaTeX's built-in macros are expanded before parsing, and the same grammar reads math and `\text{…}`. Input the engine does not implement fails with an `unsupportedFeature` diagnostic instead of being drawn differently from KaTeX.
@@ -247,7 +263,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 | --- | --- | --- |
 | macOS | 15 | All products |
 | iOS | 18 | All products |
-| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `swift-math` |
+| Linux | Swift 6.4 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF`, `swift-math` |
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 

@@ -102,8 +102,12 @@ jobs:
       - name: Toolchain
         run: |
           # Python for the gates; FreeType, HarfBuzz, Cairo and fontconfig for Linux physical output.
-          # curl and xz-utils fetch the pinned Typst CLI for the Typst gate; lxml validates the OMML gate's output.
+          # curl and xz-utils fetch the pinned Typst CLI for the Typst gate; lxml validates the OMML and ODF gates' output;
+          # LibreOffice Math reads the StarMath annotations of the ODF gate, from bookworm-backports (24.x, not 7.4).
+          echo 'deb http://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/backports.list
           apt-get update && apt-get install -y python3 python3-lxml pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev libfontconfig-dev curl xz-utils
+          apt-get install -y --no-install-recommends -t bookworm-backports libreoffice-math
+          soffice --version
           swift --version
       - name: Coverage against the ledger
         run: bash Tools/Coverage/run.sh
@@ -113,6 +117,8 @@ jobs:
         run: bash Tools/Coverage/typst.sh
       - name: OMML export is valid against ECMA-376 and Word's rules, ledger and goldens
         run: bash Tools/Coverage/omml.sh
+      - name: ODF export is valid MathML 3 and ODF 1.4, read alike by LibreOffice, ledger and goldens
+        run: bash Tools/Coverage/odf.sh
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
     needs: changes

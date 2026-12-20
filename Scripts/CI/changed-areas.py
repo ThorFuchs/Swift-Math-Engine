@@ -29,17 +29,18 @@ import sys
 # Modules that the native renderer (SwiftMathNative and its closure) does not
 # use: the portable products, the Linux backend and the test fixtures.
 NOT_NATIVE = [
-    'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathLanguageService/*', 'Sources/SwiftMathEditing/*',
+    'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathODF/*', 'Sources/SwiftMathLanguageService/*', 'Sources/SwiftMathEditing/*',
     'Sources/SwiftMathReference/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
     'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*', 'Sources/CHarfBuzz/*',
     'Sources/SwiftMathContractFixtures/*', 'Sources/SwiftMathNativeContractFixtures/*',
     'Sources/SwiftMathFixtureKit/*', 'Sources/*.docc/*',
 ]
-# Files of the Linux-only gates: Typst and OMML export and the FreeType goldens.
+# Files of the Linux-only gates: Typst, OMML and ODF export and the FreeType goldens.
 LINUX_GATES = [
     'Tools/Coverage/typst*', 'Tools/Coverage/TypstProbe/*', 'Tools/Coverage/freetype.sh',
     'Tools/Coverage/FreeTypeProbe/*', 'Docs/Coverage/*typst*',
     'Tools/Coverage/omml*', 'Tools/Coverage/OMMLProbe/*', 'Docs/Coverage/*omml*',
+    'Tools/Coverage/odf*', 'Tools/Coverage/ODFProbe/*', 'Docs/Coverage/*odf*',
 ]
 # Never needed on macOS: documentation, repository housekeeping, the Linux checks.
 HOUSEKEEPING = [
@@ -73,7 +74,7 @@ AREAS = {
     # "SwiftMath Gallery": the example app on macOS and iOS (SwiftMathSwiftUI,
     # SwiftMathEditing and SwiftMathReference with what they use).
     'gallery': rules(['.github/workflows/ci.yml', 'Examples/SwiftMathGallery/*'],
-                     ['.github/*', 'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
+                     ['.github/*', 'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathODF/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
                       'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*', 'Sources/CHarfBuzz/*',
                       'Sources/SwiftMathContractFixtures/*', 'Sources/SwiftMathNativeContractFixtures/*',
                       'Sources/SwiftMathFixtureKit/*', 'Sources/*.docc/*']) + rules(

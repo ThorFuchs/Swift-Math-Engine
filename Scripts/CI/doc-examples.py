@@ -31,7 +31,7 @@ import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PORTABLE = ['SwiftMathML', 'SwiftMathNative', 'SwiftMathLanguageService', 'SwiftMathEditing',
-            'SwiftMathReference', 'SwiftMathTypst', 'SwiftMathOMML']
+            'SwiftMathReference', 'SwiftMathTypst', 'SwiftMathOMML', 'SwiftMathODF']
 APPLE = ['SwiftMathSwiftUI']
 # Modules whose documentation comments are read through a product.
 PRODUCT_OF = {'SwiftMathModel': 'SwiftMathML', 'SwiftMathQuartz': 'SwiftMathSwiftUI'}

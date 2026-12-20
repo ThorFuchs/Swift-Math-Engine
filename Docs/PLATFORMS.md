@@ -16,9 +16,9 @@ The compiler requirement concerns the machine that builds the package. It does n
 
 | Platform | Minimum | Products |
 | --- | --- | --- |
-| macOS | 15 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML` |
-| iOS | 18 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML` |
-| Linux | Any Swift 6.4 Linux platform with FreeType, HarfBuzz and Cairo | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML` |
+| macOS | 15 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF` |
+| iOS | 18 | `SwiftMathML`, `SwiftMathNative`, `SwiftMathSwiftUI`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF` |
+| Linux | Any Swift 6.4 Linux platform with FreeType, HarfBuzz and Cairo | `SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF` |
 
 tvOS, watchOS, visionOS, Windows and Android are not supported. The manifest does not declare them, and no build of them is checked.
 
@@ -61,7 +61,7 @@ SwiftPM resolves both packages on every platform, including Apple platforms wher
 
 The `CI` workflow runs on every pull request and on every commit to `main`. The Linux jobs always run. Each macOS job runs only when the change touches what it checks, for example the native renderer for the native coverage gate (`Scripts/CI/changed-areas.py`); a run started by hand runs all of them.
 
-- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against the portable products (`SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`) and calls their public API. The coverage job also renders the whole corpus with FreeType in all three fonts and compares every accepted input with the golden drawings recorded on macOS (`Tools/Coverage/freetype.sh`), and exports the corpus as Typst and compiles it with the pinned Typst CLI (`Tools/Coverage/typst.sh`), and exports it as OMML and validates it against the ECMA-376 schemas (`Tools/Coverage/omml.sh`).
+- **Linux:** Swift 6.4.2 in a digest-pinned container. It builds and tests the package, then builds an external client with `platforms: [.macOS(.v15), .iOS(.v18)]` against the portable products (`SwiftMathML`, `SwiftMathNative`, `SwiftMathLanguageService`, `SwiftMathEditing`, `SwiftMathReference`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF`) and calls their public API. The coverage job also renders the whole corpus with FreeType in all three fonts and compares every accepted input with the golden drawings recorded on macOS (`Tools/Coverage/freetype.sh`), and exports the corpus as Typst and compiles it with the pinned Typst CLI (`Tools/Coverage/typst.sh`), exports it as OMML and validates it against the ECMA-376 schemas (`Tools/Coverage/omml.sh`), and exports it as OpenDocument formulas, validates them against the MathML 3 and ODF 1.4 schemas and lets LibreOffice read every StarMath annotation (`Tools/Coverage/odf.sh`).
 - **macOS:** Xcode 27. It builds and tests the package. It then builds the same external client against all products, using only their public API. It checks that the engine's modules compile for `macos15.0` and for nothing newer, and it builds the client for the generic iOS Simulator with an iOS 18.0 target.
 
 What CI proves: a macOS 15 / iOS 18 client resolves and compiles the full product graph, and the public API is enough to render a formula.
