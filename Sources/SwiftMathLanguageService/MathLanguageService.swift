@@ -45,7 +45,8 @@ public struct MathLanguageService: Sendable {
     ///   has no command of that name.
     public static func command(named name: String) -> Command? { CommandTable.shared.byName[name] }
 
-    private var table: CommandTable { .shared }
+    /// KaTeX's commands with the options' macros in place.
+    private var table: CommandTable { options.macros.isEmpty ? .shared : CommandTable.shared.adding(macros: options.macros) }
 }
 
 // MARK: - Diagnostics
@@ -112,7 +113,10 @@ extension MathLanguageService {
         let names = lexer.scan().filter { $0.kind == .controlWord && range.overlaps($0.range) || $0.range.lowerBound == range.lowerBound }
             .map { lexer.text($0.range) }
         if let command = names.lazy.compactMap({ table.byName[$0] }).first(where: { $0.kind == .unsupported }) {
-            message += " KaTeX does not support \(command.name)" + (command.note.map { ": " + $0.replacingOccurrences(of: "Not supported: ", with: "") } ?? "") + "."
+            if let last = message.last, !".!?".contains(last) { message += "." }
+            let advice = command.note.map { $0.replacingOccurrences(of: "Not supported: ", with: "") }
+                .flatMap { $0 == "Not supported" || $0.isEmpty ? nil : $0 }
+            message += " KaTeX does not support \(command.name)" + (advice.map { ": " + $0 } ?? "") + "."
         }
         let severity: Problem.Severity = switch diagnostic.severity {
         case .error: .error
@@ -178,7 +182,8 @@ extension MathLanguageService {
     /// Suggests commands after a backslash and environments after `\begin{`
     /// or `\end{`. In text mode, such as inside `\text{…}`, it suggests only
     /// the commands KaTeX allows there; after `\end{` the environment that
-    /// is open comes first.
+    /// is open comes first. The macros of ``options`` are suggested too,
+    /// before KaTeX's commands with the same prefix.
     ///
     /// - Parameters:
     ///   - source: One formula, without math delimiters.
@@ -214,6 +219,8 @@ extension MathLanguageService {
             if ea != eb { return ea }
             let ca = a.name.dropFirst().hasPrefix(prefix), cb = b.name.dropFirst().hasPrefix(prefix)
             if ca != cb { return ca }
+            // The writer's own macros come before KaTeX's commands.
+            if (a.expansion != nil) != (b.expansion != nil) { return a.expansion != nil }
             if a.uses != b.uses { return a.uses > b.uses }
             if a.name.count != b.name.count { return a.name.count < b.name.count }
             return a.name < b.name
@@ -232,6 +239,7 @@ extension MathLanguageService {
         if let character = command.character, command.kind == .symbol { detail.append(character) }
         if arguments + command.optionalArguments > 0 { detail.append(command.signature.label) }
         if let section = command.section { detail.append(section) }
+        if command.expansion != nil { detail.append("Your macro") }
         return Suggestion(kind: .command, label: command.name, detail: detail.joined(separator: " · "),
                           insertText: insert, cursorOffset: cursor, snippet: snippet, command: command, environment: nil)
     }
@@ -379,10 +387,11 @@ extension MathLanguageService {
         let kind: String = switch command.kind {
         case .symbol: command.symbolClass.map { symbolClassName($0) } ?? "symbol"
         case .function: "function"
-        case .macro: "macro"
+        case .macro: command.expansion == nil ? "macro" : "your macro"
         case .unsupported: "not supported by KaTeX"
         }
         var lines = [title + " — " + kind]
+        if let expansion = command.expansion { lines.append("Expands to:\n\n```latex\n\(expansion)\n```") }
         if command.arguments ?? 0 > 0 || command.optionalArguments > 0 { lines.append("`\(command.signature.label)`") }
         if command.kind != .unsupported, !command.isMath { lines.append("Text mode only.") }
         if let section = command.section { lines.append("KaTeX: \(section)") }
