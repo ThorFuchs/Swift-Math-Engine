@@ -156,9 +156,11 @@ MathLanguageService.Command.argumentTypes: let argumentTypes: [String]
 MathLanguageService.Command.arguments: let arguments: Int?
 MathLanguageService.Command.character: let character: String?
 MathLanguageService.Command.example: let example: String?
+MathLanguageService.Command.expansion: let expansion: String?
 MathLanguageService.Command.isMath: var isMath: Bool { get }
 MathLanguageService.Command.isText: var isText: Bool { get }
 MathLanguageService.Command.kind: let kind: MathLanguageService.Command.Kind
+MathLanguageService.Command.markdown: var markdown: String { get }
 MathLanguageService.Command.modes: let modes: [String]
 MathLanguageService.Command.name: let name: String
 MathLanguageService.Command.note: let note: String?

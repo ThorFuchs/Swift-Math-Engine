@@ -229,6 +229,43 @@ final class MathLanguageServiceTests: XCTestCase {
     private func text(_ source: String, _ range: Range<Int>) -> String {
         String(decoding: Array(source.utf16)[range], as: UTF16.self)
     }
+    // MARK: Macros from the render options
+
+    private let withMacros = MathLanguageService(options: RenderOptions(macros: [#"\RR"#: #"\mathbb{R}"#, #"\norm"#: #"\left\lVert #1 \right\rVert"#]))
+
+    func testMacrosAreCompletedFirst() throws {
+        let completion = try XCTUnwrap(withMacros.completions(in: #"\R"#, at: 2))
+        // The exact match comes first, then the writer's macro, then KaTeX's \Re.
+        XCTAssertEqual(completion.suggestions.prefix(2).map(\.label), [#"\R"#, #"\RR"#])
+        XCTAssertEqual(completion.suggestions[1].detail, "Your macro")
+        let norm = try XCTUnwrap(withMacros.completions(in: #"\no"#, at: 3)?.suggestions.first { $0.label == #"\norm"# })
+        XCTAssertEqual(norm.insertText, #"\norm{}"#)
+        XCTAssertEqual(norm.snippet, #"\\norm{$1}$0"#)
+        XCTAssertNil(service.completions(in: #"\R"#, at: 2)?.suggestions.first { $0.label == #"\RR"# })
+    }
+
+    func testMacrosHaveHoverAndSignature() throws {
+        let hover = try XCTUnwrap(withMacros.hover(in: #"\RR + x"#, at: 2))
+        XCTAssertEqual(hover.command?.expansion, #"\mathbb{R}"#)
+        XCTAssertTrue(hover.markdown.contains("your macro"), hover.markdown)
+        XCTAssertTrue(hover.markdown.contains(#"\mathbb{R}"#), hover.markdown)
+        XCTAssertTrue(try XCTUnwrap(service.hover(in: #"\RR"#, at: 2)).markdown.contains("not a KaTeX command"))
+        let signature = try XCTUnwrap(withMacros.signatureHelp(in: #"\norm{x}"#, at: 7))
+        XCTAssertEqual(signature.label, #"\norm{#1}"#)
+        XCTAssertEqual(withMacros.tokens(in: #"\RR"#).first?.kind, .function)
+        XCTAssertEqual(service.tokens(in: #"\RR"#).first?.kind, .unknown)
+    }
+
+    func testCommandMarkdownIsPublic() throws {
+        let frac = try XCTUnwrap(MathLanguageService.command(named: #"\frac"#))
+        XCTAssertEqual(frac.markdown, service.hover(in: #"\frac"#, at: 1)?.markdown)
+        XCTAssertNil(frac.expansion)
+    }
+
+    func testUnsupportedNoteReadsAsSentences() throws {
+        let problem = try XCTUnwrap(service.diagnostics(in: #"\bbox{x}"#).first)
+        XCTAssertEqual(problem.message, #"Undefined control sequence: \bbox. KaTeX does not support \bbox."#)
+    }
 }
 
 

@@ -43,6 +43,9 @@ extension MathLanguageService {
         public let note: String?
         /// How often the documentation's examples use it; completion ranks by it.
         public let uses: Int
+        /// The replacement text of a macro from the render options' `macros`,
+        /// such as `\mathbb{R}` for `\RR`; nil for KaTeX's own commands.
+        public let expansion: String?
 
         /// Whether the command can be used in math mode.
         public var isMath: Bool { modes.contains("math") }
@@ -82,7 +85,36 @@ extension MathLanguageService {
             example = record.example
             note = record.note
             uses = record.uses ?? 0
+            expansion = nil
         }
+
+        /// A macro from the render options: usable in math and text, with as
+        /// many arguments as the highest `#1` to `#9` its replacement text uses.
+        init(macro name: String, expansion: String) {
+            self.name = name
+            kind = .macro
+            modes = ["math", "text"]
+            var highest = 0
+            let scalars = Array(expansion.unicodeScalars)
+            for (index, scalar) in scalars.enumerated() where scalar == "#" && index + 1 < scalars.count {
+                if let digit = Int(String(scalars[index + 1])), (1...9).contains(digit) { highest = max(highest, digit) }
+            }
+            arguments = highest
+            optionalArguments = 0
+            argumentTypes = []
+            character = nil
+            symbolClass = nil
+            section = nil
+            example = nil
+            note = nil
+            uses = 0
+            self.expansion = expansion
+        }
+
+        /// A Markdown description, as hover shows it: the signature, the
+        /// section, the documentation's example and note, or a macro's
+        /// replacement text.
+        public var markdown: String { MathLanguageService.markdown(self) }
 
         /// The type of argument `index`, counting optional arguments first.
         func argumentType(_ index: Int) -> String? {
@@ -154,6 +186,17 @@ struct CommandTable: Sendable {
         return CommandTable(commands: file.commands.map(MathLanguageService.Command.init),
                             environments: file.environments.map(MathLanguageService.Environment.init))
     }()
+
+    /// The table with macros from the render options, which take the place
+    /// of KaTeX commands of the same name, as they do when rendering.
+    func adding(macros: [String: String]) -> CommandTable {
+        let user = macros.filter { $0.key.hasPrefix("\\") && $0.key.count > 1 }
+            .sorted { $0.key < $1.key }
+            .map { MathLanguageService.Command(macro: $0.key, expansion: $0.value) }
+        guard !user.isEmpty else { return self }
+        let names = Set(user.map(\.name))
+        return CommandTable(commands: user + commands.filter { !names.contains($0.name) }, environments: environments)
+    }
 
     init(commands: [MathLanguageService.Command], environments: [MathLanguageService.Environment]) {
         self.commands = commands

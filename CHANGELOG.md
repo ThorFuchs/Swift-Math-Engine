@@ -11,6 +11,12 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - OMML: pre-scripts written as `{}_a^b X` are an `m:sPre` on `X`, so Word shows no placeholder box for the empty base.
 - `SwiftMathODF`: formulas for OpenDocument files (ODF 1.4), on macOS, iOS and Linux. `ODFEngine.render(_:mode:options:budgets:policy:links:)` returns an `ODFDocument` with one MathML `math` element that holds MathML 3, a StarMath 5.0 annotation for LibreOffice and the TeX source, the `content.xml` of a formula object, the equation tag, the link target, the fidelity and diagnostics with source spans; `ODFExportPolicy.strict` fails instead of approximating ([ADR 0004](Docs/ADR-0004-ODF-OUTPUT.md)). The new `Diagnostic.Component.odf` marks its diagnostics.
 - `swift-math render --format odf [--strict]`.
+- `SwiftMathLanguageService` knows the macros of its `options`: completion suggests them before KaTeX's commands with the same prefix (detail "Your macro"), hover shows their replacement text, signature help covers their `#1` to `#9` arguments, and tokens classify them as functions instead of unknown commands. `Command.expansion` holds a macro's replacement text, nil for KaTeX's own commands.
+- `Command.markdown`: the Markdown description hover shows for a command.
+
+### Fixed
+
+- `SwiftMathLanguageService`: the note on a command KaTeX doesn't support reads as its own sentence ("Undefined control sequence: \bbox. KaTeX does not support \bbox."), without a repeated "Not supported".
 
 ### Coverage
 
