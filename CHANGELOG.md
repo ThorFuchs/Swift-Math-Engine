@@ -31,6 +31,7 @@ These changes are outside the package's products; its API and output are unchang
 - `Examples/QuickStart`: the smallest program that renders one formula as MathML, Typst, SVG, PNG and PDF, on macOS and Linux. Linux CI runs it.
 - SwiftMath Gallery: an app icon (IBM Plex Math's integral sign), the hardened runtime, and `-GalleryScene` launch arguments that open it on the scenes of its screenshots (`Scripts/screenshots.sh`, in an iPad simulator).
 - Each GitHub release carries the Gallery for the Mac as a signed, notarized disk image, built by the new Gallery DMG workflow (`Docs/GALLERY-RELEASE.md`).
+- SwiftMath Gallery: the 40 documented commands that draw no ink by themselves (spaces, struts, line controls, definitions, a comment, `\tiny`) show a labelled demonstration beside a control without the command, with a short explanation and a “Try example” action that opens it in the playground; the card keeps its documented or edited source, and a valid formula with an empty box is no longer shown as an error. Its tests draw all 1,424 catalogue examples in the three fonts: 1,384 draw by themselves and 40 have a demonstration (#27).
 
 ## 1.0.1 (2026-12-17)
 

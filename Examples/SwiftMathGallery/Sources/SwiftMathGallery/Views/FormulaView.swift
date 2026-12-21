@@ -41,16 +41,27 @@ struct FittedFormula: View {
     }
 }
 
-/// Why a formula did not draw, in red.
+/// Why a formula did not draw, in red. A valid formula with an empty box,
+/// such as `\quad` alone, is not an error: it says so quietly, with the
+/// renderer's message in its help tag.
 struct FailureLabel: View {
     let failure: DrawingFailure
 
     var body: some View {
-        Label(failure.message, systemImage: "exclamationmark.triangle")
-            .font(.callout)
-            .foregroundStyle(.red)
-            .lineLimit(3)
-            .textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        if failure.isEmptyFrame {
+            Label("Valid, but draws no ink by itself", systemImage: "eye.slash")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .help(failure.message)
+                .accessibilityLabel("Nothing visible: this formula is valid but draws no ink by itself")
+        } else {
+            Label(failure.message, systemImage: "exclamationmark.triangle")
+                .font(.callout)
+                .foregroundStyle(.red)
+                .lineLimit(3)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }

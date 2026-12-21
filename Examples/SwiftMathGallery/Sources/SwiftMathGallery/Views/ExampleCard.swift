@@ -17,6 +17,9 @@ struct ExampleCard: View {
     private var edited: Bool { source != example.source }
     private var drawnSource: String { drawn ?? source }
     private var inspected: Bool { model.showsInspector && model.inspected?.id == example.id }
+    /// A documented command that draws no ink by itself gets a demonstration
+    /// beside its own source, which stays as documented or as edited.
+    private var demonstration: Demonstration? { Demonstration.of(example) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -33,6 +36,9 @@ struct ExampleCard: View {
                     .padding(.vertical, 9)
                     .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 12))
                 controls
+            }
+            if let demonstration {
+                DemonstrationPanel(model: model, demonstration: demonstration)
             }
         }
         .padding(16)
