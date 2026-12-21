@@ -30,7 +30,7 @@ These changes are outside the package's products; its API and output are unchang
 - The README opens with formula images drawn by `swift-math` itself (light and dark), the three fonts side by side and screenshots of the Gallery, and a quick start. `Scripts/Docs/showcase.sh` redraws the images.
 - `Examples/QuickStart`: the smallest program that renders one formula as MathML, Typst, SVG, PNG and PDF, on macOS and Linux. Linux CI runs it.
 - SwiftMath Gallery: an app icon (IBM Plex Math's integral sign), the hardened runtime, and `-GalleryScene` launch arguments that open it on the scenes of its screenshots (`Scripts/screenshots.sh`, in an iPad simulator).
-- The new Gallery DMG workflow builds the Gallery for the Mac as a signed, notarized disk image (`Docs/GALLERY-RELEASE.md`). Releases carry the image once the workflow has been verified.
+- The new Gallery DMG workflow builds the Gallery for the Mac as a signed, notarized disk image (`Docs/GALLERY-RELEASE.md`). It runs only by hand and attaches only an image that is notarized, stapled and accepted by Gatekeeper; releases carry the image once a rehearsal has been verified.
 - The README no longer offers the Gallery as a download; it says how to build it from source. It marks `SwiftMathOMML` and `SwiftMathODF` as available from 1.1.0.
 
 ## 1.0.1 (2026-12-17)
