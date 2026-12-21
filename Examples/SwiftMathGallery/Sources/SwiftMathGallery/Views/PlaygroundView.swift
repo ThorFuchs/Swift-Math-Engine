@@ -9,10 +9,13 @@ import SwiftMathEditing
 /// you compare them, and its measurements and MathML a click away.
 struct PlaygroundView: View {
     @Bindable var model: GalleryModel
-    /// The source a moment after the last keystroke, so typing stays fluid.
-    @State private var settled = ""
+    /// The source a moment after the last keystroke, so typing stays fluid;
+    /// actions read the live source through a snapshot instead.
+    @State private var settler = PlaygroundSettler()
     @State private var selection: TextSelection?
     @State private var problems: [MathLanguageService.Problem] = []
+    /// The source the problems were found in.
+    @State private var problemSource = ""
     @State private var diagnostics: [CodeDiagnostic] = []
     @State private var mathML = ""
     @State private var exporting: ExportRequest?
@@ -21,6 +24,7 @@ struct PlaygroundView: View {
 
     private var editing: FormulaEditing { FormulaEditing(mode: model.playgroundDisplay ? .display : .inline) }
     private var cursor: Int? { FormulaEditing.cursor(of: selection, in: model.playgroundSource) }
+    private var settled: String { settler.settled }
 
     var body: some View {
         ScrollView {
@@ -55,21 +59,24 @@ struct PlaygroundView: View {
         .navigationTitle("Playground")
         .exportSheet($exporting)
         .task(id: model.playgroundSource) {
-            if !settled.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }
-            guard !Task.isCancelled else { return }
-            withAnimation(.smooth(duration: 0.2)) { settled = model.playgroundSource }
+            await settler.settle(settler.snapshot(of: model), animation: .smooth(duration: 0.2))
         }
         .task(id: [settled, model.playgroundDisplay ? "display" : "inline"]) {
-            mathML = (try? Export.mathML(settled, display: model.playgroundDisplay)) ?? ""
+            // One snapshot of the preview's source and style, so the MathML
+            // and the problems describe the same text in the same style.
+            let shown = settler.settledSnapshot(of: model)
+            let markup = (try? Export.mathML(shown.source, display: shown.display)) ?? ""
             // Problems describe the settled text; the editor moves the ones
             // it has with each edit, so it only gets new ones for its text.
-            let found = editing.problems(in: settled)
+            let found = FormulaEditing(mode: shown.display ? .display : .inline).problems(in: shown.source)
+            guard !Task.isCancelled, settler.publishes(shown) else { return }
+            mathML = markup
+            problemSource = shown.source
             withAnimation(.smooth) { problems = found }
-            if settled == model.playgroundSource { diagnostics = FormulaEditing.diagnostics(found) }
-            if model.inspected?.id == "playground" {
-                model.inspected = InspectedFormula(id: "playground", source: settled, display: model.playgroundDisplay,
-                                                  scale: GalleryModel.playgroundScale)
-            }
+            if shown.source == model.playgroundSource { diagnostics = FormulaEditing.diagnostics(found) }
+            // The inspector follows what is typed now, like Inspect, so it
+            // never goes back to a source older than the one it shows.
+            if model.inspected?.id == "playground" { model.inspected = settler.snapshot(of: model).inspected }
         }
     }
 
@@ -167,8 +174,9 @@ struct PlaygroundView: View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(problems.enumerated()), id: \.offset) { _, problem in
                 Button {
-                    guard settled == model.playgroundSource else { return }
-                    selection = FormulaEditing.selection(of: problem.range, in: settled)
+                    // Only a problem of the text in the editor selects.
+                    guard problemSource == model.playgroundSource else { return }
+                    selection = FormulaEditing.selection(of: problem.range, in: problemSource)
                 } label: {
                     Label(problem.message, systemImage: problem.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
                         .foregroundStyle(problem.severity == .error ? .red : .orange)
@@ -220,14 +228,14 @@ struct PlaygroundView: View {
                 .buttonStyle(.glass)
                 .glassEffectID("mathml", in: glass)
                 Button("Inspect", systemImage: "ruler") {
-                    model.inspect(settled, display: model.playgroundDisplay, id: "playground", scale: GalleryModel.playgroundScale)
+                    // What is typed now, not the preview a moment behind it.
+                    model.inspect(settler.snapshot(of: model))
                 }
                 .buttonStyle(.glass)
                 .glassEffectID("inspect", in: glass)
                 Menu("Export", systemImage: "square.and.arrow.up") {
                     ExportItems(fonts: model.fonts, title: \.title) { format, font in
-                        exporting = ExportRequest(source: settled, display: model.playgroundDisplay, font: font,
-                                                  pointSize: model.pointSize * GalleryModel.playgroundScale, format: format)
+                        exporting = settler.snapshot(of: model).export(format, font: font)
                     }
                 }
                 .buttonStyle(.glassProminent)

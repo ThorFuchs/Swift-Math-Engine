@@ -27,6 +27,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 These changes are outside the package's products; its API and output are unchanged.
 
+- Gallery Playground: Inspect and Export take a snapshot of the source, style and size as typed at that moment instead of the preview that settles 250 ms after the last keystroke, so an action right after an edit, a preset or a style switch no longer uses an older source or mixes it with a newer style. The inspector follows the typed source, problems select text only while they describe the text in the editor, and work that finishes out of order is dropped. `PlaygroundSettler` holds this logic; its tests drive the debounce with a controlled sleep ([#28](https://github.com/ThorFuchs/Swift-Math-Engine/issues/28)).
 - The README opens with formula images drawn by `swift-math` itself (light and dark), the three fonts side by side and screenshots of the Gallery, and a quick start. `Scripts/Docs/showcase.sh` redraws the images.
 - `Examples/QuickStart`: the smallest program that renders one formula as MathML, Typst, SVG, PNG and PDF, on macOS and Linux. Linux CI runs it.
 - SwiftMath Gallery: an app icon (IBM Plex Math's integral sign), the hardened runtime, and `-GalleryScene` launch arguments that open it on the scenes of its screenshots (`Scripts/screenshots.sh`, in an iPad simulator).
