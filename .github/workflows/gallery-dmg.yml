@@ -1,7 +1,8 @@
 name: Gallery DMG
 # Builds SwiftMath Gallery for the Mac as a disk image, signs it with the
-# Developer ID certificate, notarizes it and attaches it to the GitHub release.
-# Runs when a release is published, or by hand for an existing tag.
+# Developer ID certificate, notarizes it and, when asked, attaches it to the
+# GitHub release. Runs only by hand, for an existing tag: publishing a release
+# does not start it, so that a first run can be checked without attaching.
 #
 # Repository secrets (Docs/GALLERY-RELEASE.md says how to make them):
 #   DEVELOPER_ID_CERTIFICATE           the Developer ID Application certificate
@@ -10,24 +11,24 @@ name: Gallery DMG
 #   ASC_KEY_ID, ASC_ISSUER_ID          an App Store Connect API key for notarytool
 #   ASC_API_KEY                        the key's .p8 file, as text
 # Repository variable: APPLE_TEAM_ID.
-# Without the certificate the image is signed ad hoc and only kept as an
-# artifact of the run, never attached to a release.
+# Without the certificate the image is signed ad hoc, and without the notary
+# key it is signed but not notarized: either is only kept as an artifact of the
+# run, and asking to attach it fails the run. Only a signed, notarized, stapled
+# image that Gatekeeper accepts is attached.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
         description: "Release tag to build, such as 1.0.1"
         required: true
       attach:
-        description: "Attach the image to that release"
+        description: "Attach the image to that release (needs signing and notarization)"
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: gallery-dmg-${{ github.event.release.tag_name || inputs.tag }}
+  group: gallery-dmg-${{ inputs.tag }}
 jobs:
   dmg:
     name: Build, sign and notarize the Gallery
@@ -36,8 +37,9 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      TAG: ${{ inputs.tag }}
       SIGNED: ${{ secrets.DEVELOPER_ID_CERTIFICATE != '' && vars.APPLE_TEAM_ID != '' }}
+      NOTARIZED: ${{ secrets.DEVELOPER_ID_CERTIFICATE != '' && vars.APPLE_TEAM_ID != '' && secrets.ASC_API_KEY != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' }}
     steps:
       # The packaging script comes from this workflow's commit, so that a tag
       # made before the script existed can still be packed; the app from the tag.
@@ -82,14 +84,21 @@ jobs:
           NOTARY_ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
-          [ "$SIGNED" = true ] || echo "::warning::No Developer ID certificate: the image is signed ad hoc and not attached to the release."
+          [ "$SIGNED" = true ] || echo "::warning::No Developer ID certificate: the image is signed ad hoc, a development build that is never attached."
+          [ "$SIGNED" != true ] || [ "$NOTARIZED" = true ] || echo "::warning::No notary key: the image is signed but not notarized, and never attached."
+          if [ "$NOTARIZED" = true ]; then export REQUIRE_NOTARIZATION=1; fi
           VERSION="${TAG#v}" ROOT="$GITHUB_WORKSPACE/release" bash workflow/Examples/SwiftMathGallery/Scripts/make-dmg.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: swiftmath-gallery-${{ env.TAG }}
           path: release/build/SwiftMath-Gallery-*
+      - name: Refuse to attach an image that is not notarized
+        if: inputs.attach && env.NOTARIZED != 'true'
+        run: |
+          echo "::error::Attaching needs the Developer ID certificate and the notary key; this image is a development build."
+          exit 1
       - name: Attach to the release
-        if: env.SIGNED == 'true' && (github.event_name == 'release' || inputs.attach)
+        if: inputs.attach && env.NOTARIZED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" release/build/SwiftMath-Gallery-*.dmg release/build/SwiftMath-Gallery-*.dmg.sha256 --clobber --repo "$GITHUB_REPOSITORY"

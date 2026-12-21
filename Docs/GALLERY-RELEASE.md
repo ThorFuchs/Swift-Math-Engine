@@ -1,12 +1,16 @@
 # Releasing the Gallery as a disk image
 
-Every GitHub release of the engine carries `SwiftMath-Gallery-<version>.dmg`:
-SwiftMath Gallery for the Mac, signed with a Developer ID certificate and
-notarized by Apple, so it opens on any Mac with macOS 27 without a warning.
-The [Gallery DMG workflow](../.github/workflows/gallery-dmg.yml) builds it when
-a release is published, with
-[`Examples/SwiftMathGallery/Scripts/make-dmg.sh`](../Examples/SwiftMathGallery/Scripts/make-dmg.sh),
-and attaches it and its SHA-256 checksum to the release.
+The [Gallery DMG workflow](../.github/workflows/gallery-dmg.yml) builds
+`SwiftMath-Gallery-<version>.dmg`: SwiftMath Gallery for the Mac, signed with a
+Developer ID certificate and notarized by Apple, so it opens on any Mac with
+macOS 27 without a warning. It runs by hand for an existing tag, builds the image
+with
+[`Examples/SwiftMathGallery/Scripts/make-dmg.sh`](../Examples/SwiftMathGallery/Scripts/make-dmg.sh)
+and, when asked, attaches it and its SHA-256 checksum to the release.
+
+The workflow has not run yet, and no release carries the image so far. Until a
+run has been verified, the Gallery is built from source
+([SwiftMath Gallery](../Examples/SwiftMathGallery/README.md)).
 
 ## One-time setup
 
@@ -38,17 +42,34 @@ distribution outside the App Store only signs and notarizes it.
 
 ## Each release
 
-Nothing to do: publishing the release starts the workflow, which attaches the
-image about 15 minutes later. To build it for a release that already exists, run
-the workflow by hand (Actions › Gallery DMG › Run workflow) with the tag, such
-as `1.0.1`.
+Publishing a release does not start the workflow. For a release that exists:
 
-Without the certificate secrets, the workflow still builds the image, signed ad
-hoc, and keeps it only as an artifact of the run; such an image opens only with
-Control-click › Open. The same script builds one locally on a Mac with Xcode 27:
+1. **Rehearse.** Actions › Gallery DMG › Run workflow, with the tag (such as
+   `1.1.0`) and *Attach* off. The run keeps the image as an artifact. Download
+   it, compare its SHA-256 with the `.sha256` file, and open, edit and export a
+   formula on a clean Mac with macOS 27.
+2. **Attach.** Run the workflow again with *Attach* on. It attaches only an image
+   that is signed with Developer ID, accepted by the notary service, stapled
+   and accepted by Gatekeeper; anything else fails the run:
+
+   | State | Result |
+   | --- | --- |
+   | No certificate | signed ad hoc, artifact only; *Attach* fails the run |
+   | Certificate, no notary key | signed, not notarized, artifact only; *Attach* fails the run |
+   | Notarization rejected or invalid | the run fails and prints the notary log |
+   | Stapling or Gatekeeper check fails | the run fails |
+
+3. Mention the download in the README only once the asset and its checksum
+   resolve on the release page.
+
+A tag older than the Gallery's app icon (any tag before 1.1.0) builds an app
+with the default icon, because the app comes from the tag.
+
+The same script builds an image locally on a Mac with Xcode 27; without
+`TEAM_ID` it is signed ad hoc and opens only with Control-click › Open:
 
 ```bash
-VERSION=1.0.1 bash Examples/SwiftMathGallery/Scripts/make-dmg.sh   # build/SwiftMath-Gallery-1.0.1.dmg
+VERSION=1.1.0 bash Examples/SwiftMathGallery/Scripts/make-dmg.sh   # build/SwiftMath-Gallery-1.1.0.dmg
 ```
 
 ## Screenshots
