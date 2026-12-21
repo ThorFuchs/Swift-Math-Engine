@@ -42,11 +42,11 @@ belong to the thread of one synchronous render.
 
 ## Download
 
-Each [release of the engine](https://github.com/ThorFuchs/Swift-Math-Engine/releases/latest)
-carries `SwiftMath-Gallery-<version>.dmg`: the gallery for the Mac, signed with a
-Developer ID and notarized. Open it and drag SwiftMath Gallery to Applications.
-It needs macOS 27. [Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) says how
-the image is made.
+The gallery is not yet offered as a download. Build it from source, as
+described below. A signed, notarized disk image will be attached to releases
+once its release workflow has been verified.
+[Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) says how the image is
+made.
 
 ## Running it
 
