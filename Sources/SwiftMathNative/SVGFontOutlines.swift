@@ -21,6 +21,12 @@ enum SVGFontOutlines {
                   glyph.rawValue > 0, Int(glyph.rawValue) < CTFontGetGlyphCount(font) else {
                 throw ContractError.invalid("SVG font callback identity, size or glyph mismatch")
             }
+            #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+            if let face = try TypographyOutlines.face(for: expected) {
+                result = try TypographyOutlines.path(face, glyph: glyph, size: size, unitsPerEm: Double(expected.unitsPerEm))
+                return
+            }
+            #endif
             var nativeGlyph = CGGlyph(glyph.rawValue)
             guard let path = CTFontCreatePathForGlyph(font, nativeGlyph, nil) else {
                 let bounds = CTFontGetBoundingRectsForGlyphs(font, .default, &nativeGlyph, nil, 1)
