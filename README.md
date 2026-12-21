@@ -15,9 +15,26 @@
 [![KaTeX 0.19.1](https://img.shields.io/badge/KaTeX-0.19.1-329894.svg)](Docs/COVERAGE-PLAN.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**KaTeX-compatible math typesetting in pure Swift: TeX to MathML, SVG, PDF, PNG, SwiftUI, Typst, and from 1.1.0 Word (OMML) and OpenDocument (ODF).**
+**Write a formula once. Draw it natively or keep it editable.**
 
-Swift Math Engine reads the TeX that KaTeX 0.19.1 accepts, with its macros, environments and render options, and writes Presentation MathML or draws the formula natively with the KaTeX fonts, STIX Two or IBM Plex. It runs on macOS, iOS and Linux, needs no JavaScript or web view, and bounds the time and memory of every render, for formulas from untrusted sources.
+**KaTeX-compatible input in Swift.** Parse the formulas, macros and environments that KaTeX 0.19.1 accepts, on macOS, iOS and Linux, without JavaScript or a web view. The editor support and every renderer share the same grammar.
+
+**Typesetting driven by the font.** Use the KaTeX metrics for compatibility, or let the OpenType MATH tables of STIX Two Math and IBM Plex Math set fraction spacing, radicals and growing delimiters.
+
+**Editable equations across formats.** Generate native Typst math and Presentation MathML, or draw SVG, PDF and PNG. Office Math for Word and OpenDocument formula objects come with Swift Math Engine 1.1.0, now in preview on `main`.
+
+One formula, three results:
+
+| | `\frac{1}{\sqrt{x}}` |
+| --- | --- |
+| Drawn natively (SVG, PDF, PNG) | the engine measures and places every glyph with the font you choose |
+| Presentation MathML | an `mfrac` with an `msqrt` as its denominator, laid out by the browser |
+| Office Math, OpenDocument (1.1.0 preview) | an `m:f` with an `m:rad`, or MathML with a StarMath annotation, editable in the receiving office application |
+| Typst | `$ frac(1, sqrt(x)) $`, laid out by Typst with the document's math font |
+
+Rendering untrusted input is bounded in time and memory. Compatibility is measured against KaTeX 0.19.1 and its corpus, not claimed for all of LaTeX; an editable export reports every part it can only approximate.
+
+**Architecture study:** [Inside mathematical typesetting, paper 1.0 (PDF, 13 pages)](Docs/Papers/Swift-Math-Engine.pdf) · [single-column PDF (22 pages)](Docs/Papers/Swift-Math-Engine-single-column.pdf) · articles: [How math fonts shape layout](Sources/SwiftMathNative/SwiftMathNative.docc/HowMathFontsShapeLayout.md), [Where browser layout begins](Sources/SwiftMathML/SwiftMathML.docc/WhereBrowserLayoutBegins.md), [Preserving editable math](Sources/SwiftMathTypst/SwiftMathTypst.docc/PreservingEditableMath.md)
 
 [Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -112,13 +129,13 @@ Each product has DocC documentation: an overview, guides for its common tasks, a
 
 | Product | Guides |
 | --- | --- |
-| `SwiftMathML` | Publishing formulas on the web; migrating from 0.1 |
-| `SwiftMathNative` | Placing formulas in text; rendering formulas from untrusted sources; migrating from 0.1 |
+| `SwiftMathML` | Publishing formulas on the web; migrating from 0.1; architecture: where browser layout begins |
+| `SwiftMathNative` | Placing formulas in text; rendering formulas from untrusted sources; migrating from 0.1; architecture: how math fonts shape layout |
 | `SwiftMathSwiftUI` | Formulas in SwiftUI layouts; migrating from 0.1 |
 | `SwiftMathLanguageService` | Formulas in a document (editors and language servers) |
 | `SwiftMathEditing` | Building a formula editor |
 | `SwiftMathReference` | Building an in-app reference |
-| `SwiftMathTypst` | Writing a Typst document |
+| `SwiftMathTypst` | Writing a Typst document; architecture: preserving editable math |
 | `SwiftMathOMML` | Writing a Word document (from 1.1.0) |
 | `SwiftMathODF` | Writing an OpenDocument file (from 1.1.0) |
 
@@ -275,7 +292,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 
-Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`. [Releasing the Gallery](Docs/GALLERY-RELEASE.md) describes how the Gallery's disk image, its screenshots and the formula images of this README are made.
+Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`. [Releasing the Gallery](Docs/GALLERY-RELEASE.md) describes how the Gallery's disk image, its screenshots and the formula images of this README are made. [The documentation site](Docs/DOCS-SITE.md) describes how the DocC documentation, the landing page and the papers are published on GitHub Pages.
 
 ## Licence
 

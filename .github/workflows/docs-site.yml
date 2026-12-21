@@ -1,0 +1,166 @@
+name: Documentation site
+# Builds the documentation site (landing page, DocC for every product, Gallery,
+# research) and publishes it on GitHub Pages at
+# https://thorfuchs.github.io/Swift-Math-Engine/. Docs/DOCS-SITE.md is the
+# operating guide.
+#
+#   pull_request        builds and checks a preview of the pull request's head
+#                       (the full candidate, all nine catalogs, on macOS) and keeps
+#                       it as a run artifact. It has no deployment rights.
+#   release published   builds the release tag's commit and publishes it, but only
+#                       for the newest stable release: an older tag, a prerelease
+#                       or a draft builds nothing.
+#   workflow_dispatch   from the default branch only: rebuilds and publishes the
+#                       current stable release (first setup, or to restore the site).
+#
+# The scripts come from this workflow's own commit ("tooling"), the documented
+# package from the selected commit ("source"), in separate checkouts, so that a
+# release made before these scripts existed can be published. Building needs only
+# read access; the deploy job alone may write Pages, rechecks just before
+# publishing that its build is still the current stable release, and publishes
+# the artifact built and checked in the same run.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Sources/**'
+      - 'Docs/**'
+      - 'Scripts/CI/docs.sh'
+      - 'Scripts/Docs/**'
+      - 'Examples/QuickStart/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - '.github/workflows/docs-site.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # Pull requests: a newer commit replaces an older preview. Production: one run
+  # at a time, never cancelled midway; a queued newer run waits for it.
+  group: docs-site-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  resolve:
+    name: What to build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      deploy: ${{ steps.plan.outputs.deploy }}
+      mode: ${{ steps.plan.outputs.mode }}
+      sha: ${{ steps.plan.outputs.sha }}
+      tag: ${{ steps.plan.outputs.tag }}
+      release_url: ${{ steps.plan.outputs.release_url }}
+      release_date: ${{ steps.plan.outputs.release_date }}
+      assets: ${{ steps.plan.outputs.assets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: Scripts/Docs
+          persist-credentials: false
+      - name: Tests of the site scripts
+        run: python3 Scripts/Docs/test_docs_site.py
+      - id: plan
+        name: Release, tag and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 Scripts/Docs/resolve-release.py
+  build:
+    name: Build and check the site (macOS)
+    needs: resolve
+    if: needs.resolve.outputs.build == 'true'
+    # SwiftMathSwiftUI's catalog needs SwiftUI; Linux would cover eight catalogs.
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      MODE: ${{ needs.resolve.outputs.mode }}
+      SHA: ${{ needs.resolve.outputs.sha }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+      RELEASE_URL: ${{ needs.resolve.outputs.release_url }}
+      RELEASE_DATE: ${{ needs.resolve.outputs.release_date }}
+      ASSETS: ${{ needs.resolve.outputs.assets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - name: The source is the resolved commit
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$SHA"
+          swift --version
+          sw_vers
+      - name: Build and check
+        run: |
+          printf '%s' "$ASSETS" > "$RUNNER_TEMP/release-assets.json"
+          options=(--out "$RUNNER_TEMP/site" --source source --mode "$MODE" --external
+                   --release-assets "$RUNNER_TEMP/release-assets.json")
+          if [ "$MODE" = release ]; then
+            options+=(--tag "$TAG" --release-url "$RELEASE_URL" --release-date "$RELEASE_DATE")
+          else
+            # A preview is the full candidate: every catalog must be there.
+            options+=(--expect-modules SwiftMathML,SwiftMathNative,SwiftMathSwiftUI,SwiftMathTypst,SwiftMathOMML,SwiftMathODF,SwiftMathLanguageService,SwiftMathEditing,SwiftMathReference)
+          fi
+          bash tooling/Scripts/Docs/site.sh "${options[@]}"
+      # DocC names symbol files such as !=(_:_:).json, which upload-artifact
+      # refuses; the preview is kept as one archive (Pages takes a tar anyway).
+      - name: Pack the preview
+        if: env.MODE == 'preview'
+        run: tar -czf "$RUNNER_TEMP/docs-site-preview.tar.gz" -C "$RUNNER_TEMP/site" .
+      - name: Keep the preview
+        if: env.MODE == 'preview'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: docs-site-preview-${{ needs.resolve.outputs.sha }}
+          path: ${{ runner.temp }}/docs-site-preview.tar.gz
+          retention-days: 14
+      - name: Pages artifact
+        if: env.MODE == 'release'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    name: Publish on GitHub Pages
+    needs: [resolve, build]
+    if: needs.resolve.outputs.deploy == 'true' && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SHA: ${{ needs.resolve.outputs.sha }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: Scripts/Docs
+          persist-credentials: false
+      - name: Still the current stable release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 Scripts/Docs/resolve-release.py --recheck "$TAG" "$SHA"
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: The live site serves this build
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            live="$(curl -fsS "${URL%/}/build-info.json?run=$GITHUB_RUN_ID-$attempt" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"])' || true)"
+            if [ "$live" = "$SHA" ]; then
+              curl -fsS -o /dev/null "${URL%/}/" && echo "Live: ${URL} serves $TAG ($SHA)" && exit 0
+            fi
+            echo "Live site reports '${live}', waiting for $SHA"; sleep 30
+          done
+          echo "::error::${URL} does not serve $TAG ($SHA) after five minutes"; exit 1

@@ -38,6 +38,10 @@ These changes are outside the package's products; its API and output are unchang
 - The README no longer offers the Gallery as a download; it says how to build it from source. It marks `SwiftMathOMML` and `SwiftMathODF` as available from 1.1.0.
 - SwiftMath Gallery: the 40 documented commands that draw no ink by themselves (spaces, struts, line controls, definitions, a comment, `\tiny`) show a labelled demonstration beside a control without the command, with a short explanation and a “Try example” action that opens it in the playground; the card keeps its documented or edited source, and a valid formula with an empty box is no longer shown as an error. Its tests draw all 1,424 catalogue examples in the three fonts: 1,384 draw by themselves and 40 have a demonstration (#27).
 
+### Documentation
+
+- The architecture study *Inside mathematical typesetting* (paper 1.0) in [Docs/Papers](Docs/Papers/README.md), and three DocC articles that draw on it: *How math fonts shape layout* (`SwiftMathNative`), *Where browser layout begins* (`SwiftMathML`) and *Preserving editable math* (`SwiftMathTypst`).
+
 ## 1.0.1 (2026-12-17)
 
 A patch release: primes in STIX Two and IBM Plex.

@@ -44,6 +44,10 @@ The output is embedded in documents as Typst source, so it never carries code fr
 - ``TypstExportPolicy``
 - ``TypstFontPreset``
 
+### Architecture
+
+- <doc:PreservingEditableMath>
+
 ### Options
 
 - ``RenderOptions``

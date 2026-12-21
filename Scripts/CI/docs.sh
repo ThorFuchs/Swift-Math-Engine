@@ -5,11 +5,22 @@
 #
 # Usage: Scripts/CI/docs.sh [output directory]
 # The archives go to the output directory, by default $RUNNER_TEMP/docs or a
-# fresh temporary directory: one <Module>.doccarchive per product.
+# fresh temporary directory: one <Module>.doccarchive per product, and
+# modules.txt with the modules built, one per line.
+#
+# Optional environment, used by the documentation site (Scripts/Docs/site.sh):
+#   DOCS_SOURCE        another checkout to document, such as a release tag.
+#                      A catalog that checkout does not contain is skipped;
+#                      in this repository a missing catalog fails the build.
+#   DOCS_HOSTING_BASE  the site's path prefix, such as Swift-Math-Engine. Each
+#                      archive is then served from <prefix>/<Module>/.
+#   DOCS_SOURCE_URL    a GitHub blob URL of the documented commit; symbol
+#                      pages then link to their declaration.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$repo"
+source_dir="$(cd "${DOCS_SOURCE:-$repo}" && pwd)"
+cd "$source_dir"
 out="${1:-${RUNNER_TEMP:-$(mktemp -d)}/docs}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -27,7 +38,19 @@ graphs="$(sed -n 's/^Files written to //p' <<<"$log" | tail -1)"
 [[ -d "$graphs" ]] || { echo "$log"; echo "error: no symbol graphs" >&2; exit 1; }
 
 mkdir -p "$out"
+: > "$out/modules.txt"
 for module in "${modules[@]}"; do
+    if [[ ! -d "Sources/$module/$module.docc" && "$source_dir" != "$repo" ]]; then
+        echo "== $module: no catalog in $source_dir, skipped"
+        continue
+    fi
+    options=()
+    if [[ -n "${DOCS_HOSTING_BASE:-}" ]]; then
+        options+=(--transform-for-static-hosting --hosting-base-path "$DOCS_HOSTING_BASE/$module")
+    fi
+    if [[ -n "${DOCS_SOURCE_URL:-}" ]]; then
+        options+=(--source-service github --source-service-base-url "$DOCS_SOURCE_URL" --checkout-path "$source_dir")
+    fi
     mkdir -p "$work/$module"
     cp "$graphs/$module".symbols.json "$work/$module/"
     cp "$graphs/$module"@*.symbols.json "$work/$module/" 2>/dev/null || true
@@ -36,6 +59,8 @@ for module in "${modules[@]}"; do
         --fallback-display-name "$module" --fallback-bundle-identifier "swiftmath.$module" \
         --additional-symbol-graph-dir "$work/$module" \
         --output-path "$out/$module.doccarchive" \
+        ${options[@]+"${options[@]}"} \
         --warnings-as-errors
+    echo "$module" >> "$out/modules.txt"
 done
 echo "documentation in $out"

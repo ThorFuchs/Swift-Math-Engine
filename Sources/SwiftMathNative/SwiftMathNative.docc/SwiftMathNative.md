@@ -51,6 +51,10 @@ On macOS and iOS the package draws with Core Text and Quartz. On Linux it draws 
 - <doc:RenderingUntrustedFormulas>
 - <doc:MigratingFrom0.1>
 
+### Architecture
+
+- <doc:HowMathFontsShapeLayout>
+
 ### Rendering
 
 - ``FormulaRenderer``
