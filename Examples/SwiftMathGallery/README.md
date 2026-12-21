@@ -16,6 +16,14 @@ example of KaTeX 0.19.1's documentation, live, on the device, in Liquid Glass.
   The card's menu opens it in the playground or the inspector, copies its TeX or
   MathML, and exports it as PDF, SVG, PNG or MathML (when you compare fonts, you
   pick the font of the file).
+- **Demonstrations:** forty documented commands draw no ink by themselves: spaces
+  such as `\quad`, struts and phantoms, line controls, definitions, a comment and
+  `\tiny`. Their card keeps the documented source and says that it draws nothing,
+  and below it a labelled demonstration draws the command in a small formula beside
+  the same formula without it (a definition beside what it expands to), with each
+  box outlined and a sentence on what to look for. **Try example** opens the
+  demonstration in the playground; the card's own source is never replaced.
+  `Demonstration.swift` holds them, keyed by the catalogue's example IDs.
 - **Fonts:** the toolbar's glass groups choose the KaTeX fonts, STIX Two or IBM Plex,
   or **Compare fonts** draws every formula with all three side by side; the size
   menu sets the formula size. A parse error is the same in every font, so it is
@@ -81,7 +89,7 @@ bash Examples/SwiftMathGallery/Scripts/screenshots.sh   # Docs/Images/gallery/<s
 | --- | --- |
 | `Package.swift` | The `SwiftMathGallery` library (the whole app) and the macOS executable `swift-math-gallery`. |
 | `Sources/SwiftMathGallery` | Background render store, views, export, and the editor's SwiftUI side. |
-| `Tests/SwiftMathGalleryTests` | The store, the model and the editor's SwiftUI side. |
+| `Tests/SwiftMathGalleryTests` | The store, the model, the editor's SwiftUI side, and every catalogue example in the three fonts: each draws by itself or has a demonstration. |
 | `Sources/SwiftMathGalleryMac` | The `swift run` entry point. |
 | `App/` | The multiplatform Xcode app: one `@main` file around `GalleryView`, and its icon (`AppIcon.icon`, made with Icon Composer from IBM Plex Math's integral sign). |
 | `Scripts/screenshots.sh` | The README's screenshots, taken in an iPad simulator in light and dark appearance. |

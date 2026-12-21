@@ -54,14 +54,26 @@ struct DrawnFormula: Sendable {
 }
 
 /// Why a formula did not draw, with the source ranges the renderer names.
+/// This is the renderer's raw answer; the views decide how to present it.
 struct DrawingFailure: Hashable, Sendable {
     let message: String
     let spans: [Range<Int>]
-    init(_ message: String, spans: [Range<Int>] = []) { self.message = message; self.spans = spans }
+    /// The formula is valid but its box is empty, such as `\quad` or a
+    /// definition alone: at the gallery's padding of zero there is no frame
+    /// to draw. Not an error in the source.
+    let isEmptyFrame: Bool
+    init(_ message: String, spans: [Range<Int>] = [], isEmptyFrame: Bool = false) {
+        self.message = message; self.spans = spans; self.isEmptyFrame = isEmptyFrame
+    }
     init(_ failure: FormulaFailure) {
         let detail = failure.diagnostics.first?.message
         message = detail.map { failure.message + ": " + $0 } ?? failure.message
         spans = failure.diagnostics.flatMap(\.spans).map { $0.start..<max($0.start, $0.end) }
+        // Quartz says "Empty output frame; use positive padding" at the
+        // output stage, FreeType "Invalid output frame" while drawing.
+        isEmptyFrame = failure.diagnostics.isEmpty
+            && ((failure.stage == .output && failure.message.hasPrefix("Empty output frame"))
+                || (failure.stage == .drawing && failure.message == "Invalid output frame"))
     }
 }
 

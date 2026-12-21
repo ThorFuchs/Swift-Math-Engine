@@ -73,6 +73,10 @@ private struct Measurements: View {
                     row("Depth", metrics.descent.value)
                     row("Math axis", metrics.mathAxis.value)
                 }
+            case .failed(let failure) where failure.isEmptyFrame:
+                Label("No ink to measure: the box is empty", systemImage: "eye.slash")
+                    .foregroundStyle(.secondary)
+                    .help(failure.message)
             case .failed(let failure):
                 Label(failure.message, systemImage: "exclamationmark.triangle")
                     .foregroundStyle(.red)
