@@ -1,12 +1,16 @@
 # Releasing the Gallery as a disk image
 
-Every GitHub release of the engine carries `SwiftMath-Gallery-<version>.dmg`:
-SwiftMath Gallery for the Mac, signed with a Developer ID certificate and
-notarized by Apple, so it opens on any Mac with macOS 27 without a warning.
-The [Gallery DMG workflow](../.github/workflows/gallery-dmg.yml) builds it when
-a release is published, with
+The [Gallery DMG workflow](../.github/workflows/gallery-dmg.yml) builds
+`SwiftMath-Gallery-<version>.dmg`: SwiftMath Gallery for the Mac, signed with a
+Developer ID certificate and notarized by Apple, so it opens on any Mac with
+macOS 27 without a warning. It builds the image when a release is published,
+with
 [`Examples/SwiftMathGallery/Scripts/make-dmg.sh`](../Examples/SwiftMathGallery/Scripts/make-dmg.sh),
 and attaches it and its SHA-256 checksum to the release.
+
+The workflow has not run yet, and no release carries the image so far. Until a
+run has been verified, the Gallery is built from source
+([SwiftMath Gallery](../Examples/SwiftMathGallery/README.md)).
 
 ## One-time setup
 
