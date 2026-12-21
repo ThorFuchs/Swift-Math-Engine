@@ -18,6 +18,8 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 work="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/platform-floor-client"
 rm -rf "$work"
 mkdir -p "$work/Sources/FloorClient"
+# Client code written for 1.0 must keep compiling within 1.x (see the file).
+cp "$repo/Tests/Fixtures/LegacyClient/LegacyClient.swift" "$work/Sources/FloorClient/"
 
 portable_products='"SwiftMathML", "SwiftMathNative", "SwiftMathLanguageService", "SwiftMathEditing", "SwiftMathReference", "SwiftMathTypst", "SwiftMathOMML", "SwiftMathODF"'
 native_products='"SwiftMathSwiftUI"'

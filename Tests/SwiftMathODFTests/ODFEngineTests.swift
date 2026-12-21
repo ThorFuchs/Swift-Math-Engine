@@ -94,7 +94,8 @@ func parse(_ math: String) -> (elements: [String], attributes: [String], namespa
         #expect(document.fidelity == .approximate)
         let note = try #require(document.diagnostics.first)
         #expect(note.code == .fidelityLoss)
-        #expect(note.component == .odf)
+        #expect(note.component == .notation)
+        #expect(document.diagnostics.allSatisfy { $0.featureID?.hasPrefix("odf.") == true })
         #expect(note.featureID == "odf.box.lap")
         #expect(note.spans.contains { $0.start >= 1 })
     }

@@ -20,8 +20,6 @@ Diagnostic.Component.init(rawValue:): init?(rawValue: String)
 Diagnostic.Component.layout: case layout
 Diagnostic.Component.mathML: case mathML
 Diagnostic.Component.notation: case notation
-Diagnostic.Component.odf: case odf
-Diagnostic.Component.omml: case omml
 Diagnostic.Component.resources: case resources
 Diagnostic.Component.source: case source
 Diagnostic.Component.typst: case typst

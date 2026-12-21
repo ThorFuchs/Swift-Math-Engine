@@ -41,7 +41,10 @@ public struct OMMLDocument: Hashable, Sendable {
     /// How closely the OMML follows the formula.
     public let fidelity: Fidelity
     /// One note for each approximation, with its source span, and the notes of
-    /// a formula rendered as its source text.
+    /// a formula rendered as its source text. An approximation has the code
+    /// ``Diagnostic/Code/fidelityLoss``, the component
+    /// ``Diagnostic/Component/notation`` and a feature ID that starts with
+    /// `omml.`.
     public let diagnostics: [Diagnostic]
     /// The render options' macros with the formula's global definitions, to
     /// pass as the next formula's `macros`.
