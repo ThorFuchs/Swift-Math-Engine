@@ -86,7 +86,7 @@ Add the package to your `Package.swift`:
 
 <!-- doc-examples: skip -->
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.0.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.0")
 ```
 
 | Product | Platforms | Entry point |
@@ -98,8 +98,8 @@ Add the package to your `Package.swift`:
 | `SwiftMathEditing` | macOS 15, iOS 18, Linux | `FormulaEditing`: underlines, colours, accepted suggestions and UTF-16 offsets for a formula editor's text view |
 | `SwiftMathReference` | macOS 15, iOS 18, Linux | `ReferenceCatalogue`: the examples of KaTeX's documentation, for an in-app reference |
 | `SwiftMathTypst` | macOS 15, iOS 18, Linux | `TypstEngine`: TeX to native Typst math, with font presets for Typst documents |
-| `SwiftMathOMML` | macOS 15, iOS 18, Linux | `OMMLEngine`: TeX to Office Math (OMML), editable equations in Word documents. From 1.1.0; on `main` now. |
-| `SwiftMathODF` | macOS 15, iOS 18, Linux | `ODFEngine`: TeX to ODF 1.4 formulas (MathML with StarMath), editable in LibreOffice. From 1.1.0; on `main` now. |
+| `SwiftMathOMML` | macOS 15, iOS 18, Linux | `OMMLEngine`: TeX to Office Math (OMML), editable equations in Word documents. From 1.1.0. |
+| `SwiftMathODF` | macOS 15, iOS 18, Linux | `ODFEngine`: TeX to ODF 1.4 formulas (MathML with StarMath), editable in LibreOffice. From 1.1.0. |
 | `swift-math` (executable) | macOS, Linux | Command-line checks and rendering |
 
 All other modules are internal to the package.
@@ -225,7 +225,7 @@ print(document.fidelity)  // exact
 
 ### Word (OMML)
 
-`SwiftMathOMML` is available from 1.1.0 and on `main` now. It turns a formula into Office Math, the math that Word stores in a `.docx` file, so the formula stays an editable equation in the document's math font. It maps the formula's structure to Office Math objects: fractions, radicals, scripts, n-ary operators with their operands, functions, stretchy fences, matrices, equation arrays, accents, braces, boxes, colours and text. CI validates the output for every accepted input of the coverage corpus against the ECMA-376 schemas and Word's rules; 87 % have the same structure as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0003](Docs/ADR-0003-OMML-OUTPUT.md)).
+`SwiftMathOMML` is available from 1.1.0. It turns a formula into Office Math, the math that Word stores in a `.docx` file, so the formula stays an editable equation in the document's math font. It maps the formula's structure to Office Math objects: fractions, radicals, scripts, n-ary operators with their operands, functions, stretchy fences, matrices, equation arrays, accents, braces, boxes, colours and text. CI validates the output for every accepted input of the coverage corpus against the ECMA-376 schemas and Word's rules; 87 % have the same structure as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0003](Docs/ADR-0003-OMML-OUTPUT.md)).
 
 ```swift
 import SwiftMathOMML
@@ -239,7 +239,7 @@ The element uses the prefixes `m` and `w`, which the document declares once (`OM
 
 ### OpenDocument (ODF)
 
-`SwiftMathODF` is available from 1.1.0 and on `main` now. It turns a formula into a formula object for an OpenDocument file (ODF 1.4), which LibreOffice opens as an editable formula. ODF stores formulas as MathML, but LibreOffice imports MathML only in part, so the `math` element holds the formula three times: as MathML 3 without CSS for every reader, as a StarMath annotation, which LibreOffice reads instead, and as the TeX source. CI validates the MathML of every accepted input of the coverage corpus against the MathML 3 schema, has LibreOffice read every StarMath annotation, and checks an embedding document against the ODF 1.4 schema; 85 % have the same structure as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0004](Docs/ADR-0004-ODF-OUTPUT.md)).
+`SwiftMathODF` is available from 1.1.0. It turns a formula into a formula object for an OpenDocument file (ODF 1.4), which LibreOffice opens as an editable formula. ODF stores formulas as MathML, but LibreOffice imports MathML only in part, so the `math` element holds the formula three times: as MathML 3 without CSS for every reader, as a StarMath annotation, which LibreOffice reads instead, and as the TeX source. CI validates the MathML of every accepted input of the coverage corpus against the MathML 3 schema, has LibreOffice read every StarMath annotation, and checks an embedding document against the ODF 1.4 schema; 85 % have the same structure as in KaTeX, and the rest are reported as approximations with their source spans ([ADR 0004](Docs/ADR-0004-ODF-OUTPUT.md)).
 
 ```swift
 import SwiftMathODF
@@ -257,7 +257,7 @@ There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([AD
 
 ## Status and compatibility
 
-The current release is `1.0.1`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+The current release is `1.1.0`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
 The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
