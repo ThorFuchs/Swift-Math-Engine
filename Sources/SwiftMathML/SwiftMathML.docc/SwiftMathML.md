@@ -36,6 +36,10 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 - <doc:PublishingMathMLOnTheWeb>
 - <doc:MigratingFrom0.1>
 
+### Architecture
+
+- <doc:WhereBrowserLayoutBegins>
+
 ### Rendering
 
 - ``MathMLEngine``
