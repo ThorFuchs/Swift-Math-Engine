@@ -158,13 +158,25 @@ def office_batch(args):
         with open(os.path.join(folder, 'in', f'{n:05d}.mml'), 'w', encoding='utf-8') as f:
             f.write(ROOT + '><semantics><mrow/><annotation encoding="StarMath 5.0">'
                     + html.escape(star, quote=False) + '</annotation></semantics></math>')
-    subprocess.run(['soffice', '-env:UserInstallation=file://' + os.path.join(folder, 'profile'), '--headless',
-                    '--convert-to', 'mml', '--outdir', os.path.join(folder, 'out')]
-                   + sorted(glob.glob(os.path.join(folder, 'in', '*.mml'))),
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=1800)
+    def convert(attempt):
+        out = os.path.join(folder, f'out{attempt}')
+        run = subprocess.run(['soffice', '-env:UserInstallation=file://' + os.path.join(folder, f'profile{attempt}'),
+                              '--headless', '--convert-to', 'mml', '--outdir', out]
+                             + sorted(glob.glob(os.path.join(folder, 'in', '*.mml'))),
+                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=1800)
+        return out, run
+    out, run = convert(0)
+    if not os.path.isdir(out) or not os.listdir(out):
+        # soffice converted nothing at all: the process failed, not a formula. Say so,
+        # with its status and error output, and start it once more; every formula is
+        # still checked below, and a second failure is reported per formula.
+        detail = run.stderr.decode('utf-8', 'replace').strip().splitlines()[-3:]
+        print(f'odf: soffice (batch {number}, {len(items)} files) converted nothing, status {run.returncode}'
+              + (': ' + ' | '.join(detail) if detail else '') + '; running the batch again', flush=True)
+        out, run = convert(1)
     problems = {}
     for n, (index, math, _) in enumerate(items):
-        path = os.path.join(folder, 'out', f'{n:05d}.mml')
+        path = os.path.join(out, f'{n:05d}.mml')
         if not os.path.exists(path):
             problems[index] = 'LibreOffice wrote no MathML'
             continue

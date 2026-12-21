@@ -79,14 +79,14 @@ final class OMMLExporter {
     func approximate(_ id: NodeID, _ feature: String, _ message: String, level: OMMLFidelityLevel = .approximate) {
         self.level = max(self.level, level)
         guard noted.insert(feature + "#" + String(id.rawValue)).inserted, let node = nodes[id] else { return }
-        diagnostics.append(.init(code: .fidelityLoss, severity: level == .impossible ? .error : .warning, component: .omml,
+        diagnostics.append(.init(code: .fidelityLoss, severity: level == .impossible ? .error : .warning, component: .notation,
                                  sourceProfile: source.profile, featureID: "omml." + feature,
                                  spans: node.origin.spans.filter { $0.source == source.key }, message: message))
     }
 
     func note(_ id: NodeID, _ feature: String, _ message: String) {
         guard noted.insert(feature + "#" + String(id.rawValue)).inserted, let node = nodes[id] else { return }
-        diagnostics.append(.init(code: .fidelityLoss, severity: .note, component: .omml, sourceProfile: source.profile,
+        diagnostics.append(.init(code: .fidelityLoss, severity: .note, component: .notation, sourceProfile: source.profile,
                                  featureID: "omml." + feature, spans: node.origin.spans.filter { $0.source == source.key },
                                  message: message))
     }

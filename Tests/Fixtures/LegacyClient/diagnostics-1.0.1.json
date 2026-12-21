@@ -1,0 +1,37 @@
+[
+  {
+    "code" : "invalidSyntax",
+    "component" : "source",
+    "message" : "Missing math argument",
+    "severity" : "error",
+    "sourceProfile" : "KaTeXCompatibility.v0_19_1",
+    "spans" : [
+      {
+        "end" : 8,
+        "source" : {
+          "documentID" : "headless",
+          "revision" : 0
+        },
+        "start" : 8
+      }
+    ]
+  },
+  {
+    "code" : "fidelityLoss",
+    "component" : "typst",
+    "featureID" : "typst.box.vphantom",
+    "message" : "\\vphantom is drawn as a zero-width box.",
+    "severity" : "warning",
+    "sourceProfile" : "KaTeXCompatibility.v0_19_1",
+    "spans" : [
+      {
+        "end" : 12,
+        "source" : {
+          "documentID" : "typst",
+          "revision" : 0
+        },
+        "start" : 0
+      }
+    ]
+  }
+]

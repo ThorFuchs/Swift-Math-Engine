@@ -80,9 +80,19 @@ func parse(_ element: String) -> (elements: [String], attributes: [String])? {
         #expect(document.fidelity == .approximate)
         let note = try #require(document.diagnostics.first)
         #expect(note.code == .fidelityLoss)
-        #expect(note.component == .omml)
+        #expect(note.component == .notation)
+        #expect(document.diagnostics.allSatisfy { $0.featureID?.hasPrefix("omml.") == true })
         #expect(note.featureID == "omml.box.lap")
         #expect(note.spans.contains { $0.start >= 1 })
+    }
+
+    @Test func diagnosticsUseTheComponentsOf1_0() throws {
+        let released: Set<String> = ["source", "notation", "resources", "layout", "drawing", "mathML", "typst"]
+        let document = try engine.render(#"a\mathrlap{b}\!c"#)
+        #expect(!document.diagnostics.isEmpty)
+        let decoded = try JSONDecoder().decode([Diagnostic].self, from: JSONEncoder().encode(document.diagnostics))
+        #expect(decoded == document.diagnostics)
+        #expect(decoded.allSatisfy { released.contains($0.component.rawValue) })
     }
 
     @Test func strictPolicyRejectsApproximations() throws {
