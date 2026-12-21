@@ -2,6 +2,9 @@ import Foundation
 import CFreeType
 import SwiftMathModel
 import SwiftMathDigest
+#if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+import Typography
+#endif
 #if os(Linux)
 import Glibc
 #else
@@ -23,6 +26,11 @@ package final class FreeTypeOutlineFont {
     package let resource: FontResource
     /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
     private let storedBoxes: [GlyphID: FT_BBox]?
+    #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+    /// Stage B: the same verified bytes as a Swift-Typography face, for contours only.
+    /// Installed system fonts used for text fallback stay on FreeType.
+    private let typography: OutlineFace?
+    #endif
 
     package init(bytes: Data, resource: FontResource) throws {
         // Only an installed system font may be one face of a collection.
@@ -34,6 +42,18 @@ package final class FreeTypeOutlineFont {
         }
         self.resource = resource
         storedBoxes = bytes.starts(with: Array("ttcf".utf8)) ? nil : storedGlyphBoxes(bytes)
+        #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+        if system {
+            typography = nil
+        } else {
+            do {
+                typography = try OutlineFace(bytes: bytes, identity: SuppliedFaceIdentity(
+                    sha256: resource.binarySHA256.hex, faceIndex: resource.faceIndex, postScriptName: resource.postScriptName))
+            } catch {
+                throw ContractError.invalid("Swift-Typography refused the admitted font: \(error)")
+            }
+        }
+        #endif
         let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
         bytes.copyBytes(to: copy, count: bytes.count)
         storage = copy
@@ -90,6 +110,22 @@ package final class FreeTypeOutlineFont {
             FT_Outline_Get_CBox(&outline, &box)
         }
         let collector = OutlineCollector(scale: pointSize.value / Double(resource.unitsPerEm))
+        #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+        if let typography {
+            let outline: GlyphOutline
+            do { outline = try typography.outline(glyph: glyph.rawValue) } catch {
+                throw ContractError.invalid("Swift-Typography could not load the glyph outline: \(error)")
+            }
+            guard outline.advance == Double(slot.pointee.advance.x) else {
+                throw ContractError.invalid("Swift-Typography and FreeType disagree on the advance")
+            }
+            for element in outline.path { _ = collector.append(element) }
+            collector.finish()
+            guard !collector.failed else { throw ContractError.invalid("Invalid or oversized glyph outline") }
+            return Observation(advance: outline.advance, inkX: Double(box.xMin), inkY: Double(box.yMin),
+                               inkWidth: Double(box.xMax - box.xMin), inkHeight: Double(box.yMax - box.yMin), path: collector.path)
+        }
+        #endif
         var functions = FT_Outline_Funcs(move_to: outlineMove, line_to: outlineLine,
                                          conic_to: outlineConic, cubic_to: outlineCubic, shift: 0, delta: 0)
         guard FT_Outline_Decompose(&outline, &functions, Unmanaged.passUnretained(collector).toOpaque()) == 0 else {
@@ -162,6 +198,36 @@ private final class OutlineCollector {
         }
     }
 }
+
+#if SWIFT_MATH_TYPOGRAPHY_OUTLINES
+extension OutlineCollector {
+    /// Appends one Swift-Typography contour element (font units, y-up) with the same
+    /// quadratic-to-cubic conversion as the FreeType callbacks below.
+    func append(_ element: GlyphPathElement) -> Int32 {
+        switch element {
+        case .move(let p):
+            finish()
+            guard !failed else { return 1 }
+            current = (p.x, p.y); open = true
+            return append { .move(try point(p.x, p.y)) }
+        case .line(let p):
+            current = (p.x, p.y)
+            return append { .line(try point(p.x, p.y)) }
+        case .quadratic(let q, let e):
+            let a = (x: current.x + (q.x - current.x) * 2 / 3, y: current.y + (q.y - current.y) * 2 / 3)
+            let b = (x: e.x + (q.x - e.x) * 2 / 3, y: e.y + (q.y - e.y) * 2 / 3)
+            current = (e.x, e.y)
+            return append { .cubic(control1: try point(a.x, a.y), control2: try point(b.x, b.y), end: try point(e.x, e.y)) }
+        case .cubic(let c1, let c2, let e):
+            current = (e.x, e.y)
+            return append { .cubic(control1: try point(c1.x, c1.y), control2: try point(c2.x, c2.y), end: try point(e.x, e.y)) }
+        case .close:
+            finish()
+            return failed ? 1 : 0
+        }
+    }
+}
+#endif
 
 private func outlineMove(_ p: UnsafePointer<FT_Vector>?, _ context: UnsafeMutableRawPointer?) -> Int32 {
     guard let p, let context else { return 1 }
