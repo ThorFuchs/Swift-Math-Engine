@@ -108,12 +108,17 @@ jobs:
             options+=(--expect-modules SwiftMathML,SwiftMathNative,SwiftMathSwiftUI,SwiftMathTypst,SwiftMathOMML,SwiftMathODF,SwiftMathLanguageService,SwiftMathEditing,SwiftMathReference)
           fi
           bash tooling/Scripts/Docs/site.sh "${options[@]}"
+      # DocC names symbol files such as !=(_:_:).json, which upload-artifact
+      # refuses; the preview is kept as one archive (Pages takes a tar anyway).
+      - name: Pack the preview
+        if: env.MODE == 'preview'
+        run: tar -czf "$RUNNER_TEMP/docs-site-preview.tar.gz" -C "$RUNNER_TEMP/site" .
       - name: Keep the preview
         if: env.MODE == 'preview'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: docs-site-preview-${{ needs.resolve.outputs.sha }}
-          path: ${{ runner.temp }}/site
+          path: ${{ runner.temp }}/docs-site-preview.tar.gz
           retention-days: 14
       - name: Pages artifact
         if: env.MODE == 'release'

@@ -24,7 +24,7 @@ Everything that describes the package (version, products, articles, papers, draw
 
 | Event | Builds | Publishes |
 | --- | --- | --- |
-| Pull request to `main` that touches sources, docs, the quick start, these scripts or the workflow | the pull request's head, all nine catalogs required, on macOS | no; artifact `docs-site-preview-<sha>` for 14 days |
+| Pull request to `main` that touches sources, docs, the quick start, these scripts or the workflow | the pull request's head, all nine catalogs required, on macOS | no; artifact `docs-site-preview-<sha>` (a `.tar.gz` of the site) for 14 days |
 | Release published, stable (`1.2.3`), not a draft or prerelease, highest stable version | the tag's commit | yes |
 | Release that is older than the newest stable release, a prerelease or a draft | nothing (a notice in the run) | no |
 | Run workflow, from `main` | the newest stable release's tag | yes |
@@ -51,6 +51,8 @@ Only the deploy job has `pages: write` and `id-token: write`, inside the `github
 bash Scripts/Docs/site.sh --out /tmp/site               # this checkout, as a preview
 python3 Scripts/Docs/serve.py /tmp/site                 # http://localhost:8000/Swift-Math-Engine/
 ```
+
+A pull request's preview: download the run's artifact, unpack it with `mkdir /tmp/site && tar -xzf docs-site-preview.tar.gz -C /tmp/site`, and serve it the same way.
 
 To build a release exactly as the workflow does, check the tag out next to the repository and pass it as the source:
 
