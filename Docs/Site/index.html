@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} {{version}}: KaTeX-compatible math typesetting in Swift</title>
+<meta name="description" content="Swift Math Engine reads KaTeX {{katex_version}} input in Swift and draws it natively with OpenType MATH fonts, or exports it as editable math. Documentation for {{version}}.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-math-docs:version" content="{{package_version}}">
+<meta name="swift-math-docs:commit" content="{{sha}}">
+<meta property="og:title" content="{{title}} {{version}}">
+<meta property="og:description" content="Write a formula once. Draw it natively or keep it editable.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="{{title}}, home">
+      <span class="brand-mark" aria-hidden="true">∫</span>
+      <span class="brand-name">Swift Math <span>Engine</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="#get-started">Get started</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reference">API reference</a>
+<!-- if:research -->
+      <a href="#research">Research</a>
+<!-- endif:research -->
+      <a href="{{repo_url}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- if:preview -->
+<div class="preview-banner" role="note">
+  <div class="wrap"><strong>Preview.</strong> This site documents revision <a href="{{source_tree}}"><code>{{sha_short}}</code></a>, which is not a published release. The public site documents the latest stable release.</div>
+</div>
+<!-- endif:preview -->
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Swift package · KaTeX {{katex_version}} input · macOS, iOS and Linux</p>
+      <h1 id="hero-title">Write a formula once. Draw it natively or keep it editable.</h1>
+      <p class="lead">Swift Math Engine reads the formulas, macros and environments that KaTeX {{katex_version}} accepts, without JavaScript or a web view. It lays them out itself with the OpenType MATH data of the font you choose, or hands them on as editable math for the web and for documents.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="#reference">API reference</a>
+<!-- if:papers -->
+        <a class="button" href="#research">Read the study</a>
+<!-- endif:papers -->
+      </p>
+      <dl class="release-facts" aria-label="Documented release">
+        <div><dt>Version</dt><dd><a href="{{release_url}}">{{version}}</a></dd></div>
+<!-- if:release -->
+        <div><dt>Released</dt><dd>{{release_date}}</dd></div>
+<!-- endif:release -->
+        <div><dt>Commit</dt><dd><a href="{{source_tree}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{source_blob}}/LICENSE">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/identity/dark.svg">
+        <img src="assets/identity/light.svg" width="1600" height="540" alt="The Swift Math Engine wordmark with the Gaussian integral and a continued fraction">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section id="get-started" class="band" aria-labelledby="get-started-title">
+  <div class="wrap">
+    <h2 id="get-started-title">Get started</h2>
+    <p class="section-lead">One program renders one formula as MathML, Typst, SVG, PNG and PDF. It was compiled and run against {{version}} when this page was built; the drawing below is its output.</p>
+    <ol class="steps">
+      <li>
+        <h3>Add the package</h3>
+        <p>In your <code>Package.swift</code>, then add the products you need to your target:</p>
+        <div class="code"><button class="copy" type="button" data-copy="package-line">Copy</button><pre id="package-line"><code>{{package_line}}</code></pre></div>
+      </li>
+      <li>
+        <h3>Render a formula</h3>
+        <p><code>main.swift</code> of an executable target that uses <code>SwiftMathML</code>, <code>SwiftMathNative</code> and <code>SwiftMathTypst</code>:</p>
+        <div class="code"><button class="copy" type="button" data-copy="quickstart">Copy</button><pre id="quickstart"><code>{{quickstart_code}}</code></pre></div>
+      </li>
+      <li>
+        <h3>Run it</h3>
+        <div class="code"><pre><code>swift run</code></pre></div>
+        <p>It prints the MathML and Typst, and writes the drawings to <code>quickstart-output</code>:</p>
+        <figure class="result">
+          <img src="quickstart/formula.svg" alt="The Gaussian integral, drawn in STIX Two Math by the quick start">
+          <figcaption><a href="quickstart/formula.svg">formula.svg</a> (STIX Two) · <a href="quickstart/formula.png">formula.png</a> (KaTeX fonts) · <a href="quickstart/formula.pdf">formula.pdf</a> (IBM Plex), as written by this build</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p class="note">The program is <a href="{{tooling_blob}}/{{quickstart_path}}">Examples/QuickStart</a>. A formula that KaTeX would reject fails with KaTeX's message and the span it is about. The <a href="{{doc:SwiftMathNative}}">SwiftMathNative documentation</a> covers sizes, colours, fonts and budgets.</p>
+  </div>
+</section>
+
+<section id="capabilities" class="band alt" aria-labelledby="capabilities-title">
+  <div class="wrap">
+    <h2 id="capabilities-title">What the engine does</h2>
+
+    <article class="feature" aria-labelledby="f-native">
+      <div class="feature-text">
+        <p class="eyebrow">Native OpenType MATH engine</p>
+        <h3 id="f-native">Layout that follows the font</h3>
+        <p>The engine parses the formula once and measures and places every glyph itself. With STIX Two Math or IBM Plex Math it reads the font's MATH table: fraction gaps and rules, radical clearance, script shifts and the variants and assemblies that make delimiters grow. With the KaTeX fonts it uses KaTeX's own metrics, so the drawing matches KaTeX.</p>
+        <ul class="checks">
+          <li>One grammar for rendering and for editor support, with KaTeX's error messages and source spans.</li>
+          <li>Budgets for time, memory and macro expansion on every render, so untrusted input stays bounded.</li>
+          <li>The fonts are packaged and pinned by hash: the same layout on macOS, iOS and Linux.</li>
+        </ul>
+        <p class="links"><a href="{{doc:SwiftMathNative}}">SwiftMathNative</a>
+<!-- if:article:SwiftMathNative/HowMathFontsShapeLayout -->
+          · <a href="{{article:SwiftMathNative/HowMathFontsShapeLayout}}">How math fonts shape layout</a>
+<!-- endif:article:SwiftMathNative/HowMathFontsShapeLayout -->
+        </p>
+      </div>
+      <figure class="feature-art">{{drawing:maxwell}}<figcaption>Maxwell's equations in <code>aligned</code>, drawn by this release.</figcaption></figure>
+    </article>
+
+    <article class="feature" aria-labelledby="f-fonts">
+      <div class="feature-text">
+        <p class="eyebrow">Mathematical typesetting and fonts</p>
+        <h3 id="f-fonts">Three math fonts, one formula</h3>
+        <p>Choose the KaTeX fonts for compatibility with KaTeX on the web, or STIX Two Math and IBM Plex Math, whose MATH tables decide spacing and sizes. Each font is a value of <code>MathFont</code>; nothing else in the call changes.</p>
+      </div>
+      <div class="font-table" role="list">
+        <figure role="listitem">{{drawing:fonts-katex}}<figcaption><code>.kaTeXFonts</code> · KaTeX's metrics</figcaption></figure>
+        <figure role="listitem">{{drawing:fonts-stix}}<figcaption><code>.stixTwo</code> · STIX Two Math</figcaption></figure>
+        <figure role="listitem">{{drawing:fonts-plex}}<figcaption><code>.ibmPlex</code> · IBM Plex Math</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-exports">
+      <div class="feature-text">
+        <p class="eyebrow">Editable exports</p>
+        <h3 id="f-exports">Keep the formula editable</h3>
+        <p>The same parse becomes math that another program lays out and the reader can still edit. Each result says whether it is exact. Where a format cannot express part of a formula, the engine approximates it and reports the part with its source span; <code>policy: .strict</code> fails instead. Compatibility is measured against KaTeX {{katex_version}} and its corpus, not claimed for all of LaTeX.</p>
+        <p class="links">
+<!-- if:module:SwiftMathML -->
+          <a href="{{doc:SwiftMathML}}">SwiftMathML</a>
+<!-- endif:module:SwiftMathML -->
+<!-- if:module:SwiftMathTypst -->
+          · <a href="{{doc:SwiftMathTypst}}">SwiftMathTypst</a>
+<!-- endif:module:SwiftMathTypst -->
+<!-- if:module:SwiftMathOMML -->
+          · <a href="{{doc:SwiftMathOMML}}">SwiftMathOMML</a>
+<!-- endif:module:SwiftMathOMML -->
+<!-- if:module:SwiftMathODF -->
+          · <a href="{{doc:SwiftMathODF}}">SwiftMathODF</a>
+<!-- endif:module:SwiftMathODF -->
+<!-- if:article:SwiftMathTypst/PreservingEditableMath -->
+          · <a href="{{article:SwiftMathTypst/PreservingEditableMath}}">Preserving editable math</a>
+<!-- endif:article:SwiftMathTypst/PreservingEditableMath -->
+        </p>
+      </div>
+      <div class="exports">{{exports}}</div>
+    </article>
+
+    <article class="feature" aria-labelledby="f-graphics">
+      <div class="feature-text">
+        <p class="eyebrow">Native graphics output</p>
+        <h3 id="f-graphics">Drawings for every surface</h3>
+        <p><code>FormulaRenderer</code> turns one request into SVG, PDF or PNG, at any size and colour, together with the formula's metrics and baseline so that it can sit inside a line of text. It draws with Core Text and Quartz on Apple platforms and with FreeType, HarfBuzz and Cairo on Linux.</p>
+<!-- if:module:SwiftMathSwiftUI -->
+        <p>In an app, <code>MathView</code> from <code>SwiftMathSwiftUI</code> draws a formula as vectors in a SwiftUI view that sits on the baseline of the surrounding text and follows the environment's colour in light and dark mode.</p>
+<!-- endif:module:SwiftMathSwiftUI -->
+        <p class="links"><a href="{{doc:SwiftMathNative}}">SwiftMathNative</a>
+<!-- if:module:SwiftMathSwiftUI -->
+          · <a href="{{doc:SwiftMathSwiftUI}}">SwiftMathSwiftUI</a>
+<!-- endif:module:SwiftMathSwiftUI -->
+        </p>
+      </div>
+      <ul class="formats" aria-label="Drawings written by the quick start of this build">
+        <li><a href="quickstart/formula.svg"><strong>SVG</strong><span>vector, for the web</span></a></li>
+        <li><a href="quickstart/formula.pdf"><strong>PDF</strong><span>vector, for print and documents</span></a></li>
+        <li><a href="quickstart/formula.png"><strong>PNG</strong><span>pixels at any scale</span></a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="gallery" class="band" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title">Gallery</h2>
+    <p class="section-lead">Every formula below was drawn from KaTeX input by the <code>swift-math</code> command of {{version}} while this site was built.</p>
+    <div class="gallery-grid">
+      <figure>{{drawing:gauss}}</figure>
+      <figure>{{drawing:fourier}}</figure>
+      <figure>{{drawing:matrix}}</figure>
+      <figure>{{drawing:cases}}</figure>
+      <figure>{{drawing:diagram}}</figure>
+      <figure>{{drawing:fraction}}</figure>
+      <figure class="wide">{{drawing:braces}}</figure>
+    </div>
+
+    <div class="app">
+      <div class="app-text">
+        <h3>SwiftMath Gallery and its playground</h3>
+        <p>The Gallery app draws every example of KaTeX's documentation live, in one font or all three side by side. Its playground renders your own formulas as you type, with completion and diagnostics from <code>SwiftMathLanguageService</code>, and its inspector shows the measurements of each part. It is a SwiftUI app for macOS, iPadOS and iOS 27.</p>
+<!-- if:asset:gallery-dmg -->
+        <p class="actions">{{release_assets}}</p>
+<!-- endif:asset:gallery-dmg -->
+<!-- if-not:asset:gallery-dmg -->
+        <p>The Gallery is built from source: open <code>Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj</code> in Xcode 27, or run this on a Mac with macOS 27:</p>
+        <div class="code"><button class="copy" type="button" data-copy="gallery-run">Copy</button><pre id="gallery-run"><code>git clone https://github.com/{{repository}}.git
+cd Swift-Math-Engine
+swift run --package-path Examples/SwiftMathGallery swift-math-gallery</code></pre></div>
+<!-- endif-not:asset:gallery-dmg -->
+        <p class="links"><a href="{{repo_url}}/tree/{{default_branch}}/Examples/SwiftMathGallery">Gallery source</a> · <a href="{{repo_url}}/blob/{{default_branch}}/Examples/SwiftMathGallery/README.md">Gallery guide</a></p>
+      </div>
+      <ul class="shots" aria-label="Screenshots of the Gallery app">
+        <li><figure>{{shot:playground}}<figcaption>Playground</figcaption></figure></li>
+        <li><figure>{{shot:compare}}<figcaption>Compare fonts</figcaption></figure></li>
+        <li><figure>{{shot:examples}}<figcaption>Examples</figcaption></figure></li>
+        <li><figure>{{shot:inspector}}<figcaption>Inspector</figcaption></figure></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="reference" class="band alt" aria-labelledby="reference-title">
+  <div class="wrap">
+    <h2 id="reference-title">API reference</h2>
+    <p class="section-lead">{{module_count}} products, each with DocC documentation: an overview, guides for common tasks and every public declaration with its parameters, result and errors. Every page belongs to {{version}}.</p>
+    <ul class="modules">
+{{module_cards}}
+    </ul>
+    <p class="note">Search a module's pages with the filter above its sidebar, or press <kbd>/</kbd> for quick navigation.</p>
+  </div>
+</section>
+
+<!-- if:research -->
+<section id="research" class="band" aria-labelledby="research-title">
+  <div class="wrap">
+    <h2 id="research-title">Research</h2>
+<!-- if:papers -->
+    <article class="paper">
+      <div class="paper-text">
+        <p class="eyebrow">Architecture study · paper {{paper_version}}</p>
+        <h3>{{paper_title}}</h3>
+        <p>{{paper_abstract}}</p>
+        <dl class="release-facts">
+          <div><dt>Paper</dt><dd>{{paper_version}}, {{paper_date}}</dd></div>
+          <div><dt>Studied revision</dt><dd><a href="{{paper_revision_url}}"><code>{{paper_revision}}</code></a></dd></div>
+          <div><dt>Author</dt><dd>{{paper_author}}</dd></div>
+        </dl>
+        <p class="note">The paper's numbers belong to the studied revision, not necessarily to the documented version {{version}}.</p>
+      </div>
+      <ul class="downloads">
+{{paper_files}}
+      </ul>
+    </article>
+<!-- endif:papers -->
+<!-- if:articles -->
+    <h3 class="sub">Architecture articles</h3>
+    <ul class="articles">
+{{article_cards}}
+    </ul>
+<!-- endif:articles -->
+  </div>
+</section>
+<!-- endif:research -->
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p>Documentation for {{title}} <a href="{{release_url}}">{{version}}</a>, built from <a href="{{source_tree}}"><code>{{sha_short}}</code></a> on {{build_date}}. Released under the <a href="{{source_blob}}/LICENSE">Apache License 2.0</a>.</p>
+    <p><a href="{{repo_url}}">Source</a> · <a href="{{repo_url}}/releases">Releases</a> · <a href="{{source_blob}}/CHANGELOG.md">Changelog</a> · <a href="build-info.json">Build information</a></p>
+  </div>
+</footer>
+</body>
+</html>

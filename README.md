@@ -292,7 +292,7 @@ The package builds with Swift 6.4 (Xcode 27 on Apple hosts) and supports these d
 
 The SwiftUI product needs Apple frameworks and is absent on Linux. The [platform statement](Docs/PLATFORMS.md) lists the products per platform, the API requirements behind the floors, and what CI verifies; [Actions](https://github.com/ThorFuchs/Swift-Math-Engine/actions) shows the runs.
 
-Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`. [Releasing the Gallery](Docs/GALLERY-RELEASE.md) describes how the Gallery's disk image, its screenshots and the formula images of this README are made.
+Run the test suite with `bash Scripts/CI/test.sh`. It gives the tests that write evidence a temporary output directory and runs one timing-sensitive test on its own. The test inputs live in `Tests/Fixtures`. [Releasing the Gallery](Docs/GALLERY-RELEASE.md) describes how the Gallery's disk image, its screenshots and the formula images of this README are made. [The documentation site](Docs/DOCS-SITE.md) describes how the DocC documentation, the landing page and the papers are published on GitHub Pages.
 
 ## Licence
 

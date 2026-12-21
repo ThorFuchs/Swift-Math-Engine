@@ -1,0 +1,83 @@
+{
+  "comment": "Content of the documentation site. Scripts/Docs/site.py reads it; Docs/DOCS-SITE.md explains every key.",
+  "title": "Swift Math Engine",
+  "repository": "ThorFuchs/Swift-Math-Engine",
+  "pathPrefix": "Swift-Math-Engine",
+  "template": "Docs/Site/index.html",
+  "assets": ["Docs/Site/site.css", "Docs/Site/site.js"],
+  "toolingFiles": [
+    {"from": "Docs/Identity/compact/light.svg", "to": "assets/identity/light.svg"},
+    {"from": "Docs/Identity/compact/dark.svg", "to": "assets/identity/dark.svg"},
+    {"from": "Docs/Images/gallery", "to": "assets/gallery"}
+  ],
+  "version": {"file": "Sources/SwiftMathCLI/Version.swift", "pattern": "swiftMathVersion = \"([^\"]+)\""},
+  "katexVersion": {"file": "Sources/SwiftMathCLI/Version.swift", "pattern": "katexVersion = \"([^\"]+)\""},
+  "modules": [
+    {"name": "SwiftMathML", "platforms": "macOS 15, iOS 18, Linux", "entry": "MathMLEngine"},
+    {"name": "SwiftMathNative", "platforms": "macOS 15, iOS 18, Linux", "entry": "FormulaRenderer"},
+    {"name": "SwiftMathSwiftUI", "platforms": "macOS 15, iOS 18", "entry": "MathView"},
+    {"name": "SwiftMathTypst", "platforms": "macOS 15, iOS 18, Linux", "entry": "TypstEngine"},
+    {"name": "SwiftMathOMML", "platforms": "macOS 15, iOS 18, Linux", "entry": "OMMLEngine"},
+    {"name": "SwiftMathODF", "platforms": "macOS 15, iOS 18, Linux", "entry": "ODFEngine"},
+    {"name": "SwiftMathLanguageService", "platforms": "macOS 15, iOS 18, Linux", "entry": "MathLanguageService"},
+    {"name": "SwiftMathEditing", "platforms": "macOS 15, iOS 18, Linux", "entry": "FormulaEditing"},
+    {"name": "SwiftMathReference", "platforms": "macOS 15, iOS 18, Linux", "entry": "ReferenceCatalogue"}
+  ],
+  "cli": {"product": "swift-math"},
+  "drawings": {
+    "comment": "Drawn at build time by the documented revision's own swift-math, once per colour scheme.",
+    "options": ["--display", "--no-system-fonts", "--size", "22", "--padding", "4"],
+    "colors": {"light": "#1d1d2c", "dark": "#e8e6f5"},
+    "formulas": [
+      {"name": "gauss", "font": "katex", "alt": "The Gaussian integral", "tex": "\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}"},
+      {"name": "fourier", "font": "katex", "alt": "The Fourier transform", "tex": "\\hat f(\\xi) = \\int_{-\\infty}^{\\infty} f(x)\\,e^{-2\\pi i x \\xi}\\,dx"},
+      {"name": "maxwell", "font": "katex", "alt": "Maxwell's equations, aligned", "tex": "\\begin{aligned} \\nabla \\cdot \\mathbf{E} &= \\frac{\\rho}{\\varepsilon_0} & \\nabla \\times \\mathbf{E} &= -\\frac{\\partial \\mathbf{B}}{\\partial t} \\\\ \\nabla \\cdot \\mathbf{B} &= 0 & \\nabla \\times \\mathbf{B} &= \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t} \\end{aligned}"},
+      {"name": "matrix", "font": "katex", "alt": "An m by n matrix", "tex": "A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{pmatrix}"},
+      {"name": "cases", "font": "katex", "alt": "The absolute value as cases", "tex": "|x| = \\begin{cases} x & \\text{if } x \\ge 0 \\\\ -x & \\text{otherwise} \\end{cases}"},
+      {"name": "diagram", "font": "katex", "alt": "A commutative diagram", "tex": "\\begin{CD} A @>f>> B \\\\ @VgVV @VVhV \\\\ C @>>k> D \\end{CD}"},
+      {"name": "fraction", "font": "katex", "alt": "The golden ratio as a continued fraction", "tex": "\\phi = 1 + \\cfrac{1}{1 + \\cfrac{1}{1 + \\cfrac{1}{1 + \\cdots}}}"},
+      {"name": "braces", "font": "katex", "alt": "An underbrace, an extensible arrow and a box", "tex": "\\underbrace{a + b + \\cdots + y + z}_{26\\ \\text{letters}} \\xrightarrow{\\ \\text{sum}\\ } \\boxed{S}"},
+      {"name": "fonts-katex", "font": "katex", "alt": "The zeta function in the KaTeX fonts", "tex": "\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\ \\text{prime}} \\frac{1}{1 - p^{-s}}"},
+      {"name": "fonts-stix", "font": "stix", "alt": "The zeta function in STIX Two Math", "tex": "\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\ \\text{prime}} \\frac{1}{1 - p^{-s}}"},
+      {"name": "fonts-plex", "font": "plex", "alt": "The zeta function in IBM Plex Math", "tex": "\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\ \\text{prime}} \\frac{1}{1 - p^{-s}}"}
+    ]
+  },
+  "exports": {
+    "comment": "One formula in every text format the documented revision offers. A format whose module the revision documents must render.",
+    "tex": "\\frac{1}{\\sqrt{x}}",
+    "formats": [
+      {"format": "mathml", "module": "SwiftMathML", "label": "Presentation MathML"},
+      {"format": "typst", "module": "SwiftMathTypst", "label": "Typst"},
+      {"format": "omml", "module": "SwiftMathOMML", "label": "Office Math (OMML)"},
+      {"format": "odf", "module": "SwiftMathODF", "label": "OpenDocument (ODF 1.4)"}
+    ]
+  },
+  "quickStart": {
+    "comment": "A package from the tooling checkout, built and run against the documented revision. Its outputs are published.",
+    "package": "Examples/QuickStart",
+    "source": "Examples/QuickStart/Sources/QuickStart/main.swift",
+    "product": "QuickStart",
+    "outputs": "quickstart-output",
+    "publish": ["formula.svg", "formula.png", "formula.pdf"]
+  },
+  "papers": {
+    "directory": "Docs/Papers",
+    "readme": "Docs/Papers/README.md",
+    "files": [
+      {"file": "Swift-Math-Engine.pdf", "label": "Two columns", "note": "the main edition"},
+      {"file": "Swift-Math-Engine-single-column.pdf", "label": "Single column", "note": "same content, easier on small screens"}
+    ]
+  },
+  "articles": [
+    {"module": "SwiftMathNative", "file": "HowMathFontsShapeLayout"},
+    {"module": "SwiftMathML", "file": "WhereBrowserLayoutBegins"},
+    {"module": "SwiftMathTypst", "file": "PreservingEditableMath"}
+  ],
+  "releaseAssets": [
+    {"pattern": "*.dmg", "flag": "gallery-dmg", "label": "SwiftMath Gallery for the Mac"}
+  ],
+  "docc": {
+    "header": "Docs/Site/docc-header.html",
+    "theme": "Docs/Site/theme-settings.json"
+  }
+}
