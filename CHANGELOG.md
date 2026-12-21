@@ -2,7 +2,9 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.1.0 (2026-12-21)
+
+A minor release: formulas for Word (OMML) and OpenDocument (ODF), and the macros of the render options in the language service. Code written for 1.0 compiles unchanged: the public API only gains declarations, and `Diagnostic.Component` keeps the cases of 1.0. The native drawing, its fonts and the KaTeX compatibility are unchanged.
 
 ### Added
 
