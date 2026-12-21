@@ -86,6 +86,15 @@ func parse(_ element: String) -> (elements: [String], attributes: [String])? {
         #expect(note.spans.contains { $0.start >= 1 })
     }
 
+    @Test func diagnosticsUseTheComponentsOf1_0() throws {
+        let released: Set<String> = ["source", "notation", "resources", "layout", "drawing", "mathML", "typst"]
+        let document = try engine.render(#"a\mathrlap{b}\!c"#)
+        #expect(!document.diagnostics.isEmpty)
+        let decoded = try JSONDecoder().decode([Diagnostic].self, from: JSONEncoder().encode(document.diagnostics))
+        #expect(decoded == document.diagnostics)
+        #expect(decoded.allSatisfy { released.contains($0.component.rawValue) })
+    }
+
     @Test func strictPolicyRejectsApproximations() throws {
         #expect(throws: FormulaFailure.self) { try engine.render(#"a\!b"#, policy: .strict) }
         #expect(try engine.render(#"\frac ab"#, policy: .strict).fidelity == .exact)

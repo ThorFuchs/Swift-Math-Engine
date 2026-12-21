@@ -22,6 +22,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 - `Tools/Coverage/omml.sh` validates the OMML of every accepted corpus input against the ECMA-376 schemas and Word's rules, with a ledger and a golden corpus: 41,406 valid, 87.4 % exact.
 - `Tools/Coverage/odf.sh` validates the ODF formula of every accepted corpus input against the MathML 3 schema, embeds the fixtures in a document checked against the ODF 1.4 schema, and has LibreOffice read every StarMath annotation, with a ledger and a golden corpus: 41,406 valid, LibreOffice reads all of them into the same characters, 85.5 % exact.
+- `Tools/Coverage/odf.sh` reports a LibreOffice process that converted nothing at all, with its exit status and error output, and runs that batch once more; each formula is still compared, and a second failure is reported for every formula of the batch.
 
 ### Repository
 
