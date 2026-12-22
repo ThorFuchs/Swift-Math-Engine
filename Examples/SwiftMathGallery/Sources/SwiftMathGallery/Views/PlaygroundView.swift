@@ -252,7 +252,7 @@ struct PlaygroundView: View {
                 Text(font.title)
                     .font(.headline)
                 Spacer()
-                if case .rendered(let formula) = model.store.state(formulaKey) {
+                if GalleryScene.showsRenderTimes, case .rendered(let formula) = model.store.state(formulaKey) {
                     Text("\(formula.milliseconds, format: .number.precision(.fractionLength(1))) ms")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)

@@ -1,8 +1,8 @@
 <!-- swift-banner:start -->
 <h1 align="center" id="swift-math-engine">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Docs/Identity/compact/dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="Docs/Identity/compact/light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Identity/compact/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Identity/compact/light.svg">
     <img alt="Swift Math Engine" src="Docs/Identity/compact/light.png" width="100%">
   </picture>
 </h1>
@@ -42,20 +42,20 @@ Rendering untrusted input is bounded in time and memory. Compatibility is measur
 
 <table>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/gauss-dark.png"><img src="Docs/Images/showcase/gauss-light.png" width="184" alt="The Gaussian integral"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fourier-dark.png"><img src="Docs/Images/showcase/fourier-light.png" width="263" alt="The Fourier transform"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/gauss-dark.png"><img src="Docs/Images/showcase/gauss-light.png" width="184" alt="The Gaussian integral"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fourier-dark.png"><img src="Docs/Images/showcase/fourier-light.png" width="263" alt="The Fourier transform"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/matrix-dark.png"><img src="Docs/Images/showcase/matrix-light.png" width="294" alt="An m by n matrix"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/cases-dark.png"><img src="Docs/Images/showcase/cases-light.png" width="229" alt="The absolute value as cases"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/matrix-dark.png"><img src="Docs/Images/showcase/matrix-light.png" width="294" alt="An m by n matrix"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/cases-dark.png"><img src="Docs/Images/showcase/cases-light.png" width="229" alt="The absolute value as cases"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/diagram-dark.png"><img src="Docs/Images/showcase/diagram-light.png" width="144" alt="A commutative diagram"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fraction-dark.png"><img src="Docs/Images/showcase/fraction-light.png" width="240" alt="The golden ratio as a continued fraction"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/diagram-dark.png"><img src="Docs/Images/showcase/diagram-light.png" width="144" alt="A commutative diagram"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fraction-dark.png"><img src="Docs/Images/showcase/fraction-light.png" width="240" alt="The golden ratio as a continued fraction"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
 </tr>
 </table>
 
@@ -73,9 +73,9 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 | Font | Drawn by SwiftMath |
 | --- | --- |
-| KaTeX fonts (`.kaTeXFonts`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-katex-dark.png"><img src="Docs/Images/showcase/fonts-katex-light.png" width="602" alt="The zeta function and a derivative in the KaTeX fonts"></picture> |
-| STIX Two (`.stixTwo`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-stix-dark.png"><img src="Docs/Images/showcase/fonts-stix-light.png" width="579" alt="The same formula in STIX Two"></picture> |
-| IBM Plex (`.ibmPlex`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-plex-dark.png"><img src="Docs/Images/showcase/fonts-plex-light.png" width="584" alt="The same formula in IBM Plex"></picture> |
+| KaTeX fonts (`.kaTeXFonts`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-katex-dark.png"><img src="Docs/Images/showcase/fonts-katex-light.png" width="602" alt="The zeta function and a derivative in the KaTeX fonts"></picture> |
+| STIX Two (`.stixTwo`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-stix-dark.png"><img src="Docs/Images/showcase/fonts-stix-light.png" width="579" alt="The same formula in STIX Two"></picture> |
+| IBM Plex (`.ibmPlex`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-plex-dark.png"><img src="Docs/Images/showcase/fonts-plex-light.png" width="584" alt="The same formula in IBM Plex"></picture> |
 
 ### The Gallery app
 
@@ -87,13 +87,13 @@ Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum]
 
 <table>
 <tr>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/home-dark.png"><img src="Docs/Images/gallery/home-light.png" width="250" alt="The home page: a famous formula on Liquid Glass"></picture><br><sub>Home</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/compare-dark.png"><img src="Docs/Images/gallery/compare-light.png" width="250" alt="KaTeX fonts, STIX Two and IBM Plex side by side"></picture><br><sub>Compare fonts</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/playground-dark.png"><img src="Docs/Images/gallery/playground-light.png" width="250" alt="The Schrödinger equation in the playground, in every font"></picture><br><sub>Playground</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/home-dark.png"><img src="Docs/Images/gallery/home-light.png" width="250" alt="The home page: a famous formula on Liquid Glass"></picture><br><sub>Home</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/compare-dark.png"><img src="Docs/Images/gallery/compare-light.png" width="250" alt="KaTeX fonts, STIX Two and IBM Plex side by side"></picture><br><sub>Compare fonts</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/playground-dark.png"><img src="Docs/Images/gallery/playground-light.png" width="250" alt="The Schrödinger equation in the playground, in every font"></picture><br><sub>Playground</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/examples-dark.png"><img src="Docs/Images/gallery/examples-light.png" width="250" alt="The Environments section of KaTeX’s documentation"></picture><br><sub>Examples</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/inspector-dark.png"><img src="Docs/Images/gallery/inspector-light.png" width="250" alt="A delimiter’s metrics in each font"></picture><br><sub>Inspector</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/examples-dark.png"><img src="Docs/Images/gallery/examples-light.png" width="250" alt="The Environments section of KaTeX’s documentation"></picture><br><sub>Examples</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/inspector-dark.png"><img src="Docs/Images/gallery/inspector-light.png" width="250" alt="A delimiter’s metrics in each font"></picture><br><sub>Inspector</sub></td>
 </tr>
 </table>
 

@@ -170,7 +170,8 @@ struct HomeView: View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 16) { counts }
                 .frame(minWidth: 800)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), spacing: 12)], spacing: 16) {
+            // Wide enough for "documented" beside its symbol without a hyphen.
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 16) {
                 counts
             }
         }

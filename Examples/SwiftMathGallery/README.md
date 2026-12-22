@@ -78,7 +78,8 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 
 Launched with `-GalleryScene home`, `examples`, `compare`, `playground` or
 `inspector`, the gallery opens on that scene, as the README's screenshots show
-it (in an iPad simulator). From the repository root, on a Mac with Xcode 27:
+it (in an iPad simulator), without render times, since a simulator's say nothing
+about a device. From the repository root, on a Mac with Xcode 27:
 
 ```bash
 bash Examples/SwiftMathGallery/Scripts/screenshots.sh   # Docs/Images/gallery/<scene>-<light|dark>.png
