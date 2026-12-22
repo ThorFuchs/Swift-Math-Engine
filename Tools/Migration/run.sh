@@ -33,5 +33,9 @@ else
     swift test --scratch-path "$work/migrated-debug" --filter 'SwiftMathNativeTests' || status=1
 fi
 python3 Tools/Migration/render.py "$work/base/release/swift-math" "$work/migrated/release/swift-math" "$work/render.json"
-python3 Tools/Migration/compare.py "$work/render.json" --identical stix plex | tee "$work/compare.md" || status=1
+expected=()
+# Recorded output changes of M3 on Core Text (ADR 0005); Linux has none.
+[ "$(uname)" = Darwin ] && expected=(--expected Tools/Migration/expected-coretext.txt)
+python3 Tools/Migration/compare.py "$work/render.json" "${expected[@]}" --identical stix plex | tee "$work/compare.md"
+[ "${PIPESTATUS[0]}" = 0 ] || status=1
 exit $status

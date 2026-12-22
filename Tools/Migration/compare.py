@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the SVG output of the baseline release and the migrated build (#20).
 
-Usage: python3 Tools/Migration/compare.py <render.json> [--identical FONT ...]
+Usage: python3 Tools/Migration/compare.py <render.json> [--expected FILE] [--identical FONT ...]
 
 Everything outside the path data must be byte-identical, and both builds must
 accept and reject the same inputs. Paths are compared as geometry: a closing
@@ -9,6 +9,13 @@ line that returns to the subpath's start right before Z is dropped on both
 sides, because Swift-Typography reports contours without it and Z draws it.
 The segment structure must then match. Coordinate differences are counted and
 listed per font; fonts named with --identical must have none.
+
+--expected names a file of recorded changes, one `font/case` per line: the
+formulas whose SVG may differ outside the path data, because the migration
+changed the output there on purpose (M3 on Core Text: text positions and
+metrics now come exactly from font units, see ADR 0005). The set of formulas
+that differ must equal the recorded set; the path data of every formula is
+still compared as above.
 """
 import collections, json, re, sys
 
@@ -43,6 +50,11 @@ def canonical(data, counter):
 def main():
     args = sys.argv[1:]
     identical = set(args[args.index('--identical') + 1:]) if '--identical' in args else set()
+    expected = set()
+    if '--expected' in args:
+        with open(args[args.index('--expected') + 1]) as f:
+            expected = {line.strip() for line in f if line.strip() and not line.startswith('#')}
+    changed = set()
     runs = json.load(open(args[0]))
     stats, deltas, failures = collections.Counter(), collections.Counter(), []
     for key, value in sorted(runs.items()):
@@ -55,12 +67,17 @@ def main():
             stats[(font, 'rejected by both')] += 1
             continue
         paths_a, paths_b = re.findall(r' d="([^"]*)"', base), re.findall(r' d="([^"]*)"', stage)
-        if re.sub(r' d="[^"]*"', '', base) != re.sub(r' d="[^"]*"', '', stage) or len(paths_a) != len(paths_b):
-            outer_a, outer_b = re.sub(r' d="[^"]*"', '', base), re.sub(r' d="[^"]*"', '', stage)
-            at = next((i for i, (x, y) in enumerate(zip(outer_a, outer_b)) if x != y), min(len(outer_a), len(outer_b)))
-            failures.append(f'{key}: SVG differs outside path data, paths {len(paths_a)} → {len(paths_b)}; '
-                            f'at {at}: {outer_a[max(0, at - 40):at + 40]!r} → {outer_b[max(0, at - 40):at + 40]!r}')
+        if len(paths_a) != len(paths_b):
+            failures.append(f'{key}: path count {len(paths_a)} → {len(paths_b)}')
             continue
+        outside_a, outside_b = re.sub(r' d="[^"]*"', '', base), re.sub(r' d="[^"]*"', '', stage)
+        if outside_a != outside_b:
+            changed.add(key)
+            if key not in expected:
+                at = next(i for i, (x, y) in enumerate(zip(outside_a + '\0', outside_b + '\1')) if x != y)
+                failures.append(f'{key}: SVG differs outside path data at {at}: '
+                                f'{outside_a[max(0, at - 40):at + 40]!r} → {outside_b[max(0, at - 40):at + 40]!r}')
+                continue
         same = True
         for a, b in zip(paths_a, paths_b):
             ca, cb = canonical(a, stats), canonical(b, collections.Counter())
@@ -86,9 +103,13 @@ def main():
         if font in identical and ds:
             failures.append(f'{font}: {sum(n for _, n in ds)} coordinates differ')
     print(f"\nRedundant closing lines dropped by Swift-Typography: {stats['closing lines dropped']}")
+    if expected:
+        print(f'Recorded changes outside the path data: {len(changed & expected)} of {len(expected)}')
+        for key in sorted(expected - changed):
+            failures.append(f'{key}: recorded as changed, but identical to the baseline')
     if failures:
         print('\nFAIL')
-        for f in failures[:30]:
+        for f in failures:
             print('-', f)
         sys.exit(1)
     print('PASS')
