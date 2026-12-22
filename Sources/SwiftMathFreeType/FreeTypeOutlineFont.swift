@@ -28,6 +28,8 @@ package final class FreeTypeOutlineFont {
     /// contours of the pinned fonts (#20, M1 and M2). Installed system fonts used for text
     /// fallback stay on FreeType.
     private let typography: OutlineFace?
+    /// The Swift-Typography face of a pinned font, for shaping; nil for an installed system font.
+    package var typographyFace: OutlineFace? { typography }
 
     package init(bytes: Data, resource: FontResource) throws {
         // Only an installed system font may be one face of a collection.

@@ -4,9 +4,10 @@ import SwiftMathDigest
 import Darwin
 import SwiftMathModel
 import SwiftMathNativeContracts
+import Typography
 
-/// A finite Core Text shaping experiment using exactly one verified STIX text
-/// face. Its records are observations, not a native-layout admission.
+/// One verified pinned text face, shaped by Swift-Typography (#20, M3), which shapes
+/// with Core Text on Apple platforms. Core Text still verifies the face and draws it.
 package final class OpenTypeStyledTextShaper {
     package struct Glyph: Sendable {
         package let id: GlyphID
@@ -23,6 +24,8 @@ package final class OpenTypeStyledTextShaper {
     private let owner: pthread_t
     private let font: CTFont
     private let resource: FontResource
+    /// The same pinned bytes as a Swift-Typography face.
+    private let typography: OutlineFace
     private var closed = false
     private var usingFont = false
 
@@ -41,6 +44,12 @@ package final class OpenTypeStyledTextShaper {
               UInt32(CTFontGetGlyphCount(actual)) == expected.glyphCount,
               UInt16(CTFontGetUnitsPerEm(actual)) == expected.unitsPerEm else {
             throw ContractError.invalid("STIX text physical identity mismatch")
+        }
+        do {
+            typography = try OutlineFace(bytes: data, identity: SuppliedFaceIdentity(
+                sha256: expected.binarySHA256.hex, faceIndex: expected.faceIndex, postScriptName: expected.postScriptName))
+        } catch {
+            throw ContractError.invalid("Swift-Typography refused the admitted text face: \(error)")
         }
         self.owner = pthread_self(); self.font = actual; self.resource = expected
     }
@@ -69,14 +78,15 @@ package final class OpenTypeStyledTextShaper {
     /// The portable preparer's request: a shared text run, or one letter with
     /// a combining mark, which shapes as an accent.
     package func shapeShared(_ text: String) throws -> SharedTextShapedRun {
+        let scale = Double(CTFontGetSize(font)) / Double(resource.unitsPerEm)
         let units = Array(text.utf16)
         let accent = units.count == 2 && (0x0300...0x036f).contains(units[1])
         let run = try shapeInternal(text, accent: accent, allowNBSP: true, expandedUnicode: !accent, sharedV12: !accent)
         return SharedTextShapedRun(face: run.face, glyphs: run.glyphs.map {
             SharedTextShapedGlyph(id: $0.id, utf16Index: $0.utf16Index, x: $0.x, y: $0.y, advance: $0.advance,
                                   inkX: $0.inkX, inkY: $0.inkY, inkWidth: $0.inkWidth, inkHeight: $0.inkHeight)
-        }, width: run.width, ascent: Double(CTFontGetAscent(font)), descent: Double(CTFontGetDescent(font)),
-           xHeight: Double(CTFontGetXHeight(font)))
+        }, width: run.width, ascent: typography.metrics.ascender * scale, descent: -typography.metrics.descender * scale,
+           xHeight: (typography.metrics.xHeight ?? 0) * scale)
     }
 
     private func shapeInternal(_ text: String, accent: Bool, allowNBSP: Bool, expandedUnicode: Bool, sharedV12: Bool = false) throws -> Run {
@@ -89,52 +99,31 @@ package final class OpenTypeStyledTextShaper {
         guard allowed else {
             throw ContractError.invalid("Styled shaping is restricted to finite ASCII runs")
         }
-        let attributed = NSAttributedString(string: text, attributes: [kCTFontAttributeName as NSAttributedString.Key: font])
-        let line = CTLineCreateWithAttributedString(attributed)
-        let runs = CTLineGetGlyphRuns(line) as NSArray
-        var result: [Glyph] = []
-        for item in runs {
-            guard CFGetTypeID(item as CFTypeRef) == CTRunGetTypeID() else {
-                throw ContractError.invalid("Core Text returned a line without glyph runs")
-            }
-            let run = item as! CTRun // checked: the type ID is CTRun's
-            let attributes = CTRunGetAttributes(run) as NSDictionary
-            guard let rawFont = attributes[kCTFontAttributeName],
-                  CFGetTypeID(rawFont as CFTypeRef) == CTFontGetTypeID() else {
-                throw ContractError.invalid("Core Text omitted the selected font")
-            }
-            let actual = rawFont as! CTFont // checked: the type ID is CTFont's
-            guard CTFontCopyPostScriptName(actual) as String == resource.postScriptName,
-                  CTFontGetSize(actual) == CTFontGetSize(font), CFEqual(actual, font),
-                  !CTRunGetStatus(run).contains(.rightToLeft) else {
-                throw ContractError.invalid("Core Text substituted an unselected face or direction")
-            }
-            let count = CTRunGetGlyphCount(run)
-            guard count > 0, result.count + count <= 1024 else { throw ContractError.limitExceeded("Shaped glyph budget") }
-            var glyphs = [CGGlyph](repeating: 0, count: count)
-            var positions = [CGPoint](repeating: .zero, count: count)
-            var advances = [CGSize](repeating: .zero, count: count)
-            var indices = [CFIndex](repeating: 0, count: count)
-            CTRunGetGlyphs(run, CFRange(location: 0, length: 0), &glyphs)
-            CTRunGetPositions(run, CFRange(location: 0, length: 0), &positions)
-            CTRunGetAdvances(run, CFRange(location: 0, length: 0), &advances)
-            CTRunGetStringIndices(run, CFRange(location: 0, length: 0), &indices)
-            for i in 0..<count {
-                guard glyphs[i] != 0, indices[i] >= 0, indices[i] < units.count,
-                      positions[i].x.isFinite, positions[i].y.isFinite, advances[i].width.isFinite else {
-                    throw ContractError.invalid("Missing glyph or invalid shaped position")
-                }
-                var id = glyphs[i]
-                let rect = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &id, nil, 1)
-                guard !rect.isInfinite else { throw ContractError.invalid("Invalid shaped glyph ink") }
-                let ink = rect.isNull ? CGRect.zero : rect
-                result.append(.init(id: .init(rawValue: id), utf16Index: indices[i],
-                                    x: Double(positions[i].x), y: Double(positions[i].y), advance: Double(advances[i].width),
-                                    inkX: Double(ink.minX), inkY: Double(ink.minY), inkWidth: Double(ink.width), inkHeight: Double(ink.height)))
-            }
+        let run: ShapedGlyphRun
+        do { run = try typography.shape(text, script: .automatic) } catch {
+            throw ContractError.invalid("Swift-Typography could not shape the selected text: \(error)")
         }
-        let width = CTLineGetTypographicBounds(line, nil, nil, nil)
-        guard !result.isEmpty, width.isFinite, width >= 0 else { throw ContractError.invalid("Invalid shaped text width") }
+        guard !run.glyphs.isEmpty, run.glyphs.count <= 1024 else { throw ContractError.limitExceeded("Shaped glyph budget") }
+        let scale = Double(CTFontGetSize(font)) / Double(resource.unitsPerEm)
+        var result: [Glyph] = [], penX = 0.0, penY = 0.0
+        for shaped in run.glyphs {
+            let index = shaped.utf16Range.lowerBound
+            guard index >= 0, index < units.count else { throw ContractError.invalid("Missing glyph or invalid shaped position") }
+            let outline: GlyphOutline
+            do { outline = try typography.outline(glyph: shaped.glyphID) } catch {
+                throw ContractError.invalid("Invalid shaped glyph ink: \(error)")
+            }
+            // Ink as Core Text reports it: the stored `glyf` box for TrueType, the control box for CFF.
+            let ink = typography.storedBounds(glyph: shaped.glyphID) ?? outline.controlBounds
+                ?? GlyphBounds(minX: 0, minY: 0, maxX: 0, maxY: 0)
+            result.append(.init(id: .init(rawValue: shaped.glyphID), utf16Index: index,
+                                x: (penX + shaped.xOffset) * scale, y: (penY + shaped.yOffset) * scale, advance: shaped.xAdvance * scale,
+                                inkX: ink.minX * scale, inkY: ink.minY * scale,
+                                inkWidth: (ink.maxX - ink.minX) * scale, inkHeight: (ink.maxY - ink.minY) * scale))
+            penX += shaped.xAdvance; penY += shaped.yAdvance
+        }
+        let width = run.advance * scale
+        guard width.isFinite, width >= 0 else { throw ContractError.invalid("Invalid shaped text width") }
         return .init(face: resource, text: text, glyphs: result, width: width)
     }
 
