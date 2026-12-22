@@ -38,7 +38,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0"),
         // Glyph contours of the pinned fonts (#20, migration step M1).
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "538899c5ec739d936a10e55b8115dffbafbb9c67")
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "f5fedcfab0ff9e9b27c8e5c7354172f654eca00f")
     ],
     targets: [
         .target(name: "SwiftMathDigest", dependencies: [
