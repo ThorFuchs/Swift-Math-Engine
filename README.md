@@ -79,6 +79,10 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 ### The Gallery app
 
+[![Download SwiftMath Gallery 1.1.1 for Mac](https://img.shields.io/badge/Download-Gallery%201.1.1%20for%20Mac-514096?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg)
+
+Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
+
 [SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
 
 <table>
@@ -95,7 +99,7 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 <sub>Screenshots from an iPad simulator, taken by <a href="Examples/SwiftMathGallery/Scripts/screenshots.sh"><code>Scripts/screenshots.sh</code></a>.</sub>
 
-**Build it from source:** the Gallery is not yet offered as a download. Open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone, or run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` on a Mac. It needs macOS 27. A signed, notarized disk image will be attached to releases once its release workflow has been verified ([Releasing the Gallery](Docs/GALLERY-RELEASE.md)).
+To build from source, open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone. On macOS 27 or later you can also run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery`.
 
 ## Quick start
 

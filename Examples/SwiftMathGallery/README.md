@@ -51,11 +51,11 @@ belong to the thread of one synchronous render.
 
 ## Download
 
-The gallery is not yet offered as a download. Build it from source, as
-described below. A signed, notarized disk image will be attached to releases
-once its release workflow has been verified.
-[Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) says how the image is
-made.
+[![Download SwiftMath Gallery 1.1.1 for Mac](https://img.shields.io/badge/Download-Gallery%201.1.1%20for%20Mac-514096?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg)
+
+Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
+
+Open the disk image, drag SwiftMath Gallery to Applications, then launch it from there. See [Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) for the packaging process.
 
 ## Running it
 

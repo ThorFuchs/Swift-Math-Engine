@@ -2,15 +2,16 @@
 
 The [Gallery DMG workflow](../.github/workflows/gallery-dmg.yml) builds
 `SwiftMath-Gallery-<version>.dmg`: SwiftMath Gallery for the Mac, signed with a
-Developer ID certificate and notarized by Apple, so it opens on any Mac with
-macOS 27 without a warning. It runs by hand for an existing tag, builds the image
+Developer ID certificate and notarized by Apple. The app requires macOS 27
+or later and a CPU architecture supported by the build. It runs by hand for an existing tag, builds the image
 with
 [`Examples/SwiftMathGallery/Scripts/make-dmg.sh`](../Examples/SwiftMathGallery/Scripts/make-dmg.sh)
 and, when asked, attaches it and its SHA-256 checksum to the release.
 
-The workflow has not run yet, and no release carries the image so far. Until a
-run has been verified, the Gallery is built from source
-([SwiftMath Gallery](../Examples/SwiftMathGallery/README.md)).
+Keep the tested disk image and its checksum together. If the release was
+signed and notarized locally, upload those exact files. Running the workflow
+again would create a different build. After verifying the public downloads,
+[refresh the documentation site](DOCS-SITE.md#gallery-downloads).
 
 ## One-time setup
 
