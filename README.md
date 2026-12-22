@@ -21,7 +21,7 @@
 
 **Typesetting driven by the font.** Use the KaTeX metrics for compatibility, or let the OpenType MATH tables of STIX Two Math and IBM Plex Math set fraction spacing, radicals and growing delimiters.
 
-**Editable equations across formats.** Generate native Typst math and Presentation MathML, or draw SVG, PDF and PNG. Office Math for Word and OpenDocument formula objects come with Swift Math Engine 1.1.0, now in preview on `main`.
+**Editable equations across formats.** Generate native Typst math and Presentation MathML, or draw SVG, PDF and PNG. Starting with Swift Math Engine 1.1.0, document writers can also embed Office Math for Word and OpenDocument formula objects.
 
 One formula, three results:
 
@@ -29,7 +29,7 @@ One formula, three results:
 | --- | --- |
 | Drawn natively (SVG, PDF, PNG) | the engine measures and places every glyph with the font you choose |
 | Presentation MathML | an `mfrac` with an `msqrt` as its denominator, laid out by the browser |
-| Office Math, OpenDocument (1.1.0 preview) | an `m:f` with an `m:rad`, or MathML with a StarMath annotation, editable in the receiving office application |
+| Office Math, OpenDocument (from 1.1.0) | an `m:f` with an `m:rad`, or MathML with a StarMath annotation, editable in the receiving office application |
 | Typst | `$ frac(1, sqrt(x)) $`, laid out by Typst with the document's math font |
 
 Rendering untrusted input is bounded in time and memory. Compatibility is measured against KaTeX 0.19.1 and its corpus, not claimed for all of LaTeX; an editable export reports every part it can only approximate.
