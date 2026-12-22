@@ -21,7 +21,7 @@ Stage B checked the glyph contours on both platforms against 1.1.0: the native g
 
 ## Consequences
 
-- `SwiftMathNative` (and the CLI) depend on Swift-Typography `.upToNextMinor(from: "0.3.1")`, and through it on Swift-Fonts, whose core resource bundle (about 3.2 MB) comes with it. The portable products (`SwiftMathML`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF`, the language service) do not link it.
+- `SwiftMathNative` (and the CLI) depend on Swift-Typography `.upToNextMinor(from: "0.3.2")`, and through it on Swift-Fonts, whose core resource bundle (about 3.2 MB) comes with it. The portable products (`SwiftMathML`, `SwiftMathTypst`, `SwiftMathOMML`, `SwiftMathODF`, the language service) do not link it.
 - M1 changes Linux output of the KaTeX fonts: implied on-curve points are exact (for example 95.5 font units instead of 95), at most 0.0207 pt at the corpus' sizes. STIX Two and IBM Plex output, all goldens and all Apple Quartz output are unchanged.
 
 ## Verification
