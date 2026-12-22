@@ -26,7 +26,7 @@ let package = Package(
             .product(name: "SwiftHighlight", package: "Swift-Highlight"),
             .product(name: "SwiftHighlightSwiftUI", package: "Swift-Highlight"),
             .product(name: "SwiftHighlightEditor", package: "Swift-Highlight")
-        ]),
+        ], resources: [.process("Resources/Brand.xcassets")]),
         .executableTarget(name: "SwiftMathGalleryMac", dependencies: ["SwiftMathGallery"]),
         .testTarget(name: "SwiftMathGalleryTests", dependencies: [
             "SwiftMathGallery",

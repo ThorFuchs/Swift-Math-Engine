@@ -55,7 +55,6 @@ struct PlaygroundView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-        .background { AuroraBackground().ignoresSafeArea() }
         .navigationTitle("Playground")
         .exportSheet($exporting)
         .task(id: model.playgroundSource) {

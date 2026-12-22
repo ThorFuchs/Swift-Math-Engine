@@ -4,9 +4,10 @@ A SwiftUI app for macOS, iPadOS and iOS 27 that shows what SwiftMath draws: ever
 example of KaTeX 0.19.1's documentation, live, on the device, in Liquid Glass.
 
 - **Home:** famous formulas (Fourier, Gauss, Schrödinger, a commutative diagram, …)
-  on a glass panel over a slowly moving mesh gradient, what the gallery covers, and
-  interactive glass tiles into the playground, the font comparison, both
-  documentation pages and the inspector.
+  on neutral Liquid Glass, with links to the [Swift Math Engine website](https://thorfuchs.github.io/Swift-Math-Engine/),
+  [API reference](https://thorfuchs.github.io/Swift-Math-Engine/#reference) and
+  [GitHub](https://github.com/ThorFuchs/Swift-Math-Engine). Open the playground,
+  compare fonts, browse both example collections or inspect a formula.
 - **Sidebar:** the sections of KaTeX's [Supported Functions](https://katex.org/docs/supported.html)
   page (Accents, Delimiters, Environments, …) and the A–Z [Support Table](https://katex.org/docs/support_table.html),
   each with a symbol and its number of examples.
@@ -105,3 +106,7 @@ documentation pages that KaTeX accepts. After the corpus changes, run:
 ```bash
 python3 Tools/Reference/make_catalogue.py
 ```
+
+## Gallery identity
+
+The app icon and Home use the Greek small letter pi (U+03C0) from the bundled STIX Two Math, optically adjusted for small sizes. [STIX license](../../Sources/SwiftMathOpenTypeResources/Resources/STIX-OFL.txt)
