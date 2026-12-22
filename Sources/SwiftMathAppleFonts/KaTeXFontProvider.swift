@@ -1,4 +1,5 @@
 import Foundation
+import Typography
 import CoreText
 import CoreGraphics
 import SwiftMathDigest
@@ -155,12 +156,11 @@ package final class KaTeXFontProvider: NativeFontAccess, MathResourcePreparing {
 private final class KaTeXFaceCache: @unchecked Sendable {
     static let shared = KaTeXFaceCache()
     static let inventoryHash = "58781d8b4422cc7a63f0abab0f833c67f586aadbd8d9b9d8a15ea98150c416bc"
-    struct Face { let resource: FontResource; let graphicsFont: CGFont; let font: CTFont }
-    struct Observation { let glyph: CGGlyph; let advance: CGSize; let ink: CGRect }
+    struct Face { let resource: FontResource; let graphicsFont: CGFont; let font: CTFont; let typography: OutlineFace }
     private let lock = NSLock()
     private var inventory: KaTeXFontProvider.Inventory?
     private var faces: [KaTeXFace: Face] = [:]
-    private var observed: [KaTeXFace: [UInt32: Observation]] = [:]
+    private var observed: [KaTeXFace: [UInt32: ObservedGlyph]] = [:]
 
     private func loadInventory() throws -> KaTeXFontProvider.Inventory {
         if let inventory { return inventory }
@@ -220,7 +220,14 @@ private final class KaTeXFaceCache: @unchecked Sendable {
         // Observe native outlines at 1000 drawing points; freeze ink in em units.
         let ct = CTFontCreateWithGraphicsFont(cg, 1000, nil, nil)
         try KaTeXFontProvider.verify(ct, expected: resource, size: 1000)
-        let value = Face(resource: resource, graphicsFont: cg, font: ct)
+        let typography: OutlineFace
+        do {
+            typography = try OutlineFace(bytes: data, identity: SuppliedFaceIdentity(
+                sha256: sha256, faceIndex: 0, postScriptName: postScriptName))
+        } catch {
+            throw ContractError.invalid("Swift-Typography refused the admitted font: \(error)")
+        }
+        let value = Face(resource: resource, graphicsFont: cg, font: ct, typography: typography)
         faces[face] = value
         return value
     }
@@ -235,36 +242,29 @@ private final class KaTeXFaceCache: @unchecked Sendable {
         return try loadFace(face)
     }
 
-    /// Observations for BMP scalars; a scalar without a glyph has glyph 0.
-    func observations(_ face: KaTeXFace, scalars: [UInt32]) throws -> [UInt32: Observation] {
+    /// Glyph, advance and ink of BMP scalars in design units, from Swift-Typography (#20, M2).
+    /// Ink is what Core Text reports: the stored `glyf` box for TrueType, the control box for CFF.
+    func observed(_ face: KaTeXFace, scalars: [UInt32]) throws -> [UInt32: ObservedGlyph] {
         lock.lock(); defer { lock.unlock() }
-        let font = try loadFace(face).font
+        let typography = try loadFace(face).typography
         var known = observed[face] ?? [:]
         for scalar in scalars where known[scalar] == nil && scalar <= 0xffff {
-            var character = UniChar(scalar), glyph = CGGlyph(0)
-            guard CTFontGetGlyphsForCharacters(font, &character, &glyph, 1), glyph != 0 else {
-                known[scalar] = Observation(glyph: 0, advance: .zero, ink: .null)
+            guard let unicode = Unicode.Scalar(scalar), let glyph = typography.glyphID(for: unicode) else {
+                known[scalar] = .missing
                 continue
             }
-            var advance = CGSize.zero
-            CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
-            let ink = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &glyph, nil, 1)
-            known[scalar] = Observation(glyph: glyph, advance: advance, ink: ink)
+            let outline: GlyphOutline
+            do { outline = try typography.outline(glyph: glyph) } catch {
+                throw ContractError.invalid("Swift-Typography could not measure the glyph: \(error)")
+            }
+            // A glyph without contours has an empty box at the origin, as Core Text reports it.
+            let ink = typography.storedBounds(glyph: glyph) ?? outline.controlBounds
+                ?? GlyphBounds(minX: 0, minY: 0, maxX: 0, maxY: 0)
+            known[scalar] = ObservedGlyph(glyph: glyph, advance: outline.advance,
+                ink: (ink.minX, ink.minY, ink.maxX - ink.minX, ink.maxY - ink.minY))
         }
         observed[face] = known
         return known
-    }
-
-    /// The same observations in design units, as the portable preparation reads them.
-    func observed(_ face: KaTeXFace, scalars: [UInt32]) throws -> [UInt32: ObservedGlyph] {
-        let units = try self.face(face).resource.unitsPerEm
-        let scale = Double(units) / 1000
-        return try observations(face, scalars: scalars).mapValues { o in
-            guard o.glyph != 0 else { return .missing }
-            let ink = o.ink.isNull ? nil : (Double(o.ink.minX) * scale, Double(o.ink.minY) * scale,
-                                            Double(o.ink.width) * scale, Double(o.ink.height) * scale)
-            return ObservedGlyph(glyph: o.glyph, advance: Double(o.advance.width) * scale, ink: ink)
-        }
     }
 }
 

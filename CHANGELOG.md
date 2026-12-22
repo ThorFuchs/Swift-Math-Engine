@@ -7,6 +7,7 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 ### Changed
 
 - Glyph contours of the fonts this package ships come from [Swift-Typography](https://github.com/ThorFuchs/Swift-Typography) on Linux and in the SVG output on Apple platforms (migration step M1 of #20, [ADR 0005](Docs/ADR-0005-TYPOGRAPHY-BACKEND.md)). `SwiftMathNative` now depends on Swift-Typography 0.3.1 and, through it, on Swift-Fonts. Linux output of the KaTeX fonts changes where a contour has an implied on-curve point: it is now exact (95.5 font units instead of 95), at most 0.0207 pt at the corpus' sizes. STIX Two and IBM Plex output, the goldens and the Quartz output are unchanged. `SWIFT_MATH_TYPOGRAPHY_OUTLINES` is gone.
+- Glyph lookup, advances and ink of the fonts this package ships come from Swift-Typography on every platform (migration step M2): its cmap lookup, `hmtx` advance, and as ink the box Core Text reports, the stored `glyf` box for TrueType and the control box for CFF. Output and goldens are unchanged.
 
 ## 1.1.0 (2026-12-21)
 
