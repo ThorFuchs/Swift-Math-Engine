@@ -26,11 +26,21 @@ Adding files to an existing release does not trigger a new publication. After ve
 3. **Actions → Documentation site → Run workflow** on `main`. This publishes the current stable release; it is also the first setup when the newest release predates this workflow.
 4. Verify (below). Then link the site from the README.
 
+## Runner split
+
+Ubuntu resolves the version, compiles the CLI and QuickStart, renders the examples, converts all nine catalogs with DocC, checks the site and publishes the Pages artifact. Linux rendering uses FreeType, HarfBuzz and Cairo. Native parity tests, SwiftUI builds and signing stay on Apple hosts.
+
+Only the public symbol graphs of `SwiftMathSwiftUI` and `SwiftMathNative` need an Apple SDK. In particular, `RenderResult.renderedFormula` is absent from the Linux graph. The `xcode-27` job exports both graphs on the first build, after expiry or when native inputs change. The artifact contains no executable or rendered page. The producer replaces its checkout prefix, and the consumer restores paths under the documented commit before DocC builds links.
+
+The key covers the export script, Xcode generation, package manifests, dependency lock and the source tree of both products including their dependencies. Catalog prose, CLI version, website, screenshots, release assets and unrelated targets do not invalidate it. When changing the dependency closure, review `UNRELATED` in `Scripts/Docs/apple-graphs.py`. Change the toolchain key when upgrading Xcode.
+
+Only successful production runs of this repository's site workflow supply previous artifacts (30-day retention). Preview runs cannot supply production. An absent bundle triggers extraction. An invalid bundle fails the build before deployment. After a successful release build, manually dispatch the workflow on main for the same tag. The extraction job should be skipped and all nine catalogs, current release links and Gallery downloads should still be present.
+
 ## When it runs
 
 | Event | Builds | Publishes |
 | --- | --- | --- |
-| Pull request to `main` that touches sources, docs, the quick start, these scripts or the workflow | the pull request's head, all nine catalogs required, on macOS | no; artifact `docs-site-preview-<sha>` (a `.tar.gz` of the site) for 14 days |
+| Pull request to `main` that touches sources, docs, the quick start, these scripts or the workflow | the pull request's head, all nine catalogs required, assembled on Linux | no; artifact `docs-site-preview-<sha>` (a `.tar.gz` of the site) for 14 days |
 | Release published, stable (`1.2.3`), not a draft or prerelease, highest stable version | the tag's commit | yes |
 | Release that is older than the newest stable release, a prerelease or a draft | nothing (a notice in the run) | no |
 | Run workflow, from `main` | the newest stable release's tag | yes |
@@ -69,7 +79,7 @@ bash Scripts/Docs/site.sh --out /tmp/site --source /tmp/release --mode release -
     --release-date 2026-12-18T14:28:30Z
 ```
 
-On Linux the site has every product except `SwiftMathSwiftUI`; the workflow builds on macOS. `SITE_WORK=/tmp/work` keeps the archives and the quick start's output so that `Scripts/Docs/site.py` can be rerun alone while working on the page.
+A local Linux build without Apple inputs omits `SwiftMathSwiftUI` and uses the Linux renderer API. CI requires the Apple inputs and checks that all nine catalogs are present. `SITE_WORK=/tmp/work` keeps the archives and the quick start's output so that `Scripts/Docs/site.py` can be rerun alone while working on the page.
 
 ## Recovery
 

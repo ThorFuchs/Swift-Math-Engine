@@ -1,0 +1,83 @@
+"""Offline checks for site builds with relocated Apple symbols."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+spec = importlib.util.spec_from_file_location('graphs', Path(__file__).with_name('apple-graphs.py'))
+graphs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(graphs)
+
+
+class AppleGraphs(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / 'checkout'
+        self.git('init', '-q', str(self.source), cwd=self.root)
+        self.commit('Sources/SwiftMathNative/Render.swift')
+
+    def git(self, *args, cwd=None):
+        subprocess.run(['git', *args], cwd=cwd or self.source, check=True)
+
+    def commit(self, file):
+        path = self.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('change')
+        self.git('add', file)
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                 'commit', '-qm', 'fixture')
+        return graphs.key(self.source)
+
+    def test_key(self):
+        key = graphs.key(self.source)
+        for file in ('Sources/SwiftMathNative/API.docc/Intro.md', 'Docs/Site/index.html',
+                     'Sources/SwiftMathCLI/Version.swift', 'Docs/Papers/study.pdf'):
+            self.assertEqual(self.commit(file), key)
+        for file in ('Package.swift', 'Package.resolved', 'Sources/SwiftMathQuartz/Draw.swift',
+                     'Sources/SwiftMathSwiftUI/View.swift', 'Sources/NewTarget/New.swift'):
+            new = self.commit(file)
+            self.assertNotEqual(new, key)
+            key = new
+
+    def test_trust(self):
+        run = dict(path='.github/workflows/docs-site.yml', conclusion='success',
+                   head_repository={'full_name': 'a/b'}, event='workflow_dispatch', head_branch='main')
+        self.assertTrue(graphs.trusted(run, 'a/b'))
+        self.assertTrue(graphs.trusted(dict(run, event='release', head_branch='1.1.1'), 'a/b'))
+        for change in (dict(event='pull_request'), dict(head_branch='pr'), dict(conclusion='failure'),
+                       dict(path='unrelated'), dict(head_repository={'full_name': 'other/fork'})):
+            self.assertFalse(graphs.trusted(dict(run, **change), 'a/b'))
+
+    def test_round_trip(self):
+        bundle = self.root / 'bundle'
+        output = self.root / 'out'
+        for module in graphs.MODULES:
+            graph = dict(module=dict(name=module, platform={'vendor': 'apple'}),
+                         symbols=[{'location': {'uri': self.source.as_uri() + '/Sources/file.swift'}}])
+            (self.root / (module + '.symbols.json')).write_text(json.dumps(graph))
+        graphs.transfer(self.source, self.root, bundle, True)
+        target = self.root / 'consumer'
+        self.source.rename(target)
+        graphs.transfer(target, bundle, output, False)
+        for file in output.glob('*.json'):
+            self.assertIn(target.as_uri(), file.read_text())
+            self.assertNotIn(self.source.as_uri(), (bundle / file.name).read_text())
+        (bundle / 'identity.txt').write_text('wrong')
+        with self.assertRaises(ValueError):
+            graphs.transfer(target, bundle, output, False)
+
+    def test_missing_and_linux_inputs(self):
+        with self.assertRaises(FileNotFoundError):
+            graphs.transfer(self.source, self.root, self.root / 'bad', True)
+        graph = dict(module=dict(name=graphs.MODULES[0], platform={'vendor': 'unknown'}), symbols=[{}])
+        (self.root / (graphs.MODULES[0] + '.symbols.json')).write_text(json.dumps(graph))
+        with self.assertRaises(ValueError):
+            graphs.transfer(self.source, self.root, self.root / 'bad', True)
+
+
+if __name__ == '__main__':
+    unittest.main()

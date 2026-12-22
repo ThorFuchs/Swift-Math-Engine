@@ -25,17 +25,21 @@ out="${1:-${RUNNER_TEMP:-$(mktemp -d)}/docs}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-if [[ "$(uname -s)" == "Darwin" ]]; then
+if [[ "$(uname -s)" == "Darwin" || -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
     modules=(SwiftMathML SwiftMathNative SwiftMathSwiftUI SwiftMathLanguageService SwiftMathEditing SwiftMathReference SwiftMathTypst SwiftMathOMML SwiftMathODF)
-    docc=(xcrun docc)
 else
     modules=(SwiftMathML SwiftMathNative SwiftMathLanguageService SwiftMathEditing SwiftMathReference SwiftMathTypst SwiftMathOMML SwiftMathODF)
-    docc=(docc)
 fi
+docc=(docc)
+if [[ "$(uname -s)" == "Darwin" ]]; then docc=(xcrun docc); fi
 
 log="$(swift package dump-symbol-graph --minimum-access-level public 2>&1)" || { echo "$log"; exit 1; }
 graphs="$(sed -n 's/^Files written to //p' <<<"$log" | tail -1)"
 [[ -d "$graphs" ]] || { echo "$log"; echo "error: no symbol graphs" >&2; exit 1; }
+
+if [[ -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
+    python3 "$repo/Scripts/Docs/apple-graphs.py" restore "$source_dir" "$DOCS_APPLE_GRAPHS" "$work/apple"
+fi
 
 mkdir -p "$out"
 : > "$out/modules.txt"
@@ -52,8 +56,12 @@ for module in "${modules[@]}"; do
         options+=(--source-service github --source-service-base-url "$DOCS_SOURCE_URL" --checkout-path "$source_dir")
     fi
     mkdir -p "$work/$module"
-    cp "$graphs/$module".symbols.json "$work/$module/"
-    cp "$graphs/$module"@*.symbols.json "$work/$module/" 2>/dev/null || true
+    inputs="$graphs"
+    if [[ -n "${DOCS_APPLE_GRAPHS:-}" && ( "$module" == SwiftMathNative || "$module" == SwiftMathSwiftUI ) ]]; then
+        inputs="$work/apple"
+    fi
+    cp "$inputs/$module".symbols.json "$work/$module/"
+    cp "$inputs/$module"@*.symbols.json "$work/$module/" 2>/dev/null || true
     echo "== $module"
     "${docc[@]}" convert "Sources/$module/$module.docc" \
         --fallback-display-name "$module" --fallback-bundle-identifier "swiftmath.$module" \
