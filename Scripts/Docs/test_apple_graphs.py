@@ -1,7 +1,9 @@
 """Offline checks for site builds with relocated Apple symbols."""
+import contextlib
 import importlib.util
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import tempfile
 import unittest
@@ -31,6 +33,20 @@ class AppleGraphs(unittest.TestCase):
         self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
                  'commit', '-qm', 'fixture')
         return graphs.key(self.source)
+
+    def test_catalog_does_not_schedule_native_tests(self):
+        rules = runpy.run_path(str(Path(__file__).parents[1] / 'CI/changed-areas.py'))
+        article = 'Sources/SwiftMathSwiftUI/SwiftMathSwiftUI.docc/Intro.md'
+        source = 'Sources/SwiftMathSwiftUI/View.swift'
+        self.assertFalse(any(rules['decide']([article]).values()))
+        self.assertTrue(all(rules['decide']([source, article]).values()))
+        before = self.commit(source)
+        base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.source, text=True).strip()
+        (self.source / article).parent.mkdir(parents=True)
+        self.git('mv', source, article)
+        self.assertNotEqual(before, self.commit(article))
+        with contextlib.chdir(self.source):
+            self.assertIn(source, rules['git_diff'](base, 'HEAD'))
 
     def test_key(self):
         key = graphs.key(self.source)

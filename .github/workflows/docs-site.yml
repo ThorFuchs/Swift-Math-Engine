@@ -61,6 +61,7 @@ jobs:
           # Link tests render the actual landing page using the CLI version.
           sparse-checkout: |
             Scripts/Docs
+            Scripts/CI
             Docs/Site
             Sources/SwiftMathCLI
           persist-credentials: false
