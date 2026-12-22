@@ -20,8 +20,8 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" aria-label="{{title}}, home">
-      <span class="brand-mark" aria-hidden="true">∫</span>
-      <span class="brand-name">Swift Math <span>Engine</span></span>
+      <img class="brand-mark" src="assets/identity/mark.svg" width="32" height="32" alt="">
+      <span class="brand-name">Swift <span>MathEngine</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
@@ -52,6 +52,9 @@
       <p class="actions">
         <a class="button primary" href="#get-started">Get started</a>
         <a class="button" href="#reference">API reference</a>
+<!-- if:asset:gallery-dmg -->
+        <a class="button" href="#gallery-app">Get the Mac app</a>
+<!-- endif:asset:gallery-dmg -->
 <!-- if:papers -->
         <a class="button" href="#research">Read the study</a>
 <!-- endif:papers -->
@@ -202,12 +205,16 @@
       <figure class="wide">{{drawing:braces}}</figure>
     </div>
 
-    <div class="app">
+    <div class="app" id="gallery-app">
       <div class="app-text">
         <h3>SwiftMath Gallery and its playground</h3>
         <p>The Gallery app draws every example of KaTeX's documentation live, in one font or all three side by side. Its playground renders your own formulas as you type, with completion and diagnostics from <code>SwiftMathLanguageService</code>, and its inspector shows the measurements of each part. It is a SwiftUI app for macOS, iPadOS and iOS 27.</p>
 <!-- if:asset:gallery-dmg -->
-        <p class="actions">{{release_assets}}</p>
+        <p>SwiftMath Gallery {{version}} for Apple silicon requires macOS 27 or later. Open the disk image and drag the app to Applications.</p>
+        <p class="actions">
+          <a class="button primary" href="{{gallery-dmg}}">Download Gallery for Mac</a>
+          <a class="button" href="{{gallery-dmg-checksum}}">SHA-256 checksum</a>
+        </p>
 <!-- endif:asset:gallery-dmg -->
 <!-- if-not:asset:gallery-dmg -->
         <p>The Gallery is built from source: open <code>Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj</code> in Xcode 27, or run this on a Mac with macOS 27:</p>

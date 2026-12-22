@@ -1,8 +1,8 @@
 <!-- swift-banner:start -->
 <h1 align="center" id="swift-math-engine">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Docs/Identity/compact/dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="Docs/Identity/compact/light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Identity/compact/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Identity/compact/light.svg">
     <img alt="Swift Math Engine" src="Docs/Identity/compact/light.png" width="100%">
   </picture>
 </h1>
@@ -36,26 +36,26 @@ Rendering untrusted input is bounded in time and memory. Compatibility is measur
 
 **Architecture study:** [Inside mathematical typesetting, paper 1.0 (PDF, 13 pages)](Docs/Papers/Swift-Math-Engine.pdf) · [single-column PDF (22 pages)](Docs/Papers/Swift-Math-Engine-single-column.pdf) · articles: [How math fonts shape layout](Sources/SwiftMathNative/SwiftMathNative.docc/HowMathFontsShapeLayout.md), [Where browser layout begins](Sources/SwiftMathML/SwiftMathML.docc/WhereBrowserLayoutBegins.md), [Preserving editable math](Sources/SwiftMathTypst/SwiftMathTypst.docc/PreservingEditableMath.md)
 
-[Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Website](https://thorfuchs.github.io/Swift-Math-Engine/) · [Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## What it draws
 
 <table>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/gauss-dark.png"><img src="Docs/Images/showcase/gauss-light.png" width="184" alt="The Gaussian integral"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fourier-dark.png"><img src="Docs/Images/showcase/fourier-light.png" width="263" alt="The Fourier transform"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/gauss-dark.png"><img src="Docs/Images/showcase/gauss-light.png" width="184" alt="The Gaussian integral"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fourier-dark.png"><img src="Docs/Images/showcase/fourier-light.png" width="263" alt="The Fourier transform"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/matrix-dark.png"><img src="Docs/Images/showcase/matrix-light.png" width="294" alt="An m by n matrix"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/cases-dark.png"><img src="Docs/Images/showcase/cases-light.png" width="229" alt="The absolute value as cases"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/matrix-dark.png"><img src="Docs/Images/showcase/matrix-light.png" width="294" alt="An m by n matrix"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/cases-dark.png"><img src="Docs/Images/showcase/cases-light.png" width="229" alt="The absolute value as cases"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/diagram-dark.png"><img src="Docs/Images/showcase/diagram-light.png" width="144" alt="A commutative diagram"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fraction-dark.png"><img src="Docs/Images/showcase/fraction-light.png" width="240" alt="The golden ratio as a continued fraction"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/diagram-dark.png"><img src="Docs/Images/showcase/diagram-light.png" width="144" alt="A commutative diagram"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fraction-dark.png"><img src="Docs/Images/showcase/fraction-light.png" width="240" alt="The golden ratio as a continued fraction"></picture></td>
 </tr>
 <tr>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
-<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
+<td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
 </tr>
 </table>
 
@@ -73,29 +73,33 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 | Font | Drawn by SwiftMath |
 | --- | --- |
-| KaTeX fonts (`.kaTeXFonts`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-katex-dark.png"><img src="Docs/Images/showcase/fonts-katex-light.png" width="602" alt="The zeta function and a derivative in the KaTeX fonts"></picture> |
-| STIX Two (`.stixTwo`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-stix-dark.png"><img src="Docs/Images/showcase/fonts-stix-light.png" width="579" alt="The same formula in STIX Two"></picture> |
-| IBM Plex (`.ibmPlex`) | <picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/showcase/fonts-plex-dark.png"><img src="Docs/Images/showcase/fonts-plex-light.png" width="584" alt="The same formula in IBM Plex"></picture> |
+| KaTeX fonts (`.kaTeXFonts`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-katex-dark.png"><img src="Docs/Images/showcase/fonts-katex-light.png" width="602" alt="The zeta function and a derivative in the KaTeX fonts"></picture> |
+| STIX Two (`.stixTwo`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-stix-dark.png"><img src="Docs/Images/showcase/fonts-stix-light.png" width="579" alt="The same formula in STIX Two"></picture> |
+| IBM Plex (`.ibmPlex`) | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/fonts-plex-dark.png"><img src="Docs/Images/showcase/fonts-plex-light.png" width="584" alt="The same formula in IBM Plex"></picture> |
 
 ### The Gallery app
+
+[![Download SwiftMath Gallery 1.1.1 for Mac](https://img.shields.io/badge/Download-Gallery%201.1.1%20for%20Mac-514096?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg)
+
+Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
 
 [SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
 
 <table>
 <tr>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/home-dark.png"><img src="Docs/Images/gallery/home-light.png" width="250" alt="The home page: a famous formula on Liquid Glass"></picture><br><sub>Home</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/compare-dark.png"><img src="Docs/Images/gallery/compare-light.png" width="250" alt="KaTeX fonts, STIX Two and IBM Plex side by side"></picture><br><sub>Compare fonts</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/playground-dark.png"><img src="Docs/Images/gallery/playground-light.png" width="250" alt="The Schrödinger equation in the playground, in every font"></picture><br><sub>Playground</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/home-dark.png"><img src="Docs/Images/gallery/home-light.png" width="250" alt="The home page: a famous formula on Liquid Glass"></picture><br><sub>Home</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/compare-dark.png"><img src="Docs/Images/gallery/compare-light.png" width="250" alt="KaTeX fonts, STIX Two and IBM Plex side by side"></picture><br><sub>Compare fonts</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/playground-dark.png"><img src="Docs/Images/gallery/playground-light.png" width="250" alt="The Schrödinger equation in the playground, in every font"></picture><br><sub>Playground</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/examples-dark.png"><img src="Docs/Images/gallery/examples-light.png" width="250" alt="The Environments section of KaTeX’s documentation"></picture><br><sub>Examples</sub></td>
-<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="Docs/Images/gallery/inspector-dark.png"><img src="Docs/Images/gallery/inspector-light.png" width="250" alt="A delimiter’s metrics in each font"></picture><br><sub>Inspector</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/examples-dark.png"><img src="Docs/Images/gallery/examples-light.png" width="250" alt="The Environments section of KaTeX’s documentation"></picture><br><sub>Examples</sub></td>
+<td align="center" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/gallery/inspector-dark.png"><img src="Docs/Images/gallery/inspector-light.png" width="250" alt="A delimiter’s metrics in each font"></picture><br><sub>Inspector</sub></td>
 </tr>
 </table>
 
 <sub>Screenshots from an iPad simulator, taken by <a href="Examples/SwiftMathGallery/Scripts/screenshots.sh"><code>Scripts/screenshots.sh</code></a>.</sub>
 
-**Build it from source:** the Gallery is not yet offered as a download. Open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone, or run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` on a Mac. It needs macOS 27. A signed, notarized disk image will be attached to releases once its release workflow has been verified ([Releasing the Gallery](Docs/GALLERY-RELEASE.md)).
+To build from source, open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone. On macOS 27 or later you can also run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery`.
 
 ## Quick start
 
@@ -103,7 +107,7 @@ Add the package to your `Package.swift`:
 
 <!-- doc-examples: skip -->
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.1")
 ```
 
 | Product | Platforms | Entry point |
@@ -125,7 +129,7 @@ All other modules are internal to the package.
 
 ## Documentation
 
-Each product has DocC documentation: an overview, guides for its common tasks, and every public declaration with its parameters, result and errors. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
+Each product has DocC documentation: an overview, guides for its common tasks, and every public declaration with its parameters, result and errors. It is published for the newest stable release at [thorfuchs.github.io/Swift-Math-Engine](https://thorfuchs.github.io/Swift-Math-Engine/), together with a quick start, the Gallery and the architecture study ([how it is published](Docs/DOCS-SITE.md)). Build it locally with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
 
 | Product | Guides |
 | --- | --- |
@@ -274,7 +278,7 @@ There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([AD
 
 ## Status and compatibility
 
-The current release is `1.1.0`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+The current release is `1.1.1`. The first stable release was `1.0.0`. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
 The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 

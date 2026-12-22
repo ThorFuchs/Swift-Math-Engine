@@ -5,7 +5,9 @@
   "pathPrefix": "Swift-Math-Engine",
   "template": "Docs/Site/index.html",
   "assets": ["Docs/Site/site.css", "Docs/Site/site.js"],
+  "favicon": "Examples/SwiftMathGallery/Sources/SwiftMathGallery/Resources/Brand.xcassets/EngineMark.imageset/EngineMark.svg",
   "toolingFiles": [
+    {"from": "Examples/SwiftMathGallery/Sources/SwiftMathGallery/Resources/Brand.xcassets/EngineMark.imageset/EngineMark.svg", "to": "assets/identity/mark.svg"},
     {"from": "Docs/Identity/compact/light.svg", "to": "assets/identity/light.svg"},
     {"from": "Docs/Identity/compact/dark.svg", "to": "assets/identity/dark.svg"},
     {"from": "Docs/Images/gallery", "to": "assets/gallery"}
@@ -74,7 +76,7 @@
     {"module": "SwiftMathTypst", "file": "PreservingEditableMath"}
   ],
   "releaseAssets": [
-    {"pattern": "*.dmg", "flag": "gallery-dmg", "label": "SwiftMath Gallery for the Mac"}
+    {"name": "SwiftMath-Gallery-{version}.dmg", "flag": "gallery-dmg"}
   ],
   "docc": {
     "header": "Docs/Site/docc-header.html",

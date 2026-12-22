@@ -4,9 +4,10 @@ A SwiftUI app for macOS, iPadOS and iOS 27 that shows what SwiftMath draws: ever
 example of KaTeX 0.19.1's documentation, live, on the device, in Liquid Glass.
 
 - **Home:** famous formulas (Fourier, Gauss, Schrödinger, a commutative diagram, …)
-  on a glass panel over a slowly moving mesh gradient, what the gallery covers, and
-  interactive glass tiles into the playground, the font comparison, both
-  documentation pages and the inspector.
+  on neutral Liquid Glass, with links to the [Swift Math Engine website](https://thorfuchs.github.io/Swift-Math-Engine/),
+  [API reference](https://thorfuchs.github.io/Swift-Math-Engine/#reference) and
+  [GitHub](https://github.com/ThorFuchs/Swift-Math-Engine). Open the playground,
+  compare fonts, browse both example collections or inspect a formula.
 - **Sidebar:** the sections of KaTeX's [Supported Functions](https://katex.org/docs/supported.html)
   page (Accents, Delimiters, Environments, …) and the A–Z [Support Table](https://katex.org/docs/support_table.html),
   each with a symbol and its number of examples.
@@ -50,11 +51,11 @@ belong to the thread of one synchronous render.
 
 ## Download
 
-The gallery is not yet offered as a download. Build it from source, as
-described below. A signed, notarized disk image will be attached to releases
-once its release workflow has been verified.
-[Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) says how the image is
-made.
+[![Download SwiftMath Gallery 1.1.1 for Mac](https://img.shields.io/badge/Download-Gallery%201.1.1%20for%20Mac-514096?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg)
+
+Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
+
+Open the disk image, drag SwiftMath Gallery to Applications, then launch it from there. See [Releasing the Gallery](../../Docs/GALLERY-RELEASE.md) for the packaging process.
 
 ## Running it
 
@@ -77,7 +78,8 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 
 Launched with `-GalleryScene home`, `examples`, `compare`, `playground` or
 `inspector`, the gallery opens on that scene, as the README's screenshots show
-it (in an iPad simulator). From the repository root, on a Mac with Xcode 27:
+it (in an iPad simulator), without render times, since a simulator's say nothing
+about a device. From the repository root, on a Mac with Xcode 27:
 
 ```bash
 bash Examples/SwiftMathGallery/Scripts/screenshots.sh   # Docs/Images/gallery/<scene>-<light|dark>.png
@@ -105,3 +107,7 @@ documentation pages that KaTeX accepts. After the corpus changes, run:
 ```bash
 python3 Tools/Reference/make_catalogue.py
 ```
+
+## Gallery identity
+
+The app icon and Home use the Greek small letter pi (U+03C0) from the bundled STIX Two Math, optically adjusted for small sizes. [STIX license](../../Sources/SwiftMathOpenTypeResources/Resources/STIX-OFL.txt)

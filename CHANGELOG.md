@@ -10,6 +10,20 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - Glyph lookup, advances and ink of the fonts this package ships come from Swift-Typography on every platform (migration step M2): its cmap lookup, `hmtx` advance, and as ink the box Core Text reports, the stored `glyf` box for TrueType and the control box for CFF. Output and goldens are unchanged.
 - Text in the pinned text faces (STIX Two Text, IBM Plex) is shaped by Swift-Typography on every platform (migration step M3), which shapes with HarfBuzz on Linux and Core Text on Apple platforms. The script is left to the backend (`TextScript.automatic`), as before. Ascent, descent and x-height come from the face's `hhea` and `OS/2` tables through Swift-Typography. On macOS and iOS these point values now match Linux exactly; some SVG numbers change in their last digits (12.3 instead of 12.299999999999999).
 
+## 1.1.1 (2026-12-22)
+
+SwiftMath Gallery now uses a white π from STIX Two Math on a violet background. The same mark appears on the new Swift Math Engine Home screen.
+
+### Gallery
+
+- Open the [documentation](https://thorfuchs.github.io/Swift-Math-Engine/), [API reference](https://thorfuchs.github.io/Swift-Math-Engine/#reference) and GitHub repository directly from Home.
+- Explore live formulas on neutral Liquid Glass. Home and Playground use the system background, and the Home controls adapt to narrow windows.
+- Build the [Gallery](https://github.com/ThorFuchs/Swift-Math-Engine/tree/1.1.1/Examples/SwiftMathGallery) with Xcode 27 for macOS, iPadOS or iOS 27.
+
+### Compatibility
+
+The public Swift API, math layout, fonts, exports and deployment targets are unchanged from 1.1.0. The CLI reports version 1.1.1.
+
 ## 1.1.0 (2026-12-21)
 
 A minor release: formulas for Word (OMML) and OpenDocument (ODF), and the macros of the render options in the language service. Code written for 1.0 compiles unchanged: the public API only gains declarations, and `Diagnostic.Component` keeps the cases of 1.0. The native drawing, its fonts and the KaTeX compatibility are unchanged.
