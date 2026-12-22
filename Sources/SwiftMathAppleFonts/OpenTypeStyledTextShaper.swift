@@ -116,13 +116,15 @@ package final class OpenTypeStyledTextShaper {
             // Ink as Core Text reports it: the stored `glyf` box for TrueType, the control box for CFF.
             let ink = typography.storedBounds(glyph: shaped.glyphID) ?? outline.controlBounds
                 ?? GlyphBounds(minX: 0, minY: 0, maxX: 0, maxY: 0)
+            // Points as on Linux (TypographyTextFace): each advance scaled, then summed.
+            let advance = shaped.xAdvance * scale
             result.append(.init(id: .init(rawValue: shaped.glyphID), utf16Index: index,
-                                x: (penX + shaped.xOffset) * scale, y: (penY + shaped.yOffset) * scale, advance: shaped.xAdvance * scale,
+                                x: penX + shaped.xOffset * scale, y: penY + shaped.yOffset * scale, advance: advance,
                                 inkX: ink.minX * scale, inkY: ink.minY * scale,
                                 inkWidth: (ink.maxX - ink.minX) * scale, inkHeight: (ink.maxY - ink.minY) * scale))
-            penX += shaped.xAdvance; penY += shaped.yAdvance
+            penX += advance; penY += shaped.yAdvance * scale
         }
-        let width = run.advance * scale
+        let width = penX
         guard width.isFinite, width >= 0 else { throw ContractError.invalid("Invalid shaped text width") }
         return .init(face: resource, text: text, glyphs: result, width: width)
     }
