@@ -45,7 +45,7 @@ LINUX_GATES = [
 # Never needed on macOS: documentation, repository housekeeping, the Linux checks.
 HOUSEKEEPING = [
     '*.md', 'LICENSE', 'NOTICE', '.gitignore', '.spi.yml',
-    'Scripts/CI/crash-sites.py', 'Scripts/CI/changed-areas.py', 'Scripts/Docs/*',
+    'Scripts/CI/crash-sites.py', 'Scripts/CI/changed-areas.py', 'Scripts/CI/docs.sh', 'Scripts/Docs/*',
 ]
 
 
@@ -73,7 +73,8 @@ AREAS = {
         ['Tools/*', 'Docs/*', 'Tests/*', 'Scripts/*', 'Examples/*'] + HOUSEKEEPING),
     # "SwiftMath Gallery": the example app on macOS and iOS (SwiftMathSwiftUI,
     # SwiftMathEditing and SwiftMathReference with what they use).
-    'gallery': rules(['.github/workflows/ci.yml', 'Examples/SwiftMathGallery/*'],
+    'gallery': [('Examples/SwiftMathGallery/*.md', False)] + rules(
+                     ['.github/workflows/ci.yml', 'Examples/SwiftMathGallery/*'],
                      ['.github/*', 'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathODF/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
                       'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*', 'Sources/CHarfBuzz/*',
                       'Sources/SwiftMathContractFixtures/*', 'Sources/SwiftMathNativeContractFixtures/*',
@@ -92,6 +93,10 @@ AREAS = {
 
 
 def needs(area, path):
+    # The site job checks all catalogs with the Apple graphs. A SwiftUI
+    # article alone does not require the floor clients or runtime probes.
+    if fnmatch.fnmatchcase(path, 'Sources/*.docc/*'):
+        return False
     for pattern, needed in AREAS[area]:
         if fnmatch.fnmatchcase(path, pattern):
             return needed
@@ -107,12 +112,12 @@ def decide(files):
 
 def git_diff(base, head):
     try:
-        out = subprocess.run(['git', 'diff', '--name-only', f'{base}...{head}'],
+        out = subprocess.run(['git', 'diff', '--name-only', '--no-renames', '-z', f'{base}...{head}'],
                              check=True, capture_output=True, text=True).stdout
     except subprocess.CalledProcessError as error:
         print(f'::warning::git diff {base}...{head} failed, running every macOS job: {error.stderr.strip()}')
         return None
-    return [line for line in out.splitlines() if line]
+    return [line for line in out.split("\0") if line]
 
 
 def changed_files_from_event():
