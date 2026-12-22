@@ -31,7 +31,7 @@ import sys
 NOT_NATIVE = [
     'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathODF/*', 'Sources/SwiftMathLanguageService/*', 'Sources/SwiftMathEditing/*',
     'Sources/SwiftMathReference/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
-    'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*', 'Sources/CHarfBuzz/*',
+    'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*',
     'Sources/SwiftMathContractFixtures/*', 'Sources/SwiftMathNativeContractFixtures/*',
     'Sources/SwiftMathFixtureKit/*', 'Sources/*.docc/*',
 ]
@@ -75,7 +75,7 @@ AREAS = {
     # SwiftMathEditing and SwiftMathReference with what they use).
     'gallery': rules(['.github/workflows/ci.yml', 'Examples/SwiftMathGallery/*'],
                      ['.github/*', 'Sources/SwiftMathTypst/*', 'Sources/SwiftMathOMML/*', 'Sources/SwiftMathODF/*', 'Sources/SwiftMathBootstrap/*', 'Sources/SwiftMathCLI/*',
-                      'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*', 'Sources/CHarfBuzz/*',
+                      'Sources/SwiftMathFreeType/*', 'Sources/CCairo/*', 'Sources/CFreeType/*',
                       'Sources/SwiftMathContractFixtures/*', 'Sources/SwiftMathNativeContractFixtures/*',
                       'Sources/SwiftMathFixtureKit/*', 'Sources/*.docc/*']) + rules(
         ['Sources/*', 'Package.swift', 'Package.resolved'],

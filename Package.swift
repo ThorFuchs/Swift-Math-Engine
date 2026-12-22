@@ -153,11 +153,10 @@ package.targets += [
         "SwiftMathMathML", "SwiftMathFreeType"]),
     .testTarget(name: "SwiftMathNativeLinuxTests", dependencies: ["SwiftMathNative"]),
     .systemLibrary(name: "CCairo", pkgConfig: "cairo", providers: [.apt(["libcairo2-dev"])]),
-    .systemLibrary(name: "CHarfBuzz", pkgConfig: "harfbuzz", providers: [.apt(["libharfbuzz-dev"])]),
     .systemLibrary(name: "CFreeType", pkgConfig: "freetype2", providers: [.apt(["libfreetype-dev"])]),
     // Finds installed fonts for text characters that the selected fonts lack.
     .systemLibrary(name: "CFontconfig", pkgConfig: "fontconfig", providers: [.apt(["libfontconfig-dev"])]),
-    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFontconfig", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
+    .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFontconfig", "CFreeType", "SwiftMathModel", "SwiftMathFontData",
         "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
         "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine", .product(name: "Typography", package: "Swift-Typography")]),
     .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",
