@@ -56,7 +56,10 @@ def main():
             continue
         paths_a, paths_b = re.findall(r' d="([^"]*)"', base), re.findall(r' d="([^"]*)"', stage)
         if re.sub(r' d="[^"]*"', '', base) != re.sub(r' d="[^"]*"', '', stage) or len(paths_a) != len(paths_b):
-            failures.append(f'{key}: SVG differs outside path data')
+            outer_a, outer_b = re.sub(r' d="[^"]*"', '', base), re.sub(r' d="[^"]*"', '', stage)
+            at = next((i for i, (x, y) in enumerate(zip(outer_a, outer_b)) if x != y), min(len(outer_a), len(outer_b)))
+            failures.append(f'{key}: SVG differs outside path data, paths {len(paths_a)} → {len(paths_b)}; '
+                            f'at {at}: {outer_a[max(0, at - 40):at + 40]!r} → {outer_b[max(0, at - 40):at + 40]!r}')
             continue
         same = True
         for a, b in zip(paths_a, paths_b):
