@@ -1,5 +1,5 @@
 {
-  "originHash" : "30f9bb7859cf3e29e28fb77ab9c888ee1e641524b8df3bf541d97653b2b4b545",
+  "originHash" : "abd1df6bf4b61aa4baf28c093beda7844765bc2ac5e8efb69139d8a4852ee8ac",
   "pins" : [
     {
       "identity" : "swift-asn1",
@@ -17,6 +17,24 @@
       "state" : {
         "revision" : "b0b1963823fe828065ef49c09c8c9489f43cf7be",
         "version" : "5.2.0"
+      }
+    },
+    {
+      "identity" : "swift-fonts",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Fonts.git",
+      "state" : {
+        "revision" : "d08145f1361886ebb8929092bed45f4689ffdd21",
+        "version" : "0.3.1"
+      }
+    },
+    {
+      "identity" : "swift-typography",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
+      "state" : {
+        "revision" : "3e729f852fa6668bd12d48b75b2cc387dd149529",
+        "version" : "0.3.1"
       }
     }
   ],

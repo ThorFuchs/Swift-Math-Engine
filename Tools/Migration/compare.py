@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compare the SVG output of the baseline and the Stage B build (#20).
+"""Compare the SVG output of the baseline release and the migrated build (#20).
 
-Usage: python3 Tools/StageB/compare.py <render.json> [--identical FONT ...]
+Usage: python3 Tools/Migration/compare.py <render.json> [--identical FONT ...]
 
 Everything outside the path data must be byte-identical, and both builds must
 accept and reject the same inputs. Paths are compared as geometry: a closing
@@ -47,7 +47,7 @@ def main():
     stats, deltas, failures = collections.Counter(), collections.Counter(), []
     for key, value in sorted(runs.items()):
         font = key.split('/')[0]
-        (base_status, base, _), (stage_status, stage, _) = value['base'], value['stageb']
+        (base_status, base, _), (stage_status, stage, _) = value['base'], value['migrated']
         if base_status != stage_status:
             failures.append(f'{key}: status {base_status} → {stage_status}')
             continue

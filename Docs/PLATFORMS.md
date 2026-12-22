@@ -54,8 +54,10 @@ All of them are within the declared floors. Because no source carries `@availabl
 | --- | --- | --- |
 | `swift-crypto` | `from: "5.2.0"` (5.2.0 up to, not including, 6.0.0) | Linux |
 | `swift-asn1` | via `swift-crypto` | Linux |
+| `Swift-Typography` | `.upToNextMinor(from: "0.3.1")` | `SwiftMathNative` and the CLI, all platforms |
+| `Swift-Fonts` | via `Swift-Typography` | `SwiftMathNative` and the CLI, all platforms |
 
-SwiftPM resolves both packages on every platform, including Apple platforms where they are not linked.
+SwiftPM resolves these packages on every platform, including Apple platforms where `swift-crypto` is not linked. The portable products do not link Swift-Typography ([ADR 0005](ADR-0005-TYPOGRAPHY-BACKEND.md)).
 
 ## Verification
 

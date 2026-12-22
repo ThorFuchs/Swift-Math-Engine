@@ -1,0 +1,63 @@
+name: Migration parity (Swift-Typography)
+# #20: the released baseline against the migrated build. The native goldens and
+# renderer tests run on the migrated build, and the SVG output of both builds is
+# compared (Tools/Migration).
+on:
+  pull_request:
+    paths:
+      - Package.swift
+      - Package.resolved
+      - Sources/SwiftMathFreeType/**
+      - Sources/SwiftMathNative/**
+      - Sources/SwiftMathAppleFonts/**
+      - Sources/SwiftMathFontData/**
+      - Tools/Migration/**
+      - .github/workflows/migration.yml
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline release tag
+        default: 1.1.0
+permissions:
+  contents: read
+concurrency:
+  group: migration-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  BASELINE: ${{ inputs.baseline || '1.1.0' }}
+jobs:
+  linux:
+    name: Linux (FreeType)
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Toolchain
+        run: apt-get update && apt-get install -y git python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev libfontconfig-dev fonts-dejavu-core
+      - name: Migration against the baseline
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash Tools/Migration/run.sh "$BASELINE" 2>&1 | tee "$RUNNER_TEMP/migration.log"; test "${PIPESTATUS[0]}" = 0
+      - name: Summary
+        if: always()
+        shell: bash
+        run: cat "$RUNNER_TEMP/swift-math-migration/compare.md" >> "$GITHUB_STEP_SUMMARY" || true
+  macos:
+    name: macOS (CoreText)
+    runs-on: xcode-27
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Migration against the baseline
+        run: bash Tools/Migration/run.sh "$BASELINE"
+      - name: Summary
+        if: always()
+        run: cat "$RUNNER_TEMP/swift-math-migration/compare.md" >> "$GITHUB_STEP_SUMMARY" || true
