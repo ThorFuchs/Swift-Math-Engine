@@ -103,7 +103,7 @@ Add the package to your `Package.swift`:
 
 <!-- doc-examples: skip -->
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.1")
 ```
 
 | Product | Platforms | Entry point |
@@ -274,7 +274,7 @@ There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([AD
 
 ## Status and compatibility
 
-The current release is `1.1.0`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+The current release is `1.1.1`. The first stable release was `1.0.0`. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
 The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
