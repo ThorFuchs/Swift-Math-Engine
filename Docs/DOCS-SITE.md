@@ -13,6 +13,12 @@
 
 Everything that describes the package (version, products, articles, papers, drawings, export samples) comes from the documented commit, so a release's site shows only what that release contains: for 1.0.1 that is six products on Linux, seven on macOS, no Office Math, OpenDocument or papers. The page design, the identity and the Gallery screenshots come from the workflow's own commit.
 
+## Gallery downloads
+
+The landing page shows the Mac download and SHA-256 links together when the documented release contains both `SwiftMath-Gallery-<version>.dmg` and its matching `.dmg.sha256`. Previews and releases without the pair retain the source instructions.
+
+Adding files to an existing release does not trigger a new publication. After verifying both downloads, run **Documentation site** on `main` to refresh the latest stable site. Check `releaseAssets` for `gallery-dmg` in `build-info.json` and follow both links under `#gallery-app`.
+
 ## Turning on GitHub Pages (once)
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**

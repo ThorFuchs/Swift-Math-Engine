@@ -1,18 +1,18 @@
 {
   "fill": {
     "linear-gradient": [
-      "extended-srgb:0.20000,0.62745,0.86275,1.00000",
-      "extended-srgb:0.12157,0.36863,0.70588,1.00000"
+      "extended-srgb:0.50588,0.43529,0.83922,1.00000",
+      "extended-srgb:0.25490,0.19608,0.51373,1.00000"
     ]
   },
   "groups": [
     {
       "layers": [
         {
-          "name": "01-Glyph",
-          "image-name": "01-Glyph.svg",
+          "name": "01-Pi",
+          "image-name": "01-Pi.svg",
           "fill": {
-            "solid": "extended-srgb:0.96863,0.97255,0.98431,1.00000"
+            "solid": "extended-srgb:1.00000,1.00000,1.00000,1.00000"
           },
           "glass": true
         }
@@ -20,7 +20,7 @@
       "lighting": "individual",
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.25
+        "opacity": 0.18
       },
       "translucency": {
         "enabled": false,

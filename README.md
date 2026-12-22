@@ -21,7 +21,7 @@
 
 **Typesetting driven by the font.** Use the KaTeX metrics for compatibility, or let the OpenType MATH tables of STIX Two Math and IBM Plex Math set fraction spacing, radicals and growing delimiters.
 
-**Editable equations across formats.** Generate native Typst math and Presentation MathML, or draw SVG, PDF and PNG. Office Math for Word and OpenDocument formula objects come with Swift Math Engine 1.1.0, now in preview on `main`.
+**Editable equations across formats.** Generate native Typst math and Presentation MathML, or draw SVG, PDF and PNG. Starting with Swift Math Engine 1.1.0, document writers can also embed Office Math for Word and OpenDocument formula objects.
 
 One formula, three results:
 
@@ -29,7 +29,7 @@ One formula, three results:
 | --- | --- |
 | Drawn natively (SVG, PDF, PNG) | the engine measures and places every glyph with the font you choose |
 | Presentation MathML | an `mfrac` with an `msqrt` as its denominator, laid out by the browser |
-| Office Math, OpenDocument (1.1.0 preview) | an `m:f` with an `m:rad`, or MathML with a StarMath annotation, editable in the receiving office application |
+| Office Math, OpenDocument (from 1.1.0) | an `m:f` with an `m:rad`, or MathML with a StarMath annotation, editable in the receiving office application |
 | Typst | `$ frac(1, sqrt(x)) $`, laid out by Typst with the document's math font |
 
 Rendering untrusted input is bounded in time and memory. Compatibility is measured against KaTeX 0.19.1 and its corpus, not claimed for all of LaTeX; an editable export reports every part it can only approximate.
@@ -79,6 +79,10 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 ### The Gallery app
 
+[![Download SwiftMath Gallery 1.1.1 for Mac](https://img.shields.io/badge/Download-Gallery%201.1.1%20for%20Mac-514096?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg)
+
+Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
+
 [SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
 
 <table>
@@ -95,7 +99,7 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 <sub>Screenshots from an iPad simulator, taken by <a href="Examples/SwiftMathGallery/Scripts/screenshots.sh"><code>Scripts/screenshots.sh</code></a>.</sub>
 
-**Build it from source:** the Gallery is not yet offered as a download. Open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone, or run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery` on a Mac. It needs macOS 27. A signed, notarized disk image will be attached to releases once its release workflow has been verified ([Releasing the Gallery](Docs/GALLERY-RELEASE.md)).
+To build from source, open `Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj` in Xcode 27 and run it on a Mac, iPad or iPhone. On macOS 27 or later you can also run `swift run --package-path Examples/SwiftMathGallery swift-math-gallery`.
 
 ## Quick start
 
@@ -103,7 +107,7 @@ Add the package to your `Package.swift`:
 
 <!-- doc-examples: skip -->
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.1")
 ```
 
 | Product | Platforms | Entry point |
@@ -274,7 +278,7 @@ There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([AD
 
 ## Status and compatibility
 
-The current release is `1.1.0`; `1.0.0` was the first stable release. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
+The current release is `1.1.1`. The first stable release was `1.0.0`. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
 The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 

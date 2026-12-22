@@ -58,7 +58,11 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          sparse-checkout: Scripts/Docs
+          # Link tests render the actual landing page using the CLI version.
+          sparse-checkout: |
+            Scripts/Docs
+            Docs/Site
+            Sources/SwiftMathCLI
           persist-credentials: false
       - name: Tests of the site scripts
         run: python3 Scripts/Docs/test_docs_site.py
