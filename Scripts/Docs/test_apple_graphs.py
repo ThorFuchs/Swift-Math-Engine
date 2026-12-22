@@ -2,6 +2,10 @@
 import contextlib
 import importlib.util
 import json
+import io
+import os
+import tarfile
+from unittest.mock import patch
 from pathlib import Path
 import runpy
 import subprocess
@@ -58,6 +62,46 @@ class AppleGraphs(unittest.TestCase):
             new = self.commit(file)
             self.assertNotEqual(new, key)
             key = new
+
+    def revision(self):
+        return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.source, text=True).strip()
+
+    def test_catalog_match_is_stricter_than_graph_match(self):
+        base = self.revision()
+        self.commit('Sources/SwiftMathCLI/Version.swift')
+        self.assertTrue(graphs.compatible(self.source, base))
+        for path in ('Sources/SwiftMathSwiftUI/UI.docc/Intro.md', 'Package.resolved',
+                     'Sources/SwiftMathNative/Renderer.swift', 'Docs/Site/theme-settings.json'):
+            before = self.revision()
+            self.commit(path)
+            self.assertFalse(graphs.compatible(self.source, before))
+
+    @patch.dict(os.environ, GITHUB_REPOSITORY='a/b')
+    def test_restore_release_catalogs(self):
+        old = 'a' * 40
+        bundle = self.root / 'artifact.tar'
+        new = self.revision()
+        out = self.root / 'catalogs'
+        with tarfile.open(bundle, 'w') as archive:
+            def add(name, content):
+                entry = tarfile.TarInfo('./' + name)
+                entry.size = len(content)
+                archive.addfile(entry, io.BytesIO(content))
+            add('build-info.json', json.dumps(dict(repository='a/b', mode='release',
+                commit=old, pathPrefix='/Swift-Math-Engine/')).encode())
+            add('index.html', b'old landing page')
+            for module, symbol in zip(graphs.MODULES, ('mathview', 'renderresult/renderedformula')):
+                add(module + '/index.html', b'<body><template id="custom-header">old</template></body>')
+                add(f'{module}/data/documentation/{module.lower()}/{symbol}.json',
+                    json.dumps({'metadata': {'remoteSource': {'url': f'/blob/{old}/Sources/Foo'}}}).encode())
+        graphs.restore_catalogs(self.source, bundle, old, out)
+        self.assertEqual(len(list(out.iterdir())), 2)
+        for page in out.glob('*/index.html'):
+            self.assertEqual(page.read_bytes(), b'<body></body>')
+        for data in out.rglob('*.json'):
+            self.assertIn(new, data.read_text())
+        with self.assertRaises(ValueError):
+            graphs.restore_catalogs(self.source, bundle, 'b' * 40, out)
 
     def test_trust(self):
         run = dict(path='.github/workflows/docs-site.yml', conclusion='success',

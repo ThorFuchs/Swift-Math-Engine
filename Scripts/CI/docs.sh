@@ -25,7 +25,7 @@ out="${1:-${RUNNER_TEMP:-$(mktemp -d)}/docs}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-if [[ "$(uname -s)" == "Darwin" || -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
+if [[ "$(uname -s)" == "Darwin" || -n "${DOCS_APPLE_GRAPHS:-}" || -n "${DOCS_APPLE_CATALOGS:-}" ]]; then
     modules=(SwiftMathML SwiftMathNative SwiftMathSwiftUI SwiftMathLanguageService SwiftMathEditing SwiftMathReference SwiftMathTypst SwiftMathOMML SwiftMathODF)
 else
     modules=(SwiftMathML SwiftMathNative SwiftMathLanguageService SwiftMathEditing SwiftMathReference SwiftMathTypst SwiftMathOMML SwiftMathODF)
@@ -42,10 +42,18 @@ if [[ -n "${DOCS_APPLE_GRAPHS:-}" ]]; then
 fi
 
 mkdir -p "$out"
+if [[ -n "${DOCS_APPLE_CATALOGS:-}" ]]; then
+    python3 "$repo/Scripts/Docs/apple-graphs.py" catalogs "$source_dir" "$DOCS_APPLE_CATALOGS" "$DOCS_PREVIOUS_RELEASE" "$out"
+fi
 : > "$out/modules.txt"
 for module in "${modules[@]}"; do
     if [[ ! -d "Sources/$module/$module.docc" && "$source_dir" != "$repo" ]]; then
         echo "== $module: no catalog in $source_dir, skipped"
+        continue
+    fi
+    if [[ -n "${DOCS_APPLE_CATALOGS:-}" && ( "$module" == SwiftMathNative || "$module" == SwiftMathSwiftUI ) ]]; then
+        echo "== $module from identical release inputs at $DOCS_PREVIOUS_RELEASE"
+        echo "$module" >> "$out/modules.txt"
         continue
     fi
     options=()
