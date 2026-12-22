@@ -14,7 +14,7 @@ Stage B checked the glyph contours on both platforms against 1.1.0: the native g
 2. **In steps, each one a pull request with its own parity evidence.**
    - **M1, glyph contours (this step).** The contours of the pinned fonts come from Swift-Typography on both platforms: the FreeType renderer on Linux (SVG, PNG, PDF) and the SVG writer on Apple. Quartz keeps drawing with Core Text. Installed system fonts for text fallback stay on FreeType and Core Text. The Linux path checks that Swift-Typography's advance equals FreeType's for every glyph it draws.
    - **M2, glyph lookup and physical metrics.** cmap lookup, advances and ink of the pinned fonts from Swift-Typography, with the stored `glyf` boxes that Core Text reports as ink kept as the reference.
-   - **M3, text shaping.** Text runs in the pinned text faces shaped by Swift-Typography instead of `HarfBuzzTextFace` and `OpenTypeStyledTextShaper`.
+   - **M3, text shaping.** Text runs in the pinned text faces shaped by Swift-Typography instead of HarfBuzz directly (`HarfBuzzTextFace`, now `TypographyTextFace`) and Core Text directly (`OpenTypeStyledTextShaper`), with `TextScript.automatic`.
    - **M4, retire the duplicates.** Remove the generic readers this package then no longer needs. Cairo stays the Linux raster and PDF writer.
 3. **Asset custody is separate.** The fonts stay in this package with their hashes. Moving them to Swift-Fonts is its own decision (CT-F01).
 4. **Releases.** Each step that changes output is released as a minor version, with the output change in the changelog.
