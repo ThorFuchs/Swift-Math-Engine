@@ -36,7 +36,7 @@ Rendering untrusted input is bounded in time and memory. Compatibility is measur
 
 **Architecture study:** [Inside mathematical typesetting, paper 1.0 (PDF, 13 pages)](Docs/Papers/Swift-Math-Engine.pdf) · [single-column PDF (22 pages)](Docs/Papers/Swift-Math-Engine-single-column.pdf) · articles: [How math fonts shape layout](Sources/SwiftMathNative/SwiftMathNative.docc/HowMathFontsShapeLayout.md), [Where browser layout begins](Sources/SwiftMathML/SwiftMathML.docc/WhereBrowserLayoutBegins.md), [Preserving editable math](Sources/SwiftMathTypst/SwiftMathTypst.docc/PreservingEditableMath.md)
 
-[Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Website](https://thorfuchs.github.io/Swift-Math-Engine/) · [Quick start](#quick-start) · [Gallery app](#the-gallery-app) · [Documentation](#documentation) · [Command line](Docs/CLI.md) · [KaTeX coverage](Docs/COVERAGE-PLAN.md) · [Platforms](Docs/PLATFORMS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## What it draws
 
@@ -129,7 +129,7 @@ All other modules are internal to the package.
 
 ## Documentation
 
-Each product has DocC documentation: an overview, guides for its common tasks, and every public declaration with its parameters, result and errors. Build it with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
+Each product has DocC documentation: an overview, guides for its common tasks, and every public declaration with its parameters, result and errors. It is published for the newest stable release at [thorfuchs.github.io/Swift-Math-Engine](https://thorfuchs.github.io/Swift-Math-Engine/), together with a quick start, the Gallery and the architecture study ([how it is published](Docs/DOCS-SITE.md)). Build it locally with `bash Scripts/CI/docs.sh`, or in Xcode with Product › Build Documentation.
 
 | Product | Guides |
 | --- | --- |
