@@ -63,9 +63,11 @@ private struct Measurements: View {
         Group {
             switch store.state(key) {
             case .rendered(let formula):
-                LabeledContent("Render time") {
-                    Text("\(formula.milliseconds, format: .number.precision(.fractionLength(1))) ms")
-                        .monospacedDigit()
+                if GalleryScene.showsRenderTimes {
+                    LabeledContent("Render time") {
+                        Text("\(formula.milliseconds, format: .number.precision(.fractionLength(1))) ms")
+                            .monospacedDigit()
+                    }
                 }
                 if let metrics = formula.metrics {
                     row("Width", metrics.advance.value)

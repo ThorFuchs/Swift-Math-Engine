@@ -135,7 +135,8 @@ struct InspectedFormula: Hashable, Sendable {
 /// to open it on that scene, and `-GalleryAppearance dark` (or `light`) for
 /// that appearance; `Examples/SwiftMathGallery/Scripts/screenshots.sh` does
 /// this for the README's screenshots. In a scene, the home page's formulas
-/// hold still.
+/// hold still and render times are left out, since a simulator's times say
+/// nothing about a device.
 public enum GalleryScene: String, CaseIterable, Sendable {
     case home, examples, compare, playground, inspector
 
@@ -143,6 +144,9 @@ public enum GalleryScene: String, CaseIterable, Sendable {
     public static var launch: GalleryScene? {
         UserDefaults.standard.string(forKey: "GalleryScene").flatMap(GalleryScene.init(rawValue:))
     }
+
+    /// Whether the playground and the inspector show how long a formula took.
+    static var showsRenderTimes: Bool { launch == nil }
 
     /// The appearance named by the `GalleryAppearance` launch argument, or
     /// `nil` to follow the system.

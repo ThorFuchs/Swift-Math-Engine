@@ -22,7 +22,6 @@ Scripts/Docs/site.sh runs this script after building the archives.
 """
 import argparse
 import datetime
-import fnmatch
 import hashlib
 import html
 import json
@@ -168,6 +167,9 @@ class Site:
                         page = read(path)
                         if 'id="custom-header"' not in page:
                             page = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + template, page, count=1)
+                            # DocC's own icon gives way to the project's mark.
+                            page = re.sub(r'<link rel="icon" href="[^"]*/favicon\.ico">',
+                                          f'<link rel="icon" href="{self.prefix}assets/favicon.svg" type="image/svg+xml">', page)
                         write(path, page)
             lower = name.lower()
             data = os.path.join(target, 'data', 'documentation', f'{lower}.json')
@@ -209,7 +211,9 @@ class Site:
     def copy_tooling(self):
         for asset in self.config.get('assets', []):
             shutil.copy2(os.path.join(self.tooling, asset), os.path.join(self.out, os.path.basename(asset)))
-        favicon = os.path.join(self.tooling, os.path.dirname(self.config['template']), 'favicon.svg')
+        # The project's mark (site.json "favicon") is the favicon of every page.
+        favicon = os.path.join(self.tooling, self.config.get('favicon') or
+                               os.path.join(os.path.dirname(self.config['template']), 'favicon.svg'))
         if os.path.exists(favicon):
             os.makedirs(os.path.join(self.out, 'assets'), exist_ok=True)
             shutil.copy2(favicon, os.path.join(self.out, 'assets', 'favicon.svg'))
@@ -310,16 +314,18 @@ class Site:
         self.values['quickstart_path'] = spec['package']
 
     def release_assets(self):
-        names = []
-        if self.args.release_assets:
-            names = json.loads(read(self.args.release_assets))
-        links = []
+        # A release can be published before the tested image and checksum arrive.
+        if self.args.mode != 'release' or not self.args.release_assets:
+            return
+        assets = {item['name']: item['url'] for item in json.loads(read(self.args.release_assets))}
+        base = f'{self.repo_url}/releases/download/{self.args.tag}/'
         for rule in self.config.get('releaseAssets', []):
-            for asset in names:
-                if fnmatch.fnmatch(asset['name'], rule['pattern']):
-                    self.flags.add(f'asset:{rule["flag"]}')
-                    links.append(f'<a class="button primary" href="{esc(asset["url"])}">Download {esc(rule["label"])}</a>')
-        self.values['release_assets'] = '\n'.join(links)
+            name = rule['name'].format(version=self.version)
+            checksum = name + '.sha256'
+            if assets.get(name) == base + name and assets.get(checksum) == base + checksum:
+                self.flags.add(f'asset:{rule["flag"]}')
+                self.values[rule['flag']] = esc(assets[name])
+                self.values[rule['flag'] + '-checksum'] = esc(assets[checksum])
 
     # -- Values for the template ---------------------------------------------
     def value(self, key):

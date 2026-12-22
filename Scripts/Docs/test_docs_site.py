@@ -10,6 +10,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -103,6 +104,48 @@ class ReleaseDecisions(unittest.TestCase):
             resolve.recheck('1.0.1', 'a' * 40, RELEASES + [release('1.1.0')], SHAS.__getitem__)
         with self.assertRaisesRegex(resolve.Rejected, 'moved'):
             resolve.recheck('1.0.1', 'e' * 40, RELEASES, SHAS.__getitem__)
+
+
+class GalleryDownloads(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = os.path.abspath(os.path.join(HERE, '..', '..'))
+        args = SimpleNamespace(tooling=root, source=root, out=tmp.name, config='Docs/Site/site.json',
+                               mode='release', release_assets=os.path.join(tmp.name, 'assets.json'))
+        self.page = site.Site(args)
+        args.tag = self.page.version
+        self.image = f'SwiftMath-Gallery-{args.tag}.dmg'
+        self.base = f'{self.page.repo_url}/releases/download/{args.tag}/'
+        self.pair = [self.image, self.image + '.sha256']
+
+    def render(self, names, base=None):
+        with open(self.page.args.release_assets, 'w') as stream:
+            json.dump([{'name': n, 'url': (base or self.base) + n} for n in names], stream)
+        self.page.release_assets()
+        template = site.read(os.path.join(self.page.tooling, self.page.config['template']))
+        return site.render_template(template, self.page.flags, lambda k: self.page.values.get(k, ''))
+
+    def test_matching_pair(self):
+        page = self.render(self.pair + ['Other.dmg'])
+        for name in self.pair:
+            self.assertIn(f'href="{self.base}{name}"', page)
+        self.assertIn('href="#gallery-app"', page)
+        self.assertNotIn('Other.dmg', page)
+        self.assertNotIn('id="gallery-run"', page)
+
+    def test_keep_source_for_partial_or_wrong_release(self):
+        for names in ([], self.pair[:1], self.pair[1:], ['Other.dmg', 'Other.dmg.sha256']):
+            with self.subTest(names=names):
+                page = self.render(names)
+                self.assertIn('id="gallery-run"', page)
+                self.assertNotIn('href="#gallery-app"', page)
+                self.assertNotIn('Download Gallery for Mac', page)
+        self.assertNotIn('Download Gallery for Mac', self.render(self.pair, 'https://example.invalid/'))
+
+    def test_preview_keeps_source(self):
+        self.page.args.mode = 'preview'
+        self.assertIn('id="gallery-run"', self.render(self.pair))
 
 
 class Template(unittest.TestCase):
