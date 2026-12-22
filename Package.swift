@@ -36,7 +36,9 @@ let package = Package(
         .library(name: "SwiftMathODF", targets: ["SwiftMathODF"])
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0")
+        .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0"),
+        // Glyph contours of the pinned fonts (#20, migration step M1).
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.0"))
     ],
     targets: [
         .target(name: "SwiftMathDigest", dependencies: [
@@ -105,13 +107,6 @@ let package = Package(
 // it targets macOS or iOS, runs on a macOS host, so these native products are
 // available to macOS 15 and iOS 18 clients. Linux hosts resolve only the
 // portable products above.
-// Stage B migration experiment (Swift-Math-Engine #20), off by default: with
-// SWIFT_MATH_TYPOGRAPHY_OUTLINES set, the FreeType (Linux) and SVG (Apple) renderers take glyph contours of
-// its own verified fonts from Swift-Typography's OutlineFace(bytes:identity:).
-// Metrics, ink, MATH tables, layout and fallback stay in this package. The value
-// is a Swift-Typography version, or a local checkout path for development.
-let typographyOutlines = Context.environment["SWIFT_MATH_TYPOGRAPHY_OUTLINES"].flatMap { $0.isEmpty ? nil : $0 }
-
 #if os(macOS)
 package.products += [
     .library(name: "SwiftMathNative", targets: ["SwiftMathNative"]),
@@ -125,10 +120,8 @@ package.targets += [
     .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathCatalog", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),
     .target(name: "SwiftMathQuartz", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts"]),
-    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathSVG"]
-        + (typographyOutlines == nil ? [] : ["SwiftMathFontData", "SwiftMathKaTeXResources", "SwiftMathDigest",
-                                              .product(name: "Typography", package: "Swift-Typography")]),
-        swiftSettings: typographyOutlines == nil ? [] : [.define("SWIFT_MATH_TYPOGRAPHY_OUTLINES")]),
+    .target(name: "SwiftMathNative", dependencies: ["SwiftMathEngine", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathNotation", "SwiftMathMathML", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathQuartz", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathSVG",
+        "SwiftMathFontData", "SwiftMathKaTeXResources", "SwiftMathDigest", .product(name: "Typography", package: "Swift-Typography")]),
     .testTarget(name: "SwiftMathQuartzTests", dependencies: ["SwiftMathQuartz", "SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathNativeTests", dependencies: ["SwiftMathNative", "SwiftMathModel", "SwiftMathOpenTypeResources", "SwiftMathNativeContracts", "SwiftMathCatalog", "SwiftMathTeX", "SwiftMathAppleFonts", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathQuartz"]),
     .testTarget(name: "SwiftMathPinnedEvidenceTests", dependencies: ["SwiftMathContractFixtures"]),
@@ -165,9 +158,7 @@ package.targets += [
     .systemLibrary(name: "CFontconfig", pkgConfig: "fontconfig", providers: [.apt(["libfontconfig-dev"])]),
     .target(name: "SwiftMathFreeType", dependencies: ["CCairo", "CFontconfig", "CFreeType", "CHarfBuzz", "SwiftMathModel", "SwiftMathFontData",
         "SwiftMathCatalog", "SwiftMathKaTeXResources", "SwiftMathLayout", "SwiftMathNotation", "SwiftMathOpenTypeResources",
-        "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine"]
-        + (typographyOutlines == nil ? [] : [.product(name: "Typography", package: "Swift-Typography")]),
-        swiftSettings: typographyOutlines == nil ? [] : [.define("SWIFT_MATH_TYPOGRAPHY_OUTLINES")]),
+        "SwiftMathSVG", "SwiftMathDigest", "SwiftMathTeX", "SwiftMathEngine", .product(name: "Typography", package: "Swift-Typography")]),
     .testTarget(name: "SwiftMathFreeTypeTests", dependencies: ["SwiftMathFreeType", "CCairo", "SwiftMathModel", "SwiftMathFontData",
         "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathCatalog", "SwiftMathContractFixtures"]),
     // Linux native coverage against the golden corpus (Tools/Coverage/freetype.sh). Not a product.
@@ -176,8 +167,3 @@ package.targets += [
 ]
 #endif
 
-if let typographyOutlines {
-    package.dependencies.append(typographyOutlines.hasPrefix("/")
-        ? .package(path: typographyOutlines)
-        : .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", exact: Version(stringLiteral: typographyOutlines)))
-}

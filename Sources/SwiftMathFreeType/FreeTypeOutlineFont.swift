@@ -2,9 +2,7 @@ import Foundation
 import CFreeType
 import SwiftMathModel
 import SwiftMathDigest
-#if SWIFT_MATH_TYPOGRAPHY_OUTLINES
 import Typography
-#endif
 #if os(Linux)
 import Glibc
 #else
@@ -26,11 +24,9 @@ package final class FreeTypeOutlineFont {
     package let resource: FontResource
     /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
     private let storedBoxes: [GlyphID: FT_BBox]?
-    #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
-    /// Stage B: the same verified bytes as a Swift-Typography face, for contours only.
-    /// Installed system fonts used for text fallback stay on FreeType.
+    /// The same verified bytes as a Swift-Typography face, the contour source of the
+    /// pinned fonts (#20, M1). Installed system fonts used for text fallback stay on FreeType.
     private let typography: OutlineFace?
-    #endif
 
     package init(bytes: Data, resource: FontResource) throws {
         // Only an installed system font may be one face of a collection.
@@ -42,7 +38,6 @@ package final class FreeTypeOutlineFont {
         }
         self.resource = resource
         storedBoxes = bytes.starts(with: Array("ttcf".utf8)) ? nil : storedGlyphBoxes(bytes)
-        #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
         if system {
             typography = nil
         } else {
@@ -53,7 +48,6 @@ package final class FreeTypeOutlineFont {
                 throw ContractError.invalid("Swift-Typography refused the admitted font: \(error)")
             }
         }
-        #endif
         let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
         bytes.copyBytes(to: copy, count: bytes.count)
         storage = copy
@@ -110,7 +104,6 @@ package final class FreeTypeOutlineFont {
             FT_Outline_Get_CBox(&outline, &box)
         }
         let collector = OutlineCollector(scale: pointSize.value / Double(resource.unitsPerEm))
-        #if SWIFT_MATH_TYPOGRAPHY_OUTLINES
         if let typography {
             let outline: GlyphOutline
             do { outline = try typography.outline(glyph: glyph.rawValue) } catch {
@@ -125,7 +118,6 @@ package final class FreeTypeOutlineFont {
             return Observation(advance: outline.advance, inkX: Double(box.xMin), inkY: Double(box.yMin),
                                inkWidth: Double(box.xMax - box.xMin), inkHeight: Double(box.yMax - box.yMin), path: collector.path)
         }
-        #endif
         var functions = FT_Outline_Funcs(move_to: outlineMove, line_to: outlineLine,
                                          conic_to: outlineConic, cubic_to: outlineCubic, shift: 0, delta: 0)
         guard FT_Outline_Decompose(&outline, &functions, Unmanaged.passUnretained(collector).toOpaque()) == 0 else {
@@ -199,7 +191,6 @@ private final class OutlineCollector {
     }
 }
 
-#if SWIFT_MATH_TYPOGRAPHY_OUTLINES
 extension OutlineCollector {
     /// Appends one Swift-Typography contour element (font units, y-up) with the same
     /// quadratic-to-cubic conversion as the FreeType callbacks below.
@@ -227,7 +218,6 @@ extension OutlineCollector {
         }
     }
 }
-#endif
 
 private func outlineMove(_ p: UnsafePointer<FT_Vector>?, _ context: UnsafeMutableRawPointer?) -> Int32 {
     guard let p, let context else { return 1 }

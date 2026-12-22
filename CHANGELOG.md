@@ -2,6 +2,12 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+### Changed
+
+- Glyph contours of the fonts this package ships come from [Swift-Typography](https://github.com/ThorFuchs/Swift-Typography) on Linux and in the SVG output on Apple platforms (migration step M1 of #20, [ADR 0005](Docs/ADR-0005-TYPOGRAPHY-BACKEND.md)). `SwiftMathNative` now depends on Swift-Typography 0.3.1 and, through it, on Swift-Fonts. Linux output of the KaTeX fonts changes where a contour has an implied on-curve point: it is now exact (95.5 font units instead of 95), at most 0.0207 pt at the corpus' sizes. STIX Two and IBM Plex output, the goldens and the Quartz output are unchanged. `SWIFT_MATH_TYPOGRAPHY_OUTLINES` is gone.
+
 ## 1.1.0 (2026-12-21)
 
 A minor release: formulas for Word (OMML) and OpenDocument (ODF), and the macros of the render options in the language service. Code written for 1.0 compiles unchanged: the public API only gains declarations, and `Diagnostic.Component` keeps the cases of 1.0. The native drawing, its fonts and the KaTeX compatibility are unchanged.

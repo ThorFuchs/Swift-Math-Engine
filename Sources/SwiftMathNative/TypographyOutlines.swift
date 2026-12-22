@@ -1,4 +1,3 @@
-#if SWIFT_MATH_TYPOGRAPHY_OUTLINES
 import Foundation
 import Synchronization
 import SwiftMathModel
@@ -8,7 +7,7 @@ import SwiftMathKaTeXResources
 import SwiftMathOpenTypeResources
 import Typography
 
-/// Stage B migration experiment (Swift-Math-Engine #20): glyph contours of the
+/// Migration step M1 (Swift-Math-Engine #20): glyph contours of the
 /// package's own pinned fonts come from Swift-Typography's
 /// `OutlineFace(bytes:identity:)`, keyed by the admitted resource's SHA-256,
 /// face index and PostScript name. Installed system fonts (text fallback) are
@@ -79,4 +78,3 @@ enum TypographyOutlines {
         return result
     }
 }
-#endif
