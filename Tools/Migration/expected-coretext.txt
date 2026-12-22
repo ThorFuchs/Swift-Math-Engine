@@ -5,18 +5,12 @@
 # compare.py requires the set of changed formulas to equal this list.
 plex/avatar
 plex/c003
-plex/c030
-plex/c084
 plex/c103
 plex/c117
-plex/c209
 plex/c228
-plex/c375
 plex/c387
 stix/avatar
-stix/c030
 stix/c083
-stix/c084
 stix/c103
 stix/c117
 stix/c150
@@ -33,3 +27,4 @@ stix/c238
 stix/c278
 stix/c293
 stix/c352
+stix/c397
