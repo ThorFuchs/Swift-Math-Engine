@@ -74,7 +74,7 @@
     {"module": "SwiftMathTypst", "file": "PreservingEditableMath"}
   ],
   "releaseAssets": [
-    {"pattern": "*.dmg", "flag": "gallery-dmg", "label": "SwiftMath Gallery for the Mac"}
+    {"name": "SwiftMath-Gallery-{version}.dmg", "flag": "gallery-dmg"}
   ],
   "docc": {
     "header": "Docs/Site/docc-header.html",

@@ -1,26 +1,33 @@
 import SwiftUI
 
-/// The gallery's front page: famous formulas on Liquid Glass over a slowly
-/// moving gradient, what SwiftMath covers, and the ways into the gallery.
+/// Home shares the documentation site's violet identity and keeps the formula central.
 struct HomeView: View {
     @Bindable var model: GalleryModel
     @State private var showcase = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
+
+    private var accent: Color {
+        // Docs/Site/site.css, --accent in light and dark appearances.
+        scheme == .dark ? Color(red: 185/255, green: 173/255, blue: 248/255)
+                        : Color(red: 81/255, green: 64/255, blue: 150/255)
+    }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 28) {
+            VStack(spacing: 24) {
+                masthead
                 hero
                 stats
                 tiles
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 32)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 24)
             .frame(maxWidth: 1000)
             .frame(maxWidth: .infinity)
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-        .background { AuroraBackground().ignoresSafeArea() }
+        .tint(accent)
         .navigationTitle("Home")
         .task(id: reduceMotion) {
             // A screenshot shows the first formula, not one halfway to the next.
@@ -33,46 +40,104 @@ struct HomeView: View {
         }
     }
 
+    private var masthead: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 20) {
+                mark
+                heading(.leading).fixedSize()
+                Spacer(minLength: 0)
+                links.fixedSize()
+            }
+            VStack(spacing: 12) {
+                mark
+                heading(.center).multilineTextAlignment(.center)
+                links
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var mark: some View {
+        Image("EngineMark", bundle: .module)
+            .resizable()
+            .frame(width: 68, height: 68)
+            .clipShape(.rect(cornerRadius: 16, style: .continuous))
+            .accessibilityHidden(true)
+    }
+
+    private func heading(_ alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: 4) {
+            Text("Swift Math Engine")
+                .font(.largeTitle.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text("Explore LaTeX formulas in three math fonts.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var links: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { destinations }.fixedSize()
+            VStack(spacing: 12) { destinations }
+        }
+        .buttonStyle(.glass)
+        .controlSize(.large)
+    }
+
+    @ViewBuilder private var destinations: some View {
+        if let site = URL(string: "https://thorfuchs.github.io/Swift-Math-Engine/") {
+            Link(destination: site) { Label("Documentation", systemImage: "book") }
+        }
+        if let repository = URL(string: "https://github.com/ThorFuchs/Swift-Math-Engine") {
+            Link(destination: repository) { Label("GitHub", systemImage: "arrow.up.right.square") }
+        }
+    }
+
     private var hero: some View {
         let item = Showcase.all[showcase]
-        return VStack(spacing: 20) {
-            VStack(spacing: 8) {
-                Text("SwiftMath")
-                    .font(.system(size: 52, weight: .bold, design: .rounded))
-                Text("KaTeX \(model.catalogue.katexVersion.isEmpty ? "0.19.1" : model.catalogue.katexVersion), drawn natively in Swift.")
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
+        return VStack(spacing: 16) {
             VStack(spacing: 14) {
                 FittedFormula(key: FormulaKey(source: item.source, display: true, font: model.font, pointSize: 30),
                               store: model.store)
+                    .frame(minHeight: 92)
                     .id(item.source)
                     .transition(.blurReplace)
-                HStack(spacing: 14) {
-                    Text(item.title)
-                        .font(.headline)
-                        .contentTransition(.opacity)
-                    Spacer()
-                    pager
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        Text(item.title).fixedSize()
+                        Spacer(minLength: 12)
+                        pager
+                    }
+                    VStack(spacing: 6) {
+                        Text(item.title)
+                        pager
+                    }
                 }
+                .font(.headline)
+                .contentTransition(.opacity)
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal, 20)
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity)
-            .glassEffect(.regular, in: .rect(cornerRadius: 32))
+            .glassEffect(.regular, in: .rect(cornerRadius: 24))
             GlassEffectContainer(spacing: 12) {
-                HStack(spacing: 12) {
-                    Button("Open in Playground", systemImage: "pencil.and.scribble") {
-                        model.openInPlayground(item.source, display: true)
-                    }
-                    .buttonStyle(.glassProminent)
-                    Button("Next", systemImage: "arrow.forward") { advance(1) }
-                        .buttonStyle(.glass)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { controls(item) }.fixedSize()
+                    VStack(spacing: 12) { controls(item) }
                 }
                 .controlSize(.large)
             }
         }
+    }
+
+    @ViewBuilder private func controls(_ item: Showcase.Item) -> some View {
+        Button("Open in Playground", systemImage: "pencil.and.scribble") {
+            model.openInPlayground(item.source, display: true)
+        }
+        .buttonStyle(.glassProminent)
+        Button("Next", systemImage: "arrow.forward") { advance(1) }
+            .buttonStyle(.glass)
     }
 
     private var pager: some View {
@@ -81,7 +146,7 @@ struct HomeView: View {
                 Circle()
                     .fill(index == showcase ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary.opacity(0.4)))
                     .frame(width: 7, height: 7)
-                    .onTapGesture { withAnimation(.smooth) { showcase = index } }
+                    .onTapGesture { withAnimation(reduceMotion ? nil : .smooth) { showcase = index } }
             }
         }
         .accessibilityElement()
@@ -96,57 +161,71 @@ struct HomeView: View {
     }
 
     private func advance(_ step: Int) {
-        withAnimation(.smooth(duration: 0.6)) {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.6)) {
             showcase = (showcase + step + Showcase.all.count) % Showcase.all.count
         }
     }
 
     private var stats: some View {
-        GlassEffectContainer(spacing: 14) {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 14)], spacing: 14) {
-                Stat(value: "\(model.catalogue.exampleCount)", label: "documented examples", symbol: "books.vertical")
-                Stat(value: "3", label: "math fonts", symbol: "cpu")
-                Stat(value: "4", label: "export formats", symbol: "square.and.arrow.up.on.square")
-                Stat(value: "\(model.catalogue.pages.reduce(0) { $0 + $1.sections.count })", label: "sections", symbol: "list.bullet.rectangle")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) { counts }
+                .frame(minWidth: 800)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), spacing: 12)], spacing: 16) {
+                counts
             }
         }
+        .padding(.horizontal, 4)
+    }
+
+    @ViewBuilder private var counts: some View {
+        Stat(value: "\(model.catalogue.exampleCount)", label: "documented examples", symbol: "books.vertical")
+        Stat(value: "3", label: "math fonts", symbol: "textformat")
+        Stat(value: "4", label: "export formats", symbol: "square.and.arrow.up.on.square")
+        Stat(value: "\(model.catalogue.pages.reduce(0) { $0 + $1.sections.count })", label: "sections", symbol: "list.bullet.rectangle")
     }
 
     private var tiles: some View {
         GlassEffectContainer(spacing: 16) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: 16)], spacing: 16) {
-                Tile(title: "Playground", symbol: "pencil.and.scribble", tint: .orange,
-                     text: "Type TeX and watch it drawn as you type, with errors marked in the source.") {
+                Tile(title: "Playground", symbol: "pencil.and.scribble",
+                     text: "Edit LaTeX with a live preview and inline diagnostics.") {
                     model.selection = .playground
                 }
-                Tile(title: "Compare fonts", symbol: "rectangle.split.3x1", tint: .purple,
-                     text: "KaTeX fonts, STIX Two and IBM Plex, side by side, on every example.") {
+                Tile(title: "Compare fonts", symbol: "rectangle.split.3x1",
+                     text: "See KaTeX, STIX Two and IBM Plex side by side.") {
                     model.compare = true
                     model.selection = .section(page: "functions", index: 0)
                 }
                 ForEach(model.catalogue.pages) { page in
-                    Tile(title: page.title, symbol: page.id == "table" ? "tablecells" : "function", tint: page.id == "table" ? .teal : .blue,
-                         text: "\(page.sections.reduce(0) { $0 + $1.count }) examples in \(page.sections.count) sections, as on katex.org.") {
+                    Tile(title: page.title, symbol: page.id == "table" ? "tablecells" : "function",
+                         text: "\(page.sections.reduce(0) { $0 + $1.count }) examples in \(page.sections.count) sections from KaTeX \(model.catalogue.katexVersion).") {
                         model.selection = .section(page: page.id, index: 0)
                     }
                 }
-                Tile(title: "Inspector", symbol: "sidebar.trailing", tint: .green,
-                     text: "Pick any formula to see its size, its metrics, its render time per font and its MathML.") {
+                Tile(title: "Inspector", symbol: "sidebar.trailing",
+                     text: "Examine dimensions, render times and MathML.") {
                     model.showsInspector = true
+                }
+                if let api = URL(string: "https://thorfuchs.github.io/Swift-Math-Engine/#reference") {
+                    Link(destination: api) {
+                        TileLabel(title: "API reference", symbol: "chevron.left.forwardslash.chevron.right",
+                                  text: "Browse the Swift modules and their documentation.")
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
     }
 }
 
-/// One number on glass.
+/// Static information sits directly on the system background.
 private struct Stat: View {
     let value: String
     let label: String
     let symbol: String
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.title2)
                 .symbolRenderingMode(.hierarchical)
@@ -158,73 +237,52 @@ private struct Stat: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(16)
-        .glassEffect(.regular, in: .rect(cornerRadius: 22))
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
     }
 }
 
-/// A way into the gallery: an interactive glass card.
 private struct Tile: View {
     let title: String
     let symbol: String
-    let tint: Color
     let text: String
     let action: () -> Void
-    @State private var bounce = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button {
-            bounce.toggle()
-            withAnimation(.smooth) { action() }
+            withAnimation(reduceMotion ? nil : .smooth) { action() }
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: symbol)
-                    .font(.largeTitle)
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(tint)
-                    .symbolEffect(.bounce, value: bounce)
-                Text(title).font(.title3.weight(.semibold))
-                Text(text)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-            .padding(20)
-            .contentShape(.rect(cornerRadius: 26))
-            .glassEffect(.regular.tint(tint.opacity(0.12)).interactive(), in: .rect(cornerRadius: 26))
+            TileLabel(title: title, symbol: symbol, text: text)
         }
         .buttonStyle(.plain)
     }
 }
 
-/// A slowly drifting mesh gradient that gives the glass something to refract.
-struct AuroraBackground: View {
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+private struct TileLabel: View {
+    let title: String
+    let symbol: String
+    let text: String
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
-            MeshGradient(width: 3, height: 3, points: Self.points(at: context.date), colors: colors)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image(systemName: symbol)
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+                Text(title)
+            }
+            .font(.title3.weight(.semibold))
+            Text(text)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
-    }
-
-    /// The corners stay put; the edges and the centre drift on slow, unrelated cycles.
-    private static func points(at date: Date) -> [SIMD2<Float>] {
-        let t = Float(date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600))
-        let top = SIMD2<Float>(0.5 + 0.2 * sin(t * 0.23), 0)
-        let left = SIMD2<Float>(0, 0.5 + 0.2 * cos(t * 0.19))
-        let centre = SIMD2<Float>(0.5 + 0.18 * sin(t * 0.31), 0.5 + 0.18 * cos(t * 0.27))
-        let right = SIMD2<Float>(1, 0.5 + 0.2 * sin(t * 0.21))
-        let bottom = SIMD2<Float>(0.5 + 0.2 * cos(t * 0.17), 1)
-        return [SIMD2(0, 0), top, SIMD2(1, 0), left, centre, right, SIMD2(0, 1), bottom, SIMD2(1, 1)]
-    }
-
-    private var colors: [Color] {
-        let palette: [Color] = [.indigo, .blue, .teal, .purple, .pink, .cyan, .mint, .orange, .indigo]
-        return palette.map { $0.opacity(colorScheme == .dark ? 0.55 : 0.35) }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
+        .padding(18)
+        .contentShape(.rect(cornerRadius: 20))
+        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
     }
 }
 

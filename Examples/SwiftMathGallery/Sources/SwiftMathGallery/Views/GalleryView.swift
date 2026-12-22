@@ -53,7 +53,7 @@ private struct Detail: View {
                             examples: examples, showsSection: false, webURL: pageInfo?.webURL)
             case nil:
                 ContentUnavailableView("Choose a section", systemImage: "function",
-                                       description: Text("Every example of KaTeX's documentation, drawn by SwiftMath."))
+                                       description: Text("Every example of KaTeX's documentation, drawn by Swift Math Engine."))
             }
         }
     }
@@ -80,7 +80,7 @@ private struct Sidebar: View {
                 }
             }
         }
-        .navigationTitle("SwiftMath")
+        .navigationTitle("Swift Math Engine")
     }
 }
 

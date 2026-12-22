@@ -5,7 +5,7 @@ name: Documentation site
 # operating guide.
 #
 #   pull_request        builds and checks a preview of the pull request's head
-#                       (the full candidate, all nine catalogs, on macOS) and keeps
+#                       (the full candidate, all nine catalogs, assembled on Linux) and keeps
 #                       it as a run artifact. It has no deployment rights.
 #   release published   builds the release tag's commit and publishes it, but only
 #                       for the newest stable release: an older tag, a prerelease
@@ -58,22 +58,93 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          sparse-checkout: Scripts/Docs
+          # Link tests render the actual landing page using the CLI version.
+          sparse-checkout: |
+            Scripts/Docs
+            Scripts/CI
+            Docs/Site
+            Sources/SwiftMathCLI
           persist-credentials: false
       - name: Tests of the site scripts
-        run: python3 Scripts/Docs/test_docs_site.py
+        run: |
+          python3 Scripts/Docs/test_docs_site.py
+          python3 Scripts/Docs/test_apple_graphs.py
       - id: plan
         name: Release, tag and commit
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 Scripts/Docs/resolve-release.py
-  build:
-    name: Build and check the site (macOS)
+  inputs:
+    name: Find compatible Apple symbols
     needs: resolve
     if: needs.resolve.outputs.build == 'true'
-    # SwiftMathSwiftUI's catalog needs SwiftUI; Linux would cover eight catalogs.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      name: ${{ steps.graphs.outputs.name }}
+      run: ${{ steps.graphs.outputs.run }}
+      previous: ${{ steps.graphs.outputs.previous }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: tooling
+          sparse-checkout: Scripts/Docs
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          ref: ${{ needs.resolve.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: graphs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tooling/Scripts/Docs/apple-graphs.py plan source >> "$GITHUB_OUTPUT"
+  apple:
+    name: Extract SwiftUI and native APIs on a cache miss
+    needs: [resolve, inputs]
+    if: needs.inputs.result == 'success' && needs.inputs.outputs.run == ''
     runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: tooling
+          sparse-checkout: Scripts/Docs
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - name: Export only public symbol graphs, without checkout paths
+        working-directory: source
+        run: |
+          xcodebuild -version | grep '^Xcode 27[.]'
+          swift package dump-symbol-graph --minimum-access-level public 2>&1 | tee "$RUNNER_TEMP/graphs.log"
+          graphs=$(sed -n 's/^Files written to //p' "$RUNNER_TEMP/graphs.log" | tail -1)
+          test -d "$graphs"
+          python3 ../tooling/Scripts/Docs/apple-graphs.py export . "$graphs" ../apple-symbols
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ needs.inputs.outputs.name }}
+          path: apple-symbols
+          if-no-files-found: error
+          retention-days: 30
+  build:
+    name: Build all nine catalogs and check site (Linux)
+    needs: [resolve, inputs, apple]
+    if: >-
+      ${{ !cancelled() && needs.resolve.result == 'success' && needs.inputs.result == 'success' &&
+          (needs.apple.result == 'success' || (needs.apple.result == 'skipped' && needs.inputs.outputs.run != '')) }}
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-bookworm@sha256:14cd3926dfccf7cf1826ab21ac368cbf2caf4ae8f8ce3ba945e5cd124cd12376
     timeout-minutes: 90
+    permissions:
+      actions: read
+      contents: read
     env:
       MODE: ${{ needs.resolve.outputs.mode }}
       SHA: ${{ needs.resolve.outputs.sha }}
@@ -91,21 +162,36 @@ jobs:
           path: source
           ref: ${{ needs.resolve.outputs.sha }}
           persist-credentials: false
-      - name: The source is the resolved commit
+      - name: Install Linux rendering dependencies and verify source
         run: |
+          apt-get update
+          apt-get install -y python3 pkg-config libfreetype-dev libharfbuzz-dev libcairo2-dev libfontconfig-dev fonts-dejavu-core
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/source"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/tooling"
           test "$(git -C source rev-parse HEAD)" = "$SHA"
           swift --version
-          sw_vers
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: ${{ needs.inputs.outputs.name }}
+          path: apple-symbols
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.inputs.outputs.run || github.run_id }}
       - name: Build and check
+        shell: bash
+        env:
+          DOCS_PREVIOUS_RELEASE: ${{ needs.inputs.outputs.previous }}
         run: |
+          if [[ -n "$DOCS_PREVIOUS_RELEASE" ]]; then
+            export DOCS_APPLE_CATALOGS="$GITHUB_WORKSPACE/apple-symbols/artifact.tar"
+          else
+            export DOCS_APPLE_GRAPHS="$GITHUB_WORKSPACE/apple-symbols"
+          fi
           printf '%s' "$ASSETS" > "$RUNNER_TEMP/release-assets.json"
           options=(--out "$RUNNER_TEMP/site" --source source --mode "$MODE" --external
-                   --release-assets "$RUNNER_TEMP/release-assets.json")
+                   --release-assets "$RUNNER_TEMP/release-assets.json"
+                   --expect-modules SwiftMathML,SwiftMathNative,SwiftMathSwiftUI,SwiftMathTypst,SwiftMathOMML,SwiftMathODF,SwiftMathLanguageService,SwiftMathEditing,SwiftMathReference)
           if [ "$MODE" = release ]; then
             options+=(--tag "$TAG" --release-url "$RELEASE_URL" --release-date "$RELEASE_DATE")
-          else
-            # A preview is the full candidate: every catalog must be there.
-            options+=(--expect-modules SwiftMathML,SwiftMathNative,SwiftMathSwiftUI,SwiftMathTypst,SwiftMathOMML,SwiftMathODF,SwiftMathLanguageService,SwiftMathEditing,SwiftMathReference)
           fi
           bash tooling/Scripts/Docs/site.sh "${options[@]}"
       # DocC names symbol files such as !=(_:_:).json, which upload-artifact
@@ -128,7 +214,7 @@ jobs:
   deploy:
     name: Publish on GitHub Pages
     needs: [resolve, build]
-    if: needs.resolve.outputs.deploy == 'true' && needs.build.result == 'success'
+    if: ${{ !cancelled() && needs.resolve.outputs.deploy == 'true' && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
