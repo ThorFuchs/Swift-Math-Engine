@@ -1,0 +1,30 @@
+# Formulas whose macOS SVG differs from 1.1.0 outside the path data since M3 (ADR 0005).
+# Text advances, positions and metrics now come exactly from font units through
+# Swift-Typography; Core Text's own point values carried rounding noise in the
+# last binary digits (3.2399999999999998 for 324 units at 10 pt). Path data is unchanged.
+# compare.py requires the set of changed formulas to equal this list.
+plex/avatar
+plex/c003
+plex/c103
+plex/c117
+plex/c228
+plex/c387
+stix/avatar
+stix/c083
+stix/c103
+stix/c117
+stix/c150
+stix/c188
+stix/c191
+stix/c200
+stix/c209
+stix/c213
+stix/c215
+stix/c220
+stix/c228
+stix/c232
+stix/c238
+stix/c278
+stix/c293
+stix/c352
+stix/c397
