@@ -21,12 +21,13 @@ package final class FreeTypeOutlineFont {
     private var face: FT_Face?
     private var storage: UnsafeMutablePointer<UInt8>?
     private let owner = pthread_self()
+    private var closed = false
     package let resource: FontResource
     /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
     private let storedBoxes: [GlyphID: FT_BBox]?
     /// The same verified bytes as a Swift-Typography face: glyph lookup, advances, ink and
-    /// contours of the pinned fonts (#20, M1 and M2). Installed system fonts used for text
-    /// fallback stay on FreeType.
+    /// contours of the pinned fonts (#20, M1, M2 and M4). FreeType is opened only for the
+    /// installed system fonts used for text fallback.
     private let typography: OutlineFace?
     /// The Swift-Typography face of a pinned font, for shaping; nil for an installed system font.
     package var typographyFace: OutlineFace? { typography }
@@ -51,6 +52,12 @@ package final class FreeTypeOutlineFont {
             } catch {
                 throw ContractError.invalid("Swift-Typography refused the admitted font: \(error)")
             }
+        }
+        if let typography {
+            guard typography.face.unitsPerEm == Int(resource.unitsPerEm) else {
+                throw ContractError.invalid("Swift-Typography font identity mismatch")
+            }
+            return
         }
         let copy = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
         bytes.copyBytes(to: copy, count: bytes.count)
@@ -78,7 +85,7 @@ package final class FreeTypeOutlineFont {
 
     package func glyph(for scalar: UInt32) throws -> GlyphID {
         try checkThread()
-        guard let face, scalar <= 0x10ffff, !(0xd800...0xdfff).contains(scalar) else {
+        guard !closed, scalar <= 0x10ffff, !(0xd800...0xdfff).contains(scalar) else {
             throw ContractError.invalid("Closed font or invalid Unicode scalar")
         }
         if let typography {
@@ -88,6 +95,7 @@ package final class FreeTypeOutlineFont {
             }
             return GlyphID(rawValue: id)
         }
+        guard let face else { throw ContractError.invalid("Closed font") }
         let glyph = FT_Get_Char_Index(face, FT_ULong(scalar))
         guard glyph > 0, glyph < resource.glyphCount, glyph <= UInt32(UInt16.max) else {
             throw ContractError.invalid("Pinned font has no mapped glyph")
@@ -97,7 +105,7 @@ package final class FreeTypeOutlineFont {
 
     package func observe(glyph: GlyphID, pointSize: DrawingPoints) throws -> Observation {
         try checkThread()
-        guard let face, glyph.rawValue > 0, UInt32(glyph.rawValue) < resource.glyphCount,
+        guard !closed, glyph.rawValue > 0, UInt32(glyph.rawValue) < resource.glyphCount,
               pointSize.value > 0, pointSize.value <= 4096 else {
             throw ContractError.invalid("Closed font, invalid glyph or point size")
         }
@@ -116,6 +124,7 @@ package final class FreeTypeOutlineFont {
             return Observation(advance: outline.advance, inkX: ink.minX, inkY: ink.minY,
                                inkWidth: ink.maxX - ink.minX, inkHeight: ink.maxY - ink.minY, path: collector.path)
         }
+        guard let face else { throw ContractError.invalid("Closed font") }
         let flags = FT_Int32(FT_LOAD_NO_SCALE | FT_LOAD_NO_HINTING | FT_LOAD_NO_BITMAP)
         guard FT_Load_Glyph(face, FT_UInt(glyph.rawValue), flags) == 0,
               let slot = face.pointee.glyph, slot.pointee.format == FT_GLYPH_FORMAT_OUTLINE else {
@@ -145,6 +154,7 @@ package final class FreeTypeOutlineFont {
         guard pthread_equal(owner, pthread_self()) != 0 else { throw ContractError.invalid("Font owner used from another thread") }
     }
     private func release() {
+        closed = true
         if let face { FT_Done_Face(face); self.face = nil }
         if let library { FT_Done_FreeType(library); self.library = nil }
         storage?.deallocate(); storage = nil

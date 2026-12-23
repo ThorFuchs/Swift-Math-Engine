@@ -212,7 +212,7 @@ Native output draws with one of three fonts, chosen with `MathFont` (`--font kat
 
 Both OpenType fonts draw `\textsf` and `\texttt` in IBM Plex Sans and IBM Plex Mono. All fonts are packaged and pinned by hash. IBM Plex comes unmodified from [IBM/plex](https://github.com/IBM/plex) under the SIL Open Font License.
 
-Apple platforms draw with Core Text and Quartz, Linux with FreeType, HarfBuzz and Cairo. Both read the same fonts and draw the same layouts: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev`, `libfontconfig-dev` and `pkg-config` (Debian and Ubuntu names). Text characters that the math fonts lack, such as `\text{試}`, are drawn with an installed font, found with Core Text or fontconfig (see `TextFallback`).
+The fonts are read, shaped and outlined by [Swift-Typography](https://github.com/ThorFuchs/Swift-Typography), with Core Text on Apple platforms and HarfBuzz and FreeType on Linux. Apple platforms draw with Quartz, Linux with Cairo. Both read the same fonts and draw the same layouts: CI checks every accepted input of the coverage corpus against the same golden drawings on both. On Linux, install `libfreetype-dev`, `libharfbuzz-dev`, `libcairo2-dev`, `libfontconfig-dev` and `pkg-config` (Debian and Ubuntu names). Text characters that the math fonts lack, such as `\text{試}`, are drawn with an installed font, found with Core Text or fontconfig (see `TextFallback`).
 
 ### Editor support
 
