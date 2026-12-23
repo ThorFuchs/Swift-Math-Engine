@@ -21,7 +21,7 @@ Wrote  quickstart-output/formula.pdf (3758 bytes)
 program. In your own package, depend on the engine by URL instead of by path:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.1.1")
+.package(url: "https://github.com/ThorFuchs/Swift-Math-Engine.git", from: "1.2.0")
 ```
 
 On Linux, install the native dependencies first (Debian and Ubuntu names):

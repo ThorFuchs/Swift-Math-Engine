@@ -43,7 +43,7 @@ echo '\frac{a}{b}' | swift-math render --format odf                             
 
 ### version
 
-Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.1.1 (KaTeX 0.19.1 input)`.
+Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.2.0 (KaTeX 0.19.1 input)`.
 
 ## Options
 

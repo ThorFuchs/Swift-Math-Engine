@@ -2,7 +2,9 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.2.0 (2026-12-23)
+
+The fonts this package ships are read and shaped by [Swift-Typography](https://github.com/ThorFuchs/Swift-Typography) 0.3.2 on every platform ([ADR 0005](Docs/ADR-0005-TYPOGRAPHY-BACKEND.md), #20). Math keeps the MATH table, KaTeX metrics, layout and fallback.
 
 ### Changed
 
@@ -10,6 +12,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 - Glyph lookup, advances and ink of the fonts this package ships come from Swift-Typography on every platform (migration step M2): its cmap lookup, `hmtx` advance, and as ink the box Core Text reports, the stored `glyf` box for TrueType and the control box for CFF. Output and goldens are unchanged.
 - Text in the pinned text faces (STIX Two Text, IBM Plex) is shaped by Swift-Typography on every platform (migration step M3), which shapes with HarfBuzz on Linux and Core Text on Apple platforms. The script is left to the backend (`TextScript.automatic`), as before. Ascent, descent and x-height come from the face's `hhea` and `OS/2` tables through Swift-Typography. On macOS and iOS these point values now match Linux exactly; some SVG numbers change in their last digits (12.3 instead of 12.299999999999999).
 - Linux opens FreeType only for installed fonts that draw text characters the shipped fonts lack (migration step M4); the package's own HarfBuzz module is gone. `libharfbuzz-dev` and `libfreetype-dev` stay build requirements, for Swift-Typography.
+
+### Compatibility
+
+The public Swift API, math layout, fonts and deployment targets are unchanged from 1.1.1. The native goldens of all three font sets render as recorded on Linux and macOS. SVG output changes in three ways: glyph contours no longer repeat a closing line before `Z`; KaTeX glyph coordinates move by at most 0.01 pt where implied TrueType midpoints had been truncated; and on macOS and iOS some text positions and sizes change in their last digits (12.3 instead of 12.299999999999999). The new dependency is Swift-Typography `.upToNextMinor(from: "0.3.2")`, and through it Swift-Fonts. The CLI reports version 1.2.0.
 
 ## 1.1.1 (2026-12-22)
 
