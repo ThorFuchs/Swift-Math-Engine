@@ -40,7 +40,7 @@ package final class FreeTypeEngine {
     private var kaTeX: FreeTypeKaTeXFonts?
     private var kaTeXSpaces: PreparedStyledTextSpaces?
     private var openType: [String: FreeTypeOpenTypeMath] = [:]
-    private var textFaces: [String: HarfBuzzTextFace] = [:]
+    private var textFaces: [String: TypographyTextFace] = [:]
     private var system: FreeTypeSystemFonts?
 
     package init() throws {
@@ -168,7 +168,7 @@ package final class FreeTypeEngine {
         let profile = LayoutProfile.openTypeSharedText
         let projection = try stage(.projection) { try SharedOpenTypeTextProjector().project(document, profile: profile) }
         let math = try openTypeMath(mathFace, profile)
-        var faces: [OpenTypeTextFace: HarfBuzzTextFace] = [:]
+        var faces: [OpenTypeTextFace: TypographyTextFace] = [:]
         for face in mathFace.textFaces { faces[face] = try textFace(face, size: size) }
         let closure = try stage(.resources) {
             try FontClosure(resolution: .openTypeSharedMathText(math.metrics.identity),
@@ -237,10 +237,10 @@ package final class FreeTypeEngine {
         openType[key] = owner
         return owner
     }
-    private func textFace(_ face: OpenTypeTextFace, size: DrawingPoints) throws -> HarfBuzzTextFace {
+    private func textFace(_ face: OpenTypeTextFace, size: DrawingPoints) throws -> TypographyTextFace {
         let key = face.rawValue + "@" + String(size.value)
         if let shaper = textFaces[key] { return shaper }
-        let shaper = try stage(.resources) { try HarfBuzzTextFace(bytes: OpenTypeMathResources.textData(face), face: face, size: size) }
+        let shaper = try stage(.resources) { try TypographyTextFace(bytes: OpenTypeMathResources.textData(face), face: face, size: size) }
         textFaces[key] = shaper
         return shaper
     }

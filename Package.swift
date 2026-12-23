@@ -38,7 +38,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0"),
         // Glyph contours of the pinned fonts (#20, migration step M1).
-        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.1"))
+        .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", .upToNextMinor(from: "0.3.2"))
     ],
     targets: [
         .target(name: "SwiftMathDigest", dependencies: [
@@ -115,7 +115,8 @@ package.products += [
 ]
 package.targets += [
     .target(name: "SwiftMathNativeContracts", dependencies: ["SwiftMathModel"]),
-    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathDigest"]),
+    .target(name: "SwiftMathAppleFonts", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathNativeContracts", "SwiftMathKaTeXResources", "SwiftMathOpenTypeResources", "SwiftMathDigest",
+        .product(name: "Typography", package: "Swift-Typography")]),
     .target(name: "SwiftMathNativeContractFixtures", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathKaTeXResources"]),
     .testTarget(name: "SwiftMathNativeContractTests", dependencies: ["SwiftMathModel", "SwiftMathNativeContracts", "SwiftMathContractFixtures", "SwiftMathNativeContractFixtures"]),
     .testTarget(name: "SwiftMathAppleFontsTests", dependencies: ["SwiftMathModel", "SwiftMathFontData", "SwiftMathCatalog", "SwiftMathAppleFonts", "SwiftMathOpenTypeResources"]),

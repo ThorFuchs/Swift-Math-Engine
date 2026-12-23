@@ -6,6 +6,7 @@ import Darwin
 import SwiftMathModel
 import SwiftMathFontData
 import SwiftMathNativeContracts
+import Typography
 
 /// Private native machinery for the forthcoming E-admitted production owner.
 /// No public closure/resource label is fabricated here. CGFont never leaves this
@@ -21,6 +22,8 @@ package final class OpenTypeNativeFace {
     /// (macOS ships STIX Two Math), so the CTFont verified once is kept and
     /// every size is a copy of it.
     private let verifiedFont: CTFont
+    /// The same pinned bytes as a Swift-Typography face: advances and ink (#20, M2).
+    private let typography: OutlineFace
     private var active = false
     private var closed = false
 
@@ -43,12 +46,19 @@ package final class OpenTypeNativeFace {
             // Eagerly check actual full CT envelope/MATH readback before trusting this face.
             let font = CTFontCreateWithFontDescriptor(descriptor, 1000, nil)
             try Self.verify(font, size: 1000, data: decoded)
-            return (decoded, cg, font)
+            let typography: OutlineFace
+            do {
+                typography = try OutlineFace(bytes: bytes, identity: SuppliedFaceIdentity(
+                    sha256: resource.binarySHA256.hex, faceIndex: resource.faceIndex, postScriptName: resource.postScriptName))
+            } catch {
+                throw ContractError.invalid("Swift-Typography refused the admitted font: \(error)")
+            }
+            return (decoded, cg, font, typography)
         }
         thread = pthread_self()
         var physical: UInt64 = 0
         guard pthread_threadid_np(nil,&physical) == 0 else { throw ContractError.invalid("Missing physical creating thread") }
-        creatingPhysicalThread = physical; data = face.0; graphicsFont = face.1; verifiedFont = face.2
+        creatingPhysicalThread = physical; data = face.0; graphicsFont = face.1; verifiedFont = face.2; typography = face.3
     }
 
     package func withFont(pointSize: DrawingPoints, providerRevision: String,
@@ -90,23 +100,28 @@ package final class OpenTypeNativeFace {
     private func measureUncached(_ glyph: GlyphID) throws -> OpenTypeGlyphMeasurement {
         let rawAdvance = try data.advance(of: glyph)
         var result: OpenTypeGlyphMeasurement?
-        _ = try withFont(pointSize: DrawingPoints(1000), providerRevision: "W17.C.opentype-native-face.v1") { font in
-            var native = CGGlyph(glyph.rawValue), advance = CGSize.zero
-            CTFontGetAdvancesForGlyphs(font, .horizontal, &native, &advance, 1)
-            let ink = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &native, nil, 1)
-            let scale = Double(data.resource.unitsPerEm) / Double(CTFontGetSize(font))
-            let observed = Double(advance.width) * scale
-            guard observed.isFinite, abs(observed - rawAdvance.value) <= 0.00001,
-                  advance.height == 0, [ink.minX, ink.minY, ink.width, ink.height].allSatisfy(\.isFinite),
-                  !ink.isNull, !ink.isInfinite else {
-                throw ContractError.invalid("Native/raw OpenType advance or outline disagreement")
-            }
-            result = try .init(glyph: glyph, advance: rawAdvance,
-                inkX: FontDesignUnits(Double(ink.minX) * scale), inkY: FontDesignUnits(Double(ink.minY) * scale),
-                inkWidth: FontDesignUnits(Double(ink.width) * scale), inkHeight: FontDesignUnits(Double(ink.height) * scale))
+        _ = try withFont(pointSize: DrawingPoints(1000), providerRevision: "W17.C.opentype-native-face.v1") { _ in
+            result = try typographyMeasurement(glyph, rawAdvance: rawAdvance)
         }
         guard let result else { throw ContractError.invalid("OpenType measurement callback did not return") }
         return result
+    }
+
+    /// Advance and ink of one glyph from Swift-Typography, in design units. Ink is what
+    /// Core Text reports: the stored `glyf` box for TrueType, the control box for CFF.
+    private func typographyMeasurement(_ glyph: GlyphID, rawAdvance: FontDesignUnits) throws -> OpenTypeGlyphMeasurement {
+        let outline: GlyphOutline
+        do { outline = try typography.outline(glyph: glyph.rawValue) } catch {
+            throw ContractError.invalid("Swift-Typography could not measure the glyph: \(error)")
+        }
+        guard outline.advance == rawAdvance.value else {
+            throw ContractError.invalid("Swift-Typography/raw OpenType advance disagreement")
+        }
+        let ink = typography.storedBounds(glyph: glyph.rawValue) ?? outline.controlBounds
+            ?? GlyphBounds(minX: 0, minY: 0, maxX: 0, maxY: 0)
+        return try .init(glyph: glyph, advance: rawAdvance,
+            inkX: FontDesignUnits(ink.minX), inkY: FontDesignUnits(ink.minY),
+            inkWidth: FontDesignUnits(ink.maxX - ink.minX), inkHeight: FontDesignUnits(ink.maxY - ink.minY))
     }
 
     /// One synchronous verified 1000pt font use for a finite selected inventory.
@@ -126,21 +141,9 @@ package final class OpenTypeNativeFace {
         }
         let advances = try glyphs.map { try data.advance(of:$0) }
         var observations: [OpenTypeGlyphMeasurement] = []
-        let receipt = try withFont(pointSize:DrawingPoints(1000),providerRevision:"W23.C.opentype-native-face.batch.v1") { font in
-            let scale = Double(data.resource.unitsPerEm)/Double(CTFontGetSize(font))
-            for (index,glyph) in glyphs.enumerated() {
-                var native = CGGlyph(glyph.rawValue), advance = CGSize.zero
-                CTFontGetAdvancesForGlyphs(font,.horizontal,&native,&advance,1)
-                let ink = CTFontGetBoundingRectsForGlyphs(font,.horizontal,&native,nil,1)
-                let observed = Double(advance.width)*scale, rawAdvance = advances[index]
-                guard observed.isFinite, abs(observed-rawAdvance.value) <= 0.00001,
-                      advance.height == 0, [ink.minX,ink.minY,ink.width,ink.height].allSatisfy(\.isFinite),
-                      !ink.isNull, !ink.isInfinite else {
-                    throw ContractError.invalid("Native/raw OpenType batch advance or outline disagreement")
-                }
-                observations.append(try .init(glyph:glyph,advance:rawAdvance,
-                    inkX:FontDesignUnits(Double(ink.minX)*scale),inkY:FontDesignUnits(Double(ink.minY)*scale),
-                    inkWidth:FontDesignUnits(Double(ink.width)*scale),inkHeight:FontDesignUnits(Double(ink.height)*scale)))
+        let receipt = try withFont(pointSize:DrawingPoints(1000),providerRevision:"W23.C.opentype-native-face.batch.v1") { _ in
+            for (index, glyph) in glyphs.enumerated() {
+                observations.append(try typographyMeasurement(glyph, rawAdvance: advances[index]))
             }
         }
         guard observations.count == glyphs.count else { throw ContractError.invalid("Incomplete OpenType batch measurement") }
@@ -199,13 +202,13 @@ private final class OpenTypeNativeFaceCache: @unchecked Sendable {
     private struct FaceKey: Hashable { let bytes: Data; let resource: FontResource; let mathSHA256: SwiftMathModel.SHA256Digest; let entries: Int }
     private struct GlyphKey: Hashable { let resource: FontResource; let glyph: GlyphID }
     private let lock = NSLock()
-    private var faces: [FaceKey: (OpenTypeFontData, CGFont, CTFont)] = [:]
+    private var faces: [FaceKey: (OpenTypeFontData, CGFont, CTFont, OutlineFace)] = [:]
     private var verifiedMath: [SwiftMathModel.SHA256Digest: [UInt8]] = [:]
     private var glyphs: [GlyphKey: OpenTypeGlyphMeasurement] = [:]
     private var receipts: [FontResource: FontUseReceipt] = [:]
 
     func face(bytes: Data, resource: FontResource, mathSHA256: SwiftMathModel.SHA256Digest, limits: OpenTypeDecodeLimits,
-              make: () throws -> (OpenTypeFontData, CGFont, CTFont)) throws -> (OpenTypeFontData, CGFont, CTFont) {
+              make: () throws -> (OpenTypeFontData, CGFont, CTFont, OutlineFace)) throws -> (OpenTypeFontData, CGFont, CTFont, OutlineFace) {
         let key = FaceKey(bytes: bytes, resource: resource, mathSHA256: mathSHA256, entries: limits.entries)
         lock.lock()
         if let cached = faces[key] { lock.unlock(); return cached }

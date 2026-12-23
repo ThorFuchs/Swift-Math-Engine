@@ -3,11 +3,11 @@ import XCTest
 import SwiftMathModel
 import SwiftMathOpenTypeResources
 
-final class HarfBuzzTextFaceTests: XCTestCase {
+final class TypographyTextFaceTests: XCTestCase {
     func testPinnedFacesShapeAndPreserveClusters() throws {
         for face in OpenTypeMathFace.stixTwo.textFaces {
             let data = try OpenTypeMathResources.stixTextData(face)
-            let owner = try HarfBuzzTextFace(bytes: data, face: face, size: DrawingPoints(20))
+            let owner = try TypographyTextFace(bytes: data, face: face, size: DrawingPoints(20))
             defer { try? owner.close() }
             let run = try owner.shape("office München")
             XCTAssertEqual(run.face, try face.resource())
@@ -31,7 +31,7 @@ final class HarfBuzzTextFaceTests: XCTestCase {
         for face in [OpenTypeTextFace.sansRegular, .sansBold, .sansItalic, .monoRegular] {
             let data = try OpenTypeMathResources.textData(face)
             let glyph = try FreeTypeOutlineFont(bytes: data, resource: face.resource()).glyph(for: 97).rawValue
-            let owner = try HarfBuzzTextFace(bytes: data, face: face, size: DrawingPoints(20))
+            let owner = try TypographyTextFace(bytes: data, face: face, size: DrawingPoints(20))
             defer { try? owner.close() }
             let run = try owner.shape("abc")
             XCTAssertEqual(run.face, try face.resource())
@@ -44,6 +44,6 @@ final class HarfBuzzTextFaceTests: XCTestCase {
     func testModifiedFontIdentityIsRefused() throws {
         var data = try OpenTypeMathResources.stixTextData(.regular)
         data[data.startIndex] ^= 1
-        XCTAssertThrowsError(try HarfBuzzTextFace(bytes: data, face: .regular, size: DrawingPoints(20)))
+        XCTAssertThrowsError(try TypographyTextFace(bytes: data, face: .regular, size: DrawingPoints(20)))
     }
 }

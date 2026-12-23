@@ -24,9 +24,12 @@ package final class FreeTypeOutlineFont {
     package let resource: FontResource
     /// Stored `glyf` header boxes, which CoreText reports as ink for TrueType faces.
     private let storedBoxes: [GlyphID: FT_BBox]?
-    /// The same verified bytes as a Swift-Typography face, the contour source of the
-    /// pinned fonts (#20, M1). Installed system fonts used for text fallback stay on FreeType.
+    /// The same verified bytes as a Swift-Typography face: glyph lookup, advances, ink and
+    /// contours of the pinned fonts (#20, M1 and M2). Installed system fonts used for text
+    /// fallback stay on FreeType.
     private let typography: OutlineFace?
+    /// The Swift-Typography face of a pinned font, for shaping; nil for an installed system font.
+    package var typographyFace: OutlineFace? { typography }
 
     package init(bytes: Data, resource: FontResource) throws {
         // Only an installed system font may be one face of a collection.
@@ -37,7 +40,8 @@ package final class FreeTypeOutlineFont {
             throw ContractError.invalid("FreeType font bytes or configuration do not match the admitted resource")
         }
         self.resource = resource
-        storedBoxes = bytes.starts(with: Array("ttcf".utf8)) ? nil : storedGlyphBoxes(bytes)
+        // Installed system fonts only; the pinned fonts' boxes come from Swift-Typography.
+        storedBoxes = system && !bytes.starts(with: Array("ttcf".utf8)) ? storedGlyphBoxes(bytes) : nil
         if system {
             typography = nil
         } else {
@@ -77,6 +81,13 @@ package final class FreeTypeOutlineFont {
         guard let face, scalar <= 0x10ffff, !(0xd800...0xdfff).contains(scalar) else {
             throw ContractError.invalid("Closed font or invalid Unicode scalar")
         }
+        if let typography {
+            guard let unicode = Unicode.Scalar(scalar), let id = typography.glyphID(for: unicode),
+                  UInt32(id) < resource.glyphCount else {
+                throw ContractError.invalid("Pinned font has no mapped glyph")
+            }
+            return GlyphID(rawValue: id)
+        }
         let glyph = FT_Get_Char_Index(face, FT_ULong(scalar))
         guard glyph > 0, glyph < resource.glyphCount, glyph <= UInt32(UInt16.max) else {
             throw ContractError.invalid("Pinned font has no mapped glyph")
@@ -89,6 +100,21 @@ package final class FreeTypeOutlineFont {
         guard let face, glyph.rawValue > 0, UInt32(glyph.rawValue) < resource.glyphCount,
               pointSize.value > 0, pointSize.value <= 4096 else {
             throw ContractError.invalid("Closed font, invalid glyph or point size")
+        }
+        if let typography {
+            let outline: GlyphOutline
+            do { outline = try typography.outline(glyph: glyph.rawValue) } catch {
+                throw ContractError.invalid("Swift-Typography could not load the glyph outline: \(error)")
+            }
+            // Ink as Core Text reports it: the stored `glyf` box for TrueType, the control box otherwise.
+            let ink = typography.storedBounds(glyph: glyph.rawValue) ?? outline.controlBounds
+                ?? GlyphBounds(minX: 0, minY: 0, maxX: 0, maxY: 0)
+            let collector = OutlineCollector(scale: pointSize.value / Double(resource.unitsPerEm))
+            for element in outline.path { _ = collector.append(element) }
+            collector.finish()
+            guard !collector.failed else { throw ContractError.invalid("Invalid or oversized glyph outline") }
+            return Observation(advance: outline.advance, inkX: ink.minX, inkY: ink.minY,
+                               inkWidth: ink.maxX - ink.minX, inkHeight: ink.maxY - ink.minY, path: collector.path)
         }
         let flags = FT_Int32(FT_LOAD_NO_SCALE | FT_LOAD_NO_HINTING | FT_LOAD_NO_BITMAP)
         guard FT_Load_Glyph(face, FT_UInt(glyph.rawValue), flags) == 0,
@@ -104,20 +130,6 @@ package final class FreeTypeOutlineFont {
             FT_Outline_Get_CBox(&outline, &box)
         }
         let collector = OutlineCollector(scale: pointSize.value / Double(resource.unitsPerEm))
-        if let typography {
-            let outline: GlyphOutline
-            do { outline = try typography.outline(glyph: glyph.rawValue) } catch {
-                throw ContractError.invalid("Swift-Typography could not load the glyph outline: \(error)")
-            }
-            guard outline.advance == Double(slot.pointee.advance.x) else {
-                throw ContractError.invalid("Swift-Typography and FreeType disagree on the advance")
-            }
-            for element in outline.path { _ = collector.append(element) }
-            collector.finish()
-            guard !collector.failed else { throw ContractError.invalid("Invalid or oversized glyph outline") }
-            return Observation(advance: outline.advance, inkX: Double(box.xMin), inkY: Double(box.yMin),
-                               inkWidth: Double(box.xMax - box.xMin), inkHeight: Double(box.yMax - box.yMin), path: collector.path)
-        }
         var functions = FT_Outline_Funcs(move_to: outlineMove, line_to: outlineLine,
                                          conic_to: outlineConic, cubic_to: outlineCubic, shift: 0, delta: 0)
         guard FT_Outline_Decompose(&outline, &functions, Unmanaged.passUnretained(collector).toOpaque()) == 0 else {
