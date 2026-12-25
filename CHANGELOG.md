@@ -2,6 +2,12 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+### Fixed
+
+- A name in the `macros` option now also replaces the builtins that the first expansion stage reads, as in KaTeX: the accents `\v`, `\'` and their kin, `\cdots`, `\underline` and `\TextOrMath`. Before, `macros: ["\\v": "a"]` left `\v` an accent.
+
 ## 1.2.0 (2026-12-23)
 
 The fonts this package ships are read and shaped by [Swift-Typography](https://github.com/ThorFuchs/Swift-Typography) 0.3.2 on every platform ([ADR 0005](Docs/ADR-0005-TYPOGRAPHY-BACKEND.md), #20). Math keeps the MATH table, KaTeX metrics, layout and fallback.

@@ -145,7 +145,8 @@ final class CompatibilityParser {
         let maxExpand = request.maxExpand == .max ? nil : request.maxExpand
         let expansion = !expandMacros ? nil
             : try TeXExpansionStage.expansion(authored, source: request.sources.primary, budgets: request.budgets,
-                                              maxExpand: maxExpand, globalGroup: request.globalGroup)
+                                              maxExpand: maxExpand, globalGroup: request.globalGroup,
+                                              optionMacros: Set(request.macros.keys))
         let tape = try expansion.map { expansion in try EquationTagStage.apply(KaTeXBuiltinMacroStage.expand(
                 expansion.tape,
                 budgets: request.budgets, display: request.mode == .display, macros: request.macros,

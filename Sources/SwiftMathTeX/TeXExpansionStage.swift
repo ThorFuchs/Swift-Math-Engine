@@ -62,7 +62,8 @@ package enum TeXExpansionStage {
         let lexer = TeXLexer(bytes: Array(text.utf8), tokenBudget: budgets.tokens)
         guard let tape = try? TeXParserTokenTape.scan(source: source, lexer: lexer),
               let expanded = try? expansion(tape, source: source, budgets: budgets, maxExpand: options.maxExpand,
-                                            globalGroup: options.globalGroup) else { return [:] }
+                                            globalGroup: options.globalGroup,
+                                            optionMacros: Set(options.macros.keys)) else { return [:] }
         return expanded.macros
     }
 
@@ -73,12 +74,12 @@ package enum TeXExpansionStage {
     /// Expansion failures are source failures at the token being expanded.
     static func expansion(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets,
                           maxExpand: Int? = TextMacroWorkBudget.pinnedReferenceMaxExpand,
-                          globalGroup: Bool = false) throws -> Expansion {
+                          globalGroup: Bool = false, optionMacros: Set<String> = []) throws -> Expansion {
         if isIdentity(tape) { return Expansion(tape: tape, macros: [:], expansions: 0) }
         var position = 0..<0
         do {
             return try expand(tape, source: source, budgets: budgets, maxExpand: maxExpand, globalGroup: globalGroup,
-                              position: &position)
+                              optionMacros: optionMacros, position: &position)
         } catch let failure as TeXFailure {
             throw failure
         } catch let failure as TextMacroWorkBudget.Failure where failure.dimension == .referenceMaxExpand {
@@ -93,9 +94,11 @@ package enum TeXExpansionStage {
     }
 
     private static func expand(_ tape: TeXParserTokenTape, source: SourceDocument, budgets: EngineBudgets,
-                               maxExpand: Int?, globalGroup: Bool, position: inout Range<Int>) throws -> Expansion {
+                               maxExpand: Int?, globalGroup: Bool, optionMacros: Set<String>,
+                               position: inout Range<Int>) throws -> Expansion {
         let state = try TextMacroFrontendState(source: source, budgets: budgets, parserTape: tape,
                                                maxExpand: maxExpand, globalGroup: globalGroup)
+        state.optionMacros = optionMacros
         var stream = TextMacroTokenStream()
         try state.push(state.references, onto: &stream)
         var tokens: [TeXToken] = [], spellings: [String] = []
@@ -203,8 +206,17 @@ package enum TeXExpansionStage {
             // A name let to a token reads as that token, at the name's place.
             let binding = state.letBinding(of: popped.spelling)
             var spelling = binding?.spelling ?? popped.spelling
-            if !inText, let accent = mathTextAccents[spelling] { spelling = accent }
             let token = popped
+            if optionMacros.contains(spelling),
+               mathTextAccents[spelling] != nil || spelling == "\\cdots" || spelling == "\\underline" {
+                // The macros option redefines this builtin: leave the name for
+                // the stage that expands those macros, as KaTeX looks them up
+                // before its own.
+                try emit(token, as: spelling)
+                textArgumentPending = false
+                continue
+            }
+            if !inText, let accent = mathTextAccents[spelling] { spelling = accent }
             if !inText, latin1Text.contains(spelling) {
                 for piece in ["\\text", "{", spelling, "}"] { try emit(token, as: piece) }
                 continue
