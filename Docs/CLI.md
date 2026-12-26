@@ -7,6 +7,8 @@ swift run swift-math version
 swift build -c release --product swift-math   # .build/release/swift-math
 ```
 
+A Homebrew package can install it as `mtc` as well; both names run the same program. [CLI-PROGRAMS.md](CLI-PROGRAMS.md) describes the finished programs.
+
 ## Commands
 
 ```text

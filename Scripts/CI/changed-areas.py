@@ -42,10 +42,12 @@ LINUX_GATES = [
     'Tools/Coverage/omml*', 'Tools/Coverage/OMMLProbe/*', 'Docs/Coverage/*omml*',
     'Tools/Coverage/odf*', 'Tools/Coverage/ODFProbe/*', 'Docs/Coverage/*odf*',
 ]
-# Never needed on macOS: documentation, repository housekeeping, the Linux checks.
+# Never needed on macOS: documentation, repository housekeeping, the Linux checks,
+# and the packaging of the finished programs, which cli-programs.yml checks itself.
 HOUSEKEEPING = [
     '*.md', 'LICENSE', 'NOTICE', '.gitignore', '.spi.yml',
     'Scripts/CI/crash-sites.py', 'Scripts/CI/changed-areas.py', 'Scripts/CI/docs.sh', 'Scripts/Docs/*',
+    'Scripts/CLI/*', 'ThirdParty/StaticLinux/*',
 ]
 
 
