@@ -4,7 +4,11 @@ import SwiftMathModel
 import SwiftMathDigest
 import Typography
 #if os(Linux)
+#if canImport(Glibc)
 import Glibc
+#else
+import Musl
+#endif
 #else
 import Darwin
 #endif

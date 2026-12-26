@@ -2,6 +2,16 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+### Added
+
+- `Scripts/CLI/package_cli.py` packs `swift-math` with its fonts and licenses for people without Swift: for macOS on Apple silicon, and for Linux on x86_64 and arm64 as one static program that needs no system libraries ([Docs/CLI-PROGRAMS.md](Docs/CLI-PROGRAMS.md)). The workflow `CLI programs` builds the archives and installs them on fresh systems; it publishes nothing. A Homebrew package can install the command under the short name `mtc` as well.
+
+### Changed
+
+- `SwiftMathFreeType` also compiles with musl, as Swift's static Linux SDK needs it.
+
 ## 1.2.1 (2026-12-26)
 
 ### Fixed
