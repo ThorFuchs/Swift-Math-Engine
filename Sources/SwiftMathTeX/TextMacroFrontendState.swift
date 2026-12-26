@@ -94,6 +94,9 @@ final class TextMacroFrontendState {
         let definition: TextMacroScannedDefinition
     }
     private var definitions: [InstalledDefinition] = []
+    /// The names the macros option defines. They hide the builtins of the same
+    /// name and are expanded after this stage.
+    var optionMacros: Set<String> = []
 
     convenience init(source: SourceDocument, budgets: EngineBudgets) throws {
         try SourceArchive(primary: source).validate(budgets: budgets)
@@ -213,7 +216,7 @@ final class TextMacroFrontendState {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
             if (builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)))
-                || (textMode && token.spelling == "\\TextOrMath") {
+                || (textMode && token.spelling == "\\TextOrMath" && !optionMacros.contains(token.spelling)) {
                 guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Macro expansion did not advance") }
                 continue
             }
@@ -484,7 +487,8 @@ final class TextMacroFrontendState {
     }
     func hasAuthoredDefinition(_ spelling: String) -> Bool { isAuthored(spelling) }
     private func isSelectedBuiltin(_ spelling: String) -> Bool {
-        ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(spelling)
+        if optionMacros.contains(spelling) { return false }
+        return ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(spelling)
     }
 
     /// Expand exactly one head. Nested expandafter operations use bounded

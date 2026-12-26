@@ -27,6 +27,28 @@ final class RenderOptionsTests: XCTestCase {
         XCTAssertThrowsError(try markup(#"\loop"#, .init(macros: [#"\loop"#: #"\loop"#])))
     }
 
+    /// The macros option replaces builtins the first expansion stage rewrites. Expectations read from KaTeX 0.19.1.
+    func testOptionMacrosReplaceAccentsAndExpandedBuiltins() throws {
+        let cases: [(source: String, macros: [String: String], same: String)] = [
+            (#"\v+1"#, [#"\v"#: "a"], "a+1"),
+            (#"\v{x}"#, [#"\v"#: "a"], "a{x}"),
+            (#"\'+1"#, [#"\'"#: "a"], "a+1"),
+            (#"\cdots+1"#, [#"\cdots"#: "a"], "a+1"),
+            (#"\underline{x}"#, [#"\underline"#: "a#1"], "ax"),
+            (#"\TextOrMath{x}{y}"#, [#"\TextOrMath"#: "a"], "a{x}{y}"),
+            (#"\let\w=\v\w"#, [#"\v"#: "a"], "a"),
+            (#"\text{\v+1}"#, [#"\v"#: "a"], #"\text{a+1}"#),
+            // A definition in the source wins, within its group.
+            (#"\def\v{b}\v"#, [#"\v"#: "a"], "b"),
+            (#"{\def\v{b}\v}\v"#, [#"\v"#: "a"], "{b}a"),
+            // Another macro leaves the accent alone.
+            (#"\v{x}"#, [#"\w"#: "a"], #"\check{x}"#)
+        ]
+        for (source, macros, same) in cases {
+            XCTAssertEqual(body(try markup(source, .init(macros: macros))), body(try markup(same, .init())), "\(source) \(macros)")
+        }
+    }
+
     func testInvalidOptionsAreRequestFailures() {
         for options in [RenderOptions(macros: ["RR": "x"]), RenderOptions(errorColor: "red"), RenderOptions(errorColor: "#12345")] {
             XCTAssertThrowsError(try markup("x", options)) { error in
