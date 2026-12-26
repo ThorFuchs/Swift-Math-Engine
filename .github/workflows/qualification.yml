@@ -16,11 +16,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qualification-${{ github.ref }}
-  # A newer commit cancels an older run on a pull request, never on main: each
-  # main run checks only that commit's change, so a cancelled one would leave
-  # its macOS checks undone.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   changes:
     name: Whether this change needs the qualification
@@ -37,9 +34,10 @@ jobs:
         run: python3 Scripts/CI/changed-areas.py
   build:
     name: Build probes (Xcode 27)
-    needs: changes
-    # Runs when the change needs it, and also when the decision failed.
-    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.qualification == 'true') }}
+    needs: [changes]
+    if: >-
+      ${{ !cancelled() &&
+          (needs.changes.result != 'success' || needs.changes.outputs.qualification != 'false') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -78,3 +76,18 @@ jobs:
           path: ${{ runner.temp }}/probes
       - name: Qualify
         run: bash Tools/Qualification/run.sh ${{ matrix.platform }} "$RUNNER_TEMP/probes/${{ matrix.platform }}.tar.gz"
+
+  platform-result:
+    name: Runtime results
+    needs: [changes, build, run]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require each applicable check
+        env:
+          PASSED: >-
+            ${{ needs.changes.result == 'success' &&
+                needs.build.result == (needs.changes.outputs.qualification == 'false' && 'skipped' || 'success') &&
+                needs.run.result == (needs.changes.outputs.qualification == 'false' && 'skipped' || 'success') }}
+        run: test "$PASSED" = true
