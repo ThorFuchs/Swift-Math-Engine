@@ -2,11 +2,15 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.2.1 (2026-12-26)
 
 ### Fixed
 
 - A name in the `macros` option now also replaces the builtins that the first expansion stage reads, as in KaTeX: the accents `\v`, `\'` and their kin, `\cdots`, `\underline` and `\TextOrMath`. Before, `macros: ["\\v": "a"]` left `\v` an accent.
+
+### Compatibility
+
+The public Swift API, fonts and deployment targets are unchanged from 1.2.0. Output changes only for formulas whose `macros` option redefines one of these builtins. The CLI reports version 1.2.1.
 
 ## 1.2.0 (2026-12-23)
 
