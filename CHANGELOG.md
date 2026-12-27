@@ -2,15 +2,25 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.3.0 (2026-12-27)
+
+`swift-math` describes itself to scripts and shells, and can be packed for people without Swift.
 
 ### Added
 
+- `swift-math capabilities --json` describes the commands, options and exit statuses, and `swift-math completions bash|zsh|fish` writes completions for `swift-math` and `mtc`. Both read the table that also parses the command line and writes the help.
+- `--diagnostics json` writes every message on standard error as one JSON object per line, with its code and span ([Docs/CLI.md](Docs/CLI.md)).
+- `swift-math --version --json`, `swift-math help COMMAND`, `COMMAND --help`, `--option=value`, and `--` before a file name that starts with a hyphen.
 - `Scripts/CLI/package_cli.py` packs `swift-math` with its fonts and licenses for people without Swift: for macOS on Apple silicon, and for Linux on x86_64 and arm64 as one static program that needs no system libraries ([Docs/CLI-PROGRAMS.md](Docs/CLI-PROGRAMS.md)). The workflow `CLI programs` builds the archives and installs them on fresh systems; it publishes nothing. A Homebrew package can install the command under the short name `mtc` as well.
 
 ### Changed
 
 - `SwiftMathFreeType` also compiles with musl, as Swift's static Linux SDK needs it.
+- `swift-math help` lists the commands; the options moved to `swift-math help check` and `swift-math help render`. Some messages about a wrong call read differently.
+
+### Compatibility
+
+The public Swift API, output, fonts and deployment targets are unchanged from 1.2.1, and so are the exit statuses of the CLI. The CLI reports version 1.3.0.
 
 ## 1.2.1 (2026-12-26)
 
