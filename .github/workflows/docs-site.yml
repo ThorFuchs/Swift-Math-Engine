@@ -58,12 +58,14 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          # Link tests render the actual landing page using the CLI version.
+          # Link tests render the actual landing page using the CLI version
+          # and the chemistry page from its catalogue.
           sparse-checkout: |
             Scripts/Docs
             Scripts/CI
             Docs/Site
             Sources/SwiftMathCLI
+            Sources/SwiftMathReference/Resources
           persist-credentials: false
       - name: Tests of the site scripts
         run: |
