@@ -1,0 +1,213 @@
+ce H2O
+ce Sb2O3
+ce H+
+ce CrO4^2-
+ce [AgCl2]-
+ce Y^99+
+ce Y^{99+}
+ce 2 H2O
+ce 0.5 H2O
+ce 1/2 H2O
+ce (1/2) H2O
+ce $n$ H2O
+ce ^{227}_{90}Th+
+ce ^227_90Th+
+ce ^{0}_{-1}n^{-}
+ce ^0_-1n-
+ce H{}^3HO
+ce H^3HO
+ce A -> B
+ce A <- B
+ce A <-> B
+ce A <--> B
+ce A <=> B
+ce A <=>> B
+ce A <<=> B
+ce A ->[H2O] B
+ce A ->[{text above}][{text below}] B
+ce A ->[$x$][$x_i$] B
+ce A <=>[\text{above}][\text{below}] B
+ce A <=>>[k1][k2] B
+ce A <-->[a][b] B
+ce (NH4)2S
+ce [\{(X2)3\}2]^3+
+ce CH4 + 2 $\left( \ce{O2 + 79/21 N2} \right)$
+ce H2(aq)
+ce CO3^2-_{(aq)}
+ce NaOH(aq,$\infty$)
+ce ZnS($c$)
+ce ZnS(\ca$c$)
+ce NO_x
+ce Fe^n+
+ce x Na(NH4)HPO4 ->[\Delta] (NaPO3)_x + x NH3 ^ + x H2O
+ce \mu-Cl
+ce [Pt(\eta^2-C2H4)Cl3]-
+ce \beta +
+ce ^40_18Ar + \gamma{} + \nu_e
+ce Fe(CN)_{$\frac{6}{2}$}
+ce X_{$i$}^{$x$}
+ce X_$i$
+ce $cis${-}[PtCl2(NH3)2]
+ce CuS($hP12$)
+ce {Gluconic Acid} + H2O2
+ce X_{{red}}
+ce {(+)}_589{-}[Co(en)3]Cl3
+ce C6H5-CHO
+ce A-B=C#D
+ce A\bond{-}B\bond{=}C\bond{#}D
+ce A\bond{1}B\bond{2}C\bond{3}D
+ce A\bond{~}B\bond{~-}C
+ce A\bond{~--}B\bond{~=}C\bond{-~-}D
+ce A\bond{...}B\bond{....}C
+ce A\bond{->}B\bond{<-}C
+ce KCr(SO4)2*12H2O
+ce KCr(SO4)2.12H2O
+ce KCr(SO4)2 * 12 H2O
+ce Fe^{II}Fe^{III}2O4
+ce OCO^{.-}
+ce NO^{(2.)-}
+ce Li^x_{Li,1-2x}Mg^._{Li,x}$V$'_{Li,x}Cl^x_{Cl}
+ce O''_{i,x}
+ce M^{..}_i
+ce $V$^{4'}_{Ti}
+ce V_{V,1}C_{C,0.8}$V$_{C,0.2}
+ce A + B
+ce A - B
+ce A = B
+ce A \pm B
+ce SO4^2- + Ba^2+ -> BaSO4 v
+ce A v B (v) -> B ^ B (^)
+ce NO^*
+ce 1s^2-N
+ce n-Pr
+ce iPr
+ce \ca Fe
+ce A, B; C
+ce Zn^2+ <=>[+ 2OH-][+ 2H+] $\underset{\text{amphoteres Hydroxid}}{\ce{Zn(OH)2 v}}$ <=>[+ 2OH-][+ 2H+] $\underset{\text{Hydroxozikat}}{\ce{[Zn(OH)4]^2-}}$
+ce \overset{+III}{Fe}2O3
+ce $K = \frac{[\ce{Hg^2+}][\ce{Hg}]}{[\ce{Hg2^2+}]}$
+ce Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-
+ce {}_{6}^{12}C
+ce 4 ^1_1H -> ^4_2He + 2 e+ + 2 \nu_e
+ce CH3-CH2-OH + 3 O2 -> 2 CO2 + 3 H2O
+ce NH4SH
+ce 2 H2S + 38 CH4 
+ce \color{red}{H2O}
+ce \frac{H2O}{H+}
+ce \underbrace{H2O}_{water}
+ce H2O_{(l)} <=> H+_{(aq)} + OH-_{(aq)}
+ce R-CO-O^-
+ce Äthanol
+ce C_nH_{2n+2}
+ce CO2 (g)
+pu 123 kJ
+pu 123 kJ//mol
+pu 1.2e3 kJ
+pu 1.2E3 kJ/mol
+pu 123 mm2
+pu 123 J s
+pu 123 J*s
+pu 123 kJ mol-1
+pu {123.456}
+pu 1,234.5 kJ
+pu 1-2 %
+pu 25 °C
+pu 3 \Ohm
+ce Ce^{IV}
+ce [Cd\{SC(NH2)2\}2].[Cr(SCN)4(NH3)2]2
+ce RNO2^{-.}
+ce $\mu$-Cl
+ce CO2 + C ->T[above][below] 2CO
+ce $A$ ->[\ce{+H2O}] $B$
+ce $A$ ->C[+H2O] $B$
+ce $A$ ->M[\alpha][\beta] $B$
+ce $A$ <->T[{Enclose spaces!}] $A'$
+ce CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(l)
+ce H2O &-> H+ + OH- \\ A & B
+ce \hline H2
+ce \color{red}{H2O} + A
+ce \color\red{H2O}
+ce \underset{red}{HgI2}
+ce X^{\color{red}{2}}_{\color{red}{2}}
+ce A \approx B
+ce A << B >> C
+ce A < B > C
+ce A=1
+ce 2$n$ H2O
+ce $2n-1$ H2O
+ce $(n+1)$ H2
+ce n/2 H2
+ce -2 A
+ce sp^3-C
+ce sp^2-sp^3
+ce d-orbital
+ce x-ray
+ce \alpha-D
+ce ... A...B
+ce A…B
+ce A–B
+ce pH = 7
+ce pOH, pKa
+ce Fe^{+II}
+ce Fe^+III
+ce +III
+ce V$_{O}$
+ce A_2^3_4
+ce A^2_3^4
+ce _2^3A
+ce A^
+ce A_
+ce A_\alpha
+ce A^\frac{1}{2}
+ce A_\frac{1}{2}
+ce A^\mathrm{x}
+ce CaCO3 v + CO2 ^
+ce H2O{}2
+ce A\, B\;C\:D\ E
+ce {a}{b}
+ce $\ce{H2O}$
+ce A/B|C~D
+ce ⟶ → ⇌
+ce B ≡ C
+ce 1.5e3 A
+ce H2(a,b)
+ce A,B,C
+ce (A, B, C), D
+ce A__B
+ce }{
+ce \bond{x}
+ce H₂O
+ce \frac{1}{2}
+ce [
+ce Ca^2+_{(aq)}
+ce NO3^-_{(aq)}
+ce ^{235}_{92}U + ^1_0n -> ^{92}_{36}Kr + ^{141}_{56}Ba + 3^1_0n
+ce \underbrace{H2O}
+pu 123.45 J/(mol K)
+pu 1234567.891234 m
+pu 12345,6789 m
+pu +-5 m
+pu 5 +- 2 m
+pu 1.2(3)e-4 kg
+pu 1.2(0.3)e{-4} kg
+pu 1.2x10^3 m
+pu 1.2 * 10^3 m
+pu 1.2 \times 10^{3} m
+pu 10^3 m
+pu 10^{-3} m^2
+pu m/s
+pu m//s^2
+pu kg*m*s^-2
+pu kg.m.s^{-2}
+pu {km}/{h}
+pu 25 ^oC
+pu 77 ^{o}F
+pu \mu m
+pu \Omega
+pu 5 \mu{}m
+pu $x$ m
+pu 
+pu (3 +- 1) m
+pu {a//b}//c
+pu \pm 3 m
+pu 3 m 

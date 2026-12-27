@@ -62,6 +62,7 @@ Rendering untrusted input is bounded in time and memory. Compatibility is measur
 Every formula above is drawn by this package's `swift-math` from KaTeX input, on Linux, with the KaTeX fonts ([`Scripts/Docs/showcase.sh`](Scripts/Docs/showcase.sh) makes them).
 
 - **All of KaTeX 0.19.1:** its 2,934 command forms, every example of its documentation and its environments (`aligned`, `pmatrix`, `cases`, `CD`, `array`, …), macros, `\def`, colours, boxes and Unicode input.
+- **Chemistry:** formulas, reactions and quantities in the notation of mhchem, such as `\ce{SO4^2- + Ba^2+ -> BaSO4 v}` and `\pu{123 kJ//mol}`, as KaTeX's mhchem extension reads them, without anything to load.
 - **Eight outputs from one parse:** Presentation MathML with its CSS, SVG, PDF, PNG, a SwiftUI view, native Typst math, and from 1.1.0 Office Math (OMML) for Word documents and formulas for OpenDocument files that LibreOffice edits.
 - **Three fonts:** the KaTeX fonts, STIX Two and IBM Plex, packaged and pinned by hash. The same layout on macOS, iOS and Linux, checked in CI against the same golden drawings.
 - **Safe for untrusted input:** time, memory and macro-expansion budgets on every render; links and HTML commands only when trusted, as in KaTeX.
@@ -280,7 +281,7 @@ There is one public source profile: KaTeX 0.19.1 input, read by one grammar ([AD
 
 The current release is `1.3.0`. The first stable release was `1.0.0`. The public API follows [semantic versioning](https://semver.org): a change that breaks it needs a new major version, and the [changelog](CHANGELOG.md) lists every change. Compatibility is measured against KaTeX 0.19.1 and its coverage corpus; it is not a claim of complete TeX or MathML compatibility.
 
-The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,456 examples of KaTeX's documentation that KaTeX accepts, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
+The coverage corpus of KaTeX 0.19.1 renders completely, as MathML and natively in all three fonts: 2,934 command forms, the 1,458 examples of KaTeX's documentation that KaTeX accepts, 204 chemical formulas and quantities, and 217 test fixtures. Of the 390 inputs from KaTeX 0.19.1's own tests, 388 render as in KaTeX, and none that those tests expect to fail is accepted. CI checks this on every push, and compares the KaTeX-fonts layout with KaTeX itself ([coverage](Docs/COVERAGE-PLAN.md)).
 
 The engine concerns mathematical notation and its presentation, not symbolic algebra or numerical equation solving.
 

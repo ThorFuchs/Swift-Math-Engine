@@ -20537,6 +20537,7 @@
 {"group": "doc", "key": "docs/support_table.md:214#0", "label": "\\cal", "source": "\\cal AaBb123", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:215#0", "label": "\\cancel", "source": "\\cancel{5}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:220#0", "label": "\\cases", "source": "{cases}", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:225#0", "label": "\\ce", "source": "\\ce{C6H5-CHO}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:227#0", "label": "\\centerdot", "source": "a\\centerdot b", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:230#0", "label": "\\cfrac", "source": "\\cfrac{2}{1+\\cfrac{2}{1+\\cfrac{2}{1}}}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:231#0", "label": "\\char", "source": "\\char\"263a", "modes": ["inline", "display"]}
@@ -20670,6 +20671,7 @@
 {"group": "doc", "key": "docs/support_table.md:859#0", "label": "\\pod", "source": "x \\pod a", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:872#0", "label": "\\projlim", "source": "\\projlim", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:874#0", "label": "\\providecommand", "source": "\\providecommand\\greet{\\text{Hello}} \\greet", "modes": ["inline", "display"]}
+{"group": "doc", "key": "docs/support_table.md:877#0", "label": "\\pu", "source": "\\pu{123 kJ//mol}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:883#0", "label": "\\Q", "source": "\\Bbb{Q}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:884#0", "label": "\\qquad", "source": "a\\qquad\\qquad{b}", "modes": ["inline", "display"]}
 {"group": "doc", "key": "docs/support_table.md:885#0", "label": "\\quad", "source": "a\\quad\\quad{b}", "modes": ["inline", "display"]}
@@ -22534,3 +22536,207 @@
 {"group": "katex-test", "key": "test/screenshotter/ss_data.yaml:Units", "label": "screenshot Units", "source": "\\begin{array}{ll}\n  \\mathrm H\\kern 1em\\mathrm H \\text{\\tiny (1em)}\n  & \\mathrm H\\kern 1ex\\mathrm H \\text{\\tiny (1ex)} \\\\\n  \\mathrm H{\\scriptstyle \\kern 1em}\\mathrm H \\text{\\tiny (ss 1em)}\n  & \\mathrm H{\\scriptstyle \\kern 1ex}\\mathrm H \\text{\\tiny (ss 1ex)} \\\\\n  \\mathrm H{\\small \\kern 1em}\\mathrm H \\text{\\tiny (sm 1em)}\n  & \\mathrm H{\\small \\kern 1ex}\\mathrm H \\text{\\tiny (sm 1ex)} \\\\\n  \\mathrm H\\mkern 18mu\\mathrm H \\text{\\tiny (18mu)}\n  & \\mathrm H\\kern 1cm\\mathrm H \\text{\\tiny (1cm)} \\\\\n  \\mathrm H{\\scriptstyle \\mkern 18mu}\\mathrm H \\text{\\tiny (ss 18mu)}\n  & \\mathrm H{\\scriptstyle \\kern 1cm}\\mathrm H \\text{\\tiny (ss 1cm)} \\\\\n  \\mathrm H{\\small \\mkern 18mu}\\mathrm H \\text{\\tiny (sm 18mu)}\n  & \\mathrm H{\\small \\kern 1cm}\\mathrm H \\text{\\tiny (sm 1cm)}\n\\end{array}\n", "modes": ["inline"]}
 {"group": "katex-test", "key": "test/screenshotter/ss_data.yaml:Verb", "label": "screenshot Verb", "source": "\\begin{array}{ll}\n  \\verb \\verb ,   & \\verb|\\verb  |, \\\\\n  \\verb* \\verb* , & \\verb*|\\verb* |, \\\\\n  \\verb!<x> & </y>! & \\scriptstyle\\verb|ss verb| \\\\\n  \\verb*!<x> & </y>! & \\small\\verb|sm verb| \\\\\n  \\verb|``---''~|\n\\end{array}\n", "modes": ["inline"]}
 {"group": "katex-test", "key": "test/screenshotter/ss_data.yaml:VerticalSpacing", "label": "screenshot VerticalSpacing", "source": "x^{\\Huge y}z", "modes": ["inline"]}
+{"group": "chemistry", "key": "cases.txt:1", "label": "\\ce H2O", "source": "\\ce{H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:2", "label": "\\ce Sb2O3", "source": "\\ce{Sb2O3}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:3", "label": "\\ce H+", "source": "\\ce{H+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:4", "label": "\\ce CrO4^2-", "source": "\\ce{CrO4^2-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:5", "label": "\\ce [AgCl2]-", "source": "\\ce{[AgCl2]-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:6", "label": "\\ce Y^99+", "source": "\\ce{Y^99+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:7", "label": "\\ce Y^{99+}", "source": "\\ce{Y^{99+}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:8", "label": "\\ce 2 H2O", "source": "\\ce{2 H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:9", "label": "\\ce 0.5 H2O", "source": "\\ce{0.5 H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:10", "label": "\\ce 1/2 H2O", "source": "\\ce{1/2 H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:11", "label": "\\ce (1/2) H2O", "source": "\\ce{(1/2) H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:12", "label": "\\ce $n$ H2O", "source": "\\ce{$n$ H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:13", "label": "\\ce ^{227}_{90}Th+", "source": "\\ce{^{227}_{90}Th+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:14", "label": "\\ce ^227_90Th+", "source": "\\ce{^227_90Th+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:15", "label": "\\ce ^{0}_{-1}n^{-}", "source": "\\ce{^{0}_{-1}n^{-}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:16", "label": "\\ce ^0_-1n-", "source": "\\ce{^0_-1n-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:17", "label": "\\ce H{}^3HO", "source": "\\ce{H{}^3HO}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:18", "label": "\\ce H^3HO", "source": "\\ce{H^3HO}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:19", "label": "\\ce A -> B", "source": "\\ce{A -> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:20", "label": "\\ce A <- B", "source": "\\ce{A <- B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:21", "label": "\\ce A <-> B", "source": "\\ce{A <-> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:22", "label": "\\ce A <--> B", "source": "\\ce{A <--> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:23", "label": "\\ce A <=> B", "source": "\\ce{A <=> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:24", "label": "\\ce A <=>> B", "source": "\\ce{A <=>> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:25", "label": "\\ce A <<=> B", "source": "\\ce{A <<=> B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:26", "label": "\\ce A ->[H2O] B", "source": "\\ce{A ->[H2O] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:27", "label": "\\ce A ->[{text above}][{text below}] B", "source": "\\ce{A ->[{text above}][{text below}] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:28", "label": "\\ce A ->[$x$][$x_i$] B", "source": "\\ce{A ->[$x$][$x_i$] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:29", "label": "\\ce A <=>[\\text{above}][\\text{below}] B", "source": "\\ce{A <=>[\\text{above}][\\text{below}] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:30", "label": "\\ce A <=>>[k1][k2] B", "source": "\\ce{A <=>>[k1][k2] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:31", "label": "\\ce A <-->[a][b] B", "source": "\\ce{A <-->[a][b] B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:32", "label": "\\ce (NH4)2S", "source": "\\ce{(NH4)2S}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:33", "label": "\\ce [\\{(X2)3\\}2]^3+", "source": "\\ce{[\\{(X2)3\\}2]^3+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:34", "label": "\\ce CH4 + 2 $\\left( \\ce{O2 + 79/21 N2} \\", "source": "\\ce{CH4 + 2 $\\left( \\ce{O2 + 79/21 N2} \\right)$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:35", "label": "\\ce H2(aq)", "source": "\\ce{H2(aq)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:36", "label": "\\ce CO3^2-_{(aq)}", "source": "\\ce{CO3^2-_{(aq)}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:37", "label": "\\ce NaOH(aq,$\\infty$)", "source": "\\ce{NaOH(aq,$\\infty$)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:38", "label": "\\ce ZnS($c$)", "source": "\\ce{ZnS($c$)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:39", "label": "\\ce ZnS(\\ca$c$)", "source": "\\ce{ZnS(\\ca$c$)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:40", "label": "\\ce NO_x", "source": "\\ce{NO_x}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:41", "label": "\\ce Fe^n+", "source": "\\ce{Fe^n+}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:42", "label": "\\ce x Na(NH4)HPO4 ->[\\Delta] (NaPO3)_x +", "source": "\\ce{x Na(NH4)HPO4 ->[\\Delta] (NaPO3)_x + x NH3 ^ + x H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:43", "label": "\\ce \\mu-Cl", "source": "\\ce{\\mu-Cl}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:44", "label": "\\ce [Pt(\\eta^2-C2H4)Cl3]-", "source": "\\ce{[Pt(\\eta^2-C2H4)Cl3]-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:45", "label": "\\ce \\beta +", "source": "\\ce{\\beta +}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:46", "label": "\\ce ^40_18Ar + \\gamma{} + \\nu_e", "source": "\\ce{^40_18Ar + \\gamma{} + \\nu_e}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:47", "label": "\\ce Fe(CN)_{$\\frac{6}{2}$}", "source": "\\ce{Fe(CN)_{$\\frac{6}{2}$}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:48", "label": "\\ce X_{$i$}^{$x$}", "source": "\\ce{X_{$i$}^{$x$}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:49", "label": "\\ce X_$i$", "source": "\\ce{X_$i$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:50", "label": "\\ce $cis${-}[PtCl2(NH3)2]", "source": "\\ce{$cis${-}[PtCl2(NH3)2]}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:51", "label": "\\ce CuS($hP12$)", "source": "\\ce{CuS($hP12$)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:52", "label": "\\ce {Gluconic Acid} + H2O2", "source": "\\ce{{Gluconic Acid} + H2O2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:53", "label": "\\ce X_{{red}}", "source": "\\ce{X_{{red}}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:54", "label": "\\ce {(+)}_589{-}[Co(en)3]Cl3", "source": "\\ce{{(+)}_589{-}[Co(en)3]Cl3}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:55", "label": "\\ce C6H5-CHO", "source": "\\ce{C6H5-CHO}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:56", "label": "\\ce A-B=C#D", "source": "\\ce{A-B=C#D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:57", "label": "\\ce A\\bond{-}B\\bond{=}C\\bond{#}D", "source": "\\ce{A\\bond{-}B\\bond{=}C\\bond{#}D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:58", "label": "\\ce A\\bond{1}B\\bond{2}C\\bond{3}D", "source": "\\ce{A\\bond{1}B\\bond{2}C\\bond{3}D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:59", "label": "\\ce A\\bond{~}B\\bond{~-}C", "source": "\\ce{A\\bond{~}B\\bond{~-}C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:60", "label": "\\ce A\\bond{~--}B\\bond{~=}C\\bond{-~-}D", "source": "\\ce{A\\bond{~--}B\\bond{~=}C\\bond{-~-}D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:61", "label": "\\ce A\\bond{...}B\\bond{....}C", "source": "\\ce{A\\bond{...}B\\bond{....}C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:62", "label": "\\ce A\\bond{->}B\\bond{<-}C", "source": "\\ce{A\\bond{->}B\\bond{<-}C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:63", "label": "\\ce KCr(SO4)2*12H2O", "source": "\\ce{KCr(SO4)2*12H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:64", "label": "\\ce KCr(SO4)2.12H2O", "source": "\\ce{KCr(SO4)2.12H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:65", "label": "\\ce KCr(SO4)2 * 12 H2O", "source": "\\ce{KCr(SO4)2 * 12 H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:66", "label": "\\ce Fe^{II}Fe^{III}2O4", "source": "\\ce{Fe^{II}Fe^{III}2O4}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:67", "label": "\\ce OCO^{.-}", "source": "\\ce{OCO^{.-}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:68", "label": "\\ce NO^{(2.)-}", "source": "\\ce{NO^{(2.)-}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:69", "label": "\\ce Li^x_{Li,1-2x}Mg^._{Li,x}$V$'_{Li,x}", "source": "\\ce{Li^x_{Li,1-2x}Mg^._{Li,x}$V$'_{Li,x}Cl^x_{Cl}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:70", "label": "\\ce O''_{i,x}", "source": "\\ce{O''_{i,x}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:71", "label": "\\ce M^{..}_i", "source": "\\ce{M^{..}_i}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:72", "label": "\\ce $V$^{4'}_{Ti}", "source": "\\ce{$V$^{4'}_{Ti}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:73", "label": "\\ce V_{V,1}C_{C,0.8}$V$_{C,0.2}", "source": "\\ce{V_{V,1}C_{C,0.8}$V$_{C,0.2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:74", "label": "\\ce A + B", "source": "\\ce{A + B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:75", "label": "\\ce A - B", "source": "\\ce{A - B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:76", "label": "\\ce A = B", "source": "\\ce{A = B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:77", "label": "\\ce A \\pm B", "source": "\\ce{A \\pm B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:78", "label": "\\ce SO4^2- + Ba^2+ -> BaSO4 v", "source": "\\ce{SO4^2- + Ba^2+ -> BaSO4 v}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:79", "label": "\\ce A v B (v) -> B ^ B (^)", "source": "\\ce{A v B (v) -> B ^ B (^)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:80", "label": "\\ce NO^*", "source": "\\ce{NO^*}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:81", "label": "\\ce 1s^2-N", "source": "\\ce{1s^2-N}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:82", "label": "\\ce n-Pr", "source": "\\ce{n-Pr}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:83", "label": "\\ce iPr", "source": "\\ce{iPr}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:84", "label": "\\ce \\ca Fe", "source": "\\ce{\\ca Fe}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:85", "label": "\\ce A, B; C", "source": "\\ce{A, B; C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:86", "label": "\\ce Zn^2+ <=>[+ 2OH-][+ 2H+] $\\underset{", "source": "\\ce{Zn^2+ <=>[+ 2OH-][+ 2H+] $\\underset{\\text{amphoteres Hydroxid}}{\\ce{Zn(OH)2 v}}$ <=>[+ 2OH-][+ 2H+] $\\underset{\\text{Hydroxozikat}}{\\ce{[Zn(OH)4]^2-}}$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:87", "label": "\\ce \\overset{+III}{Fe}2O3", "source": "\\ce{\\overset{+III}{Fe}2O3}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:88", "label": "\\ce $K = \\frac{[\\ce{Hg^2+}][\\ce{Hg}]}{[\\", "source": "\\ce{$K = \\frac{[\\ce{Hg^2+}][\\ce{Hg}]}{[\\ce{Hg2^2+}]}$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:89", "label": "\\ce Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]", "source": "\\ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:90", "label": "\\ce {}_{6}^{12}C", "source": "\\ce{{}_{6}^{12}C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:91", "label": "\\ce 4 ^1_1H -> ^4_2He + 2 e+ + 2 \\nu_e", "source": "\\ce{4 ^1_1H -> ^4_2He + 2 e+ + 2 \\nu_e}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:92", "label": "\\ce CH3-CH2-OH + 3 O2 -> 2 CO2 + 3 H2O", "source": "\\ce{CH3-CH2-OH + 3 O2 -> 2 CO2 + 3 H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:93", "label": "\\ce NH4SH", "source": "\\ce{NH4SH}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:94", "label": "\\ce 2 H2S + 38 CH4 ", "source": "\\ce{2 H2S + 38 CH4 }", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:95", "label": "\\ce \\color{red}{H2O}", "source": "\\ce{\\color{red}{H2O}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:96", "label": "\\ce \\frac{H2O}{H+}", "source": "\\ce{\\frac{H2O}{H+}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:97", "label": "\\ce \\underbrace{H2O}_{water}", "source": "\\ce{\\underbrace{H2O}_{water}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:98", "label": "\\ce H2O_{(l)} <=> H+_{(aq)} + OH-_{(aq)}", "source": "\\ce{H2O_{(l)} <=> H+_{(aq)} + OH-_{(aq)}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:99", "label": "\\ce R-CO-O^-", "source": "\\ce{R-CO-O^-}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:100", "label": "\\ce Äthanol", "source": "\\ce{Äthanol}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:101", "label": "\\ce C_nH_{2n+2}", "source": "\\ce{C_nH_{2n+2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:102", "label": "\\ce CO2 (g)", "source": "\\ce{CO2 (g)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:103", "label": "\\pu 123 kJ", "source": "\\pu{123 kJ}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:104", "label": "\\pu 123 kJ//mol", "source": "\\pu{123 kJ//mol}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:105", "label": "\\pu 1.2e3 kJ", "source": "\\pu{1.2e3 kJ}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:106", "label": "\\pu 1.2E3 kJ/mol", "source": "\\pu{1.2E3 kJ/mol}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:107", "label": "\\pu 123 mm2", "source": "\\pu{123 mm2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:108", "label": "\\pu 123 J s", "source": "\\pu{123 J s}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:109", "label": "\\pu 123 J*s", "source": "\\pu{123 J*s}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:110", "label": "\\pu 123 kJ mol-1", "source": "\\pu{123 kJ mol-1}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:111", "label": "\\pu {123.456}", "source": "\\pu{{123.456}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:112", "label": "\\pu 1,234.5 kJ", "source": "\\pu{1,234.5 kJ}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:114", "label": "\\pu 25 °C", "source": "\\pu{25 °C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:116", "label": "\\ce Ce^{IV}", "source": "\\ce{Ce^{IV}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:117", "label": "\\ce [Cd\\{SC(NH2)2\\}2].[Cr(SCN)4(NH3)2]2", "source": "\\ce{[Cd\\{SC(NH2)2\\}2].[Cr(SCN)4(NH3)2]2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:118", "label": "\\ce RNO2^{-.}", "source": "\\ce{RNO2^{-.}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:119", "label": "\\ce $\\mu$-Cl", "source": "\\ce{$\\mu$-Cl}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:120", "label": "\\ce CO2 + C ->T[above][below] 2CO", "source": "\\ce{CO2 + C ->T[above][below] 2CO}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:121", "label": "\\ce $A$ ->[\\ce{+H2O}] $B$", "source": "\\ce{$A$ ->[\\ce{+H2O}] $B$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:122", "label": "\\ce $A$ ->C[+H2O] $B$", "source": "\\ce{$A$ ->C[+H2O] $B$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:123", "label": "\\ce $A$ ->M[\\alpha][\\beta] $B$", "source": "\\ce{$A$ ->M[\\alpha][\\beta] $B$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:124", "label": "\\ce $A$ <->T[{Enclose spaces!}] $A'$", "source": "\\ce{$A$ <->T[{Enclose spaces!}] $A'$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:125", "label": "\\ce CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(l", "source": "\\ce{CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(l)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:128", "label": "\\ce \\color{red}{H2O} + A", "source": "\\ce{\\color{red}{H2O} + A}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:130", "label": "\\ce \\underset{red}{HgI2}", "source": "\\ce{\\underset{red}{HgI2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:131", "label": "\\ce X^{\\color{red}{2}}_{\\color{red}{2}}", "source": "\\ce{X^{\\color{red}{2}}_{\\color{red}{2}}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:132", "label": "\\ce A \\approx B", "source": "\\ce{A \\approx B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:133", "label": "\\ce A << B >> C", "source": "\\ce{A << B >> C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:134", "label": "\\ce A < B > C", "source": "\\ce{A < B > C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:135", "label": "\\ce A=1", "source": "\\ce{A=1}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:136", "label": "\\ce 2$n$ H2O", "source": "\\ce{2$n$ H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:137", "label": "\\ce $2n-1$ H2O", "source": "\\ce{$2n-1$ H2O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:138", "label": "\\ce $(n+1)$ H2", "source": "\\ce{$(n+1)$ H2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:139", "label": "\\ce n/2 H2", "source": "\\ce{n/2 H2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:140", "label": "\\ce -2 A", "source": "\\ce{-2 A}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:141", "label": "\\ce sp^3-C", "source": "\\ce{sp^3-C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:142", "label": "\\ce sp^2-sp^3", "source": "\\ce{sp^2-sp^3}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:143", "label": "\\ce d-orbital", "source": "\\ce{d-orbital}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:144", "label": "\\ce x-ray", "source": "\\ce{x-ray}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:145", "label": "\\ce \\alpha-D", "source": "\\ce{\\alpha-D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:146", "label": "\\ce ... A...B", "source": "\\ce{... A...B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:147", "label": "\\ce A…B", "source": "\\ce{A…B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:148", "label": "\\ce A–B", "source": "\\ce{A–B}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:149", "label": "\\ce pH = 7", "source": "\\ce{pH = 7}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:150", "label": "\\ce pOH, pKa", "source": "\\ce{pOH, pKa}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:151", "label": "\\ce Fe^{+II}", "source": "\\ce{Fe^{+II}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:152", "label": "\\ce Fe^+III", "source": "\\ce{Fe^+III}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:153", "label": "\\ce +III", "source": "\\ce{+III}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:154", "label": "\\ce V$_{O}$", "source": "\\ce{V$_{O}$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:155", "label": "\\ce A_2^3_4", "source": "\\ce{A_2^3_4}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:156", "label": "\\ce A^2_3^4", "source": "\\ce{A^2_3^4}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:157", "label": "\\ce _2^3A", "source": "\\ce{_2^3A}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:158", "label": "\\ce A^", "source": "\\ce{A^}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:159", "label": "\\ce A_", "source": "\\ce{A_}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:160", "label": "\\ce A_\\alpha", "source": "\\ce{A_\\alpha}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:161", "label": "\\ce A^\\frac{1}{2}", "source": "\\ce{A^\\frac{1}{2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:162", "label": "\\ce A_\\frac{1}{2}", "source": "\\ce{A_\\frac{1}{2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:163", "label": "\\ce A^\\mathrm{x}", "source": "\\ce{A^\\mathrm{x}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:164", "label": "\\ce CaCO3 v + CO2 ^", "source": "\\ce{CaCO3 v + CO2 ^}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:165", "label": "\\ce H2O{}2", "source": "\\ce{H2O{}2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:166", "label": "\\ce A\\, B\\;C\\:D\\ E", "source": "\\ce{A\\, B\\;C\\:D\\ E}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:167", "label": "\\ce {a}{b}", "source": "\\ce{{a}{b}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:168", "label": "\\ce $\\ce{H2O}$", "source": "\\ce{$\\ce{H2O}$}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:169", "label": "\\ce A/B|C~D", "source": "\\ce{A/B|C~D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:170", "label": "\\ce ⟶ → ⇌", "source": "\\ce{⟶ → ⇌}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:171", "label": "\\ce B ≡ C", "source": "\\ce{B ≡ C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:172", "label": "\\ce 1.5e3 A", "source": "\\ce{1.5e3 A}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:173", "label": "\\ce H2(a,b)", "source": "\\ce{H2(a,b)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:174", "label": "\\ce A,B,C", "source": "\\ce{A,B,C}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:175", "label": "\\ce (A, B, C), D", "source": "\\ce{(A, B, C), D}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:177", "label": "\\ce }{", "source": "\\ce{}{}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:179", "label": "\\ce H₂O", "source": "\\ce{H₂O}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:180", "label": "\\ce \\frac{1}{2}", "source": "\\ce{\\frac{1}{2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:181", "label": "\\ce [", "source": "\\ce{[}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:182", "label": "\\ce Ca^2+_{(aq)}", "source": "\\ce{Ca^2+_{(aq)}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:183", "label": "\\ce NO3^-_{(aq)}", "source": "\\ce{NO3^-_{(aq)}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:184", "label": "\\ce ^{235}_{92}U + ^1_0n -> ^{92}_{36}Kr", "source": "\\ce{^{235}_{92}U + ^1_0n -> ^{92}_{36}Kr + ^{141}_{56}Ba + 3^1_0n}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:186", "label": "\\pu 123.45 J/(mol K)", "source": "\\pu{123.45 J/(mol K)}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:187", "label": "\\pu 1234567.891234 m", "source": "\\pu{1234567.891234 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:188", "label": "\\pu 12345,6789 m", "source": "\\pu{12345,6789 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:189", "label": "\\pu +-5 m", "source": "\\pu{+-5 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:190", "label": "\\pu 5 +- 2 m", "source": "\\pu{5 +- 2 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:191", "label": "\\pu 1.2(3)e-4 kg", "source": "\\pu{1.2(3)e-4 kg}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:192", "label": "\\pu 1.2(0.3)e{-4} kg", "source": "\\pu{1.2(0.3)e{-4} kg}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:193", "label": "\\pu 1.2x10^3 m", "source": "\\pu{1.2x10^3 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:194", "label": "\\pu 1.2 * 10^3 m", "source": "\\pu{1.2 * 10^3 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:195", "label": "\\pu 1.2 \\times 10^{3} m", "source": "\\pu{1.2 \\times 10^{3} m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:196", "label": "\\pu 10^3 m", "source": "\\pu{10^3 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:197", "label": "\\pu 10^{-3} m^2", "source": "\\pu{10^{-3} m^2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:198", "label": "\\pu m/s", "source": "\\pu{m/s}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:199", "label": "\\pu m//s^2", "source": "\\pu{m//s^2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:200", "label": "\\pu kg*m*s^-2", "source": "\\pu{kg*m*s^-2}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:201", "label": "\\pu kg.m.s^{-2}", "source": "\\pu{kg.m.s^{-2}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:202", "label": "\\pu {km}/{h}", "source": "\\pu{{km}/{h}}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:203", "label": "\\pu 25 ^oC", "source": "\\pu{25 ^oC}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:204", "label": "\\pu 77 ^{o}F", "source": "\\pu{77 ^{o}F}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:205", "label": "\\pu \\mu m", "source": "\\pu{\\mu m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:206", "label": "\\pu \\Omega", "source": "\\pu{\\Omega}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:207", "label": "\\pu 5 \\mu{}m", "source": "\\pu{5 \\mu{}m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:209", "label": "\\pu ", "source": "\\pu{}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:210", "label": "\\pu (3 +- 1) m", "source": "\\pu{(3 +- 1) m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:211", "label": "\\pu {a//b}//c", "source": "\\pu{{a//b}//c}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:212", "label": "\\pu \\pm 3 m", "source": "\\pu{\\pm 3 m}", "modes": ["inline", "display"]}
+{"group": "chemistry", "key": "cases.txt:213", "label": "\\pu 3 m ", "source": "\\pu{3 m }", "modes": ["inline", "display"]}

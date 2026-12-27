@@ -36,6 +36,11 @@
       "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
     },
     {
+      "path": "Source/contrib/mhchem/mhchem.js",
+      "bytes": 67692,
+      "sha256": "2e59e02033d60c110e5ba70a42f9259c8597bb19dbd03c542e2e5860394376fd"
+    },
+    {
       "path": "Source/src/Parser.ts",
       "bytes": 39825,
       "sha256": "800a057a89dfc4825c55aad4d45d8003e6060a5fe86aff4f3f22688053b6eeb9"

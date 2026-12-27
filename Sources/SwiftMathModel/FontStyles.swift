@@ -80,6 +80,11 @@ package struct FontAtomRecipe: Codable, Hashable, Sendable {
 package enum FontStyleContract {
     package static let revision = "W09.FONTSTYLE.v1"
     package static let schemaVersion = 4
+    /// KaTeX draws \mathrm with Main-Regular. A symbol that has this face anyway,
+    /// such as ? or [, needs no font recipe there.
+    package static func isRomanAlready(role: AtomRole, variant: MathVariant, face: KaTeXAtomFace?) -> Bool {
+        role == .symbol && variant == .normal && (face == nil || face == .mainRegular)
+    }
     /// Closed immutable data; the early typed seam intentionally admits no font recipes until reviewed data is joined.
     package static let recipes: [FontAtomRecipe] = {
         guard let url = Bundle.module.url(forResource: "font-style-recipes", withExtension: "json"),

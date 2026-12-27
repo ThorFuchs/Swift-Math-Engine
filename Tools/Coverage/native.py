@@ -53,7 +53,7 @@ def report_gaps(results):
     """Inputs that the MathML ledger covers but a native backend does not draw,
     grouped by failure stage and message."""
     mathml = json.load(open(os.path.join(REPO, 'Docs', 'Coverage', 'ledger.json')))
-    group_name = {'surface': 'surfaces', 'doc': 'docs', 'fixture': 'fixtures', 'katex-test': 'katexTests'}
+    group_name = {'surface': 'surfaces', 'doc': 'docs', 'fixture': 'fixtures', 'katex-test': 'katexTests', 'chemistry': 'chemistry'}
     covered = {(g, r['key']) for g in group_name.values() for r in mathml.get(g, []) if r['status'] == 'covered'}
     wanted = {}
     for line in open(CORPUS):

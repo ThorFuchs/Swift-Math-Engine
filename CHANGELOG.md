@@ -2,6 +2,23 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+Chemical formulas: the engine reads `\ce` and `\pu`.
+
+### Added
+
+- `\ce{…}` draws chemical formulas and reactions and `\pu{…}` numbers with their units, in the notation of mhchem: `\ce{SO4^2- + Ba^2+ -> BaSO4 v}`, `\ce{^{227}_{90}Th+}`, `\ce{A <=>[k1][k2] B}`, `\pu{123 kJ//mol}`. They are a Swift port of the mhchem extension of KaTeX 0.19.1 and always on, in every output, in macros and in the editor support. `\tripledash`, which the extension also defines, draws its dashed bond. A formula that defines `\ce` or `\pu` itself, or gets them from the `macros` option, keeps its own definition. Office Math, Typst and OpenDocument report an approximation where the format has no counterpart to an invisible box that mhchem uses to align a script.
+- The bundled KaTeX reference has the documentation's two examples of them.
+
+### Fixed
+
+- `\mathrm` also accepts `?`, `!`, brackets, braces and characters beyond ASCII that KaTeX reads as text, such as the micro sign in `\mathrm{µm}`.
+
+### Compatibility
+
+The public Swift API, fonts and deployment targets are unchanged from 1.3.0, and so is the output of every formula that 1.3.0 accepts. `\ce` and `\pu` without a definition were errors before.
+
 ## 1.3.0 (2026-12-27)
 
 `swift-math` describes itself to scripts and shells, and can be packed for people without Swift.

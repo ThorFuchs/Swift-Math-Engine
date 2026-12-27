@@ -17,16 +17,30 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const KATEX = path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1');
 const OUT = path.join(ROOT, 'Sources', 'SwiftMathLanguageService', 'Resources', 'katex-commands.json');
 
+const MHCHEM_NOTES = {
+  '\\ce': 'A chemical formula or reaction in the notation of mhchem',
+  '\\pu': 'A number with its unit in the notation of mhchem',
+};
+
 function tables() {
   const anchor = 'const functions = _functions;';
   let code = fs.readFileSync(path.join(KATEX, 'Distribution', 'katex.js'), 'utf8');
   if (code.split(anchor).length !== 2) throw new Error('katex.js changed: anchor not found once');
-  code = code.replace(anchor, anchor + '\nglobalThis.__tables = { _functions, _macros, symbols, _environments };');
+  code = code.replace(anchor, anchor + '\nglobalThis.__tables = { _functions, _macros, symbols, _environments, mhchem: new Set() };');
   const sandbox = { globalThis: {}, self: {}, window: undefined, document: undefined, console };
   sandbox.globalThis = sandbox;
   const module = { exports: {} };
   vm.runInNewContext(code, Object.assign(sandbox, { module, exports: module.exports }));
   if (!sandbox.__tables) throw new Error('KaTeX tables not exported');
+  // KaTeX's mhchem extension, which the engine has built in, adds \ce and \pu to the macros.
+  const imported = 'import katex from "katex";';
+  const mhchem = fs.readFileSync(path.join(KATEX, 'Source', 'contrib', 'mhchem', 'mhchem.js'), 'utf8').replace(/^\uFEFF/, '');
+  if (mhchem.split(imported).length !== 2) throw new Error('mhchem.js changed: import not found once');
+  vm.runInNewContext(mhchem.replace(imported, ''), { katex: { __defineMacro: (name, body) => {
+    // A macro in JavaScript does not show its arguments; both take one.
+    sandbox.__tables._macros[name] = body;
+    if (typeof body === 'function') sandbox.__tables.mhchem.add(name);
+  } } });
   return sandbox.__tables;
 }
 
@@ -134,7 +148,7 @@ function macroArgs(body, resolve) {
 }
 
 function main() {
-  const { _functions, _macros, symbols, _environments } = tables();
+  const { _functions, _macros, symbols, _environments, mhchem } = tables();
   const docs = supportTable(), where = sections(), uses = usage();
   const commands = new Map();
   const entry = name => {
@@ -168,7 +182,7 @@ function main() {
     const e = entry(name);
     if (e.kind) continue;
     e.kind = 'macro';
-    const n = macroArgs(body, function resolve(target, depth = 0) {
+    const n = mhchem.has(name) ? 1 : macroArgs(body, function resolve(target, depth = 0) {
       if (_functions[target]) return _functions[target].numArgs || 0;
       const next = _macros[target];
       return depth < 4 && typeof next === 'string' ? macroArgs(next, t => resolve(t, depth + 1)) : null;
@@ -200,7 +214,9 @@ function main() {
       if (e.class) out.class = e.class;
       if (where.has(e.name)) out.section = where.get(e.name);
       if (row && row.example && e.kind !== 'unsupported') out.example = row.example;
-      if (row && row.note) out.note = row.note;
+      // The page's note on these says that KaTeX needs the extension for them.
+      if (MHCHEM_NOTES[e.name]) out.note = MHCHEM_NOTES[e.name];
+      else if (row && row.note) out.note = row.note;
       if (uses.get(e.name) && e.kind !== 'unsupported') out.uses = uses.get(e.name);
       return out;
     })

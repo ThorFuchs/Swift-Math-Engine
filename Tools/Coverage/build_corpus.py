@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Regenerate Tools/Coverage/corpus.jsonl from the census, the documentation, the fixtures,
-KaTeX's own tests and the hand probes, and Tools/Coverage/rejected.jsonl from the inputs
+KaTeX's own tests, the chemical formulas and the hand probes, and Tools/Coverage/rejected.jsonl from the inputs
 KaTeX's tests expect it to reject.
 
-Needs node and PyYAML. Every input is checked against the pinned KaTeX 0.19.1 distribution, and
+Needs node and PyYAML. Every input is checked against the pinned KaTeX 0.19.1 distribution with its mhchem extension, and
 only inputs that KaTeX accepts are kept, each with the modes in which it is accepted.
-Run this only when the census, the fixtures, KaTeX's tests, the hand probes or the probe rules change;
+Run this only when the census, the fixtures, KaTeX's tests, the chemical formulas, the hand probes or the probe rules change;
 the gate itself (run.sh) uses the committed corpus and needs no node.
 
 Usage: python3 Tools/Coverage/build_corpus.py
@@ -15,6 +15,7 @@ import collections, glob, gzip, hashlib, html, json, os, re, subprocess, sys, te
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 KATEX = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Distribution', 'katex.js')
+MHCHEM = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Source', 'contrib', 'mhchem', 'mhchem.js')
 KATEX_TESTS = os.path.join(ROOT, 'ThirdParty', 'KaTeX-0.19.1', 'Source', 'test')
 
 def documented_forms():
@@ -98,6 +99,12 @@ def katex_tests():
                           source=value['tex'], modes=['display' if value.get('display') else 'inline']))
     return cases, rejected
 
+def chemistry():
+    """Every argument of \\ce and \\pu in Tools/Chemistry/cases.txt."""
+    for n, line in enumerate(open(os.path.join(HERE, '..', 'Chemistry', 'cases.txt'), encoding='utf-8'), 1):
+        command, argument = line.rstrip('\n').split(' ', 1)
+        yield dict(group='chemistry', key=f'cases.txt:{n}', label=f'\\{command} {argument}'[:40], source=f'\\{command}{{{argument}}}')
+
 def generated_probes(ns, s, cond):
     shape = (cond or {}).get('argumentShape') or {}
     req = shape.get('required') or shape.get('literalNumArgs') or 0
@@ -146,6 +153,7 @@ def katex_accepts(cases):
     script = r'''
 const katex = require(process.argv[1]);
 const fs = require('fs');
+new Function('katex', fs.readFileSync(process.argv[4], 'utf8').replace(/^\uFEFF/, '').replace('import katex from "katex";', ''))(katex);
 const pairs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const out = pairs.map(([s, m]) => { try { katex.renderToString(s, {displayMode: m === 'display', throwOnError: true,
   strict: 'ignore', trust: false, maxExpand: 1000, macros: {}, output: 'mathml'}); return true; } catch (e) { return false; } });
@@ -153,7 +161,7 @@ fs.writeFileSync(process.argv[3], JSON.stringify(out));'''
     with tempfile.TemporaryDirectory() as tmp:
         src, dst = os.path.join(tmp, 'pairs.json'), os.path.join(tmp, 'accepted.json')
         json.dump(pairs, open(src, 'w'))
-        subprocess.run(['node', '-e', script, KATEX, src, dst], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # \show and \message print
+        subprocess.run(['node', '-e', script, KATEX, src, dst, MHCHEM], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # \show and \message print
         accepted = {p for p, ok in zip(pairs, json.load(open(dst))) if ok}
     for c in cases:
         c['modes'] = [m for m in c.get('modes', ['inline', 'display']) if (c['source'], m) in accepted]
@@ -181,7 +189,7 @@ def main():
         if c['source'] not in known:
             known.add(c['source']); docs.append(c)
     tests, rejected = katex_tests()
-    cases += docs + list(fixtures()) + tests
+    cases += docs + list(fixtures()) + tests + list(chemistry())
     katex_accepts(cases)
     katex_accepts(rejected)
     for c in cases:

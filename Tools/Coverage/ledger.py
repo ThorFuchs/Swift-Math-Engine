@@ -20,7 +20,7 @@ TARGETS = {'mathml': ('ledger.json', None),
            'native-katex-fonts': ('ledger-native-katex-fonts.json', 'kaTeXFonts'),
            'native-opentype': ('ledger-native-opentype.json', 'stixTwo'),
            'native-ibm-plex': ('ledger-native-ibm-plex.json', 'ibmPlex')}
-GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'))
+GROUPS = (('surface', 'surfaces'), ('doc', 'docs'), ('fixture', 'fixtures'), ('katex-test', 'katexTests'), ('chemistry', 'chemistry'))
 
 def evaluate(results_path, backend):
     ok, failures = {}, collections.Counter()
