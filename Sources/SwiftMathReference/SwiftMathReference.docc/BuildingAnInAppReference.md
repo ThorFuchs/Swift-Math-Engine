@@ -25,6 +25,23 @@ for page in catalogue.pages {
 
 ``ReferenceExample/mode`` is the style KaTeX's page shows an example in; render it the same way.
 
+### Add chemistry and units
+
+KaTeX's documentation has one example each of `\ce` and `\pu`. ``ReferenceCatalogue/chemistry`` explains the whole notation. Its examples have a ``ReferenceExample/explanation``, a sentence or two of Markdown with code spans. A page of one catalogue fits into another, so one list can show both:
+
+```swift
+import SwiftMathReference
+
+let katex = ReferenceCatalogue.katexDocumentation
+let catalogue = ReferenceCatalogue(
+    katexVersion: katex.katexVersion,
+    pages: katex.pages + ReferenceCatalogue.chemistry.pages)
+
+for example in catalogue.examples(using: #"\pu"#) {
+    print(example.source, example.explanation ?? "")
+}
+```
+
 ### Show it in SwiftUI
 
 The catalogue is data only. An app draws each example with the product it uses for formulas, for example `SwiftMathSwiftUI`:

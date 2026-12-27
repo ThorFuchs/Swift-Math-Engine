@@ -24,6 +24,12 @@ struct ExampleCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             formulas
+            if let explanation = example.explanationText {
+                Text(explanation)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             HStack(alignment: .center, spacing: 10) {
                 TextField("TeX", text: Binding(get: { source }, set: { model.setSource($0, of: example) }), axis: .vertical)
                     .font(.system(.callout, design: .monospaced))

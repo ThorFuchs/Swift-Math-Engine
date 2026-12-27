@@ -185,6 +185,14 @@ struct HomeView: View {
         Stat(value: "\(model.catalogue.pages.reduce(0) { $0 + $1.sections.count })", label: "sections", symbol: "list.bullet.rectangle")
     }
 
+    private func text(for page: Catalogue.Page) -> String {
+        let examples = page.sections.reduce(0) { $0 + $1.count }
+        if page.id == Catalogue.Page.chemistryID {
+            return "Formulas, reactions and quantities with \\ce and \\pu: \(examples) explained examples."
+        }
+        return "\(examples) examples in \(page.sections.count) sections from KaTeX \(model.catalogue.katexVersion)."
+    }
+
     private var tiles: some View {
         GlassEffectContainer(spacing: 16) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: 16)], spacing: 16) {
@@ -198,8 +206,7 @@ struct HomeView: View {
                     model.selection = .section(page: "functions", index: 0)
                 }
                 ForEach(model.catalogue.pages) { page in
-                    Tile(title: page.title, symbol: page.id == "table" ? "tablecells" : "function",
-                         text: "\(page.sections.reduce(0) { $0 + $1.count }) examples in \(page.sections.count) sections from KaTeX \(model.catalogue.katexVersion).") {
+                    Tile(title: page.title, symbol: page.symbol, text: text(for: page)) {
                         model.selection = .section(page: page.id, index: 0)
                     }
                 }
@@ -307,6 +314,8 @@ enum Showcase {
              source: #"i\hbar\frac{\partial}{\partial t}\Psi(\mathbf{r},t) = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r},t)\right]\Psi(\mathbf{r},t)"#),
         Item(title: "A commutative diagram",
              source: #"\begin{CD} A @>f>> B \\ @VgVV @VVhV \\ C @>>k> D \end{CD}"#),
+        Item(title: "A precipitation reaction",
+             source: #"\ce{SO4^2- + Ba^2+ -> BaSO4 v}"#),
         Item(title: "A continued fraction",
              source: #"\phi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}"#),
         Item(title: "Cases",

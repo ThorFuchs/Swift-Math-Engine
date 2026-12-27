@@ -41,6 +41,7 @@ render cases katex '|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{oth
 render diagram katex '\begin{CD} A @>f>> B \\ @VgVV @VVhV \\ C @>>k> D \end{CD}'
 render fraction katex '\phi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}'
 render braces katex '\underbrace{\color{#0969da}{a + b} + \cdots + \color{#cf222e}{y + z}}_{26\ \text{letters}} \xrightarrow{\ \text{sum}\ } \boxed{S}'
+render chemistry katex '\ce{Zn^2+ <=>[+ 2OH-][+ 2H+] Zn(OH)2 v <=>[+ 2OH-][+ 2H+] [Zn(OH)4]^2-}'
 
 # One formula in each of the three fonts.
 zeta='\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}}, \quad f'"'"'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}'

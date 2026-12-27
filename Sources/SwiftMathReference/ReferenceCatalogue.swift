@@ -8,14 +8,18 @@ import Foundation
 /// corpus by `Tools/Reference/make_catalogue.py`. Apps use it as an in-app
 /// reference: the SwiftMath Gallery shows it whole, and an editor can show
 /// the examples that use the command under the cursor.
+///
+/// ``chemistry`` is a second catalogue, written for the engine: every form of
+/// `\ce` and `\pu`, with a sentence on each example.
 public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
     /// The KaTeX version whose documentation the examples come from.
     public let katexVersion: String
     /// The documentation pages, in the order KaTeX's site lists them.
     public let pages: [Page]
 
-    /// A catalogue of these pages. Apps use ``katexDocumentation``; this
-    /// initializer is for previews and tests.
+    /// A catalogue of these pages. Apps use ``katexDocumentation`` and
+    /// ``chemistry``, or join their pages in a catalogue of their own; this
+    /// initializer also is for previews and tests.
     ///
     /// - Parameters:
     ///   - katexVersion: The KaTeX version the examples come from.
@@ -27,11 +31,12 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
 
     /// One documentation page.
     public struct Page: Decodable, Hashable, Sendable, Identifiable {
-        /// A short, stable name: `functions` or `table`.
+        /// A short, stable name: `functions`, `table` or `chemistry`.
         public let id: String
-        /// The page's title on katex.org.
+        /// The page's title, on katex.org for a page from there.
         public let title: String
-        /// The page's Markdown file in KaTeX's repository.
+        /// The page's Markdown file in KaTeX's repository, or for chemistry
+        /// the directory of the extension that defines the commands.
         public let file: String
         /// The page's `##` sections, in order.
         public let sections: [Section]
@@ -50,9 +55,13 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
             self.sections = sections
         }
 
-        /// The page on katex.org.
+        /// The page on katex.org, or for chemistry KaTeX's mhchem extension
+        /// on GitHub.
         public var webURL: URL? {
-            URL(string: "https://katex.org/docs/" + file.replacingOccurrences(of: ".md", with: ".html"))
+            if file.hasPrefix("contrib/") {
+                return URL(string: "https://github.com/KaTeX/KaTeX/tree/main/" + file)
+            }
+            return URL(string: "https://katex.org/docs/" + file.replacingOccurrences(of: ".md", with: ".html"))
         }
     }
 
@@ -102,8 +111,12 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         public let source: String
         /// The style the page shows it in.
         public let mode: MathMode
-        /// Its line in the page's Markdown file.
+        /// Its line in the page's Markdown file, or 0 for an example that
+        /// comes from no file.
         public let line: Int
+        /// What the example shows, in a sentence or two of Markdown with code
+        /// spans. KaTeX's own pages have none.
+        public let explanation: String?
 
         /// An example with this source.
         ///
@@ -111,23 +124,50 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
         ///   - source: The TeX source.
         ///   - mode: The style the page shows it in.
         ///   - line: Its line in the page's Markdown file.
-        public init(source: String, mode: MathMode, line: Int) {
+        ///   - explanation: What the example shows, in Markdown.
+        public init(source: String, mode: MathMode, line: Int, explanation: String? = nil) {
             self.source = source
             self.mode = mode
             self.line = line
+            self.explanation = explanation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case source, mode, line, explanation
+        }
+
+        /// An example from a catalogue's JSON, where the line and the
+        /// explanation may be missing.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: A `DecodingError` when the source or the mode is missing.
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            source = try container.decode(String.self, forKey: .source)
+            mode = try container.decode(MathMode.self, forKey: .mode)
+            line = try container.decodeIfPresent(Int.self, forKey: .line) ?? 0
+            explanation = try container.decodeIfPresent(String.self, forKey: .explanation)
         }
     }
 
     /// The catalogue of KaTeX 0.19.1's documentation, read once from the
     /// module's resources.
-    public static let katexDocumentation: ReferenceCatalogue = {
-        guard let url = Bundle.module.url(forResource: "catalogue", withExtension: "json"),
+    public static let katexDocumentation = load("catalogue")
+
+    /// The notation of `\ce` and `\pu`, chemical formulas and quantities: one
+    /// page of examples, each with an ``Example/explanation``. KaTeX's own
+    /// documentation has only one example of each command. Read once from the
+    /// module's resources.
+    public static let chemistry = load("chemistry")
+
+    private static func load(_ resource: String) -> ReferenceCatalogue {
+        guard let url = Bundle.module.url(forResource: resource, withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let catalogue = try? JSONDecoder().decode(ReferenceCatalogue.self, from: data) else {
             return ReferenceCatalogue(katexVersion: "", pages: [])
         }
         return catalogue
-    }()
+    }
 
     /// The examples of one section of a page, with their identities.
     ///
@@ -144,7 +184,7 @@ public struct ReferenceCatalogue: Decodable, Hashable, Sendable {
             for (e, example) in group.examples.enumerated() {
                 result.append(ReferenceExample(id: "\(page.id)/\(index)/\(g)/\(e)", source: example.source,
                                                mode: example.mode, page: page.id, section: section.title,
-                                               group: group.title))
+                                               group: group.title, explanation: example.explanation))
             }
         }
         return result
@@ -208,6 +248,8 @@ public struct ReferenceExample: Identifiable, Hashable, Sendable {
     public let section: String
     /// The title of its group, or empty.
     public let group: String
+    /// What the example shows, in Markdown with code spans, or `nil`.
+    public let explanation: String?
 
     /// An example with this identity and source. The catalogue makes these;
     /// this initializer is for previews and tests.
@@ -219,12 +261,15 @@ public struct ReferenceExample: Identifiable, Hashable, Sendable {
     ///   - page: The id of its page.
     ///   - section: The title of its section.
     ///   - group: The title of its group, or empty.
-    public init(id: String, source: String, mode: MathMode, page: String, section: String, group: String) {
+    ///   - explanation: What the example shows, in Markdown.
+    public init(id: String, source: String, mode: MathMode, page: String, section: String, group: String,
+                explanation: String? = nil) {
         self.id = id
         self.source = source
         self.mode = mode
         self.page = page
         self.section = section
         self.group = group
+        self.explanation = explanation
     }
 }

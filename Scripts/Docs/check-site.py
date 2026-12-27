@@ -9,7 +9,8 @@ SITE is the output of Scripts/Docs/site.py. The checks:
 
   structure   the landing page, 404 page and build-info.json exist; every
               module's route, data file and navigator index exist and its
-              archive is built for <prefix>/<Module>/.
+              archive is built for <prefix>/<Module>/; every page of a
+              reference shows all its examples.
   links       every href, src and srcset of every HTML page resolves to a file
               of the site, stays below the path prefix, and every #fragment of
               the landing page exists.
@@ -127,6 +128,15 @@ class Checker:
             if not os.path.isfile(os.path.join(self.site, route, 'index.html')):
                 self.fail('structure', f'article {key}: {route}index.html is missing')
             self.count('articles')
+        for name, page in self.info.get('pages', {}).items():
+            path = os.path.join(self.site, page['route'], 'index.html')
+            if not os.path.isfile(path):
+                self.fail('structure', f'page {name}: {page["route"]}index.html is missing')
+                continue
+            drawn = open(path, encoding='utf-8').read().count('<figure>')
+            if drawn != page['examples']:
+                self.fail('structure', f'page {name}: {drawn} examples instead of {page["examples"]}')
+            self.count('reference examples', drawn)
 
     # -------------------------------------------------------------------
     def links(self):

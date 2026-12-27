@@ -57,12 +57,15 @@ Rendering untrusted input is bounded in time and memory. Compatibility is measur
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/braces-dark.png"><img src="Docs/Images/showcase/braces-light.png" width="280" alt="An underbrace with colours, an extensible arrow and a box"></picture></td>
 <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/maxwell-dark.png"><img src="Docs/Images/showcase/maxwell-light.png" width="370" alt="Maxwell's equations, aligned"></picture></td>
 </tr>
+<tr>
+<td align="center" colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ThorFuchs/Swift-Math-Engine/main/Docs/Images/showcase/chemistry-dark.png"><img src="Docs/Images/showcase/chemistry-light.png" width="452" alt="Zinc ions, zinc hydroxide and tetrahydroxozincate in equilibrium, written with \ce"></picture></td>
+</tr>
 </table>
 
 Every formula above is drawn by this package's `swift-math` from KaTeX input, on Linux, with the KaTeX fonts ([`Scripts/Docs/showcase.sh`](Scripts/Docs/showcase.sh) makes them).
 
 - **All of KaTeX 0.19.1:** its 2,934 command forms, every example of its documentation and its environments (`aligned`, `pmatrix`, `cases`, `CD`, `array`, …), macros, `\def`, colours, boxes and Unicode input.
-- **Chemistry:** formulas, reactions and quantities in the notation of mhchem, such as `\ce{SO4^2- + Ba^2+ -> BaSO4 v}` and `\pu{123 kJ//mol}`, as KaTeX's mhchem extension reads them, without anything to load.
+- **Chemistry:** formulas, reactions and quantities in the notation of mhchem, such as `\ce{SO4^2- + Ba^2+ -> BaSO4 v}` and `\pu{123 kJ//mol}`, as KaTeX's mhchem extension reads them, without anything to load. [How to write them](Sources/SwiftMathML/SwiftMathML.docc/WritingChemicalFormulas.md).
 - **Eight outputs from one parse:** Presentation MathML with its CSS, SVG, PDF, PNG, a SwiftUI view, native Typst math, and from 1.1.0 Office Math (OMML) for Word documents and formulas for OpenDocument files that LibreOffice edits.
 - **Three fonts:** the KaTeX fonts, STIX Two and IBM Plex, packaged and pinned by hash. The same layout on macOS, iOS and Linux, checked in CI against the same golden drawings.
 - **Safe for untrusted input:** time, memory and macro-expansion budgets on every render; links and HTML commands only when trusted, as in KaTeX.
@@ -84,7 +87,7 @@ The same formula, `\zeta(s) = \sum … , \quad f'(x) = \lim …`, in each font:
 
 Apple silicon · macOS 27 or later · Signed and notarized · [SHA-256 checksum](https://github.com/ThorFuchs/Swift-Math-Engine/releases/download/1.1.1/SwiftMath-Gallery-1.1.1.dmg.sha256)
 
-[SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
+[SwiftMath Gallery](Examples/SwiftMathGallery/README.md) draws every example of KaTeX's documentation and of the chemical notation live, in any of the three fonts or all three side by side, with a playground for your own formulas and an inspector for their measurements. It is a SwiftUI app for macOS, iPadOS and iOS 27, in Liquid Glass.
 
 <table>
 <tr>

@@ -9,7 +9,8 @@ Chemical formulas: the engine reads `\ce` and `\pu`.
 ### Added
 
 - `\ce{…}` draws chemical formulas and reactions and `\pu{…}` numbers with their units, in the notation of mhchem: `\ce{SO4^2- + Ba^2+ -> BaSO4 v}`, `\ce{^{227}_{90}Th+}`, `\ce{A <=>[k1][k2] B}`, `\pu{123 kJ//mol}`. They are a Swift port of the mhchem extension of KaTeX 0.19.1 and always on, in every output, in macros and in the editor support. `\tripledash`, which the extension also defines, draws its dashed bond. A formula that defines `\ce` or `\pu` itself, or gets them from the `macros` option, keeps its own definition. Office Math, Typst and OpenDocument report an approximation where the format has no counterpart to an invisible box that mhchem uses to align a script.
-- The bundled KaTeX reference has the documentation's two examples of them.
+- The bundled KaTeX reference has the documentation's two examples of them. `ReferenceCatalogue.chemistry` in `SwiftMathReference` is a second catalogue that explains the whole notation in 78 examples. `Example.explanation` and `ReferenceExample.explanation` hold the sentence on each.
+- SwiftMath Gallery has a Chemistry page with these examples, and the documentation site shows them with their drawings. The article *Writing chemical formulas and quantities* in `SwiftMathML` summarises the notation.
 
 ### Fixed
 
@@ -17,7 +18,7 @@ Chemical formulas: the engine reads `\ce` and `\pu`.
 
 ### Compatibility
 
-The public Swift API, fonts and deployment targets are unchanged from 1.3.0, and so is the output of every formula that 1.3.0 accepts. `\ce` and `\pu` without a definition were errors before.
+The public Swift API only gains the declarations above. Fonts and deployment targets are unchanged from 1.3.0, and so is the output of every formula that 1.3.0 accepts. `\ce` and `\pu` without a definition were errors before.
 
 ## 1.3.0 (2026-12-27)
 

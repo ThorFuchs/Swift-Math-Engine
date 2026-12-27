@@ -6,12 +6,17 @@
 | --- | --- | --- |
 | `/Swift-Math-Engine/` | landing page | `Docs/Site` (tooling) with values from the release |
 | `/Swift-Math-Engine/<Module>/documentation/<module>/` | DocC for each product the release has | the release's catalogs and symbol graphs |
+| `/Swift-Math-Engine/chemistry/` | how to write `\ce` and `\pu`: every example with its drawing and a sentence | the release's `chemistry.json` of `SwiftMathReference`, if it has one, drawn by the release's own `swift-math` |
 | `/Swift-Math-Engine/papers/` | the PDFs of `Docs/Papers`, byte for byte | the release, if it contains them |
 | `/Swift-Math-Engine/quickstart/` | SVG, PNG and PDF written by the quick start | `Examples/QuickStart` built and run against the release |
 | `/Swift-Math-Engine/assets/drawings/` | the formula drawings | the release's own `swift-math` |
 | `/Swift-Math-Engine/build-info.json` | version, tag, commit, routes, paper checksums | the build |
 
-Everything that describes the package (version, products, articles, papers, drawings, export samples) comes from the documented commit, so a release's site shows only what that release contains: for 1.0.1 that is six products on Linux, seven on macOS, no Office Math, OpenDocument or papers. The page design, the identity and the Gallery screenshots come from the workflow's own commit.
+Everything that describes the package (version, products, articles, papers, drawings, export samples) comes from the documented commit, so a release's site shows only what that release contains: for 1.0.1 that is six products on Linux, seven on macOS, no Office Math, OpenDocument or papers, and up to 1.3.0 no chemistry page. The page design, the identity and the Gallery screenshots come from the workflow's own commit.
+
+## The chemistry page
+
+`Sources/SwiftMathReference/Resources/chemistry.json` holds the examples, their order and their explanations. The same file is `ReferenceCatalogue.chemistry` and the Chemistry page of SwiftMath Gallery, so a new example appears in all three. `Docs/Site/chemistry.html` is the page around them, and `reference` in `site.json` names both, the font and the `highlights` that the landing page shows. A highlight must be the source of an example.
 
 ## Gallery downloads
 
@@ -56,7 +61,7 @@ Only the deploy job has `pages: write` and `id-token: write`, inside the `github
 
 - `Scripts/CI/docs.sh` with warnings as errors, for every catalog of the documented commit;
 - the quick start compiles and runs against the documented commit and writes its three drawings;
-- `swift-math` of the documented commit draws every formula of `Docs/Site/site.json` and renders the export sample for every documented export module;
+- `swift-math` of the documented commit draws every formula of `Docs/Site/site.json` and every example of the chemistry page, and renders the export sample for every documented export module;
 - `Scripts/Docs/check-site.py`: every local link, image, script and stylesheet resolves and stays below `/Swift-Math-Engine/`; every reference in the DocC render JSON resolves in its archive; each module has its route, navigator index and the right base path; the landing page, the DocC header bar and `build-info.json` state the same version and commit, and a release's version equals its tag; the PDFs are byte-identical with `Docs/Papers`; no build-machine path leaks; every https link of the landing page answers (`--external`).
 
 `python3 Scripts/Docs/test_docs_site.py` tests the release decisions (stable, older tag, prerelease, draft, manual rebuild from `main` and from another ref, stale builds), the template and the checker. The workflow runs it first.
@@ -103,7 +108,7 @@ The generic parts need no change except the content file and the page:
 | `Scripts/Docs/resolve-release.py` | as it is: stable-release policy, manual rebuild, recheck |
 | `Scripts/Docs/check-site.py`, `serve.py`, `test_docs_site.py` | as they are (the version meta tag name `swift-math-docs:*` can be renamed in both template and checker) |
 | `Scripts/Docs/site.sh`, `site.py` | as they are; they read `Docs/Site/site.json` |
-| `Docs/Site/` | per package: `site.json` (modules, drawings, exports, quick start, papers, articles), `index.html`, styles, identity |
+| `Docs/Site/` | per package: `site.json` (modules, drawings, a reference page, exports, quick start, papers, articles), `index.html`, styles, identity |
 | `.github/workflows/docs-site.yml` | change the module list of the preview and the `paths` filter |
 
 Each repository keeps its own copy; there is no shared action or cross-repository dependency.
