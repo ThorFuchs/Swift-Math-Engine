@@ -2,7 +2,7 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.4.0 (2026-12-28)
 
 Chemical formulas: the engine reads `\ce` and `\pu`.
 
@@ -18,7 +18,7 @@ Chemical formulas: the engine reads `\ce` and `\pu`.
 
 ### Compatibility
 
-The public Swift API only gains the declarations above. Fonts and deployment targets are unchanged from 1.3.0, and so is the output of every formula that 1.3.0 accepts. `\ce` and `\pu` without a definition were errors before.
+The public Swift API only gains the declarations above. Fonts and deployment targets are unchanged from 1.3.0, and so is the output of every formula that 1.3.0 accepts. `\ce` and `\pu` without a definition were errors before. The CLI reports version 1.4.0.
 
 ## 1.3.0 (2026-12-27)
 
