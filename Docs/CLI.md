@@ -61,7 +61,7 @@ swift-math completions fish | source       # in ~/.config/fish/config.fish
 
 ### version
 
-Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.3.0 (KaTeX 0.19.1 input)`; with `--json` as an object with `name`, `version` and `katexVersion`.
+Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.4.0 (KaTeX 0.19.1 input)`; with `--json` as an object with `name`, `version` and `katexVersion`.
 
 ## Options
 
