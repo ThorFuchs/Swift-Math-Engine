@@ -36,6 +36,10 @@ version=$(basename "$root" | sed 's/^swift-math-//; s/-[a-z]*-[a-z0-9_]*$//')
 katex=$("$root/bin/swift-math" --version | sed 's/.*(KaTeX \(.*\) input)/\1/')
 check version 0 "swift-math $version (KaTeX $katex input)" swift-math --version
 check short-name 0 "swift-math $version (KaTeX $katex input)" mtc --version
+check version-json 0 "{\"name\":\"swift-math\",\"version\":\"$version\",\"katexVersion\":\"$katex\"}" mtc --version --json
+mtc=$work/path/mtc
+"$mtc" capabilities --json | grep -q '"exitStatuses"'
+for shell in bash zsh fish; do "$mtc" completions $shell | grep -q mtc; done
 printf '\\frac{a}{b}\n' >formula.tex
 check check 0 '' mtc check formula.tex
 check typst 0 '$ frac(a, b) $' mtc render formula.tex --format typst --display
@@ -61,7 +65,6 @@ check link 0 '' swift-math render drawing.tex --format svg --font stix --display
 # With installed fonts allowed, a system without any still gives an answer: drawn, or status 3.
 printf '\\text{\350\251\246}\n' >fallback.tex
 fallback=0
-mtc=$work/path/mtc
 env -i "PATH=/usr/bin:/bin" "$mtc" render fallback.tex --format svg -o fallback.svg 2>"$work/stderr" || fallback=$?
 [ $fallback -eq 0 ] || [ $fallback -eq 3 ] || { echo "FAILED font fallback: exit $fallback"; cat "$work/stderr"; exit 1; }
 printf '\\frac{a' >broken.tex

@@ -14,11 +14,13 @@ A Homebrew package can install it as `mtc` as well; both names run the same prog
 ```text
 swift-math check [FILE|-] [KaTeX options]
 swift-math render [FILE|-] --format mathml|typst|omml|odf|svg|png|pdf [options]
-swift-math version | --version
-swift-math help | --help
+swift-math capabilities [--json]
+swift-math completions bash|zsh|fish
+swift-math version | --version [--json]
+swift-math help [COMMAND] | --help
 ```
 
-Both commands read one formula, without math delimiters such as `$`, from `FILE` or from standard input (`-` or no file). One trailing line end, `\n` or `\r\n`, is not part of the formula, so `echo` works. The input is UTF-8 and at most 64 KiB.
+`check` and `render` read one formula, without math delimiters such as `$`, from `FILE` or from standard input (`-` or no file). One trailing line end, `\n` or `\r\n`, is not part of the formula, so `echo` works. The input is UTF-8 and at most 64 KiB.
 
 ### check
 
@@ -43,9 +45,23 @@ echo '\frac{a}{b}' | swift-math render --format omml --display                  
 echo '\frac{a}{b}' | swift-math render --format odf                               # <math xmlns=…><semantics><mfrac>…
 ```
 
+### capabilities
+
+Describes the commands, their options and the exit statuses as JSON, for scripts and other tools. It reads no input. `version` in the result is the version of the description, now 1; it only gains members.
+
+### completions
+
+Writes the completions for a shell. They complete `swift-math` and `mtc`.
+
+```bash
+eval "$(swift-math completions bash)"      # in ~/.bashrc
+eval "$(swift-math completions zsh)"       # in ~/.zshrc, after compinit
+swift-math completions fish | source       # in ~/.config/fish/config.fish
+```
+
 ### version
 
-Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.2.1 (KaTeX 0.19.1 input)`.
+Prints the version and the KaTeX version whose input it reads, such as `swift-math 1.3.0 (KaTeX 0.19.1 input)`; with `--json` as an object with `name`, `version` and `katexVersion`.
 
 ## Options
 
@@ -105,6 +121,24 @@ For SVG, PNG and PDF:
 
 `-o PATH` (or `--output PATH`) writes to a file instead of standard output.
 
+Every command shows its options with `--help`. A value can also follow an equals sign, as in `--format=svg`. `--` ends the options, for a file whose name starts with a hyphen.
+
+## Messages
+
+Messages go to standard error only. The diagnostics of a formula come one per line, as `error: CODE at START..<END: MESSAGE` with the span in UTF-8 bytes; other errors start with `swift-math:`. With `--diagnostics json`, `check` and `render` write one JSON object per line instead:
+
+```json
+{"code":"invalidSyntax","kind":"diagnostic","message":"Unterminated math argument; expected }","severity":"error","span":[8,9],"version":1}
+{"code":"inputOutput","kind":"diagnostic","message":"cannot read a.tex: no such file or directory","severity":"error","status":2,"version":1}
+```
+
+| Member | Meaning |
+| --- | --- |
+| `code` | The diagnostic's code, or for other errors `usage`, `source` (not UTF-8), `inputOutput`, `unsupported`, `limit` or `drawing`. |
+| `severity` | `error`, `warning` or `note`. |
+| `span` | The first and the past-the-end UTF-8 byte in the formula, when the message is about a place. |
+| `status` | The exit status, on an error that is not a diagnostic of the formula. |
+
 ## Exit status
 
 | Status | Meaning |
@@ -114,5 +148,3 @@ For SVG, PNG and PDF:
 | 3 | A valid formula that the engine does not support, in the source (such as a character outside its fonts) or in the output (such as a formula without an exact Typst, OMML or ODF form under `--strict`). |
 | 4 | The input is larger than 64 KiB, or the formula exceeds one of the engine's budgets, such as `--max-expand`. |
 | 70 | Drawing or writing the output failed. |
-
-The diagnostics of a formula are on standard error, one per line, as `error: CODE at START..<END: MESSAGE` with the span in UTF-8 bytes; other errors start with `swift-math:`.

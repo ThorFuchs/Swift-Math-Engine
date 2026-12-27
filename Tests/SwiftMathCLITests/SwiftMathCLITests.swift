@@ -131,4 +131,87 @@ final class SwiftMathCLITests: XCTestCase {
         XCTAssertEqual(try run(["render", "--format", "odf", "--links"], input: "x").status, 2)
         XCTAssertEqual(try run(["render", "--format", "odf", "--font", "plex"], input: "x").status, 2)
     }
+
+    private struct Capabilities: Decodable {
+        struct Executable: Decodable { let name: String, aliases: [String], version: String }
+        struct Option: Decodable { let name: String, aliases: [String], value: String?, choices: [String] }
+        struct Command: Decodable { let name: String, options: [Option] }
+        struct Status: Decodable { let status: Int32, meaning: String }
+        let version: Int, executable: Executable, commands: [Command], exitStatuses: [Status]
+    }
+
+    func testCapabilitiesVersionAndHelpAgree() throws {
+        let result = try run(["capabilities", "--json"])
+        XCTAssertEqual(result.status, 0, result.err)
+        let capabilities = try JSONDecoder().decode(Capabilities.self, from: result.out)
+        XCTAssertEqual(capabilities.version, 1)
+        XCTAssertEqual(capabilities.executable.aliases, ["mtc"])
+        XCTAssertEqual(capabilities.commands.map(\.name), ["check", "render", "capabilities", "completions", "version"])
+        XCTAssertEqual(capabilities.exitStatuses.map(\.status), [0, 2, 3, 4, 70])
+        let version = try run(["--version", "--json"])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: version.out) as? [String: String])
+        XCTAssertEqual(object, ["name": "swift-math", "version": capabilities.executable.version, "katexVersion": "0.19.1"])
+        XCTAssertEqual(try run(["version", "--json"]).out, version.out)
+        for command in capabilities.commands {
+            let help = try run(["help", command.name])
+            XCTAssertEqual(help.status, 0)
+            XCTAssertEqual(try run([command.name, "--help"]).out, help.out)
+            let text = String(decoding: help.out, as: UTF8.self)
+            for option in command.options { XCTAssertTrue(text.contains("  " + option.name), "\(command.name) \(option.name)") }
+        }
+        XCTAssertEqual(try run(["help", "nothing"]).status, 2)
+        XCTAssertEqual(try run([]).status, 2)
+    }
+
+    func testCompletions() throws {
+        for shell in ["bash", "zsh", "fish"] {
+            let result = try run(["completions", shell])
+            XCTAssertEqual(result.status, 0, result.err)
+            let text = String(decoding: result.out, as: UTF8.self)
+            for word in ["mtc", "swift-math", "capabilities", "no-system-fonts", "katex stix plex"] {
+                XCTAssertTrue(text.contains(word), "\(shell) \(word)")
+            }
+        }
+        XCTAssertEqual(try run(["completions"]).status, 2)
+        XCTAssertEqual(try run(["completions", "tcsh"]).status, 2)
+    }
+
+    func testJSONDiagnostics() throws {
+        struct Line: Decodable, Equatable {
+            let kind: String, version: Int, code: String, severity: String
+            var span: [Int]?, status: Int32?
+        }
+        func lines(_ arguments: [String], input: String = "x", status: Int32) throws -> [Line] {
+            let result = try run(arguments, input: input)
+            XCTAssertEqual(result.status, status, result.err)
+            return try result.err.split(separator: "\n").map { try JSONDecoder().decode(Line.self, from: Data($0.utf8)) }
+        }
+        func line(_ code: String, _ severity: String = "error", span: [Int]? = nil, status: Int32? = nil) -> Line {
+            Line(kind: "diagnostic", version: 1, code: code, severity: severity, span: span, status: status)
+        }
+        XCTAssertEqual(try lines(["check", "--diagnostics", "json"], status: 0), [])
+        XCTAssertEqual(try lines(["check", "--diagnostics", "json"], input: #"\frac{a"#, status: 2), [line("invalidSyntax", span: [5, 6])])
+        XCTAssertEqual(try lines(["render", "--format", "typst", "--diagnostics=json"], input: #"\smash{x}"#, status: 0),
+                       [line("fidelityLoss", "warning", span: [0, 9])])
+        // A wrong call is reported in the format it asks for.
+        XCTAssertEqual(try lines(["check", "--nothing", "--diagnostics", "json"], status: 2), [line("usage", status: 2)])
+        XCTAssertEqual(try lines(["check", "/nonexistent/formula.tex", "--diagnostics", "json"], status: 2), [line("inputOutput", status: 2)])
+        XCTAssertEqual(try lines(["check", "--diagnostics", "json"], input: String(repeating: "x", count: 65_537), status: 4),
+                       [line("limit", status: 4)])
+        XCTAssertEqual(try lines(["render", "--format", "svg", "-o", "/nonexistent/dir/x.svg", "--diagnostics", "json"], status: 70),
+                       [line("inputOutput", status: 70)])
+        XCTAssertEqual(try run(["check", "--diagnostics", "xml"], input: "x").status, 2)
+    }
+
+    func testOptionSpellings() throws {
+        let plain = try run(["render", "--format", "mathml", "--macro", #"\RR=\mathbb{R}"#], input: #"\RR"#)
+        XCTAssertEqual(plain.status, 0, plain.err)
+        XCTAssertEqual(try run(["render", "--format=mathml", #"--macro=\RR=\mathbb{R}"#], input: #"\RR"#).out, plain.out)
+        XCTAssertEqual(try run(["check", "--display=yes"], input: "x").status, 2)
+        XCTAssertEqual(try run(["check", "--max-expand", "5", "--max-expand", "6"], input: "x").status, 2)
+        // After -- a name may start with a hyphen.
+        let dashed = try run(["check", "--", "--nothing.tex"])
+        XCTAssertEqual(dashed.status, 2)
+        XCTAssertTrue(dashed.err.hasPrefix("swift-math: cannot read --nothing.tex: "), dashed.err)
+    }
 }
