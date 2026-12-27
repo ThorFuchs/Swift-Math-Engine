@@ -5865,6 +5865,11 @@
          "line": 221
         },
         {
+         "source": "\\ce{C6H5-CHO}",
+         "mode": "inline",
+         "line": 225
+        },
+        {
          "source": "{\\mathrm{C}{\\vphantom{X}}_{\\smash[t]{6}}\\mathrm{H}{\\vphantom{X}}_{\\smash[t]{5}}{-}\\mathrm{CHO}}",
          "mode": "inline",
          "line": 225
@@ -6798,6 +6803,11 @@
          "source": "\\providecommand\\greet{\\text{Hello}} \\greet",
          "mode": "inline",
          "line": 874
+        },
+        {
+         "source": "\\pu{123 kJ//mol}",
+         "mode": "inline",
+         "line": 877
         },
         {
          "source": "{123~\\mathchoice{\\textstyle\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}{\\frac{\\mathrm{kJ}}{\\mathrm{mol}}}}",

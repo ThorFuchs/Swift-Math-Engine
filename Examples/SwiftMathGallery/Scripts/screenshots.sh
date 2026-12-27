@@ -13,7 +13,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
 out="$root/Docs/Images/gallery"
 work="$(mktemp -d)"
-scenes=(home examples compare playground inspector)
+scenes=(home examples chemistry compare playground inspector)
 bundle=org.swiftmath.gallery
 
 device_type="${DEVICE_TYPE:-$(xcrun simctl list devicetypes | grep -o 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-Pro-13-inch[^)]*' | sort -V | tail -1)}"

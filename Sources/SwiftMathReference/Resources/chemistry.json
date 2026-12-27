@@ -1,0 +1,527 @@
+{
+ "katexVersion": "0.19.1",
+ "pages": [
+  {
+   "id": "chemistry",
+   "title": "Chemistry",
+   "file": "contrib/mhchem",
+   "sections": [
+    {
+     "title": "Formulas",
+     "groups": [
+      {
+       "title": "Elements and numbers",
+       "examples": [
+        {
+         "source": "\\ce{H2O}",
+         "mode": "inline",
+         "explanation": "Letters are upright. A number after an element or a closing bracket is a subscript."
+        },
+        {
+         "source": "\\ce{Sb2O3}",
+         "mode": "inline",
+         "explanation": "Element symbols need no separation: a capital letter starts the next one."
+        },
+        {
+         "source": "\\ce{(NH4)2S}",
+         "mode": "inline",
+         "explanation": "A number after a bracket counts the group in it."
+        },
+        {
+         "source": "\\ce{[Fe(CN)6]}",
+         "mode": "inline",
+         "explanation": "Square brackets work like round ones."
+        },
+        {
+         "source": "\\ce{[\\{(X2)3\\}2]}",
+         "mode": "inline",
+         "explanation": "Braces that shall appear are written `\\{` and `\\}`, as everywhere in TeX."
+        },
+        {
+         "source": "\\ce{NO_x}",
+         "mode": "inline",
+         "explanation": "`_` sets a subscript that is not a number. A single letter is a variable and is slanted."
+        },
+        {
+         "source": "\\ce{Fe^n+}",
+         "mode": "inline",
+         "explanation": "A letter in a charge is a variable too."
+        }
+       ]
+      },
+      {
+       "title": "Charges",
+       "examples": [
+        {
+         "source": "\\ce{Na+}",
+         "mode": "inline",
+         "explanation": "A sign at the end of a formula is its charge."
+        },
+        {
+         "source": "\\ce{CrO4^2-}",
+         "mode": "inline",
+         "explanation": "`^` starts a superscript that ends at the next space, so the charge needs no braces."
+        },
+        {
+         "source": "\\ce{[AgCl2]-}",
+         "mode": "inline",
+         "explanation": "The charge of a complex follows its bracket."
+        },
+        {
+         "source": "\\ce{Y^{99+}}",
+         "mode": "inline",
+         "explanation": "Braces around the superscript are allowed and mean the same."
+        },
+        {
+         "source": "\\ce{SO4^2-}",
+         "mode": "inline",
+         "explanation": "The charge stands behind the number, not above it."
+        }
+       ]
+      },
+      {
+       "title": "Amounts",
+       "examples": [
+        {
+         "source": "\\ce{2 H2O}",
+         "mode": "inline",
+         "explanation": "A number before a formula is its amount."
+        },
+        {
+         "source": "\\ce{0.5 H2O}",
+         "mode": "inline",
+         "explanation": "Amounts can be decimal numbers."
+        },
+        {
+         "source": "\\ce{1/2 H2O}",
+         "mode": "inline",
+         "explanation": "A fraction is set small."
+        },
+        {
+         "source": "\\ce{(1/2) H2O}",
+         "mode": "inline",
+         "explanation": "In brackets, the slash stays."
+        },
+        {
+         "source": "\\ce{$n$ H2O}",
+         "mode": "inline",
+         "explanation": "`$…$` is TeX math inside a formula, here for a variable amount."
+        }
+       ]
+      },
+      {
+       "title": "Isotopes",
+       "examples": [
+        {
+         "source": "\\ce{^{227}_{90}Th+}",
+         "mode": "inline",
+         "explanation": "Superscript and subscript before an element are its mass and atomic number, aligned at the right."
+        },
+        {
+         "source": "\\ce{^227_90Th+}",
+         "mode": "inline",
+         "explanation": "Isotope numbers do not need braces."
+        },
+        {
+         "source": "\\ce{^{0}_{-1}n^{-}}",
+         "mode": "inline",
+         "explanation": "A particle with a negative number."
+        },
+        {
+         "source": "\\ce{H{}^3HO}",
+         "mode": "inline",
+         "explanation": "An empty group `{}` ends the element before it, so the 3 belongs to the second hydrogen."
+        }
+       ]
+      },
+      {
+       "title": "Oxidation states and radicals",
+       "examples": [
+        {
+         "source": "\\ce{Fe^{II}Fe^{III}2O4}",
+         "mode": "inline",
+         "explanation": "Roman numerals as superscripts are oxidation states."
+        },
+        {
+         "source": "\\ce{OCO^{.-}}",
+         "mode": "inline",
+         "explanation": "A dot in a superscript is an unpaired electron."
+        },
+        {
+         "source": "\\ce{NO^{(2.)-}}",
+         "mode": "inline",
+         "explanation": "Two electrons with a charge."
+        }
+       ]
+      },
+      {
+       "title": "Addition compounds",
+       "examples": [
+        {
+         "source": "\\ce{KCr(SO4)2*12H2O}",
+         "mode": "inline",
+         "explanation": "`*` is the dot of an addition compound."
+        },
+        {
+         "source": "\\ce{CaSO4.1/2H2O + 1.5H2O}",
+         "mode": "inline",
+         "explanation": "A point between two formulas means the same; in a number it stays a point."
+        }
+       ]
+      },
+      {
+       "title": "Greek letters, text and math",
+       "examples": [
+        {
+         "source": "\\ce{\\mu-Cl}",
+         "mode": "inline",
+         "explanation": "Greek letters are the commands of TeX."
+        },
+        {
+         "source": "\\ce{[Pt(\\eta^2-C2H4)Cl3]-}",
+         "mode": "inline",
+         "explanation": "A superscript on a Greek letter belongs to the ligand’s name."
+        },
+        {
+         "source": "\\ce{{Gluconic Acid} + H2O2}",
+         "mode": "inline",
+         "explanation": "Braces hold words together that are not formulas."
+        },
+        {
+         "source": "\\ce{$K = \\frac{[\\ce{Hg^2+}][\\ce{Hg}]}{[\\ce{Hg2^2+}]}$}",
+         "mode": "display",
+         "explanation": "Math in a formula can hold `\\ce` again."
+        }
+       ]
+      },
+      {
+       "title": "Crystal defects",
+       "examples": [
+        {
+         "source": "\\ce{Li^x_{Li,1-2x}Mg^._{Li,x}$V$'_{Li,x}Cl^x_{Cl}}",
+         "mode": "inline",
+         "explanation": "Kröger–Vink notation: `x` is a neutral site, `.` a positive and `'` a negative one."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Reactions",
+     "groups": [
+      {
+       "title": "Arrows",
+       "examples": [
+        {
+         "source": "\\ce{CO2 + C -> 2 CO}",
+         "mode": "inline",
+         "explanation": "`->` is the arrow of a reaction. A plus sign between spaces is an addition."
+        },
+        {
+         "source": "\\ce{CO2 + C <- 2 CO}",
+         "mode": "inline",
+         "explanation": "`<-` points the other way."
+        },
+        {
+         "source": "\\ce{A <-> B}",
+         "mode": "inline",
+         "explanation": "`<->` is one arrow with two heads, for resonance."
+        },
+        {
+         "source": "\\ce{A <--> B}",
+         "mode": "inline",
+         "explanation": "`<-->` is two arrows in opposite directions."
+        },
+        {
+         "source": "\\ce{CO2 + C <=> 2 CO}",
+         "mode": "inline",
+         "explanation": "`<=>` is an equilibrium."
+        },
+        {
+         "source": "\\ce{H+ + OH- <=>> H2O}",
+         "mode": "inline",
+         "explanation": "`<=>>` is an equilibrium that lies on the right."
+        },
+        {
+         "source": "\\ce{$A$ <<=> $A$}",
+         "mode": "inline",
+         "explanation": "`<<=>` is an equilibrium that lies on the left."
+        }
+       ]
+      },
+      {
+       "title": "Conditions on the arrow",
+       "examples": [
+        {
+         "source": "\\ce{CO2 + C ->[\\alpha] 2 CO}",
+         "mode": "inline",
+         "explanation": "Brackets after an arrow hold what stands above it."
+        },
+        {
+         "source": "\\ce{CO2 + C ->[\\alpha][\\beta] 2 CO}",
+         "mode": "inline",
+         "explanation": "The first brackets after an arrow stand above it, the second below it."
+        },
+        {
+         "source": "\\ce{A ->[H2O] B}",
+         "mode": "inline",
+         "explanation": "The text in the brackets is a formula too."
+        },
+        {
+         "source": "\\ce{A ->[{text above}][{text below}] B}",
+         "mode": "inline",
+         "explanation": "Braces make it plain text."
+        },
+        {
+         "source": "\\ce{A ->[$x$][$x_i$] B}",
+         "mode": "inline",
+         "explanation": "Dollar signs make it math."
+        }
+       ]
+      },
+      {
+       "title": "Precipitate and gas",
+       "examples": [
+        {
+         "source": "\\ce{SO4^2- + Ba^2+ -> BaSO4 v}",
+         "mode": "inline",
+         "explanation": "A `v` that stands alone is a precipitate."
+        },
+        {
+         "source": "\\ce{CaCO3 -> CaO + CO2 ^}",
+         "mode": "inline",
+         "explanation": "A `^` that stands alone is an escaping gas."
+        }
+       ]
+      },
+      {
+       "title": "States of matter",
+       "examples": [
+        {
+         "source": "\\ce{H2(aq)}",
+         "mode": "inline",
+         "explanation": "A state of matter in brackets directly after a formula is set off a little."
+        },
+        {
+         "source": "\\ce{NaCl(s) -> Na+(aq) + Cl-(aq)}",
+         "mode": "inline",
+         "explanation": "States of matter work in reactions as well."
+        },
+        {
+         "source": "\\ce{CO3^2-_{(aq)}}",
+         "mode": "inline",
+         "explanation": "As a subscript, if you prefer it lower."
+        }
+       ]
+      },
+      {
+       "title": "Larger schemes",
+       "examples": [
+        {
+         "source": "\\ce{Zn^2+ <=>[+ 2OH-][+ 2H+] $\\underset{\\text{amphoteric hydroxide}}{\\ce{Zn(OH)2 v}}$ <=>[+ 2OH-][+ 2H+] $\\underset{\\text{tetrahydroxozincate}}{\\ce{[Zn(OH)4]^2-}}$}",
+         "mode": "display",
+         "explanation": "Formulas, arrows and TeX math combine: here with names below the products."
+        },
+        {
+         "source": "\\begin{aligned}\\ce{2 H2O} &\\;\\ce{-> 2 H2 + O2}\\\\ \\ce{N2 + 3 H2} &\\;\\ce{-> 2 NH3}\\end{aligned}",
+         "mode": "display",
+         "explanation": "`\\ce` works in KaTeX’s environments, so arrows can line up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bonds",
+     "groups": [
+      {
+       "title": "Simple, double and triple",
+       "examples": [
+        {
+         "source": "\\ce{C6H5-CHO}",
+         "mode": "inline",
+         "explanation": "A hyphen between two formulas is a single bond."
+        },
+        {
+         "source": "\\ce{A-B=C#D}",
+         "mode": "inline",
+         "explanation": "`-`, `=` and `#` are single, double and triple bonds."
+        }
+       ]
+      },
+      {
+       "title": "Bonds by name",
+       "examples": [
+        {
+         "source": "\\ce{A\\bond{-}B\\bond{=}C\\bond{#}D}",
+         "mode": "inline",
+         "explanation": "`\\bond` names a bond. These three equal the short forms."
+        },
+        {
+         "source": "\\ce{A\\bond{1}B\\bond{2}C\\bond{3}D}",
+         "mode": "inline",
+         "explanation": "A bond’s order can be given as a number."
+        },
+        {
+         "source": "\\ce{A\\bond{~}B\\bond{~-}C}",
+         "mode": "inline",
+         "explanation": "A tilde is a dashed line, alone or over a solid one."
+        },
+        {
+         "source": "\\ce{A\\bond{~--}B\\bond{~=}C\\bond{-~-}D}",
+         "mode": "inline",
+         "explanation": "Three lines, one of them dashed."
+        },
+        {
+         "source": "\\ce{A\\bond{...}B\\bond{....}C}",
+         "mode": "inline",
+         "explanation": "Three or four dots."
+        },
+        {
+         "source": "\\ce{A\\bond{->}B\\bond{<-}C}",
+         "mode": "inline",
+         "explanation": "An arrow for a coordinate bond."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Quantities and units",
+     "groups": [
+      {
+       "title": "Numbers with units",
+       "examples": [
+        {
+         "source": "\\pu{123 kJ}",
+         "mode": "inline",
+         "explanation": "`\\pu` sets a number and its unit: the unit upright, with a space that does not break."
+        },
+        {
+         "source": "\\pu{1234567 m}",
+         "mode": "inline",
+         "explanation": "Digits of long numbers are grouped in threes."
+        },
+        {
+         "source": "\\pu{123.45 mm}",
+         "mode": "inline",
+         "explanation": "Decimal numbers."
+        },
+        {
+         "source": "\\pu{5 µm}",
+         "mode": "inline",
+         "explanation": "Unicode characters such as the micro sign are allowed."
+        },
+        {
+         "source": "\\pu{20 °C}",
+         "mode": "inline",
+         "explanation": "A degree sign works directly."
+        }
+       ]
+      },
+      {
+       "title": "Powers and compound units",
+       "examples": [
+        {
+         "source": "\\pu{123 mm2}",
+         "mode": "inline",
+         "explanation": "A number after a unit is its power."
+        },
+        {
+         "source": "\\pu{1.2 m s^-1}",
+         "mode": "inline",
+         "explanation": "A space between units is a thin space, and `^` marks a power."
+        },
+        {
+         "source": "\\pu{4.2 J*K-1}",
+         "mode": "inline",
+         "explanation": "`*` is a dot between units."
+        },
+        {
+         "source": "\\pu{123 kJ/mol}",
+         "mode": "inline",
+         "explanation": "One slash stays a slash."
+        },
+        {
+         "source": "\\pu{123 kJ//mol}",
+         "mode": "display",
+         "explanation": "Two slashes make a fraction."
+        },
+        {
+         "source": "\\pu{123 kJ mol-1}",
+         "mode": "inline",
+         "explanation": "The same unit with a negative power, which needs no `^` after a unit."
+        }
+       ]
+      },
+      {
+       "title": "Powers of ten and uncertainty",
+       "examples": [
+        {
+         "source": "\\pu{1.2e3 kJ}",
+         "mode": "inline",
+         "explanation": "`e` gives the power of ten, with a dot."
+        },
+        {
+         "source": "\\pu{1.2E3 kJ}",
+         "mode": "inline",
+         "explanation": "`E` gives it with a times sign."
+        },
+        {
+         "source": "\\pu{1.2(3) kJ}",
+         "mode": "inline",
+         "explanation": "An uncertainty in the last digits."
+        },
+        {
+         "source": "\\pu{123 +- 4 J}",
+         "mode": "inline",
+         "explanation": "`+-` is plus or minus."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "In a formula and in macros",
+     "groups": [
+      {
+       "title": "Beside other TeX",
+       "examples": [
+        {
+         "source": "c(\\ce{H3O+}) = \\pu{e-7 mol L-1}",
+         "mode": "inline",
+         "explanation": "Both commands stand anywhere in math."
+        },
+        {
+         "source": "\\mathrm{pH} = -\\log_{10} \\frac{[\\ce{H3O+}]}{\\pu{1 mol L-1}}",
+         "mode": "display",
+         "explanation": "They work in fractions, scripts and roots."
+        },
+        {
+         "source": "\\ce{CO2}\\ \\text{(carbon dioxide)}",
+         "mode": "inline",
+         "explanation": "Ordinary text goes beside the formula, in `\\text`."
+        }
+       ]
+      },
+      {
+       "title": "Macros",
+       "examples": [
+        {
+         "source": "\\newcommand{\\ion}[2]{\\ce{#1^{#2}}}\\ion{Ca}{2+} + \\ion{CO3}{2-}",
+         "mode": "inline",
+         "explanation": "An argument of your own macro can stand inside `\\ce`."
+        },
+        {
+         "source": "\\ce{\\overset{+III}{Fe}_2\\overset{-II}{O}_3}",
+         "mode": "inline",
+         "explanation": "`\\underset`, `\\overset`, `\\underbrace`, `\\frac` and `\\color` take formulas as arguments inside `\\ce`."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

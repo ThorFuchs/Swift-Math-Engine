@@ -114,7 +114,9 @@ extension CompatibilityParser {
                 // through the selected, typed wideLiteral recipe authority.
                 recipe = declared
             } else { recipe = try fontRecipes[FontRecipeKey(source: source, alphabet: requested)] }
-            if requested != nil || symbol.fontRecipeID != nil {
+            let isRomanAlready = recipe == nil && requested == .roman && implicit == nil && symbol.fontRecipeID == nil
+                && FontStyleContract.isRomanAlready(role: symbol.role, variant: symbol.variant, face: symbol.compatibilityFace)
+            if !isRomanAlready, requested != nil || symbol.fontRecipeID != nil {
                 guard let recipe else {
                     throw TeXFailure(code: .unsupportedFeature, message: "This symbol is not available in this font", range: range)
                 }

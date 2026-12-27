@@ -50,10 +50,11 @@ private struct Detail: View {
                 let pageInfo = model.catalogue.pages.first { $0.id == page }
                 ExampleList(model: model, title: examples.first?.section ?? "",
                             subtitle: "\(pageInfo?.title ?? "") · \(examples.count) examples",
-                            examples: examples, showsSection: false, webURL: pageInfo?.webURL)
+                            examples: examples, showsSection: false, webURL: pageInfo?.webURL,
+                            webTitle: pageInfo?.webTitle ?? "")
             case nil:
                 ContentUnavailableView("Choose a section", systemImage: "function",
-                                       description: Text("Every example of KaTeX's documentation, drawn by Swift Math Engine."))
+                                       description: Text("Every example of KaTeX's documentation and the notation of chemistry, drawn by Swift Math Engine."))
             }
         }
     }

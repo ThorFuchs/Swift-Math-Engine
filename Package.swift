@@ -88,7 +88,7 @@ let package = Package(
         .target(name: "SwiftMathEditing", dependencies: ["SwiftMathLanguageService"]),
         .testTarget(name: "SwiftMathEditingTests", dependencies: ["SwiftMathEditing"]),
         .target(name: "SwiftMathReference", dependencies: ["SwiftMathModel"], resources: [.process("Resources")]),
-        .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference"]),
+        .testTarget(name: "SwiftMathReferenceTests", dependencies: ["SwiftMathReference", "SwiftMathML"]),
         .testTarget(name: "SM02StructuralTests", dependencies: ["SwiftMathML", "SwiftMathModel", "SwiftMathCatalog", "SwiftMathMathML"]),
         .testTarget(name: "SM02FoundationTests", dependencies: ["SwiftMathDigest", "SwiftMathModel", "SwiftMathNotation", "SwiftMathCatalog"]),
         // KaTeX coverage gate (Tools/Coverage/run.sh). Not a product.

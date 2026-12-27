@@ -44,6 +44,22 @@
       {"name": "fonts-plex", "font": "plex", "alt": "The zeta function in IBM Plex Math", "tex": "\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\ \\text{prime}} \\frac{1}{1 - p^{-s}}"}
     ]
   },
+  "reference": {
+    "comment": "A page with every example of a catalogue of the documented revision, and highlights of it on the landing page. A revision without the catalogue has neither.",
+    "name": "chemistry",
+    "template": "Docs/Site/chemistry.html",
+    "catalogue": "Sources/SwiftMathReference/Resources/chemistry.json",
+    "font": "katex",
+    "options": ["--size", "22", "--padding", "4"],
+    "highlights": [
+      "\\ce{SO4^2- + Ba^2+ -> BaSO4 v}",
+      "\\ce{CO2 + C ->[\\alpha][\\beta] 2 CO}",
+      "\\ce{^{227}_{90}Th+}",
+      "\\ce{A-B=C#D}",
+      "\\pu{123 kJ//mol}",
+      "\\pu{1.2e3 kJ}"
+    ]
+  },
   "exports": {
     "comment": "One formula in every text format the documented revision offers. A format whose module the revision documents must render.",
     "tex": "\\frac{1}{\\sqrt{x}}",

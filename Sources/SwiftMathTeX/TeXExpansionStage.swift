@@ -8,7 +8,7 @@ import SwiftMathModel
 package enum TeXExpansionStage {
     static let definitionPrimitives: Set<String> = ["\\def", "\\gdef", "\\edef", "\\xdef",
                                                      "\\newcommand", "\\renewcommand", "\\providecommand"]
-    static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots"]
+    static let expandedControls: Set<String> = ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter", "\\cdots", "\\ce", "\\pu"]
     /// Latin-1 letters KaTeX reads as text even in math.
     static let latin1Text: Set<String> = ["Ð", "Þ", "þ"]
     /// KaTeX's text accents in math draw the same Main glyphs as these math

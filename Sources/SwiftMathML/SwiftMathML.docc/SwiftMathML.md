@@ -34,6 +34,7 @@ A formula's global definitions, such as `\gdef`, come back in ``MathMLDocument/m
 ### Essentials
 
 - <doc:PublishingMathMLOnTheWeb>
+- <doc:WritingChemicalFormulas>
 - <doc:MigratingFrom0.1>
 
 ### Architecture

@@ -1,16 +1,20 @@
 # SwiftMath Gallery
 
 A SwiftUI app for macOS, iPadOS and iOS 27 that shows what SwiftMath draws: every
-example of KaTeX 0.19.1's documentation, live, on the device, in Liquid Glass.
+example of KaTeX 0.19.1's documentation and the whole notation of chemistry, live,
+on the device, in Liquid Glass.
 
 - **Home:** famous formulas (Fourier, Gauss, Schrödinger, a commutative diagram, …)
   on neutral Liquid Glass, with links to the [Swift Math Engine website](https://thorfuchs.github.io/Swift-Math-Engine/),
   [API reference](https://thorfuchs.github.io/Swift-Math-Engine/#reference) and
   [GitHub](https://github.com/ThorFuchs/Swift-Math-Engine). Open the playground,
-  compare fonts, browse both example collections or inspect a formula.
+  compare fonts, browse the example collections or inspect a formula.
 - **Sidebar:** the sections of KaTeX's [Supported Functions](https://katex.org/docs/supported.html)
   page (Accents, Delimiters, Environments, …) and the A–Z [Support Table](https://katex.org/docs/support_table.html),
   each with a symbol and its number of examples.
+- **Chemistry:** 78 examples of `\ce` for formulas, reactions and bonds and `\pu` for
+  quantities with units, each with a sentence on what it shows. KaTeX's documentation
+  has one example of each command; these come from `ReferenceCatalogue.chemistry`.
 - **Examples:** each card shows the formula and its TeX source. Edit the source to
   see the change drawn a moment after you stop typing; the reset button flows out of the card's glass
   controls and restores the documented example. Hovering shows the render time.
@@ -76,7 +80,7 @@ engine of the checkout it lives in. The repository's folder must keep its name,
 
 ## Screenshots
 
-Launched with `-GalleryScene home`, `examples`, `compare`, `playground` or
+Launched with `-GalleryScene home`, `examples`, `chemistry`, `compare`, `playground` or
 `inspector`, the gallery opens on that scene, as the README's screenshots show
 it (in an iPad simulator), without render times, since a simulator's say nothing
 about a device. From the repository root, on a Mac with Xcode 27:

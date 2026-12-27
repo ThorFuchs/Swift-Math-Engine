@@ -7,7 +7,34 @@ typealias Catalogue = ReferenceCatalogue
 typealias GalleryExample = ReferenceExample
 
 extension ReferenceCatalogue {
-    static func load() -> ReferenceCatalogue { .katexDocumentation }
+    /// The pages of KaTeX's documentation, then the engine's own on chemistry.
+    static func load() -> ReferenceCatalogue {
+        let katex = ReferenceCatalogue.katexDocumentation
+        return ReferenceCatalogue(katexVersion: katex.katexVersion, pages: katex.pages + ReferenceCatalogue.chemistry.pages)
+    }
+}
+
+extension GalleryExample {
+    /// What the example shows, with its code spans styled.
+    var explanationText: AttributedString? {
+        explanation.map { (try? AttributedString(markdown: $0)) ?? AttributedString($0) }
+    }
+}
+
+extension Catalogue.Page {
+    static let chemistryID = "chemistry"
+
+    /// An SF Symbol for the page's tile on Home.
+    var symbol: String {
+        switch id {
+        case "table": "tablecells"
+        case Self.chemistryID: "flask"
+        default: "function"
+        }
+    }
+
+    /// What the page's link on the web leads to.
+    var webTitle: String { id == Self.chemistryID ? "mhchem in KaTeX" : "KaTeX documentation" }
 }
 
 /// What the sidebar selects.
@@ -36,6 +63,11 @@ extension Catalogue.Section {
         case "Symbols and Punctuation": "asterisk"
         case "Units": "ruler"
         case "Symbols": "number"
+        case "Formulas": "flask"
+        case "Reactions": "arrow.right"
+        case "Bonds": "link"
+        case "Quantities and units": "ruler"
+        case "In a formula and in macros": "curlybraces"
         default: title.count <= 2 ? "character" : "function"
         }
     }

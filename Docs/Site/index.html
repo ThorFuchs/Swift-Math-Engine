@@ -27,6 +27,9 @@
     <nav id="site-nav" class="site-nav" aria-label="Site">
       <a href="#get-started">Get started</a>
       <a href="#capabilities">Capabilities</a>
+<!-- if:chemistry -->
+      <a href="chemistry/">Chemistry</a>
+<!-- endif:chemistry -->
       <a href="#gallery">Gallery</a>
       <a href="#reference">API reference</a>
 <!-- if:research -->
@@ -191,6 +194,19 @@
   </div>
 </section>
 
+<!-- if:chemistry -->
+<section id="chemistry" class="band" aria-labelledby="chemistry-title">
+  <div class="wrap">
+    <h2 id="chemistry-title">Chemistry and units</h2>
+    <p class="section-lead"><code>\ce{…}</code> writes chemical formulas and reactions as chemists type them, <code>\pu{…}</code> writes a number with its unit. Both follow the mhchem extension of KaTeX {{katex_version}}, are always on, and work in every output and in your own macros.</p>
+    <div class="examples">
+{{chemistry_highlights}}
+    </div>
+    <p class="actions after"><a class="button primary" href="chemistry/">All {{chemistry_count}} examples, explained</a></p>
+  </div>
+</section>
+<!-- endif:chemistry -->
+
 <section id="gallery" class="band" aria-labelledby="gallery-title">
   <div class="wrap">
     <h2 id="gallery-title">Gallery</h2>
@@ -208,7 +224,7 @@
     <div class="app" id="gallery-app">
       <div class="app-text">
         <h3>SwiftMath Gallery and its playground</h3>
-        <p>The Gallery app draws every example of KaTeX's documentation live, in one font or all three side by side. Its playground renders your own formulas as you type, with completion and diagnostics from <code>SwiftMathLanguageService</code>, and its inspector shows the measurements of each part. It is a SwiftUI app for macOS, iPadOS and iOS 27.</p>
+        <p>The Gallery app draws every example of KaTeX's documentation<!-- if:chemistry --> and of the chemical notation<!-- endif:chemistry --> live, in one font or all three side by side. Its playground renders your own formulas as you type, with completion and diagnostics from <code>SwiftMathLanguageService</code>, and its inspector shows the measurements of each part. It is a SwiftUI app for macOS, iPadOS and iOS 27.</p>
 <!-- if:asset:gallery-dmg -->
         <p>SwiftMath Gallery {{version}} for Apple silicon requires macOS 27 or later. Open the disk image and drag the app to Applications.</p>
         <p class="actions">

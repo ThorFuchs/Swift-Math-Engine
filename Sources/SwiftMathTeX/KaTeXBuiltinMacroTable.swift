@@ -208,6 +208,8 @@ enum KaTeXBuiltinMacroTable {
         ##"\textregistered"##: ##"\circledR"##,
         ##"\tmspace"##: ##"\TextOrMath{\kern#1#3}{\mskip#1#2}\relax"##,
         ##"\uArr"##: ##"\Uparrow"##,
+        // KaTeX's mhchem extension (contrib/mhchem/mhchem.js), for \bond's dashed forms.
+        ##"\tripledash"##: ##"{\vphantom{-}\raisebox{2.56mu}{$\mkern2mu\tiny\text{-}\mkern1mu\text{-}\mkern1mu\text{-}\mkern2mu$}}"##,
         ##"\uarr"##: ##"\uparrow"##,
         ##"\ulcorner"##: ##"\html@mathml{\@ulcorner}{\mathop{\char"231c}}"##,
         ##"\underbar"##: ##"\underline{\text{#1}}"##,

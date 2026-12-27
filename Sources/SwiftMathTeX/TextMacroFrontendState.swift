@@ -76,6 +76,7 @@ final class TextMacroFrontendState {
         }
     }
     let source: SourceDocument
+    private let limits: EngineBudgets
     private(set) var work: TextMacroWorkBudget
     let originalTokens: [TeXToken]
     let references: [TextMacroTokenReference]
@@ -148,7 +149,7 @@ final class TextMacroFrontendState {
         try work.charge(.tokens, amount: original.count)
         let identity = TextMacroArenaIdentity()
         let refs = original.indices.map { TextMacroTokenReference(id: UInt32($0), spelling: parserTape.spellings[$0], arenaIdentity: identity) }
-        self.source = source; self.originalTokens = original; self.references = refs; self.arenaIdentity = identity
+        self.source = source; self.limits = budgets; self.originalTokens = original; self.references = refs; self.arenaIdentity = identity
         var arena: [UInt32: TextMacroTokenReference] = [:]
         for reference in refs { arena[reference.id] = reference }
         self.arena = arena
@@ -216,7 +217,8 @@ final class TextMacroFrontendState {
                 throw TextMacroArgumentError.mismatchedArenaToken(token.id)
             }
             if (builtinControls && (isSelectedBuiltin(token.spelling) || isAuthored(token.spelling)))
-                || (textMode && token.spelling == "\\TextOrMath" && !optionMacros.contains(token.spelling)) {
+                || (textMode && !optionMacros.contains(token.spelling)
+                    && (token.spelling == "\\TextOrMath" || Mhchem.Command(rawValue: token.spelling) != nil)) {
                 guard try expandSelectedOnce(in: &stream, atInputEnd: true) else { throw ContractError.invalid("Macro expansion did not advance") }
                 continue
             }
@@ -338,8 +340,10 @@ final class TextMacroFrontendState {
         if isCommand {
             // KaTeX names a command by any single token; a character is
             // already defined as a symbol.
+            // \ce and \pu come from an extension of KaTeX, so \newcommand may define them.
             let exists = namespace.lookup(name.spelling) != nil || KaTeX0191DefinedControls.contains(name.spelling)
                 || !name.spelling.hasPrefix("\\")
+                || (command.spelling != "\\newcommand" && Mhchem.Command(rawValue: name.spelling) != nil)
             if command.spelling == "\\newcommand", exists { throw ContractError.invalid("Command already defined") }
             if command.spelling == "\\renewcommand", !exists { throw ContractError.invalid("Command is not defined") }
             if command.spelling == "\\providecommand", exists { return }
@@ -413,6 +417,11 @@ final class TextMacroFrontendState {
         try work.charge(.tokens)
         let event = try TextMacroExpansion.expand(definitionID: id, definition: definitions[Int(id)].definition,
             invocationID: invocation.id, arena: arena, input: &input, work: &work)
+        return .init(event: event, tokens: try generate(event))
+    }
+
+    /// Enters an expansion and its tokens into the arena.
+    private func generate(_ event: TextMacroExpansionResult) throws -> [TextMacroTokenReference] {
         guard event.output.count <= Int(UInt32.max - nextTokenID),
               event.output.count <= Int.max / 4 else { throw ContractError.limitExceeded("generated token IDs") }
         // Charge retained arena, origin, event-link and returned-stream references.
@@ -430,8 +439,8 @@ final class TextMacroFrontendState {
             generated.append(reference)
         }
         expansionEvents.append(event)
-        lifecycle.append(.expansion(index: eventIndex, invocationID: invocation.id, scope: scopeIDs.last))
-        return .init(event: event, tokens: generated)
+        lifecycle.append(.expansion(index: eventIndex, invocationID: event.invocationID, scope: scopeIDs.last))
+        return generated
     }
 
     /// Expand known authored macro tokens from a bounded stack of immutable
@@ -460,7 +469,7 @@ final class TextMacroFrontendState {
                     throw ContractError.invalid("Missing noexpand target")
                 }
                 if target.spelling.hasPrefix("\\"), namespace.lookup(target.spelling) == nil,
-                   !KaTeX0191DefinedControls.contains(target.spelling) {
+                   !KaTeX0191DefinedControls.contains(target.spelling), Mhchem.Command(rawValue: target.spelling) == nil {
                     throw ContractError.invalid("Undefined noexpand target")
                 }
                 try work.charge(.tokens, amount: 2)
@@ -488,7 +497,7 @@ final class TextMacroFrontendState {
     func hasAuthoredDefinition(_ spelling: String) -> Bool { isAuthored(spelling) }
     private func isSelectedBuiltin(_ spelling: String) -> Bool {
         if optionMacros.contains(spelling) { return false }
-        return ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(spelling)
+        return Mhchem.Command(rawValue: spelling) != nil || ["\\TextOrMath", "\\@firstoftwo", "\\@secondoftwo", "\\expandafter"].contains(spelling)
     }
 
     /// Expand exactly one head. Nested expandafter operations use bounded
@@ -541,6 +550,11 @@ final class TextMacroFrontendState {
                 lifecycle.append(.builtinChoice(invocationID: invocation.id, first: first, second: second, selected: selected, scope: scopeIDs.last))
                 try stream.push(references, work: &work); expanded = true; break
             }
+            if let command = Mhchem.Command(rawValue: head.spelling), !optionMacros.contains(head.spelling) {
+                guard let invocation = try stream.pop(work: &work) else { throw ContractError.invalid("Missing builtin invocation") }
+                try stream.push(try expandChemistry(command, invocation: invocation, input: &stream), work: &work)
+                expanded = true; break
+            }
             if !frames.isEmpty {
                 if KaTeX0191BuiltinMacros.contains(head.spelling) || (head.spelling.hasPrefix("\\") && !KaTeX0191DefinedControls.contains(head.spelling)) {
                     throw ContractError.invalid("\\expandafter needs a defined macro")
@@ -555,6 +569,43 @@ final class TextMacroFrontendState {
             try work.leaveFrames(); expanded = true
         }
         return expanded
+    }
+
+    /// KaTeX's mhchem extension: \ce or \pu and its argument become the TeX
+    /// that draws them. The generated tokens stand for the invocation.
+    private func expandChemistry(_ command: Mhchem.Command, invocation: TextMacroTokenReference,
+                                 input: inout TextMacroTokenStream) throws -> [TextMacroTokenReference] {
+        try work.charge(.expansionSteps); try work.charge(.referenceMaxExpand)
+        let argument: TextMacroScannedArgument
+        do {
+            argument = try TextMacroArgumentScanner.scan(&input, delimiters: [], work: &work, validatedArena: arena)
+        } catch is TextMacroArgumentError {
+            throw TeXFailure(code: .invalidSyntax, message: "Missing or unterminated argument for " + command.rawValue,
+                             range: try parserToken(for: invocation).spellingRange)
+        }
+        var text = ""
+        for id in argument.argumentIDs {
+            text += arena[id]?.spelling ?? ""
+            // KaTeX puts the space back only in front of another token.
+            if id != argument.argumentIDs.last, try writtenToken(id).hasUnreadSpace { text += " " }
+        }
+        let site = try parserToken(for: invocation).spellingRange
+        let lexed = try command.tokens(for: text, site: site, budgets: limits)
+        let output = lexed.map { TextMacroExpansionToken(spelling: $0, origin: .template(tokenID: invocation.id)) }
+        return try generate(.init(invocationID: invocation.id, definitionID: .max, prefixDelimiterIDs: [],
+                                  arguments: [argument], output: output))
+    }
+
+    /// The token of the source that a token copies, through macro bodies and arguments.
+    private func writtenToken(_ id: UInt32) throws -> TeXToken {
+        var id = id
+        while Int(id) >= originalTokens.count {
+            switch generatedOrigins[id] {
+            case .template(let copied), .argument(let copied, _, _, _), .escapedHash(let copied, _): id = copied
+            case nil: throw ContractError.invalid("Missing generated token origin")
+            }
+        }
+        return originalTokens[Int(id)]
     }
 
     func expandZeroArgumentStream(invocation: TextMacroTokenReference) throws -> [TextMacroTokenReference] {

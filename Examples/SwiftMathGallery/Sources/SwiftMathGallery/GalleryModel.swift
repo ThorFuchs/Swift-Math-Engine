@@ -50,6 +50,8 @@ import SwiftUI
             selection = .home
         case .examples:
             selection = section(titled: "Environments")
+        case .chemistry:
+            selection = section(titled: "Reactions")
         case .compare:
             compare = true
             selection = section(titled: "Operators")
@@ -131,14 +133,14 @@ struct InspectedFormula: Hashable, Sendable {
 }
 
 /// A view of the gallery that a screenshot shows. Launch the app with
-/// `-GalleryScene playground` (or `home`, `examples`, `compare`, `inspector`)
+/// `-GalleryScene playground` (or `home`, `examples`, `chemistry`, `compare`, `inspector`)
 /// to open it on that scene, and `-GalleryAppearance dark` (or `light`) for
 /// that appearance; `Examples/SwiftMathGallery/Scripts/screenshots.sh` does
 /// this for the README's screenshots. In a scene, the home page's formulas
 /// hold still and render times are left out, since a simulator's times say
 /// nothing about a device.
 public enum GalleryScene: String, CaseIterable, Sendable {
-    case home, examples, compare, playground, inspector
+    case home, examples, chemistry, compare, playground, inspector
 
     /// The scene named by the `GalleryScene` launch argument or user default.
     public static var launch: GalleryScene? {

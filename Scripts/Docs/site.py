@@ -7,6 +7,8 @@ a project repository):
     index.html, site.css, site.js   the landing page, from Docs/Site
     <Module>/                       one DocC archive per product, built with
                                     --hosting-base-path <pathPrefix>/<Module>
+    chemistry/                      every example of the engine's own reference
+                                    of \\ce and \\pu, if the source has it
     papers/                         the PDFs of Docs/Papers, if the source has them
     quickstart/                     what the quick start wrote when it ran
     assets/                         identity, screenshots, formula drawings
@@ -130,6 +132,7 @@ class Site:
         self.articles = []
         self.papers = []
         self.assets = []
+        self.pages = {}
 
     # -- DocC archives --------------------------------------------------------
     def docc(self):
@@ -272,6 +275,58 @@ class Site:
                     raise SiteError(f'drawing {formula["name"]}: no SVG size')
                 sizes = (float(found.group(1)), float(found.group(2)))
             self.drawn[formula['name']] = (formula, sizes)
+
+    def reference(self):
+        """A page with every example of a catalogue in the source: its input,
+        a sentence on it and its drawing. A release without the catalogue has
+        no such page, and the landing page does not mention it."""
+        spec = self.config.get('reference')
+        catalogue = spec and os.path.join(self.source, spec['catalogue'])
+        if not spec or not os.path.exists(catalogue):
+            return
+        name = spec['name']
+        contents = json.loads(read(catalogue))
+        target = os.path.join(self.out, 'assets', 'drawings', name)
+        os.makedirs(target, exist_ok=True)
+        cards, sections, menu, count = {}, [], [], 0
+        for section in (s for page in contents['pages'] for s in page['sections']):
+            anchor = slug(section['title'])
+            menu.append(f'<a href="#{anchor}">{esc(section["title"])}</a>')
+            groups = []
+            for group in section['groups']:
+                figures = []
+                for example in group['examples']:
+                    count += 1
+                    cards[example['source']] = self.example(spec, name, count, example)
+                    figures.append(cards[example['source']])
+                groups.append(f'<h3>{esc(group["title"])}</h3>\n<div class="examples">\n' + '\n'.join(figures) + '\n</div>')
+            sections.append(f'<section id="{anchor}" class="chapter" aria-labelledby="{anchor}-title">\n'
+                            f'<h2 id="{anchor}-title">{esc(section["title"])}</h2>\n' + '\n'.join(groups) + '\n</section>')
+        missing = [source for source in spec['highlights'] if source not in cards]
+        if missing:
+            raise SiteError(f'{spec["catalogue"]} lacks the highlights {", ".join(missing)}')
+        self.values.update({
+            f'{name}_sections': '\n'.join(sections), f'{name}_menu': '\n'.join(menu), f'{name}_count': str(count),
+            f'{name}_highlights': '\n'.join(cards[source] for source in spec['highlights']),
+        })
+        self.flags.add(name)
+        self.pages[name] = {'route': f'{name}/', 'examples': count}
+
+    def example(self, spec, name, number, example):
+        for scheme, color in self.config['drawings']['colors'].items():
+            svg = self.cli(['render', '--format', 'svg', '--font', spec['font'], '--color', color] + spec['options']
+                           + (['--display'] if example['mode'] == 'display' else []), example['source'])
+            found = re.search(r'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', svg)
+            if not found:
+                raise SiteError(f'{name}: no SVG size for {example["source"]}')
+            write(os.path.join(self.out, 'assets', 'drawings', name, f'{number}-{scheme}.svg'), svg)
+        width, height = (round(float(value)) for value in found.groups())
+        base = f'{self.prefix}assets/drawings/{name}/{number}'
+        text = re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(example['explanation']))
+        return (f'<figure><div class="drawn"><picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.svg">'
+                f'<img src="{base}-light.svg" width="{width}" height="{height}" loading="lazy" '
+                f'alt="Drawing of {esc(example["source"])}"></picture></div>'
+                f'<figcaption><code>{esc(example["source"])}</code><span>{text}</span></figcaption></figure>')
 
     def exports(self):
         spec = self.config['exports']
@@ -421,12 +476,16 @@ class Site:
         self.docc_prepare()
         self.copy_tooling()
         self.drawings()
+        self.reference()
         self.quickstart()
         self.release_assets()
         self.exports()
         self.finish_values()
         page = render_template(read(os.path.join(self.tooling, self.config['template'])), self.flags, self.value)
         write(os.path.join(self.out, 'index.html'), page)
+        for page in self.pages.values():
+            template = read(os.path.join(self.tooling, self.config['reference']['template']))
+            write(os.path.join(self.out, page['route'], 'index.html'), render_template(template, self.flags, self.value))
         write(os.path.join(self.out, '404.html'), not_found_page(self))
         self.build_info()
 
@@ -462,6 +521,7 @@ class Site:
             'articles': {f'{x["module"]}/{x["file"]}': x['route'] for x in self.articles},
             'papers': [{'path': x['path'], 'source': x['source'], 'sha256': x['sha256'], 'pages': x['pages']} for x in self.papers],
             'paper': self.paper if self.papers else None,
+            'pages': self.pages,
             'exports': self.export_formats,
             'releaseAssets': sorted(f[len('asset:'):] for f in self.flags if f.startswith('asset:')),
         }
@@ -508,6 +568,10 @@ def parse_paper_readme(text):
 def format_date(stamp):
     day = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
     return f'{day.day} {day.strftime("%B %Y")}'
+
+
+def slug(title):
+    return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
 
 
 def number_word(n):

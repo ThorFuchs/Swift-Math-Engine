@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry and units · {{title}} {{version}}</title>
+<meta name="description" content="How to write chemical formulas and reactions with \ce and quantities with \pu in {{title}} {{version}}: {{chemistry_count}} examples with their drawings.">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Scripts/Docs/site.py">
+<meta name="swift-math-docs:version" content="{{package_version}}">
+<meta name="swift-math-docs:commit" content="{{sha}}">
+<link rel="icon" href="{{site_root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{site_root}}site.css">
+<script src="{{site_root}}site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{site_root}}" aria-label="{{title}}, home">
+      <img class="brand-mark" src="{{site_root}}assets/identity/mark.svg" width="32" height="32" alt="">
+      <span class="brand-name">Swift <span>MathEngine</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="{{site_root}}#get-started">Get started</a>
+      <a href="{{site_root}}#capabilities">Capabilities</a>
+      <a href="{{site_root}}chemistry/" aria-current="page">Chemistry</a>
+      <a href="{{site_root}}#gallery">Gallery</a>
+      <a href="{{site_root}}#reference">API reference</a>
+      <a href="{{repo_url}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<!-- if:preview -->
+<div class="preview-banner" role="note">
+  <div class="wrap"><strong>Preview.</strong> This site documents revision <a href="{{source_tree}}"><code>{{sha_short}}</code></a>, which is not a published release. The public site documents the latest stable release.</div>
+</div>
+<!-- endif:preview -->
+
+<main id="main" class="band">
+  <div class="wrap">
+    <h1>Chemistry and units</h1>
+    <p class="lead">Write <code>\ce{…}</code> for a chemical formula or a reaction and <code>\pu{…}</code> for a number with its unit. Every drawing on this page was made from the input below it by the <code>swift-math</code> command of {{version}}.</p>
+    <nav class="chapters" aria-label="Chapters">
+{{chemistry_menu}}
+<a href="#in-swift">In Swift</a>
+    </nav>
+{{chemistry_sections}}
+<section id="in-swift" class="chapter" aria-labelledby="in-swift-title">
+<h2 id="in-swift-title">In Swift</h2>
+<p>Both commands are part of the grammar, so there is nothing to import or to switch on. Every engine takes them like any other input:</p>
+<div class="code"><button class="copy" type="button" data-copy="in-swift-code">Copy</button><pre id="in-swift-code"><code>import SwiftMathML
+
+let reaction = #"\ce{SO4^2- + Ba^2+ -&gt; BaSO4 v}"#
+let document = try MathMLEngine().render(reaction, mode: .display)
+print(document.markup)</code></pre></div>
+<div class="facts">
+<div><h3>The notation</h3>
+<p>It is that of mhchem 3.3.0, the extension that comes with KaTeX {{katex_version}}. The engine's Swift port is compared with it, input by input. Newer versions of mhchem for LaTeX and MathJax have forms that KaTeX does not read, and neither does the engine.</p></div>
+<div><h3>Editable exports</h3>
+<p>MathML has the same structure as KaTeX's. Typst, Office Math and OpenDocument have no counterpart to the invisible boxes that align some scripts. Such a result reports an approximation, with its place in the input.</p></div>
+<div><h3>Your own definitions</h3>
+<p>A formula that defines <code>\ce</code> or <code>\pu</code> itself, or gets them from the <code>macros</code> option, keeps its own definition.</p></div>
+</div>
+<p class="note">The examples are <code>ReferenceCatalogue.chemistry</code> in <a href="{{site_root}}{{doc:SwiftMathReference}}">SwiftMathReference</a>, so that an app can show them as well; SwiftMath Gallery does.</p>
+</section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p>Documentation for {{title}} <a href="{{release_url}}">{{version}}</a>, built from <a href="{{source_tree}}"><code>{{sha_short}}</code></a> on {{build_date}}. Released under the <a href="{{source_blob}}/LICENSE">Apache License 2.0</a>.</p>
+    <p><a href="{{repo_url}}">Source</a> · <a href="{{repo_url}}/releases">Releases</a> · <a href="{{source_blob}}/CHANGELOG.md">Changelog</a></p>
+  </div>
+</footer>
+</body>
+</html>

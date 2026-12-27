@@ -8,6 +8,7 @@ struct ExampleList: View {
     let examples: [GalleryExample]
     let showsSection: Bool
     var webURL: URL? = nil
+    var webTitle = "KaTeX documentation"
 
     var body: some View {
         ScrollView {
@@ -37,7 +38,7 @@ struct ExampleList: View {
             Text(subtitle).foregroundStyle(.secondary)
             Spacer()
             if let webURL {
-                Link(destination: webURL) { Label("KaTeX documentation", systemImage: "safari") }
+                Link(destination: webURL) { Label(webTitle, systemImage: "safari") }
                     .font(.callout)
                     .buttonStyle(.glass)
             }

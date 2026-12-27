@@ -15,7 +15,7 @@ enum KaTeXBuiltinMacroStage {
     /// fixed replacement.
     private static let primitives = Set(["\\char", "\\@char", "\\message", "\\errmessage", "\\show",
                                          "\\@ifnextchar", "\\dots", "\\dotsc", "\\dotso", "\\bra@ket", "\\bra@set"])
-        .union(untrusted.keys)
+        .union(untrusted.keys).union(Mhchem.Command.allCases.map(\.rawValue))
 
     /// KaTeX's commands that need its `trust` setting, with their argument
     /// counts. Untrusted, as by default, KaTeX draws the command's name in its
@@ -240,6 +240,22 @@ enum KaTeXBuiltinMacroStage {
                     }
                     pending += ([braces[0]] + content + [braces[1]]).reversed()
                     continue
+                case let name where Mhchem.Command(rawValue: name) != nil:
+                    // From the macros option; the first stage has expanded the authored ones.
+                    var text = ""
+                    let written = try argument(for: head)
+                    for (index, item) in written.enumerated() {
+                        text += item.spelling
+                        // A generated token has its invocation's range, which holds no space.
+                        // KaTeX puts the space back only in front of another token.
+                        guard index + 1 < written.count else { continue }
+                        if item.token.hasUnreadSpace, !item.token.isSpace
+                            || tape.sourceBytes[item.token.range].allSatisfy({ [9, 10, 13, 32].contains($0) }) { text += " " }
+                    }
+                    pending += try (Mhchem.Command(rawValue: name) ?? .ce).tokens(for: text, site: site, budgets: budgets).map {
+                        (TeXToken(range: site, spellingRange: site, isSpace: $0 == " "), $0)
+                    }.reversed()
+                    continue
                 case "\\message", "\\errmessage":
                     _ = try argument(for: head) // KaTeX logs the argument and draws nothing
                 case "\\show":
@@ -370,8 +386,16 @@ enum KaTeXBuiltinMacroStage {
                 let lexer = TeXLexer(bytes: Array(body.utf8), tokenBudget: budgets.tokens)
                 let generated = try lexer.scan()
                 let site = head.token.spellingRange
-                let template: [Item] = generated.map {
-                    (TeXToken(range: site, spellingRange: site, isSpace: $0.isSpace), lexer.spelling($0))
+                var template: [Item] = [], isChemistry = false, depth = 0
+                for token in generated {
+                    let spelling = lexer.spelling(token)
+                    template.append((TeXToken(range: site, spellingRange: site, isSpace: token.isSpace), spelling))
+                    // The argument of \ce keeps the spaces that the lexer does not show.
+                    if Mhchem.Command(rawValue: spelling) != nil, depth == 0 { isChemistry = true; continue }
+                    guard isChemistry else { continue }
+                    if spelling == "{" { depth += 1 } else if spelling == "}" { depth -= 1 }
+                    if depth > 0, token.hasUnreadSpace { template.append((TeXToken(range: site, spellingRange: site, isSpace: true), " ")) }
+                    if depth == 0, !token.isSpace { isChemistry = false }
                 }
                 var count = 0, scan = 0
                 while scan + 1 < template.count {

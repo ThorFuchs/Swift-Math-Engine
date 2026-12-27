@@ -396,6 +396,9 @@ package struct ValidatedNotationDocument: Codable, Hashable, Sendable {
                 if fonts, case .atom = node.kind, let alphabet,
                    !(operators && (node.operatorNameAtom != nil || node.delimiterIntent != nil
                     || (node.negatedRelationIntent != nil && draft.registry == (try? SourceContract.sourceRegistry)))) {
+                    // \mathrm leaves an atom of KaTeX's Main-Regular as it is.
+                    if node.fontRecipe == nil, alphabet == .roman, case .atom(_, let role, _, let variant) = node.kind,
+                       FontStyleContract.isRomanAlready(role: role, variant: variant, face: node.compatibilityFace) { continue }
                     guard let recipe = node.fontRecipe,
                           recipe.requestedAlphabet == alphabet || (recipe.sourceKind == .wideLiteral && recipe.requestedAlphabet == nil) else {
                         throw ContractError.invalid("Font scope contains an unresolved or wrong-alphabet atom")

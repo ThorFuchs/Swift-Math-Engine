@@ -18,18 +18,20 @@ The target for 1.0 is steps 1 to 3 for all 2,934 command surfaces and all 1,456 
 | | Covered by `latest` | Missing |
 | --- | ---: | ---: |
 | Command surfaces | 2,934 of 2,934 (100 %) | 0 |
-| KaTeX documentation examples | 1,456 of 1,456 (100 %) | 0 |
+| KaTeX documentation examples | 1,458 of 1,458 (100 %) | 0 |
 | Fixture catalogue | 217 of 217 (100 %) | 0 |
+| Chemistry: `\ce` and `\pu` | 204 of 204 (100 %) | 0 |
 
-Every surface, documentation example and fixture exports as MathML.
+Every surface, documentation example, fixture and chemical formula exports as MathML.
 
 Natively, as PDF on macOS ([KaTeX fonts](Coverage/ledger-native-katex-fonts.json), [OpenType with STIX Two](Coverage/ledger-native-opentype.json), [IBM Plex](Coverage/ledger-native-ibm-plex.json)):
 
 | | KaTeX fonts | OpenType (STIX Two) | IBM Plex |
 | --- | ---: | ---: | ---: |
 | Command surfaces | 2,934 (100 %) | 2,934 (100 %) | 2,934 (100 %) |
-| KaTeX documentation examples | 1,456 (100 %) | 1,456 (100 %) | 1,456 (100 %) |
+| KaTeX documentation examples | 1,458 (100 %) | 1,458 (100 %) | 1,458 (100 %) |
 | Fixture catalogue | 217 (100 %) | 217 (100 %) | 217 (100 %) |
+| Chemistry: `\ce` and `\pu` | 204 (100 %) | 204 (100 %) | 204 (100 %) |
 
 Every input that exports as MathML also draws natively in all three fonts. `\H` in math on OpenType and IBM Plex uses the combining double acute (U+030B) from the math font's own cmap, the first accent of the living grammar beyond the frozen W25/W26 accent envelope (`OpenTypeLatestAccents`).
 
@@ -63,7 +65,9 @@ Where KaTeX leaves a character to the browser's fonts because no KaTeX font has 
 
 The F0 corpus changed the denominator: it probes every surface except the settings and `\]`, and it keeps every generated probe that KaTeX accepts instead of the first three. That found 13 text accents (`\'`, `\"`, `\v`, …) and `\textcircled` that worked only in their text-mode form, and showed that `\atop`, `\brace`, `\brack` and `\above` already work (WP4k). It also removed false positives: a probe such as `\\cdrightarrowx` contains the spelling `\\cdrightarrow` but is a row break followed by text.
 
-On 2026-12-10 the corpus was checked against katex.org. KaTeX 0.19.1 is the latest release, and the two documentation pages on KaTeX's `main` branch (`supported.md`, `support_table.md`) are byte-identical to those at tag `v0.19.1`. Every command and environment that they list as supported is a census surface and has a probe in the corpus. The exceptions are `\ce` and `\pu`, which belong to the mhchem extension and are not part of KaTeX itself, and the delimiters `\(`, `\)`, `\[`, `\]` of auto-render. However, the documentation examples came only from the 1,476 rows of the census's `DOCUMENTED_FORMS`, which leave out many examples on those pages. Both pages are now pinned in [ThirdParty/KaTeX-0.19.1/Docs](../ThirdParty/KaTeX-0.19.1/Docs/README.md), and `build_corpus.py` adds every example on them that KaTeX accepts: 211 more inputs. Among the 110 of them that `latest` does not yet cover are the numbered environments (`equation`, `align`, `gather`, `alignat`, WP4h), `\tag`, `CD`, the colon relations (`\coloneq`, `\Colonsim`, …), `\rule`, `\kern`, `\colorbox`, `\Set` and `\braket`, and the Unicode alphabets inside `\text`. Natively, the KaTeX fonts draw 915 of the 1,456 examples, STIX Two and IBM Plex 912 each.
+On 2026-12-10 the corpus was checked against katex.org. KaTeX 0.19.1 is the latest release, and the two documentation pages on KaTeX's `main` branch (`supported.md`, `support_table.md`) are byte-identical to those at tag `v0.19.1`. Every command and environment that they list as supported is a census surface and has a probe in the corpus. The exceptions were `\ce` and `\pu`, which belong to KaTeX's mhchem extension (covered since 2026-12-27, see below), and the delimiters `\(`, `\)`, `\[`, `\]` of auto-render. However, the documentation examples came only from the 1,476 rows of the census's `DOCUMENTED_FORMS`, which leave out many examples on those pages. Both pages are now pinned in [ThirdParty/KaTeX-0.19.1/Docs](../ThirdParty/KaTeX-0.19.1/Docs/README.md), and `build_corpus.py` adds every example on them that KaTeX accepts: 211 more inputs. Among the 110 of them that `latest` does not yet cover are the numbered environments (`equation`, `align`, `gather`, `alignat`, WP4h), `\tag`, `CD`, the colon relations (`\coloneq`, `\Colonsim`, …), `\rule`, `\kern`, `\colorbox`, `\Set` and `\braket`, and the Unicode alphabets inside `\text`. Natively, the KaTeX fonts draw 915 of the 1,456 examples, STIX Two and IBM Plex 912 each.
+
+On 2026-12-27 KaTeX's mhchem extension joined. `Sources/SwiftMathTeX/Mhchem*.swift` is a port of its `mhchem.js`, which turns the argument of `\ce` or `\pu` into the TeX that draws it; the expansion stage calls it like a builtin macro. `MhchemTests` compares the port with `mhchem.js` string by string on 1,712 arguments ([Tools/Chemistry](../Tools/Chemistry/README.md)). The corpus loads the extension into KaTeX, so that it also has the two documentation examples that use it, and 204 more formulas. One difference is on purpose: when a macro's argument stands inside `\ce`, KaTeX compares positions in two different texts and can add a space, so that it reads `\newcommand{\x}[1]{\ce{Na#1}}\x{+}` as an addition. The engine reads it as `\ce{Na+}`.
 
 ## Foundations
 

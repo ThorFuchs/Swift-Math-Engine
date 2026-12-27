@@ -60,6 +60,19 @@ import SwiftMathEditing
         #expect(model.catalogue.allExamples.count > 500)
     }
 
+    @Test func chemistryIsAPageWithExplanations() throws {
+        let model = GalleryModel()
+        #expect(model.catalogue.pages.map(\.id) == ["functions", "table", "chemistry"])
+        let examples = model.catalogue.allExamples.filter { $0.page == "chemistry" }
+        #expect(!examples.isEmpty)
+        for example in examples {
+            let text = try #require(example.explanationText)
+            #expect(!text.characters.contains("`"), "\(example.source)")
+        }
+        model.search = #"\pu"#
+        #expect(!model.searchResults.isEmpty)
+    }
+
     @Test func sizeStepsStayInTheMenu() {
         let model = GalleryModel()
         model.pointSize = GalleryModel.pointSizes.last!
@@ -91,9 +104,9 @@ import SwiftMathEditing
             #expect(model.compare == (scene == .compare || scene == .playground), "\(scene)")
             #expect(model.showsInspector == (scene == .inspector), "\(scene)")
         }
-        // The named sections exist in KaTeX's documentation.
+        // The named sections exist in the catalogue.
         let titles = GalleryModel().catalogue.pages.flatMap { $0.sections.map(\.title) }
-        for title in ["Environments", "Operators", "Delimiters"] { #expect(titles.contains(title)) }
+        for title in ["Environments", "Operators", "Delimiters", "Reactions"] { #expect(titles.contains(title)) }
         #expect(GalleryModel(scene: .playground).selection == .playground)
         #expect(GalleryModel(scene: .inspector).inspected != nil)
     }

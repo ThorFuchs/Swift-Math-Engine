@@ -152,8 +152,9 @@ Measure: conforms to Swift.Equatable
 Measure: conforms to Swift.Hashable
 Measure: conforms to Swift.Sendable
 Measure: struct Measure<Unit> where Unit : MathUnit
+ReferenceCatalogue.Example.explanation: let explanation: String?
 ReferenceCatalogue.Example.init(from:): init(from decoder: any Decoder) throws
-ReferenceCatalogue.Example.init(source:mode:line:): init(source: String, mode: MathMode, line: Int)
+ReferenceCatalogue.Example.init(source:mode:line:explanation:): init(source: String, mode: MathMode, line: Int, explanation: String? = nil)
 ReferenceCatalogue.Example.line: let line: Int
 ReferenceCatalogue.Example.mode: let mode: MathMode
 ReferenceCatalogue.Example.source: let source: String
@@ -195,6 +196,7 @@ ReferenceCatalogue.Section: conforms to Swift.Hashable
 ReferenceCatalogue.Section: conforms to Swift.Sendable
 ReferenceCatalogue.Section: struct Section
 ReferenceCatalogue.allExamples: var allExamples: [ReferenceExample] { get }
+ReferenceCatalogue.chemistry: static let chemistry: ReferenceCatalogue
 ReferenceCatalogue.exampleCount: var exampleCount: Int { get }
 ReferenceCatalogue.examples(page:section:): func examples(page: String, section index: Int) -> [ReferenceExample]
 ReferenceCatalogue.examples(using:): func examples(using name: String) -> [ReferenceExample]
@@ -209,9 +211,10 @@ ReferenceCatalogue: conforms to Swift.Equatable
 ReferenceCatalogue: conforms to Swift.Hashable
 ReferenceCatalogue: conforms to Swift.Sendable
 ReferenceCatalogue: struct ReferenceCatalogue
+ReferenceExample.explanation: let explanation: String?
 ReferenceExample.group: let group: String
 ReferenceExample.id: let id: String
-ReferenceExample.init(id:source:mode:page:section:group:): init(id: String, source: String, mode: MathMode, page: String, section: String, group: String)
+ReferenceExample.init(id:source:mode:page:section:group:explanation:): init(id: String, source: String, mode: MathMode, page: String, section: String, group: String, explanation: String? = nil)
 ReferenceExample.mode: let mode: MathMode
 ReferenceExample.page: let page: String
 ReferenceExample.section: let section: String

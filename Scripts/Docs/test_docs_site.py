@@ -148,6 +148,49 @@ class GalleryDownloads(unittest.TestCase):
         self.assertIn('id="gallery-run"', self.render(self.pair))
 
 
+class Reference(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = os.path.abspath(os.path.join(HERE, '..', '..'))
+        args = SimpleNamespace(tooling=self.root, source=self.root, out=tmp.name, config='Docs/Site/site.json', mode='preview')
+        self.page = site.Site(args)
+        self.calls = []
+
+        def cli(arguments, stdin):
+            self.calls.append((arguments, stdin))
+            return '<svg width="40.4" height="20"/>'
+        self.page.cli = cli
+
+    def test_every_example_is_drawn_in_both_schemes_and_explained(self):
+        self.page.reference()
+        catalogue = json.loads(site.read(os.path.join(self.root, self.page.config['reference']['catalogue'])))
+        examples = [e for p in catalogue['pages'] for s in p['sections'] for g in s['groups'] for e in g['examples']]
+        self.assertEqual(self.page.pages, {'chemistry': {'route': 'chemistry/', 'examples': len(examples)}})
+        self.assertEqual([stdin for _, stdin in self.calls[::2]], [e['source'] for e in examples])
+        self.assertEqual(['--display' in a for a, _ in self.calls[::2]], [e['mode'] == 'display' for e in examples])
+        text = self.page.values['chemistry_sections']
+        self.assertEqual(text.count('<figure>'), len(examples))
+        self.assertNotIn('`', text)
+        self.assertIn('<code>\\ce{CO2 + C -&gt; 2 CO}</code>', text)
+        self.assertIn('id="quantities-and-units"', text)
+        self.assertEqual(self.page.values['chemistry_highlights'].count('<figure>'),
+                         len(self.page.config['reference']['highlights']))
+
+    def test_a_release_without_the_catalogue_has_no_page(self):
+        self.page.source = self.page.out
+        self.page.reference()
+        self.assertEqual((self.page.pages, self.calls), ({}, []))
+        self.assertNotIn('chemistry', self.page.flags)
+        template = site.read(os.path.join(self.root, self.page.config['template']))
+        self.assertNotIn('chemistry', site.render_template(template, self.page.flags, lambda k: '').lower())
+
+    def test_an_unknown_highlight_fails(self):
+        self.page.config['reference']['highlights'] = ['x']
+        with self.assertRaisesRegex(site.SiteError, 'lacks the highlights x'):
+            self.page.reference()
+
+
 class Template(unittest.TestCase):
     def render(self, text, flags=(), values=None):
         values = values or {}
@@ -236,6 +279,17 @@ class Checks(unittest.TestCase):
         self.info['tag'] = '1.0.1'
         self.write_info()
         self.assertEqual(self.run_check(), 1)
+
+    def test_reference_page_shows_every_example(self):
+        self.info['pages'] = {'chemistry': {'route': 'chemistry/', 'examples': 2}}
+        self.write_info()
+        self.assertEqual(self.run_check(), 1)
+        os.makedirs(os.path.join(self.site, 'chemistry'))
+        path = os.path.join(self.site, 'chemistry', 'index.html')
+        open(path, 'w').write('<figure></figure>')
+        self.assertEqual(self.run_check(), 1)
+        open(path, 'a').write('<figure></figure>')
+        self.assertEqual(self.run_check(), 0)
 
     def test_missing_module_fails(self):
         self.assertEqual(self.run_check('--expect-modules', 'M,N'), 1)

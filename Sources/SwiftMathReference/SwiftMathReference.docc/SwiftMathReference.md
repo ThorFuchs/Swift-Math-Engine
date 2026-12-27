@@ -1,6 +1,6 @@
 # ``SwiftMathReference``
 
-The examples of KaTeX's documentation, for an in-app reference.
+The examples of KaTeX's documentation and of chemical notation, for an in-app reference.
 
 ## Overview
 
@@ -15,7 +15,9 @@ catalogue.examples(using: #"\frac"#)    // the examples with \frac, not \fractur
 catalogue.examples(using: "cases")      // the examples with \begin{cases}
 ```
 
-The catalogue is data only; it has no UI dependency and builds on macOS, iOS and Linux. `Tools/Reference/make_catalogue.py` rebuilds it from the coverage corpus.
+``ReferenceCatalogue/chemistry`` is a second catalogue: every form of `\ce` for chemical formulas and `\pu` for quantities, each with a sentence on what it shows.
+
+A catalogue is data only; it has no UI dependency and builds on macOS, iOS and Linux. `Tools/Reference/make_catalogue.py` rebuilds KaTeX's from the coverage corpus; the chemistry examples are written by hand in `Resources/chemistry.json`.
 
 ## Topics
 

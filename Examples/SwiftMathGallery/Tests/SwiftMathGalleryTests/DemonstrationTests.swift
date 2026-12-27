@@ -8,7 +8,7 @@ import SwiftMathReference
 /// render is the gallery's own: `FormulaStore.render`, a PDF at padding 0,
 /// 22 pt.
 @Suite struct DemonstrationTests {
-    private static let catalogue = ReferenceCatalogue.katexDocumentation
+    private static let catalogue = ReferenceCatalogue.load()
 
     private static func key(_ source: String, display: Bool, _ font: GalleryFont) -> FormulaKey {
         FormulaKey(source: source, display: display, font: font, pointSize: 22)
@@ -69,7 +69,7 @@ import SwiftMathReference
     @Test(arguments: GalleryFont.allCases)
     func everyExampleDrawsOrHasADemonstration(font: GalleryFont) async {
         let examples = Self.catalogue.allExamples
-        #expect(examples.count == 1_424)
+        #expect(examples.count == 1_504)
         let parts = max(2, ProcessInfo.processInfo.activeProcessorCount / GalleryFont.allCases.count)
         let size = (examples.count + parts - 1) / parts
         let results = await withTaskGroup(of: (direct: Int, demonstrated: Int, unhandled: [String]).self) { group in
@@ -100,7 +100,7 @@ import SwiftMathReference
             return total
         }
         #expect(results.unhandled.isEmpty, "\(font.title): \(results.unhandled.sorted())")
-        #expect(results.direct == 1_384, "\(font.title)")
+        #expect(results.direct == 1_464, "\(font.title)")
         #expect(results.demonstrated == 40, "\(font.title)")
         #expect(results.direct + results.demonstrated == examples.count)
     }
