@@ -8,7 +8,7 @@ baseline with `bash Tools/Migration/run.sh [baseline tag, default 1.1.0]`
 1. builds `swift-math` from the baseline tag (a git worktree) and from this checkout;
 2. runs this platform's native golden gate on this checkout (FreeType goldens on
    Linux, Core Text ledgers on macOS) and the renderer tests;
-3. renders 407 formulas (`cases.json` plus a fixed corpus sample) as SVG in the
+3. renders 407 formulas (`cases.json` plus a fixed corpus sample without `\ce` and `\pu`, which 1.1.0 rejects) as SVG in the
    katex, stix and plex fonts with both builds and compares them (`compare.py`).
    Everything outside the path data must be byte-identical, and both builds must
    accept and reject the same inputs. STIX Two and IBM Plex must be geometrically
