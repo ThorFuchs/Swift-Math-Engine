@@ -21,8 +21,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: migration-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   BASELINE: ${{ inputs.baseline || '1.1.0' }}
 jobs:
@@ -48,6 +48,7 @@ jobs:
         shell: bash
         run: cat "$RUNNER_TEMP/swift-math-migration/compare.md" >> "$GITHUB_STEP_SUMMARY" || true
   macos:
+    needs: [linux]
     name: macOS (CoreText)
     runs-on: xcode-27
     timeout-minutes: 150
@@ -61,3 +62,17 @@ jobs:
       - name: Summary
         if: always()
         run: cat "$RUNNER_TEMP/swift-math-migration/compare.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+  platform-result:
+    name: Migration qualification
+    needs: [linux, macos]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require each applicable check
+        env:
+          PASSED: >-
+            ${{ needs.linux.result == 'success' &&
+                needs.macos.result == 'success' }}
+        run: test "$PASSED" = true

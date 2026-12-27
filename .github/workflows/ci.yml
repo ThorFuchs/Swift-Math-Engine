@@ -18,11 +18,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  # A newer commit cancels an older run on a pull request, never on main: each
-  # main run checks only that commit's change, so a cancelled one would leave
-  # its macOS checks undone.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   changes:
     name: Which macOS jobs this change needs
@@ -121,9 +118,12 @@ jobs:
         run: bash Tools/Coverage/odf.sh
   native-coverage:
     name: Native KaTeX coverage gate (macOS)
-    needs: changes
-    # Runs when the change needs it, and also when the decision failed.
-    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.native == 'true') }}
+    needs: [changes, linux, coverage]
+    if: >-
+      ${{ !cancelled() &&
+          needs.linux.result == 'success' &&
+          needs.coverage.result == 'success' &&
+          (needs.changes.result != 'success' || needs.changes.outputs.native != 'false') }}
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -142,9 +142,12 @@ jobs:
         run: python3 Tools/Coverage/native.py
   parity:
     name: KaTeX parity (macOS)
-    needs: changes
-    # Runs when the change needs it, and also when the decision failed.
-    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.parity == 'true') }}
+    needs: [changes, linux, coverage]
+    if: >-
+      ${{ !cancelled() &&
+          needs.linux.result == 'success' &&
+          needs.coverage.result == 'success' &&
+          (needs.changes.result != 'success' || needs.changes.outputs.parity != 'false') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -162,9 +165,12 @@ jobs:
           if-no-files-found: ignore
   macos:
     name: macOS 15 / iOS 18 floors (Xcode 27)
-    needs: changes
-    # Runs when the change needs it, and also when the decision failed.
-    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.apple == 'true') }}
+    needs: [changes, linux, coverage]
+    if: >-
+      ${{ !cancelled() &&
+          needs.linux.result == 'success' &&
+          needs.coverage.result == 'success' &&
+          (needs.changes.result != 'success' || needs.changes.outputs.apple != 'false') }}
     runs-on: xcode-27
     timeout-minutes: 120
     steps:
@@ -196,9 +202,12 @@ jobs:
         run: python3 Scripts/CI/doc-examples.py
   gallery:
     name: SwiftMath Gallery (macOS, iOS)
-    needs: changes
-    # Runs when the change needs it, and also when the decision failed.
-    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.gallery == 'true') }}
+    needs: [changes, linux, coverage]
+    if: >-
+      ${{ !cancelled() &&
+          needs.linux.result == 'success' &&
+          needs.coverage.result == 'success' &&
+          (needs.changes.result != 'success' || needs.changes.outputs.gallery != 'false') }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -227,3 +236,22 @@ jobs:
           xcodebuild -project Examples/SwiftMathGallery/App/SwiftMathGallery.xcodeproj -scheme "SwiftMath Gallery" \
             -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/gallery-macos" \
             CODE_SIGNING_ALLOWED=NO build
+
+  platform-result:
+    name: Math platform qualification
+    needs: [changes, linux, coverage, native-coverage, parity, macos, gallery]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require each applicable check
+        env:
+          PASSED: >-
+            ${{ needs.changes.result == 'success' &&
+                needs.linux.result == 'success' &&
+                needs.coverage.result == 'success' &&
+                needs.native-coverage.result == (needs.changes.outputs.native == 'false' && 'skipped' || 'success') &&
+                needs.parity.result == (needs.changes.outputs.parity == 'false' && 'skipped' || 'success') &&
+                needs.macos.result == (needs.changes.outputs.apple == 'false' && 'skipped' || 'success') &&
+                needs.gallery.result == (needs.changes.outputs.gallery == 'false' && 'skipped' || 'success') }}
+        run: test "$PASSED" = true
