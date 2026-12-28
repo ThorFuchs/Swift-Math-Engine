@@ -60,6 +60,9 @@ Publishing a release does not start the workflow. For a release that exists:
    | Notarization rejected or invalid | the run fails and prints the notary log |
    | Stapling or Gatekeeper check fails | the run fails |
 
+   `Examples/SwiftMathGallery/Scripts/test_make_dmg.py` tries these cases with
+   stand-ins for Apple's tools; a pull request that changes the packaging runs it.
+
 3. Mention the download in the README only once the asset and its checksum
    resolve on the release page.
 

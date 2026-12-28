@@ -8,6 +8,13 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 - Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
 
+### Repository
+
+These changes are outside the package's products; its API and output are unchanged.
+
+- Gallery inspector: *Copy MathML* copies only the MathML of the formula shown. Right after a change it could copy the previous formula's, and for a formula with an error it copied an empty text; now the button is disabled then, and the inspector says that there is no MathML ([#28](https://github.com/ThorFuchs/Swift-Math-Engine/issues/28)).
+- `Examples/SwiftMathGallery/Scripts/test_make_dmg.py` checks, with stand-ins for Apple's tools, that a Gallery image without a certificate, a notary key, an accepted submission or a passed Gatekeeper check is never attached to a release ([#29](https://github.com/ThorFuchs/Swift-Math-Engine/issues/29)).
+
 ## 1.4.0 (2026-12-28)
 
 Chemical formulas: the engine reads `\ce` and `\pu`.
