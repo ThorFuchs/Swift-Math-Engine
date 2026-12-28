@@ -4,6 +4,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+### Fixed
+
+- Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
+
 ### Repository
 
 These changes are outside the package's products; its API and output are unchanged.
