@@ -10,6 +10,7 @@ These changes are outside the package's products; its API and output are unchang
 
 - SwiftMath Gallery fits iPhone and narrow iPad windows: a search shows its results, one menu holds font, comparison and size, and the playground's controls, an example's source and a demonstration's title no longer run out of room. Choosing a page during a search ends the search on every platform.
 - On iPhone and in narrow iPad windows, a page keeps its title and toolbar, the inspector has a Done button, the first entry of the export and action menus works where it lies over another button, and pages fit the largest text sizes. The reason why a formula didn't draw wraps instead of running out of its card.
+- SwiftMath Gallery's bundle ID is `de.thorfuchs.MathGallery`, the same as that of the app for iPhone and iPad. It was `org.swiftmath.gallery`.
 
 ## 1.4.2 (2026-12-28)
 
