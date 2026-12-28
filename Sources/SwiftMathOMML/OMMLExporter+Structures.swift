@@ -173,8 +173,10 @@ extension OMMLExporter {
             return lower.map { [.object(limit("limLow", [run], $0, p))] } ?? [run]
         }
         let control = OMMLXML.controlProperties(p)
+        // "bot" keeps the arrow on the line and the label above it. With "top",
+        // Word puts the label on the line and hangs the arrow below.
         var out = "<m:groupChr><m:groupChrPr>" + OMMLXML.property("chr", glyph) + OMMLXML.property("pos", "bot")
-            + OMMLXML.property("vertJc", "top") + control + "</m:groupChrPr>" + Self.argument("e", upper, p) + "</m:groupChr>"
+            + OMMLXML.property("vertJc", "bot") + control + "</m:groupChrPr>" + Self.argument("e", upper, p) + "</m:groupChr>"
         if let lower { out = limit("limLow", [.object(out)], lower, p) }
         return [.object(out)]
     }
