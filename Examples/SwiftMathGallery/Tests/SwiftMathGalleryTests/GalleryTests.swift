@@ -97,6 +97,30 @@ import SwiftMathEditing
         #expect(model.showsInspector)
     }
 
+    @Test func theInspectorOffersOnlyTheMathMLOfItsFormula() throws {
+        let model = GalleryModel()
+        model.inspect("x", display: true, id: "playground")
+        let first = try #require(model.inspected)
+        let markup = FormulaMarkup(first)
+        #expect(markup.text(for: first)?.contains("<mi>x</mi>") == true)
+        // Until the next formula's MathML is there, the old one is not offered.
+        model.inspect("y", display: true, id: "playground")
+        let second = try #require(model.inspected)
+        #expect(markup.text(for: second) == nil)
+        #expect(FormulaMarkup(second).text(for: second)?.contains("<mi>y</mi>") == true)
+        // The same source in the other style is another formula.
+        model.inspect("x", display: false, id: "playground")
+        let inline = try #require(model.inspected)
+        #expect(markup.text(for: inline) == nil)
+    }
+
+    @Test func aFormulaWithAnErrorHasNoMathMLToCopy() throws {
+        let model = GalleryModel()
+        model.inspect(#"\frac{a}{"#, display: true, id: "playground")
+        let formula = try #require(model.inspected)
+        #expect(FormulaMarkup(formula).text(for: formula) == nil)
+    }
+
     @Test func everyScreenshotSceneShowsWhatItNames() throws {
         for scene in GalleryScene.allCases {
             let model = GalleryModel(scene: scene)

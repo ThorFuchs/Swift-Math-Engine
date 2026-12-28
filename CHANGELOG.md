@@ -14,6 +14,13 @@ Arrows with a label in Word.
 
 The public Swift API is unchanged from 1.4.1. Only the Office Math output of arrows with a label above changes. The CLI reports version 1.4.2; the one built from 1.4.1 still says 1.4.0.
 
+### Repository
+
+These changes are outside the package's products; its API and output are unchanged.
+
+- Gallery inspector: *Copy MathML* copies only the MathML of the formula shown. Right after a change it could copy the previous formula's, and for a formula with an error it copied an empty text; now the button is disabled then, and the inspector says that there is no MathML ([#28](https://github.com/ThorFuchs/Swift-Math-Engine/issues/28)).
+- `Examples/SwiftMathGallery/Scripts/test_make_dmg.py` checks, with stand-ins for Apple's tools, that a Gallery image without a certificate, a notary key, an accepted submission or a passed Gatekeeper check is never attached to a release ([#29](https://github.com/ThorFuchs/Swift-Math-Engine/issues/29)).
+
 ## 1.4.1 (2026-12-28)
 
 Arrows without a label in Word.
