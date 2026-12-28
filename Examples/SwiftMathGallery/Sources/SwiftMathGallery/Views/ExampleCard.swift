@@ -37,6 +37,8 @@ struct ExampleCard: View {
                     .autocorrectionDisabled()
                     #if os(iOS)
                     .textInputAutocapitalization(.never)
+                    // Without this keyboard, iOS turns f' into f’, which is not the same formula.
+                    .keyboardType(.asciiCapable)
                     #endif
                     .padding(.horizontal, 12)
                     .padding(.vertical, 9)

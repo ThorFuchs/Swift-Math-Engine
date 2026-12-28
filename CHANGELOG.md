@@ -8,6 +8,10 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 - Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
 
+### Gallery
+
+- SwiftMath Gallery fits iPhone and narrow iPad windows: a search shows its results, one menu holds font, comparison and size, and the playground's controls, an example's source and a demonstration's title no longer run out of room. Choosing a page during a search ends the search on every platform.
+
 ## 1.4.0 (2026-12-28)
 
 Chemical formulas: the engine reads `\ce` and `\pu`.

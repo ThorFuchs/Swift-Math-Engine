@@ -212,7 +212,13 @@ struct HomeView: View {
                 }
                 Tile(title: "Inspector", symbol: "sidebar.trailing",
                      text: "Examine dimensions, render times and MathML.") {
-                    model.showsInspector = true
+                    // With nothing picked yet, start with the formula above.
+                    if model.inspected == nil {
+                        let item = Showcase.all[showcase]
+                        model.inspect(item.source, display: true, id: item.title)
+                    } else {
+                        model.showsInspector = true
+                    }
                 }
                 if let api = URL(string: "https://thorfuchs.github.io/Swift-Math-Engine/#reference") {
                     Link(destination: api) {

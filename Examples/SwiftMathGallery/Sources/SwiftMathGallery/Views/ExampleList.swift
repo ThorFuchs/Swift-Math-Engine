@@ -34,14 +34,24 @@ struct ExampleList: View {
     }
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(subtitle).foregroundStyle(.secondary)
-            Spacer()
-            if let webURL {
-                Link(destination: webURL) { Label(webTitle, systemImage: "safari") }
-                    .font(.callout)
-                    .buttonStyle(.glass)
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(subtitle).foregroundStyle(.secondary).fixedSize()
+                Spacer()
+                webLink.fixedSize()
             }
+            VStack(alignment: .leading, spacing: 10) {
+                Text(subtitle).foregroundStyle(.secondary)
+                webLink
+            }
+        }
+    }
+
+    @ViewBuilder private var webLink: some View {
+        if let webURL {
+            Link(destination: webURL) { Label(webTitle, systemImage: "safari") }
+                .font(.callout)
+                .buttonStyle(.glass)
         }
     }
 

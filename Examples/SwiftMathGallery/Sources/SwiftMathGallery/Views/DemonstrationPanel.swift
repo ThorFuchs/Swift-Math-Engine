@@ -31,29 +31,53 @@ struct DemonstrationPanel: View {
     }
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 10) {
-            Label("Demonstration", systemImage: "lightbulb")
-                .font(.caption.weight(.medium))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 4)
-                .glassEffect(.regular.tint(Color.yellow.opacity(0.25)), in: .capsule)
-                .accessibilityAddTraits(.isHeader)
-            Text(demonstration.source)
-                .font(.system(.caption, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .textSelection(.enabled)
-                .accessibilityLabel("Demonstration source: \(demonstration.source)")
-            Spacer(minLength: 8)
-            Button("Try example", systemImage: "play") {
-                withAnimation(.smooth) {
-                    model.openInPlayground(demonstration.source, display: demonstration.display)
-                }
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: 10) {
+                badge
+                source.fixedSize()
+                Spacer(minLength: 8)
+                tryButton
             }
-            .buttonStyle(.glass)
-            .help("Open this demonstration in the playground; the card's source stays as it is")
-            .accessibilityHint("Opens the demonstration in the playground. The card's own source stays as it is.")
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    badge
+                    Spacer(minLength: 8)
+                    tryButton
+                }
+                source
+            }
         }
+    }
+
+    private var badge: some View {
+        Label("Demonstration", systemImage: "lightbulb")
+            .font(.caption.weight(.medium))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .glassEffect(.regular.tint(Color.yellow.opacity(0.25)), in: .capsule)
+            .fixedSize()
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var source: some View {
+        Text(demonstration.source)
+            .font(.system(.caption, design: .monospaced))
+            .foregroundStyle(.secondary)
+            .lineLimit(2)
+            .textSelection(.enabled)
+            .accessibilityLabel("Demonstration source: \(demonstration.source)")
+    }
+
+    private var tryButton: some View {
+        Button("Try example", systemImage: "play") {
+            withAnimation(.smooth) {
+                model.openInPlayground(demonstration.source, display: demonstration.display)
+            }
+        }
+        .buttonStyle(.glass)
+        .fixedSize()
+        .help("Open this demonstration in the playground; the card's source stays as it is")
+        .accessibilityHint("Opens the demonstration in the playground. The card's own source stays as it is.")
     }
 
     /// The demonstration beside its control, drawn by one font.

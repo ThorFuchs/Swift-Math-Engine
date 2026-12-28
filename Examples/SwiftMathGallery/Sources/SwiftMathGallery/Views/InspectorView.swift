@@ -42,7 +42,7 @@ struct InspectorView: View {
                 }
             } else {
                 ContentUnavailableView("No formula", systemImage: "scope",
-                                       description: Text("Choose Inspect in a formula's menu, or click its measure button."))
+                                       description: Text("Choose Inspect in a formula's menu, or its ruler button."))
             }
         }
         .navigationTitle("Inspector")

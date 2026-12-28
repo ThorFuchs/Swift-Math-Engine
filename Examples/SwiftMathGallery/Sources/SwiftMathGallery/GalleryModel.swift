@@ -107,6 +107,14 @@ import SwiftUI
         showsInspector = true
     }
 
+    var isSearching: Bool { !search.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// Ends the search when the reader goes to another page, which would
+    /// otherwise stay hidden behind the results.
+    func selectionChanged() {
+        if let selection, selection != .search { search = "" }
+    }
+
     var searchResults: [GalleryExample] {
         let needle = search.trimmingCharacters(in: .whitespaces)
         guard !needle.isEmpty else { return [] }

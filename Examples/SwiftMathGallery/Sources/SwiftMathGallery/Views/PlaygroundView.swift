@@ -21,8 +21,10 @@ struct PlaygroundView: View {
     @State private var exporting: ExportRequest?
     @State private var showsMathML = false
     @Namespace private var glass
+    @Environment(\.horizontalSizeClass) private var width
 
     private var editing: FormulaEditing { FormulaEditing(mode: model.playgroundDisplay ? .display : .inline) }
+    private var narrow: Bool { width == .compact }
     private var cursor: Int? { FormulaEditing.cursor(of: selection, in: model.playgroundSource) }
     private var settled: String { settler.settled }
 
@@ -50,7 +52,7 @@ struct PlaygroundView: View {
                         .transition(.blurReplace)
                 }
             }
-            .padding(24)
+            .padding(narrow ? 16 : 24)
             .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
@@ -212,6 +214,14 @@ struct PlaygroundView: View {
     }
 
     private var controls: some View {
+        // Icons alone where the titles don't fit, as on iPhone.
+        ViewThatFits(in: .horizontal) {
+            controlRow.labelStyle(.titleAndIcon)
+            controlRow.labelStyle(.iconOnly)
+        }
+    }
+
+    private var controlRow: some View {
         GlassEffectContainer(spacing: 10) {
             HStack(spacing: 10) {
                 Picker("Style", selection: $model.playgroundDisplay.animation(.smooth)) {
@@ -241,7 +251,6 @@ struct PlaygroundView: View {
                 .fixedSize()
                 .glassEffectID("export", in: glass)
             }
-            .labelStyle(.titleAndIcon)
         }
     }
 
