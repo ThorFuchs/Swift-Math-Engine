@@ -2,11 +2,17 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.4.2 (2026-12-28)
+
+Arrows with a label in Word.
 
 ### Fixed
 
-- Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
+- Office Math: an arrow with a label above it, such as the one of `\ce{A ->[k] B}` or `\xrightarrow{k}`, stands on the line with its label above. In Word the label stood on the line and the arrow hung below it.
+
+### Compatibility
+
+The public Swift API is unchanged from 1.4.1. Only the Office Math output of arrows with a label above changes. The CLI reports version 1.4.2; the one built from 1.4.1 still says 1.4.0.
 
 ### Repository
 
@@ -14,6 +20,18 @@ These changes are outside the package's products; its API and output are unchang
 
 - Gallery inspector: *Copy MathML* copies only the MathML of the formula shown. Right after a change it could copy the previous formula's, and for a formula with an error it copied an empty text; now the button is disabled then, and the inspector says that there is no MathML ([#28](https://github.com/ThorFuchs/Swift-Math-Engine/issues/28)).
 - `Examples/SwiftMathGallery/Scripts/test_make_dmg.py` checks, with stand-ins for Apple's tools, that a Gallery image without a certificate, a notary key, an accepted submission or a passed Gatekeeper check is never attached to a release ([#29](https://github.com/ThorFuchs/Swift-Math-Engine/issues/29)).
+
+## 1.4.1 (2026-12-28)
+
+Arrows without a label in Word.
+
+### Fixed
+
+- Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
+
+### Compatibility
+
+The public Swift API is unchanged from 1.4.0. Only the Office Math output of arrows with an absent or empty label changes.
 
 ## 1.4.0 (2026-12-28)
 
