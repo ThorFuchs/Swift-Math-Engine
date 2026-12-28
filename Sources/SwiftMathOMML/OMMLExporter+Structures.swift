@@ -150,6 +150,9 @@ extension OMMLExporter {
             + Self.argument("sup", upper ?? [], p) + Self.argument("e", operand, p) + "</m:nary>"
     }
 
+    /// The long form of the arrows that have one, for an arrow without a label above it.
+    private static let longArrows = ["→": "⟶", "←": "⟵", "↔": "⟷", "⇒": "⟹", "⇐": "⟸", "⇔": "⟺", "↦": "⟼"]
+
     /// \xrightarrow and its relatives: a group character that stretches over its labels.
     private func emitArrow(_ id: NodeID, _ arrow: ExtensibleArrow, lower: [OMMLItem]?, upper: [OMMLItem]?,
                            _ p: OMMLRunProperties) -> [OMMLItem] {
@@ -162,9 +165,16 @@ extension OMMLExporter {
             if let upper { out = [.object("<m:sSup>" + Self.argument("e", out, p) + Self.argument("sup", upper, p) + "</m:sSup>")] }
             return out
         }
+        // An empty label is no label: Word shows it as a placeholder box.
+        let lower = lower.flatMap { $0.isEmpty ? nil : $0 }
+        guard let upper, !upper.isEmpty else {
+            // So is the base of a group character, and the arrow above it is tiny.
+            let run = OMMLItem.run(Self.longArrows[glyph] ?? glyph, upright(p))
+            return lower.map { [.object(limit("limLow", [run], $0, p))] } ?? [run]
+        }
         let control = OMMLXML.controlProperties(p)
         var out = "<m:groupChr><m:groupChrPr>" + OMMLXML.property("chr", glyph) + OMMLXML.property("pos", "bot")
-            + OMMLXML.property("vertJc", "top") + control + "</m:groupChrPr>" + Self.argument("e", upper ?? [], p) + "</m:groupChr>"
+            + OMMLXML.property("vertJc", "top") + control + "</m:groupChrPr>" + Self.argument("e", upper, p) + "</m:groupChr>"
         if let lower { out = limit("limLow", [.object(out)], lower, p) }
         return [.object(out)]
     }

@@ -2,6 +2,12 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## Unreleased
+
+### Fixed
+
+- Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
+
 ## 1.4.0 (2026-12-28)
 
 Chemical formulas: the engine reads `\ce` and `\pu`.
