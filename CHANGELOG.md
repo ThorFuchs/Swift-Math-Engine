@@ -2,11 +2,17 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
-## Unreleased
+## 1.4.1 (2026-12-28)
+
+Arrows without a label in Word.
 
 ### Fixed
 
 - Office Math: an arrow without a label above it, such as the one of `\ce{A -> B}` or `\xrightarrow{}`, is a long arrow character. It was a tiny arrow under a placeholder box in Word. An empty label below an arrow is left out for the same reason.
+
+### Compatibility
+
+The public Swift API is unchanged from 1.4.0. Only the Office Math output of arrows with an absent or empty label changes. The CLI reports version 1.4.1.
 
 ## 1.4.0 (2026-12-28)
 
