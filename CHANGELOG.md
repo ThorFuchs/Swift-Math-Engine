@@ -2,6 +2,18 @@
 
 This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a change that breaks the public API needs a new major version.
 
+## 1.4.2 (2026-12-28)
+
+Arrows with a label in Word.
+
+### Fixed
+
+- Office Math: an arrow with a label above it, such as the one of `\ce{A ->[k] B}` or `\xrightarrow{k}`, stands on the line with its label above. In Word the label stood on the line and the arrow hung below it.
+
+### Compatibility
+
+The public Swift API is unchanged from 1.4.1. Only the Office Math output of arrows with a label above changes. The CLI reports version 1.4.2; the one built from 1.4.1 still says 1.4.0.
+
 ## 1.4.1 (2026-12-28)
 
 Arrows without a label in Word.
@@ -12,7 +24,7 @@ Arrows without a label in Word.
 
 ### Compatibility
 
-The public Swift API is unchanged from 1.4.0. Only the Office Math output of arrows with an absent or empty label changes. The CLI reports version 1.4.1.
+The public Swift API is unchanged from 1.4.0. Only the Office Math output of arrows with an absent or empty label changes.
 
 ## 1.4.0 (2026-12-28)
 
