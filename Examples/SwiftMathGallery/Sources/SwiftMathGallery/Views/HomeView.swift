@@ -6,6 +6,7 @@ struct HomeView: View {
     @State private var showcase = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var accent: Color {
         // Docs/Site/site.css, --accent in light and dark appearances.
@@ -136,6 +137,10 @@ struct HomeView: View {
             model.openInPlayground(item.source, display: true)
         }
         .buttonStyle(.glassProminent)
+        #if os(iOS)
+        // The dark accent is light: iOS would write white on it.
+        .foregroundStyle(scheme == .dark ? .black : .white)
+        #endif
         Button("Next", systemImage: "arrow.forward") { advance(1) }
             .buttonStyle(.glass)
     }
@@ -171,7 +176,8 @@ struct HomeView: View {
             HStack(spacing: 16) { counts }
                 .frame(minWidth: 800)
             // Wide enough for "documented" beside its symbol without a hyphen.
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(typeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: 160), spacing: 12)],
+                      spacing: 16) {
                 counts
             }
         }
@@ -212,7 +218,13 @@ struct HomeView: View {
                 }
                 Tile(title: "Inspector", symbol: "sidebar.trailing",
                      text: "Examine dimensions, render times and MathML.") {
-                    model.showsInspector = true
+                    // With nothing picked yet, start with the formula above.
+                    if model.inspected == nil {
+                        let item = Showcase.all[showcase]
+                        model.inspect(item.source, display: true, id: item.title)
+                    } else {
+                        model.showsInspector = true
+                    }
                 }
                 if let api = URL(string: "https://thorfuchs.github.io/Swift-Math-Engine/#reference") {
                     Link(destination: api) {
@@ -231,6 +243,7 @@ private struct Stat: View {
     let value: String
     let label: String
     let symbol: String
+    @ScaledMetric(relativeTo: .title2) private var symbolWidth = 32
 
     var body: some View {
         HStack(spacing: 10) {
@@ -238,7 +251,7 @@ private struct Stat: View {
                 .font(.title2)
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(.tint)
-                .frame(width: 32)
+                .frame(width: symbolWidth)
             VStack(alignment: .leading, spacing: 2) {
                 Text(value).font(.title2.weight(.semibold)).monospacedDigit()
                 Text(label).font(.callout).foregroundStyle(.secondary)

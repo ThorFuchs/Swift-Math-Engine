@@ -51,10 +51,10 @@ struct InspectorView: View {
                 }
             } else {
                 ContentUnavailableView("No formula", systemImage: "scope",
-                                       description: Text("Choose Inspect in a formula's menu, or click its measure button."))
+                                       description: Text("Choose Inspect in a formula's menu, or its ruler button."))
             }
         }
-        .navigationTitle("Inspector")
+        // No navigation title: on iOS it would replace the title of the page behind.
     }
 
     private func key(_ formula: InspectedFormula, _ font: GalleryFont) -> FormulaKey {

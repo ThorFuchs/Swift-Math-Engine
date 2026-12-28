@@ -135,6 +135,23 @@ import SwiftMathEditing
         #expect(GalleryModel(scene: .inspector).inspected != nil)
     }
 
+    @Test func goingToAPageEndsTheSearch() {
+        let model = GalleryModel()
+        model.search = #"\frac"#
+        #expect(model.isSearching)
+        // The results themselves, and going back to the sidebar, keep it.
+        for selection in [SidebarItem.search, nil] {
+            model.selection = selection
+            model.selectionChanged()
+            #expect(model.isSearching)
+        }
+        model.selection = .playground
+        model.selectionChanged()
+        #expect(!model.isSearching)
+        model.search = "  "
+        #expect(!model.isSearching)
+    }
+
     @Test func editsAreKeptUntilReset() throws {
         let model = GalleryModel()
         let example = try #require(model.catalogue.allExamples.first)

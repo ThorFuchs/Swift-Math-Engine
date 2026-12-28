@@ -21,8 +21,10 @@ struct PlaygroundView: View {
     @State private var exporting: ExportRequest?
     @State private var showsMathML = false
     @Namespace private var glass
+    @Environment(\.horizontalSizeClass) private var width
 
     private var editing: FormulaEditing { FormulaEditing(mode: model.playgroundDisplay ? .display : .inline) }
+    private var narrow: Bool { width == .compact }
     private var cursor: Int? { FormulaEditing.cursor(of: selection, in: model.playgroundSource) }
     private var settled: String { settler.settled }
 
@@ -50,7 +52,7 @@ struct PlaygroundView: View {
                         .transition(.blurReplace)
                 }
             }
-            .padding(24)
+            .padding(narrow ? 16 : 24)
             .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
@@ -212,36 +214,62 @@ struct PlaygroundView: View {
     }
 
     private var controls: some View {
-        GlassEffectContainer(spacing: 10) {
-            HStack(spacing: 10) {
-                Picker("Style", selection: $model.playgroundDisplay.animation(.smooth)) {
-                    Text("Display").tag(true)
-                    Text("Inline").tag(false)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
-                Spacer()
-                Button(showsMathML ? "Hide MathML" : "MathML", systemImage: "chevron.left.forwardslash.chevron.right") {
-                    withAnimation(.smooth) { showsMathML.toggle() }
-                }
-                .buttonStyle(.glass)
-                .glassEffectID("mathml", in: glass)
-                Button("Inspect", systemImage: "ruler") {
-                    // What is typed now, not the preview a moment behind it.
-                    model.inspect(settler.snapshot(of: model))
-                }
-                .buttonStyle(.glass)
-                .glassEffectID("inspect", in: glass)
-                Menu("Export", systemImage: "square.and.arrow.up") {
-                    ExportItems(fonts: model.fonts, title: \.title) { format, font in
-                        exporting = settler.snapshot(of: model).export(format, font: font)
-                    }
-                }
-                .buttonStyle(.glassProminent)
-                .fixedSize()
-                .glassEffectID("export", in: glass)
+        // Icons alone where the titles don't fit, as on iPhone, and two rows
+        // where the largest text sizes need them.
+        ViewThatFits(in: .horizontal) {
+            controlRow.labelStyle(.titleAndIcon)
+            controlRow.labelStyle(.iconOnly)
+            VStack(alignment: .leading, spacing: 10) {
+                stylePicker
+                actions
             }
-            .labelStyle(.titleAndIcon)
+            .labelStyle(.iconOnly)
+        }
+    }
+
+    private var controlRow: some View {
+        HStack(spacing: 10) {
+            stylePicker
+            Spacer()
+            actions
+        }
+    }
+
+    private var stylePicker: some View {
+        Picker("Style", selection: $model.playgroundDisplay.animation(.smooth)) {
+            Text("Display").tag(true)
+            Text("Inline").tag(false)
+        }
+        .pickerStyle(.segmented)
+        .fixedSize()
+    }
+
+    private var actions: some View {
+        HStack(spacing: 10) {
+            GlassEffectContainer(spacing: 10) {
+                HStack(spacing: 10) {
+                    Button(showsMathML ? "Hide MathML" : "MathML", systemImage: "chevron.left.forwardslash.chevron.right") {
+                        withAnimation(.smooth) { showsMathML.toggle() }
+                    }
+                    .buttonStyle(.glass)
+                    .glassEffectID("mathml", in: glass)
+                    Button("Inspect", systemImage: "ruler") {
+                        // What is typed now, not the preview a moment behind it.
+                        model.inspect(settler.snapshot(of: model))
+                    }
+                    .buttonStyle(.glass)
+                    .glassEffectID("inspect", in: glass)
+                }
+            }
+            // Outside the glass container: on iOS the open menu lies over the
+            // other buttons, which in one container with it take its taps.
+            Menu("Export", systemImage: "square.and.arrow.up") {
+                ExportItems(fonts: model.fonts, title: \.title) { format, font in
+                    exporting = settler.snapshot(of: model).export(format, font: font)
+                }
+            }
+            .buttonStyle(.glassProminent)
+            .fixedSize()
         }
     }
 

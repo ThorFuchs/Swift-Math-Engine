@@ -42,6 +42,9 @@ enum SidebarItem: Hashable, Sendable {
     case home
     case playground
     case section(page: String, index: Int)
+    /// The results of a search. Only a narrow window selects them, because
+    /// there the sidebar covers the detail that shows them.
+    case search
 }
 
 extension Catalogue.Section {
