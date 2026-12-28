@@ -25,16 +25,23 @@ struct FormulaView: View {
     }
 }
 
-/// A formula that scrolls sideways when it is wider than its place.
+/// A formula that scrolls sideways when it is wider than its place. Why it
+/// didn't draw wraps instead.
 struct FittedFormula: View {
     let key: FormulaKey
     let store: FormulaStore
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            FormulaView(key: key, store: store)
-            ScrollView(.horizontal) {
-                FormulaView(key: key, store: store).padding(.bottom, 6)
+        Group {
+            if case .failed = store.state(key) {
+                FormulaView(key: key, store: store)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    FormulaView(key: key, store: store)
+                    ScrollView(.horizontal) {
+                        FormulaView(key: key, store: store).padding(.bottom, 6)
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity, minHeight: key.pointSize * 1.6)

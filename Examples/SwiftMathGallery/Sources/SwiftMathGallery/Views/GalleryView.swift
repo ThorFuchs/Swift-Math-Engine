@@ -23,18 +23,41 @@ public struct GalleryView: View {
         } detail: {
             NavigationStack {
                 Detail(model: model)
-                    .inspector(isPresented: $model.showsInspector) {
-                        InspectorView(model: model)
-                            .inspectorColumnWidth(min: 280, ideal: 320, max: 420)
-                    }
+                    .toolbarTitleDisplayMode(.inline)
+                    .toolbar { GalleryToolbar(model: model, narrow: narrow) }
+            }
+            .inspector(isPresented: $model.showsInspector) {
+                inspector
+                    .inspectorColumnWidth(min: 280, ideal: 320, max: 420)
             }
         }
         .searchable(text: $model.search, placement: .sidebar, prompt: "Search commands")
         .onSubmit(of: .search) { if narrow, model.isSearching { model.selection = .search } }
         .onChange(of: model.selection) { model.selectionChanged() }
-        .toolbar { GalleryToolbar(model: model, narrow: narrow) }
         .focusedSceneValue(\.galleryModel, model)
         .preferredColorScheme(GalleryScene.appearance)
+    }
+
+    /// The inspector beside the content, or in a narrow window as a sheet,
+    /// which needs its own way out: in landscape it covers the whole screen.
+    /// The button isn't in a toolbar, since an inspector's toolbar items show
+    /// in the bar of the page behind it.
+    @ViewBuilder private var inspector: some View {
+        if narrow {
+            InspectorView(model: model)
+                .safeAreaBar(edge: .top) {
+                    HStack {
+                        Text("Inspector").font(.headline).accessibilityAddTraits(.isHeader)
+                        Spacer()
+                        Button("Done") { model.showsInspector = false }
+                            .buttonStyle(.glass)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                }
+        } else {
+            InspectorView(model: model)
+        }
     }
 }
 

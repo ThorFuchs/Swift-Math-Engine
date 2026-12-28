@@ -12,6 +12,7 @@ struct ExampleCard: View {
     /// from it, so typing doesn't draw every intermediate formula.
     @State private var drawn: String?
     @Namespace private var glass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var source: String { model.source(of: example) }
     private var edited: Bool { source != example.source }
@@ -30,7 +31,7 @@ struct ExampleCard: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(alignment: .center, spacing: 10) {
+            sourceRow {
                 TextField("TeX", text: Binding(get: { source }, set: { model.setSource($0, of: example) }), axis: .vertical)
                     .font(.system(.callout, design: .monospaced))
                     .textFieldStyle(.plain)
@@ -81,32 +82,42 @@ struct ExampleCard: View {
         }
     }
 
-    /// Reset, inspect and the action menu, merged into one glass shape.
+    /// The source beside the controls, or above them at the largest text
+    /// sizes, which leave no room beside them.
+    private var sourceRow: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+                                     : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+    }
+
+    /// Reset and inspect, merged into one glass shape, and the action menu.
+    /// The menu is outside their glass container: on iOS it lies over the
+    /// other buttons when open, which in one container with it take its taps.
     private var controls: some View {
-        GlassEffectContainer(spacing: 8) {
-            HStack(spacing: 8) {
-                if edited {
-                    Button("Reset", systemImage: "arrow.uturn.backward") {
-                        withAnimation(.smooth) {
-                            model.setSource(example.source, of: example)
-                            drawn = example.source
+        HStack(spacing: 8) {
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    if edited {
+                        Button("Reset", systemImage: "arrow.uturn.backward") {
+                            withAnimation(.smooth) {
+                                model.setSource(example.source, of: example)
+                                drawn = example.source
+                            }
                         }
+                        .labelStyle(.iconOnly)
+                        .help("Restore the documented example")
+                        .buttonStyle(.glass)
+                        .glassEffectID("reset", in: glass)
+                    }
+                    Button("Inspect", systemImage: "ruler") {
+                        withAnimation(.smooth) { model.inspect(source, display: (example.mode == .display), id: example.id) }
                     }
                     .labelStyle(.iconOnly)
-                    .help("Restore the documented example")
+                    .help("Measure this formula in the inspector")
                     .buttonStyle(.glass)
-                    .glassEffectID("reset", in: glass)
+                    .glassEffectID("inspect", in: glass)
                 }
-                Button("Inspect", systemImage: "ruler") {
-                    withAnimation(.smooth) { model.inspect(source, display: (example.mode == .display), id: example.id) }
-                }
-                .labelStyle(.iconOnly)
-                .help("Measure this formula in the inspector")
-                .buttonStyle(.glass)
-                .glassEffectID("inspect", in: glass)
-                actions
-                    .glassEffectID("actions", in: glass)
             }
+            actions
         }
         .animation(.smooth, value: edited)
     }
