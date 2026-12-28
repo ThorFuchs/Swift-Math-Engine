@@ -4,7 +4,7 @@ import SwiftUI
 /// font, how long each took to draw, and its MathML.
 struct InspectorView: View {
     @Bindable var model: GalleryModel
-    @State private var mathML = ""
+    @State private var markup: FormulaMarkup?
 
     var body: some View {
         Group {
@@ -25,20 +25,29 @@ struct InspectorView: View {
                         }
                     }
                     Section("MathML") {
-                        Text(mathML)
-                            .font(.system(.caption, design: .monospaced))
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        let mathML = markup?.text(for: formula)
+                        if let mathML {
+                            Text(mathML)
+                                .font(.system(.caption, design: .monospaced))
+                                .textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        } else if markup?.formula == formula {
+                            Label("No MathML: the formula has an error", systemImage: "exclamationmark.triangle")
+                                .foregroundStyle(.secondary)
+                        }
                         HStack {
                             Button("Copy TeX", systemImage: "doc.on.doc") { Clipboard.copy(formula.source) }
-                            Button("Copy MathML", systemImage: "chevron.left.forwardslash.chevron.right") { Clipboard.copy(mathML) }
+                            Button("Copy MathML", systemImage: "chevron.left.forwardslash.chevron.right") {
+                                if let mathML { Clipboard.copy(mathML) }
+                            }
+                            .disabled(mathML == nil)
                         }
                         .buttonStyle(.glass)
                     }
                 }
                 .formStyle(.grouped)
                 .task(id: formula) {
-                    mathML = (try? Export.mathML(formula.source, display: formula.display)) ?? ""
+                    markup = FormulaMarkup(formula)
                 }
             } else {
                 ContentUnavailableView("No formula", systemImage: "scope",
@@ -52,6 +61,22 @@ struct InspectorView: View {
         FormulaKey(source: formula.source, display: formula.display, font: font,
                    pointSize: model.pointSize * formula.scale)
     }
+}
+
+/// The MathML of one formula, kept with that formula, so the inspector never
+/// shows or copies it for another one.
+struct FormulaMarkup: Equatable, Sendable {
+    let formula: InspectedFormula
+    /// Nil when the formula has no MathML, such as one that doesn't parse.
+    private let mathML: String?
+
+    init(_ formula: InspectedFormula) {
+        self.formula = formula
+        mathML = try? Export.mathML(formula.source, display: formula.display)
+    }
+
+    /// The MathML, if it is that of `current`.
+    func text(for current: InspectedFormula) -> String? { formula == current ? mathML : nil }
 }
 
 /// One font's box and render time for a formula.

@@ -1,0 +1,26 @@
+name: Gallery packaging checks
+# Tries the cases in which make-dmg.sh and the Gallery DMG workflow must refuse
+# an image, with stand-ins for Apple's tools. Needs no Mac and no credentials,
+# signs nothing and runs only when the packaging changes.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/gallery-dmg.yml
+      - .github/workflows/gallery-packaging.yml
+      - Examples/SwiftMathGallery/Scripts/make-dmg.sh
+      - Examples/SwiftMathGallery/Scripts/test_make_dmg.py
+permissions:
+  contents: read
+concurrency:
+  group: gallery-packaging-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  packaging:
+    name: Refusals of the Gallery disk image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 Examples/SwiftMathGallery/Scripts/test_make_dmg.py
