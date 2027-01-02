@@ -1,5 +1,5 @@
 {
-  "originHash" : "381e04934cd531e754061dc2352558da502dd95c3f58d68851e83344b0b5f649",
+  "originHash" : "4942f3f915191e7af3ef684870cb162fef3a5e631240e78cbaf1cf531bd6b2df",
   "pins" : [
     {
       "identity" : "swift-asn1",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-Typography.git",
       "state" : {
-        "revision" : "6cbd07b10dfc54947667e88af9c3c2f0facc101c",
-        "version" : "0.3.2"
+        "revision" : "d0bb8fa42cace4d62553ad857ab7d8d23f580928",
+        "version" : "0.4.1"
       }
     }
   ],

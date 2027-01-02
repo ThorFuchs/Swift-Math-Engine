@@ -4,6 +4,18 @@ This project uses [semantic versioning](https://semver.org). From 1.0.0 on, a ch
 
 ## Unreleased
 
+## 1.4.3 (2027-01-02)
+
+Works next to Swift-Typography 0.4.
+
+### Changed
+
+- The requirement on Swift-Typography is `from: "0.3.2"` instead of `.upToNextMinor(from: "0.3.2")`. An app can use this package next to others that need Swift-Typography 0.4. The goldens are unchanged with 0.4.1.
+
+### Compatibility
+
+The public Swift API and the output are unchanged from 1.4.2. The CLI reports version 1.4.3.
+
 ### Repository
 
 These changes are outside the package's products; its API and output are unchanged.
